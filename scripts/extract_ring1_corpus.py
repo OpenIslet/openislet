@@ -70,7 +70,7 @@ CURATED_LANDMARK_PMIDS = {
     "41093834",  # Shibue/Kulkarni 2025 Nat Commun (SEC31A CRISPR screen alpha-cell survival)
     "41851084",  # Misra/Nostro 2026 Nat Commun (NGN3 patterning & enterochromaffin control)
     "42856627",  # Cochrane/Hebrok 2026 (MAFA vs MAFA-S64F SC-islet maturation)
-    "41218919",  # Oshima/Scharfmann 2026 Diabetes (CD8+ T-cell paracrine bystander dysfunction)
+    "41218919",  # Oshima/Scharfmann 2026 Diabetes (IIP-0036/DEC-115: curated Tier_2B human EndoC-betaH1 + primary human CD8+ T-cell cytotoxicity, Jurkat engagement reporter, and EndoC-betaH5 conditioned-medium bystander dysfunction; local dossier Abstract_Only)
     "41607298",  # Lei/Huang 2026 Diabetes Obes Metab (PAD4 NETosis beta-cell damage)
     "38754432",  # Srivastava/Wan 2024 Immunity (CXCL16 OxLDL macrophage ferroptosis axis)
     "41445610",  # Luckett/EXE-T1D consortium 2025 medRxiv (Genetic risk in extremely early onset T1D <2 yr)
@@ -132,6 +132,7 @@ CURATED_LANDMARK_PMIDS = {
     "41690310",  # Uenaka 2026 Cell Stem Cell (doi:10.1016/j.stem.2026.01.007; CC BY-NC 4.0, abstract-only; hPSC safe-harbor silencing screen during neuronal/microglial differentiation motivating CLYBL Stage-7 beta-cell retention gate)
     "41764741",  # Amdare 2026 J Immunol (PMC13157716, OUP publisher standard / pending PMC release, abstract-only; islet-derived human T-cell line peptide recognition on HLA-C*03:04 motivating H3 mitigation testing)
     "41999746",  # Cheng 2026 Cell (doi:10.1016/j.cell.2026.03.038; publisher standard non-OA abstract-only; intact p53 safeguards human chemical reprogramming via BTG2 anti-EMT signaling)
+    "41842939",  # Kazmi/Shirwan 2026 JCI Insight (PMC13232006, CC BY 4.0; IIP-0038/DEC-117: curated Tier_4 BALB/c->C57BL/6 intraportal mouse allograft survival for SA-TM + SA-CD47, THBD discovery indexing, Fig. 1 viability/GSIS nulls, and 53/82 d vs 52/108 d date-discrepancy flag)
 }
 
 # Perturbation verbs/nouns required within a window of a gene symbol to classify it as a true perturbation
@@ -4524,7 +4525,6 @@ LEGACY_AUTO_CURATED_PMIDS = {
     "40112799",
     "40251154",
     "41093834",
-    "41218919",
     "41445610",
     "41607298",
     "41617975",

@@ -689,7 +689,7 @@ def _write_documentation_locked(root,manifest_pin_count,render,lease=None,rollba
     if render:
         doc_candidates = [root/'README.md', root/'CLAUDE.md', root/'ISLET-1-BLUEPRINT.md', *sorted((root/'docs').glob('*.md'))]
         for path in [p for p in doc_candidates if p.exists()]:
-            if path.name in ('README.md', 'PROJECT-DECISIONS-LOG.md', 'OPENISLET-2026-2030-MASTER-TIMELINE.md'):
+            if path.name in ('README.md', 'PROJECT-DECISIONS-LOG.md', 'OPENISLET-2026-2030-MASTER-TIMELINE.md', 'SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md'):
                 text=_read_regular(path).decode('utf-8')
                 text=re.sub(r'[\d,]+(?= atomic effects)',f"{facts['corpus']['atomic_effects']:,}",text)
                 text=re.sub(r'`[\d,]+`(?= pinned files)', '`'+f"{manifest_pin_count:,}"+'`', text)

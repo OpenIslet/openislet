@@ -4495,7 +4495,7 @@
     "method": "Computed from this evaluation's source studies, graph, registry, exact design and diagnostics; not an audit closure assertion",
     "source_counts": {
       "studies": 604,
-      "arms": 708,
+      "arms": 714,
       "atomic_effects": 3174,
       "raw_edit_rows": 261,
       "expanded_edit_gene_occurrences": 262
@@ -4540,14 +4540,14 @@
         "active_preprints_without_in_corpus_twin_flagged": 18,
         "strict_active_peer_reviewed_empirical_studies_total": 570
       },
-      "active_deduplicated_arms_count": 693,
+      "active_deduplicated_arms_count": 699,
       "active_deduplicated_effects_count": 3072,
-      "active_deduplicated_modifier_interactions_count": 1236,
-      "active_deduplicated_causal_edges_count": 1045,
-      "non_superseded_arms_count": 694,
+      "active_deduplicated_modifier_interactions_count": 1233,
+      "active_deduplicated_causal_edges_count": 1042,
+      "non_superseded_arms_count": 700,
       "non_superseded_effects_count": 3073,
-      "non_superseded_modifier_interactions_count": 1236,
-      "non_superseded_causal_edges_count": 1046,
+      "non_superseded_modifier_interactions_count": 1233,
+      "non_superseded_causal_edges_count": 1043,
       "studies_by_biological_fidelity_tier": {
         "Tier_1_Human_InVivo": 22,
         "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse": 35,
@@ -4566,8 +4566,8 @@
       "quantitative_lrr_effects_count": 10,
       "heuristic_penalty_effects_count": 43,
       "direction_and_penalty_method_counts": {
-        "rule_based_heuristic": 2981,
-        "source_adjudicated_curated_override": 91
+        "rule_based_heuristic": 2970,
+        "source_adjudicated_curated_override": 102
       },
       "adjudication_semantics": "Rule-based heuristic extraction; no independent manual accuracy dataset is attached. Classifier agreement is not measured sensitivity or specificity.",
       "adjudicated_penalty_effects_count": 43,
@@ -4578,15 +4578,15 @@
         }
       },
       "effects_by_direction": {
-        "Deleterious_or_Impaired": 243,
-        "Descriptive_or_Unoriented": 23,
-        "Neutral_or_NonInferior": 1542,
-        "Protective_or_Improved": 1264
+        "Deleterious_or_Impaired": 244,
+        "Descriptive_or_Unoriented": 24,
+        "Neutral_or_NonInferior": 1537,
+        "Protective_or_Improved": 1267
       },
       "effects_by_polarity_orientation_sign": {
         "-1": 214,
-        "0": 2365,
-        "1": 493
+        "0": 2363,
+        "1": 495
       },
       "matched_context_multi_hop_chains_count": 51,
       "cross_context_hypothesis_chains_count": 449

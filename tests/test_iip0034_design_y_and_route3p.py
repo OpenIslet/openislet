@@ -437,8 +437,8 @@ def test_05_ring1_corpus_5_new_studies_and_39571901_preservation() -> None:
     docs = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in ext_files}
     for pmid in ("17375075", "39696686", "42020736", "42056515", "42749803"):
         assert pmid in docs, f"Missing new Ring-1 study {pmid}"
-    assert sum(len(d.get("arms", [])) for d in docs.values()) == 708
-    assert sum(1 for d in docs.values() for a in d.get("arms", []) if a.get("is_reference_control") is True) == 65
+    assert sum(len(d.get("arms", [])) for d in docs.values()) == 714
+    assert sum(1 for d in docs.values() for a in d.get("arms", []) if a.get("is_reference_control") is True) == 67
     assert sum(len(a.get("gate2_3_4_genetic_and_epitope_edits", [])) for d in docs.values() for a in d.get("arms", [])) == 261
     assert sum(len(d.get("atomic_effects", [])) for d in docs.values()) == 3174
     assert "39571901" in docs

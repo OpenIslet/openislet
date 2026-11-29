@@ -560,6 +560,7 @@ def _generate_release_manifest() -> None:
         "docs/PROJECT-DECISIONS-LOG.md",
         "docs/OPENISLET-2026-2030-MASTER-TIMELINE.md",
         "docs/STAGE-0-EXECUTION-PLAYBOOK.md",
+        "docs/SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md",
         "data/raw/corpus_manifest_all_sources.jsonl",
         "data/raw/ring1_platinum_queue.json",
         "data/raw/corpus_stratification_manifest.json",
