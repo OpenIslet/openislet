@@ -10,10 +10,10 @@
   },
   "source_sha256": {
     "data/raw/corpus_manifest_all_sources.jsonl": "119ecbd3be2ccb79a2f38ac7feca8713ffb7c6c5e92165078e2722331b9e0536",
-    "data/extracted/cross_study_discovery_graph.json": "7bb722008d9ece363acb1a5d7f2a4106a8037ddab502a79604cda5b5bdae9609",
+    "data/extracted/cross_study_discovery_graph.json": "8a4d6a47deb1767d814cc237e6ce4fce6d4203b260bb4b7678d1aa152e0dd8dc",
     "data/extracted/islet1_candidate_stack_rankings.json": "b52dada7c5c6aba5c78aca171f284982b5e1ec0b31111b9c5aa4a3400ca41fb6",
     "data/protocols/hip_core_fractional_factorial_v0.6.2.json": "260d264164cd53cd4c90d2956497d877bcca68f6eea9970ed3203970d1dec85f",
-    "data/extracted/layer2_regulatory_and_perturbation_atlas.json": "33b55f260ba082b7423ff49ef58f391a44ab65ccd1ea5af4b96f993b34ac5bfe",
+    "data/extracted/layer2_regulatory_and_perturbation_atlas.json": "0c79fc204116cbf3567592827f817be408e65dae1cbf85f73dffec98aee15779",
     "data/extracted/layer3_structural_verification_atlas.json": "5647f213e48c592bc565321e7612d30288fe12ebe5194a7f2c6147511a8e41e1",
     "data/extracted/layer4_tissue_and_metabolic_twin_atlas.json": "cf88d5bbb1c0e1de9795a1c187fbddec1ce7b27f8af27b21e0e82540b57aeebf",
     "data/extracted/layer5_personalized_patient_and_crispr_atlas.json": "61c571785bbd22d95c24e92cc06f6040cefbfbe2c76a2adfe77f0de2a58677c6",
@@ -340,7 +340,7 @@
     "data/extracted/36512407.json": "1de2f90d5a257e9332eae582319bb79539b6479f2ebcb6c51d68b2137ab8c252",
     "data/extracted/36572684.json": "8e750be358793e9828bcd420bfd9c5d994558c6bb44df26933953df9d01bf6d4",
     "data/extracted/36591328.json": "c5b46eef2ab56c9b59d3eaa3cab8356e6cd77d2c837064d0081d69f3846b26d9",
-    "data/extracted/36593395.json": "ff3fd99af4442daadb9ee4359d41670292975126d226e797912edbdaff9295cb",
+    "data/extracted/36593395.json": "0630aa76fcd9aaee5743033f9389ad120f05990e36a1e352c88d59ed7bc356b8",
     "data/extracted/36599351.json": "f275e253f82e0818c0e28f9ec54651976518de6c2b2dd75755b2ebe524a271d9",
     "data/extracted/36600289.json": "49936a917aad6ecda5a863aeba5696fba847c513ee1bbd52ef731a261b4bef06",
     "data/extracted/36624157.json": "82b9cc3dfee996c57979a1cbb4cab6b79ddb57ae4750654db658694652200130",
@@ -362,7 +362,7 @@
     "data/extracted/36988639.json": "9ab4e93d937999edf7c1ccb9576e8f79d09bd418c8037ce54a85f26a8ff9172c",
     "data/extracted/37017294.json": "99d9710514a942d2cd9ed8fd3a0b4e3260e74d175c626faf049183e9ee5c45f9",
     "data/extracted/37040771.json": "f92003722a1965624d2fce862ab3edda7c4462704bdbd607ca0c7ff561d20c67",
-    "data/extracted/37043559.json": "0024c9b8b01fc91b677f31da45b5a8e463e23d6fe873dd1e29412d54b787944a",
+    "data/extracted/37043559.json": "453c71a85f83c6363d6e715bd9b4fde8764249f4295f53c50f1b851c20a49cf0",
     "data/extracted/37156915.json": "bcfa70529cdba7c3619243bd56de039d531417fb9520d01dfc7e45182e65e7e4",
     "data/extracted/37188763.json": "15dcadf1047445ae3cc15f918a849925c071b06b54cf04f31b05f725e19b5428",
     "data/extracted/37216639.json": "0cbfe29fe3ca36554af43f7a374726619faf19834b7785c01ed8e5370360a295",
@@ -456,7 +456,7 @@
     "data/extracted/39741186.json": "2ac80c96cc6af19208c2e5a47b57a14e88cb69d117f6e7d888b8d3126dcc25dd",
     "data/extracted/39744389.json": "9edf10051a4cc6aefc90dee44d528314fa684f962dff12fdf210a660d90609fd",
     "data/extracted/39753706.json": "f03a7a6208b0f6bf5c88e6cec4458d9a1e118da7f92092f754aeba1c1cc6b413",
-    "data/extracted/39758817.json": "545f29559beb5b523fc1857a8728ca7d299e91c90f32c04fab7c243150706c8d",
+    "data/extracted/39758817.json": "2df732e41ce2240d7fd64a5c5e4447f4b447e286a939a87d4fe16010c17a01c0",
     "data/extracted/39763971.json": "2140b19246b158e395b207056673545c1e0a74dc252c97756874b313d1e27ac6",
     "data/extracted/39824805.json": "f9e1616065bc0d533dbef885646ca908bfe37e2666ceab0b2c59079ebefece80",
     "data/extracted/39829307.json": "95e7f31400b346f728275fb6d0df2eb6a4d7356c89703c4083aa3768f0d0b528",
@@ -627,7 +627,7 @@
     "studies": 604,
     "arms": 714,
     "reference_control_arms": 67,
-    "atomic_effects": 3174,
+    "atomic_effects": 3173,
     "raw_edit_entries": 261,
     "total_numeric_lrr_effects": 10,
     "expanded_gene_occurrences": 262,
@@ -672,12 +672,12 @@
       "strict_active_peer_reviewed_empirical_studies_total": 570
     },
     "active_deduplicated_arms_count": 699,
-    "active_deduplicated_effects_count": 3072,
-    "active_deduplicated_modifier_interactions_count": 1233,
+    "active_deduplicated_effects_count": 3071,
+    "active_deduplicated_modifier_interactions_count": 1232,
     "active_deduplicated_causal_edges_count": 1042,
     "non_superseded_arms_count": 700,
-    "non_superseded_effects_count": 3073,
-    "non_superseded_modifier_interactions_count": 1233,
+    "non_superseded_effects_count": 3072,
+    "non_superseded_modifier_interactions_count": 1232,
     "non_superseded_causal_edges_count": 1043,
     "studies_by_biological_fidelity_tier": {
       "Tier_1_Human_InVivo": 22,
@@ -693,12 +693,12 @@
       "FullText_XML_or_PDF": 205,
       "Review_or_Commentary": 1
     },
-    "exact_source_span_verified_effects_count": 3072,
+    "exact_source_span_verified_effects_count": 3071,
     "quantitative_lrr_effects_count": 10,
     "heuristic_penalty_effects_count": 43,
     "direction_and_penalty_method_counts": {
-      "rule_based_heuristic": 2970,
-      "source_adjudicated_curated_override": 102
+      "rule_based_heuristic": 2965,
+      "source_adjudicated_curated_override": 106
     },
     "adjudication_semantics": "Rule-based heuristic extraction; no independent manual accuracy dataset is attached. Classifier agreement is not measured sensitivity or specificity.",
     "adjudicated_penalty_effects_count": 43,
@@ -709,18 +709,18 @@
       }
     },
     "effects_by_direction": {
-      "Deleterious_or_Impaired": 244,
+      "Deleterious_or_Impaired": 242,
       "Descriptive_or_Unoriented": 24,
       "Neutral_or_NonInferior": 1537,
-      "Protective_or_Improved": 1267
+      "Protective_or_Improved": 1268
     },
     "effects_by_polarity_orientation_sign": {
       "-1": 214,
-      "0": 2363,
-      "1": 495
+      "0": 2359,
+      "1": 498
     },
-    "matched_context_multi_hop_chains_count": 51,
-    "cross_context_hypothesis_chains_count": 449
+    "matched_context_multi_hop_chains_count": 50,
+    "cross_context_hypothesis_chains_count": 450
   },
   "layer1": {
     "audit_ledger": {
@@ -10502,7 +10502,7 @@
         "hour0_resting_hlae_meets_25k_release_gate": false,
         "ifng24h_hlae_meets_25k_release_gate": false,
         "hour0_hlae_and_cd47_protection_status": "CONSTITUTIVE_HOUR0_HLAE_ABOVE_15K_THRESHOLD (18000 >= 15,000 molecules/cell at Hour 0; CD47 = 47919 molecules/cell)",
-        "ifng_24h_cxcl10_secretion_pg_ml": 293.7,
+        "ifng_24h_cxcl10_secretion_pg_ml": 304.0,
         "hour0_basal_serpinb9_cytosolic_uM": 0.08,
         "hour0_basal_pdl1_molecules_per_cell": 8500,
         "serpinb9_induction_half_time_hours": null,
@@ -10598,25 +10598,25 @@
           "p10": 0.779,
           "p90": 0.873
         },
-        "stage6_neurog3_ep_fraction": 0.664,
+        "stage6_neurog3_ep_fraction": 0.665,
         "stage6_neurog3_ep_prior_scenario_interval_p10_p90": {
-          "median": 0.666,
-          "p10": 0.607,
-          "p90": 0.72
+          "median": 0.667,
+          "p10": 0.608,
+          "p90": 0.721
         },
-        "stage7_sc_beta_yield_fraction": 0.5808,
+        "stage7_sc_beta_yield_fraction": 0.5819,
         "stage7_sc_beta_yield_prior_scenario_interval_p10_p90": {
-          "median": 0.582,
-          "p10": 0.525,
-          "p90": 0.634
+          "median": 0.583,
+          "p10": 0.526,
+          "p90": 0.635
         },
         "stage7_sc_alpha_yield_fraction": 0.3,
         "stage7_sc_delta_yield_fraction": 0.1,
-        "gsis_stimulation_index_20mM_vs_2p8mM": 3.258,
+        "gsis_stimulation_index_20mM_vs_2p8mM": 3.265,
         "gsis_prior_scenario_interval_p10_p90": {
-          "median": 3.261,
-          "p10": 2.788,
-          "p90": 3.715
+          "median": 3.268,
+          "p10": 2.795,
+          "p90": 3.722
         },
         "iec_cord_branching_index_relative": 0.97,
         "iec_cord_branching_prior_scenario_interval_p10_p90": {
@@ -10624,24 +10624,24 @@
           "p10": 0.872,
           "p90": 1.07
         },
-        "hour0_basal_cd47_molecules_per_cell": 241398,
-        "hour0_basal_hlae_molecules_per_cell": 11088,
-        "hour0_resting_unstimulated_hlae_molecules_per_cell": 11088,
-        "ifng_24h_induced_hlae_molecules_per_cell": 70830,
-        "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 59742,
+        "hour0_basal_cd47_molecules_per_cell": 248187,
+        "hour0_basal_hlae_molecules_per_cell": 11484,
+        "hour0_resting_unstimulated_hlae_molecules_per_cell": 11484,
+        "ifng_24h_induced_hlae_molecules_per_cell": 73458,
+        "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 61974,
         "hour0_resting_hlae_below_15k_nkg2a_threshold": true,
         "hour0_resting_hlae_meets_25k_release_gate": false,
         "ifng24h_hlae_meets_25k_release_gate": true,
-        "hour0_hlae_and_cd47_protection_status": "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD (11088 < 15,000 molecules/cell at Hour 0, rising to 70830 molecules/cell upon 24h IFN-gamma licensing); constitutive EEF1A1 -> CD47-IgV-GPI (241398 molecules/cell) is an unvalidated independent shield hypothesis, not demonstrated compensation for this gap; requires direct resting unstimulated vs IFN-gamma-licensed primary NK killing validation (Decision Experiment #2)",
+        "hour0_hlae_and_cd47_protection_status": "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD (11484 < 15,000 molecules/cell at Hour 0, rising to 73458 molecules/cell upon 24h IFN-gamma licensing); constitutive EEF1A1 -> CD47-IgV-GPI (248187 molecules/cell) is an unvalidated independent shield hypothesis, not demonstrated compensation for this gap; requires direct resting unstimulated vs IFN-gamma-licensed primary NK killing validation (Decision Experiment #2)",
         "ifng_24h_cxcl10_secretion_pg_ml": 0.0,
         "hour0_basal_serpinb9_cytosolic_uM": 0.09,
         "hour0_basal_pdl1_molecules_per_cell": 9100,
         "serpinb9_induction_half_time_hours": 6.0,
         "hour0_single_hit_gzmb_bolus_coverage_ratio_at_0p20uM_si_1p5": 0.3,
         "hour0_kinetic_race_status": "UNSTIMULATED_HOUR0_SERPINB9_BELOW_0P30UM_BOLUS_FLOOR_REQUIRES_GATE_0C_KINETIC_OR_L3_BFB_BASAL_FLOOR",
-        "ifng_24h_serpinb9_cytosolic_uM": 0.9,
-        "ifng_24h_pdl1_molecules_per_cell": 23633,
-        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 26855.42915910347,
+        "ifng_24h_serpinb9_cytosolic_uM": 0.93,
+        "ifng_24h_pdl1_molecules_per_cell": 24462,
+        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 27797.724307406133,
         "pdl1_downstream_2a_skip_factor_prior": 0.88,
         "surface_density_endpoint_evidence_class": "UNVALIDATED_PRIOR_REQUIRES_TIMEPOINT_AND_LINEAGE_MATCHED_FLOW_CYTOMETRY",
         "primary_nk_specific_lysis_pct_cd94_nkg2a_pos": 3.9,
@@ -10754,19 +10754,19 @@
           "p90": 0.873
         },
         "stage6_neurog3_ep_credible_interval_p10_p90": {
-          "median": 0.666,
-          "p10": 0.607,
-          "p90": 0.72
+          "median": 0.667,
+          "p10": 0.608,
+          "p90": 0.721
         },
         "stage7_sc_beta_yield_credible_interval_p10_p90": {
-          "median": 0.582,
-          "p10": 0.525,
-          "p90": 0.634
+          "median": 0.583,
+          "p10": 0.526,
+          "p90": 0.635
         },
         "gsis_credible_interval_p10_p90": {
-          "median": 3.261,
-          "p10": 2.788,
-          "p90": 3.715
+          "median": 3.268,
+          "p10": 2.795,
+          "p90": 3.722
         },
         "iec_cord_branching_credible_interval_p10_p90": {
           "median": 0.975,
@@ -10812,7 +10812,7 @@
             0.0
           ],
           "pdl1_downstream_2a_skip_factor_prior": null,
-          "ifng_24h_pdl1_molecules_per_cell": 26855,
+          "ifng_24h_pdl1_molecules_per_cell": 27798,
           "hour0_kinetic_race_status": "L3_BFB_BASAL_FLOOR_TARGET_0P30UM_CLEARS_SINGLE_AND_2PULSE_0P15UM_BOLUS_EXHAUSTS_AT_PULSE_3_REQUIRES_1P52UM_FOR_12PULSE_HYPOXIA_GATE_0C_KINETIC"
         }
       },
@@ -10844,19 +10844,19 @@
           "p10": 0.606,
           "p90": 0.715
         },
-        "stage7_sc_beta_yield_fraction": 0.5731,
+        "stage7_sc_beta_yield_fraction": 0.5739,
         "stage7_sc_beta_yield_prior_scenario_interval_p10_p90": {
-          "median": 0.572,
-          "p10": 0.515,
-          "p90": 0.634
+          "median": 0.573,
+          "p10": 0.516,
+          "p90": 0.635
         },
         "stage7_sc_alpha_yield_fraction": 0.3,
         "stage7_sc_delta_yield_fraction": 0.1,
-        "gsis_stimulation_index_20mM_vs_2p8mM": 3.204,
+        "gsis_stimulation_index_20mM_vs_2p8mM": 3.209,
         "gsis_prior_scenario_interval_p10_p90": {
-          "median": 3.22,
-          "p10": 2.766,
-          "p90": 3.683
+          "median": 3.225,
+          "p10": 2.771,
+          "p90": 3.688
         },
         "iec_cord_branching_index_relative": 0.95,
         "iec_cord_branching_prior_scenario_interval_p10_p90": {
@@ -10864,24 +10864,24 @@
           "p10": 0.831,
           "p90": 1.062
         },
-        "hour0_basal_cd47_molecules_per_cell": 212431,
-        "hour0_basal_hlae_molecules_per_cell": 67932,
-        "hour0_resting_unstimulated_hlae_molecules_per_cell": 67932,
-        "ifng_24h_induced_hlae_molecules_per_cell": 67932,
+        "hour0_basal_cd47_molecules_per_cell": 218405,
+        "hour0_basal_hlae_molecules_per_cell": 70326,
+        "hour0_resting_unstimulated_hlae_molecules_per_cell": 70326,
+        "ifng_24h_induced_hlae_molecules_per_cell": 70326,
         "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 0,
         "hour0_resting_hlae_below_15k_nkg2a_threshold": false,
         "hour0_resting_hlae_meets_25k_release_gate": true,
         "ifng24h_hlae_meets_25k_release_gate": true,
-        "hour0_hlae_and_cd47_protection_status": "CONSTITUTIVE_HOUR0_HLAE_ABOVE_15K_THRESHOLD (67932 >= 15,000 molecules/cell at Hour 0; CD47 = 212431 molecules/cell)",
+        "hour0_hlae_and_cd47_protection_status": "CONSTITUTIVE_HOUR0_HLAE_ABOVE_15K_THRESHOLD (70326 >= 15,000 molecules/cell at Hour 0; CD47 = 218405 molecules/cell)",
         "ifng_24h_cxcl10_secretion_pg_ml": 0.0,
         "hour0_basal_serpinb9_cytosolic_uM": 0.09,
         "hour0_basal_pdl1_molecules_per_cell": 9100,
         "serpinb9_induction_half_time_hours": 6.0,
         "hour0_single_hit_gzmb_bolus_coverage_ratio_at_0p20uM_si_1p5": 0.3,
         "hour0_kinetic_race_status": "UNSTIMULATED_HOUR0_SERPINB9_BELOW_0P30UM_BOLUS_FLOOR_REQUIRES_GATE_0C_KINETIC_OR_L3_BFB_BASAL_FLOOR",
-        "ifng_24h_serpinb9_cytosolic_uM": 0.9,
-        "ifng_24h_pdl1_molecules_per_cell": 23633,
-        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 26855.42915910347,
+        "ifng_24h_serpinb9_cytosolic_uM": 0.93,
+        "ifng_24h_pdl1_molecules_per_cell": 24462,
+        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 27797.724307406133,
         "pdl1_downstream_2a_skip_factor_prior": 0.88,
         "surface_density_endpoint_evidence_class": "UNVALIDATED_PRIOR_REQUIRES_TIMEPOINT_AND_LINEAGE_MATCHED_FLOW_CYTOMETRY",
         "primary_nk_specific_lysis_pct_cd94_nkg2a_pos": 4.3,
@@ -10973,14 +10973,14 @@
           "p90": 0.715
         },
         "stage7_sc_beta_yield_credible_interval_p10_p90": {
-          "median": 0.572,
-          "p10": 0.515,
-          "p90": 0.634
+          "median": 0.573,
+          "p10": 0.516,
+          "p90": 0.635
         },
         "gsis_credible_interval_p10_p90": {
-          "median": 3.22,
-          "p10": 2.766,
-          "p90": 3.683
+          "median": 3.225,
+          "p10": 2.771,
+          "p90": 3.688
         },
         "iec_cord_branching_credible_interval_p10_p90": {
           "median": 0.944,
@@ -11044,11 +11044,11 @@
         },
         "stage7_sc_alpha_yield_fraction": 0.3,
         "stage7_sc_delta_yield_fraction": 0.1,
-        "gsis_stimulation_index_20mM_vs_2p8mM": 2.527,
+        "gsis_stimulation_index_20mM_vs_2p8mM": 2.538,
         "gsis_prior_scenario_interval_p10_p90": {
-          "median": 2.555,
-          "p10": 2.031,
-          "p90": 3.054
+          "median": 2.566,
+          "p10": 2.042,
+          "p90": 3.065
         },
         "iec_cord_branching_index_relative": 0.58,
         "iec_cord_branching_prior_scenario_interval_p10_p90": {
@@ -11056,24 +11056,24 @@
           "p10": 0.448,
           "p90": 0.708
         },
-        "hour0_basal_cd47_molecules_per_cell": 222085,
-        "hour0_basal_hlae_molecules_per_cell": 67932,
-        "hour0_resting_unstimulated_hlae_molecules_per_cell": 67932,
-        "ifng_24h_induced_hlae_molecules_per_cell": 67932,
+        "hour0_basal_cd47_molecules_per_cell": 228334,
+        "hour0_basal_hlae_molecules_per_cell": 70326,
+        "hour0_resting_unstimulated_hlae_molecules_per_cell": 70326,
+        "ifng_24h_induced_hlae_molecules_per_cell": 70326,
         "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 0,
         "hour0_resting_hlae_below_15k_nkg2a_threshold": false,
         "hour0_resting_hlae_meets_25k_release_gate": true,
         "ifng24h_hlae_meets_25k_release_gate": true,
-        "hour0_hlae_and_cd47_protection_status": "CONSTITUTIVE_HOUR0_HLAE_ABOVE_15K_THRESHOLD (67932 >= 15,000 molecules/cell at Hour 0; CD47 = 222085 molecules/cell)",
+        "hour0_hlae_and_cd47_protection_status": "CONSTITUTIVE_HOUR0_HLAE_ABOVE_15K_THRESHOLD (70326 >= 15,000 molecules/cell at Hour 0; CD47 = 228334 molecules/cell)",
         "ifng_24h_cxcl10_secretion_pg_ml": 0.0,
         "hour0_basal_serpinb9_cytosolic_uM": 0.09,
         "hour0_basal_pdl1_molecules_per_cell": 9100,
         "serpinb9_induction_half_time_hours": 6.0,
         "hour0_single_hit_gzmb_bolus_coverage_ratio_at_0p20uM_si_1p5": 0.3,
         "hour0_kinetic_race_status": "UNSTIMULATED_HOUR0_SERPINB9_BELOW_0P30UM_BOLUS_FLOOR_REQUIRES_GATE_0C_KINETIC_OR_L3_BFB_BASAL_FLOOR",
-        "ifng_24h_serpinb9_cytosolic_uM": 0.9,
-        "ifng_24h_pdl1_molecules_per_cell": 23633,
-        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 26855.42915910347,
+        "ifng_24h_serpinb9_cytosolic_uM": 0.93,
+        "ifng_24h_pdl1_molecules_per_cell": 24462,
+        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 27797.724307406133,
         "pdl1_downstream_2a_skip_factor_prior": 0.88,
         "surface_density_endpoint_evidence_class": "UNVALIDATED_PRIOR_REQUIRES_TIMEPOINT_AND_LINEAGE_MATCHED_FLOW_CYTOMETRY",
         "primary_nk_specific_lysis_pct_cd94_nkg2a_pos": 4.1,
@@ -11114,9 +11114,9 @@
           "p90": 0.616
         },
         "gsis_credible_interval_p10_p90": {
-          "median": 2.555,
-          "p10": 2.031,
-          "p90": 3.054
+          "median": 2.566,
+          "p10": 2.042,
+          "p90": 3.065
         },
         "iec_cord_branching_credible_interval_p10_p90": {
           "median": 0.583,
@@ -11192,24 +11192,24 @@
           "p10": 0.855,
           "p90": 1.062
         },
-        "hour0_basal_cd47_molecules_per_cell": 241398,
-        "hour0_basal_hlae_molecules_per_cell": 10404,
-        "hour0_resting_unstimulated_hlae_molecules_per_cell": 10404,
-        "ifng_24h_induced_hlae_molecules_per_cell": 62388,
-        "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 51984,
+        "hour0_basal_cd47_molecules_per_cell": 248187,
+        "hour0_basal_hlae_molecules_per_cell": 10764,
+        "hour0_resting_unstimulated_hlae_molecules_per_cell": 10764,
+        "ifng_24h_induced_hlae_molecules_per_cell": 64584,
+        "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 53820,
         "hour0_resting_hlae_below_15k_nkg2a_threshold": true,
         "hour0_resting_hlae_meets_25k_release_gate": false,
         "ifng24h_hlae_meets_25k_release_gate": true,
-        "hour0_hlae_and_cd47_protection_status": "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD (10404 < 15,000 molecules/cell at Hour 0, rising to 62388 molecules/cell upon 24h IFN-gamma licensing); constitutive EEF1A1 -> CD47-IgV-GPI (241398 molecules/cell) is an unvalidated independent shield hypothesis, not demonstrated compensation for this gap; requires direct resting unstimulated vs IFN-gamma-licensed primary NK killing validation (Decision Experiment #2)",
+        "hour0_hlae_and_cd47_protection_status": "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD (10764 < 15,000 molecules/cell at Hour 0, rising to 64584 molecules/cell upon 24h IFN-gamma licensing); constitutive EEF1A1 -> CD47-IgV-GPI (248187 molecules/cell) is an unvalidated independent shield hypothesis, not demonstrated compensation for this gap; requires direct resting unstimulated vs IFN-gamma-licensed primary NK killing validation (Decision Experiment #2)",
         "ifng_24h_cxcl10_secretion_pg_ml": 0.0,
         "hour0_basal_serpinb9_cytosolic_uM": 0.09,
         "hour0_basal_pdl1_molecules_per_cell": 9100,
         "serpinb9_induction_half_time_hours": 6.0,
         "hour0_single_hit_gzmb_bolus_coverage_ratio_at_0p20uM_si_1p5": 0.3,
         "hour0_kinetic_race_status": "UNSTIMULATED_HOUR0_SERPINB9_BELOW_0P30UM_BOLUS_FLOOR_REQUIRES_GATE_0C_KINETIC_OR_L3_BFB_BASAL_FLOOR",
-        "ifng_24h_serpinb9_cytosolic_uM": 0.9,
-        "ifng_24h_pdl1_molecules_per_cell": 23633,
-        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 26855.42915910347,
+        "ifng_24h_serpinb9_cytosolic_uM": 0.93,
+        "ifng_24h_pdl1_molecules_per_cell": 24462,
+        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 27797.724307406133,
         "pdl1_downstream_2a_skip_factor_prior": 0.88,
         "surface_density_endpoint_evidence_class": "UNVALIDATED_PRIOR_REQUIRES_TIMEPOINT_AND_LINEAGE_MATCHED_FLOW_CYTOMETRY",
         "primary_nk_specific_lysis_pct_cd94_nkg2a_pos": 4.2,
@@ -11279,9 +11279,9 @@
         "ifna_dominant_early_flare_branch_predictions_astra6_r4": {
           "tyk2_allele_class": "TYK2_KO_BIALLELIC",
           "ifng_24h_ctl_synapse_baseline": {
-            "hlae_molecules_per_cell": 62388,
-            "serpinb9_cytosolic_uM": 0.9,
-            "pdl1_molecules_per_cell": 23633,
+            "hlae_molecules_per_cell": 64584,
+            "serpinb9_cytosolic_uM": 0.93,
+            "pdl1_molecules_per_cell": 24462,
             "cxcl10_secretion_pg_ml": 0.0
           },
           "ifna_early_flare_isre_induction_multiplier_branches": {
@@ -11298,14 +11298,14 @@
           },
           "ifna_early_flare_serpinb9_uM_by_branch": {
             "tyk2_ko_abrogated_typeI_ifn_branch_pmid_36289205": [
-              0.131,
-              0.211
+              0.132,
+              0.216
             ]
           },
           "ifna_early_flare_pdl1_molecules_per_cell_by_branch": {
             "tyk2_ko_abrogated_typeI_ifn_branch_pmid_36289205": [
-              9827,
-              11280
+              9868,
+              11404
             ]
           }
         }
@@ -11356,24 +11356,24 @@
           "p10": 0.856,
           "p90": 1.066
         },
-        "hour0_basal_cd47_molecules_per_cell": 241398,
-        "hour0_basal_hlae_molecules_per_cell": 11088,
-        "hour0_resting_unstimulated_hlae_molecules_per_cell": 11088,
-        "ifng_24h_induced_hlae_molecules_per_cell": 70830,
-        "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 59742,
+        "hour0_basal_cd47_molecules_per_cell": 248187,
+        "hour0_basal_hlae_molecules_per_cell": 11484,
+        "hour0_resting_unstimulated_hlae_molecules_per_cell": 11484,
+        "ifng_24h_induced_hlae_molecules_per_cell": 73458,
+        "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 61974,
         "hour0_resting_hlae_below_15k_nkg2a_threshold": true,
         "hour0_resting_hlae_meets_25k_release_gate": false,
         "ifng24h_hlae_meets_25k_release_gate": true,
-        "hour0_hlae_and_cd47_protection_status": "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD (11088 < 15,000 molecules/cell at Hour 0, rising to 70830 molecules/cell upon 24h IFN-gamma licensing); constitutive EEF1A1 -> CD47-IgV-GPI (241398 molecules/cell) is an unvalidated independent shield hypothesis, not demonstrated compensation for this gap; requires direct resting unstimulated vs IFN-gamma-licensed primary NK killing validation (Decision Experiment #2)",
+        "hour0_hlae_and_cd47_protection_status": "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD (11484 < 15,000 molecules/cell at Hour 0, rising to 73458 molecules/cell upon 24h IFN-gamma licensing); constitutive EEF1A1 -> CD47-IgV-GPI (248187 molecules/cell) is an unvalidated independent shield hypothesis, not demonstrated compensation for this gap; requires direct resting unstimulated vs IFN-gamma-licensed primary NK killing validation (Decision Experiment #2)",
         "ifng_24h_cxcl10_secretion_pg_ml": 0.0,
         "hour0_basal_serpinb9_cytosolic_uM": 0.09,
         "hour0_basal_pdl1_molecules_per_cell": 9100,
         "serpinb9_induction_half_time_hours": 6.0,
         "hour0_single_hit_gzmb_bolus_coverage_ratio_at_0p20uM_si_1p5": 0.3,
         "hour0_kinetic_race_status": "UNSTIMULATED_HOUR0_SERPINB9_BELOW_0P30UM_BOLUS_FLOOR_REQUIRES_GATE_0C_KINETIC_OR_L3_BFB_BASAL_FLOOR",
-        "ifng_24h_serpinb9_cytosolic_uM": 0.9,
-        "ifng_24h_pdl1_molecules_per_cell": 23633,
-        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 26855.42915910347,
+        "ifng_24h_serpinb9_cytosolic_uM": 0.93,
+        "ifng_24h_pdl1_molecules_per_cell": 24462,
+        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 27797.724307406133,
         "pdl1_downstream_2a_skip_factor_prior": 0.88,
         "surface_density_endpoint_evidence_class": "UNVALIDATED_PRIOR_REQUIRES_TIMEPOINT_AND_LINEAGE_MATCHED_FLOW_CYTOMETRY",
         "primary_nk_specific_lysis_pct_cd94_nkg2a_pos": 3.9,
@@ -11487,24 +11487,24 @@
           "p10": 0.83,
           "p90": 1.065
         },
-        "hour0_basal_cd47_molecules_per_cell": 241398,
-        "hour0_basal_hlae_molecules_per_cell": 11088,
-        "hour0_resting_unstimulated_hlae_molecules_per_cell": 11088,
-        "ifng_24h_induced_hlae_molecules_per_cell": 70830,
-        "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 59742,
+        "hour0_basal_cd47_molecules_per_cell": 248187,
+        "hour0_basal_hlae_molecules_per_cell": 11484,
+        "hour0_resting_unstimulated_hlae_molecules_per_cell": 11484,
+        "ifng_24h_induced_hlae_molecules_per_cell": 73458,
+        "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 61974,
         "hour0_resting_hlae_below_15k_nkg2a_threshold": true,
         "hour0_resting_hlae_meets_25k_release_gate": false,
         "ifng24h_hlae_meets_25k_release_gate": true,
-        "hour0_hlae_and_cd47_protection_status": "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD (11088 < 15,000 molecules/cell at Hour 0, rising to 70830 molecules/cell upon 24h IFN-gamma licensing); constitutive EEF1A1 -> CD47-IgV-GPI (241398 molecules/cell) is an unvalidated independent shield hypothesis, not demonstrated compensation for this gap; requires direct resting unstimulated vs IFN-gamma-licensed primary NK killing validation (Decision Experiment #2)",
+        "hour0_hlae_and_cd47_protection_status": "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD (11484 < 15,000 molecules/cell at Hour 0, rising to 73458 molecules/cell upon 24h IFN-gamma licensing); constitutive EEF1A1 -> CD47-IgV-GPI (248187 molecules/cell) is an unvalidated independent shield hypothesis, not demonstrated compensation for this gap; requires direct resting unstimulated vs IFN-gamma-licensed primary NK killing validation (Decision Experiment #2)",
         "ifng_24h_cxcl10_secretion_pg_ml": 0.0,
         "hour0_basal_serpinb9_cytosolic_uM": 0.09,
         "hour0_basal_pdl1_molecules_per_cell": 9100,
         "serpinb9_induction_half_time_hours": 6.0,
         "hour0_single_hit_gzmb_bolus_coverage_ratio_at_0p20uM_si_1p5": 0.3,
         "hour0_kinetic_race_status": "UNSTIMULATED_HOUR0_SERPINB9_BELOW_0P30UM_BOLUS_FLOOR_REQUIRES_GATE_0C_KINETIC_OR_L3_BFB_BASAL_FLOOR",
-        "ifng_24h_serpinb9_cytosolic_uM": 0.9,
-        "ifng_24h_pdl1_molecules_per_cell": 23633,
-        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 26855.42915910347,
+        "ifng_24h_serpinb9_cytosolic_uM": 0.93,
+        "ifng_24h_pdl1_molecules_per_cell": 24462,
+        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 27797.724307406133,
         "pdl1_downstream_2a_skip_factor_prior": 0.88,
         "surface_density_endpoint_evidence_class": "UNVALIDATED_PRIOR_REQUIRES_TIMEPOINT_AND_LINEAGE_MATCHED_FLOW_CYTOMETRY",
         "primary_nk_specific_lysis_pct_cd94_nkg2a_pos": 4.0,
@@ -11618,24 +11618,24 @@
           "p10": 0.819,
           "p90": 1.06
         },
-        "hour0_basal_cd47_molecules_per_cell": 241398,
-        "hour0_basal_hlae_molecules_per_cell": 11088,
-        "hour0_resting_unstimulated_hlae_molecules_per_cell": 11088,
-        "ifng_24h_induced_hlae_molecules_per_cell": 70704,
-        "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 59616,
+        "hour0_basal_cd47_molecules_per_cell": 248187,
+        "hour0_basal_hlae_molecules_per_cell": 11484,
+        "hour0_resting_unstimulated_hlae_molecules_per_cell": 11484,
+        "ifng_24h_induced_hlae_molecules_per_cell": 73188,
+        "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 61704,
         "hour0_resting_hlae_below_15k_nkg2a_threshold": true,
         "hour0_resting_hlae_meets_25k_release_gate": false,
         "ifng24h_hlae_meets_25k_release_gate": true,
-        "hour0_hlae_and_cd47_protection_status": "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD (11088 < 15,000 molecules/cell at Hour 0, rising to 70704 molecules/cell upon 24h IFN-gamma licensing); constitutive EEF1A1 -> CD47-IgV-GPI (241398 molecules/cell) is an unvalidated independent shield hypothesis, not demonstrated compensation for this gap; requires direct resting unstimulated vs IFN-gamma-licensed primary NK killing validation (Decision Experiment #2)",
+        "hour0_hlae_and_cd47_protection_status": "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD (11484 < 15,000 molecules/cell at Hour 0, rising to 73188 molecules/cell upon 24h IFN-gamma licensing); constitutive EEF1A1 -> CD47-IgV-GPI (248187 molecules/cell) is an unvalidated independent shield hypothesis, not demonstrated compensation for this gap; requires direct resting unstimulated vs IFN-gamma-licensed primary NK killing validation (Decision Experiment #2)",
         "ifng_24h_cxcl10_secretion_pg_ml": 0.0,
         "hour0_basal_serpinb9_cytosolic_uM": 0.09,
         "hour0_basal_pdl1_molecules_per_cell": 9100,
         "serpinb9_induction_half_time_hours": 6.0,
         "hour0_single_hit_gzmb_bolus_coverage_ratio_at_0p20uM_si_1p5": 0.3,
         "hour0_kinetic_race_status": "UNSTIMULATED_HOUR0_SERPINB9_BELOW_0P30UM_BOLUS_FLOOR_REQUIRES_GATE_0C_KINETIC_OR_L3_BFB_BASAL_FLOOR",
-        "ifng_24h_serpinb9_cytosolic_uM": 0.9,
-        "ifng_24h_pdl1_molecules_per_cell": 23633,
-        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 26855.42915910347,
+        "ifng_24h_serpinb9_cytosolic_uM": 0.93,
+        "ifng_24h_pdl1_molecules_per_cell": 24462,
+        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 27797.724307406133,
         "pdl1_downstream_2a_skip_factor_prior": 0.88,
         "surface_density_endpoint_evidence_class": "UNVALIDATED_PRIOR_REQUIRES_TIMEPOINT_AND_LINEAGE_MATCHED_FLOW_CYTOMETRY",
         "primary_nk_specific_lysis_pct_cd94_nkg2a_pos": 4.0,
@@ -11752,23 +11752,23 @@
           "p90": 1.076
         },
         "hour0_basal_cd47_molecules_per_cell": 86254,
-        "hour0_basal_hlae_molecules_per_cell": 52686,
-        "hour0_resting_unstimulated_hlae_molecules_per_cell": 52686,
-        "ifng_24h_induced_hlae_molecules_per_cell": 52686,
+        "hour0_basal_hlae_molecules_per_cell": 54540,
+        "hour0_resting_unstimulated_hlae_molecules_per_cell": 54540,
+        "ifng_24h_induced_hlae_molecules_per_cell": 54540,
         "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 0,
         "hour0_resting_hlae_below_15k_nkg2a_threshold": false,
         "hour0_resting_hlae_meets_25k_release_gate": true,
         "ifng24h_hlae_meets_25k_release_gate": true,
-        "hour0_hlae_and_cd47_protection_status": "CONSTITUTIVE_HOUR0_HLAE_ABOVE_15K_THRESHOLD (52686 >= 15,000 molecules/cell at Hour 0; CD47 = 86254 molecules/cell)",
+        "hour0_hlae_and_cd47_protection_status": "CONSTITUTIVE_HOUR0_HLAE_ABOVE_15K_THRESHOLD (54540 >= 15,000 molecules/cell at Hour 0; CD47 = 86254 molecules/cell)",
         "ifng_24h_cxcl10_secretion_pg_ml": 0.0,
         "hour0_basal_serpinb9_cytosolic_uM": 0.09,
         "hour0_basal_pdl1_molecules_per_cell": 9100,
         "serpinb9_induction_half_time_hours": 6.0,
         "hour0_single_hit_gzmb_bolus_coverage_ratio_at_0p20uM_si_1p5": 0.3,
         "hour0_kinetic_race_status": "UNSTIMULATED_HOUR0_SERPINB9_BELOW_0P30UM_BOLUS_FLOOR_REQUIRES_GATE_0C_KINETIC_OR_L3_BFB_BASAL_FLOOR",
-        "ifng_24h_serpinb9_cytosolic_uM": 0.9,
-        "ifng_24h_pdl1_molecules_per_cell": 23633,
-        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 26855.42915910347,
+        "ifng_24h_serpinb9_cytosolic_uM": 0.93,
+        "ifng_24h_pdl1_molecules_per_cell": 24462,
+        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 27797.724307406133,
         "pdl1_downstream_2a_skip_factor_prior": 0.88,
         "surface_density_endpoint_evidence_class": "UNVALIDATED_PRIOR_REQUIRES_TIMEPOINT_AND_LINEAGE_MATCHED_FLOW_CYTOMETRY",
         "primary_nk_specific_lysis_pct_cd94_nkg2a_pos": 3.5,
@@ -11922,9 +11922,9 @@
         "ifna_dominant_early_flare_branch_predictions_astra6_r4": {
           "tyk2_allele_class": "TYK2_P1104A_HOMOZYGOUS_PRIME_EDIT",
           "ifng_24h_ctl_synapse_baseline": {
-            "hlae_molecules_per_cell": 52686,
-            "serpinb9_cytosolic_uM": 0.9,
-            "pdl1_molecules_per_cell": 23633,
+            "hlae_molecules_per_cell": 54540,
+            "serpinb9_cytosolic_uM": 0.93,
+            "pdl1_molecules_per_cell": 24462,
             "cxcl10_secretion_pg_ml": 0.0
           },
           "ifna_early_flare_isre_induction_multiplier_branches": {
@@ -11953,22 +11953,22 @@
           },
           "ifna_early_flare_serpinb9_uM_by_branch": {
             "beta_cell_ipsc_knockdown_branch_pmid_36289205": [
-              0.211,
-              0.373
+              0.216,
+              0.384
             ],
             "human_leukocyte_wt_like_high_dose_ifna_branch_pmid_30578352_42268925": [
-              0.738,
-              0.9
+              0.762,
+              0.93
             ]
           },
           "ifna_early_flare_pdl1_molecules_per_cell_by_branch": {
             "beta_cell_ipsc_knockdown_branch_pmid_36289205": [
-              11280,
-              14187
+              11404,
+              14477
             ],
             "human_leukocyte_wt_like_high_dose_ifna_branch_pmid_30578352_42268925": [
-              20726,
-              23633
+              21390,
+              24462
             ]
           }
         }
@@ -12022,23 +12022,23 @@
           "p90": 1.054
         },
         "hour0_basal_cd47_molecules_per_cell": 86254,
-        "hour0_basal_hlae_molecules_per_cell": 49914,
-        "hour0_resting_unstimulated_hlae_molecules_per_cell": 49914,
-        "ifng_24h_induced_hlae_molecules_per_cell": 49914,
+        "hour0_basal_hlae_molecules_per_cell": 51660,
+        "hour0_resting_unstimulated_hlae_molecules_per_cell": 51660,
+        "ifng_24h_induced_hlae_molecules_per_cell": 51660,
         "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 0,
         "hour0_resting_hlae_below_15k_nkg2a_threshold": false,
         "hour0_resting_hlae_meets_25k_release_gate": true,
         "ifng24h_hlae_meets_25k_release_gate": true,
-        "hour0_hlae_and_cd47_protection_status": "CONSTITUTIVE_HOUR0_HLAE_ABOVE_15K_THRESHOLD (49914 >= 15,000 molecules/cell at Hour 0; CD47 = 86254 molecules/cell)",
+        "hour0_hlae_and_cd47_protection_status": "CONSTITUTIVE_HOUR0_HLAE_ABOVE_15K_THRESHOLD (51660 >= 15,000 molecules/cell at Hour 0; CD47 = 86254 molecules/cell)",
         "ifng_24h_cxcl10_secretion_pg_ml": 0.0,
         "hour0_basal_serpinb9_cytosolic_uM": 0.09,
         "hour0_basal_pdl1_molecules_per_cell": 9100,
         "serpinb9_induction_half_time_hours": 6.0,
         "hour0_single_hit_gzmb_bolus_coverage_ratio_at_0p20uM_si_1p5": 0.3,
         "hour0_kinetic_race_status": "UNSTIMULATED_HOUR0_SERPINB9_BELOW_0P30UM_BOLUS_FLOOR_REQUIRES_GATE_0C_KINETIC_OR_L3_BFB_BASAL_FLOOR",
-        "ifng_24h_serpinb9_cytosolic_uM": 0.9,
-        "ifng_24h_pdl1_molecules_per_cell": 23633,
-        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 26855.42915910347,
+        "ifng_24h_serpinb9_cytosolic_uM": 0.93,
+        "ifng_24h_pdl1_molecules_per_cell": 24462,
+        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 27797.724307406133,
         "pdl1_downstream_2a_skip_factor_prior": 0.88,
         "surface_density_endpoint_evidence_class": "UNVALIDATED_PRIOR_REQUIRES_TIMEPOINT_AND_LINEAGE_MATCHED_FLOW_CYTOMETRY",
         "primary_nk_specific_lysis_pct_cd94_nkg2a_pos": 3.6,
@@ -12177,9 +12177,9 @@
         "ifna_dominant_early_flare_branch_predictions_astra6_r4": {
           "tyk2_allele_class": "TYK2_KO_BIALLELIC",
           "ifng_24h_ctl_synapse_baseline": {
-            "hlae_molecules_per_cell": 49914,
-            "serpinb9_cytosolic_uM": 0.9,
-            "pdl1_molecules_per_cell": 23633,
+            "hlae_molecules_per_cell": 51660,
+            "serpinb9_cytosolic_uM": 0.93,
+            "pdl1_molecules_per_cell": 24462,
             "cxcl10_secretion_pg_ml": 0.0
           },
           "ifna_early_flare_isre_induction_multiplier_branches": {
@@ -12196,14 +12196,14 @@
           },
           "ifna_early_flare_serpinb9_uM_by_branch": {
             "tyk2_ko_abrogated_typeI_ifn_branch_pmid_36289205": [
-              0.131,
-              0.211
+              0.132,
+              0.216
             ]
           },
           "ifna_early_flare_pdl1_molecules_per_cell_by_branch": {
             "tyk2_ko_abrogated_typeI_ifn_branch_pmid_36289205": [
-              9827,
-              11280
+              9868,
+              11404
             ]
           }
         }
@@ -12251,7 +12251,7 @@
         "hour0_resting_hlae_meets_25k_release_gate": false,
         "ifng24h_hlae_meets_25k_release_gate": false,
         "hour0_hlae_and_cd47_protection_status": "HLAE_ABSENT (0 molecules/cell; CD47 prior 311474 molecules/cell does not establish missing-self protection)",
-        "ifng_24h_cxcl10_secretion_pg_ml": 293.7,
+        "ifng_24h_cxcl10_secretion_pg_ml": 304.0,
         "hour0_basal_serpinb9_cytosolic_uM": 0.08,
         "hour0_basal_pdl1_molecules_per_cell": 8500,
         "serpinb9_induction_half_time_hours": null,
@@ -12318,7 +12318,7 @@
     ],
     "kinetics": {
       "source": "derived from the current typed profiles; no measured protection claim",
-      "arm1b_cd47_to_wt_fold": 5.037625993864647,
+      "arm1b_cd47_to_wt_fold": 5.179302573092093,
       "arm1b_cd47_to_wt_fold_status": "DEFINED_FROM_CURRENT_PRIORS",
       "cd47_ratio_denominator_genotype_id": "WT_UNEDITED_CONTROL",
       "tyk2_relative_yield_comparisons": {
@@ -12329,20 +12329,20 @@
       "profiles": [
         {
           "genotype_id": "SCENARIO_A_ARM_1B_UNIVERSAL_LEAN_4LOCUS",
-          "resting_hlae_molecules_per_cell": 11088,
-          "resting_hlae_fraction_of_wt": 0.616,
-          "ifng24h_hlae_molecules_per_cell": 70830,
-          "hour0_cd47_molecules_per_cell": 241398
+          "resting_hlae_molecules_per_cell": 11484,
+          "resting_hlae_fraction_of_wt": 0.638,
+          "ifng24h_hlae_molecules_per_cell": 73458,
+          "hour0_cd47_molecules_per_cell": 248187
         },
         {
           "genotype_id": "SCENARIO_A_ARM_1A_BICISTRONIC_P2A_COMPARATOR",
-          "resting_hlae_molecules_per_cell": 67932,
-          "resting_hlae_fraction_of_wt": 3.774,
-          "ifng24h_hlae_molecules_per_cell": 67932,
-          "hour0_cd47_molecules_per_cell": 212431
+          "resting_hlae_molecules_per_cell": 70326,
+          "resting_hlae_fraction_of_wt": 3.907,
+          "ifng24h_hlae_molecules_per_cell": 70326,
+          "hour0_cd47_molecules_per_cell": 218405
         }
       ],
-      "arm_selection_determinacy_note": "Under a strict resting-state (Hour-0 unstimulated) threshold of 15,000 or 25,000 molecules/cell, constitutive Arm 1A (67,932 molecules/cell, 3.774x WT; 24h IFN-g 67,932 molecules/cell) clears the gate at Hour 0 whereas inducible Arm 1B (11,088 molecules/cell, 0.616x WT) is below threshold until inflammatory/islet-niche IFN stimulation (70,830 molecules/cell at 24h IFN-g) or wet-lab promoter tuning.",
+      "arm_selection_determinacy_note": "Under a strict resting-state (Hour-0 unstimulated) threshold of 15,000 or 25,000 molecules/cell, constitutive Arm 1A (70,326 molecules/cell, 3.907x WT; 24h IFN-g 70,326 molecules/cell) clears the gate at Hour 0 whereas inducible Arm 1B (11,484 molecules/cell, 0.638x WT) is below threshold until inflammatory/islet-niche IFN stimulation (73,458 molecules/cell at 24h IFN-g) or wet-lab promoter tuning.",
       "protection_status": "PREREGISTERED_PENDING_RESTING_AND_IFNG_LICENSED_NK_ASSAYS"
     },
     "model_type": "Literature-Anchored Stage-Specific Prior Lookup with Independent Per-Stage Monte Carlo Uncertainty Bands (N=1,000 draws per stage/endpoint; not a fitted ODE/GRN dynamical model)"

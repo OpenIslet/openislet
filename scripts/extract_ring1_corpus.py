@@ -133,6 +133,9 @@ CURATED_LANDMARK_PMIDS = {
     "41764741",  # Amdare 2026 J Immunol (PMC13157716, OUP publisher standard / pending PMC release, abstract-only; islet-derived human T-cell line peptide recognition on HLA-C*03:04 motivating H3 mitigation testing)
     "41999746",  # Cheng 2026 Cell (doi:10.1016/j.cell.2026.03.038; publisher standard non-OA abstract-only; intact p53 safeguards human chemical reprogramming via BTG2 anti-EMT signaling)
     "41842939",  # Kazmi/Shirwan 2026 JCI Insight (PMC13232006, CC BY 4.0; IIP-0038/DEC-117: curated Tier_4 BALB/c->C57BL/6 intraportal mouse allograft survival for SA-TM + SA-CD47, THBD discovery indexing, Fig. 1 viability/GSIS nulls, and 53/82 d vs 52/108 d date-discrepancy flag)
+    "37043559",  # Hu/Schrepfer 2023 Sci Transl Med (IIP-0039/DEC-118: curated Abstract_Only Tier_2A primary human HIP pseudoislets removing spurious background hypoxia finding, fixing HIP acronym collision, indexing Test 2B autoimmune evasion, and re-filing anti-CD47 antibody clearance as Test 5 safety-switch context rather than Test 3 impairment)
+    "36593395",  # Gravina/Schrepfer 2023 Nat Biotechnol (IIP-0039/DEC-118 corpus-wide HIP acronym collision cleanup: hypoimmune HIP iECs relabeled from CHGA_WE14_Hybrid_Insulin_Peptide_HIP)
+    "39758817",  # Hu/Schrepfer 2025 Cell Stem Cell (IIP-0039/DEC-118 corpus-wide HIP acronym collision cleanup: hypoimmune HIP mouse relabeled from CHGA_WE14_Hybrid_Insulin_Peptide_HIP)
 }
 
 # Perturbation verbs/nouns required within a window of a gene symbol to classify it as a true perturbation
@@ -607,7 +610,8 @@ CANONICAL_NODE_PATTERNS: list[tuple[str, str, str]] = [
     ("G6PC2_IGRP_Glycolytic_Autoantigen", "Gene_or_Protein_Edit", r"\b(G6PC2|IGRP)\b"),
     ("GAD2_GAD65_GABA_Paracrine_Autoantigen", "Gene_or_Protein_Edit", r"\b(GAD2|GAD65|GADA|\bGABA\b)\b"),
     ("INS_Preproinsulin_Signal_Peptide_DRiP", "Surface_Ligand_or_Antigen_Presentation", r"\b(preproinsulin|insulin signal peptide|PPI15-24|INS-DRiP|insulin B9-23)\b"),
-    ("CHGA_WE14_Hybrid_Insulin_Peptide_HIP", "Surface_Ligand_or_Antigen_Presentation", r"\b(CHGA|chromogranin A|WE14|hybrid insulin peptide|\bHIP\b|TGM2)\b"),
+    ("Hypoimmune_HIP_B2M_CIITA_CD47_Edit", "Gene_or_Protein_Edit", r"\b(hypoimmune|HIP\s+(?:p-islet|pseudoislet|islet|iEC|iPSC|cell|mouse|mice|graft))\b"),
+    ("CHGA_WE14_Hybrid_Insulin_Peptide_HIP", "Surface_Ligand_or_Antigen_Presentation", r"\b(hybrid insulin peptide|WE14|proinsulin[-\s]chromogranin|chromogranin A)\b"),
     ("IAPP_Amyloid_Oligomer_Inflammasome", "Organelle_or_Metabolic_State", r"\b(IAPP|hIAPP|islet amyloid|amylin|pramlintide|NLRP3)\b"),
     ("CXADR_IFIH1_Enterovirus_CVB_Infection", "Immune_or_Abiotic_Stressor", r"\b(CXADR|CAR-SIV|Coxsackie|CVB3|CVB4|enterovirus|IFIH1|MDA5)\b"),
     ("CD55_CD59_THBD_Complement_IBMIR_Axis", "Surface_Ligand_or_Antigen_Presentation", r"\b(CD55|CD59|CD46|CD39|ENTPD1|THBD|thrombomodulin|IBMIR|complement|tissue factor)\b"),
@@ -625,6 +629,21 @@ CANONICAL_NODE_PATTERNS: list[tuple[str, str, str]] = [
     ("Primary_NK_or_Macrophage_Innate_Cytotoxicity", "Immune_or_Abiotic_Stressor", r"\b(NK cell|natural killer|missing-self|missing self|macrophage|phagocytos)\b"),
     ("BetaCell_Survival_and_Glycemic_Cure", "Cell_Survival_or_Death_Pathway", r"\b(normoglycemi|diabetes reversal|graft survival|beta-cell survival|cell viability|apoptosis|cell death|specific lysis)\b"),
 ]
+
+
+def resolve_paper_scoped_hip_label(paper_text: str) -> str | None:
+    """Paper-scoped HIP acronym guard (IIP-0039 / DEC-118): resolve bare HIP to
+    CHGA_WE14_Hybrid_Insulin_Peptide_HIP ONLY when the same paper explicitly expands
+    'hybrid insulin peptide' (never keyed on author/research group), and to
+    Hypoimmune_HIP_B2M_CIITA_CD47_Edit when the same paper expands 'hypoimmune'."""
+    tl = (paper_text or "").lower()
+    has_hybrid = "hybrid insulin peptide" in tl
+    has_hypo = "hypoimmune" in tl
+    if has_hybrid and not has_hypo:
+        return "CHGA_WE14_Hybrid_Insulin_Peptide_HIP"
+    if has_hypo and not has_hybrid:
+        return "Hypoimmune_HIP_B2M_CIITA_CD47_Edit"
+    return None
 
 
 def resolve_canonical_node(text: str, default_type: str = "Signaling_Kinase_or_TF") -> tuple[str | None, str | None]:

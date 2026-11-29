@@ -566,7 +566,7 @@ def test_context_evidence_graph_integrity_and_replay() -> None:
         mf = json.loads(manifest_path.read_text(encoding="utf-8"))
         mf_counts = mf["counts"]
         assert mf_counts["extracted_studies_total"] == 604
-        assert mf_counts["extracted_atomic_effects_total"] == 3174
+        assert mf_counts["extracted_atomic_effects_total"] == 3173
         assert mf_counts["ceg_studies_total"] == 1182
         assert mf_counts["ceg_empirical_primary_studies_total"] == 1156
         assert mf_counts["ceg_trial_registry_protocols_total"] == 11

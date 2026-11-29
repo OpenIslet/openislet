@@ -2070,7 +2070,7 @@ def test_06_ring1_604_studies_celltype_grounding_and_frozen_studies() -> None:
     assert sum(len(d.get("arms", [])) for d in docs.values()) == 714
     assert sum(1 for d in docs.values() for a in d.get("arms", []) if a.get("is_reference_control") is True) == 67
     assert sum(len(a.get("gate2_3_4_genetic_and_epitope_edits", [])) for d in docs.values() for a in d.get("arms", [])) == 261
-    assert sum(len(d.get("atomic_effects", [])) for d in docs.values()) == 3174
+    assert sum(len(d.get("atomic_effects", [])) for d in docs.values()) == 3173
 
     # Grounding & structured challenge/edit checks (Amdare non-islet T-cell line peptide assay,
     # Deuse 2-arm mouse autologous neoantigen in-vivo vs human in-vitro split, Uenaka non-Stage0_PSC + unredacted curator description,

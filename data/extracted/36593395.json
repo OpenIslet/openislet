@@ -234,7 +234,7 @@
     {
       "effect_id": "pmid36593395_eff2",
       "source_figure_or_table": "Fig. 3",
-      "focal_factor_X": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+      "focal_factor_X": "Hypoimmune_HIP_CD64_Overexpressing_iECs",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Surface_HLA_or_Transgene_Expression_Level | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Surface_HLA_or_Transgene_Expression_Level",
@@ -259,7 +259,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:36593395 field=verbatim_evidence_quote genes=CHGA pert=NONE quote_sha256=93d37f25ec91030cdd42d5bf97b8a4a9b3f2458b7085c016b29856812dd7416b]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:36593395 field=verbatim_evidence_quote genes=NONE pert=GOF_OE quote_sha256=93d37f25ec91030cdd42d5bf97b8a4a9b3f2458b7085c016b29856812dd7416b]",
       "focal_arm_id": "pmid36593395_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -278,7 +278,7 @@
       "quote_source_dossier_pmid": "36593395",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+        "intervention_label": "Hypoimmune_HIP_CD64_Overexpressing_iECs",
         "comparator_label": null,
         "endpoint_name": "Surface_HLA_or_Transgene_Expression_Level",
         "timepoint": null,
@@ -290,7 +290,7 @@
     {
       "effect_id": "pmid36593395_eff3",
       "source_figure_or_table": "Fig. 4",
-      "focal_factor_X": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+      "focal_factor_X": "Hypoimmune_HIP_CD64_Overexpressing_iECs",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Allo_T_Cell_or_DSA_Survival | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Allo_T_Cell_or_DSA_Survival",
@@ -315,7 +315,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:36593395 field=verbatim_evidence_quote genes=CHGA pert=NONE quote_sha256=707d4a994a3ad2b6fc52a32366de28ac33e857973c39bfd94f6988a9fada317d]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:36593395 field=verbatim_evidence_quote genes=NONE pert=GOF_OE quote_sha256=707d4a994a3ad2b6fc52a32366de28ac33e857973c39bfd94f6988a9fada317d]",
       "focal_arm_id": "pmid36593395_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -334,7 +334,7 @@
       "quote_source_dossier_pmid": "36593395",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+        "intervention_label": "Hypoimmune_HIP_CD64_Overexpressing_iECs",
         "comparator_label": null,
         "endpoint_name": "Allo_T_Cell_or_DSA_Survival",
         "timepoint": null,
@@ -628,9 +628,9 @@
     {
       "interaction_id": "pmid36593395_int1",
       "source_figure_or_table": "Results para 6",
-      "focal_factor_X": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+      "focal_factor_X": "Hypoimmune_HIP_CD64_Overexpressing_iECs",
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
-      "modifier_variable_Z": "Condition contrast (CHGA_WE14_Hybrid_Insulin_Peptide_HIP)",
+      "modifier_variable_Z": "Condition contrast (Hypoimmune_HIP_CD64_Overexpressing_iECs)",
       "modifier_class": "Z1_Developmental_Timing_or_Stage",
       "level_1_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:36593395 field=level_1_condition_and_effect quote_sha256=d1ba3fbabecbdd647a4b3f78da2b7a90d45dbb12e56d400281de283d3a6bb5be]",
       "level_2_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:36593395 field=level_2_condition_and_effect quote_sha256=232061c099c69baee679e7f0f7335b58dddb299db2c356abb97ce949dd5c6374]",
@@ -680,7 +680,7 @@
   ],
   "causal_mechanism_edges": [
     {
-      "upstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+      "upstream_node": "Hypoimmune_HIP_CD64_Overexpressing_iECs",
       "upstream_node_type": "Surface_Ligand_or_Antigen_Presentation",
       "causal_relation": "Activates_or_Upregulates",
       "downstream_node": "Primary_NK_or_Macrophage_Innate_Cytotoxicity",
@@ -688,7 +688,7 @@
       "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:36593395 field=evidence_source quote_sha256=57a43c3b95369a988ea9932a5b73ae2ed2f6356d26d332bb284fe972d1a50870]"
     },
     {
-      "upstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+      "upstream_node": "Hypoimmune_HIP_CD64_Overexpressing_iECs",
       "upstream_node_type": "Surface_Ligand_or_Antigen_Presentation",
       "causal_relation": "Activates_or_Upregulates",
       "downstream_node": "Alloreactive_CD8_CD4_TCell_or_DSA_Attack",
@@ -700,7 +700,7 @@
     "collateral_and_pleiotropic_findings": [],
     "residual_failure_and_escape_vectors": [
       {
-        "arm_or_intervention": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+        "arm_or_intervention": "Hypoimmune_HIP_CD64_Overexpressing_iECs",
         "residual_loss_or_limitation": "[REDACTED_NON_OA_EXCERPT: see PMID:36593395 field=omitted_text quote_sha256=ee2e5e0eeab3d76636d3d92e9e20a10c8fa9bd7fcb327e392e8d10a17e273e70]",
         "escape_mechanism_identified": "[REDACTED_NON_OA_EXCERPT: see PMID:36593395 field=omitted_text quote_sha256=3cf21600ffd1a5e552e1f077b706a1ab9ff48b2fe882dc0d022295ee504c2c5d]",
         "complementary_lever_needed": "Empirical head-to-head comparison required"

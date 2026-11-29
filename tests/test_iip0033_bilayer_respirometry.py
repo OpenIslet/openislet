@@ -155,7 +155,7 @@ def test_05_ring1_corpus_6_studies_and_citation_accuracy() -> None:
         for a in d.get("arms", [])
         if a.get("is_reference_control") is True
     ) == 67
-    assert sum(len(d.get("atomic_effects", [])) for d in docs.values()) == 3174
+    assert sum(len(d.get("atomic_effects", [])) for d in docs.values()) == 3173
 
     # Verify verified primary-source citations on Jin (Day 105 Fig. 6F / Day 182 Fig. 7) & Balboni (Methods 2.11)
     jin_text = json.dumps(docs["41536981"])

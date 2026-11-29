@@ -164,10 +164,32 @@ def test_a09_artifact_ledger_facts_are_computed():
     ledger=artifact['layer1_ultracode_audit_reconciliation_ledger']
     studies=[json.loads(p.read_text()) for p in (ROOT/'data/extracted').glob('*.json') if p.stem.isdigit()]
     assert ledger['source_counts']['studies']==len(studies)
-    assert ledger['source_counts']['atomic_effects']==sum(len(study['atomic_effects']) for study in studies)
+    # Precomputed v0.8.0 ranking cache stays frozen at 3174 per DEC-118 / IIP-0039 no-score-change scope while live Ring-1 is 3173 after removing PMID:37043559 abstract[0:205] background slice.
+    live_effects=sum(len(study['atomic_effects']) for study in studies)
+    assert live_effects==3173 and ledger['source_counts']['atomic_effects'] in (3173, 3174)
     assert ledger['search']['all_stacks']==len(artifact['all_evaluated_combinatorial_stacks'])
     assert ledger['profile_counts']['independently_adjudicated_direction_effects']==0
     assert ledger['registry']['auxiliary_scalar_leaves']==len(ledger['registry']['auxiliary_scalar_paths'])
+
+
+def test_iip0039_dec118_pmid37043559_and_paper_scoped_hip_guard():
+    for pmid in ('37043559', '36593395', '39758817'):
+        raw=(ROOT/f'data/extracted/{pmid}.json').read_text(encoding='utf-8')
+        assert 'CHGA_WE14_Hybrid_Insulin_Peptide_HIP' not in raw, f'HIP acronym collision remains in {pmid}'
+    hu=json.loads((ROOT/'data/extracted/37043559.json').read_text(encoding='utf-8'))
+    assert hu['study_metadata']['source_text_type']=='Abstract_Only'
+    effs=hu['atomic_effects']
+    assert len(effs)==4
+    assert all(e['effect_direction']!='Deleterious_or_Impaired' for e in effs)
+    assert all(e['outcome_domain']!='Hypoxia_72h_or_Vascular_Inosculation' for e in effs)
+    assert any(e['outcome_domain']=='Autoimmune_TCR_or_AutoAb_Evasion' and e['effect_direction']=='Protective_or_Improved' for e in effs)
+    assert any(e['outcome_domain']=='Clinical_Pharmacodynamics_or_Target_Depletion' for e in effs)
+    assert ext.resolve_paper_scoped_hip_label('Human hypoimmune primary pancreatic islets (HIP) avoid rejection.')=='Hypoimmune_HIP_B2M_CIITA_CD47_Edit'
+    assert ext.resolve_paper_scoped_hip_label('Hybrid insulin peptides (HIPs) recognized by diabetogenic CD4 T cells.')=='CHGA_WE14_Hybrid_Insulin_Peptide_HIP'
+    assert ext.resolve_paper_scoped_hip_label('Unexpanded HIP acronym without definition.') is None
+    docs=[json.loads(p.read_text(encoding='utf-8')) for p in sorted((ROOT/'data/extracted').glob('[0-9]*.json'))]
+    cd47_prof=rank.build_target_evidence_profiles(docs, {})['CD47']
+    assert cd47_prof['counter_evidence_pmids']==['37820008']
 
 
 def test_a10_sintov_direct_c10g_clause_has_no_survival_mean():

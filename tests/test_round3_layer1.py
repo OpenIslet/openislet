@@ -441,7 +441,7 @@ def test_iip_0030_curated_corpus_carrier_o2_hpsc_sources_and_atomic_split():
     r_eff2 = next(e for e in reichman['atomic_effects'] if e['effect_id'] == 'pmid40544428_eff2')
     assert r_eff2['outcome_domain'] != 'Differentiation_Yield_and_Lineage_Purity'
     assert r_eff2['contrast_metadata']['endpoint_name'] == 'Clinical_Safety_and_Mortality_Adverse_Events'
-    assert sum(len(d['atomic_effects']) for d in by_pmid.values()) == 3174
+    assert sum(len(d['atomic_effects']) for d in by_pmid.values()) == 3173
     # Box-2 Round-1 & v12 Ring-1 comparator/timepoint/stage/cohort repairs & clinical validator negative controls
     assert by_pmid['38993891']['atomic_effects'][0]['contrast_metadata']['timepoint'] is not None
     assert '<=' not in by_pmid['38993891']['atomic_effects'][0]['outcome_variable_Y']
