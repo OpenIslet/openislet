@@ -499,8 +499,9 @@ def test_master_discovery_reharvest_cannot_publish_full_abstract():
 
 def test_master_stratifier_preserves_two_primary_reports_as_empirical():
     from scripts import identify_and_stratify_corpus as strat
-    assert strat.PROJECT_SUMMARY_PMIDS=={'42430558'}
-    assert not {'41617975','41993274'} & strat.PROJECT_SUMMARY_PMIDS
+    assert strat.PROJECT_SUMMARY_PMIDS == set()
+    assert strat.CITATION_ONLY_NO_ABSTRACT_PMIDS == {'42430558'}
+    assert not {'41617975', '41993274'} & (strat.PROJECT_SUMMARY_PMIDS | strat.CITATION_ONLY_NO_ABSTRACT_PMIDS)
 
 
 def test_master_renderer_refreshes_all_current_count_formats_and_is_idempotent():

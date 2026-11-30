@@ -604,14 +604,6 @@
       "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:38743124 field=evidence_source quote_sha256=56e57fa1daa4bf72753b313708640a047072753d134684e3eb0fd9582d325aa3]"
     },
     {
-      "upstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
-      "upstream_node_type": "Lineage_Identity_or_Maturation_State",
-      "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "downstream_node_type": "Surface_Ligand_or_Antigen_Presentation",
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:38743124 field=evidence_source quote_sha256=617e459ccef8496c533a5b3e0cec07c3003db66f5175e74ee37f4fbd725ed39d]"
-    },
-    {
       "upstream_node": "Biphasic_GSIS_and_Calcium_Coupling",
       "upstream_node_type": "Secreted_Hormone_or_Chemokine_DAMP",
       "causal_relation": "Activates_or_Upregulates",
@@ -634,6 +626,14 @@
       "downstream_node": "Biphasic_GSIS_and_Calcium_Coupling",
       "downstream_node_type": "Secreted_Hormone_or_Chemokine_DAMP",
       "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:38743124 field=evidence_source quote_sha256=17234a1a53e0793be7687b57f5968a257095708b7f56cc5b4f7599af0132bc92]"
+    },
+    {
+      "upstream_node": "Biphasic_GSIS_and_Calcium_Coupling",
+      "upstream_node_type": "Secreted_Hormone_or_Chemokine_DAMP",
+      "causal_relation": "Activates_or_Upregulates",
+      "downstream_node": "Hypoxia_72h_Ischemia_and_O2_Scaffolds",
+      "downstream_node_type": "Biophysical_or_Vascular_Cue",
+      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:38743124 field=evidence_source quote_sha256=2dba027d9831aa61d282bb5b4efc28e86c05596de5a0df3584706fffb268f3ef]"
     }
   ],
   "cross_study_discovery_bridges": {

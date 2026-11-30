@@ -7019,8 +7019,8 @@
     "input_provenance": {
       "ring1_atomic_effects": {
         "path": "data/extracted/ring1_atomic_effects_v0.5.jsonl",
-        "sha256": "368f163dc11ce2ec29048cb2e211a6ee2b544613becc3433eebf2f8b3020ba37",
-        "bytes": 9093823,
+        "sha256": "77d5cb1bd3509dd22102a81a26e84e967b6ec49e45665ec2ff20b2343a983ff0",
+        "bytes": 9093699,
         "unique_effect_records": 3173
       },
       "raw_reference_object_sha256": "508f207e2a5c025d0e72963a82c91469f3305dfb4286afd678cfc7e9ad21d173",
@@ -33375,7 +33375,7 @@
     ]
   },
   "public_effects_provenance_rebinding": {
-    "canonical_original_effects_sha256": "892ad5d76bb9841ed7656e93f555684a3ccd3897b2fee1369a160305747e3465",
+    "canonical_original_effects_sha256": "e63858a01694c8424a7d753b7227e79bda8399647ed2588ba2fd933173c5b373",
     "status": "REPLAYED_PUBLIC_BYTES_NUMERICAL_AND_SEMANTIC_OUTPUTS_IDENTICAL",
     "qualification": "Source redaction changes byte identity; only input fingerprints are rebound. No new prediction or assay is claimed."
   }

@@ -4737,7 +4737,8 @@ def simulate_stage0_to_stage7_perturbation_plane(
     excluded_effect_ids: set = set()
     excluded_study_pmids: set = set()
     allowed_source_types = {"FullText_XML_or_PDF", "FullText_Plus_Supplement_or_GEO", "Abstract_Only",
-                            "Project_Summary", "Preprint_Superseded_By_Peer_Reviewed", "Review_or_Commentary"}
+                            "Citation_Only_No_Abstract_Indexed", "Project_Summary",
+                            "Preprint_Superseded_By_Peer_Reviewed", "Review_or_Commentary"}
     if not eff_file.exists():
         raise FileNotFoundError(f"Required Ring-1 atomic effects file does not exist: {eff_file}")
     effects_bytes = eff_file.read_bytes()
@@ -4777,7 +4778,7 @@ def simulate_stage0_to_stage7_perturbation_plane(
         source_type = eff.get("source_text_type")
         if source_type not in allowed_source_types:
             raise ValueError(f"Atomic effect requires a validated source_text_type: {rec_key}")
-        if source_type in {"Project_Summary", "Preprint_Superseded_By_Peer_Reviewed", "Review_or_Commentary"} or eff.get("superseded_by_pmid"):
+        if source_type in {"Citation_Only_No_Abstract_Indexed", "Project_Summary", "Preprint_Superseded_By_Peer_Reviewed", "Review_or_Commentary"} or eff.get("superseded_by_pmid"):
             excluded_effect_ids.add(rec_key)
             excluded_study_pmids.add(pmid_key)
             continue

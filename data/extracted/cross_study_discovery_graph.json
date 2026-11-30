@@ -73,7 +73,8 @@
       "exclusion_reason": "Superseded_By_Peer_Reviewed_PMID:42158573"
     }
   ],
-  "project_summary_records_excluded_from_graph": [
+  "project_summary_records_excluded_from_graph": [],
+  "citation_only_records_excluded_from_graph": [
     "42430558"
   ],
   "review_records_excluded_from_graph": [
@@ -85,14 +86,15 @@
   "total_arms_extracted": 714,
   "total_atomic_effects_extracted": 3173,
   "total_effect_modifier_interactions_extracted": 1282,
-  "total_causal_mechanism_edges_extracted": 1083,
+  "total_causal_mechanism_edges_extracted": 1075,
   "multi_hop_cross_study_causal_chains_count": 500,
   "corpus_epistemic_and_fidelity_diagnostics": {
     "active_deduplicated_studies_count": 589,
     "active_empirical_studies_count": 588,
     "non_superseded_studies_count": 590,
     "superseded_preprint_studies_excluded_count": 14,
-    "project_summary_studies_excluded_count": 1,
+    "project_summary_studies_excluded_count": 0,
+    "citation_only_studies_excluded_count": 1,
     "review_studies_in_corpus_count": 1,
     "review_studies_pmids": [
       "35482056"
@@ -120,7 +122,8 @@
     "ring1_corpus_count_reconciliation": {
       "validated_studies_total": 604,
       "superseded_preprints_excluded": 14,
-      "project_summaries_excluded": 1,
+      "project_summaries_excluded": 0,
+      "citation_only_records_excluded": 1,
       "non_superseded_studies_total": 590,
       "active_deduplicated_studies_total": 589,
       "review_records_flagged": 1,
@@ -130,11 +133,11 @@
     "active_deduplicated_arms_count": 699,
     "active_deduplicated_effects_count": 3071,
     "active_deduplicated_modifier_interactions_count": 1232,
-    "active_deduplicated_causal_edges_count": 1042,
+    "active_deduplicated_causal_edges_count": 1034,
     "non_superseded_arms_count": 700,
     "non_superseded_effects_count": 3072,
     "non_superseded_modifier_interactions_count": 1232,
-    "non_superseded_causal_edges_count": 1043,
+    "non_superseded_causal_edges_count": 1035,
     "studies_by_biological_fidelity_tier": {
       "Tier_1_Human_InVivo": 22,
       "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse": 35,
@@ -1319,12 +1322,7 @@
         {
           "study": "PMID:35966081 (Callebaut A 2022)",
           "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=statement quote_sha256=1cbaa13d2f649e37d3b57747d3ad3c7f752d5525cd685808dc69ceb646493f34]"
-        },
-        {
-          "study": "PMID:35966081 (Callebaut A 2022)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=statement quote_sha256=153503f308e77c17e5b26f96072925086113b85a16d759b72b5b417168d012bf]"
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=statement quote_sha256=32470583a852e51f3652e4f6882de1ebfd37fba47eef3d936112aa8752db13f2]"
         },
         {
           "study": "PMID:36030035 (Contreras CJ 2022)",
@@ -2339,19 +2337,9 @@
           "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:31960055 field=statement quote_sha256=59c6e0f282111eff21ad01c1e7f256ec8355a83d8e40ff3294d525147d635632]"
         },
         {
-          "study": "PMID:32094658 (Hogrebe NJ 2020)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:32094658 field=statement quote_sha256=ad4ff47d53d32ae0c60d78ae8b12a4a215d98b60a17f8d94ff2e1ff97f8b0a32]"
-        },
-        {
           "study": "PMID:32488111 (Russell R 2020)",
           "role": "causal_edge",
           "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:32488111 field=statement quote_sha256=77668ad58342a64b1d5df8b49069795daf247a958c7e2e8730ab90e066e2e57e]"
-        },
-        {
-          "study": "PMID:32488111 (Russell R 2020)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:32488111 field=statement quote_sha256=6746d0f624a843e0f8cee98249afbbdc714a338d9f61ed6199a997984f20ce77]"
         },
         {
           "study": "PMID:32719542 (Cai EP 2020)",
@@ -2469,11 +2457,6 @@
           "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:38743124 field=statement quote_sha256=fc5f1eb6ec31576bbcf41d3feb0d6d4bfc60c0bd11fa2821650541bc17d995ef]"
         },
         {
-          "study": "PMID:38743124 (Ibrahim H 2024)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:38743124 field=statement quote_sha256=46765ccb4a7b1f6b365e35a456b3da99487441f1377f0f6175def0234d7a099e]"
-        },
-        {
           "study": "PMID:39080045 (Aldous N 2024)",
           "role": "residual_bottleneck",
           "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:39080045 field=statement quote_sha256=e65ffc217f40cd4d35e96dc5d267eb7b88332d50223d43dbe44241633ea65f58]"
@@ -2566,7 +2549,7 @@
         {
           "study": "PMID:41509490 (Liu D 2025)",
           "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41509490 field=statement quote_sha256=c1cda6295124256fc3cdb17c673c46b9bae58106d511a4c190b99dd520d178dd]"
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41509490 field=statement quote_sha256=7d3cd69af78e5f98d1483480c22dbf16c5372bd0fd02d969c9a52ec90cccd4a8]"
         },
         {
           "study": "PMID:41539561 (Hu R 2026)",
@@ -3659,11 +3642,6 @@
           "study": "PMID:34407395 (Parent AV 2021)",
           "role": "causal_edge",
           "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:34407395 field=statement quote_sha256=44cbba1fcc80a9f1129df66ee0063b01457c34e4859bbebc52507595fb924819]"
-        },
-        {
-          "study": "PMID:35966081 (Callebaut A 2022)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=statement quote_sha256=7b20ee48631d1906128bb69c525a684604e525fed0bf99916b1877ee7d166ae1]"
         },
         {
           "study": "PMID:36030035 (Contreras CJ 2022)",
@@ -7768,6 +7746,11 @@
           "study": "PMID:41509490 (Liu D 2025)",
           "role": "causal_edge",
           "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41509490 field=statement quote_sha256=74dc4735acc5901a5ba54deaba987cb03cca01b0d7d02cdba2f11312ea3fb967]"
+        },
+        {
+          "study": "PMID:41509490 (Liu D 2025)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41509490 field=statement quote_sha256=7d3cd69af78e5f98d1483480c22dbf16c5372bd0fd02d969c9a52ec90cccd4a8]"
         },
         {
           "study": "PMID:41509490 (Liu D 2025)",
@@ -35111,10 +35094,10 @@
         "study": "PMID:39080045 (Aldous N 2024)",
         "focal_factor_X": "CHGA (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
         "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
-        "modifier_variable_Z": "Regime dependency on CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+        "modifier_variable_Z": "Regime dependency on Experimental_Context",
         "modification_type": "Quantitative_Attenuation",
         "level_1": "[REDACTED_NON_OA_EXCERPT: see PMID:39080045 field=omitted_text quote_sha256=ca0f2d0d30de689abe9b0e6bd9721521be0594114ab0787f4d7cedd289dabf4f]",
-        "level_2": "[REDACTED_NON_OA_EXCERPT: see PMID:39080045 field=omitted_text quote_sha256=389beaac38087cd7348b4a0a8f7f15ee503b66986feed96bc158f347bdbfebb8]",
+        "level_2": "[REDACTED_NON_OA_EXCERPT: see PMID:39080045 field=omitted_text quote_sha256=5e106d47d97d7e89f201e1622aa0b7019a5769102a2679c722a1f9c3855b5ba9]",
         "mechanistic_explanation": "[REDACTED_NON_OA_EXCERPT: see PMID:39080045 field=mechanistic_explanation quote_sha256=e6aec28b24885dcf6de2a94c7e7909893396ab137368aaea0200f1e3f32d14f5]"
       },
       {
@@ -37911,9 +37894,9 @@
       },
       {
         "study": "PMID:35414140 (Chmielowiec J 2022)",
-        "focal_factor_X": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+        "focal_factor_X": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
         "outcome_Y": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
-        "modifier_variable_Z": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP vs. Condition_2",
+        "modifier_variable_Z": "MAFA_NKX6_1_PDX1_BetaCell_Identity vs. Condition_2",
         "modification_type": "Quantitative_Attenuation",
         "level_1": "[REDACTED_NON_OA_EXCERPT: see PMID:35414140 field=omitted_text quote_sha256=4650a19afc676d7d2d662ebdb3913807b6f251856ad6f10491687ffa88c4d0fd]",
         "level_2": "[REDACTED_NON_OA_EXCERPT: see PMID:35414140 field=omitted_text quote_sha256=e767e4192265a55e639284f3429436015c1e0f06119dc6241240941b510a1761]",
@@ -39675,7 +39658,7 @@
         "study": "PMID:36600289 (Sakuma K 2023)",
         "focal_factor_X": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
         "outcome_Y": "Metabolic_and_Biphasic_GSIS_Maturation",
-        "modifier_variable_Z": "MAFA_NKX6_1_PDX1_BetaCell_Identity vs. CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+        "modifier_variable_Z": "MAFA_NKX6_1_PDX1_BetaCell_Identity vs. Condition_2",
         "modification_type": "Quantitative_Attenuation",
         "level_1": "[REDACTED_NON_OA_EXCERPT: see PMID:36600289 field=omitted_text quote_sha256=ee12ef935e150aa19e003d022da6c4dea8041c0d9cc256f910ba6501b44a332d]",
         "level_2": "[REDACTED_NON_OA_EXCERPT: see PMID:36600289 field=omitted_text quote_sha256=0918f90164a29bac029fdea09a627484b49d71ec43227e82e2f5367d168f4989]",
@@ -40055,7 +40038,7 @@
         "study": "PMID:40263183 (Memon B 2025)",
         "focal_factor_X": "CHGA (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
         "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
-        "modifier_variable_Z": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP vs. Condition_2",
+        "modifier_variable_Z": "MAFA_NKX6_1_PDX1_BetaCell_Identity vs. Condition_2",
         "modification_type": "Quantitative_Attenuation",
         "level_1": "[REDACTED_NON_OA_EXCERPT: see PMID:40263183 field=omitted_text quote_sha256=c02017104bb5556bf899433dcb3153e24fb2f67df8bc66bceacb5a8abeb7a679]",
         "level_2": "[REDACTED_NON_OA_EXCERPT: see PMID:40263183 field=omitted_text quote_sha256=5f2b51f805b4b23222a1a314376ad6c9ab86b6658017b4e22651a158089bb9d9]",
@@ -40135,7 +40118,7 @@
         "study": "PMID:41040286 (Schaaf C 2025)",
         "focal_factor_X": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
         "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
-        "modifier_variable_Z": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP vs. Contrast_Condition",
+        "modifier_variable_Z": "Prior_Condition vs. Contrast_Condition",
         "modification_type": "Quantitative_Attenuation",
         "level_1": "[REDACTED_NON_OA_EXCERPT: see PMID:41040286 field=omitted_text quote_sha256=d1e0996ab0cdcf340d80bc3b9e79c97333d72806105cc02b9da6201a3a642c16]",
         "level_2": "[REDACTED_NON_OA_EXCERPT: see PMID:41040286 field=omitted_text quote_sha256=915f9cc86c205f1eabf43f7ce556fe21f5ca90e6aa5444969523cd46b40af08e]",
@@ -41037,7 +41020,7 @@
         "study": "PMID:35966081 (Callebaut A 2022)",
         "focal_factor_X": "TGM2 (SmallMolecule_Pharmacological_Modulator — Gate2_Autoantigen_or_Neoantigen_Stealth)",
         "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
-        "modifier_variable_Z": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP vs. Condition_2",
+        "modifier_variable_Z": "MAFA_NKX6_1_PDX1_BetaCell_Identity vs. Condition_2",
         "modification_type": "Quantitative_Attenuation",
         "level_1": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=omitted_text quote_sha256=727bfa83b93aaf727544ffc75c6cfb13577c3dbe058fee26a11bd939ac429a72]",
         "level_2": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=omitted_text quote_sha256=01a71a83be5ca64de4ea1d0df3e0b93750dce550f793907099b2152be56bb3fd]",
@@ -41047,7 +41030,7 @@
         "study": "PMID:35966081 (Callebaut A 2022)",
         "focal_factor_X": "TGM2 (SmallMolecule_Pharmacological_Modulator — Gate2_Autoantigen_or_Neoantigen_Stealth)",
         "outcome_Y": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
-        "modifier_variable_Z": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP vs. Condition_2",
+        "modifier_variable_Z": "BetaCell_Survival_and_Glycemic_Cure vs. Condition_2",
         "modification_type": "Quantitative_Attenuation",
         "level_1": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=omitted_text quote_sha256=15a96656f290e840aacc606157425b833836b5ab020461923cc5920dcdf55c26]",
         "level_2": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=omitted_text quote_sha256=6b40019e3cb3825f0da00c96abfebcf86c6ef81b9c06507a7aaa3d4b0146aab2]",
@@ -48404,7 +48387,7 @@
     },
     {
       "study": "PMID:42284401 (Freitas BFA 2026)",
-      "arm_or_intervention": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+      "arm_or_intervention": "Hypoxia_72h_Ischemia_and_O2_Scaffolds",
       "residual_loss_or_limitation": "[REDACTED_NON_OA_EXCERPT: see PMID:42284401 field=omitted_text quote_sha256=76ce496ab62ee133cd0ae0b3a16158441e7c35a935251492ddee16559afc334a]",
       "escape_mechanism_identified": "[REDACTED_NON_OA_EXCERPT: see PMID:42284401 field=omitted_text quote_sha256=41cbc1130cc3f131b38cb2557f51624161e66ed4b303f1e23e45ef02d4ed8eb8]",
       "complementary_lever_needed": "Empirical head-to-head comparison required"
@@ -54433,81 +54416,6 @@
       "study": "PMID:29472102 (Diedisheim M 2018)",
       "study_context": {
         "cell_source_class": "EndoC_betaH1_or_H2_H3",
-        "target_cell_species": "[REDACTED_NON_OA_EXCERPT: see PMID:29472102 field=omitted_text quote_sha256=9ffa865f2bc6e850157bb454ef3e00fa789e3f8cc631552941a99ba3fcddde51]",
-        "host_recipient_species": "InVitro_or_Same_As_Target",
-        "immune_effector_species": "Unspecified_or_Abiotic",
-        "reagent_species": "Unspecified",
-        "canonical_differentiation_stage_evaluated": "Stage5_EndocrineProgenitor_NEUROG3",
-        "study_arm_cell_source_classes": [
-          "EndoC_betaH1_or_H2_H3"
-        ],
-        "study_arm_differentiation_stages": [
-          "Stage5_EndocrineProgenitor_NEUROG3"
-        ],
-        "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse",
-        "epistemic_class": "Sentence_Heuristic_Candidate_Association"
-      },
-      "upstream_node": "Biphasic_GSIS_and_Calcium_Coupling",
-      "upstream_concepts": [],
-      "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "downstream_concepts": [],
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:29472102 field=evidence_source quote_sha256=ed1978fed70ed44a7142f4368e05a5937fc43dac1387161f213db3b588ac90da]"
-    },
-    {
-      "study": "PMID:29472102 (Diedisheim M 2018)",
-      "study_context": {
-        "cell_source_class": "EndoC_betaH1_or_H2_H3",
-        "target_cell_species": "[REDACTED_NON_OA_EXCERPT: see PMID:29472102 field=omitted_text quote_sha256=9ffa865f2bc6e850157bb454ef3e00fa789e3f8cc631552941a99ba3fcddde51]",
-        "host_recipient_species": "InVitro_or_Same_As_Target",
-        "immune_effector_species": "Unspecified_or_Abiotic",
-        "reagent_species": "Unspecified",
-        "canonical_differentiation_stage_evaluated": "Stage5_EndocrineProgenitor_NEUROG3",
-        "study_arm_cell_source_classes": [
-          "EndoC_betaH1_or_H2_H3"
-        ],
-        "study_arm_differentiation_stages": [
-          "Stage5_EndocrineProgenitor_NEUROG3"
-        ],
-        "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse",
-        "epistemic_class": "Sentence_Heuristic_Candidate_Association"
-      },
-      "upstream_node": "Biphasic_GSIS_and_Calcium_Coupling",
-      "upstream_concepts": [],
-      "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "downstream_concepts": [],
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:29472102 field=evidence_source quote_sha256=22259ac47cda03f5458119bcbc47854a571fba94dcb413c1e14750013c3a29e1]"
-    },
-    {
-      "study": "PMID:29472102 (Diedisheim M 2018)",
-      "study_context": {
-        "cell_source_class": "EndoC_betaH1_or_H2_H3",
-        "target_cell_species": "[REDACTED_NON_OA_EXCERPT: see PMID:29472102 field=omitted_text quote_sha256=9ffa865f2bc6e850157bb454ef3e00fa789e3f8cc631552941a99ba3fcddde51]",
-        "host_recipient_species": "InVitro_or_Same_As_Target",
-        "immune_effector_species": "Unspecified_or_Abiotic",
-        "reagent_species": "Unspecified",
-        "canonical_differentiation_stage_evaluated": "Stage5_EndocrineProgenitor_NEUROG3",
-        "study_arm_cell_source_classes": [
-          "EndoC_betaH1_or_H2_H3"
-        ],
-        "study_arm_differentiation_stages": [
-          "Stage5_EndocrineProgenitor_NEUROG3"
-        ],
-        "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse",
-        "epistemic_class": "Sentence_Heuristic_Candidate_Association"
-      },
-      "upstream_node": "Biphasic_GSIS_and_Calcium_Coupling",
-      "upstream_concepts": [],
-      "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "downstream_concepts": [],
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:29472102 field=evidence_source quote_sha256=27831193e666ec7874ec47a91a88ef5ab9a10a98c470986747605949b07fd347]"
-    },
-    {
-      "study": "PMID:29472102 (Diedisheim M 2018)",
-      "study_context": {
-        "cell_source_class": "EndoC_betaH1_or_H2_H3",
         "target_cell_species": "Unspecified",
         "host_recipient_species": "InVitro_or_Same_As_Target",
         "immune_effector_species": "Unspecified_or_Abiotic",
@@ -55543,7 +55451,7 @@
       "upstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "upstream_concepts": [],
       "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+      "downstream_node": "Biphasic_GSIS_and_Calcium_Coupling",
       "downstream_concepts": [],
       "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:30532033 field=evidence_source quote_sha256=167fdb8423ee5e81b70fa48404a3a04250bae4b15d5cac832a9948ba6ac4f9c0]"
     },
@@ -57043,38 +56951,9 @@
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
       "upstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
-      "upstream_concepts": [
-        "MAFA_NKX6_1_PDX1_BetaCell_Identity"
-      ],
-      "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "downstream_concepts": [
-        "MAFA_NKX6_1_PDX1_BetaCell_Identity"
-      ],
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:32094658 field=evidence_source quote_sha256=70f316eeb0a8db1aa5767523cf5909f98528e2d0decf9a779ac801c33a737b72]"
-    },
-    {
-      "study": "PMID:32094658 (Hogrebe NJ 2020)",
-      "study_context": {
-        "cell_source_class": "hESC",
-        "target_cell_species": "Human",
-        "host_recipient_species": "InVitro_or_Same_As_Target",
-        "immune_effector_species": "Unspecified_or_Abiotic",
-        "reagent_species": "Unspecified",
-        "canonical_differentiation_stage_evaluated": "Stage6_Immature_SC_Islet",
-        "study_arm_cell_source_classes": [
-          "hESC"
-        ],
-        "study_arm_differentiation_stages": [
-          "Stage6_Immature_SC_Islet"
-        ],
-        "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse",
-        "epistemic_class": "Sentence_Heuristic_Candidate_Association"
-      },
-      "upstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "upstream_concepts": [],
       "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+      "downstream_node": "Biphasic_GSIS_and_Calcium_Coupling",
       "downstream_concepts": [],
       "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:32094658 field=evidence_source quote_sha256=8ba57dfe0d2760b6f5a9b5486e7f6b88f9fcfed8d287045158d6579b5c7bbd5f]"
     },
@@ -57753,33 +57632,6 @@
         "Alpha_GCG_Delta_SST_Paracrine_CounterRegulation"
       ],
       "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:32488111 field=evidence_source quote_sha256=08a63272dc79d0b23de5d795cd5874e5574884c61a4d6aab47ae03e84d58a07e]"
-    },
-    {
-      "study": "PMID:32488111 (Russell R 2020)",
-      "study_context": {
-        "cell_source_class": "hESC",
-        "target_cell_species": "[REDACTED_NON_OA_EXCERPT: see PMID:32488111 field=omitted_text quote_sha256=9ffa865f2bc6e850157bb454ef3e00fa789e3f8cc631552941a99ba3fcddde51]",
-        "host_recipient_species": "InVitro_or_Same_As_Target",
-        "immune_effector_species": "Unspecified_or_Abiotic",
-        "reagent_species": "Unspecified",
-        "canonical_differentiation_stage_evaluated": "Stage5_EndocrineProgenitor_NEUROG3",
-        "study_arm_cell_source_classes": [
-          "hESC"
-        ],
-        "study_arm_differentiation_stages": [
-          "Stage5_EndocrineProgenitor_NEUROG3"
-        ],
-        "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse",
-        "epistemic_class": "Sentence_Heuristic_Candidate_Association"
-      },
-      "upstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "upstream_concepts": [],
-      "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
-      "downstream_concepts": [
-        "MAFA_NKX6_1_PDX1_BetaCell_Identity"
-      ],
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:32488111 field=evidence_source quote_sha256=59437b59c70233b5be97b543f4558dac7ef82cd58f229bfa5349f19d2fcfa6a1]"
     },
     {
       "study": "PMID:32719542 (Cai EP 2020)",
@@ -60843,7 +60695,7 @@
         "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
-      "upstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+      "upstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "upstream_concepts": [],
       "causal_relation": "Activates_or_Upregulates",
       "downstream_node": "ER_Stress_UPR_IRE1_PERK_CHOP_TXNIP",
@@ -60870,39 +60722,12 @@
         "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
-      "upstream_node": "BetaCell_Survival_and_Glycemic_Cure",
-      "upstream_concepts": [
-        "BetaCell_Survival_and_Glycemic_Cure"
-      ],
-      "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "downstream_concepts": [],
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=evidence_source quote_sha256=f6b45b0764bc9b360c8f547e0977ecf88a3aed3efb68aae44f8cbcfcae1aa54c]"
-    },
-    {
-      "study": "PMID:35966081 (Callebaut A 2022)",
-      "study_context": {
-        "cell_source_class": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1",
-        "target_cell_species": "Unspecified",
-        "host_recipient_species": "InVitro_or_Same_As_Target",
-        "immune_effector_species": "Unspecified_or_Abiotic",
-        "reagent_species": "Unspecified",
-        "canonical_differentiation_stage_evaluated": "Primary_Mature_Islet",
-        "study_arm_cell_source_classes": [
-          "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1"
-        ],
-        "study_arm_differentiation_stages": [
-          "Primary_Mature_Islet"
-        ],
-        "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only",
-        "epistemic_class": "Sentence_Heuristic_Candidate_Association"
-      },
-      "upstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+      "upstream_node": "Alloreactive_CD8_CD4_TCell_or_DSA_Attack",
       "upstream_concepts": [],
       "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "ER_Stress_UPR_IRE1_PERK_CHOP_TXNIP",
+      "downstream_node": "Biphasic_GSIS_and_Calcium_Coupling",
       "downstream_concepts": [],
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=evidence_source quote_sha256=a87e781022567164767d2c2cbf654c9864ee19ed4161b9893a7e2adc464549b6]"
+      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=evidence_source quote_sha256=5c329e71f311e4217432e6559c93395487a302a436311c25b72469d4db103f4a]"
     },
     {
       "study": "PMID:35966081 (Callebaut A 2022)",
@@ -60922,39 +60747,12 @@
         "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
-      "upstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "upstream_concepts": [],
-      "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "IFNg_IFNa_IL1b_TNFa_Cytokine_Challenge",
-      "downstream_concepts": [
-        "IFNg_IFNa_IL1b_TNFa_Cytokine_Challenge"
-      ],
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=evidence_source quote_sha256=0d53f330a69c996e350757bd8c939fe0f693a940d44356680b478a3e76897fbe]"
-    },
-    {
-      "study": "PMID:35966081 (Callebaut A 2022)",
-      "study_context": {
-        "cell_source_class": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1",
-        "target_cell_species": "Unspecified",
-        "host_recipient_species": "InVitro_or_Same_As_Target",
-        "immune_effector_species": "Unspecified_or_Abiotic",
-        "reagent_species": "Unspecified",
-        "canonical_differentiation_stage_evaluated": "Primary_Mature_Islet",
-        "study_arm_cell_source_classes": [
-          "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1"
-        ],
-        "study_arm_differentiation_stages": [
-          "Primary_Mature_Islet"
-        ],
-        "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only",
-        "epistemic_class": "Sentence_Heuristic_Candidate_Association"
-      },
-      "upstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+      "upstream_node": "Alloreactive_CD8_CD4_TCell_or_DSA_Attack",
       "upstream_concepts": [],
       "causal_relation": "Activates_or_Upregulates",
       "downstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "downstream_concepts": [],
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=evidence_source quote_sha256=5ac496795f56c0e3ce4a35f9e63b00401c75f417494d569205d73ecd500d7071]"
+      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=evidence_source quote_sha256=b29e643c3c62f00693a53b68c9e328af4810f11a1fd4c1f78224062ce9ae6c3e]"
     },
     {
       "study": "PMID:36030035 (Contreras CJ 2022)",
@@ -65881,33 +65679,6 @@
         "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
-      "upstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
-      "upstream_concepts": [
-        "MAFA_NKX6_1_PDX1_BetaCell_Identity"
-      ],
-      "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "downstream_concepts": [],
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:38743124 field=evidence_source quote_sha256=617e459ccef8496c533a5b3e0cec07c3003db66f5175e74ee37f4fbd725ed39d]"
-    },
-    {
-      "study": "PMID:38743124 (Ibrahim H 2024)",
-      "study_context": {
-        "cell_source_class": "hESC",
-        "target_cell_species": "Human",
-        "host_recipient_species": "InVitro_or_Same_As_Target",
-        "immune_effector_species": "Unspecified_or_Abiotic",
-        "reagent_species": "Unspecified",
-        "canonical_differentiation_stage_evaluated": "Stage7_MetabolicallyMature_SC_Islet",
-        "study_arm_cell_source_classes": [
-          "hESC"
-        ],
-        "study_arm_differentiation_stages": [
-          "Stage7_MetabolicallyMature_SC_Islet"
-        ],
-        "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse",
-        "epistemic_class": "Sentence_Heuristic_Candidate_Association"
-      },
       "upstream_node": "Biphasic_GSIS_and_Calcium_Coupling",
       "upstream_concepts": [],
       "causal_relation": "Activates_or_Upregulates",
@@ -65966,6 +65737,31 @@
       "downstream_node": "Biphasic_GSIS_and_Calcium_Coupling",
       "downstream_concepts": [],
       "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:38743124 field=evidence_source quote_sha256=17234a1a53e0793be7687b57f5968a257095708b7f56cc5b4f7599af0132bc92]"
+    },
+    {
+      "study": "PMID:38743124 (Ibrahim H 2024)",
+      "study_context": {
+        "cell_source_class": "hESC",
+        "target_cell_species": "Human",
+        "host_recipient_species": "Rodent_or_Murine",
+        "immune_effector_species": "Unspecified_or_Abiotic",
+        "reagent_species": "Unspecified",
+        "canonical_differentiation_stage_evaluated": "Stage7_MetabolicallyMature_SC_Islet",
+        "study_arm_cell_source_classes": [
+          "hESC"
+        ],
+        "study_arm_differentiation_stages": [
+          "Stage7_MetabolicallyMature_SC_Islet"
+        ],
+        "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse",
+        "epistemic_class": "Sentence_Heuristic_Candidate_Association"
+      },
+      "upstream_node": "Biphasic_GSIS_and_Calcium_Coupling",
+      "upstream_concepts": [],
+      "causal_relation": "Activates_or_Upregulates",
+      "downstream_node": "Hypoxia_72h_Ischemia_and_O2_Scaffolds",
+      "downstream_concepts": [],
+      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:38743124 field=evidence_source quote_sha256=2dba027d9831aa61d282bb5b4efc28e86c05596de5a0df3584706fffb268f3ef]"
     },
     {
       "study": "PMID:38754432 (Srivastava N 2024)",
@@ -70685,31 +70481,6 @@
         "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
-      "upstream_node": "Biphasic_GSIS_and_Calcium_Coupling",
-      "upstream_concepts": [],
-      "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "downstream_concepts": [],
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:40898610 field=evidence_source quote_sha256=de93bb27c4153f0cec5b9bd78cddc4184ab06b1ad334c25dbc1eb727a43ed57e]"
-    },
-    {
-      "study": "PMID:40898610 (Singh T 2025)",
-      "study_context": {
-        "cell_source_class": "iPSC_healthy_donor",
-        "target_cell_species": "Human",
-        "host_recipient_species": "InVitro_or_Same_As_Target",
-        "immune_effector_species": "Unspecified_or_Abiotic",
-        "reagent_species": "Unspecified",
-        "canonical_differentiation_stage_evaluated": "Primary_Mature_Islet",
-        "study_arm_cell_source_classes": [
-          "iPSC_healthy_donor"
-        ],
-        "study_arm_differentiation_stages": [
-          "Primary_Mature_Islet"
-        ],
-        "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse",
-        "epistemic_class": "Sentence_Heuristic_Candidate_Association"
-      },
       "upstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "upstream_concepts": [],
       "causal_relation": "Activates_or_Upregulates",
@@ -72768,14 +72539,16 @@
         "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
-      "upstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "upstream_concepts": [],
-      "causal_relation": "Inhibits_or_Downregulates",
-      "downstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
-      "downstream_concepts": [
+      "upstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
+      "upstream_concepts": [
         "MAFA_NKX6_1_PDX1_BetaCell_Identity"
       ],
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:41509490 field=evidence_source quote_sha256=0a28b8e510b555c2ac257c4807690f14a9e718ee066f1daaf430e8ad1ff18a43]"
+      "causal_relation": "Inhibits_or_Downregulates",
+      "downstream_node": "OffTarget_SLC18A1_Enterochromaffin_Depletion",
+      "downstream_concepts": [
+        "OffTarget_SLC18A1_Enterochromaffin_Depletion"
+      ],
+      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:41509490 field=evidence_source quote_sha256=f1b4d9f99b88bb0608f05b182860274a9051d49dd840da45938bd2d1ce002c19]"
     },
     {
       "study": "PMID:41539561 (Hu R 2026)",

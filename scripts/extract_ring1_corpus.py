@@ -3002,12 +3002,19 @@ def _get_effective_fulltext_sections(pmid: str, dossier: dict[str, Any]) -> dict
     return ft
 
 
-def _resolve_dossier_character_span(quote: str, dossier: dict[str, Any], src_label: str = "") -> str:
+def _resolve_dossier_character_span(quote: str | None, dossier: dict[str, Any], src_label: str = "") -> str | None:
     """
     Resolves a verbatim quote to an exact 0-based character slice inside a single dossier field:
       <field_path>[start:end]|norm=(exact|whitespace_normalized)
+    Returns None when quote is None/empty (citation-only records without indexed abstract)
+    and raises ValueError instead of fabricating abstract[0:len(q)] when a non-empty quote
+    cannot be resolved against the stored dossier text.
     """
-    q = (quote or "").strip()
+    if quote is None:
+        return None
+    q = quote.strip()
+    if not q:
+        return None
     pmid = str(dossier.get("pmid") or "")
     ft = _get_effective_fulltext_sections(pmid, dossier)
     all_sections: list[tuple[str, str]] = [
@@ -3034,19 +3041,18 @@ def _resolve_dossier_character_span(quote: str, dossier: dict[str, Any], src_lab
         preferred = [s for s in all_sections if "figure_legends" in s[0]]
 
     ordered = preferred + [s for s in all_sections if s not in preferred]
-    if q:
+    for path, text in ordered:
+        idx = text.find(q)
+        if idx != -1:
+            return f"{path}[{idx}:{idx + len(q)}]|norm=exact"
+    tokens = [re.escape(tok) for tok in re.split(r"\s+", q) if tok]
+    if tokens:
+        pat = re.compile(r"\s+".join(tokens))
         for path, text in ordered:
-            idx = text.find(q)
-            if idx != -1:
-                return f"{path}[{idx}:{idx + len(q)}]|norm=exact"
-        tokens = [re.escape(tok) for tok in re.split(r"\s+", q) if tok]
-        if tokens:
-            pat = re.compile(r"\s+".join(tokens))
-            for path, text in ordered:
-                m = pat.search(text)
-                if m:
-                    return f"{path}[{m.start()}:{m.end()}]|norm=whitespace_normalized"
-    return f"abstract[0:{len(q)}]|norm=exact"
+            m = pat.search(text)
+            if m:
+                return f"{path}[{m.start()}:{m.end()}]|norm=whitespace_normalized"
+    raise ValueError(f"Unresolved verbatim_evidence_quote in dossier PMID:{pmid}: {q[:80]!r}")
 
 
 def _infer_endpoint_polarity_registry(text: str) -> dict[str, Any]:
@@ -3194,10 +3200,11 @@ def _populate_effect_provenance(
         (eff.get("outcome_variable_Y") or "") + " " + q
     )
     eff["dossier_sha256"] = dossier_sha
-    eff["source_span"] = _resolve_dossier_character_span(q, dossier, src_label)
+    raw_q = eff.get("verbatim_evidence_quote")
+    eff["source_span"] = None if raw_q is None else _resolve_dossier_character_span(raw_q, dossier, src_label)
     pmid_str = str(dossier.get("pmid") or "")
     eff["quote_source_dossier_pmid"] = pmid_str if pmid_str else None
-    if pmid_str in PEER_REVIEWED_TO_PREPRINT_MAP and eff["source_span"].startswith("fulltext_data_sections."):
+    if pmid_str in PEER_REVIEWED_TO_PREPRINT_MAP and isinstance(eff.get("source_span"), str) and eff["source_span"].startswith("fulltext_data_sections."):
         own_ft = dossier.get("fulltext_data_sections") or {}
         eff_ft = _get_effective_fulltext_sections(pmid_str, dossier)
         if eff_ft is not own_ft and eff_ft != own_ft:
@@ -3366,6 +3373,183 @@ def _num_in_quote(val: Any, quote: str, field_name: str = "") -> bool:
     return False
 
 
+_PROVENANCE_SPAN_RE = re.compile(
+    r"^(abstract|title|fulltext_data_sections\.(results_paragraphs|figure_legends|methods_paragraphs)\[(\d+)\](\.caption)?)\[(\d+):(\d+)\]\|norm=(exact|whitespace_normalized)$"
+)
+_PROVENANCE_BIB_FURNITURE_RE = re.compile(
+    r"(?:\bDOI\b|10\.\d{4,9}/\S+"
+    r"|\b(?:NEJM|N\.?\s*Engl\.?\s*J\.?\s*Med\.?|Correspondence|Letter)\b.{0,40}\b(?:19|20)\d{2}\b"
+    r"|\b(?:19|20)\d{2}\b.{0,40}\b(?:NEJM|N\.?\s*Engl\.?\s*J\.?\s*Med\.?|Correspondence|Letter)\b"
+    r"|\b\d{1,4}\(\d{1,3}\):\s*\d+\s*[-\u2013\u2014]\s*\d+\b)",
+    flags=re.IGNORECASE,
+)
+_PROVENANCE_BIB_TOKEN_STRIP_RE = re.compile(
+    r"(?:10\.\d{4,9}/[^\s,;)\]]+"
+    r"|\b(?:doi|pmid|pmcid|nejm|n\.?\s*engl\.?\s*j\.?\s*med\.?|correspondence|letter|commentary|editorial|vol(?:ume)?|issue|no|pp?|et\s+al)\b"
+    r"|\b(?:19|20)\d{2}\b"
+    r"|\b\d{1,5}(?:\(\d{1,4}\))?(?::\s*\d+(?:[-\u2013\u2014]\d+)?)?\b"
+    r"|[\s\(\)\[\]\{\}:;,.\-\u2013\u2014/]+)",
+    flags=re.IGNORECASE,
+)
+
+
+def _norm_provenance_text(text: str | None) -> str:
+    return re.sub(r"\s+", " ", (text or "").strip()).rstrip(".?!:;").lower()
+
+
+def _is_title_or_bib_echo_quote(quote: str, title: str) -> bool:
+    nq = _norm_provenance_text(quote)
+    nti = _norm_provenance_text(title)
+    if not nq or not nti:
+        return False
+    if nq == nti:
+        return True
+    if nq.startswith(nti):
+        rem = nq[len(nti):].strip()
+        if not rem:
+            return True
+        if _PROVENANCE_BIB_TOKEN_STRIP_RE.sub("", rem) == "":
+            return True
+        if re.fullmatch(r"[\(\[].*[\)\]]", rem) and _PROVENANCE_BIB_FURNITURE_RE.search(rem):
+            return True
+    return False
+
+
+def validate_record_quote_and_locator_provenance(
+    doc: dict[str, Any], dossier: dict[str, Any] | None = None
+) -> None:
+    """
+    Local (zero-network) IIP-0040 provenance guard enforcing Rules R1 and R2:
+      - Null quote / null source_span pairing: verbatim_evidence_quote is None and
+        source_span is None is permitted STRICTLY when
+        source_text_type == 'Citation_Only_No_Abstract_Indexed' and abstract_indexed is False;
+        mismatched null/non-null pairs or null quotes on empirical records are rejected.
+      - R1: Any abstract[a:b] source_span is rejected whenever
+        source_text_type == 'Citation_Only_No_Abstract_Indexed',
+        study_metadata.abstract_indexed is False, or the loaded dossier lacks stored abstract text.
+      - R2 (a): Any non-null, non-redacted verbatim_evidence_quote that equals the record title or
+        equals title + bibliographic/DOI/journal/correspondence/letter furniture is rejected.
+      - R2 (b, conjunctive): A span with offsets [0:len(quote)] does NOT fire on legitimate
+        abstract-opening quotes; it is rejected only conjunctively when ALSO either (i) the stored
+        quote carries bibliographic furniture (DOI, NEJM/Correspondence/Letter+year, vol(issue):pages)
+        or (ii) it fails to resolve against the declared stored dossier source text.
+    """
+    meta = doc.get("study_metadata") or {}
+    pmid = str(meta.get("pmid") or "")
+    title = str(meta.get("title") or "")
+    src_type = str(meta.get("source_text_type") or "")
+    abstract_indexed = meta.get("abstract_indexed")
+    is_citation_only = (
+        src_type == "Citation_Only_No_Abstract_Indexed" and abstract_indexed is False
+    )
+
+    loaded_dossier = dossier
+    if loaded_dossier is None and pmid:
+        dp = DOSSIER_DIR / f"{pmid}.json"
+        if dp.exists():
+            loaded_dossier = json.loads(dp.read_text(encoding="utf-8"))
+
+    for eff in doc.get("atomic_effects", []):
+        eid = str(eff.get("effect_id") or "<unknown_effect>")
+        q = eff.get("verbatim_evidence_quote")
+        span = eff.get("source_span")
+
+        if (q is None) != (span is None):
+            raise ValueError(
+                f"{eid}: R1/R2 violation — verbatim_evidence_quote and source_span must either both be null "
+                "(strictly on Citation_Only_No_Abstract_Indexed with abstract_indexed=False) or both be non-null"
+            )
+        if q is None and span is None:
+            if not is_citation_only:
+                raise ValueError(
+                    f"{eid}: R1 violation — null verbatim_evidence_quote/source_span is permitted strictly when "
+                    "source_text_type=='Citation_Only_No_Abstract_Indexed' and abstract_indexed is False"
+                )
+            continue
+
+        if not isinstance(q, str) or not q.strip():
+            raise ValueError(f"{eid}: non-citation-only record requires a nonempty verbatim_evidence_quote string")
+        if not isinstance(span, str) or not span.strip():
+            raise ValueError(f"{eid}: non-citation-only record requires a nonempty source_span string")
+
+        m_sp = _PROVENANCE_SPAN_RE.match(span)
+        if not m_sp:
+            raise ValueError(f"{eid}: invalid source_span format {span!r}")
+        sec_path, sec_kind, sec_idx, _, s_idx, e_idx, norm_mode = m_sp.groups()
+        s_i, e_i = int(s_idx), int(e_idx)
+
+        source_dossier = loaded_dossier
+        q_pmid = str(eff.get("quote_source_dossier_pmid") or pmid)
+        if q_pmid != pmid and pmid in PEER_REVIEWED_TO_PREPRINT_MAP and q_pmid == PEER_REVIEWED_TO_PREPRINT_MAP[pmid]:
+            pre_dp = DOSSIER_DIR / f"{q_pmid}.json"
+            if pre_dp.exists():
+                source_dossier = json.loads(pre_dp.read_text(encoding="utf-8"))
+
+        # Rule R1: reject abstract[...] locator on citation-only or empty/unindexed-abstract records
+        if sec_path == "abstract":
+            dossier_missing_abstract = (
+                source_dossier is not None
+                and (
+                    source_dossier.get("abstract_indexed") is False
+                    or not (source_dossier.get("abstract") or "").strip()
+                )
+            )
+            if (
+                src_type == "Citation_Only_No_Abstract_Indexed"
+                or abstract_indexed is False
+                or dossier_missing_abstract
+            ):
+                raise ValueError(
+                    f"{eid}: R1 violation — abstract[...] source_span {span!r} is forbidden on "
+                    "citation-only or unindexed-abstract record"
+                )
+
+        is_redacted = q.startswith("[REDACTED_NON_OA_EXCERPT:") or q.startswith("[REDACTED_CONSERVATIVE_EXCERPT:")
+        if not is_redacted:
+            # Rule R2(a): reject title echo or title + bibliographic/DOI/journal/letter furniture
+            if _is_title_or_bib_echo_quote(q, title):
+                raise ValueError(
+                    f"{eid}: R2 violation — verbatim_evidence_quote echoes study title or bibliographic citation label"
+                )
+
+            # Rule R2(b, conjunctive): [0:len(q)] span checked conjunctively against bib furniture or resolution failure
+            if s_i == 0 and e_i == len(q):
+                has_bib_furniture = bool(_PROVENANCE_BIB_FURNITURE_RE.search(q))
+                resolution_failed = False
+                if source_dossier is not None:
+                    source_ft = _get_effective_fulltext_sections(q_pmid, source_dossier)
+                    if sec_path == "abstract":
+                        sec_txt = source_dossier.get("abstract") or ""
+                    elif sec_path == "title":
+                        sec_txt = source_dossier.get("title") or ""
+                    elif sec_kind == "results_paragraphs":
+                        sections = source_ft.get("results_paragraphs", [])
+                        sec_txt = sections[int(sec_idx)] if isinstance(sections, list) and int(sec_idx) < len(sections) else ""
+                    elif sec_kind == "figure_legends":
+                        sections = source_ft.get("figure_legends", [])
+                        sec_txt = (
+                            sections[int(sec_idx)].get("caption") or ""
+                            if isinstance(sections, list) and int(sec_idx) < len(sections) and isinstance(sections[int(sec_idx)], dict)
+                            else ""
+                        )
+                    else:
+                        sections = source_ft.get("methods_paragraphs", [])
+                        sec_txt = sections[int(sec_idx)] if isinstance(sections, list) and int(sec_idx) < len(sections) else ""
+                    if not isinstance(sec_txt, str) or not (0 <= s_i < e_i <= len(sec_txt)):
+                        resolution_failed = True
+                    else:
+                        sliced = sec_txt[s_i:e_i]
+                        if norm_mode == "exact":
+                            resolution_failed = sliced != q
+                        else:
+                            resolution_failed = re.sub(r"\s+", " ", sliced).strip() != re.sub(r"\s+", " ", q).strip()
+                if has_bib_furniture or resolution_failed:
+                    raise ValueError(
+                        f"{eid}: R2 violation — coextensive [0:{e_i}] span carries bibliographic furniture "
+                        "or fails to resolve against stored dossier source text"
+                    )
+
+
 def validate_study_semantics(doc: dict[str, Any], dossier: dict[str, Any] | None = None) -> None:
     """
     Cross-field semantic validator (raising ValueError, never assert) enforcing:
@@ -3395,16 +3579,26 @@ def validate_study_semantics(doc: dict[str, Any], dossier: dict[str, Any] | None
             value = effect.get(key)
             if value is not None:
                 _finite_numeric_evidence(value, f"{effect.get('effect_id')}: {key}")
-    pmid = str(doc.get("study_metadata", {}).get("pmid", ""))
+    meta_for_dos = doc.get("study_metadata") or {}
+    pmid = str(meta_for_dos.get("pmid", ""))
+    _is_citation_only_meta = (
+        meta_for_dos.get("source_text_type") == "Citation_Only_No_Abstract_Indexed"
+        or meta_for_dos.get("abstract_indexed") is False
+    )
     if dossier is None:
         dp = DOSSIER_DIR / f"{pmid}.json"
         if dp.exists():
             dossier = json.loads(dp.read_text(encoding="utf-8"))
         else:
-            synth_ab = " ".join((e.get("verbatim_evidence_quote") or "") for e in doc.get("atomic_effects", []))
-            dossier = {"pmid": pmid, "title": doc.get("study_metadata", {}).get("title", ""), "abstract": synth_ab}
+            synth_ab = (
+                None
+                if _is_citation_only_meta
+                else " ".join((e.get("verbatim_evidence_quote") or "") for e in doc.get("atomic_effects", []))
+            )
+            dossier = {"pmid": pmid, "title": meta_for_dos.get("title", ""), "abstract": synth_ab}
     if str(dossier.get("pmid") or "") != pmid:
         raise ValueError(f"Source dossier identity does not match study PMID {pmid}")
+    validate_record_quote_and_locator_provenance(doc, dossier=dossier)
     expected_sha = _compute_dossier_sha256(pmid, dossier)
     pre_expected_sha = None
     own_ft = dossier.get("fulltext_data_sections") or {}
@@ -3706,44 +3900,49 @@ def validate_study_semantics(doc: dict[str, Any], dossier: dict[str, Any] | None
             if stat_type in ("log_response_ratio_paired_means", "log_response_ratio_fold_change", "standardized_mean_difference"):
                 raise ValueError(f"{eid}: null LRR cannot have comparative statistic_type {stat_type!r}")
 
-        span = eff.get("source_span") or ""
-        m_sp = re.match(
-            r"^(abstract|title|fulltext_data_sections\.(results_paragraphs|figure_legends|methods_paragraphs)\[(\d+)\](\.caption)?)\[(\d+):(\d+)\]\|norm=(exact|whitespace_normalized)$",
-            span,
-        )
-        if not m_sp:
-            raise ValueError(f"{eid}: invalid source_span format {span!r}")
-        sec_path, sec_kind, sec_idx, _, s_idx, e_idx, norm_mode = m_sp.groups()
-        s_i, e_i = int(s_idx), int(e_idx)
-        if sec_path == "abstract":
-            sec_txt = source_dossier.get("abstract") or ""
-        elif sec_path == "title":
-            sec_txt = source_dossier.get("title") or ""
-        elif sec_kind == "results_paragraphs":
-            sections = source_ft.get("results_paragraphs", [])
-            if not isinstance(sections, list) or int(sec_idx) >= len(sections):
-                raise ValueError(f"{eid}: source_span section index is outside the declared source")
-            sec_txt = sections[int(sec_idx)]
-        elif sec_kind == "figure_legends":
-            sections = source_ft.get("figure_legends", [])
-            if not isinstance(sections, list) or int(sec_idx) >= len(sections) or not isinstance(sections[int(sec_idx)], dict):
-                raise ValueError(f"{eid}: source_span figure index is outside the declared source")
-            sec_txt = sections[int(sec_idx)].get("caption") or ""
+        if eff.get("verbatim_evidence_quote") is None and eff.get("source_span") is None:
+            # Permitted strictly on Citation_Only_No_Abstract_Indexed with abstract_indexed=False
+            # (already enforced by validate_record_quote_and_locator_provenance above).
+            q = ""
         else:
-            sections = source_ft.get("methods_paragraphs", [])
-            if not isinstance(sections, list) or int(sec_idx) >= len(sections):
-                raise ValueError(f"{eid}: source_span section index is outside the declared source")
-            sec_txt = sections[int(sec_idx)]
-        if not isinstance(sec_txt, str) or not 0 <= s_i < e_i <= len(sec_txt):
-            raise ValueError(f"{eid}: source_span offsets are outside the declared source field")
-        sliced = sec_txt[s_i:e_i]
-        q = eff.get("verbatim_evidence_quote") or ""
-        if norm_mode == "exact":
-            if sliced != q:
-                raise ValueError(f"{eid}: exact source_span slice mismatch")
-        else:
-            if re.sub(r"\s+", " ", sliced).strip() != re.sub(r"\s+", " ", q).strip():
-                raise ValueError(f"{eid}: normalized source_span slice mismatch")
+            span = eff.get("source_span") or ""
+            m_sp = re.match(
+                r"^(abstract|title|fulltext_data_sections\.(results_paragraphs|figure_legends|methods_paragraphs)\[(\d+)\](\.caption)?)\[(\d+):(\d+)\]\|norm=(exact|whitespace_normalized)$",
+                span,
+            )
+            if not m_sp:
+                raise ValueError(f"{eid}: invalid source_span format {span!r}")
+            sec_path, sec_kind, sec_idx, _, s_idx, e_idx, norm_mode = m_sp.groups()
+            s_i, e_i = int(s_idx), int(e_idx)
+            if sec_path == "abstract":
+                sec_txt = source_dossier.get("abstract") or ""
+            elif sec_path == "title":
+                sec_txt = source_dossier.get("title") or ""
+            elif sec_kind == "results_paragraphs":
+                sections = source_ft.get("results_paragraphs", [])
+                if not isinstance(sections, list) or int(sec_idx) >= len(sections):
+                    raise ValueError(f"{eid}: source_span section index is outside the declared source")
+                sec_txt = sections[int(sec_idx)]
+            elif sec_kind == "figure_legends":
+                sections = source_ft.get("figure_legends", [])
+                if not isinstance(sections, list) or int(sec_idx) >= len(sections) or not isinstance(sections[int(sec_idx)], dict):
+                    raise ValueError(f"{eid}: source_span figure index is outside the declared source")
+                sec_txt = sections[int(sec_idx)].get("caption") or ""
+            else:
+                sections = source_ft.get("methods_paragraphs", [])
+                if not isinstance(sections, list) or int(sec_idx) >= len(sections):
+                    raise ValueError(f"{eid}: source_span section index is outside the declared source")
+                sec_txt = sections[int(sec_idx)]
+            if not isinstance(sec_txt, str) or not 0 <= s_i < e_i <= len(sec_txt):
+                raise ValueError(f"{eid}: source_span offsets are outside the declared source field")
+            sliced = sec_txt[s_i:e_i]
+            q = eff.get("verbatim_evidence_quote") or ""
+            if norm_mode == "exact":
+                if sliced != q:
+                    raise ValueError(f"{eid}: exact source_span slice mismatch")
+            else:
+                if re.sub(r"\s+", " ", sliced).strip() != re.sub(r"\s+", " ", q).strip():
+                    raise ValueError(f"{eid}: normalized source_span slice mismatch")
 
         if not q.startswith("[REDACTED_") and f_id in arms_by_id:
             _flab_chk = str(arms_by_id[f_id].get("arm_label") or "")
@@ -4179,6 +4378,8 @@ def extract_one_dossier(dossier: dict[str, Any]) -> dict[str, Any]:
     norm_ti = re.sub(r"\s+", " ", title).strip()
     if pmid in SUPERSEDED_PREPRINT_MAP:
         src_type = "Preprint_Superseded_By_Peer_Reviewed"
+    elif (dossier.get("abstract_indexed") is False or dossier.get("abstract") is None) and not has_ft:
+        src_type = "Citation_Only_No_Abstract_Indexed"
     elif norm_ti and norm_ab.lower().startswith(norm_ti.lower()[:50]):
         src_type = "Project_Summary"
     elif has_ft and has_geo:
@@ -4827,9 +5028,18 @@ def main() -> None:
                 curated_rec["study_metadata"]["senior_author"] = dossier.get("senior_author")
             norm_ab = re.sub(r"\s+", " ", (dossier.get("abstract") or "")).strip()
             norm_ti = re.sub(r"\s+", " ", (dossier.get("title") or "")).strip()
+            has_ft_cur = bool(
+                dossier.get("has_parsed_fulltext_xml")
+                or dossier.get("has_fulltext_xml")
+                or (dossier.get("fulltext_data_sections") or {}).get("results_paragraphs")
+                or (dossier.get("fulltext_data_sections") or {}).get("figure_legends")
+            )
             if pmid in SUPERSEDED_PREPRINT_MAP:
                 curated_rec["study_metadata"]["source_text_type"] = "Preprint_Superseded_By_Peer_Reviewed"
                 curated_rec["study_metadata"]["superseded_by_pmid"] = SUPERSEDED_PREPRINT_MAP[pmid]
+            elif (dossier.get("abstract_indexed") is False or dossier.get("abstract") is None) and not has_ft_cur:
+                curated_rec["study_metadata"]["source_text_type"] = "Citation_Only_No_Abstract_Indexed"
+                curated_rec["study_metadata"]["abstract_indexed"] = False
             elif norm_ti and norm_ab.lower().startswith(norm_ti.lower()[:50]):
                 curated_rec["study_metadata"]["source_text_type"] = "Project_Summary"
             arms = curated_rec.get("arms", [])
@@ -4868,10 +5078,15 @@ def main() -> None:
             dossier_sha = _compute_dossier_sha256(pmid, dossier)
             effs = curated_rec.get("atomic_effects", [])
             for e in effs:
-                q = (e.get("verbatim_evidence_quote") or "").strip()
-                if len(q) > 345 and pmid not in CURATED_LANDMARK_PMIDS:
-                    q = q[:340].rsplit(" ", 1)[0].strip()
-                e["verbatim_evidence_quote"] = q
+                raw_q = e.get("verbatim_evidence_quote")
+                if raw_q is None and curated_rec["study_metadata"].get("source_text_type") == "Citation_Only_No_Abstract_Indexed":
+                    q = ""
+                    e["verbatim_evidence_quote"] = None
+                else:
+                    q = (raw_q or "").strip()
+                    if len(q) > 345 and pmid not in CURATED_LANDMARK_PMIDS:
+                        q = q[:340].rsplit(" ", 1)[0].strip()
+                    e["verbatim_evidence_quote"] = q
                 eid = e.get("effect_id") or ""
                 if eid in CURATED_QUOTE_EXACT_OVERRIDES:
                     for k_ov, v_ov in CURATED_QUOTE_EXACT_OVERRIDES[eid].items():
@@ -4918,8 +5133,16 @@ def main() -> None:
                         a["sample_size_unit"] = None
 
             source_blob = json.dumps(dossier, ensure_ascii=False)
+            is_subordinate_citation_only = (
+                curated_rec["study_metadata"].get("source_text_type") == "Citation_Only_No_Abstract_Indexed"
+                and bool(curated_rec["study_metadata"].get("subordinate_followup_to_pmid"))
+            )
             for arm in curated_rec.get("arms", []):
-                if arm.get("sample_size_n") is not None and not _num_in_quote(arm["sample_size_n"], source_blob, "sample_size_n"):
+                if (
+                    not is_subordinate_citation_only
+                    and arm.get("sample_size_n") is not None
+                    and not _num_in_quote(arm["sample_size_n"], source_blob, "sample_size_n")
+                ):
                     arm["sample_size_n"] = None
                     arm["sample_size_unit"] = None
             _apply_bibliographic_evidence_scope(curated_rec, dossier)

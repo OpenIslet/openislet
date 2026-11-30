@@ -619,10 +619,10 @@
       "source_figure_or_table": "Fig. 3",
       "focal_factor_X": "CHGA (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
-      "modifier_variable_Z": "Regime dependency on CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+      "modifier_variable_Z": "Regime dependency on Experimental_Context",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",
       "level_1_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:39080045 field=level_1_condition_and_effect quote_sha256=e6aec28b24885dcf6de2a94c7e7909893396ab137368aaea0200f1e3f32d14f5]",
-      "level_2_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:39080045 field=level_2_condition_and_effect quote_sha256=52d3390e2f0b314534bfdd9a9897b181dae5b2b866721e0124bb00d3a89a6224]",
+      "level_2_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:39080045 field=level_2_condition_and_effect quote_sha256=e7d7b544754b482f6331ce63bfda84059926eddab865b1c4ab822ad7e2bc09c8]",
       "modification_type": "Quantitative_Attenuation",
       "critical_threshold_value_and_unit": null,
       "mechanistic_explanation": "[REDACTED_NON_OA_EXCERPT: see PMID:39080045 field=mechanistic_explanation quote_sha256=e6aec28b24885dcf6de2a94c7e7909893396ab137368aaea0200f1e3f32d14f5]"

@@ -1006,6 +1006,8 @@ def _is_fixed_public_schema_metadata(value: str, field: str = "") -> bool:
         'quote_source_dossier_pmid': r'[1-9][0-9]{0,8}',
         'superseded_by_pmid': r'[1-9][0-9]{0,8}',
         'reconciled_from_superseded_preprint_pmid': r'[1-9][0-9]{0,8}',
+        'subordinate_followup_to_pmid': r'[1-9][0-9]{0,8}',
+        'bibliographic_volume_issue_pages': r'[0-9]{1,5}\([0-9A-Za-z-]{1,12}\):[0-9A-Za-z-]{1,24}',
     }
     if field in identifiers and _re.fullmatch(identifiers[field], value):
         return True
@@ -1867,8 +1869,13 @@ def _export_public_bundle_locked(dest_dir: Path, publication_lease=None) -> list
                         else:
                             eff["comparator_X0"] = "Control / comparator condition (see structured arm definitions)"
 
+                    q_raw = eff.get("verbatim_evidence_quote")
                     q = q_orig
-                    if _is_authentic_redaction_marker(q):
+                    if q_raw is None:
+                        # Citation-only records with no indexed abstract intentionally carry null quote;
+                        # preserve null rather than fabricating a copyright-redaction hash for "".
+                        eff["verbatim_evidence_quote"] = None
+                    elif _is_authentic_redaction_marker(q):
                         # A validated opaque pointer already contains no quote;
                         # retain its source digest rather than hashing the token.
                         pass

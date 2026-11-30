@@ -594,14 +594,6 @@
   ],
   "causal_mechanism_edges": [
     {
-      "upstream_node": "Biphasic_GSIS_and_Calcium_Coupling",
-      "upstream_node_type": "Secreted_Hormone_or_Chemokine_DAMP",
-      "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "downstream_node_type": "Surface_Ligand_or_Antigen_Presentation",
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:40898610 field=evidence_source quote_sha256=de93bb27c4153f0cec5b9bd78cddc4184ab06b1ad334c25dbc1eb727a43ed57e]"
-    },
-    {
       "upstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "upstream_node_type": "Lineage_Identity_or_Maturation_State",
       "causal_relation": "Activates_or_Upregulates",

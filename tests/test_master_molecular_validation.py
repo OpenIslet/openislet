@@ -106,10 +106,10 @@ def test_l2_excludes_summaries_reviews_and_superseded_evidence(tmp_path):
         p.write_text("\n".join(json.dumps(x) for x in rows)+"\n")
         return l2.simulate_stage0_to_stage7_perturbation_plane(ref,copy.deepcopy(a["construct_sequence_and_grammar_verification"]),a["jaspar_pwm_regulatory_motif_scans"],p)
     baseline=replay(data)
-    for i,source in enumerate(["Project_Summary","Preprint_Superseded_By_Peer_Reviewed","Review_or_Commentary"]):
+    for i,source in enumerate(["Project_Summary","Citation_Only_No_Abstract_Indexed","Preprint_Superseded_By_Peer_Reviewed","Review_or_Commentary"]):
         data.append({"pmid":str(i+2),"effect_id":source,"source_text_type":source,"focal_factor_X":"CD47","effect_direction":"Protective_or_Improved"})
     filtered=replay(data)
     require(baseline["perturbation_profiles"]==filtered["perturbation_profiles"])
-    require(filtered["evidence_eligibility"]["excluded_effect_records"]==3)
+    require(filtered["evidence_eligibility"]["excluded_effect_records"]==4)
     data.append({"pmid":"9","effect_id":"unknown","focal_factor_X":"CD47","effect_direction":"Protective_or_Improved"})
     with pytest.raises(ValueError,match="source_text_type"): replay(data)

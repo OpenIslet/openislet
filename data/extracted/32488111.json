@@ -611,14 +611,6 @@
       "downstream_node": "Alpha_GCG_Delta_SST_Paracrine_CounterRegulation",
       "downstream_node_type": "Secreted_Hormone_or_Chemokine_DAMP",
       "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:32488111 field=evidence_source quote_sha256=08a63272dc79d0b23de5d795cd5874e5574884c61a4d6aab47ae03e84d58a07e]"
-    },
-    {
-      "upstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "upstream_node_type": "Surface_Ligand_or_Antigen_Presentation",
-      "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
-      "downstream_node_type": "Lineage_Identity_or_Maturation_State",
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:32488111 field=evidence_source quote_sha256=59437b59c70233b5be97b543f4558dac7ef82cd58f229bfa5349f19d2fcfa6a1]"
     }
   ],
   "cross_study_discovery_bridges": {

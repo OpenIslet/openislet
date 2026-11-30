@@ -786,3 +786,209 @@ def test_iip_0030_curated_corpus_carrier_o2_hpsc_sources_and_atomic_split():
             for e in liang['atomic_effects']
         )
 
+
+def test_iip0040_carlsson2026_citation_only_and_r1_r2_validators():
+    """IIP-0040 / DEC-119: Citation_Only_No_Abstract_Indexed schema/record repair, C5 corpus audit, and local R1/R2 guards."""
+    import copy as _c40
+    import hashlib as _hl40
+    import importlib.util as _ilu40
+    import json as _js40
+    import re as _re40
+    import pytest as _pt40
+
+    _sp_ext = _ilu40.spec_from_file_location('openislet_ext_iip0040', ROOT / 'scripts' / 'extract_ring1_corpus.py')
+    ext = _ilu40.module_from_spec(_sp_ext)
+    _sp_ext.loader.exec_module(ext)
+
+    _sp_gr = _ilu40.spec_from_file_location('openislet_gr_iip0040', ROOT / 'scripts' / 'build_cross_study_graph.py')
+    gr = _ilu40.module_from_spec(_sp_gr)
+    _sp_gr.loader.exec_module(gr)
+
+    # 1. Verify PMID:42430558 extracted record fields & limits (works in both full repo and exported public bundle)
+    rec_424 = _js40.loads((ROOT / 'data' / 'extracted' / '42430558.json').read_text(encoding='utf-8'))
+    meta_424 = rec_424['study_metadata']
+    assert meta_424['source_text_type'] == 'Citation_Only_No_Abstract_Indexed'
+    assert meta_424['abstract_indexed'] is False
+    assert meta_424['subordinate_followup_to_pmid'] == '40757665'
+    assert meta_424['bibliographic_volume_issue_pages'] == '395(8):825-827'
+    assert meta_424['max_biological_fidelity_tier'] == 'Tier_1_Human_InVivo'
+    assert '40757665' in (meta_424.get('evidence_scope_limits') or '')
+    assert '395(8):825-827' in (meta_424.get('evidence_scope_limits') or '')
+    assert 'n = 1' in (meta_424.get('evidence_scope_limits') or '')
+    assert rec_424['arms'][0]['sample_size_n'] == 1
+    assert rec_424['arms'][0]['sample_size_unit'] == 'human_participants'
+    assert '40757665' in rec_424['arms'][0]['arm_label']
+    eff_424 = rec_424['atomic_effects'][0]
+    assert eff_424['verbatim_evidence_quote'] is None
+    assert eff_424['source_span'] is None
+    assert '395(8):825-827' in eff_424['source_figure_or_table']
+    ext.validate_record_quote_and_locator_provenance(rec_424)
+    gr._validate_graph_references(rec_424, '42430558.json')
+    if (ROOT / 'data' / 'dossiers' / '42430558.json').is_file():
+        dos_424 = _js40.loads((ROOT / 'data' / 'dossiers' / '42430558.json').read_text(encoding='utf-8'))
+        assert dos_424['abstract'] is None
+        assert dos_424['abstract_indexed'] is False
+        assert dos_424['volume'] == '395' and dos_424['issue'] == '8' and dos_424['pages'] == '825-827'
+        ext.validate_study_semantics(rec_424, dossier=dos_424)
+
+    # 2. C5 corpus-wide scan across all 604 extracted studies
+    extracted_paths = sorted(p for p in (ROOT / 'data' / 'extracted').glob('*.json') if p.stem.isdigit())
+    assert len(extracted_paths) == 604
+    n_project_summary = 0
+    n_citation_only = 0
+    for p in extracted_paths:
+        doc = _js40.loads(p.read_text(encoding='utf-8'))
+        st = doc['study_metadata'].get('source_text_type')
+        if st == 'Project_Summary':
+            n_project_summary += 1
+        elif st == 'Citation_Only_No_Abstract_Indexed':
+            n_citation_only += 1
+            for e in doc.get('atomic_effects', []):
+                assert not str(e.get('source_span') or '').startswith('abstract['), (p.name, e.get('source_span'))
+        # Every single study in the corpus must pass local R1/R2 provenance validation
+        ext.validate_record_quote_and_locator_provenance(doc)
+        gr._validate_graph_references(doc, p.name)
+    assert n_project_summary == 0
+    assert n_citation_only == 1
+
+    # 3. Sibling control PMID:40757665 remains Abstract_Only with verified interior span abstract[553:775]|norm=exact
+    rec_407 = _js40.loads((ROOT / 'data' / 'extracted' / '40757665.json').read_text(encoding='utf-8'))
+    assert rec_407['study_metadata']['source_text_type'] == 'Abstract_Only'
+    assert rec_407['atomic_effects'][0]['source_span'] == 'abstract[553:775]|norm=exact'
+
+    # Helper synthetic study + dossier for R1 and R2 negative/positive controls
+    def _synth_pair(title: str, abstract: str | None, quote: str | None, span: str | None,
+                    src_type: str = 'Abstract_Only', abstract_indexed: bool | None = None):
+        dos = {'pmid': '99990040', 'title': title, 'abstract': abstract}
+        if abstract_indexed is not None:
+            dos['abstract_indexed'] = abstract_indexed
+        sha = _hl40.sha256(_js40.dumps(dos, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()
+        meta = {
+            'pmid': '99990040',
+            'title': title,
+            'pub_year': 2026,
+            'journal': 'The New England journal of medicine',
+            'source_text_type': src_type,
+            'pillars_covered': ['Pillar2_Immune_Cloaking_Autoantigen_Neoantigen_Stealth'],
+            'max_biological_fidelity_tier': 'Tier_1_Human_InVivo',
+        }
+        if abstract_indexed is not None:
+            meta['abstract_indexed'] = abstract_indexed
+        doc = {
+            'schema_version': '0.2.0',
+            'study_metadata': meta,
+            'screening_decision': {'included': True, 'is_crispr_or_high_throughput_screen': False, 'screen_library_size_genes': None, 'exclusion_reason': None},
+            'arms': [{
+                'arm_id': 'pmid99990040_arm1_primary',
+                'arm_label': 'UP421 edited primary human islets',
+                'is_reference_control': False,
+                'sample_size_n': None,
+                'sample_size_unit': None,
+                'gate1_substrate_and_differentiation': {'cell_source_class': 'Primary_Human_Islet'},
+                'gate2_3_4_genetic_and_epitope_edits': [],
+                'gate5_engraftment_niche': {'transplant_site': 'Intramuscular_Forearm_or_Rectus'},
+                'challenge_conditions': [],
+                'quantitative_readouts': {},
+            }],
+            'atomic_effects': [{
+                'effect_id': 'pmid99990040_eff1',
+                'source_figure_or_table': 'Abstract',
+                'focal_factor_X': 'UP421 edited primary human islets',
+                'comparator_X0': 'Single-arm observational follow-up',
+                'outcome_variable_Y': 'Graft survival',
+                'outcome_domain': 'InVivo_Glycemic_Cure_and_Graft_Longevity',
+                'effect_direction': 'Protective_or_Improved',
+                'secretome_or_differentiation_penalty_observed': False,
+                'conditioning_context_Z': {},
+                'verbatim_evidence_quote': quote,
+                'focal_arm_id': 'pmid99990040_arm1_primary',
+                'comparator_arm_id': None,
+                'dispersion_type': 'Not_Reported_in_Source_Sentence',
+                'n_unit': 'unspecified_in_source',
+                'censoring_note': 'Not_Time_To_Event_Endpoint',
+                'endpoint_polarity_registry': {'polarity_class': 'Higher_Is_Better_Protective_Endpoint', 'orientation_sign': 1, 'matched_lexicon_term': 'survival'},
+                'dossier_sha256': sha,
+                'quote_source_dossier_pmid': '99990040',
+                'source_span': span,
+                'statistic_type': 'qualitative_statement_only',
+                'p_value': None,
+                'p_value_relation': None,
+                'p_value_bound': None,
+                'direction_adjudication_method': 'rule_based_heuristic',
+                'contrast_metadata': {'intervention_label': 'UP421', 'comparator_label': None, 'endpoint_name': 'InVivo_Glycemic_Cure_and_Graft_Longevity', 'contrast_type': 'qualitative_statement_only'},
+            }],
+            'effect_modifier_interactions': [],
+            'causal_mechanism_edges': [],
+            'cross_study_discovery_bridges': {},
+        }
+        return doc, dos
+
+    # 4. R1 negative controls: abstract[a:b] on Citation_Only_No_Abstract_Indexed / abstract_indexed=False / empty abstract
+    r1_q = 'Graft remained functional without immunosuppression.'
+    r1_doc_cit, r1_dos_cit = _synth_pair(
+        'Test Title', None, r1_q, f'abstract[0:{len(r1_q)}]|norm=exact',
+        src_type='Citation_Only_No_Abstract_Indexed', abstract_indexed=False,
+    )
+    with _pt40.raises(ValueError, match='R1 violation'):
+        ext.validate_record_quote_and_locator_provenance(r1_doc_cit, dossier=r1_dos_cit)
+    with _pt40.raises(ValueError, match='R1 violation'):
+        ext.validate_study_semantics(r1_doc_cit, dossier=r1_dos_cit)
+    with _pt40.raises(ValueError, match='R1 violation'):
+        gr._validate_graph_references(r1_doc_cit, 'r1_cit.json')
+
+    r1_doc_empty, r1_dos_empty = _synth_pair(
+        'Test Title', '', r1_q, f'abstract[0:{len(r1_q)}]|norm=exact', src_type='Abstract_Only',
+    )
+    with _pt40.raises(ValueError, match='R1 violation'):
+        ext.validate_record_quote_and_locator_provenance(r1_doc_empty, dossier=r1_dos_empty)
+    with _pt40.raises(ValueError, match='R1 violation'):
+        ext.validate_study_semantics(r1_doc_empty, dossier=r1_dos_empty)
+
+    # Null quote/span rejected on empirical Abstract_Only study; mismatched null/non-null rejected everywhere
+    r1_null_emp, r1_dos_emp = _synth_pair('Test Title', 'Real abstract text.', None, None, src_type='Abstract_Only')
+    with _pt40.raises(ValueError, match='R1 violation'):
+        ext.validate_record_quote_and_locator_provenance(r1_null_emp, dossier=r1_dos_emp)
+    with _pt40.raises(ValueError, match='R1 violation'):
+        gr._validate_graph_references(r1_null_emp, 'r1_null_emp.json')
+
+    # 5. R2(a) negative controls: exact title or title + DOI/correspondence label
+    ti_424 = 'Long-Term Survival of Hypoimmune Allogeneic Islets without Immunosuppression.'
+    r2a_label = 'Long-Term Survival of Hypoimmune Allogeneic Islets without Immunosuppression (NEJM 2026 Correspondence, DOI: 10.1056/NEJMc2604408).'
+    r2a_doc, r2a_dos = _synth_pair(ti_424, f'{r2a_label} Follow-up text.', r2a_label, f'abstract[0:{len(r2a_label)}]|norm=exact')
+    with _pt40.raises(ValueError, match='R2 violation'):
+        ext.validate_record_quote_and_locator_provenance(r2a_doc, dossier=r2a_dos)
+    with _pt40.raises(ValueError, match='R2 violation'):
+        ext.validate_study_semantics(r2a_doc, dossier=r2a_dos)
+    with _pt40.raises(ValueError, match='R2 violation'):
+        gr._validate_graph_references(r2a_doc, 'r2a.json')
+
+    r2a_exact_doc, r2a_exact_dos = _synth_pair(ti_424, f'Prefix. {ti_424} Suffix.', ti_424, f'abstract[8:{8 + len(ti_424)}]|norm=exact')
+    with _pt40.raises(ValueError, match='R2 violation'):
+        ext.validate_record_quote_and_locator_provenance(r2a_exact_doc, dossier=r2a_exact_dos)
+    with _pt40.raises(ValueError, match='R2 violation'):
+        gr._validate_graph_references(r2a_exact_doc, 'r2a_exact.json')
+
+    # 6. R2(b) POSITIVE control (MUST PASS, zero false positives!): legitimate abstract-opening quote at abstract[0:len(quote)]
+    pos_q = 'Transplanted hypoimmune allogeneic islets survived and secreted C-peptide without systemic immunosuppression.'
+    pos_ab = f'{pos_q} No adverse events were reported across follow-up.'
+    pos_doc, pos_dos = _synth_pair('Hypoimmune Allogeneic Islet Study', pos_ab, pos_q, f'abstract[0:{len(pos_q)}]|norm=exact')
+    ext.validate_record_quote_and_locator_provenance(pos_doc, dossier=pos_dos)
+    ext.validate_study_semantics(pos_doc, dossier=pos_dos)
+    gr._validate_graph_references(pos_doc, 'r2b_pos.json')
+
+    # 7. R2(b) NEGATIVE controls: [0:len(quote)] with bibliographic furniture OR failing dossier resolution
+    bib_q = 'Follow-up report (NEJM 2026 Letter 395(8):825-827, DOI: 10.1056/NEJMc2604408) of graft survival.'
+    r2b_bib_doc, r2b_bib_dos = _synth_pair('Unrelated Title', f'{bib_q} Extra text.', bib_q, f'abstract[0:{len(bib_q)}]|norm=exact')
+    with _pt40.raises(ValueError, match='R2 violation'):
+        ext.validate_record_quote_and_locator_provenance(r2b_bib_doc, dossier=r2b_bib_dos)
+    with _pt40.raises(ValueError, match='R2 violation'):
+        gr._validate_graph_references(r2b_bib_doc, 'r2b_bib.json')
+
+    unres_q = 'Completely fabricated sentence absent from the stored abstract text.'
+    r2b_unres_doc, r2b_unres_dos = _synth_pair('Unrelated Title', 'Actual abstract text discussing islet viability and glucose control.', unres_q, f'abstract[0:{len(unres_q)}]|norm=exact')
+    with _pt40.raises(ValueError, match='R2 violation'):
+        ext.validate_record_quote_and_locator_provenance(r2b_unres_doc, dossier=r2b_unres_dos)
+    with _pt40.raises(ValueError, match='Unresolved verbatim_evidence_quote'):
+        ext._resolve_dossier_character_span(unres_q, r2b_unres_dos, 'Abstract')
+
+

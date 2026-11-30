@@ -11,7 +11,11 @@
     "senior_author": "Schrepfer S",
     "pub_year": 2026,
     "journal": "The New England journal of medicine",
-    "source_text_type": "Project_Summary",
+    "source_text_type": "Citation_Only_No_Abstract_Indexed",
+    "abstract_indexed": false,
+    "subordinate_followup_to_pmid": "40757665",
+    "bibliographic_volume_issue_pages": "395(8):825-827",
+    "evidence_scope_limits": "Published NEJM Letter (395(8):825-827; DOI 10.1056/NEJMc2604408) with no abstract indexed in PubMed; n = 1 single recipient, 14-month single-arm observational follow-up, no randomized control arm, strictly subordinate to primary report PMID:40757665 from the same trial and recipient (counted as one recipient at Hurdle 2; zero quantitative weight in Layer 1/2).",
     "pillars_covered": [
       "Pillar2_Immune_Cloaking_Autoantigen_Neoantigen_Stealth",
       "Pillar4_Engraftment_Vascularization_Oxygenation_Devices"
@@ -27,10 +31,10 @@
   "arms": [
     {
       "arm_id": "pmid42430558_arm1",
-      "arm_label": "UP421 (B2M-/- + CIITA-/- + lentiviral CD47) primary human islets at 14 months (420 days) post-intramuscular transplant in human T1D patient without immunosuppression",
+      "arm_label": "UP421 (B2M-/- + CIITA-/- + lentiviral CD47) primary human islets at 14-month (420-day) single-arm observational follow-up in the same single human T1D recipient (n = 1, no randomized control arm; NEJM Letter 395(8):825-827, subordinate to primary report PMID:40757665)",
       "is_reference_control": false,
-      "sample_size_n": null,
-      "sample_size_unit": null,
+      "sample_size_n": 1,
+      "sample_size_unit": "human_participants",
       "gate1_substrate_and_differentiation": {
         "cell_source_class": "Primary_Human_Islet",
         "cell_line_id": "UP421",
@@ -143,7 +147,7 @@
   "atomic_effects": [
     {
       "effect_id": "carlsson2026_eff1_up421_14month_human_survival",
-      "source_figure_or_table": "NEJM 2026 Correspondence (14-month follow-up)",
+      "source_figure_or_table": "NEJM 2026 Letter 395(8):825-827 (citation only; no abstract indexed)",
       "focal_factor_X": "UP421 (B2M-/- + CIITA-/- + CD47) primary human islets in forearm muscle (single-patient observational follow-up)",
       "comparator_X0": "Single-arm observational clinical follow-up (no randomized control arm)",
       "outcome_variable_Y": "[Endpoint: InVivo_Glycemic_Cure_and_Graft_Longevity | polarity=Higher_Is_Better_Protective_Endpoint | orientation_sign=1 | unit=qualitative_statement]",
@@ -169,7 +173,7 @@
         "Z7_promoter_and_epigenetic_context": "Lentiviral CD47 in post-mitotic primary islets",
         "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo (n=1 T1D patient)"
       },
-      "verbatim_evidence_quote": "Long-Term Survival of Hypoimmune Allogeneic Islets without Immunosuppression (NEJM 2026 Correspondence, DOI: 10.1056/NEJMc2604408).",
+      "verbatim_evidence_quote": null,
       "focal_arm_id": "pmid42430558_arm1",
       "comparator_arm_id": null,
       "dispersion_type": "Not_Reported_in_Source_Sentence",
@@ -180,9 +184,13 @@
         "orientation_sign": 1,
         "matched_lexicon_term": "[REDACTED_NON_OA_EXCERPT: see PMID:42430558 field=omitted_text quote_sha256=4032ee4038775060258f8e68061309aed9bfdea5b574f24324ab7f065202d052]"
       },
-      "dossier_sha256": "9296e6e80d516ab596078ccdd69204039646689cbaaa343131740887ab573e2b",
-      "source_span": "abstract[0:131]|norm=exact",
+      "dossier_sha256": "a66443d6df562513057c9dfeb9d1ed8fa37ade1f59febd32179cfe5b2c53f404",
+      "quote_source_dossier_pmid": "42430558",
+      "source_span": null,
       "statistic_type": "qualitative_statement_only",
+      "p_value_relation": null,
+      "p_value_bound": null,
+      "direction_adjudication_method": "rule_based_heuristic",
       "contrast_metadata": {
         "intervention_label": "UP421 (B2M-/- + CIITA-/- + CD47) primary human islets in forearm muscle (single-patient observational follow-up)",
         "comparator_label": null,
@@ -191,11 +199,7 @@
         "population_or_model": "B2M-/- + CIITA-/- + lentiviral CD47 (~7% replacement dose) (Tier_1_Human_InVivo (n=1 T1D patient))",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
-      },
-      "p_value_relation": null,
-      "p_value_bound": null,
-      "direction_adjudication_method": "rule_based_heuristic",
-      "quote_source_dossier_pmid": "42430558"
+      }
     }
   ],
   "effect_modifier_interactions": [],

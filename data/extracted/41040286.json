@@ -583,7 +583,7 @@
       "source_figure_or_table": "Results para 3",
       "focal_factor_X": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
-      "modifier_variable_Z": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP vs. Contrast_Condition",
+      "modifier_variable_Z": "Prior_Condition vs. Contrast_Condition",
       "modifier_class": "Z3_Immune_Effector_Subset_or_Cytokine_Pathway",
       "level_1_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:41040286 field=level_1_condition_and_effect quote_sha256=b5f67aa9a3a38a09bb7e30a7f5cf7b4e6539266bf3fc91194d1dc7beb838f29e]",
       "level_2_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:41040286 field=level_2_condition_and_effect quote_sha256=fb3e98e935f11e2e41acf87e2f896d5731b77475076693c99e9c7373191f73a2]",

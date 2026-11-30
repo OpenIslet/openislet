@@ -374,7 +374,7 @@
     {
       "effect_id": "pmid29472102_eff6",
       "source_figure_or_table": "Figure 2",
-      "focal_factor_X": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+      "focal_factor_X": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -399,7 +399,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:29472102 field=verbatim_evidence_quote genes=CHGA pert=NONE quote_sha256=be2708dc0b010c11192d5d4b2da3e8e54e46338bb9850272834b6742a3f64a4b]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:29472102 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=be2708dc0b010c11192d5d4b2da3e8e54e46338bb9850272834b6742a3f64a4b]",
       "focal_arm_id": "pmid29472102_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -418,7 +418,7 @@
       "quote_source_dossier_pmid": "29472102",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+        "intervention_label": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
@@ -595,30 +595,6 @@
     }
   ],
   "causal_mechanism_edges": [
-    {
-      "upstream_node": "Biphasic_GSIS_and_Calcium_Coupling",
-      "upstream_node_type": "Secreted_Hormone_or_Chemokine_DAMP",
-      "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "downstream_node_type": "Surface_Ligand_or_Antigen_Presentation",
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:29472102 field=evidence_source quote_sha256=ed1978fed70ed44a7142f4368e05a5937fc43dac1387161f213db3b588ac90da]"
-    },
-    {
-      "upstream_node": "Biphasic_GSIS_and_Calcium_Coupling",
-      "upstream_node_type": "Secreted_Hormone_or_Chemokine_DAMP",
-      "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "downstream_node_type": "Surface_Ligand_or_Antigen_Presentation",
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:29472102 field=evidence_source quote_sha256=22259ac47cda03f5458119bcbc47854a571fba94dcb413c1e14750013c3a29e1]"
-    },
-    {
-      "upstream_node": "Biphasic_GSIS_and_Calcium_Coupling",
-      "upstream_node_type": "Secreted_Hormone_or_Chemokine_DAMP",
-      "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "downstream_node_type": "Surface_Ligand_or_Antigen_Presentation",
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:29472102 field=evidence_source quote_sha256=27831193e666ec7874ec47a91a88ef5ab9a10a98c470986747605949b07fd347]"
-    },
     {
       "upstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "upstream_node_type": "Lineage_Identity_or_Maturation_State",

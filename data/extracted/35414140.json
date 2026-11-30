@@ -570,9 +570,9 @@
     {
       "interaction_id": "pmid35414140_int3",
       "source_figure_or_table": "Fig. 4",
-      "focal_factor_X": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+      "focal_factor_X": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "outcome_Y": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
-      "modifier_variable_Z": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP vs. Condition_2",
+      "modifier_variable_Z": "MAFA_NKX6_1_PDX1_BetaCell_Identity vs. Condition_2",
       "modifier_class": "Z1_Developmental_Timing_or_Stage",
       "level_1_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:35414140 field=level_1_condition_and_effect quote_sha256=4efb31c70916e584d3cea6c766500f229627f987ba9f2d09fc22a8fc90990c47]",
       "level_2_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:35414140 field=level_2_condition_and_effect quote_sha256=13473720c43a110bf3e54256c2e7304175528f5b0f0829b653b6877e47d76fea]",

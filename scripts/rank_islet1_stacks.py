@@ -680,7 +680,15 @@ def build_target_evidence_profiles(studies: list[dict], omics: dict) -> dict:
         # Reject the arithmetic failure instead of emitting an infinite score.
         st[key] = _finite_real(st[key] + amount, f"{st['gene_symbol']}.{key} accumulation")
 
-    source_types = {"FullText_XML_or_PDF", "FullText_Plus_Supplement_or_GEO", "Abstract_Only", "Project_Summary", "Preprint_Superseded_By_Peer_Reviewed", "Review_or_Commentary"}
+    source_types = {
+        "FullText_XML_or_PDF",
+        "FullText_Plus_Supplement_or_GEO",
+        "Abstract_Only",
+        "Citation_Only_No_Abstract_Indexed",
+        "Project_Summary",
+        "Preprint_Superseded_By_Peer_Reviewed",
+        "Review_or_Commentary",
+    }
     pmids = []
     for study in studies:
         metadata = study.get("study_metadata")
@@ -701,6 +709,8 @@ def build_target_evidence_profiles(studies: list[dict], omics: dict) -> dict:
                 raise ValueError("Evidence penalty flags must be boolean")
             for key in ("focal_factor_X", "verbatim_evidence_quote", "outcome_variable_Y"):
                 if key in effect and not isinstance(effect[key], str):
+                    if key == "verbatim_evidence_quote" and effect[key] is None and metadata.get("source_text_type") == "Citation_Only_No_Abstract_Indexed":
+                        continue
                     raise ValueError(f"Evidence {key} must be a string")
         pmids.append(metadata["pmid"])
     if len(pmids) != len(set(pmids)):
@@ -739,6 +749,7 @@ def build_target_evidence_profiles(studies: list[dict], omics: dict) -> dict:
                 "n_studies_total": 0,
                 "n_empirical_studies": 0,
                 "n_project_summary_records_excluded_from_weights": 0,
+                "n_citation_only_records_excluded_from_weights": 0,
                 "n_review_records_excluded_from_weights": 0,
                 "n_superseded_preprint_records_excluded_from_weights": 0,
                 "n_confounded_nonislet_records_excluded_from_weights": 0,
@@ -809,6 +820,7 @@ def build_target_evidence_profiles(studies: list[dict], omics: dict) -> dict:
         pmid = str(meta.get("pmid", ""))
         src_type = meta.get("source_text_type", "")
         is_project_summary = src_type == "Project_Summary"
+        is_citation_only = src_type == "Citation_Only_No_Abstract_Indexed"
         is_review = src_type == "Review_or_Commentary"
         is_superseded_preprint = (
             src_type == "Preprint_Superseded_By_Peer_Reviewed"
@@ -865,6 +877,7 @@ def build_target_evidence_profiles(studies: list[dict], omics: dict) -> dict:
         )
         is_non_weighted_record = (
             is_project_summary
+            or is_citation_only
             or is_superseded_preprint
             or is_review
             or is_confounded_nonislet_conditioned
@@ -895,6 +908,8 @@ def build_target_evidence_profiles(studies: list[dict], omics: dict) -> dict:
             st["n_studies_total"] += 1
             if is_project_summary:
                 st["n_project_summary_records_excluded_from_weights"] += 1
+            elif is_citation_only:
+                st["n_citation_only_records_excluded_from_weights"] += 1
             elif is_superseded_preprint:
                 st["n_superseded_preprint_records_excluded_from_weights"] += 1
             elif is_review:
@@ -912,7 +927,7 @@ def build_target_evidence_profiles(studies: list[dict], omics: dict) -> dict:
 
         study_effs = doc.get("atomic_effects", [])
         n_effs_in_study = max(1, len(study_effs))
-        # Project_Summary (42430558) and Preprint_Superseded_By_Peer_Reviewed (40832357 -> 41202120) are excluded from quantitative evidence weights (A02/A08/A10 + AUDIT-REF)
+        # Citation_Only_No_Abstract_Indexed (42430558), Project_Summary, and Preprint_Superseded_By_Peer_Reviewed (40832357 -> 41202120) are excluded from quantitative evidence weights (A02/A08/A10 + IIP-0040)
         eff_weight = 0.0 if is_non_weighted_record else (0.12 * w) / float(n_effs_in_study)
 
         marker_readout_genes = {"INS", "GCG", "SST", "CHGA", "NKX6-1", "PDX1", "MAFA"}
@@ -3937,7 +3952,7 @@ CANDIDATE_ARCHITECTURES = [
         "base_edit_count_B": 0,
         "edit_stack_specification": [],
         "counter_evidence_and_residual_risks": [
-            "Sole Tier-1 Human Clinical Proof-of-Concept (PMID:40757665; 14-month correspondence follow-up in Carlsson et al. 2026 PMID:42430558, indexed as a zero-weight Project_Summary): Demonstrated C-peptide survival in n=1 human T1D intramuscular forearm sentinel implant (sub-curative sentinel dose) using primary cadaveric islets.",
+            "Sole Tier-1 Human Clinical Proof-of-Concept (PMID:40757665; 14-month correspondence follow-up in Carlsson et al. 2026 PMID:42430558, indexed as Citation_Only_No_Abstract_Indexed [published NEJM Letter 395(8):825-827 with no abstract indexed in PubMed; zero quantitative weight and subordinate to primary report PMID:40757665 for the same single recipient, n = 1]): Demonstrated C-peptide survival in n=1 human T1D intramuscular forearm sentinel implant (sub-curative sentinel dose) using primary cadaveric islets.",
             "Lacks intrinsic cytokine/granzyme shield (PMID:31900242), pre-vascularized oxygen bridge, or pan-lineage suicide switch required for a 0.8B-cell hPSC-derived pediatric curative dose.",
         ],
     },

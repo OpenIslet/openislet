@@ -583,7 +583,7 @@
       "source_figure_or_table": "Figure 2",
       "focal_factor_X": "TGM2 (SmallMolecule_Pharmacological_Modulator — Gate2_Autoantigen_or_Neoantigen_Stealth)",
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
-      "modifier_variable_Z": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP vs. Condition_2",
+      "modifier_variable_Z": "MAFA_NKX6_1_PDX1_BetaCell_Identity vs. Condition_2",
       "modifier_class": "Z2_Genetic_Background_Zygosity_or_Surface_MFI_Dose",
       "level_1_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=level_1_condition_and_effect quote_sha256=96d9b10a1cf910ea30d7db932e43996a557c746cd2a7150e149388deca84d798]",
       "level_2_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=level_2_condition_and_effect quote_sha256=c5e12d5e7f9c840a87fb4890c5fa75a04bd584b4cbd5b19aca1e414fe47440c9]",
@@ -596,7 +596,7 @@
       "source_figure_or_table": "Results para 1",
       "focal_factor_X": "TGM2 (SmallMolecule_Pharmacological_Modulator — Gate2_Autoantigen_or_Neoantigen_Stealth)",
       "outcome_Y": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
-      "modifier_variable_Z": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP vs. Condition_2",
+      "modifier_variable_Z": "BetaCell_Survival_and_Glycemic_Cure vs. Condition_2",
       "modifier_class": "Z2_Genetic_Background_Zygosity_or_Surface_MFI_Dose",
       "level_1_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=level_1_condition_and_effect quote_sha256=35a627304bc614b22a141d65ecbac7aa6075404ee8e80a9614209ebadc7495e8]",
       "level_2_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=level_2_condition_and_effect quote_sha256=4c92035e9360577b497dd53cda45eb2ba4e488b3da6495c0e338c0ac75778e18]",
@@ -620,44 +620,28 @@
   ],
   "causal_mechanism_edges": [
     {
-      "upstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "upstream_node_type": "Surface_Ligand_or_Antigen_Presentation",
+      "upstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
+      "upstream_node_type": "Lineage_Identity_or_Maturation_State",
       "causal_relation": "Activates_or_Upregulates",
       "downstream_node": "ER_Stress_UPR_IRE1_PERK_CHOP_TXNIP",
       "downstream_node_type": "Organelle_or_Metabolic_State",
       "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=evidence_source quote_sha256=7d5f22491e2b85b87f8c642516f42f92c82b6070cce286f4ac720e0e5985b66c]"
     },
     {
-      "upstream_node": "BetaCell_Survival_and_Glycemic_Cure",
-      "upstream_node_type": "Cell_Survival_or_Death_Pathway",
+      "upstream_node": "Alloreactive_CD8_CD4_TCell_or_DSA_Attack",
+      "upstream_node_type": "Immune_or_Abiotic_Stressor",
       "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "downstream_node_type": "Surface_Ligand_or_Antigen_Presentation",
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=evidence_source quote_sha256=f6b45b0764bc9b360c8f547e0977ecf88a3aed3efb68aae44f8cbcfcae1aa54c]"
+      "downstream_node": "Biphasic_GSIS_and_Calcium_Coupling",
+      "downstream_node_type": "Secreted_Hormone_or_Chemokine_DAMP",
+      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=evidence_source quote_sha256=5c329e71f311e4217432e6559c93395487a302a436311c25b72469d4db103f4a]"
     },
     {
-      "upstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "upstream_node_type": "Surface_Ligand_or_Antigen_Presentation",
-      "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "ER_Stress_UPR_IRE1_PERK_CHOP_TXNIP",
-      "downstream_node_type": "Organelle_or_Metabolic_State",
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=evidence_source quote_sha256=a87e781022567164767d2c2cbf654c9864ee19ed4161b9893a7e2adc464549b6]"
-    },
-    {
-      "upstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "upstream_node_type": "Surface_Ligand_or_Antigen_Presentation",
-      "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "IFNg_IFNa_IL1b_TNFa_Cytokine_Challenge",
-      "downstream_node_type": "Immune_or_Abiotic_Stressor",
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=evidence_source quote_sha256=0d53f330a69c996e350757bd8c939fe0f693a940d44356680b478a3e76897fbe]"
-    },
-    {
-      "upstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "upstream_node_type": "Surface_Ligand_or_Antigen_Presentation",
+      "upstream_node": "Alloreactive_CD8_CD4_TCell_or_DSA_Attack",
+      "upstream_node_type": "Immune_or_Abiotic_Stressor",
       "causal_relation": "Activates_or_Upregulates",
       "downstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "downstream_node_type": "Lineage_Identity_or_Maturation_State",
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=evidence_source quote_sha256=5ac496795f56c0e3ce4a35f9e63b00401c75f417494d569205d73ecd500d7071]"
+      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:35966081 field=evidence_source quote_sha256=b29e643c3c62f00693a53b68c9e328af4810f11a1fd4c1f78224062ce9ae6c3e]"
     }
   ],
   "cross_study_discovery_bridges": {

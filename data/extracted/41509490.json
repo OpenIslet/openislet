@@ -649,12 +649,12 @@
       "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:41509490 field=evidence_source quote_sha256=b2bd1dc6792286c46b3c1f7d10ab56d85732b56c4f7f77395bae01ac982d37a6]"
     },
     {
-      "upstream_node": "CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
-      "upstream_node_type": "Surface_Ligand_or_Antigen_Presentation",
+      "upstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
+      "upstream_node_type": "Lineage_Identity_or_Maturation_State",
       "causal_relation": "Inhibits_or_Downregulates",
-      "downstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
+      "downstream_node": "OffTarget_SLC18A1_Enterochromaffin_Depletion",
       "downstream_node_type": "Lineage_Identity_or_Maturation_State",
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:41509490 field=evidence_source quote_sha256=0a28b8e510b555c2ac257c4807690f14a9e718ee066f1daaf430e8ad1ff18a43]"
+      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:41509490 field=evidence_source quote_sha256=f1b4d9f99b88bb0608f05b182860274a9051d49dd840da45938bd2d1ce002c19]"
     }
   ],
   "cross_study_discovery_bridges": {

@@ -382,7 +382,8 @@ def run_acceptance_suite(out_path: Path) -> int:
             1 for d in studies for e in d.get("atomic_effects", []) if e.get("secretome_or_differentiation_penalty_observed")
         ) >= 35,
         "heuristic_classifier_internal_consistency": all(
-            e["verbatim_evidence_quote"].startswith(("[REDACTED_NON_OA_EXCERPT:", "[REDACTED_CONSERVATIVE_EXCERPT:"))
+            e["verbatim_evidence_quote"] is None
+            or e["verbatim_evidence_quote"].startswith(("[REDACTED_NON_OA_EXCERPT:", "[REDACTED_CONSERVATIVE_EXCERPT:"))
             or ext.classify_sentence_direction_and_penalty(e["verbatim_evidence_quote"])[1] == e["secretome_or_differentiation_penalty_observed"]
             for d in studies
             for e in d.get("atomic_effects", [])

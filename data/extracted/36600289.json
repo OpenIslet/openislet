@@ -573,7 +573,7 @@
       "source_figure_or_table": "Results para 3",
       "focal_factor_X": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "outcome_Y": "Metabolic_and_Biphasic_GSIS_Maturation",
-      "modifier_variable_Z": "MAFA_NKX6_1_PDX1_BetaCell_Identity vs. CHGA_WE14_Hybrid_Insulin_Peptide_HIP",
+      "modifier_variable_Z": "MAFA_NKX6_1_PDX1_BetaCell_Identity vs. Condition_2",
       "modifier_class": "Z3_Immune_Effector_Subset_or_Cytokine_Pathway",
       "level_1_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:36600289 field=level_1_condition_and_effect quote_sha256=9d0cfc86eafbd8fdee57cfae74ac90187f0809c415bbd2eb81064e10b99b5377]",
       "level_2_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:36600289 field=level_2_condition_and_effect quote_sha256=e150e38e3973548a2641dbe219d469ba16244532808355862caa743d3bcbce81]",

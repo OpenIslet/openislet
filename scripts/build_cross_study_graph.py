@@ -119,6 +119,55 @@ def _validate_graph_references(doc: dict, path: str) -> None:
         identifiers = [row[identifier] for row in doc[collection]]
         if any(not isinstance(value, str) or not value for value in identifiers) or len(identifiers) != len(set(identifiers)):
             raise ValueError(f"{path}: {identifier} values must be nonempty and unique")
+    _meta = doc.get("study_metadata") or {}
+    _src_type = str(_meta.get("source_text_type") or "")
+    _abstract_indexed = _meta.get("abstract_indexed")
+    _title_norm = re.sub(r"\s+", " ", str(_meta.get("title") or "").strip()).rstrip(".?!:;").lower()
+    _bib_re = re.compile(
+        r"(?:\bDOI\b|10\.\d{4,9}/\S+"
+        r"|\b(?:NEJM|N\.?\s*Engl\.?\s*J\.?\s*Med\.?|Correspondence|Letter)\b.{0,40}\b(?:19|20)\d{2}\b"
+        r"|\b(?:19|20)\d{2}\b.{0,40}\b(?:NEJM|N\.?\s*Engl\.?\s*J\.?\s*Med\.?|Correspondence|Letter)\b"
+        r"|\b\d{1,4}\(\d{1,3}\):\s*\d+\s*[-\u2013\u2014]\s*\d+\b)",
+        flags=re.IGNORECASE,
+    )
+    _bib_strip_re = re.compile(
+        r"(?:10\.\d{4,9}/[^\s,;)\]]+"
+        r"|\b(?:doi|pmid|pmcid|nejm|n\.?\s*engl\.?\s*j\.?\s*med\.?|correspondence|letter|commentary|editorial|vol(?:ume)?|issue|no|pp?|et\s+al)\b"
+        r"|\b(?:19|20)\d{2}\b"
+        r"|\b\d{1,5}(?:\(\d{1,4}\))?(?::\s*\d+(?:[-\u2013\u2014]\d+)?)?\b"
+        r"|[\s\(\)\[\]\{\}:;,.\-\u2013\u2014/]+)",
+        flags=re.IGNORECASE,
+    )
+    _span_zero_re = re.compile(r"^[A-Za-z0-9_.\[\]]+\[0:(\d+)\]\|norm=(?:exact|whitespace_normalized)$")
+    for _eff_p in doc.get("atomic_effects", []):
+        _eid_p = str(_eff_p.get("effect_id") or "")
+        _q_p = _eff_p.get("verbatim_evidence_quote")
+        _sp_p = _eff_p.get("source_span")
+        if (_q_p is None) != (_sp_p is None):
+            raise ValueError(f"{path}: {_eid_p} R1/R2 violation — verbatim_evidence_quote and source_span must either both be null or both be non-null")
+        if _q_p is None and _sp_p is None:
+            if not (_src_type == "Citation_Only_No_Abstract_Indexed" and _abstract_indexed is False):
+                raise ValueError(f"{path}: {_eid_p} R1 violation — null quote/source_span allowed strictly on Citation_Only_No_Abstract_Indexed with abstract_indexed=False")
+            continue
+        if isinstance(_sp_p, str) and _sp_p.startswith("abstract[") and (
+            _src_type == "Citation_Only_No_Abstract_Indexed" or _abstract_indexed is False
+        ):
+            raise ValueError(f"{path}: {_eid_p} R1 violation — abstract[...] source_span {_sp_p!r} forbidden on citation-only/unindexed-abstract record")
+        if isinstance(_q_p, str) and not _q_p.startswith(("[REDACTED_NON_OA_EXCERPT:", "[REDACTED_CONSERVATIVE_EXCERPT:")):
+            _nq_p = re.sub(r"\s+", " ", _q_p.strip()).rstrip(".?!:;").lower()
+            if _title_norm and _nq_p:
+                if _nq_p == _title_norm:
+                    raise ValueError(f"{path}: {_eid_p} R2 violation — verbatim_evidence_quote echoes study title")
+                if _nq_p.startswith(_title_norm):
+                    _rem_p = _nq_p[len(_title_norm):].strip()
+                    if not _rem_p or _bib_strip_re.sub("", _rem_p) == "" or (
+                        re.fullmatch(r"[\(\[].*[\)\]]", _rem_p) and _bib_re.search(_rem_p)
+                    ):
+                        raise ValueError(f"{path}: {_eid_p} R2 violation — verbatim_evidence_quote echoes title+bibliographic citation label")
+            if isinstance(_sp_p, str):
+                _m0 = _span_zero_re.match(_sp_p)
+                if _m0 and int(_m0.group(1)) == len(_q_p) and _bib_re.search(_q_p):
+                    raise ValueError(f"{path}: {_eid_p} R2 violation — coextensive [0:{len(_q_p)}] span carries bibliographic furniture")
     arms = {arm["arm_id"]: arm for arm in doc["arms"]}
     _subtrial_stop = {
         "pmid", "arm", "arms", "ctrl", "ref", "control", "controls", "cohort", "cohorts",
@@ -443,6 +492,7 @@ def main() -> None:
     regime_thresholds = []
     superseded_preprint_records_excluded = []
     project_summary_records_excluded = []
+    citation_only_records_excluded = []
     review_records_excluded = []
 
     for doc in studies:
@@ -475,6 +525,9 @@ def main() -> None:
             continue
         if src_type == "Project_Summary":
             project_summary_records_excluded.append(pmid)
+            continue
+        if src_type == "Citation_Only_No_Abstract_Indexed":
+            citation_only_records_excluded.append(pmid)
             continue
 
         for arm in doc.get("arms", []):
@@ -815,7 +868,7 @@ def main() -> None:
             non_superseded_effects_count += len(doc.get("atomic_effects", []))
             non_superseded_modifiers_count += len(doc.get("effect_modifier_interactions", []))
             non_superseded_causal_edges_count += len(doc.get("causal_mechanism_edges", []))
-        if is_sup or src_type == "Project_Summary":
+        if is_sup or src_type in ("Project_Summary", "Citation_Only_No_Abstract_Indexed"):
             continue
         active_arms_count += len(doc.get("arms", []))
         active_modifiers_count += len(doc.get("effect_modifier_interactions", []))
@@ -846,7 +899,11 @@ def main() -> None:
 
     active_studies_list = [
         doc for doc in studies
-        if doc.get("study_metadata", {}).get("source_text_type") not in ("Preprint_Superseded_By_Peer_Reviewed", "Project_Summary")
+        if doc.get("study_metadata", {}).get("source_text_type") not in (
+            "Preprint_Superseded_By_Peer_Reviewed",
+            "Project_Summary",
+            "Citation_Only_No_Abstract_Indexed",
+        )
         and not bool(doc.get("study_metadata", {}).get("superseded_by_pmid"))
     ]
     review_pmids_dynamic = sorted(
@@ -874,6 +931,7 @@ def main() -> None:
         "validated_studies_count": len(studies),
         "superseded_preprint_records_excluded_from_graph": superseded_preprint_records_excluded,
         "project_summary_records_excluded_from_graph": project_summary_records_excluded,
+        "citation_only_records_excluded_from_graph": citation_only_records_excluded,
         "review_records_excluded_from_graph": review_records_excluded,
         "total_arms_extracted": total_arms,
         "total_atomic_effects_extracted": total_atomic_effects,
@@ -886,6 +944,7 @@ def main() -> None:
             "non_superseded_studies_count": len(studies) - len(superseded_preprint_records_excluded),
             "superseded_preprint_studies_excluded_count": len(superseded_preprint_records_excluded),
             "project_summary_studies_excluded_count": len(project_summary_records_excluded),
+            "citation_only_studies_excluded_count": len(citation_only_records_excluded),
             "review_studies_in_corpus_count": n_review_dyn,
             "review_studies_pmids": review_pmids_dynamic,
             "active_preprints_without_in_corpus_peer_reviewed_twin_pmids": active_preprint_pmids_dynamic,
@@ -893,6 +952,7 @@ def main() -> None:
                 "validated_studies_total": len(studies),
                 "superseded_preprints_excluded": len(superseded_preprint_records_excluded),
                 "project_summaries_excluded": len(project_summary_records_excluded),
+                "citation_only_records_excluded": len(citation_only_records_excluded),
                 "non_superseded_studies_total": len(studies) - len(superseded_preprint_records_excluded),
                 "active_deduplicated_studies_total": n_active_dedup,
                 "review_records_flagged": n_review_dyn,

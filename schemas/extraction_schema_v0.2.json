@@ -85,9 +85,34 @@
             "FullText_XML_or_PDF",
             "FullText_Plus_Supplement_or_GEO",
             "Abstract_Only",
+            "Citation_Only_No_Abstract_Indexed",
             "Project_Summary",
             "Preprint_Superseded_By_Peer_Reviewed",
             "Review_or_Commentary"
+          ]
+        },
+        "abstract_indexed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "subordinate_followup_to_pmid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bibliographic_volume_issue_pages": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_scope_limits": {
+          "type": [
+            "string",
+            "null"
           ]
         },
         "superseded_by_pmid": {
@@ -997,7 +1022,10 @@
             "additionalProperties": false
           },
           "verbatim_evidence_quote": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "focal_arm_id": {
             "type": "string",
@@ -1103,7 +1131,10 @@
             ]
           },
           "source_span": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "pattern": "^(abstract|title|fulltext_data_sections\\.(results_paragraphs|figure_legends|methods_paragraphs)\\[\\d+\\](\\.caption)?)\\[\\d+:\\d+\\](\\|norm=(exact|whitespace_normalized))?$"
           },
           "statistic_type": {

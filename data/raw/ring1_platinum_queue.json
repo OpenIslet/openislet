@@ -6,15 +6,15 @@
   "superseded_preprint_twins_count": 14,
   "non_superseded_studies_count": 590,
   "active_deduplicated_studies_count": 589,
-  "non_empirical_project_summary_count": 1,
+  "non_empirical_project_summary_count": 0,
   "non_empirical_review_count": 1,
   "active_empirical_studies_count": 588,
   "ring1_study_type_breakdown": {
     "Empirical_Experimental": 583,
     "Preprint_Superseded_By_Peer_Reviewed": 14,
     "Review": 1,
-    "Project_Summary": 1,
-    "Clinical_Trial_Report": 5
+    "Clinical_Trial_Report": 5,
+    "Citation_Only_No_Abstract_Indexed": 1
   },
   "studies": [
     {
@@ -11566,9 +11566,9 @@
       "first_author": "Carlsson PO",
       "senior_author": "Schrepfer S",
       "title": "Long-Term Survival of Hypoimmune Allogeneic Islets without Immunosuppression.",
-      "record_study_type": "Project_Summary",
+      "record_study_type": "Citation_Only_No_Abstract_Indexed",
       "is_active_empirical_study": false,
-      "data_accessibility_class": "Abstract_Only",
+      "data_accessibility_class": "Citation_Only_No_Abstract_Indexed",
       "geo_gse_accessions": [],
       "estimated_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only",
       "matched_pillars": [
@@ -15973,5 +15973,6 @@
       "41617975": "dfb1ed97ab11ab90530ffc9d4a30c2a0313a5093df5e49c938d75a2e4079101f",
       "41993274": "2948267779f197c2c851cb576d854e0884617b2cd4f506a52f501c914246403b"
     }
-  }
+  },
+  "citation_only_no_abstract_count": 1
 }

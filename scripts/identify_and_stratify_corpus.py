@@ -49,7 +49,8 @@ SUPERSEDED_PREPRINT_PMIDS = {
     "39211206", "39763971", "40236391", "40777266", "41542419",
     "39211191", "37886586", "41509220", "37905040",
 }
-PROJECT_SUMMARY_PMIDS = {"42430558"}
+PROJECT_SUMMARY_PMIDS: set[str] = set()
+CITATION_ONLY_NO_ABSTRACT_PMIDS = {"42430558"}
 REVIEW_PMIDS = {"35482056"}
 CLINICAL_TRIAL_REPORT_PMIDS = {"40251154"}
 
@@ -253,6 +254,8 @@ def main(allow_title_only_fallback: bool = False) -> None:
 
         if pmid in SUPERSEDED_PREPRINT_PMIDS:
             record_study_type = "Preprint_Superseded_By_Peer_Reviewed"
+        elif pmid in CITATION_ONLY_NO_ABSTRACT_PMIDS:
+            record_study_type = "Citation_Only_No_Abstract_Indexed"
         elif pmid in PROJECT_SUMMARY_PMIDS:
             record_study_type = "Project_Summary"
         elif pmid in REVIEW_PMIDS:
@@ -313,7 +316,11 @@ def main(allow_title_only_fallback: bool = False) -> None:
     active_deduplicated_count = sum(
         1
         for r in ring1_queue
-        if r["record_study_type"] != "Preprint_Superseded_By_Peer_Reviewed" and r["pmid"] != "42430558"
+        if r["record_study_type"] not in (
+            "Preprint_Superseded_By_Peer_Reviewed",
+            "Project_Summary",
+            "Citation_Only_No_Abstract_Indexed",
+        )
     )
     active_empirical_count = sum(1 for r in ring1_queue if r["is_active_empirical_study"])
 
@@ -347,6 +354,7 @@ def main(allow_title_only_fallback: bool = False) -> None:
         "ring1_non_superseded_studies_count": non_superseded_count,
         "ring1_active_deduplicated_studies_count": active_deduplicated_count,
         "ring1_non_empirical_project_summary_count": ring1_study_type_counts["Project_Summary"],
+        "ring1_citation_only_no_abstract_count": ring1_study_type_counts["Citation_Only_No_Abstract_Indexed"],
         "ring1_non_empirical_review_count": ring1_study_type_counts["Review"],
         "ring1_active_empirical_studies_count": active_empirical_count,
         "ring1_study_type_breakdown": dict(ring1_study_type_counts),
@@ -391,6 +399,7 @@ def main(allow_title_only_fallback: bool = False) -> None:
                 "non_superseded_studies_count": non_superseded_count,
                 "active_deduplicated_studies_count": active_deduplicated_count,
                 "non_empirical_project_summary_count": ring1_study_type_counts["Project_Summary"],
+                "citation_only_no_abstract_count": ring1_study_type_counts["Citation_Only_No_Abstract_Indexed"],
                 "non_empirical_review_count": ring1_study_type_counts["Review"],
                 "active_empirical_studies_count": active_empirical_count,
                 "ring1_study_type_breakdown": dict(ring1_study_type_counts),
@@ -418,6 +427,7 @@ def main(allow_title_only_fallback: bool = False) -> None:
                 "ring1_non_superseded_studies_count": non_superseded_count,
                 "ring1_active_deduplicated_studies_count": active_deduplicated_count,
                 "ring1_non_empirical_project_summary_count": ring1_study_type_counts["Project_Summary"],
+                "ring1_citation_only_no_abstract_count": ring1_study_type_counts["Citation_Only_No_Abstract_Indexed"],
                 "ring1_non_empirical_review_count": ring1_study_type_counts["Review"],
                 "ring1_active_empirical_studies_count": active_empirical_count,
                 "ring1_study_type_breakdown": dict(ring1_study_type_counts),
@@ -430,6 +440,7 @@ def main(allow_title_only_fallback: bool = False) -> None:
                     f"{len(ring1_queue)} Ring-1 bibliographic records; {non_superseded_count} non-superseded; "
                     f"{active_deduplicated_count} active deduplicated; {active_empirical_count} active empirical. "
                     f"Excluded project summaries: {ring1_study_type_counts['Project_Summary']}; "
+                    f"citation-only (no abstract indexed): {ring1_study_type_counts['Citation_Only_No_Abstract_Indexed']}; "
                     f"reviews: {ring1_study_type_counts['Review']}; "
                     f"superseded preprints: {ring1_study_type_counts['Preprint_Superseded_By_Peer_Reviewed']}."
                 ),
