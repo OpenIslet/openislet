@@ -185,6 +185,12 @@
       "pubdate_year": "1997",
       "title": "Characterization of the chicken beta-globin insulator."
     },
+    "9108084": {
+      "first_author": "Allison J",
+      "journal": "Proc Natl Acad Sci U S A",
+      "pubdate_year": "1997",
+      "title": "Transgenic expression of CD95 ligand on islet beta cells induces a granulocytic infiltration but does not confer immune privilege upon islet allografts"
+    },
     "9184229": {
       "first_author": "Muhlethaler-Mottet A",
       "journal": "EMBO J",
@@ -310,6 +316,12 @@
       "journal": "J Mol Biol",
       "pubdate_year": "2000",
       "title": "Active and inhibited human catalase structures: ligand and NADPH binding and catalytic mechanism."
+    },
+    "10728379": {
+      "first_author": "Huber SA",
+      "journal": "Cardiovasc Res",
+      "pubdate_year": "2000",
+      "title": "T cells expressing the gamma delta T cell receptor induce apoptosis in cardiac myocytes"
     },
     "10761923": {
       "first_author": "Fuentes-Prior P",
@@ -743,6 +755,12 @@
       "pubdate_year": "2007",
       "title": "ARMET is a soluble ER protein induced by the unfolded protein response via ERSE-II element."
     },
+    "17804164": {
+      "first_author": "Northup A",
+      "journal": "J Hazard Mater",
+      "pubdate_year": "2008",
+      "title": "Calcium peroxide (CaO2) for use in modified Fenton chemistry"
+    },
     "17926672": {
       "first_author": "Dalla Man C",
       "journal": "IEEE Trans Biomed Eng",
@@ -952,6 +970,12 @@
       "journal": "Mol Ther",
       "pubdate_year": "2010",
       "title": "Effect of genome size on AAV vector packaging."
+    },
+    "20042454": {
+      "first_author": "Shima H",
+      "journal": "Int Immunol",
+      "pubdate_year": "2010",
+      "title": "Identification of TOSO/FAIM3 as an Fc receptor for IgM"
     },
     "20086230": {
       "first_author": "Vendrame F",
@@ -1343,6 +1367,12 @@
       "pubdate_year": "2013",
       "title": "Candidate genes for type 1 diabetes modulate pancreatic islet inflammation and β-cell apoptosis."
     },
+    "24024120": {
+      "first_author": "Dharmadhikari G",
+      "journal": "Mol Metab",
+      "pubdate_year": "2012",
+      "title": "TOSO promotes β-cell proliferation and protects from apoptosis"
+    },
     "24065585": {
       "first_author": "Markov DA",
       "journal": "Biomed Microdevices",
@@ -1577,6 +1607,12 @@
       "pubdate_year": "2015",
       "title": "Controlled aggregation of primary human pancreatic islet cells leads to glucose-responsive pseudoislets comparable to native islets."
     },
+    "25888699": {
+      "first_author": "Kubagawa H",
+      "journal": "J Immunol",
+      "pubdate_year": "2015",
+      "title": "Nomenclature of Toso, Fas apoptosis inhibitory molecule 3, and IgM FcR"
+    },
     "25893782": {
       "first_author": "Pepper AR",
       "journal": "Nat Biotechnol",
@@ -1684,6 +1720,12 @@
       "journal": "Eur J Immunol",
       "pubdate_year": "2016",
       "title": "Type 1 diabetes associated HLA-DQ2 and DQ8 molecules are relatively resistant to HLA-DM mediated release of invariant chain-derived CLIP peptides."
+    },
+    "26758067": {
+      "first_author": "Joglekar MV",
+      "journal": "Apoptosis",
+      "pubdate_year": "2016",
+      "title": "Human islet cells are killed by BID-independent mechanisms in response to FAS ligand"
     },
     "26773144": {
       "first_author": "Radichev IA",
@@ -2747,6 +2789,18 @@
       "pubdate_year": "2022",
       "title": "Ramifications of the HLA-I Allelic Reactivity of Anti-HLA-E*01:01 and Anti-HLA-E*01:03 Heavy Chain Monoclonal Antibodies in Comparison with Anti-HLA-I IgG Reactivity in Non-Alloimmunized Males, Melanoma-Vaccine Recipients, and End-Stage Renal Disease Patients."
     },
+    "35347236": {
+      "first_author": "Li D",
+      "journal": "Commun Biol",
+      "pubdate_year": "2022",
+      "title": "Mouse and human antibodies bind HLA-E-leader peptide complexes and enhance NK cell cytotoxicity"
+    },
+    "35362224": {
+      "first_author": "Willemen NGA",
+      "journal": "Adv Healthc Mater",
+      "pubdate_year": "2022",
+      "title": "Enzyme-Mediated Alleviation of Peroxide Toxicity in Self-Oxygenating Biomaterials"
+    },
     "35470158": {
       "first_author": "Saevarsdottir S",
       "journal": "Ann Rheum Dis",
@@ -3274,6 +3328,12 @@
       "journal": "PNAS Nexus",
       "pubdate_year": "2024",
       "title": "Proinsulin C-peptide is a major source of HLA-DQ8 restricted hybrid insulin peptides recognized by human islet-infiltrating CD4(+) T cells."
+    },
+    "39558141": {
+      "first_author": "Menegatti S",
+      "journal": "Nat Biomed Eng",
+      "pubdate_year": "2024",
+      "title": "Ablation of FAS confers allogeneic CD3(-) CAR T cells with resistance to rejection by T cells and natural killer cells"
     },
     "39571901": {
       "first_author": "Xia F",

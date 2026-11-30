@@ -1,0 +1,204 @@
+{
+  "schema_version": "iip0045_cao2_coupled_gate31_side_contract_v0.8.0",
+  "proposal_id": "IIP-0045",
+  "contribution_id": "IIP-0045",
+  "decision_id": "DEC-125",
+  "gate_id": "GATE-31",
+  "graveyard_card_id": "GY-031",
+  "graveyard_guardrail_id": "OFFGRID_GUARD_021_DECOUPLED_CAO2_BEAD_SIZE_AND_RELEASE_HALFLIFE_GATING",
+  "github_issue_url": "https://github.com/openislet/openislet/issues/45",
+  "contributor_handle": "frafra013",
+  "contributor_name": "giufra",
+  "generated_date": "2026-12-01",
+  "live_odds_credit_pp": 0.0,
+  "live_headline_delta_pp_today": 0.0,
+  "unvalidated_computational_hypotheses_only": true,
+  "zero_lims_touch_implementation_compliance": {
+    "implementation_architecture": "ZERO_LIMS_TOUCH_ADDITIVE_COUPLED_GATE31_SIDE_CONTRACT",
+    "frozen_lims_files_modified": [],
+    "frozen_lims_files_sha256_pins": {
+      "scripts/wetlab_contract.py": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+      "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
+      "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f"
+    },
+    "frozen_pareto_sha256": "591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575",
+    "stage0_execution_playbook_sec4119_and_sec4120_untouched": true,
+    "playbook_sec4120_sha256": "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8",
+    "companion_protocol_doc": "docs/GATE-31-CAO2-BEAD-HALFLIFE-BARRIER-COUPLED-PROTOCOL.md",
+    "standalone_verifier": "scripts/verify_iip0045_cao2_coupled_gate31.py",
+    "verification_artifact": "data/extracted/iip0045_cao2_coupled_gate31_verification_v0.8.0.json",
+    "decision_tree_append_only_key": "cao2_coupled_bead_halflife_barrier_gate31_iip_0045",
+    "graveyard_new_ids_allocated": 1,
+    "graveyard_new_card_ids": [
+      "GY-031"
+    ],
+    "graveyard_existing_card_clarified": "GY-013"
+  },
+  "applicable_product_scope": {
+    "applicable_routes": [
+      "SUPRAFASCIAL_350UM_CAO2_CATALASE_POUCH",
+      "ROUTE_1_CAO2_390UM_EXPANDED_PLANAR_BARRIER",
+      "ROUTE_1_CAO2_350UM_COMPRESSED_PLANAR_BARRIER"
+    ],
+    "applicable_designs": [
+      "A",
+      "X"
+    ],
+    "excluded_non_cao2_designs": [
+      "B",
+      "Y",
+      "D1",
+      "Z"
+    ],
+    "scope_rationale": "Gate 31 applies strictly to CaO2-bearing Route 1 assemblies in Designs A and X (conserved patient inventory 791.5 mg CaO2 = 10.9811 mmol for 500,000 IEQ). Design B carries no CaO2, Design Z is a 140 um bead-free pre-vascularized sheet, and staged Designs Y / D1b-Auto-C v2 use the bead-free removable Route 3P planar envelope; submitting a non-CaO2 product or Design B to Gate 31 fails closed with OUT_OF_SCOPE_NON_CAO2_ROUTE."
+  },
+  "forensic_provenance_audit_68h_and_barrier_geometry": {
+    "sixty_eight_hour_half_life_origin": {
+      "parameter_value_h": 68.0,
+      "first_order_rate_constant_h_inv": 0.010193340890941016,
+      "true_provenance_classification": "OPENISLET_MODELING_DESIGN_TARGET_UNVALIDATED_NOT_FROM_PEDRAZA_2012",
+      "pedraza_2012_pmid": "22371586",
+      "pedraza_2012_pmcid": "PMC3306668",
+      "pedraza_2012_verified_observation": "25 wt% (10.55 vol%) monolithic PDMS-CaO2 disk generated oxygen for more than 6 weeks (>42 d) at an average rate of 0.026 mM/day; zero occurrences of 'half-life' or '68 h' appear anywhere in PMC3306668.",
+      "historical_misattribution_repaired": "Prior prose in OQ-005, blueprint-spec.md, Stage-0 Execution Playbook Readout 5, and contributions.json (IIP-0010 summary) implied 68.0 h was carried over from Pedraza 2012; IIP-0045 (DEC-125) corrects all four surfaces to state explicitly that 68.0 h is an unvalidated OpenIslet modeling target tuned to the 72-h avascular bridge, whereas Pedraza 2012 demonstrated >6 wk sustained disk release."
+    },
+    "barrier_film_geometry_resolution": {
+      "authoritative_geometry": "PLANAR_CO_CAST_CELL_FREE_RHCAT_P04040_HYDROGEL_BARRIER_FILM_PER_LAMINA_FACE",
+      "thickness_per_face_um_min": 20.0,
+      "lamina_thickness_um": 100.0,
+      "reconciled_slab_modes": [
+        "EXPANDED_390UM_2X125UM_BANDS",
+        "FIXED_350UM_2X105UM_BANDS"
+      ],
+      "forbidden_misreading": "PER_BEAD_CONFORMAL_20UM_SHELL_ON_50UM_BEADS",
+      "geometric_unbuildability_proof": "A 20 um conformal shell around a 50 um wet-sieved bead increases outer diameter to 90 um (5.832x volume; 8.000x at 40 um; 12.704x at 30 um), expanding Design X's 1.1600 cm^3 bead volume to 6.7651 cm^3 (338.3% of the 2.0000 cm^3 100 um lamina, 5.29x the 0.64 random-close-packing ceiling) and Layout B's 1.9626 cm^3 beads to 11.4456 cm^3 (480.9% of the 2.3800 cm^3 lamina). By contrast, planar 2 x 20 um co-cast catalase-hydrogel barrier sheets flanking the central lamina add 0.8000 cm^3 on 200 cm^2 (1.3333 cm^3 on 333.33 cm^2) without altering intra-lamina bead packing.",
+      "hydrogel_sheet_vs_accolla_pdms_shell_distinction": "Accolla et al. 2023 (PMID:36971050 / PMC10522802) coated 106-212 and 300-600 um high-porosity OxySite microbeads with a ~17.5 +/- 1.9 um hydrophobic PDMS shell, cutting Day-1 H2O2 13-fold (P < 0.0001, Fig. 6D) while significantly reducing overall O2 generation (P = 0.0007, Fig. 6C) and inducing a 1-3 day lag in O2 kinetics on standard/low-porogen variants. OpenIslet specifies hydrated planar P04040 catalase-hydrogel sheets rather than hydrophobic PDMS shells, yet Gate 31-B empirically gates both Hour 0-24 early-O2 delivery (>=70% of nominal target curve) and 0-72 h cumulative O2 yield (>=0.25 of 72-h graft+iEC demand) on the finished assembled coupon so any unexpected barrier-induced O2 lag or attenuation fails closed."
+    }
+  },
+  "conserved_patient_cao2_inventory": {
+    "curative_dose_ieq": 500000,
+    "cao2_mass_mg": 791.49,
+    "cao2_mass_mg_nominal_display": 791.5,
+    "cao2_moles_mmol": 10.9811,
+    "areal_loading_200cm2_mg_cm2": 3.9575,
+    "areal_loading_333p33cm2_mg_cm2": 2.3745,
+    "inventory_tolerance_rel_pct": 5.0
+  },
+  "executable_stage0_gates": {
+    "Gate_31_A_Bead_Crystal_PSD_and_Planar_Barrier_Geometry": {
+      "description": "Couples wet-sieved PDMS-CaO2 composite microbead volume d99 <= 50.0 um, milled CaO2 crystal PSD reporting, crystal-to-bead wall feasibility (crystal d99 < microbead d50 so crystals are encapsulated inside PDMS rather than protruding bare), and verified planar co-cast >= 20.0 um recombinant human P04040 catalase-hydrogel barrier films per lamina face on the exact same lot.",
+      "thresholds": {
+        "microbead_volume_d99_um_upper95_max": 50.0,
+        "cao2_crystal_d99_um_must_be_strictly_less_than_microbead_d50_um": true,
+        "barrier_geometry_mode_allowed": [
+          "PLANAR_CO_CAST_LAMINA_FACE_HYDROGEL_FILM"
+        ],
+        "barrier_geometry_mode_forbidden": [
+          "PER_BEAD_CONFORMAL_SHELL",
+          "HYDROPHOBIC_PDMS_RATE_LIMITING_SHELL",
+          "UNCOATED_NO_BARRIER"
+        ],
+        "planar_barrier_film_thickness_per_face_um_lower95_min": 20.0,
+        "catalase_uniprot_accession_required": "P04040",
+        "reconciled_slab_geometry_modes_allowed": [
+          "EXPANDED_390UM_2X125UM_BANDS",
+          "FIXED_350UM_2X105UM_BANDS"
+        ]
+      }
+    },
+    "Gate_31_B_Same_Lot_Coupled_HalfLife_Kinetics_O2_AntiLag_and_H2O2": {
+      "description": "Enforces coupled same-lot measurement of empirical 336-h O2-release half-life (t_1/2), kinetic-law classification, early-bridge O2 anti-lag delivery (third coupling), 0-72 h cumulative O2 release, and peak islet-plane H2O2 + two-timepoint P04040 catalase retention at conserved 791.5 mg patient-equivalent areal loading.",
+      "thresholds": {
+        "same_lot_identity_binding_required": true,
+        "conserved_inventory_mg_per_500k_ieq_range": [
+          751.9,
+          831.1
+        ],
+        "t_half_h_window_t50_36h_first_order_or_reaction_shrinking_core": [
+          34.0,
+          87.0
+        ],
+        "t_half_h_window_t50_60h_first_order_or_reaction_shrinking_core": [
+          34.0,
+          68.0
+        ],
+        "t_half_h_hard_burst_floor_u95_peroxide_cliff_note": "In live conserved-791.5 mg 3D FVM replays with full 73,800 IU 2x20 um planar barrier, t_1/2 <= 24 h breaches Tier-1 2.5 uM at Hour 0 (2.8236 uM) and t_1/2 <= 12 h breaches Tier-2 5.0 uM hard stop (5.6509 uM; 16.9967 uM at 4 h); therefore L95(t_1/2) < 34.0 h fails closed.",
+        "kinetic_law_allowed_codes": [
+          0,
+          1
+        ],
+        "kinetic_law_code_map": {
+          "0": "first_order",
+          "1": "reaction_shrinking_core",
+          "2": "ginstling_brounshtein_diffusion"
+        },
+        "ginstling_brounshtein_disqualified_at_t50_60h": true,
+        "hour0_to_24h_o2_delivery_fraction_of_nominal_target_lower95_min": 0.70,
+        "hour0_to_24h_anti_lag_physical_basis": "In live 3D FVM acute t=18h replays (390 um, 80 um clusters, t_1/2=68 h), attenuating chemical O2 below ~0.68x (e.g., 0.50x -> 13.30 mmHg, 0.00x -> 8.61 mmHg) drops worst-face pO2 below the 15.0 mmHg insulin-secretion floor (vs 15.22 mmHg at 0.70x and 18.01 mmHg at 1.00x).",
+        "cumulative_0_to_72h_o2_fraction_of_72h_demand_lower95_min": 0.25,
+        "islet_plane_h2o2_tier1_target_uM_upper95_max": 2.5,
+        "islet_plane_h2o2_tier2_hard_stop_uM_upper95_max": 5.0,
+        "day7_catalase_retention_pct_lower95_min": 70.0,
+        "day14_retained_catalase_iu_333cm2_lower95_min": 73800.0,
+        "pre_cure_catalase_cap_iu_333cm2_max": 158300.0
+      }
+    },
+    "Gate_31_C_Sealed_Chamber_vs_Physiological_Sink_Transfer": {
+      "description": "Prohibits certifying release kinetics exclusively from static sealed titanium-chamber PBS measurements (Accolla et al. 2023 PMID:36971050); requires paired limited-exchange (0.5-2.0 mL/cm^2/day) AND dynamic open-sink physiological perfusion/flow-through kinetic profiling on the exact same bead+barrier lot, bounding sink-induced half-life acceleration so open-sink L95(t_1/2) still clears the 34.0 h floor.",
+      "thresholds": {
+        "sealed_chamber_only_prohibited": true,
+        "paired_open_sink_and_limited_exchange_required": true,
+        "open_sink_t_half_h_lower95_min": 34.0,
+        "open_sink_to_limited_exchange_t_half_ratio_lower95_min": 0.50,
+        "open_sink_islet_plane_h2o2_tier1_uM_upper95_max": 2.5,
+        "open_sink_islet_plane_h2o2_tier2_hard_stop_uM_upper95_max": 5.0
+      }
+    }
+  },
+  "primary_citations": [
+    {
+      "pmid": "22371586",
+      "pmcid": "PMC3306668",
+      "citation": "Pedraza et al. 2012, PNAS 109(11):4245-4250",
+      "role": "PRIMARY_PDMS_CAO2_MONOLITHIC_DISK_CONTEXT",
+      "verified_scope_note": "25 wt% (10.55 vol%) monolithic PDMS-CaO2 disk generated O2 for >6 wk at 0.026 mM/day; contains no 68.0 h half-life."
+    },
+    {
+      "pmid": "36971050",
+      "pmcid": "PMC10522802",
+      "citation": "Accolla et al. 2023, Adv Healthc Mater 12(19):e2300239",
+      "role": "PRIMARY_PDMS_CAO2_MICROBEAD_KINETICS_AND_OUTER_LAYER_ANCHOR",
+      "verified_scope_note": "Tested 106-212 vs 300-600 um (mean 475.8 +/- 176.8 um) PDMS-CaO2 microbeads in sealed titanium PBS chambers (size x time ANOVA P = 0.062; ~1.5x cumulative O2 P < 0.0001; 163 uM burst H2O2 P < 0.0001; PCA PC1 46.4% CaO2 loading 0.976 / OGR 0.942). Outer 17.5 +/- 1.9 um hydrophobic PDMS shell cut Day-1 H2O2 13-fold (P < 0.0001) while cutting total O2 generation (P = 0.0007) and adding a 1-3 day O2 lag; no data below 106 um; notes in vivo kinetics require direct characterization."
+    },
+    {
+      "pmid": "35362224",
+      "citation": "Willemen et al. 2022, Adv Healthc Mater 11(14):e2102697",
+      "role": "CATALASE_INCORPORATION_MODE_IN_HYDROPHOBIC_O2_MICROPARTICLES",
+      "verified_scope_note": "Compares three catalase incorporation modalities for mitigating H2O2 toxicity in hydrophobic CaO2 microparticles."
+    },
+    {
+      "pmid": "35743287",
+      "citation": "Ke et al. 2022, Int J Mol Sci 23(12):6555",
+      "role": "TUNABLE_CAO2_MICROPARTICLE_O2_RELEASE_CONTEXT",
+      "verified_scope_note": "Tunable CaO2 microparticle oxygen release depends strongly on formulation and particle architecture."
+    },
+    {
+      "pmid": "17804164",
+      "citation": "Northup & Cassidy 2008, J Hazard Mater 152(3):1164-1170",
+      "role": "UNCOATED_CAO2_HYDROLYSIS_CHEMISTRY_CONTEXT_ONLY",
+      "verified_scope_note": "Bare CaO2 powder dissolution in aqueous Fenton systems (4 h at pH 6 to 62 h at pH 12-13); non-PDMS mechanistic chemistry context only."
+    },
+    {
+      "pmid": "8720919",
+      "citation": "Lenzen et al. 1996, Free Radic Biol Med 20(3):463-466",
+      "role": "BETA_CELL_LOW_ENDOGENOUS_CATALASE_SENSITIVITY_ANCHOR",
+      "verified_scope_note": "Establishes low endogenous catalase expression in pancreatic islet beta cells."
+    },
+    {
+      "pmid": "27729543",
+      "citation": "Neal et al. 2016, PLoS One 11(10):e0164207",
+      "role": "ISLET_H2O2_IMAGING_AND_ACUTE_TOXICITY_CONTEXT",
+      "verified_scope_note": "Distinguishes acute intact-islet H2O2 threshold (<50 uM) from conservative chronic redox engineering targets (<=2.5 / 5.0 uM)."
+    }
+  ]
+}

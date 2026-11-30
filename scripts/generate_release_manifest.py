@@ -565,6 +565,7 @@ def _generate_release_manifest() -> None:
         "docs/GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md",
         "docs/GATE-0V-WHOLEGRAFT-PROTOCOL.md",
         "docs/FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md",
+        "docs/GATE-31-CAO2-BEAD-HALFLIFE-BARRIER-COUPLED-PROTOCOL.md",
         "data/raw/corpus_manifest_all_sources.jsonl",
         "data/raw/ring1_platinum_queue.json",
         "data/raw/corpus_stratification_manifest.json",
@@ -646,6 +647,7 @@ def _generate_release_manifest() -> None:
         "data/protocols/iip0041_abx_cd64t_il1rn_side_contract_v0.8.0.json",
         "data/protocols/iip0042_portfolio_and_trackb_side_contract_v0.8.0.json",
         "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json",
+        "data/protocols/iip0045_cao2_coupled_gate31_side_contract_v0.8.0.json",
         "data/extracted/documentation_facts_v0.8.0.json",
         "data/extracted/iip0033_bilayer_and_respirometry_verification_v0.8.0.json",
         "data/extracted/iip0034_planar_and_portfolio_verification_v0.8.0.json",
@@ -656,6 +658,7 @@ def _generate_release_manifest() -> None:
         "data/extracted/iip0043_composite_release_evaluator_v0.8.0.json",
         "data/extracted/iip0044_tier1_metrics_cleanroom_summary_v0.8.0.json",
         "data/extracted/iip0044_foundry_v1_3_biologics_verification_v0.8.0.json",
+        "data/extracted/iip0045_cao2_coupled_gate31_verification_v0.8.0.json",
         "tests/test_preastra_layer1.py",
         "tests/test_preastra_molecular.py",
         "tests/test_preastra_physiology_compiler.py",
@@ -691,6 +694,7 @@ def _generate_release_manifest() -> None:
         "scripts/verify_iip0042_master_multilayer_portfolio_crosswalk.py",
         "scripts/verify_iip0043_wholegraft_gate0v_and_calibration.py",
         "scripts/verify_iip0044_foundry_v1_3_biologics.py",
+        "scripts/verify_iip0045_cao2_coupled_gate31.py",
         "scripts/evaluate_gate0v_composite_release.py",
         "tests/test_adversarial_acceptance.py",
         "tests/test_citations_resolve.py",
@@ -703,6 +707,8 @@ def _generate_release_manifest() -> None:
         "tests/test_iip0035_d1b_auto_and_portfolio.py",
         "tests/test_iip0041_iip0042_iip0043_wave5_suite.py",
         "tests/test_iip0044_foundry_v1_3_biologics.py",
+        "tests/test_iip0045_cao2_coupled_gate31.py",
+        "tests/test_iip0046_fcmr_proliferation_and_ceg_fixes.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:

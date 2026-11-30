@@ -300,7 +300,7 @@ def test_04_zero_lims_touch_invariance_and_0pp_live_odds_lock() -> None:
 
     gy = json.loads((ROOT / "data" / "graveyard" / "idea_graveyard_v0.5.json").read_text(encoding="utf-8"))
     assert len(gy["graveyard_entries"]) == 10
-    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) == 20
+    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) == 21
 
     rank_mod = _load_mod("scripts/rank_islet1_stacks.py", "openislet_rank_iip0044_test")
     _, studies_all, omics = rank_mod.load_inputs()
@@ -2659,7 +2659,8 @@ def test_18_r14_coaligned_blocker_closure() -> None:
     assert "Enforced programmatically inside BOTH" not in doc37_txt
     assert "verify_gate30_tos_quarantine_full_inventory" in doc37_txt
     assert "TARGETED_10_SURFACE_FOUNDRY_AND_ALIGNED_IIP0042_SCAN_ONLY" in doc37_txt
-    assert "1,648" in doc37_txt and "865" in doc37_txt
+    _live_manifest_cnt = f"{len(json.loads((ROOT / 'manifest.json').read_text(encoding='utf-8'))['artifacts']):,}"
+    assert _live_manifest_cnt in doc37_txt and "865" in doc37_txt
     rec39 = json.loads(
         (ROOT / "data/extracted/iip0044_foundry_v1_3_biologics_verification_v0.8.0.json").read_text(encoding="utf-8")
     )

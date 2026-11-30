@@ -4043,5 +4043,136 @@
       "PMID:34113344"
     ],
     "r13_coaligned_subtractive_closure": "Round-13 through Round-17 co-aligned closure (104/104 SHIELD self-tests, 77/77 character-identical shared AST symbols): binds hip11_exchange_qc_valid to validated parent register_qc_records.expression_batch_ids, enforces pairwise-distinct peptide reagent lot IDs across ALL mandatory peptide reagents (HIP11, WT15, 6DFX, plus optional 1JK8 when present) before dependent biological or batch credit, excludes register_qc_records from Comp1/Comp2 SPR assay batch counts (counting Comp1 SPR batches strictly from validated Comp1 on/off-target SPR rows), binds cross-allele WT15 off-target (HLA-DQ8-trans + WT InsB:9-23) peptide_sequence and exact unpadded peptide_reagent_lot_id directly to validated register_qc_records.native_wt_insb9_23_15aa strictly before biological adjudication and batch-linkage credit, matches donor material to physical lot pair via qualified_coformulation_mixtures while 1:1 molar ratio remains a laboratory attestation when optional ratio fields are omitted, preserves within-donor fixed-family Bonferroni cytotoxicity FAIL (failure_domain='ROSTERED_DONOR_COHORT', authorization_grade_fwer_bound_valid=True under valid fixed-N single-look preregistered roster) even when between-donor donor_sampling_and_independence_design is missing, malformed, or stratified (while Track-B stays INELIGIBLE_NON_FAIL_OR_HELD_OR_INCOMPLETE due to the concurrent sampling-design HOLD and unweighted suppression PASS/FAIL + confirmatory overall PASS strictly require valid SIMPLE_RANDOM_OR_CONSECUTIVE_INDEPENDENT_T1D_COHORT); narrows independent non-donor failure_domain strictly to INDEPENDENT_NON_DONOR_SPR while separating valid out-of-spec SEC-MALS/DLS material holds (PHYSICOCHEMICAL_OUT_OF_SPEC_MATERIAL_UNQUALIFIED_HOLD) from missing/malformed inputs (PHYSICOCHEMICAL_MISSING_OR_MALFORMED_INPUT_HOLD, physicochemical_out_of_spec_disposition = HOLD_INVALID_OR_MISSING_INPUT_UNQUALIFIED_MATERIAL); emits deterministic machine-checked trackb_shield_trigger_state (INELIGIBLE_NON_FAIL_OR_HELD_OR_INCOMPLETE on all non-FAIL or partial-FAIL-with-HOLD states, ELIGIBLE_CANDIDATE_SHIELD1_ONLY_COMP2_FAIL_PENDING_XREACT_AND_OWNER_REAUTH strictly on complete zero-hold Comp2-only SPR FAIL, ELIGIBLE_CANDIDATE_OVERALL_SHIELD_FAIL_PENDING_XREACT_AND_OWNER_REAUTH on complete zero-hold Comp1/T-cell FAIL); and emits explicit suppression_responder_u95_scope (DESCRIPTIVE_DIAGNOSTIC_ONLY_NO_MARGINAL_UPPER_COVERAGE_GUARANTEE) and fwer_bound_scope (FIXED_ROSTER_DONOR_CYTOTOXICITY_FAMILY_ONLY_NOT_UNION_WITH_SPR_OR_SUPPRESSION)."
+  },
+  "cao2_coupled_bead_halflife_barrier_gate31_iip_0045": {
+    "decision_id": "DEC-125",
+    "contribution_id": "IIP-0045",
+    "gate_id": "GATE-31",
+    "graveyard_card_id": "GY-031",
+    "graveyard_guardrail_id": "OFFGRID_GUARD_021_DECOUPLED_CAO2_BEAD_SIZE_AND_RELEASE_HALFLIFE_GATING",
+    "contributor": "giufra (@frafra013; https://github.com/openislet/openislet/issues/45)",
+    "implementation_mode": "ZERO_LIMS_TOUCH_ADDITIVE_SIDE_CONTRACT_AND_STANDALONE_VERIFIER",
+    "live_odds_delta_pp": 0.0,
+    "side_contract_path": "data/protocols/iip0045_cao2_coupled_gate31_side_contract_v0.8.0.json",
+    "companion_protocol_path": "docs/GATE-31-CAO2-BEAD-HALFLIFE-BARRIER-COUPLED-PROTOCOL.md",
+    "standalone_verifier_path": "scripts/verify_iip0045_cao2_coupled_gate31.py",
+    "verification_artifact_path": "data/extracted/iip0045_cao2_coupled_gate31_verification_v0.8.0.json",
+    "applicable_scope": "Strictly CaO2-bearing Route 1 assemblies in Designs A and X (conserved 791.5 mg patient CaO2 inventory); Design B carries no CaO2 and Design Z / Route 3P are bead-free.",
+    "provenance_repair_68h": "Reclassifies and corrects prose across OQ-005, blueprint-spec.md, Playbook Readout 5, ISLET-1-BLUEPRINT.md, and contributions.json to state explicitly that t_1/2 = 68.0 h is an unvalidated OpenIslet modeling design target tuned to the 72-h avascular bridge, NOT an empirical number from Pedraza et al. 2012 (PMID:22371586 / PMC3306668, which reported >6 wk disk release at 0.026 mM/day and zero occurrences of 'half-life' or '68 h').",
+    "planar_barrier_geometry_resolution": "Explicitly resolves the >= 20 um recombinant human P04040 catalase barrier as a macroscopic planar cell-free catalase-hydrogel sheet co-cast on each face of the 100 um central lamina (390 um expanded or 350 um compressed), NOT a per-bead 20 um conformal shell on <= 50 um beads (which inflates volume 5.832x-12.704x to 338.3%-480.9% of lamina volume vs 0.64 RCP).",
+    "subgates": [
+      "Gate 31-Scope: Route-1 CaO2 Designs A & X only (Design B / Z / Y / D1 fail closed with OUT_OF_SCOPE_NON_CAO2_ROUTE)",
+      "Gate 31-A: Same-lot wet-sieved bead d_99 U95 <= 50.0 um, milled CaO2 crystal d_99 U95 < bead d_50 L95, planar co-cast >= 20.0 um P04040 hydrogel barrier film per lamina face, reconciled 390/350 um slab mode",
+      "Gate 31-B: Same-lot conserved 791.5 mg (+/-5%) empirical 336-h t_1/2 95% CI inside [34.0, 87.0] h (t_50=36 h) or [34.0, 68.0] h (t_50=60 h), kinetic-law code in {0, 1} (Ginstling-Brounshtein fails at 60 h), third-coupling Hour 0-24 O2 anti-lag L95 >= 0.70x nominal target and 0-72 h cumulative O2 L95 >= 0.25 demand, islet-plane H2O2 U95 <= 2.5 uM Tier-1 / <= 5.0 uM Tier-2 hard stop, Day-7 >= 70% & Day-14 >= 73,800 IU retained catalase within <= 158,300 U pre-cure cap",
+      "Gate 31-C: Paired limited-exchange (0.5-2.0 mL/cm^2/day) AND dynamic open-sink physiological perfusion on the exact same lot (prohibiting sealed-titanium-chamber PBS kinetics alone per Accolla et al. 2023 PMID:36971050; open-sink t_1/2 L95 >= 34.0 h, ratio L95 >= 0.50, H2O2 U95 <= 2.5/5.0 uM)"
+    ],
+    "primary_citations": [
+      "PMID:22371586",
+      "PMID:36971050",
+      "PMID:35362224",
+      "PMID:35743287",
+      "PMID:17804164",
+      "PMID:8720919",
+      "PMID:27729543"
+    ]
+  },
+  "fcmr_pre_screen_proliferation_and_ceg_fixes_iip_0046": {
+    "decision_id": "DEC-126",
+    "contribution_id": "IIP-0046",
+    "contributor": "giufra (@frafra013; https://github.com/openislet/openislet/issues/46)",
+    "gate_id_minted": null,
+    "graveyard_card_id_minted": null,
+    "sequential_ids_left_unused_for_later_waves": [
+      "GATE-32",
+      "GY-032"
+    ],
+    "implementation_mode": "ZERO_LIMS_TOUCH_DECISION_TREE_EXTENSION_AND_CEG_V1_RECORD_REPAIR",
+    "live_odds_delta_pp": 0.0,
+    "applicable_scope": "Unscored held Stage-0 Locus-3 Multi-miR(IL1R1 + FAS) challenger suite (Designs A & X) plus CEG v1 evidence records affecting Test 2B and Test 4 across all three designs (OQ-003, OQ-010, safety referral to OQ-012 / GY-024 / GY-025).",
+    "primary_citations": [
+      "PMID:24024120",
+      "PMID:25888699",
+      "PMID:20042454",
+      "PMID:26758067",
+      "PMID:10480601",
+      "PMID:32668238",
+      "PMID:39558141",
+      "PMID:9108084",
+      "PMID:10728379",
+      "PMID:41886504",
+      "PMID:21368762",
+      "PMID:28092375"
+    ],
+    "item1_fcmr_non_executable_pre_screen_comparator": {
+      "hgnc_symbol": "FCMR",
+      "legacy_aliases_retired_for_dna_ledger": [
+        "FAIM3",
+        "TOSO"
+      ],
+      "nomenclature_and_mechanism_warning": "Officially renamed from FAIM3/TOSO to FCMR in 2015 by a 12-investigator + HGNC/MGNC consensus meeting reflecting its physiological function as a B-lineage IgM Fc receptor (Kubagawa et al. 2015 PMID:25888699; Shima et al. 2010 PMID:20042454). Ectopic expression on graft beta cells carries an unscreened Test 3 IgM-capture, classical-complement (C1q/C3b/C5b-9), and CD16+ ADCC liability.",
+      "execution_status": "HELD_NON_EXECUTABLE_UNDER_GY_025",
+      "dna_layer_fasta_deposited": false,
+      "aav6_donor_authorized": false,
+      "payload_and_modality_constraint": "The held Locus-3 Multi-miR(IL1R1 + FAS) donor is 4,398 bp (4,688 bp single-AAV6, at the practical 4.7 kb ceiling) and is a knockdown cassette; an ~1.2 kb FCMR gain-of-function ORF cannot enter that cassette and lacks a strand-specific ORF, splice-motif, and Swiss-Prot-subtracted peptide census. No construct design is permitted unless the single-plate CRISPRa pre-screen clears both Test 3 and proliferation safety.",
+      "pre_screen_modality": "CRISPRa (dCas9-VPR) in HUES8 or equivalent human SC-islets (Maestas et al. 2026 PMID:41886504 methodological precedent; noting site-dependent Fc-receptor-family behavior across subcutaneous/kidney-capsule vs intramuscular grafts).",
+      "single_plate_fail_closed_readout_order": [
+        {
+          "order": 1,
+          "name": "Test 3 IgM capture, classical complement, and serum/CD16+ effector killing (MANDATORY KILL SWITCH)",
+          "assay": "Flow cytometry for surface human IgM binding on FCMR-high vs control SC-beta cells, followed by paired intact vs IgM/IgG-depleted human serum killing measuring BOTH classical complement deposition/lysis (C3b/C5b-9) and CD16+ NK/effector ADCC per the Test 3 Hour-0 protocol (explicitly NOT citing Li et al. 2022 PMID:35347236 anti-HLA-E 3H4 IgM as receptor-opsonization evidence).",
+          "termination_rule": "FAIL-CLOSED KILL SWITCH: any positive surface IgM capture driving elevated complement deposition/lysis or human serum / CD16+ effector killing terminates FCMR permanently on Test 3 regardless of any FasL protection; zero construct design permitted."
+        },
+        {
+          "order": 2,
+          "name": "Beta-cell proliferation safety readout (Ki-67 / EdU)",
+          "assay": "Ki-67 and EdU incorporation in FCMR-high vs isogenic control SC-beta cells on the same screening plate (addressing the 3-fold human-islet proliferation signal reported in Dharmadhikari et al. 2012 PMID:24024120).",
+          "safety_routing": "Any proliferation increase above control is treated strictly as a tumorigenicity and insulin-inventory hazard routed to OQ-012's clonogenic-regrowth bound (N_eff >= 299,573,228, exact Poisson U95 <= 1.0e-8 across 9.335e8 graft cells, unpooled per GY-018) and GY-024's non-overridable > 138.3 IU stored-insulin Gate 0S escalation — NEVER credited as a benefit."
+        },
+        {
+          "order": 3,
+          "name": "Conditional head-to-head FasL survival benchmark (ONLY if Readouts 1 & 2 are clean)",
+          "assay": "FasL-mediated killing on the same SC-islets comparing FCMR-high vs existing Multi-miR(FAS) knockdown vs Joglekar et al. 2016 (PMID:26758067) FADD-siRNA in-vitro positive benchmark (FADD remains barred from clinical knockout by GY-012 / Kaiser et al. 2011 PMID:21368762 necroptosis guard) alongside IL1R1 / IL1RN sensitization control (Giannoukakis et al. 1999 PMID:10480601).",
+          "advancement_bar": "FCMR must outperform BOTH Multi-miR(FAS) knockdown AND the FADD-siRNA benchmark before any DNA-layer FASTA, Swiss-Prot-subtracted peptide census, AAV6 payload architecture, or GY-025 clearance review is permitted."
+        }
+      ]
+    },
+    "item2_locus3_fas_and_fcmr_beta_cell_proliferation_safety_gate": {
+      "extends_gate_key": "locus3_multimir_modeb_challenger_gate_iip_0018",
+      "parent_decision_id": "DEC-096",
+      "covered_arms": [
+        "ARM4_L3_V2_INTRON_SINGLE_FAS_4398",
+        "ARM5_L3_V2_INTRON_DUPLEX_IL1R1_FAS_WT_SB9_4398",
+        "ARM6_L3_V2_INTRON_DUPLEX_IL1R1_FAS_C341S_TCA_4398",
+        "Any future FCMR CRISPRa pre-screen comparator arm"
+      ],
+      "rationale": "Closes the asymmetry in OQ-010 where the IL1R1 knockdown arm carried a physiological guard (unblunted postprandial IL-1beta-amplified GSIS, Dror et al. 2017 PMID:28092375) while the FAS arm carried no beta-cell proliferation safety readout.",
+      "mandatory_endpoint": "Paired Ki-67 and EdU beta-cell proliferation indices across unstimulated and cytokine/FasL-challenged Stage-7 SC-islets compared against isogenic scramble control (ARM2_L3_V2_INTRON_NT_SCRAMBLE_4398), evaluated per batch without pooling (GY-018).",
+      "non_overridable_safety_referrals": {
+        "oq012_clonogenic_bound": "N_eff >= 299,573,228 cells (exact Poisson upper-95 <= 1.0e-8 across 9.335e8 total living graft cells) for iCasp9 clonogenic regrowth",
+        "gy024_stored_insulin_gate0s": "Non-overridable Gate 0S burst/dump escalation whenever stored insulin exceeds 138.3 IU",
+        "polarity_policy": "Beta-cell proliferation elevation is strictly a safety hazard (tumorigenicity / hypoglycemia inventory risk) and is NEVER scored or credited as a therapeutic benefit."
+      }
+    },
+    "items3_to_5_ceg_v1_record_repairs": {
+      "ceg_counts_invariant": {
+        "studies": 1234,
+        "arms": 7914,
+        "outcomes": 14351,
+        "edges": 2570
+      },
+      "item3_m2831_dharmadhikari_2012_pmid_24024120": {
+        "M2831:O4_direction": "favorable_to_intervention -> unfavorable_or_toxic (TOSO/FCMR downregulation induced beta-cell apoptosis; inverted polarity fixed)",
+        "M2831:O2_and_O5_direction": "favorable_to_intervention -> context_dependent_or_mixed (authors framed 3-fold beta-cell proliferation favorably for T2DM mass, whereas proliferation is a Test 5 clonogenic/stored-insulin hazard under OQ-012 / GY-024 in hPSC grafts)",
+        "M2831:L1_claim_summary": "Updated with 2015 FAIM3/TOSO -> FCMR HGNC IgM Fc receptor reclassification (PMID:25888699, PMID:20042454), O4 polarity correction, and OQ-012/GY-024/Test-3 caveats."
+      },
+      "item4_m0116_joglekar_2016_pmid_26758067": {
+        "root_cause": "M0116:O2 (FADD siRNA protection against FAS ligand in human islet cells, favorable_to_intervention) existed in CEG v1, but omitted 'FAS ligand-mediated' in endpoint_name while M0116:L1 wrote 'FADD-dependent' (blocked by trailing-hyphen gene matcher), causing outGenes(O2) intersect tgtGenes(L1) to collapse to empty set.",
+        "repair": "Updated M0116:O2 endpoint_name to 'FAS ligand-mediated cell death after FADD knockdown in human islet cells' and M0116:L1 target_gate_or_module to 'Gate2B / M1 (FAS effector pressure on islet cells; FADD dependent extrinsic death)' so M0116:O2 + M0116:L1 (supports) surface cleanly on BOTH FAS and FADD."
+      },
+      "item5_m0032_leite_2020_pmid_32668238_fas_roster": {
+        "root_cause": "M0032:O3 (FasR/CD95 upregulation on human iPSC-beta/alpha after IFN-gamma, full-text Fig 1E) was uncited by M0032:L3, omitting Leite 2020 (the sole full-text primary-empirical FAS study among the 6 FAS-indexed studies) from graph/target-genes.json['FAS'].",
+        "repair": "Symmetrically linked M0032:O3 onto M0032:L3 (cited_outcome_ids, cited_outcome_tuples, cited_by_edge_ids, target_gate_or_module) preserving exact total edge count 2,570."
+      }
+    }
   }
 }

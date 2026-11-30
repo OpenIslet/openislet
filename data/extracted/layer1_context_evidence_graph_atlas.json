@@ -20,8 +20,8 @@
     "ring1_scoring_baseline_studies_unchanged": 642,
     "experimental_and_control_arms_total": 7914,
     "structured_outcomes_total": 14351,
-    "outcomes_cited_by_blueprint_links": 9167,
-    "background_arm_outcomes_retained": 5184,
+    "outcomes_cited_by_blueprint_links": 9168,
+    "background_arm_outcomes_retained": 5183,
     "blueprint_links_total": 2570,
     "biological_effector_nodes_total": 20,
     "graveyard_rules_indexed_total": 10,
@@ -1148,11 +1148,11 @@
   },
   "outcome_distributions": {
     "by_direction": {
-      "context_dependent_or_mixed": 3271,
+      "context_dependent_or_mixed": 3273,
       "descriptive_or_neutral": 65,
-      "favorable_to_intervention": 5421,
+      "favorable_to_intervention": 5418,
       "null_or_no_difference": 1844,
-      "unfavorable_or_toxic": 3210,
+      "unfavorable_or_toxic": 3211,
       "unknown_or_unresolvable": 540
     },
     "by_stat_type": {

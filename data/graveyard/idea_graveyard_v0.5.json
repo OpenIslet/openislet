@@ -287,8 +287,8 @@
   "off_grid_molecular_dead_end_guardrails": {
     "schema_role": "Non-grid Stage-0 molecular, bioconjugation, oxygen-transport, and statistical/epigenetic provenance guardrails (preserving exact 10 grid-firing graveyard_entries for CHK-05 while indexing all shipped IIP-0017..IIP-0033 Stage-0 dead ends and context-dependent traps)",
     "decision_id": "DEC-101",
-    "latest_update_decision_id": "DEC-122",
-    "contribution_id": "IIP-0017..IIP-0033 + IIP-0041 + IIP-0043",
+    "latest_update_decision_id": "DEC-125",
+    "contribution_id": "IIP-0017..IIP-0033 + IIP-0041 + IIP-0043 + IIP-0045",
     "consumed_by_validators": [
       "scripts/wetlab_contract.py (evaluate_stage0_decision_tree & evaluate_stage0_research_and_molecular_guardrails)",
       "tests/test_round3_supporting_boundaries.py (sections 47, 49, 50, and 51)",
@@ -376,7 +376,7 @@
         "contribution_id": "IIP-0020",
         "status": "BARRED_BIOMATERIAL_REAGENTS_LOCKED_BY_GATE_P05_AND_CUFF_HYDROLYSIS",
         "summary": "Commercial bovine (UniProt P00432; 50.58% foreign 8-11mers) or fungal Aspergillus niger (P55303; 99.93% foreign 8-11mers) catalase introduces foreign xeno-antigens into a drug-free graft, uncoated edge-touching CaO2 microbeads generate 6.88-19.49 uM local H2O2 plumes against catalase-poor beta cells (PMID:22371586, PMID:8720919, PMID:27729543), and unhydrolyzed thiosuccinimide maleimide linkers undergo retro-Michael deconjugation shedding soluble bioactive FasL (PMID:25194818, PMID:19276268) alongside pre-existing human anti-PEG and secondary anti-streptavidin humoral responses (PMID:27804292, PMID:29466233).",
-        "cheapest_falsification_assay": "Gate P05 UniProt P04040 recombinant human catalase peptide/ELISA verification, 20 um barrier-film 24h burst H2O2 assay (<= 2.5 uM), >= 98% DPR-maleimide LC-MS hydrolysis, and 72h primary human hepatocyte ALT/LDH/Caspase-3/7 leachate safety.",
+        "cheapest_falsification_assay": "Gate P05 UniProt P04040 recombinant human catalase peptide/ELISA verification, planar >= 20 um co-cast lamina-face hydrogel barrier-film (not per-bead shell; cross-linked to Gate 31 / GY-031) 24h burst H2O2 assay (<= 2.5 uM), >= 98% DPR-maleimide LC-MS hydrolysis, and 72h primary human hepatocyte ALT/LDH/Caspase-3/7 leachate safety.",
         "pmids": [
           "22371586",
           "8720919",
@@ -727,6 +727,26 @@
           "28553952",
           "30074059",
           "35013114"
+        ]
+      },
+      {
+        "guardrail_id": "OFFGRID_GUARD_021_DECOUPLED_CAO2_BEAD_SIZE_AND_RELEASE_HALFLIFE_GATING",
+        "graveyard_card_id": "GY-031",
+        "severity_level": "BLOCK",
+        "curation_status": "provisional_stage0_computational_guardrail",
+        "evidence_basis_class": "direct_in_silico_pde_and_primary_literature_provenance_falsification",
+        "contribution_id": "IIP-0045",
+        "status": "PERMANENTLY_BLOCKED_DECOUPLED_CAO2_BEAD_SIZE_HALFLIFE_AND_PER_BEAD_SHELL_ASSUMPTIONS",
+        "summary": "Four Route-1 CaO2 oxygenation qualification shortcuts are permanently blocked strictly across CaO2-bearing Route 1 assemblies in Designs A and X (Design B carries no CaO2; IIP-0045 / DEC-125; deterministic 3D FVM and lot-gate replay in scripts/verify_iip0045_cao2_coupled_gate31.py with +0.00 pp live odds impact): (1) Decoupling wet-sieved PDMS-CaO2 bead sieving (d_99 <= 50 um) from empirical same-lot 336-h release half-life (t_1/2), kinetic-law classification, and peak islet-plane H2O2 at conserved 791.5 mg patient inventory is blocked because no PDMS-CaO2 kinetics exist below 106 um (Accolla et al. 2023 PMID:36971050 tested 106-212 vs 300-600 um, size x time ANOVA P = 0.062, ~1.5x cumulative O2 P < 0.0001, 163 uM burst H2O2 P < 0.0001, osmotic/water-ingress control precluding simple 1/d extrapolation), and in live conserved-791.5 mg 3D FVM replays even a full 73,800 IU 2x20 um planar catalase barrier breaches Tier-1 2.5 uM at t_1/2 <= 24 h (2.8236 uM; 6.7449 uM at 50% washout) and breaches Tier-2 5.0 uM hard stop at t_1/2 <= 12 h (5.6509 uM; 16.9967 uM at 4 h); (2) misreading OpenIslet's >= 20 um P04040 catalase barrier as a per-bead conformal shell on <= 50 um beads is geometrically impossible (expanding 50 um beads to 90 um OD = 5.832x volume, 6.7651 cm^3 = 338.3% of Design X's 2.00 cm^3 lamina and 11.4456 cm^3 = 480.9% of Layout B's 2.38 cm^3 lamina vs 0.64 RCP; the authoritative barrier is strictly a macroscopic planar co-cast catalase-hydrogel sheet flanking each face of the 100 um central lamina); (3) certifying any barrier/coating solely on H2O2 suppression without gating early Hour 0-24 O2 delivery is blocked because Accolla 2023's 17.5 +/- 1.9 um hydrophobic PDMS shell cut Day-1 H2O2 13-fold (P < 0.0001) while cutting total O2 (P = 0.0007) with a 1-3 day lag, and live 3D FVM replays show >~32% acute O2 attenuation drops worst-face pO2 below 15.0 mmHg (13.30 mmHg at 0.50x, 8.61 mmHg at 0.00x vs 18.01 mmHg at 1.00x); and (4) attributing OpenIslet's unvalidated 68.0 h modeling target to Pedraza et al. 2012 (PMID:22371586 / PMC3306668, which reported >6 wk release at 0.026 mM/day and zero occurrences of 'half-life' or '68 h') or certifying kinetics solely from static sealed titanium PBS chambers without paired open-sink physiological perfusion transfer is blocked.",
+        "cheapest_falsification_assay": "Run scripts/verify_iip0045_cao2_coupled_gate31.py --evaluate-lot <json> on the exact same as-implanted Route 1 (Design A or X) lot at conserved 791.5 mg CaO2 (+/-5%): laser-diffraction bead d99 U95 <= 50.0 um with milled CaO2 crystal d99 U95 < bead d50 L95, planar co-cast >= 20.0 um P04040 catalase-hydrogel film per lamina face, empirical 336-h t_1/2 95% CI inside [34.0, 87.0] h (t50=36 h) or [34.0, 68.0] h (t50=60 h) with non-Ginstling-Brounshtein kinetics at 60 h, Hour 0-24 O2 delivery L95 >= 0.70x target and 0-72 h cumulative O2 L95 >= 0.25 demand, islet-plane H2O2 U95 <= 2.5 uM (hard stop > 5.0 uM), Day-7 >= 70% / Day-14 >= 73,800 IU retention (<= 158,300 U pre-cure), and paired limited-exchange + dynamic open-sink perfusion confirming open-sink t_1/2 L95 >= 34.0 h.",
+        "pmids": [
+          "22371586",
+          "36971050",
+          "35362224",
+          "35743287",
+          "17804164",
+          "8720919",
+          "27729543"
         ]
       }
     ]
