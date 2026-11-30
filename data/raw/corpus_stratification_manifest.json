@@ -665,7 +665,7 @@
   ],
   "ring1_platinum_is_strict_subset_of_ring1": true,
   "ring1_queue_path": "data/raw/ring1_platinum_queue.json",
-  "notes": "Cached discovery membership retained. Current classification: 563 Ring-1 bibliographic records; 549 non-superseded; 548 active deduplicated including 1 review; 547 active empirical after excluding reviews, project summaries (0), and citation-only records without an indexed abstract (1: PMID:42430558). No live retrieval or ring-priority rerun is implied.",
+  "notes": "Cached discovery membership retained. Current classification: 563 Ring-1 bibliographic records; 549 non-superseded; 548 active deduplicated including 1 review; 547 active empirical after excluding reviews and project summaries. No live retrieval or ring-priority rerun is implied.",
   "classification_reconciliation": {
     "scope": "Cached classification reconciliation only; no discovery rerun or upstream retrieval; membership and order retained",
     "reclassified_primary_report_pmids": [

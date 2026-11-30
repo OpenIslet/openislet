@@ -1,0 +1,230 @@
+{
+  "schema_version": "0.2.0",
+  "study_metadata": {
+    "pmid": "31180194",
+    "pmcid": "PMC6776880",
+    "doi": "10.1056/NEJMoa1902226",
+    "nct_id": "NCT01030861",
+    "geo_accessions": [],
+    "title": "An Anti-CD3 Antibody, Teplizumab, in Relatives at Risk for Type 1 Diabetes.",
+    "first_author": "Herold KC",
+    "senior_author": "Type 1 Diabetes TrialNet Study Group",
+    "pub_year": 2019,
+    "journal": "The New England journal of medicine",
+    "source_text_type": "Abstract_Only",
+    "superseded_by_pmid": null,
+    "reconciled_from_superseded_preprint_pmid": null,
+    "linked_correction_notice_pmid": null,
+    "pillars_covered": [
+      "Pillar2_Immune_Cloaking_Autoantigen_Neoantigen_Stealth"
+    ],
+    "max_biological_fidelity_tier": "Tier_1_Human_InVivo"
+  },
+  "screening_decision": {
+    "included": true,
+    "is_crispr_or_high_throughput_screen": false,
+    "screen_library_size_genes": null,
+    "exclusion_reason": null
+  },
+  "arms": [
+    {
+      "arm_id": "pmid31180194_arm1",
+      "arm_label": "Single 14-day IV teplizumab course (Stage 2 T1D relatives, n=44)",
+      "cohort_id": "pmid31180194_cohort1",
+      "is_reference_control": false,
+      "sample_size_n": null,
+      "sample_size_unit": "human_participants",
+      "gate1_substrate_and_differentiation": {
+        "cell_source_class": "Unspecified_In_Source_Abstract",
+        "cell_line_id": null,
+        "donor_hla_profile": null,
+        "protocol_backbone": null,
+        "canonical_differentiation_stage_evaluated": null,
+        "stage_small_molecules_and_factors": [],
+        "cluster_mean_diameter_um": null,
+        "pct_nkx6_1_cpeptide_double_pos": null,
+        "pct_mafa_pos": null,
+        "pct_alpha_gcg_pos": null,
+        "pct_delta_sst_pos": null,
+        "pct_off_target_enterochromaffin_slc18a1": null
+      },
+      "gate2_3_4_genetic_and_epitope_edits": [],
+      "gate5_engraftment_niche": {
+        "transplant_site": "Unspecified_InVivo_or_Source_Site",
+        "prevascularization_lead_time_days": null,
+        "in_dish_vascular_assembly": null,
+        "oxygen_bridge_72h_carrier": "None",
+        "packing_density_ieq_per_cm2_or_ml": null,
+        "number_of_distributed_micro_pockets": null,
+        "staged_insertion_schedule": null,
+        "encapsulation_or_biomaterial": null,
+        "co_transplanted_cells_or_oxygen_source": null,
+        "systemic_immunosuppression_regimen": "Single 14-day IV teplizumab course (non-FcR-binding anti-CD3 mAb); zero chronic maintenance IS",
+        "clinical_conditioning_regimen_class": null
+      },
+      "challenge_conditions": [
+        {
+          "challenge_type": "Unstressed_Baseline",
+          "effector_to_target_ratio": null,
+          "oxygen_pct": null,
+          "glucose_concentration_mM": null,
+          "duration_hours_or_days": null,
+          "specific_autoantigen_or_hla_restriction": null
+        }
+      ],
+      "quantitative_readouts": {
+        "specific_lysis_or_death_pct_mean": null,
+        "specific_lysis_or_death_pct_sd": null,
+        "cell_viability_pct_mean": null,
+        "early_72h_graft_survival_pct": null,
+        "time_to_vascular_inosculation_hours": null,
+        "necrotic_core_or_damp_release_pct": null,
+        "fibrotic_capsule_thickness_um": null,
+        "in_vivo_graft_survival_days_median": null,
+        "pct_graft_surviving_at_end_of_followup": null,
+        "followup_duration_days": null,
+        "static_gsis_stimulation_index_mean": null,
+        "static_gsis_stimulation_index_sd": null,
+        "dynamic_perifusion_first_phase_fold": null,
+        "proinsulin_to_insulin_ratio": null,
+        "in_vivo_stimulated_c_peptide_ng_ml": null,
+        "de_novo_dsa_or_autoantibody_spreading_observed": null
+      }
+    },
+    {
+      "arm_id": "pmid31180194_arm2",
+      "arm_label": "Matched 14-day IV placebo course (n=32)",
+      "cohort_id": "pmid31180194_cohort1",
+      "is_reference_control": true,
+      "sample_size_n": null,
+      "sample_size_unit": "human_participants",
+      "gate1_substrate_and_differentiation": {
+        "cell_source_class": "Unspecified_In_Source_Abstract",
+        "cell_line_id": null,
+        "donor_hla_profile": null,
+        "protocol_backbone": null,
+        "canonical_differentiation_stage_evaluated": null,
+        "stage_small_molecules_and_factors": [],
+        "cluster_mean_diameter_um": null,
+        "pct_nkx6_1_cpeptide_double_pos": null,
+        "pct_mafa_pos": null,
+        "pct_alpha_gcg_pos": null,
+        "pct_delta_sst_pos": null,
+        "pct_off_target_enterochromaffin_slc18a1": null
+      },
+      "gate2_3_4_genetic_and_epitope_edits": [],
+      "gate5_engraftment_niche": {
+        "transplant_site": "Unspecified_InVivo_or_Source_Site",
+        "prevascularization_lead_time_days": null,
+        "in_dish_vascular_assembly": null,
+        "oxygen_bridge_72h_carrier": "None",
+        "packing_density_ieq_per_cm2_or_ml": null,
+        "number_of_distributed_micro_pockets": null,
+        "staged_insertion_schedule": null,
+        "encapsulation_or_biomaterial": null,
+        "co_transplanted_cells_or_oxygen_source": null,
+        "systemic_immunosuppression_regimen": null,
+        "clinical_conditioning_regimen_class": "None_Immunosuppression_Free"
+      },
+      "challenge_conditions": [
+        {
+          "challenge_type": "Unstressed_Baseline",
+          "effector_to_target_ratio": null,
+          "oxygen_pct": null,
+          "glucose_concentration_mM": null,
+          "duration_hours_or_days": null,
+          "specific_autoantigen_or_hla_restriction": null
+        }
+      ],
+      "quantitative_readouts": {
+        "specific_lysis_or_death_pct_mean": null,
+        "specific_lysis_or_death_pct_sd": null,
+        "cell_viability_pct_mean": null,
+        "early_72h_graft_survival_pct": null,
+        "time_to_vascular_inosculation_hours": null,
+        "necrotic_core_or_damp_release_pct": null,
+        "fibrotic_capsule_thickness_um": null,
+        "in_vivo_graft_survival_days_median": null,
+        "pct_graft_surviving_at_end_of_followup": null,
+        "followup_duration_days": null,
+        "static_gsis_stimulation_index_mean": null,
+        "static_gsis_stimulation_index_sd": null,
+        "dynamic_perifusion_first_phase_fold": null,
+        "proinsulin_to_insulin_ratio": null,
+        "in_vivo_stimulated_c_peptide_ng_ml": null,
+        "de_novo_dsa_or_autoantibody_spreading_observed": null
+      }
+    }
+  ],
+  "atomic_effects": [
+    {
+      "effect_id": "pmid31180194_eff1_stage3_delay",
+      "source_figure_or_table": "Abstract (TN-10, NCT01030861)",
+      "focal_factor_X": "Single 14-day IV teplizumab (FcR-nonbinding anti-CD3 mAb)",
+      "comparator_X0": "Matched 14-day IV placebo course (n=32)",
+      "outcome_variable_Y": "[Endpoint: Autoimmune_TCR_or_AutoAb_Evasion | polarity=Lower_Is_Better_Hazard_Endpoint | orientation_sign=-1 | unit=hazard_ratio]",
+      "outcome_domain": "Autoimmune_TCR_or_AutoAb_Evasion",
+      "treatment_mean": null,
+      "treatment_sd_or_sem": null,
+      "treatment_n": null,
+      "control_mean": null,
+      "control_sd_or_sem": null,
+      "control_n": null,
+      "measurement_unit": "hazard_ratio",
+      "log_response_ratio_or_smd": null,
+      "point_estimate": null,
+      "ci_95_lower": null,
+      "ci_95_upper": null,
+      "effect_notes": "is_open_access_quote=False; epmc_license=None",
+      "p_value": 0.006,
+      "effect_direction": "Protective_or_Improved",
+      "secretome_or_differentiation_penalty_observed": false,
+      "conditioning_context_Z": {
+        "Z1_developmental_stage_and_timing": "Median follow-up through 48.4 vs 24.4 months",
+        "Z2_genetic_background_and_allelic_dose": "Native unedited human islets / host immune repertoire",
+        "Z3_immune_effector_and_stressor_pathway": "Autoimmune_TCR_or_AutoAb_Evasion",
+        "Z4_metabolic_and_glucose_load_state": "Standard clinical MMTT / OGTT clinical follow-up",
+        "Z5_cytoarchitecture_and_cluster_diameter": "Native pancreas or vascularized clinical graft",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "In vivo human clinical",
+        "Z7_promoter_and_epigenetic_context": "Not applicable (systemic host biologic)",
+        "Z8_species_age_and_sex_context": "Endogenous high-risk Stage 2 T1D relatives (n=76; 72% age <=18y, no graft)"
+      },
+      "verbatim_evidence_quote": "The hazard ratio for the diagnosis of type 1 diabetes (teplizumab vs. placebo) was 0.41 (95% confidence interval, 0.22 to 0.78; P = 0.006 by adjusted Cox proportional-hazards model).",
+      "focal_arm_id": "pmid31180194_arm1",
+      "comparator_arm_id": "pmid31180194_arm2",
+      "dispersion_type": "95_CI",
+      "n_unit": "human_participants",
+      "censoring_note": "Extracted from verified primary PubMed abstract; full follow-up censoring per primary report.",
+      "endpoint_polarity_registry": {
+        "polarity_class": "Lower_Is_Better_Hazard_Endpoint",
+        "orientation_sign": -1,
+        "matched_lexicon_term": "hazard_ratio_diagnosis"
+      },
+      "dossier_sha256": "f0fa349bcf769caaaa0513d3398aa491509269d3848a0bd383d2a35caf376f3a",
+      "quote_source_dossier_pmid": "31180194",
+      "source_span": "abstract[1285:1467]|norm=exact",
+      "statistic_type": "qualitative_statement_only",
+      "contrast_metadata": {
+        "intervention_label": "Single 14-day IV teplizumab (FcR-nonbinding anti-CD3 mAb)",
+        "comparator_label": "Matched 14-day IV placebo course (n=32)",
+        "endpoint_name": "Autoimmune_TCR_or_AutoAb_Evasion",
+        "timepoint": "Median follow-up through 48.4 vs 24.4 months",
+        "population_or_model": "Endogenous high-risk Stage 2 T1D relatives (n=76; 72% age <=18y, no graft)",
+        "units": "hazard_ratio",
+        "cohort_id": "pmid31180194_cohort1",
+        "contrast_type": "between_arm_comparative_descriptive"
+      },
+      "p_value_relation": "=",
+      "p_value_bound": 0.006,
+      "direction_adjudication_method": "source_adjudicated_curated_override"
+    }
+  ],
+  "effect_modifier_interactions": [],
+  "causal_mechanism_edges": [],
+  "cross_study_discovery_bridges": {
+    "collateral_and_pleiotropic_findings": [],
+    "residual_failure_and_escape_vectors": [],
+    "regime_thresholds": [],
+    "high_throughput_screen_hits": []
+  }
+}

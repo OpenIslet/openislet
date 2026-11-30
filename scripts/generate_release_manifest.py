@@ -561,6 +561,10 @@ def _generate_release_manifest() -> None:
         "docs/OPENISLET-2026-2030-MASTER-TIMELINE.md",
         "docs/STAGE-0-EXECUTION-PLAYBOOK.md",
         "docs/SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md",
+        "docs/GATE-28-ABX-CD64T-IL1RN-AND-H1-PROTOCOL.md",
+        "docs/GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md",
+        "docs/GATE-0V-WHOLEGRAFT-PROTOCOL.md",
+        "docs/FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md",
         "data/raw/corpus_manifest_all_sources.jsonl",
         "data/raw/ring1_platinum_queue.json",
         "data/raw/corpus_stratification_manifest.json",
@@ -577,8 +581,11 @@ def _generate_release_manifest() -> None:
         "data/constructs/islet1_design_y_wildcard_comparators_v0.8.0.fasta",
         "data/constructs/islet1_design_y_fullstack_v2_v0.8.0.fasta",
         "data/constructs/islet1_d1b_auto_v2_v0.8.0.fasta",
+        "data/constructs/islet1_abx_cd64t_il1rn_modeb_v0.8.0.fasta",
         "data/constructs/islet1_design_b_complete_constructs_v0.8.0.fasta",
         "data/constructs/nm_021999_5_archival_mrna.fasta",
+        "data/constructs/openislet_cleanroom_v1_3_all_leads.fasta",
+        "data/constructs/islet_shield_comp2_comparators_v1_3.fasta",
         "data/graveyard/idea_graveyard_v0.5.json",
         "data/omics/target_prior_table.json",
         "data/omics/t1d_associated_targets_top100.json",
@@ -636,10 +643,19 @@ def _generate_release_manifest() -> None:
         "data/protocols/islet1_product_definitions_v0.8.0.json",
         "data/protocols/wetlab_endpoint_contract_v0.8.0.json",
         "data/protocols/stage0_decision_tree_v1.json",
+        "data/protocols/iip0041_abx_cd64t_il1rn_side_contract_v0.8.0.json",
+        "data/protocols/iip0042_portfolio_and_trackb_side_contract_v0.8.0.json",
+        "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json",
         "data/extracted/documentation_facts_v0.8.0.json",
         "data/extracted/iip0033_bilayer_and_respirometry_verification_v0.8.0.json",
         "data/extracted/iip0034_planar_and_portfolio_verification_v0.8.0.json",
         "data/extracted/iip0035_d1b_auto_and_portfolio_verification_v0.8.0.json",
+        "data/extracted/iip0041_clinical_h1_cd64t_siglec_verification_v0.8.0.json",
+        "data/extracted/iip0042_master_multilayer_portfolio_crosswalk_v0.8.0.json",
+        "data/extracted/iip0043_wholegraft_gate0v_and_calibration_v0.8.0.json",
+        "data/extracted/iip0043_composite_release_evaluator_v0.8.0.json",
+        "data/extracted/iip0044_tier1_metrics_cleanroom_summary_v0.8.0.json",
+        "data/extracted/iip0044_foundry_v1_3_biologics_verification_v0.8.0.json",
         "tests/test_preastra_layer1.py",
         "tests/test_preastra_molecular.py",
         "tests/test_preastra_physiology_compiler.py",
@@ -671,6 +687,11 @@ def _generate_release_manifest() -> None:
         "scripts/verify_iip0033_bilayer_and_resp1.py",
         "scripts/verify_iip0034_planar_and_portfolio.py",
         "scripts/verify_iip0035_d1b_auto_and_portfolio.py",
+        "scripts/verify_iip0041_clinical_h1_cd64t_siglec.py",
+        "scripts/verify_iip0042_master_multilayer_portfolio_crosswalk.py",
+        "scripts/verify_iip0043_wholegraft_gate0v_and_calibration.py",
+        "scripts/verify_iip0044_foundry_v1_3_biologics.py",
+        "scripts/evaluate_gate0v_composite_release.py",
         "tests/test_adversarial_acceptance.py",
         "tests/test_citations_resolve.py",
         "tests/test_context_evidence_graph.py",
@@ -680,6 +701,8 @@ def _generate_release_manifest() -> None:
         "tests/test_iip0033_bilayer_respirometry.py",
         "tests/test_iip0034_design_y_and_route3p.py",
         "tests/test_iip0035_d1b_auto_and_portfolio.py",
+        "tests/test_iip0041_iip0042_iip0043_wave5_suite.py",
+        "tests/test_iip0044_foundry_v1_3_biologics.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:
@@ -766,10 +789,11 @@ def _generate_release_manifest() -> None:
             }
         },
         "auxiliary_non_ring1_dossiers_registry": {
-            "note": "Three auxiliary dossiers cached in data/dossiers/ are outside the 604-study Ring-1 primary experimental extracted corpus (604 + 3 = 607 total dossiers):",
-            "26649319": "Akter et al. 2016 (Journal of Diabetes Research, doi:10.1155/2016/2798269): 'Islet Amyloid Polypeptide: Structure, Function, and Pathophysiology.' (Ring-2 review dossier retained in local dossier cache; not part of 604-study Ring-1 extracted queue)",
-            "35650334": "Nekoua, Alidjinou & Hober 2022 (Nature Reviews Endocrinology, doi:10.1038/s41574-022-00688-1): 'Persistent coxsackievirus B infection and pathogenesis of type 1 diabetes mellitus.' (Ring-2 review dossier retained in local dossier cache; not part of 604-study Ring-1 extracted queue)",
-            "41201433": "Jetley et al. 2026 (Cytotherapy, doi:10.1016/j.jcyt.2025.10.001): 'A differentiated and durable allogeneic strategy applicable to cell therapies.' (CEG M0051 dossier retained in local dossier cache; deferred from 604-study Ring-1 queue under IIP-0035 prespecified Option-2 cohort scope preserving the frozen Layer-1 Pareto baseline)",
+            "note": "Four auxiliary dossiers cached in data/dossiers/ are outside the 642-study Ring-1 primary experimental extracted corpus (642 + 4 = 646 total dossiers):",
+            "26649319": "Akter et al. 2016 (Journal of Diabetes Research, doi:10.1155/2016/2798269): 'Islet Amyloid Polypeptide: Structure, Function, and Pathophysiology.' (Ring-2 review dossier retained in local dossier cache; not part of 642-study Ring-1 extracted queue)",
+            "35650334": "Nekoua, Alidjinou & Hober 2022 (Nature Reviews Endocrinology, doi:10.1038/s41574-022-00688-1): 'Persistent coxsackievirus B infection and pathogenesis of type 1 diabetes mellitus.' (Ring-2 review dossier retained in local dossier cache; not part of 642-study Ring-1 extracted queue)",
+            "40598585": "Beese et al. 2025 (PMC12211534, CC BY 4.0): secondary summary / correspondence record retained in CEG (PMID:40598585, record_class=correspondence_or_secondary_summary) and local dossier cache only; excluded from primary 642-study Ring-1 experimental queue under IIP-0042",
+            "41201433": "Jetley et al. 2026 (Cytotherapy, doi:10.1016/j.jcyt.2025.10.001): 'A differentiated and durable allogeneic strategy applicable to cell therapies.' (CEG M0051 dossier retained in local dossier cache; deferred from 642-study Ring-1 queue under IIP-0035 prespecified Option-2 cohort scope preserving the frozen Layer-1 Pareto baseline)",
         },
         "public_redistribution_allowlist_spec": {
             "policy_note": (
@@ -1068,6 +1092,12 @@ def _is_fixed_public_schema_metadata(value: str, field: str = "") -> bool:
                 "preclinical_xenograft_tumor_volume_suppression",
                 "qualitative_ablation", "qualitative_gel_assembly_feasibility",
                 "viability_index",
+                "earliest_IAb_proportion", "gsea_nes", "median_survival_mo",
+                "molar_excess_fold_for_50pct_inhibition", "pct_incidence",
+                "pct_positive", "pct_reduction_at_1p0mM_vs_ctrl",
+                "pct_reduction_vs_ctrl", "ROC_AUC", "hazard_ratio",
+                "percent_discontinuation_teae", "percent_undiagnosed_end_of_followup",
+                "qualitative_pvalue",
             ))
         by_field.setdefault("cell_line_id", set()).update((
             "EndoC-\u03b2H1", "EndoC-\u03b2H3", "H1", "H9", "HUES8",
@@ -1083,6 +1113,20 @@ def _is_fixed_public_schema_metadata(value: str, field: str = "") -> bool:
         by_field.setdefault("comparator_X0", set()).add(
             "Control / comparator condition (see structured arm definitions)"
         )
+        # Closed typed species enums emitted by build_cross_study_graph.py edge context
+        # projections (strictly key-bound: free-text fields and non-enum prose never match).
+        by_field.setdefault("target_cell_species", set()).update((
+            "Human", "Rodent_or_Murine", "NHP", "Human_and_Rodent_Mixed_Context", "Unspecified",
+        ))
+        by_field.setdefault("host_recipient_species", set()).update((
+            "Rodent_or_Murine", "NHP", "InVitro_or_Same_As_Target",
+        ))
+        by_field.setdefault("immune_effector_species", set()).update((
+            "Human", "Rodent_or_Murine", "Unspecified_or_Abiotic",
+        ))
+        by_field.setdefault("reagent_species", set()).update((
+            "Human", "Unspecified",
+        ))
         span_pattern = schema["properties"]["atomic_effects"]["items"]["properties"]["source_span"]["pattern"]
         if len(_PUBLIC_SCHEMA_METADATA_CACHE) >= 16:
             _PUBLIC_SCHEMA_METADATA_CACHE.pop(next(iter(_PUBLIC_SCHEMA_METADATA_CACHE)))

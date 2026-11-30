@@ -333,7 +333,7 @@ def _validate_graph_references(doc: dict, path: str) -> None:
         _q_str = str(effect.get("verbatim_evidence_quote") or "")
         _q_unred = "" if _q_str.startswith("[REDACTED_") else _q_str
         _y_str = str(effect.get("outcome_variable_Y") or "")
-        _y_unred = "" if _y_str.startswith("[REDACTED_") else _y_str
+        _y_unred = "" if (_y_str.startswith("[REDACTED_") or (_y_str.startswith("[Endpoint: ") and " | polarity=" in _y_str)) else _y_str
         _flab_chk = str(arms[focal].get("arm_label") or "")
         if comparator is not None:
             _cm_clab = str(cm.get("comparator_label") or "").strip()

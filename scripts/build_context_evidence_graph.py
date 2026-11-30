@@ -3,11 +3,11 @@
 
 Produces two deterministic, rights-aware public artifacts under `data/extracted/`:
   1. `data/extracted/context_evidence_graph_v1.json`
-     Full structured T1D Context-Evidence Graph across 1,182 total CEG records
-     (1,156 empirical_primary_study + 11 trial_registry_protocol + 7 regulatory_or_guidance_document
-     + 4 computational_model_or_simulation + 1 correspondence_or_secondary_summary + 3 superseded_preprint_duplicate),
-     7,749 experimental and control arms, 14,175 structured outcomes,
-     2,494 blueprint claim/contradiction/scoping links, 20 biological effector
+     Full structured T1D Context-Evidence Graph across 1,234 total CEG records
+     (1,207 empirical_primary_study + 11 trial_registry_protocol + 7 regulatory_or_guidance_document
+     + 4 computational_model_or_simulation + 2 correspondence_or_secondary_summary + 3 superseded_preprint_duplicate),
+     7,914 experimental and control arms, 14,351 structured outcomes,
+     2,570 blueprint claim/contradiction/scoping links, 20 biological effector
      nodes, and 10 Idea Graveyard cross-links. All third-party verbatim quotes
      are withheld (`quote_sha256` + `source_pin` retained) and source-overlapping
      prose spans (>=6-word normalized source shingles or >=40-character dossier
@@ -222,7 +222,7 @@ def _classify_gates_and_designs(target: str) -> tuple[list[str], list[str]]:
 
 
 SUPERSEDED_PREPRINT_PMIDS_IN_CEG = frozenset({"37745505", "37905040", "39605713"})
-CORRESPONDENCE_SECONDARY_PMIDS_IN_CEG = frozenset({"42430558"})
+CORRESPONDENCE_SECONDARY_PMIDS_IN_CEG = frozenset({"42430558", "40598585"})
 VALID_CEG_RECORD_CLASSES = frozenset({
     "empirical_primary_study",
     "trial_registry_protocol",
@@ -299,6 +299,30 @@ CURATED_INELIGIBLE_EDGE_IDS = frozenset({
     "M0206:L2",
     "M0241:L1",
     "M0241:L2",
+    # Wave-5 (IIP-0041 / IIP-0042 / IIP-0043) 45 scoping/non-certifying edges (primary_certification_eligible=False)
+    # Includes M0300:L2 (Vendrame 2010 unvalidated_transfer / novel_upgrade_hypothesis on unedited islets; M0300:L1 stays eligible for direct empirical SPK recurrence)
+    "M0066:L3", "M0085:L4", "M0184:L4", "M0300:L2", "M0300:L3", "M0458:L3",
+    "M0612:L1", "M0630:L4", "M0941:L1", "M1054:L1", "M2123:L1", "M3217:L1",
+    "PMID:11024144:L1", "PMID:17494992:L1", "PMID:18023480:L1", "PMID:19264985:L1",
+    "PMID:2139669:L1", "PMID:26061776:L1", "PMID:28092375:L1", "PMID:28494868:L1",
+    "PMID:28553952:L1", "PMID:29514070:L1", "PMID:30012675:L1", "PMID:30074059:L1",
+    "PMID:30569273:L1", "PMID:30967424:L1", "PMID:31180194:L1", "PMID:33632742:L1",
+    "PMID:33658358:L1", "PMID:34130115:L1", "PMID:35883656:L1", "PMID:37531253:L1",
+    "PMID:37643018:L1", "PMID:37861217:L1", "PMID:39137044:L1", "PMID:39715591:L1",
+    "PMID:39915484:L1", "PMID:40598585:L1", "PMID:40976248:L2", "PMID:41026533:L1",
+    "PMID:41196293:L1", "PMID:42875686:L1", "R1_0095:L4", "R1_0099:L3", "R1_0287:L4",
+    # CEG v1 quality sweep & cutover (49 Part-B/M0452 downgrades + 23 net-new non-certifying edges incl. PMID:38879678:L2/L3)
+    "M0452:L1", "M0452:L2", "PMID:10429675:L2", "PMID:10850706:L1", "PMID:10850706:L2", "PMID:11242052:L1", "PMID:11242052:L2", "PMID:11323700:L1", "PMID:11323700:L2", "PMID:11907065:L1", "PMID:11907065:L2", "PMID:12411439:L1", "PMID:12411439:L2", "PMID:14566337:L1", "PMID:1512546:L1", "PMID:16034111:L1", "PMID:17475856:L1", "PMID:17475856:L2", "PMID:17982459:L1", "PMID:17982459:L2", "PMID:18339401:L1", "PMID:18448674:L1", "PMID:18448674:L2", "PMID:18585785:L1", "PMID:18657508:L1", "PMID:19262615:L1", "PMID:21743387:L1", "PMID:21743387:L2", "PMID:23539542:L2", "PMID:27872147:L1", "PMID:27872147:L2", "PMID:29302013:L2", "PMID:29345283:L1", "PMID:29345283:L2", "PMID:29632329:L1", "PMID:29632329:L2", "PMID:30833751:L1", "PMID:30833751:L3", "PMID:32134744:L1", "PMID:32134744:L2", "PMID:33599743:L1", "PMID:33846289:L2", "PMID:34380648:L1", "PMID:37127662:L1", "PMID:37127662:L2", "PMID:38246194:L1", "PMID:38401844:L2", "PMID:38401844:L3", "PMID:38402281:L1", "PMID:38402281:L2", "PMID:38879678:L2", "PMID:38879678:L3", "PMID:38926615:L1", "PMID:38926615:L2", "PMID:39004142:L1", "PMID:39004142:L2", "PMID:39382088:L1", "PMID:40605797:L1", "PMID:40605797:L2", "PMID:40769155:L1", "PMID:41642947:L1", "PMID:41840058:L1", "PMID:42425151:L1", "PMID:42660457:L1", "PMID:42660457:L2", "PMID:42660457:L3", "PMID:42926365:L1", "PMID:8120026:L1", "PMID:8910377:L1", "PMID:8910377:L2", "PMID:8910377:L3", "PMID:9660937:L1",
+})
+CANONICAL_8_FIDELITY_TIERS = frozenset({
+    "T1_Human_Clinical",
+    "T2_NHP",
+    "T3_Humanized_Mouse",
+    "T4_Human_Islet_or_SC_Islet_InVitro",
+    "T4B_Human_CellLine_InVitro",
+    "T5_Rodent_or_Xenogeneic_Only",
+    "T6_Biophysical_Model_or_Regulatory",
+    "T5U_Unresolved_Species_or_Model",
 })
 CURATED_NON_EMPIRICAL_OUTCOME_IDS = frozenset({
     "M0049:O1", "M0049:O2", "M0049:O3", "M0049:O4", "M0049:O5",
@@ -308,6 +332,9 @@ CURATED_NON_EMPIRICAL_OUTCOME_IDS = frozenset({
     "M0930:O7", "M0930:O12",
     "M0065:O13",
     "M1511:O3",
+    "M1964:O1",
+    "PMID:41840058:O5",
+    "PMID:39004142:O6",
 })
 
 
@@ -472,8 +499,8 @@ def build_layer1_atlas_from_ceg(ceg: dict[str, Any]) -> dict[str, Any]:
             f"{len(arms):,} experimental/control arms, {len(outcomes):,} structured outcomes, and {len(edges):,} blueprint links "
             f"across all five Islet-1 biological gates and 20 effector pathways, screened from "
             f"{ceg['screening_funnel']['screened_records_total']:,} deduplicated candidate records. "
-            "The Layer-1 2,160-stack prior-anchored scenario evaluator retains its 604-study Ring-1 scoring baseline "
-            "unchanged (+0.00 pp under IIP-0035) unless an explicit Islet Improvement Proposal "
+            "The Layer-1 2,160-stack prior-anchored scenario evaluator retains its 642-study Ring-1 scoring baseline "
+            "unchanged (+0.00 pp under the CEG v1 quality sweep and tier-split cutover) unless an explicit Islet Improvement Proposal "
             "updates a module parameter or Idea Graveyard rule."
         ),
         "summary": {
@@ -490,7 +517,7 @@ def build_layer1_atlas_from_ceg(ceg: dict[str, Any]) -> dict[str, Any]:
             "ring1_empirical_core_studies_in_ceg": r1_empirical_count,
             "new_expansion_empirical_studies_in_ceg": non_r1_empirical_count,
             "non_r1_ceg_records_total": non_r1_total_count,
-            "ring1_scoring_baseline_studies_unchanged": 604,
+            "ring1_scoring_baseline_studies_unchanged": 642,
             "experimental_and_control_arms_total": len(arms),
             "structured_outcomes_total": len(outcomes),
             "outcomes_cited_by_blueprint_links": cited_outcomes,
@@ -536,14 +563,14 @@ def verify_ceg_payload(ceg: dict[str, Any], repo_root: Path = REPO_ROOT, *, requ
     effectors = ceg.get("effectors")
     graveyard = ceg.get("graveyard_index")
 
-    if not isinstance(studies, dict) or len(studies) != 1182:
-        raise ValueError(f"Expected 1,182 studies in CEG, got {len(studies) if isinstance(studies, dict) else type(studies)}")
-    if not isinstance(arms, dict) or len(arms) != 7749:
-        raise ValueError(f"Expected 7,749 arms in CEG, got {len(arms) if isinstance(arms, dict) else type(arms)}")
-    if not isinstance(outcomes, dict) or len(outcomes) != 14175:
-        raise ValueError(f"Expected 14,175 outcomes in CEG, got {len(outcomes) if isinstance(outcomes, dict) else type(outcomes)}")
-    if not isinstance(edges, list) or len(edges) != 2494:
-        raise ValueError(f"Expected 2,494 edges in CEG, got {len(edges) if isinstance(edges, list) else type(edges)}")
+    if not isinstance(studies, dict) or len(studies) != 1234:
+        raise ValueError(f"Expected 1,234 studies in CEG, got {len(studies) if isinstance(studies, dict) else type(studies)}")
+    if not isinstance(arms, dict) or len(arms) != 7914:
+        raise ValueError(f"Expected 7,914 arms in CEG, got {len(arms) if isinstance(arms, dict) else type(arms)}")
+    if not isinstance(outcomes, dict) or len(outcomes) != 14351:
+        raise ValueError(f"Expected 14,351 outcomes in CEG, got {len(outcomes) if isinstance(outcomes, dict) else type(outcomes)}")
+    if not isinstance(edges, list) or len(edges) != 2570:
+        raise ValueError(f"Expected 2,570 edges in CEG, got {len(edges) if isinstance(edges, list) else type(edges)}")
     if not isinstance(effectors, dict) or len(effectors) != 20:
         raise ValueError(f"Expected 20 effectors in CEG, got {len(effectors) if isinstance(effectors, dict) else type(effectors)}")
     if not isinstance(graveyard, list) or len(graveyard) != 10:
@@ -558,7 +585,17 @@ def verify_ceg_payload(ceg: dict[str, Any], repo_root: Path = REPO_ROOT, *, requ
         ).strip()
 
     expected_rc_counts: Counter[str] = Counter()
+    _seen_study_pmids: dict[str, str] = {}
     for qid, s in studies.items():
+        if s.get("fidelity_tier") not in CANONICAL_8_FIDELITY_TIERS:
+            raise ValueError(f"Study {qid} has non-canonical fidelity_tier={s.get('fidelity_tier')!r}")
+        if type(s.get("pub_year")) is not int or not (1900 <= s["pub_year"] <= 2100):
+            raise ValueError(f"Study {qid} missing valid integer pub_year (got {s.get('pub_year')!r})")
+        _pm_chk = _study_pmid(s)
+        if _pm_chk:
+            if _pm_chk in _seen_study_pmids:
+                raise ValueError(f"Duplicate PMID {_pm_chk} across studies {_seen_study_pmids[_pm_chk]} and {qid}")
+            _seen_study_pmids[_pm_chk] = qid
         expected_rc = classify_ceg_study_record(s)
         if s.get("record_class") != expected_rc:
             raise ValueError(f"Study {qid} has record_class={s.get('record_class')!r}, expected {expected_rc!r}")
@@ -629,6 +666,8 @@ def verify_ceg_payload(ceg: dict[str, Any], repo_root: Path = REPO_ROOT, *, requ
         if v.get("queue_id") not in studies:
             raise ValueError(f"Arm {vid} references missing study {v.get('queue_id')}")
     for oid, o in outcomes.items():
+        if o.get("manuscript_tier") not in CANONICAL_8_FIDELITY_TIERS:
+            raise ValueError(f"Outcome {oid} has non-canonical manuscript_tier={o.get('manuscript_tier')!r}")
         if o.get("queue_id") not in studies:
             raise ValueError(f"Outcome {oid} references missing study {o.get('queue_id')}")
         if "verbatim_quote" in o and o["verbatim_quote"] is not None:
@@ -880,17 +919,17 @@ def verify_ceg_payload(ceg: dict[str, Any], repo_root: Path = REPO_ROOT, *, requ
         "VAR:PMID:41999746:A2_p53_suppressed": "aff8562531c232b9f4f0ec8901053ba94fe42ce918a62eadf4ced84ddfff0c50",
     }
     _iip0035_expected_study_digests = {
-        "M0051": "6531ee32a16d308915a5d42f3a5cf97e74260b6ed4406c14042c218aad55ff94",
-        "M0154": "493ea738a959291d4fe95f298556f4e22a447a91889d38c39b97a9322d1d0f22",
-        "M0159": "02ab4902a6c9f52b7033855e4c6e112fb774c899d936ddfe54f899663a8299da",
-        "M0189": "9d8e7e951be7eecbe9761771166fbf91610828a6f468b91c7851a8ed963c652d",
-        "M0206": "5b6984efae346da92c8d6c8f322c88eb0d3f171dcc23d841b7d7f2357449ae9f",
-        "M0241": "0d02ded3504df0ca0df1743c25cec1529a160873e4b7b486b8c37b9b91216bba",
-        "M1407": "2b1fe5f1b6c0b09e6d81c7e0519e2862d9015865c8eeeed23f90e6bc6b567274",
-        "PMID:36944335": "27afa1ef3895cb36621504ab3dda8ac703b2416d5b5675b5c60dc6a093db2105",
-        "PMID:39753706": "619cf75493ec231fb729348c03785c095019eaa3e5211376abde09505eaa594c",
-        "PMID:41436438": "e7a680c29f0df638f85075d1475170c1a923241cd309910a34f5da982a338935",
-        "PMID:41999746": "b370082130c9c8fedd438db6fa718e0c5978832116262baf92c07cbf7bb67e94",
+        "M0051": "9055b09619127bd732fb7a01c55d5892c8b969943071f2060384e88a4470a8ec",
+        "M0154": "4ebf6675583e3c4280bd47ad99856ae2a9dcd4274ee625723363ccda00ec5c74",
+        "M0159": "51a9f1e1eb1df33b6bb788ffada5a4568dba0460a001289489ddc2187419267d",
+        "M0189": "7ffd063adaee8afa4e0459b06cdf78dd6b8d6fb1bcd7af583d8ea4af34e692e0",
+        "M0206": "db841bb24d0809dfba7182e115522a1a1ebf8eb69ebbbba79caf103118f284da",
+        "M0241": "aedb1f65d2aaa5e50f313233e6abbf0aa291ba895698cdc42b17fc4376f76294",
+        "M1407": "6853a47499993ff09a7ce678abaf46b60247c381ad8895a3539b75e07986da52",
+        "PMID:36944335": "4ba894d0e55d502d206a649a4b3bbbfff7198a21c3b7a2aba541e17724074534",
+        "PMID:39753706": "beb5b67461b96dc2d45dad5d553daae964cb77c4f301775b9fbd1ae8284cb565",
+        "PMID:41436438": "251ecb8d8de9aaed414a3b0db37dd320af2600f2584bfd85ae011a89aa3c8ebb",
+        "PMID:41999746": "90ff19574e43e343599dd14a4b64524b6e9897b6f2b0b3ea1e5f252864bfcfd8",
     }
     _iip0035_expected_dossier_digests = {
         "2642862": "a463f7f1770ed78ca7c892db54c59b2970cc83226cd48e71302218b9b48d89fa",
@@ -990,37 +1029,37 @@ def verify_ceg_payload(ceg: dict[str, Any], repo_root: Path = REPO_ROOT, *, requ
         if _mq1_oid not in _m206_l1_cited or not _is_strictly_quantitative_outcome(outcomes.get(_mq1_oid)):
             raise ValueError("Adjudicated eligible edge M0206:L1 lost required quantitative supporting outcomes (M0206:O1/O4/O5/O9/O12/O14)")
     _m206_quant_pins = {
-        "M0206:O9": "1fb9a20a547190d51e307c1166d1fa6740f56170a1780c32dfe3afe8fd6b67a0",
-        "M0206:O10": "03ebbd6bb92b56428a1794c5559276cc3309a89d7cecaab7689deb00c40b4a02",
-        "M0206:O12": "4086954e70c1a349884f93c82fce65a0386a125c54f6fbffcb785588250a6634",
-        "M0206:O13": "f268b00678dfa3016807ec43a9f303505c248d23d77add088063323d87eecab5",
-        "M0206:O14": "15d5092f8f123c4987a331cd186296b398e552ead87417cd8aac9ab8a511ac9b",
+        "M0206:O9": "206461c65c89f8beb98b07c60682def3a7630a8f304bc775fe335fd6881b7599",
+        "M0206:O10": "657046a02a07b1d552081851f167b7b295524f9452e65a5fbbbcb60046e6e954",
+        "M0206:O12": "6afc1cccdbbf01657d8e24a0474f0873e6f347f6d7f0ef3e7133b66d5598fa62",
+        "M0206:O13": "97e837e2971618c7c4932c65be5e622b8a756f406a93ef5aeae5d97667c8df40",
+        "M0206:O14": "d46885980a5df070f33af99b205b6a8767be818b28015002150ff860c40be3df",
     }
     _iip0035_reclass_qual_full_pins = {
-        "M0051:O1": "3c280612321fcd0a2c1702a2e245f02715a8b4af2a22245afcda8690ca45b391",
-        "M0051:O2": "e947f8ed906f1f1900fe00e44be9adaa3bd51ded06a7c6d3864d80dc27f30ede",
-        "M0051:O3": "e91c31a485df12a9fdb5f4e63623b7bcac9226b13612c1db3a4f448f3472bbc0",
-        "M0051:O4": "4e485c64057d1c8c6b721e55afe6f83a7e3983c424b93250ec5da6904964578c",
-        "M0051:O5": "e6be27c3d21e2c23e83c56be1f8daafa2d62b8a2e481a18c32eadc751ab59e6a",
-        "M0051:O6": "381e4d62f9acbd2e727d6e48e2f17847e2b4beffc71852bf91460ecbe15093cc",
-        "M0154:O1": "ccc97f2925d55996613d686c019577a2516dcaa8117e09e738acae00b8127fa8",
-        "M0154:O2": "d0e8b9d6db11a449654b43e432df2ebab81910a16f9b03c33697abfe0f0fd296",
-        "M0154:O3": "390f6b65652ddbe8ada191f2255171f0c553a74e40c87319824be5b11d20273a",
-        "M0154:O4": "ef6231cf1cb2443b08777ad8966a11390cae6c5f1aa42fd51d42879e73ea4fec",
-        "M0159:O1": "71d9e24fc182d73ad25926ec59cebeaa919350e0892ae86b456a5d71c6d3e66d",
-        "M0159:O2": "553d2c8471937ee648dca3d48ccb9b739078d38e913a7697900703945ad81108",
-        "M0159:O3": "5ff62feeb8b62d420a14e38214b9dc49ce0217872cf7920808e3813247258ab3",
-        "M0206:O16": "48a1c081cf79d9594f51247a51c4d49886e843bab4ff46a6f9d447e8e665727c",
-        "M0206:O17": "05c8575a22e162ef2ce26b238485246762d3a1287e3486485e66e5d0441d0630",
-        "M0241:O1": "31436d5fdd95b9180016ddfd7aa5a048034af6b17963b3967b41d25db758392c",
-        "M0241:O2": "d7c3513790f8c23e57d0df00846f61f48b54222b16454d599a9b683dd2ce32f9",
-        "M0241:O3": "eecf009c9fb794a349020f96af4ef19910e3bdd9db69d32540d8be881f9a5cdf",
-        "M0241:O4": "b4f3b1f2529d4ec7b4170177d0ca3bd0b2cf52cb15c23638648161fcd94183b9",
+        "M0051:O1": "a0bc9db01f9c48fb685c66935a6b9109f1cbad7d84b2d6ee43155bb37f464d5e",
+        "M0051:O2": "9ed9340d7c048a9c4ad61157baaab275f5702b09b9870b6e78a13c2b75cbb4ae",
+        "M0051:O3": "90ad72f976b7d53bf04440e95873de9307d0c890f09856b53e86c2de204cd44f",
+        "M0051:O4": "55c5057c0407ead476b421a8cb6f612f9a9f3ca35121776be928f73d0ffb9837",
+        "M0051:O5": "6295e33d78bc392be430f6aa666ce970bc6b75c054becd5c2772a237e9df2788",
+        "M0051:O6": "eba0288a320e9e0683bee3c7a68f9b6fb43a84134a15610fc4a2fb03d3993c53",
+        "M0154:O1": "57091a572aad298fa2ec83b0e1bb8d41d6ee6d095ff50963ba5167a65e895dda",
+        "M0154:O2": "dfd88df33001b3d33cc7308a738ef038be85fda382f743f6c95316713b08d994",
+        "M0154:O3": "7feec71e4681d21b8fcdec2a0aeb5b2614bb13d72d997e925c5baf9025f92b46",
+        "M0154:O4": "13254ce5be0d57e4bddbc22ea63c8762cfc95489e108ecbb0b8c94f36d0d13ad",
+        "M0159:O1": "b84f01f9419fea8281e3945f36d25a33eeaccddfd7fde8cc4a1d8cc074800590",
+        "M0159:O2": "a926f9f872f5deee6ccc2339f389280701405365385b161dd793100325db7600",
+        "M0159:O3": "2ac6e7dd0f20e834096488ef19cd2f4669572d5ed80a7388f5b1b63b559f2bbe",
+        "M0206:O16": "e6066f67c0cf36927213c0e5ede9c7e620edbf7235e4cc01a3e1ff5a75f8e0c6",
+        "M0206:O17": "4c401ace0a25a7d12cb267e57afff7fd99cb97449168f7c176c2bf95038a4f48",
+        "M0241:O1": "597a4f4057f533288848b064131bff70f4a9058c4cb3a4f190d238e981cd838d",
+        "M0241:O2": "0e11c337fe4fecee4e91d09e515b0c01faa3da0a0628958492520e568566bc96",
+        "M0241:O3": "b0ff58c33ea4ca207ab3f5240ad55a157428bc161a7fade71d6ae72373aa4a6a",
+        "M0241:O4": "b3704a8198b3726f0d0cec304b171170cd6dec40493751f1479da5070b1d1fb4",
     }
     _iip0035_extra_touched_legacy_pins = {
-        "M0206:O1": "cf8d9f6e1a0b1d2775456eb21f408f6f4d8c00fde2a02e5a13ea65ebb55d2a8e",
-        "M0206:O2": "0ce6f72a53bfb54a8250c42a68c012a2f5a4dd7fe373d913721227390a1b62e1",
-        "M0206:O11": "1c45715bbc92a8526f97d331eb79c3e3916eddb383a9e164a7141e012a6d1498",
+        "M0206:O1": "26bf1b6d4882eadf88a82b849e51f532f4b385e8155fc715d32724f179d0cf14",
+        "M0206:O2": "5af461ec5e52c0a98ba11825c508c92916751cab607209e340ca0de7bbe2e42f",
+        "M0206:O11": "2cec03ac91647ee462d33c73aea9f5ee6d6270a2879bfa06d21499d74424ef54",
     }
     for _e_rc in edges:
         if _e_rc.get("primary_certification_eligible") is True:
@@ -1032,11 +1071,11 @@ def verify_ceg_payload(ceg: dict[str, Any], repo_root: Path = REPO_ROOT, *, requ
         "M0189:O1": (("VAR:M0189:A1",), ("VAR:M0189:A2_allogeneic_ctrl",), "favorable_to_intervention", "2ec0a977b228e707bc2625dbecf2e40f2cfe382374a8e468e4b8820d637f6db4", ("8", "14", "autologous")),
         "M0189:O2": (("VAR:M0189:A2_allogeneic_ctrl",), (), "unfavorable_or_toxic", "42085854453c51bb47668076b3a22186a9f3c504532f88a6399cdecddee78fc5", ("8", "weeks", "allogeneic")),
         "M1407:O1": (("VAR:M1407:A1",), (), "unfavorable_or_toxic", "43fb4a54bd27bc337ee9e68e7f1e186093d7c11f24ad9a6d03481ef0ff5c36bc", ("200", "8", "3", "5")),
-        "PMID:36944335:O1": (("VAR:PMID:36944335:A1",), (), "favorable_to_intervention", "01bb7a582cf7547daeb954f55a95499f7281452043f89c1bfa9a197a65932e85", ("16", "17")),
-        "PMID:39753706:O1": (("VAR:PMID:39753706:A1",), ("VAR:PMID:39753706:A2_original_protocol_ctrl",), "favorable_to_intervention", "58bb03f7d4906ac6fc056f34de4ead6a76048797c435967179b231ee97df7a29", ("20-fold", "16", "resistant")),
-        "PMID:39753706:O2": (("VAR:PMID:39753706:A1",), (), "favorable_to_intervention", "a7af9f243994a87a0abef115cbc4d55bd86076cc0988b22ffe82025757c46b65", ("10", "day", "15", "100%")),
-        "PMID:41436438:O1": (("VAR:PMID:41436438:A1",), (), "favorable_to_intervention", "7f41cbfdb15b08013b43f55920367b85e54073eb9bbd56069406c76bca7b7191", ("14", "100")),
-        "PMID:41999746:O1": (("VAR:PMID:41999746:A1",), ("VAR:PMID:41999746:A2_p53_suppressed",), "favorable_to_intervention", "2a8b7f3d956ade3d8d9076539ed4e3f26c98cc17d7634b0e7411aa9783495856", ("p53", "impairs")),
+        "PMID:36944335:O1": (("VAR:PMID:36944335:A1",), (), "favorable_to_intervention", "546ab2caf3e9efd8ed2aa5e6fa07f7fde2f9b0bf75eaa98f921a9182bee06398", ("16", "17")),
+        "PMID:39753706:O1": (("VAR:PMID:39753706:A1",), ("VAR:PMID:39753706:A2_original_protocol_ctrl",), "favorable_to_intervention", "a121f1e0d76d8d437b85b1f6ce1770c1ed80ab23d2818d607b956b4f1bf768fa", ("20-fold", "16", "resistant")),
+        "PMID:39753706:O2": (("VAR:PMID:39753706:A1",), (), "favorable_to_intervention", "c11043d7a9680fbc516cf5b1a320e6ee48ce984faef52367608eb18f18ec3d32", ("10", "day", "15", "100%")),
+        "PMID:41436438:O1": (("VAR:PMID:41436438:A1",), (), "favorable_to_intervention", "e3b925d9248ae8353729616a7a6f865f3c716d3ea95de0aa5171289412f78b7c", ("14", "100")),
+        "PMID:41999746:O1": (("VAR:PMID:41999746:A1",), ("VAR:PMID:41999746:A2_p53_suppressed",), "favorable_to_intervention", "b92e09e4ac38dfd2f262f4ef9ca01ec877a82910a2707e20936833a84929547b", ("p53", "impairs")),
     }
     for _sem_oid in sorted(_iip0035_expected_outcome_semantics):
         if not isinstance(outcomes.get(_sem_oid), dict):
@@ -1095,12 +1134,62 @@ def verify_ceg_payload(ceg: dict[str, Any], repo_root: Path = REPO_ROOT, *, requ
     _led_base = {"d_screened_total": 3938, "d_ring1_screened": 594, "d_new_screened": 3344, "d_advanced": 3263, "d_parked": 522, "d_excluded": 153, "d_wave1_extracted": 1176, "d_remaining_catalog": 2087}
     _led_map = {"d_screened_total": "screened_records_total", "d_ring1_screened": "ring1_existing_records_screened", "d_new_screened": "new_candidate_records_screened", "d_advanced": "candidates_advanced_total", "d_parked": "contextual_reviews_parked_total", "d_excluded": "off_topic_records_excluded_total", "d_wave1_extracted": "wave1_ceg_records_extracted_total", "d_remaining_catalog": "remaining_supporting_catalog_queued_for_later_waves"}
     _ceg_counts_35 = ceg.get("counts") if isinstance(ceg.get("counts"), dict) else {}
+    _sf_w5_led = (ceg.get("screening_funnel") or {}).get("wave5_delta_screening_ledger")
+    if not isinstance(_sf_w5_led, list) or len(_sf_w5_led) != 40:
+        raise ValueError("CEG screening_funnel missing 40-record wave5_delta_screening_ledger")
+    _sf_hist35 = (ceg.get("screening_funnel") or {}).get("historical_iip0035_1182_milestone")
+    if not isinstance(_sf_hist35, dict):
+        raise ValueError("CEG screening_funnel missing historical_iip0035_1182_milestone snapshot")
+    _seen_w5_qids: set[str] = set()
+    for _wr in _sf_w5_led:
+        if not isinstance(_wr, dict):
+            raise ValueError("CEG wave5_delta_screening_ledger contains non-dict row")
+        _wq = _wr.get("queue_id")
+        if not isinstance(_wq, str) or _wq not in studies or _wq in _seen_w5_qids:
+            raise ValueError(f"CEG wave5_delta_screening_ledger has invalid or duplicate queue_id={_wq!r}")
+        _seen_w5_qids.add(_wq)
+        _w_dtup = []
+        for _dk in _led_delta_keys:
+            _dv = _wr.get(_dk)
+            if type(_dv) is not int:
+                raise ValueError(f"CEG wave5 ledger row {_wq} field {_dk}={_dv!r} must be strict int")
+            _w_dtup.append(_dv)
+        if _w_dtup[1] + _w_dtup[2] != _w_dtup[0] or _w_dtup[3] + _w_dtup[4] + _w_dtup[5] != _w_dtup[0] or _w_dtup[6] + _w_dtup[7] != _w_dtup[3]:
+            raise ValueError(f"CEG wave5 ledger row {_wq} violates per-row conservation: {tuple(_w_dtup)!r}")
+    _sf_w5_hist = (ceg.get("screening_funnel") or {}).get("historical_wave5_1216_milestone")
+    if not isinstance(_sf_w5_hist, dict):
+        raise ValueError("CEG screening_funnel missing historical_wave5_1216_milestone snapshot")
+    _sf_44_led = (ceg.get("screening_funnel") or {}).get("ceg_v1_cutover_record_level_screening_ledger")
+    if not isinstance(_sf_44_led, list) or len(_sf_44_led) != 21:
+        raise ValueError("CEG screening_funnel missing 21-record ceg_v1_cutover_record_level_screening_ledger")
+    _seen_44_qids: set[str] = set()
+    for _r44 in _sf_44_led:
+        if not isinstance(_r44, dict):
+            raise ValueError("CEG ceg_v1_cutover_record_level_screening_ledger contains non-dict row")
+        _q44 = _r44.get("queue_id")
+        if not isinstance(_q44, str) or _q44 in _seen_44_qids:
+            raise ValueError(f"CEG ceg_v1_cutover_record_level_screening_ledger has invalid or duplicate queue_id={_q44!r}")
+        _seen_44_qids.add(_q44)
+        _t44 = []
+        for _dk in _led_delta_keys:
+            _dv = _r44.get(_dk)
+            if type(_dv) is not int:
+                raise ValueError(f"CEG cutover ledger row {_q44} field {_dk}={_dv!r} must be strict int")
+            _t44.append(_dv)
+        if _t44[1] + _t44[2] != _t44[0] or _t44[3] + _t44[4] + _t44[5] != _t44[0] or _t44[6] + _t44[7] != _t44[3]:
+            raise ValueError(f"CEG cutover ledger row {_q44} violates per-row conservation: {tuple(_t44)!r}")
     for _dk, _sfk in _led_map.items():
-        _calc = _led_base[_dk] + sum(r[_dk] for r in _sf_led)
-        if ceg["screening_funnel"].get(_sfk) != _calc:
-            raise ValueError(f"CEG screening_funnel {_sfk}={ceg['screening_funnel'].get(_sfk)} disagrees with 11-record ledger sum {_calc}")
-        if _sfk in _ceg_counts_35 and _ceg_counts_35.get(_sfk) != _calc:
-            raise ValueError(f"CEG counts.{_sfk}={_ceg_counts_35.get(_sfk)} disagrees with screening_funnel {_calc}")
+        _calc35 = _led_base[_dk] + sum(r[_dk] for r in _sf_led)
+        if _sf_hist35.get(_sfk) != _calc35:
+            raise ValueError(f"CEG historical_iip0035_1182_milestone.{_sfk}={_sf_hist35.get(_sfk)} disagrees with 11-record IIP-0035 ledger sum {_calc35}")
+        _calc_w5 = _calc35 + sum(r[_dk] for r in _sf_w5_led)
+        if _sf_w5_hist.get(_sfk) != _calc_w5:
+            raise ValueError(f"CEG historical_wave5_1216_milestone.{_sfk}={_sf_w5_hist.get(_sfk)} disagrees with cumulative IIP-0035+Wave5 ledger sum {_calc_w5}")
+        _calc_44 = _calc_w5 + sum(r[_dk] for r in _sf_44_led)
+        if ceg["screening_funnel"].get(_sfk) != _calc_44:
+            raise ValueError(f"CEG screening_funnel {_sfk}={ceg['screening_funnel'].get(_sfk)} disagrees with cumulative IIP-0035+Wave5+CEG-v1-cutover ledger sum {_calc_44}")
+        if _sfk in _ceg_counts_35 and _ceg_counts_35.get(_sfk) != _calc_44:
+            raise ValueError(f"CEG counts.{_sfk}={_ceg_counts_35.get(_sfk)} disagrees with screening_funnel {_calc_44}")
     _arm_tok_re = re.compile(r"\b(A\d+(?:_[A-Za-z0-9_]+)?)\b")
     _span_re = re.compile(r"^([A-Za-z0-9_\.\[\]]+)\[(\d+):(\d+)\]\|norm=exact$")
 
@@ -1128,6 +1217,23 @@ def verify_ceg_payload(ceg: dict[str, Any], repo_root: Path = REPO_ROOT, *, requ
             if _ef not in effectors:
                 raise ValueError(f"IIP-0034 arm {_vid34} references unresolved effector {_ef!r}")
     _legacy_m1522_eids = frozenset({"M1522:L1", "M1522:L2"})
+    _iip0042_evidence_qids = frozenset({
+        "M0300",
+        "PMID:22099783",
+        "PMID:30012675",
+        "PMID:30569273",
+        "PMID:30967424",
+        "PMID:31180194",
+        "PMID:33632742",
+        "PMID:33658358",
+        "PMID:37861217",
+        "PMID:39137044",
+        "PMID:40447640",
+        "PMID:40598585",
+        "PMID:40976248",
+        "PMID:41026533",
+        "PMID:41196293",
+    })
     for _e34 in edges:
         _eq34 = _e34.get("queue_id")
         _eid34 = str(_e34.get("edge_id") or "")
@@ -1145,7 +1251,12 @@ def verify_ceg_payload(ceg: dict[str, Any], repo_root: Path = REPO_ROOT, *, requ
                     f"IIP-0035 cross-link edge {_eid34} missing grounded provenance_note disclosing reused legacy outcomes and non-certifying scoping status"
                 )
         if _e34.get("primary_certification_eligible") is True and _e34.get("applicability") == "unvalidated_transfer":
-            if _eq34 in _strict_new_qids or _eid34 in _strict_new_eids or (_eq34 == "M1522" and _eid34 not in _legacy_m1522_eids):
+            if (
+                _eq34 in _strict_new_qids
+                or _eid34 in _strict_new_eids
+                or (_eq34 == "M1522" and _eid34 not in _legacy_m1522_eids)
+                or _eq34 in _iip0042_evidence_qids
+            ):
                 raise ValueError(
                     f"Edge {_eid34} ({_eq34}) with applicability='unvalidated_transfer' cannot be primary_certification_eligible=True"
                 )
@@ -1343,7 +1454,7 @@ def verify_ceg_payload(ceg: dict[str, Any], repo_root: Path = REPO_ROOT, *, requ
             _rolling40_set.update(_nd34[i : i + 40] for i in range(max(0, len(_nd34) - 39)))
 
         _SG_SKIP_KEYS = frozenset({
-            "doi", "pmid", "pmcid", "queue_id", "context_id", "variable_id", "outcome_node_id", "edge_id",
+            "doi", "pmid", "pmcid", "title", "first_author", "senior_author", "journal", "citation_short", "queue_id", "context_id", "variable_id", "outcome_node_id", "edge_id",
             "arm_id", "outcome_id", "quote_sha256", "span", "source_type", "intervention_arm_ids",
             "comparator_arm_ids", "cited_outcome_ids", "cited_outcome_tuples", "cited_by_edge_ids",
             "variable_arm_ids", "candidate_effector_topics", "record_class", "fidelity_tier", "manuscript_tier",
@@ -1605,6 +1716,13 @@ def import_and_materialize(
             "pmid",
             "pmcid",
             "doi",
+            "title",
+            "first_author",
+            "senior_author",
+            "journal",
+            "citation_short",
+            "curated_gene_tags",
+            "curated_gene_scope",
             "superseded_by_queue_id",
             "superseded_by_pmid",
             "publication_type",
@@ -1804,7 +1922,13 @@ def import_and_materialize(
                     or (
                         e.get("applicability") == "unvalidated_transfer"
                         and (
-                            qid in {"PMID:17375075", "PMID:42020736", "PMID:42056515", "PMID:42749803"}
+                            qid in {
+                                "PMID:17375075", "PMID:42020736", "PMID:42056515", "PMID:42749803",
+                                "M0300", "PMID:22099783", "PMID:30012675", "PMID:30569273",
+                                "PMID:30967424", "PMID:31180194", "PMID:33632742", "PMID:33658358",
+                                "PMID:37861217", "PMID:39137044", "PMID:40447640", "PMID:40598585",
+                                "PMID:40976248", "PMID:41026533", "PMID:41196293",
+                            }
                             or (qid == "M1522" and e["edge_id"] not in {"M1522:L1", "M1522:L2"})
                         )
                     )
@@ -1869,8 +1993,8 @@ def import_and_materialize(
     if not isinstance(_wave_counts, dict) or "Wave_2B_Supporting_Catalog_P2_P3" not in _wave_counts:
         raise ValueError("screening_ledger.summary.candidate_extraction_waves must specify Wave_2B_Supporting_Catalog_P2_P3")
     _tot_screened = l_sum["total_studies"]
-    _r1_screened = l_sum.get("ring1_existing_records_screened", 604)
-    _new_screened = l_sum.get("new_candidate_records_screened", 3338)
+    _r1_screened = l_sum.get("ring1_existing_records_screened", 642)
+    _new_screened = l_sum.get("new_candidate_records_screened", 3328)
     _adv_total = _oc_counts["ADVANCE"]
     _park_total = _oc_counts["PARK_CONTEXT"]
     _excl_total = _oc_counts["EXCLUDE_OFF_TOPIC"]
@@ -1910,6 +2034,30 @@ def import_and_materialize(
         screening_funnel["iip0035_record_level_screening_ledger"] = list(_led_sf_led)
     elif isinstance(_raw_sf_led, list) and len(_raw_sf_led) == 11:
         screening_funnel["iip0035_record_level_screening_ledger"] = list(_raw_sf_led)
+    _raw_hist35 = (raw.get("screening_funnel") or {}).get("historical_iip0035_1182_milestone")
+    _led_hist35 = l_sum.get("historical_iip0035_1182_milestone")
+    if isinstance(_led_hist35, dict):
+        screening_funnel["historical_iip0035_1182_milestone"] = dict(_led_hist35)
+    elif isinstance(_raw_hist35, dict):
+        screening_funnel["historical_iip0035_1182_milestone"] = dict(_raw_hist35)
+    _raw_w5_led = (raw.get("screening_funnel") or {}).get("wave5_delta_screening_ledger")
+    _led_w5_led = l_sum.get("wave5_delta_screening_ledger")
+    if isinstance(_led_w5_led, list) and len(_led_w5_led) == 40:
+        screening_funnel["wave5_delta_screening_ledger"] = list(_led_w5_led)
+    elif isinstance(_raw_w5_led, list) and len(_raw_w5_led) == 40:
+        screening_funnel["wave5_delta_screening_ledger"] = list(_raw_w5_led)
+    _raw_w5_hist = (raw.get("screening_funnel") or {}).get("historical_wave5_1216_milestone")
+    _led_w5_hist = l_sum.get("historical_wave5_1216_milestone")
+    if isinstance(_led_w5_hist, dict):
+        screening_funnel["historical_wave5_1216_milestone"] = dict(_led_w5_hist)
+    elif isinstance(_raw_w5_hist, dict):
+        screening_funnel["historical_wave5_1216_milestone"] = dict(_raw_w5_hist)
+    _raw_44_led = (raw.get("screening_funnel") or {}).get("ceg_v1_cutover_record_level_screening_ledger")
+    _led_44_led = l_sum.get("ceg_v1_cutover_record_level_screening_ledger")
+    if isinstance(_led_44_led, list) and len(_led_44_led) == 21:
+        screening_funnel["ceg_v1_cutover_record_level_screening_ledger"] = list(_led_44_led)
+    elif isinstance(_raw_44_led, list) and len(_raw_44_led) == 21:
+        screening_funnel["ceg_v1_cutover_record_level_screening_ledger"] = list(_raw_44_led)
 
     ceg_payload: dict[str, Any] = {
         "schema_version": "openislet_context_evidence_graph_v1.0",
@@ -1934,9 +2082,9 @@ def import_and_materialize(
             },
         },
         "evidence_hierarchy_and_scoring_note": (
-            "Context-indexed evidence graph across 1,182 total CEG records (1,156 empirical_primary_study + 11 trial_registry_protocol + 7 regulatory_or_guidance_document + 4 computational_model_or_simulation + 1 correspondence_or_secondary_summary + 3 superseded_preprint_duplicate), 7,749 arms, 14,175 outcomes, "
-            "and 2,494 blueprint links. Layer-1 2,160-stack prior-anchored scenario scores remain computed on the "
-            "604-study Ring-1 baseline (+0.00 pp under IIP-0035) unless explicitly updated through an accepted Islet Improvement Proposal."
+            "Context-indexed evidence graph across 1,234 total CEG records (1,207 empirical_primary_study + 11 trial_registry_protocol + 7 regulatory_or_guidance_document + 4 computational_model_or_simulation + 2 correspondence_or_secondary_summary + 3 superseded_preprint_duplicate), 7,914 arms, 14,351 outcomes, "
+            "and 2,570 blueprint links. Layer-1 2,160-stack prior-anchored scenario scores remain invariant on the "
+            "642-study Ring-1 baseline (+0.00 pp under Wave-5 IIP-0041/IIP-0042/IIP-0043 and the DEC-124 CEG v1 quality sweep and tier-split cutover) unless explicitly updated through an accepted Islet Improvement Proposal."
         ),
         "counts": {
             "screened_records_total": screening_funnel["screened_records_total"],

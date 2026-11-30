@@ -287,8 +287,8 @@
   "off_grid_molecular_dead_end_guardrails": {
     "schema_role": "Non-grid Stage-0 molecular, bioconjugation, oxygen-transport, and statistical/epigenetic provenance guardrails (preserving exact 10 grid-firing graveyard_entries for CHK-05 while indexing all shipped IIP-0017..IIP-0033 Stage-0 dead ends and context-dependent traps)",
     "decision_id": "DEC-101",
-    "latest_update_decision_id": "DEC-112",
-    "contribution_id": "IIP-0017..IIP-0033",
+    "latest_update_decision_id": "DEC-122",
+    "contribution_id": "IIP-0017..IIP-0033 + IIP-0041 + IIP-0043",
     "consumed_by_validators": [
       "scripts/wetlab_contract.py (evaluate_stage0_decision_tree & evaluate_stage0_research_and_molecular_guardrails)",
       "tests/test_round3_supporting_boundaries.py (sections 47, 49, 50, and 51)",
@@ -692,6 +692,41 @@
           "42425151",
           "42887499",
           "42926365"
+        ]
+      },
+      {
+        "guardrail_id": "OFFGRID_GUARD_019_ECTOPIC_ST6GAL1_SIALYLTRANSFERASE_NONSPECIFIC_GLYCAN_REMODELING",
+        "graveyard_card_id": "GY-029",
+        "severity_level": "BLOCK",
+        "curation_status": "provisional_stage0_computational_guardrail",
+        "evidence_basis_class": "direct_primary_literature_oncogenic_and_glycan_remodeling_falsification",
+        "contribution_id": "IIP-0041",
+        "status": "PERMANENTLY_BLOCKED_CONSTITUTIVE_PANCREATIC_ST6GAL1_OVEREXPRESSION",
+        "summary": "Constitutive genetic pancreatic ST6GAL1 overexpression is permanently disqualified as an Islet-1 Siglec-7/-9 sialoglycan cloaking strategy (IIP-0041 / DEC-120; deterministic verification in scripts/verify_iip0041_clinical_h1_cd64t_siglec.py): ectopic pancreatic ST6GAL1 drives broad nonspecific alpha-2,6-sialylation across cell-surface receptors and dramatically accelerates oncogenic pancreatic progression in KRAS^G12D mouse models (Bhalerao et al. 2023 PMID:37643018: median survival 4.3 vs 13.6 months, -68.4%, n = 10/group, P < 0.0001; WT-KRAS SC vs WT pathway enrichment EGFR NES = 2.22 and MET NES = 2.04; human Suit2 PDAC xenografts n = 7). Retained as a strict biological safety precaution without overclaiming a measured human SC-islet cancer rate; temporary exogenous luminal glycocalyx tethering (LQS8% polyglycerol-2,3-SiaLac, Rana et al. 2026 PMID:42875686) remains segregated strictly as an unfunded research comparator gated behind split Gate 28-C0 (pre-cell 4 C UW rhTGM2 biochemical conversion) and Gate 28-C1 (cellular steric-masking, HLA-E/CD47/CD64t access, C3b/NK suppression, GSIS, and efferocytosis). Preserves live GY-002, GY-010, GY-013, GY-023, GY-025, and GY-026 verbatim with +0.00 pp live odds impact.",
+        "cheapest_falsification_assay": "Permanent genetic ST6GAL1 overexpression is BLOCKED without a waiver pathway; any future transient exogenous glycocalyx research comparator must first clear pre-cell Gate 28-C0 (GMP rhTGM2 >= 50% transamidation conversion at 4 C in UW buffer vs 37 C Ca2+ control across n >= 3 enzyme lots, residual washout <= LOQ) before Gate 28-C1 cellular titration (0.1-1.5 mM LQS8% with Fc-silent/Fab probes confirming >= 85% accessible CD47/HLA-E/CD64t, >= 50% C3b and PBMC/NK cytotoxicity suppression, >= 90% dynamic GSIS vs sham-UW, and combination macrophage efferocytosis >= 80% abs / >= 70% WT).",
+        "pmids": [
+          "37643018",
+          "42875686"
+        ]
+      },
+      {
+        "guardrail_id": "OFFGRID_GUARD_020_BETA_ONLY_VIRAL_GATE_AND_UNVERIFIED_STRESSED_AP1903_ERASURE",
+        "graveyard_card_id": "GY-030",
+        "severity_level": "BLOCK",
+        "curation_status": "provisional_stage0_computational_guardrail",
+        "evidence_basis_class": "direct_in_silico_statistical_pde_and_contract_falsification",
+        "contribution_id": "IIP-0043",
+        "status": "PERMANENTLY_BLOCKED_BETA_ONLY_VIRAL_RELEASE_AND_UNVERIFIED_STRESSED_AP1903_ERASURE",
+        "summary": "Five live pre-IND viral-safety and stress-state suicide-switch blindspots are permanently blocked across all five Islet-1 portfolio architectures (IIP-0043 / DEC-122; deterministic replay in scripts/verify_iip0043_wholegraft_gate0v_and_calibration.py and scripts/evaluate_gate0v_composite_release.py), cleanly de-collided from GY-002, GY-018, GY-025, and GY-029 with +0.00 pp live headline odds impact: (1) Beta-only Gate 0V viral clearance or standalone wetlab_contract.py clinical release leaves 48.5806% (4.535e8 of 9.335e8 cells across alpha, delta, PLVAP+ iEC, and pericyte) unscored at U95 = 100%, and promoting a BANK_QUALIFICATION verdict directly to clinical lot release without programmatic authentication of the prior bank record is prohibited; (2) composite weighted-average masking (where 1.30% VP1+ pericytes yield 0.0465% graft-weighted average < 0.05%), unconfirmed Stage-1 flow hits, uncalibrated negative-control caps, or > 5% lineage-unassigned cells are blocked; (3) vacuous poly(I:C) assays or substituting poly(I:C) for live 3-pathogen (CVB4-E2, CVB3, HCMV) plus latent HCMV UL138/UL55 and CVB 5'-deletion exclusion (Chehadeh et al. 2000 PMID:11024144; Zanone et al. 2007 PMID:17494992) is blocked; (4) unqualified pan-CXADR KO without GSIS/exocytosis pre-qualification (Ifie et al. 2018 PMID:30074059) or omitting fail-closed CD46_WT (HHV-6A/measles/AdV-B) or CD55_FULL_LENGTH viral addenda (routing CD55_CFH strictly to CD55_FULL_LENGTH) is blocked; and (5) self-attested L95 scalars, unreconciled survivor aliquots, unverified viral caspase-9/3 fold activity (< 5.0x -> FAIL_HARD_STOP), or normoxia-only bulk AP1903 release lacking raw-count separate directional one-sided 95% confidence dual-estimand acute 24-h/72-h Gate 0V-Kill stressed 5-lineage verification across normoxia, 1% O2 + cytokines, ER stress, active CVB4, and active HCMV (strictly distinct from long-horizon pan-lineage clonogenic eradication owned by Blueprint Gate 5 / wetlab_contract.py) (Yuan et al. 2022 PMID:35013114 HeLa AP20187 mechanism strictly diagnostic) is blocked.",
+        "cheapest_falsification_assay": "Run scripts/evaluate_gate0v_composite_release.py requiring BOTH read-only scripts/wetlab_contract.py (READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE) AND scripts/verify_iip0043_wholegraft_gate0v_and_calibration.py --evaluate-lot emitting the exact tier-specific PASS status (PASS_WHOLEGRAFT_BANK_QUALIFICATION for BANK_QUALIFICATION -> PASS_COMPOSITE_BANK_QUALIFICATION; PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE for LOT_RELEASE_SURROGATE -> PASS_COMPOSITE_CLINICAL_RELEASE; PASS_WHOLEGRAFT_AUTOLOGOUS_PROCESS_QUAL for AUTOLOGOUS_D1B_PROCESS_QUAL -> PASS_COMPOSITE_AUTOLOGOUS_CLINICAL_RELEASE) with prior bank/process qualification verified strictly from an independently administered external --trusted-qualification-store on identical lot_id, mcb_id, canonical product_variant_id, and payload_sha256: 5-lineage fixed-dose 500 ng/mL poly(I:C) Gate 0V-A; 3-pathogen x 5-lineage two-stage FPR-calibrated screening (true one-sided Clopper-Pearson U95 <= 0.15% on n >= 20,000 negative controls [k <= 20 yields U95 = 0.145277% PASS; k = 21 yields U95 = 0.151167% HOLD], 100% Stage-2 ddPCR k2 == 0, healthy + fragile spike calibrants >= 29/29, n >= 15,949/panel, exact lineage accounting + unassigned_fraction_viral_readout) plus dual-target Day-28 latent HCMV (UL138 + UL55) and CVB 5'-deletion (POS + NEG RNA) ddPCR; Gate 0V-Geno (cxadr_ko_present=False, TYK2/IFIH1 antiviral non-inferiority, fail-closed CD46_WT/powered CD55_FULL_LENGTH addenda); and 5-regime x 5-lineage aliquot-reconciled raw-count Gate 0V-Kill dual-estimand verification (Estimand 1 U_esc <= 1e-4, Estimand 2 U_cond <= 1e-3, caspase-9/3 >= 5.0x, with full consistent fail-closed adjudication on all submitted supplemental stress arms).",
+        "pmids": [
+          "11024144",
+          "17494992",
+          "19264985",
+          "26061776",
+          "28553952",
+          "30074059",
+          "35013114"
         ]
       }
     ]

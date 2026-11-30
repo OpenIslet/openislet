@@ -1,29 +1,31 @@
 {
   "schema_version": "0.8.0",
   "epistemic_status": "GENERATED_COMPUTATIONAL_FACTS_PHYSICAL_QUALIFICATION_PENDING",
-  "manifest_pin_count": 1510,
+  "manifest_pin_count": 1648,
   "discovery_manifest": {
-    "jsonl_rows": 7703,
-    "unique_pubmed_pmids": 7703,
+    "jsonl_rows": 7731,
+    "unique_pubmed_pmids": 7731,
     "inline_abstract_strings": 0,
     "scope": "PubMed PMID records only; patent, preprint, GEO and trial inventories are separate source files, not additive components of this JSONL."
   },
   "source_sha256": {
-    "data/raw/corpus_manifest_all_sources.jsonl": "119ecbd3be2ccb79a2f38ac7feca8713ffb7c6c5e92165078e2722331b9e0536",
-    "data/extracted/cross_study_discovery_graph.json": "8a717c9126667be5c7d1769473701902a2dd95d51b88fa5f16c9550cbb77c957",
-    "data/extracted/islet1_candidate_stack_rankings.json": "b52dada7c5c6aba5c78aca171f284982b5e1ec0b31111b9c5aa4a3400ca41fb6",
-    "data/protocols/hip_core_fractional_factorial_v0.6.2.json": "260d264164cd53cd4c90d2956497d877bcca68f6eea9970ed3203970d1dec85f",
-    "data/extracted/layer2_regulatory_and_perturbation_atlas.json": "416ff3b6570d40243fa05f9482d2e103f084ee98a772a2c6bee008679a2381c6",
+    "data/raw/corpus_manifest_all_sources.jsonl": "be33628923076c9c13228667e98ea97e2e7c83ded56d2e13f2dc8a65dddb7753",
+    "data/extracted/cross_study_discovery_graph.json": "f7b5cfe42cc573a74288590f4381dc6c33a46aa26d057852aaa45c2d21e264a8",
+    "data/extracted/islet1_candidate_stack_rankings.json": "6658689f050fceb74b17ce1c19a52a32e5208ef7c5546203aafc383188ec8b56",
+    "data/protocols/hip_core_fractional_factorial_v0.6.2.json": "eba6944963a76215e11588dab6990471b6b1321d84b77e2dca9efb5fa72a138a",
+    "data/extracted/layer2_regulatory_and_perturbation_atlas.json": "4afe3626179410cd7707bc81409090cbd7047ce1eae7c825aeb43d93922d34ee",
     "data/extracted/layer3_structural_verification_atlas.json": "5647f213e48c592bc565321e7612d30288fe12ebe5194a7f2c6147511a8e41e1",
     "data/extracted/layer4_tissue_and_metabolic_twin_atlas.json": "cf88d5bbb1c0e1de9795a1c187fbddec1ce7b27f8af27b21e0e82540b57aeebf",
     "data/extracted/layer5_personalized_patient_and_crispr_atlas.json": "61c571785bbd22d95c24e92cc06f6040cefbfbe2c76a2adfe77f0de2a58677c6",
     "data/extracted/10202046.json": "b3d836e8c0fc8ed898592975e0f09c0154a0d4f887c2b6893e7c8194befd0a6a",
+    "data/extracted/10480601.json": "2fec93e81fc08d50faaddf4b0633100ca2cb7e83cf5248ef14f8f8a455128199",
     "data/extracted/10531307.json": "74ce179ebcdf4f1d485735f5d473359bb340002b6802ddf78bf1df5731f87901",
     "data/extracted/10728379.json": "b2efcc82101e33914aebc51e74ddc7650894d097c11841518f6e848916cae3dc",
     "data/extracted/10798768.json": "8fc4cdd4b8d420e666e0cab534c990fc545705c7563fc54d98a80197b9fa0082",
     "data/extracted/10819241.json": "6deab1f3f24ff6fcb5824d7a8225479886445ffdbcd542f85e81cc2a2c6c315f",
     "data/extracted/10861058.json": "dcf58d867619edd6ede89dcbe0873391cdcbf67c2ebdb0287941d3e022e6bb03",
     "data/extracted/10907121.json": "08af4f20e56a6cec5c8d53005752ceaaa8f8e7e133bf7605e8df8f0de6c53294",
+    "data/extracted/11024144.json": "f41ab4061e9654d562fd3c19217166b3a229b76c2a0f3c7580d0e1d94a121de0",
     "data/extracted/11034389.json": "f65cdf63818ba1b08584d81adb848f1418a8f82c9f8cef0e9dccb326f2a24bde",
     "data/extracted/11211174.json": "cf46c98bc248e8e1344ec93b46c77e5939f5eee9c9ee450394afba5438d619ec",
     "data/extracted/11352674.json": "07909e74fd12cd29f62aee4811e47e802832820a5982bb744aa313a236ef8d72",
@@ -65,11 +67,13 @@
     "data/extracted/17192466.json": "728d47e96ad2884964a1ab718da3561b1193517ae877e9e5cb2d3421012f4d84",
     "data/extracted/17375075.json": "b8decbb5b7ef6807b9ed53eddee4159c98d524200dbbfb8601d0dcf02f5ea3b5",
     "data/extracted/17426693.json": "8f28c272e45f13b23c8f4b7b10f5852b939ca6c8b11cb34db2b4489c035b9096",
+    "data/extracted/17494992.json": "1419132a2daf132159664bf90f76b72d8c3e7c83ce212df8fe4aa2a9f8508de6",
     "data/extracted/17513748.json": "6f4cdae402899e5db2d9dbc5f86deeb3ac4a653360c77acf31589cebae5205cc",
     "data/extracted/17559902.json": "4a05e78f4c69d9a36a3a5aacc18f8dca4a94235cce8cb9c18ca62011aaea12e9",
     "data/extracted/17617855.json": "f51ff13298082da5cebe79e004a4feced1e8199bb67ae94f5964099132963cca",
     "data/extracted/17893608.json": "5800f2adad415ea9336bf1ac29ea1b4f911af5915255038eed455be01f6d5256",
     "data/extracted/18021279.json": "9875267d3846ea594d477ff31dd381a51ca90270f1711fd23cb0099686bae35a",
+    "data/extracted/18023480.json": "4ab57c4e15163e5f4756c3651d6556c47e9dc757546a408b89921ec903316129",
     "data/extracted/18071001.json": "881ba820845cae1d8913165e37c9e80ac3624c6fad3871518620bec749264699",
     "data/extracted/18622291.json": "94aa5f4231dabe113c6ccf94c22f7672421c81118ae4d31a091356f9634140b4",
     "data/extracted/18667318.json": "e4e66cdeaaa37c68b2e2bcd3b5c734caadaf9669a1b2b6145d174560ae5c3641",
@@ -81,6 +85,7 @@
     "data/extracted/19168596.json": "d2610455625a9dd7458518f81ce27c67e456e8b647e5ab94a25dd858491e2132",
     "data/extracted/19203089.json": "5671d68b8a47174c0440feafb8b60553bc2d48e34f7ca132e27533f97e3b40e9",
     "data/extracted/19217258.json": "ca2abc9ecb6416cc3a608e462d2ab1b9dc16306e571a4f26f51e7112bd0dec7a",
+    "data/extracted/19264985.json": "e989eaac1feab9cf6c483191f1366c09f62eefc89750065eedb157c2c891ba67",
     "data/extracted/19336676.json": "186dbdd3c01187d584bee5c1d38c51c8705dacb7b95d27621f5600e47e03730e",
     "data/extracted/19450229.json": "30dd8a3e5e0c43632650c058e5070ce026b545b6415daccfbcaf33a3bb7450f3",
     "data/extracted/19459790.json": "9dfa1e3b4c0232dee32541afd3a01006e777be6d56fdb9f2805f3eaf93527585",
@@ -93,6 +98,7 @@
     "data/extracted/19667935.json": "87eeab147757b0f2be4fadef5c89cc11d75d8f995913c4bd62c5473b515519c3",
     "data/extracted/19706465.json": "d14716973c430ad396ea6106010a8202c6e5514aa5ae096970e8e3d351636417",
     "data/extracted/20071599.json": "0e4e6c1c71a47cb4468e0a7166439dadde557057ffb48e4104b02637d9ab856c",
+    "data/extracted/20086230.json": "14804b8058d39990f20cc62c9b528038039b123bbfe713752a7bd049e1b66691",
     "data/extracted/20332344.json": "50c03ec4f3358610fa20727f3cabd3f03cdbf4db9eac804d57206512d480b888",
     "data/extracted/20357361.json": "51123aa2f7635fa860e061020df2444c0de7554a130efb8c620ed75b893a81af",
     "data/extracted/20383647.json": "0064629f67c712c1ce391871d8f1231290919c965c6d70727d8705349b2468fe",
@@ -110,6 +116,7 @@
     "data/extracted/21131428.json": "e1dad1107dd145c77c0b95e1f4a1afd4b6702c073d71cfdaa873e252c8575547",
     "data/extracted/21289206.json": "48408b84374fe694894f1f0489bf9fc50f6e93dcb4ce4cdc376b650cb9242856",
     "data/extracted/21328381.json": "175840d239885fa95c611c0c3571e0c7c2dcdc07117cb42655ac4a126ff09cb4",
+    "data/extracted/2139669.json": "d9ea44c64496348bbaf99fe1f5a203b53b18cc2f0cdb35bc632d7d8988877f6c",
     "data/extracted/21458857.json": "64ea8715818120b80b9a56b0d8b99dc795d05f8da28fea4ac47699ddd5c49308",
     "data/extracted/21691070.json": "daa7f9430f7655d703307a199723e012e21f6762d4b6c44f57417b340478fb5c",
     "data/extracted/21813778.json": "354e615aa1cec26173e8f1fc2802ef0ddab1cffce35592fc6002359b0b9844a4",
@@ -147,7 +154,9 @@
     "data/extracted/25817378.json": "d13383c22970fe0a262f5abf4cb8809a4b15c9d29574032e5e235a4df53c8f30",
     "data/extracted/25893782.json": "68cc811e9ca61c01acbbeaab6f74c38debc5b85320a1cbc046dc556741369648",
     "data/extracted/25969539.json": "8f8880fd008423c048633f1b0df348ca6203a0d494a84af3cf4377db72c3dd8b",
+    "data/extracted/26061776.json": "e5573f062f42b7eaa02dad95b118b1e738d59c4d293f9fd4206ce6256e20c3f2",
     "data/extracted/26179209.json": "80095830cd6d6cbe18d9c2dbe4481402b0903d4b4ec3d82ca7054abd5bcfa64a",
+    "data/extracted/26258815.json": "fd7821767630be3b50b4ea615037c67814bc347b483667ba662e5bb5c0804607",
     "data/extracted/26276263.json": "808e18d59d6e8ca6be8dc4b90567e4e0091f5eb7fab3adf99b213f6ad7e2cc30",
     "data/extracted/26304037.json": "0c92c712ab76fe00e2790440e884caa88ab4df0c236e950e2b4b95c9c4d523d9",
     "data/extracted/26308506.json": "5b499dd7134d30e0a4c880e8065192d4d77ef3d4a2f3d96e3fda01eec1fcf314",
@@ -174,12 +183,15 @@
     "data/extracted/27754787.json": "058326d04da5f6bc673222c35843266cd9c16cf0d4b2f68806e050d363aad61e",
     "data/extracted/27787618.json": "4bc79ae1101056e6a4d97efb81c445d7c2d0418181ffd47c2445feb257cef24d",
     "data/extracted/28000722.json": "2b78bef6f187b19926546bdfd95492e6a7c9e6ddb8f8d18ca24b83ae2da0cbe0",
+    "data/extracted/28092375.json": "ddb8a50065bd60382cf7cdc0f5875cbcf950d38c0d14091210431c19629c03fe",
     "data/extracted/28196600.json": "b37e5537968381afa135924d5577e54116f3248a55d6003a13e825494438f081",
     "data/extracted/28263308.json": "b485a61687a5e4a729d6226df8a66f601c46e9676cc7e7f61efdfe357a6c9c76",
     "data/extracted/28325479.json": "41f183d126a54cc3b397af9048e0881edf316663aab3fc1651a7f503b466468c",
     "data/extracted/28402852.json": "3771a88f3d58f87545730efcb960aec9173c41083386c9638a7ab0a8f98d758c",
+    "data/extracted/28494868.json": "22a4b552c3d01aa18a0295403fa8517d9f9b3f6d7cdf5501228b175e8b801ba7",
     "data/extracted/28504668.json": "0239e0fa8a9518c588513dd4d1eabe00c1ac69c61d1eeac135e653d936bafcc2",
     "data/extracted/28553360.json": "ae9934294b1bacbbf8cb2c33b1cfed8d0230c46a50d974d148a1c14e2a3c8e39",
+    "data/extracted/28553952.json": "62cf2f3fd27c6f9584336d4810af416c0cbab57d8bcd9a8473103313174431e4",
     "data/extracted/28655312.json": "69a6c8b50d58759ca5f8865a3967de44ea40304f6ee5e3518623a1dc360cc27b",
     "data/extracted/28858989.json": "5eecaef6de46902fe084ba32ee1d12e4ab7bbb09f0bde892f3986c028e2901ff",
     "data/extracted/28883507.json": "3344fec3d7aef7d0801a10bca0334eb34a5c83baa0469d939ff1071ef79b8bf0",
@@ -193,12 +205,14 @@
     "data/extracted/29429978.json": "3410a519ba58e7489170aa7a43ed615b98bfbe75594569cc9f4318ce1f59e735",
     "data/extracted/29472102.json": "127125b6f8a8c2edada11d194652d83fb2c596498ee3c80563eef7ab7fa40a3a",
     "data/extracted/29490276.json": "0268690669e82c6e8344cc8c71ecbbefc83db7e854ca1476c197d41b7ac37652",
+    "data/extracted/29514070.json": "807b9ef8a84c8ea69b21dbff83c6d433a04e73e6eb131914ae1aa2e16bc83bd4",
     "data/extracted/29654212.json": "2579c778b63b9e32724caa62c27476a15088c710d4009b680586f2eeccf95442",
     "data/extracted/29679103.json": "8d1e5999559e10a846a3a4fee076a933ddaffdb2095f277155f387bca62f58fa",
     "data/extracted/29844327.json": "a090e147d24dc8f5adc4eb3d8e79e34581bd3364916d563a79a2daf6ac5c39c0",
     "data/extracted/29862647.json": "3131b13291372e35ef914e4417d139a4eaae1abe61b9060c1ddec00c87081e6b",
     "data/extracted/29867165.json": "14c43afff1219b36c085b8fa0b129a89fab4cd167aa77c38274dee3e7ff3953b",
     "data/extracted/29992946.json": "3548c5d7c22607b94f9011294818dc52c6bf6b2234cf71f7b9b4a97d3880a92d",
+    "data/extracted/30012675.json": "167d59c29e2cede2633e173764de3bfb9396ed360fb928fdb65abf7b23102f9b",
     "data/extracted/30038024.json": "fc608aea89206f9b468eefc05b23f23b9bd18162370822530b185c71a21dc8cd",
     "data/extracted/30074059.json": "284a67a9c1ec0095135068e98ad1d4de79e86b8ac15841a476613e7b503c7cef",
     "data/extracted/30181214.json": "2efea7f1dbd86046a429937737a6e45fc61ac1b76d7b19de714598cba646dc21",
@@ -212,6 +226,8 @@
     "data/extracted/30532033.json": "259c465db17ca5decee57ba212001fc0f7200d64eb002c18550a58db8ac43fcc",
     "data/extracted/30540962.json": "a35905262cd4efd95e2d03b04af02c703b02e474d0923afb174f74222dcbf4f7",
     "data/extracted/30567413.json": "a79c2fbbb4dd46dcde9ee3277fb74aec3bf5d7d795ab0f5b25d3828e8d15d852",
+    "data/extracted/30569273.json": "2b8d4575838a0e7cf08f7f3b8f797758c0bf0826b3e887125fa1544c445f0378",
+    "data/extracted/30578352.json": "98281bafb57a99a573d683344aa5a6a8d90b7aa939fde9a7409d3194ff355079",
     "data/extracted/30710150.json": "ba908da3c11b40355c74eafffbd8bdb3d92c09216c43714fd6fc338640524745",
     "data/extracted/30721151.json": "ab4aac9409348ee93e967075073e544959c04b5e7d568a5938f92834b9c15bda",
     "data/extracted/30778232.json": "a083cebe75d6b6ad4fa0e619423845e3da24a0fcde853a54845f08df3d92b0c3",
@@ -221,9 +237,11 @@
     "data/extracted/30930126.json": "8d0b00046edb43518becda822656047fe953c3db5181df12bd81b6af49306079",
     "data/extracted/30936149.json": "92df0148f34deae0e7ab1f70d05acbd7905b8b70db895312edf9fa3cb0cf23de",
     "data/extracted/30939192.json": "131334277d38200df998bd3869ee638f4760b525c9b47f88842c92b3d464b83b",
+    "data/extracted/30967424.json": "cedeccdead2e73cbef6223d39fe4907d9ab99eb4b71a59e71d875027663c2cd4",
     "data/extracted/31023625.json": "9ee47db05108ec4fab66415d622a5738475e58f9b3b0856670202e71ebedf1d6",
     "data/extracted/31068696.json": "78d83193b87d0658663e604cd826755d8ffbf83ce35bea93ac44d016c0e7ab6a",
     "data/extracted/31164864.json": "6e1129c9ef0feee2bec3c56f960b44f3622bbd54a69faa7d6d88b667ceb33311",
+    "data/extracted/31180194.json": "f4a314e6f96d8d7c651ce60984657a46cd991738551a1ff710f10c7363938387",
     "data/extracted/31182641.json": "e59d5b11d90bcaf1101fee037e8255e6311e69faf672517f4ad5baebd7d3c930",
     "data/extracted/31427818.json": "a5525733b00f2974e47f63a9872f406e4ec5458b5ade82636c90b8e0dc897a59",
     "data/extracted/31446050.json": "c9281b98f230c5eff233725c6fee37f74f79d42f1ec6f4ee05d51bc3ef6a3397",
@@ -270,12 +288,15 @@
     "data/extracted/33404684.json": "c2a086632e5b82a416c159a5f9452aa7e4718ae4941ce4f71f56b711388e4cfa",
     "data/extracted/33483762.json": "ea13db1b52c7762331bd914e2628148e580926c9742b32e5790e121595be89cc",
     "data/extracted/33544077.json": "62986adf74234b20b1fec218da5126ecc9b2c6bc83ab8eb332cb9cb56aa8d406",
+    "data/extracted/33632742.json": "a4a06428cf93f44e34d6bc01fda6f51439d8da324e7f303bd09d313f92ee771d",
+    "data/extracted/33658358.json": "9c4af3355503daeda805e5afc6d59edb1a87b0285d541dbf19cae70ba1f0c9d8",
     "data/extracted/33766618.json": "3484ffbfab024bb5f076e9dee9cb68ae9fa395458cf3fe5e9c319a83a5653c7f",
     "data/extracted/33795864.json": "859429bf74a2a06e1caf0542e4ca3c20ddd237a8634ba5b69a50ee460d2da2b1",
     "data/extracted/33891607.json": "1dd94a2c92ea19b75163496a68c6b77e909053b146458c00fb4e4d53151acfa6",
     "data/extracted/33958328.json": "0f9fed6b3810e712c750a79f412aea3ebb167f48b7873d3bae911d5317545579",
     "data/extracted/34004210.json": "cb3f05317586d33c7865760436b38b4cba628ea1f23cc84ca2ca375e5753d40a",
     "data/extracted/34035238.json": "fe1ce11b814059a2ad45e7093f77f4372e4fb82dad2af6e89f8b5584dea11416",
+    "data/extracted/34130115.json": "b33ba62e2806415c976afe5053d0beeae2489f1c5cf8e9e08ea48453a539b17b",
     "data/extracted/34305820.json": "ab4325edb0f602d9199279393f2e6689a19c6575ce87150a20b4921da38a50e5",
     "data/extracted/34344789.json": "161f902a67f00effa02b09b236f08d71bfb49226addc07613437c0ecb026a21a",
     "data/extracted/34345868.json": "0389cc4739c91851ae78ae090a714aa78c05d447283d04e76c968fc9e5ee906a",
@@ -295,10 +316,12 @@
     "data/extracted/34881312.json": "40ae9fb026f27a755f713c67348bdb5ddd02171e5d5a10f724327822e2cf720e",
     "data/extracted/34907913.json": "d6da4bdb8910d90dbf6dfe94b6663e6c87d599bb1a178078603eda7e7c457ba6",
     "data/extracted/34954144.json": "375dee30e5837c1d4b52afe5d1ddb6e2aeb8f806a7369b93fc852296bf5e049b",
+    "data/extracted/35013114.json": "3f3f63d613d9364c733ddbe5042c33cbe131c43ab17efa07b1e9f09ac70816e6",
     "data/extracted/35028608.json": "435d85ea752206df82f86338b30fcfd218639ec68c7bd0aa21e96ad7f5cdf1cd",
     "data/extracted/35044456.json": "e0408a86765058cd18f6a1cbad35be6acd8fd0fcde0e6c0ca212279e878aabcb",
     "data/extracted/35115708.json": "e7e4d8d1a7c38c5225f5ba848adfb8243a978c717421a765221121e598a43a5b",
     "data/extracted/35196077.json": "077d8b1d3ab42ff87bd16db6f199827eca3a148f3d0ae53665c9a8e066fcc51d",
+    "data/extracted/35228745.json": "1ae71b65bec1b441711f44a31534bb76c53e62dd2f33ef4d3f6322443cb893ad",
     "data/extracted/35235779.json": "3b938532d8408871c43ee27aead8c570ded6e5caa747ee4f8f1ee9cd296fbf89",
     "data/extracted/35241836.json": "ffdc25cb5ce934c0956da21ac514ff919892df4e07269ec5bce409d8fb3fb113",
     "data/extracted/35243521.json": "49257e88c76cbf47fa2070b4406e086b6f491e1e1a42bf17628f28f8eea124cb",
@@ -318,6 +341,7 @@
     "data/extracted/35841329.json": "9ca01ba37bc342291e1da0064980abdce074b4418c81e18fbca2c99bb9493b73",
     "data/extracted/35842441.json": "042681a1d18283cc7bc0d93eab91533758b3d9617d69c2544366fd404f55f775",
     "data/extracted/35851388.json": "bbf4dea193604194d6b3230c698799f0059790b5fc33a1fa54efb5f72e98cf4c",
+    "data/extracted/35883656.json": "5f61ee741e027bdaa38474dd0e62a72e78e75f52c5fc8ab290344edc69fba73a",
     "data/extracted/35897156.json": "de0f79571b6832656b0cfa3f6116c4fbbb3217b0d19744061680259da9022f9c",
     "data/extracted/35918471.json": "6eeb11bda6559248f884ceea20066dc45d606240434a5021a63308dca0e4db3d",
     "data/extracted/35953586.json": "e727f6189d037a93c185d9fd3dd2f59575cd6396939fe4a87e30d76fd42732a6",
@@ -326,6 +350,7 @@
     "data/extracted/36030035.json": "26c25bc4cb1a99df6d185532c65c3ab3fc9b7422be948020be333dddfebec7be",
     "data/extracted/36055241.json": "c962c5cc3b85a9866459affe0f08048401d76c329cbb05b26ca0756b6917cf19",
     "data/extracted/36070683.json": "2cb6dde621c8585ab59e4233ad696435aeb40339671b5af34fc2725684b77b5a",
+    "data/extracted/36094518.json": "aca812ca9da4d285662b203092a3bc3da54801533a8bdd7114dad21399df93ee",
     "data/extracted/36103539.json": "81caa369904c273f825aef9a65374e287c1674f575326ca2d2d47172fb486c51",
     "data/extracted/36111962.json": "1948ecc14fe42cb891e9ffa2586f0cb610d38e7b898afcf1d347d4e71c91c443",
     "data/extracted/36139776.json": "f12459614e861cd5b686ec79c15967c9387ae2a3d9293201db63a5861b0f4394",
@@ -359,6 +384,7 @@
     "data/extracted/36961507.json": "c0b3d5668740ff8db081023497688576a73d0962e75f8f2e63c7f64ace8b5de8",
     "data/extracted/36979793.json": "5530916fc032ab32010d915972ff364ff2229b9f113c1437232e1b78038e1a2e",
     "data/extracted/36980244.json": "fd3bb77981b3ff9d4a9592666d4780a3d366171e5c38c3b35f0e50d9d311ea28",
+    "data/extracted/36982731.json": "8ac0e23173569d2c85fbd178cadbad5f10569162e6a7c6c1a302d4ae763bc05f",
     "data/extracted/36988639.json": "9ab4e93d937999edf7c1ccb9576e8f79d09bd418c8037ce54a85f26a8ff9172c",
     "data/extracted/37017294.json": "99d9710514a942d2cd9ed8fd3a0b4e3260e74d175c626faf049183e9ee5c45f9",
     "data/extracted/37040771.json": "f92003722a1965624d2fce862ab3edda7c4462704bdbd607ca0c7ff561d20c67",
@@ -371,7 +397,9 @@
     "data/extracted/37396167.json": "31a725a9d16b18c29aaa857ab1e62abddfb17df8058afa4ce432224d8097b4ea",
     "data/extracted/37435358.json": "130f277d6c249b20192427b0e8eee87ccb2ea939e063de661c4d758345e08733",
     "data/extracted/37502937.json": "e9191a3fc12e5870fda43ea00d0e2d897e7f073b7e09108c947137701299af2b",
+    "data/extracted/37531253.json": "43a125b4c64534b11f7080e0dd8d4fdffd8dd0130598511e1342eae1224f38a8",
     "data/extracted/37543091.json": "b58ff74d9de3fb78dbf1c75c54c8a5ec8a4757c89f43772e768f6a31f29144f1",
+    "data/extracted/37643018.json": "8ede89e44f5cc1578c42ce4045e754eab0f69fb09b5d43a3df7b1ccd20de8875",
     "data/extracted/37644502.json": "0c69a275cdc9c405e765325ed30d1d785cb87c8074e7da7436c80aa0f62d7a4c",
     "data/extracted/37712342.json": "10ebbcc2614ec1f20ab590ea0edcc5af42218799b474d246624dff1433568692",
     "data/extracted/37765170.json": "57831bcfdcca95c7b5a62bfe87660a1668e9824bacaeb002df4368419cedfe57",
@@ -380,6 +408,8 @@
     "data/extracted/37813869.json": "e8ea9c1b8a8d9f26cee90f59dd68c429a6290d0743b33abfcc25070fd2a49c30",
     "data/extracted/37820008.json": "8aa6266aab6ef710df6c4c4cd4badfacae128d1d5dac361fe8c8955e0b8a442a",
     "data/extracted/37838950.json": "dac1014c64896df6fc2e3120ee5ae2943a5145ffb3c6dc1a9e8c8f0a9e7e68a6",
+    "data/extracted/37854597.json": "374eb4ed9a3a530e79bb4d486e41d62e531c790f393b62090ca98bbe7b7bdbc6",
+    "data/extracted/37861217.json": "4e5005a83fed19da8c3542a901c8c72e963dd2c396d4919a0ac30874c4e16289",
     "data/extracted/37877672.json": "eb83b9da8d244b07fdb0b5869e948c886b6108e60b347aab9459d52f0ad55b05",
     "data/extracted/37885129.json": "fa551175b26bf017807d8679d42cbd112c14b3a4a06a6c6c8dbdbb548b2cc54a",
     "data/extracted/37886586.json": "a24c9b091d3d5a0960ad3197205045ce4ca07263d1850db3a95bffe9b7e2edc7",
@@ -421,6 +451,7 @@
     "data/extracted/38844131.json": "9ffae6ad07292fff71eeff00afee5319c8aeb4908e4b275985610bf41863494b",
     "data/extracted/38867450.json": "14864fd19987bfe0c13c20574f460ce136bb649512906cff70aaa668183b327a",
     "data/extracted/38871836.json": "43bc05333c11d9b0abbbb2a052758856a9a38c29ce718e24697e9ee51f946aa9",
+    "data/extracted/38956087.json": "3e3f3daf48191f4156ab09c869853bb5f74bedb841593bcd1c57f2db10396928",
     "data/extracted/38975343.json": "19eb59e242e179eb70dc83ab8eef2fb230efc94af0593ddf194e33db4ccaa025",
     "data/extracted/38985991.json": "1fe5b98e423da4e3afd8b2646b95c459d51f24966d31b2839c8c4fb03d613742",
     "data/extracted/38993844.json": "5bc01e021cfc11e400597b0e1b691b8aa7a3a9df8287f2dedadae2db2f4d93cb",
@@ -428,6 +459,7 @@
     "data/extracted/39003281.json": "be4d02ea328421b1dcc8935a97d637293931d3e2337989831369db19b3076cdd",
     "data/extracted/39055936.json": "92c2babdf3bc337539e695670178cf7bc8f528b89ea0e426127e38735b0f3cf3",
     "data/extracted/39080045.json": "9ce438c8217153c151b0067637daf3f045d55bb2126abce8306b3dba69144fb3",
+    "data/extracted/39137044.json": "cac88f0551c196cc17598610cf372a0b038e9a0ce9f291383143ca166b44ee4e",
     "data/extracted/39149298.json": "b2ee98efdc2761f97156c4e5c955411d6e310d43756bae8d66905dbb493fd48f",
     "data/extracted/39182839.json": "02031b9ce8502aa924c76dda85a709322feb79fda02fcaea8ec6db7b344854d1",
     "data/extracted/39211191.json": "0ce2e043a7e517a39d2ae33c440b72a60f45fca27647ca5df2cd7385c35a6199",
@@ -453,6 +485,7 @@
     "data/extracted/39682726.json": "f2cd2628fe53e76928545ec185b653435ba097086b2ee07b916879779e1c228e",
     "data/extracted/39696686.json": "97f2b8f657c3950b1da5879788d4dffe16745b0ddd561e1ccb9c3afd3220d300",
     "data/extracted/39703428.json": "ae406bffc8111eaaf0a2390d178abbcdf382b42f8f2256625b8752c04bc5e418",
+    "data/extracted/39715591.json": "0313cb106f986a36b8d39ce9b405d2857205fc21793722cf50738411a549613b",
     "data/extracted/39741186.json": "2ac80c96cc6af19208c2e5a47b57a14e88cb69d117f6e7d888b8d3126dcc25dd",
     "data/extracted/39744389.json": "9edf10051a4cc6aefc90dee44d528314fa684f962dff12fdf210a660d90609fd",
     "data/extracted/39753706.json": "f03a7a6208b0f6bf5c88e6cec4458d9a1e118da7f92092f754aeba1c1cc6b413",
@@ -461,6 +494,7 @@
     "data/extracted/39824805.json": "f9e1616065bc0d533dbef885646ca908bfe37e2666ceab0b2c59079ebefece80",
     "data/extracted/39829307.json": "95e7f31400b346f728275fb6d0df2eb6a4d7356c89703c4083aa3768f0d0b528",
     "data/extracted/39866963.json": "6603e6f27b923e4f6862d0dd40d09d1b6248e5c29119f1d31d1002c7e822728d",
+    "data/extracted/39915484.json": "c97367693da63055cf97fcbf820d48c99d92d8ca1fc9497aef87755c55a726fd",
     "data/extracted/39919147.json": "cd4b50eca57c5fc25c087151b554c50cdd24842692e876e33dea68cb9a739ec6",
     "data/extracted/39922198.json": "2b11adf557324a68d4279ea26c8240c5c3865a31c039118f98f0c513ae28a148",
     "data/extracted/39988068.json": "3c1346c6b7b12a1649fcf80c7a9c62232e5cba85b2f080208edb0ccee8fe691e",
@@ -518,10 +552,12 @@
     "data/extracted/40987274.json": "acc4bd4b3cf59811417c93a75c6f06f6c6fb5e1c27a38aaeecc67456bc0afa99",
     "data/extracted/40992249.json": "79691fe94d2d329d64b9a919dca9e0a70dc7236b8f6ffc8a539d73614751fc1f",
     "data/extracted/41020949.json": "3544cedf439ed5d6cfd57c255a3eaddbaa04754219ec6fff5b650617f2af7a0d",
+    "data/extracted/41026533.json": "b50b18328a8556b797b190b5d53ac5fb081184a431e2b21f6827524e4e50af35",
     "data/extracted/41040286.json": "4e5fdadf9443733a2b861c579a9335586e0cf1f114eb127c50bf6e524d993187",
     "data/extracted/41040861.json": "cce4a96c03852b6d8c935199672293ffb4714b005f95f5b463353d012abc7e5e",
     "data/extracted/41048051.json": "8ab14ab713ab7997c943012cb68fd4d1c56be36c79976738c47c006cb5c6eb6c",
     "data/extracted/41093834.json": "f915d26150bfa1051fe79b7a383001494e6a7c351e44db713da4cb82a79cd0dc",
+    "data/extracted/41196293.json": "e36b26a9c8c49b9779450a7acb88c415d1084e7344020f94c5fb632338294e47",
     "data/extracted/41199860.json": "84a462b88054313c54576296a76a17fcce78d2e638acfd32f6aa7ae3a01a65d9",
     "data/extracted/41202120.json": "0e99c7f6df87aae4424096de60db535da741eca607145367823530ce38c0fe81",
     "data/extracted/41212211.json": "71b7fa61c03216b67215c1e571a1607214bfaabbfc811560a81aebc56d7009c8",
@@ -532,6 +568,7 @@
     "data/extracted/41297833.json": "e21bce01019f80f410467f3c66ccb531deb83914362dff3836cf96cefed14ef4",
     "data/extracted/41372150.json": "56dcd219c882adb8013a5abec75d5d86f8c254919a93d40c6e73e42a6245907f",
     "data/extracted/41385368.json": "480c1593cb619da3fba8ff6932437bf835cfa274fd6b4208c07ede6d4466ac9e",
+    "data/extracted/41403780.json": "7ed3fb20e6ceb4b9dbd0825709845eb80ed961e8387c737cd87f8b93a6518945",
     "data/extracted/41431325.json": "c714956709cacfd05da488952d41d5b070ec5af1b488dfa0a495c2732eca26e8",
     "data/extracted/41436438.json": "b83e95e64a0367fa991c7adc5761841db300a6f75a96b3e65279bdcc807ef7f2",
     "data/extracted/41438972.json": "d9fea002588edcf704f70a7ca4ba9ad5ad7dca510dea5bf5833c66d1a7129bd8",
@@ -606,6 +643,7 @@
     "data/extracted/42856285.json": "15359911028437ab2f19e7378d739ab91f270e9e4118f4de3daafb9963233102",
     "data/extracted/42856627.json": "385acf0afbc4aaaf8d53ba0ef5a679f0f303fb209f5bfdc47787917d670cf4c4",
     "data/extracted/42873223.json": "06e86898570aec55463d8ff10c8520978167ef955564fd216ac4b0e175731aa7",
+    "data/extracted/42875686.json": "607d57a450e9007e9c68a3e8ec94b232af24ef5c8019e169992c83a21f6a9656",
     "data/extracted/42887499.json": "2a47b181c76b2d1fc17b9a830c67d39971e5e8ef9ad7ad6e4134a628765ba572",
     "data/extracted/6236597.json": "ddcb384c21a79f612691f06060b19efac22737bbd1e6a608c455da8a3a2a0dd3",
     "data/extracted/8154021.json": "34fe3e361c09bed53d4e5bcffe00016c6f6172a59755fd283ae2c0a5afcf299f",
@@ -624,17 +662,17 @@
     "data/raw/layer2_genomic_and_jaspar_reference.json": "224409b79e6d37676b35f59e6061e6882b255a1afbd9d7ca8adfee2f33492756"
   },
   "corpus": {
-    "studies": 604,
-    "arms": 714,
-    "reference_control_arms": 67,
-    "atomic_effects": 3173,
+    "studies": 642,
+    "arms": 787,
+    "reference_control_arms": 87,
+    "atomic_effects": 3233,
     "raw_edit_entries": 261,
     "total_numeric_lrr_effects": 10,
     "expanded_gene_occurrences": 262,
     "heuristic_penalty_effects": 44,
-    "active_deduplicated_studies_count": 589,
-    "active_empirical_studies_count": 588,
-    "non_superseded_studies_count": 590,
+    "active_deduplicated_studies_count": 627,
+    "active_empirical_studies_count": 626,
+    "non_superseded_studies_count": 628,
     "superseded_preprint_studies_excluded_count": 14,
     "project_summary_studies_excluded_count": 0,
     "citation_only_studies_excluded_count": 1,
@@ -663,44 +701,44 @@
       "42856627"
     ],
     "ring1_corpus_count_reconciliation": {
-      "validated_studies_total": 604,
+      "validated_studies_total": 642,
       "superseded_preprints_excluded": 14,
       "project_summaries_excluded": 0,
       "citation_only_records_excluded": 1,
-      "non_superseded_studies_total": 590,
-      "active_deduplicated_studies_total": 589,
+      "non_superseded_studies_total": 628,
+      "active_deduplicated_studies_total": 627,
       "review_records_flagged": 1,
       "active_preprints_without_in_corpus_twin_flagged": 18,
-      "strict_active_peer_reviewed_empirical_studies_total": 570
+      "strict_active_peer_reviewed_empirical_studies_total": 608
     },
-    "active_deduplicated_arms_count": 699,
-    "active_deduplicated_effects_count": 3071,
+    "active_deduplicated_arms_count": 772,
+    "active_deduplicated_effects_count": 3131,
     "active_deduplicated_modifier_interactions_count": 1232,
     "active_deduplicated_causal_edges_count": 1034,
-    "non_superseded_arms_count": 700,
-    "non_superseded_effects_count": 3072,
+    "non_superseded_arms_count": 773,
+    "non_superseded_effects_count": 3132,
     "non_superseded_modifier_interactions_count": 1232,
     "non_superseded_causal_edges_count": 1035,
     "studies_by_biological_fidelity_tier": {
-      "Tier_1_Human_InVivo": 22,
-      "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse": 35,
-      "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture": 80,
+      "Tier_1_Human_InVivo": 37,
+      "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse": 36,
+      "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture": 82,
       "Tier_2C_NHP_Allogeneic_or_Autologous_NonIslet": 1,
-      "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse": 298,
-      "Tier_4_Rodent_or_Xenogeneic_Only": 153
+      "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse": 317,
+      "Tier_4_Rodent_or_Xenogeneic_Only": 154
     },
     "studies_by_source_text_type": {
-      "Abstract_Only": 299,
+      "Abstract_Only": 335,
       "FullText_Plus_Supplement_or_GEO": 84,
-      "FullText_XML_or_PDF": 205,
+      "FullText_XML_or_PDF": 207,
       "Review_or_Commentary": 1
     },
-    "exact_source_span_verified_effects_count": 3071,
+    "exact_source_span_verified_effects_count": 3131,
     "quantitative_lrr_effects_count": 10,
     "heuristic_penalty_effects_count": 43,
     "direction_and_penalty_method_counts": {
       "rule_based_heuristic": 2965,
-      "source_adjudicated_curated_override": 106
+      "source_adjudicated_curated_override": 166
     },
     "adjudication_semantics": "Rule-based heuristic extraction; no independent manual accuracy dataset is attached. Classifier agreement is not measured sensitivity or specificity.",
     "adjudicated_penalty_effects_count": 43,
@@ -711,15 +749,15 @@
       }
     },
     "effects_by_direction": {
-      "Deleterious_or_Impaired": 242,
-      "Descriptive_or_Unoriented": 24,
-      "Neutral_or_NonInferior": 1537,
-      "Protective_or_Improved": 1268
+      "Deleterious_or_Impaired": 261,
+      "Descriptive_or_Unoriented": 36,
+      "Neutral_or_NonInferior": 1539,
+      "Protective_or_Improved": 1295
     },
     "effects_by_polarity_orientation_sign": {
-      "-1": 214,
-      "0": 2359,
-      "1": 498
+      "-1": 219,
+      "0": 2401,
+      "1": 511
     },
     "matched_context_multi_hop_chains_count": 50,
     "cross_context_hypothesis_chains_count": 450
@@ -728,16 +766,16 @@
     "audit_ledger": {
       "method": "Computed from this evaluation's source studies, graph, registry, exact design and diagnostics; not an audit closure assertion",
       "source_counts": {
-        "studies": 604,
-        "arms": 714,
-        "atomic_effects": 3174,
+        "studies": 642,
+        "arms": 781,
+        "atomic_effects": 3234,
         "raw_edit_rows": 261,
         "expanded_edit_gene_occurrences": 262
       },
       "corpus_eligibility": {
-        "active_deduplicated_studies_count": 589,
-        "active_empirical_studies_count": 588,
-        "non_superseded_studies_count": 590,
+        "active_deduplicated_studies_count": 627,
+        "active_empirical_studies_count": 626,
+        "non_superseded_studies_count": 628,
         "superseded_preprint_studies_excluded_count": 14,
         "project_summary_studies_excluded_count": 1,
         "review_studies_in_corpus_count": 1,
@@ -765,43 +803,43 @@
           "42856627"
         ],
         "ring1_corpus_count_reconciliation": {
-          "validated_studies_total": 604,
+          "validated_studies_total": 642,
           "superseded_preprints_excluded": 14,
           "project_summaries_excluded": 1,
-          "non_superseded_studies_total": 590,
-          "active_deduplicated_studies_total": 589,
+          "non_superseded_studies_total": 628,
+          "active_deduplicated_studies_total": 627,
           "review_records_flagged": 1,
           "active_preprints_without_in_corpus_twin_flagged": 18,
-          "strict_active_peer_reviewed_empirical_studies_total": 570
+          "strict_active_peer_reviewed_empirical_studies_total": 608
         },
-        "active_deduplicated_arms_count": 699,
-        "active_deduplicated_effects_count": 3072,
-        "active_deduplicated_modifier_interactions_count": 1233,
-        "active_deduplicated_causal_edges_count": 1042,
-        "non_superseded_arms_count": 700,
-        "non_superseded_effects_count": 3073,
-        "non_superseded_modifier_interactions_count": 1233,
-        "non_superseded_causal_edges_count": 1043,
+        "active_deduplicated_arms_count": 766,
+        "active_deduplicated_effects_count": 3132,
+        "active_deduplicated_modifier_interactions_count": 1236,
+        "active_deduplicated_causal_edges_count": 1045,
+        "non_superseded_arms_count": 767,
+        "non_superseded_effects_count": 3133,
+        "non_superseded_modifier_interactions_count": 1236,
+        "non_superseded_causal_edges_count": 1046,
         "studies_by_biological_fidelity_tier": {
-          "Tier_1_Human_InVivo": 22,
-          "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse": 35,
-          "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture": 80,
+          "Tier_1_Human_InVivo": 37,
+          "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse": 36,
+          "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture": 82,
           "Tier_2C_NHP_Allogeneic_or_Autologous_NonIslet": 1,
-          "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse": 298,
-          "Tier_4_Rodent_or_Xenogeneic_Only": 153
+          "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse": 317,
+          "Tier_4_Rodent_or_Xenogeneic_Only": 154
         },
         "studies_by_source_text_type": {
-          "Abstract_Only": 299,
+          "Abstract_Only": 335,
           "FullText_Plus_Supplement_or_GEO": 84,
-          "FullText_XML_or_PDF": 205,
+          "FullText_XML_or_PDF": 207,
           "Review_or_Commentary": 1
         },
-        "exact_source_span_verified_effects_count": 3072,
+        "exact_source_span_verified_effects_count": 3132,
         "quantitative_lrr_effects_count": 10,
         "heuristic_penalty_effects_count": 43,
         "direction_and_penalty_method_counts": {
-          "rule_based_heuristic": 2970,
-          "source_adjudicated_curated_override": 102
+          "rule_based_heuristic": 2981,
+          "source_adjudicated_curated_override": 151
         },
         "adjudication_semantics": "Rule-based heuristic extraction; no independent manual accuracy dataset is attached. Classifier agreement is not measured sensitivity or specificity.",
         "adjudicated_penalty_effects_count": 43,
@@ -812,15 +850,15 @@
           }
         },
         "effects_by_direction": {
-          "Deleterious_or_Impaired": 244,
-          "Descriptive_or_Unoriented": 24,
-          "Neutral_or_NonInferior": 1537,
-          "Protective_or_Improved": 1267
+          "Deleterious_or_Impaired": 262,
+          "Descriptive_or_Unoriented": 35,
+          "Neutral_or_NonInferior": 1544,
+          "Protective_or_Improved": 1291
         },
         "effects_by_polarity_orientation_sign": {
-          "-1": 214,
-          "0": 2363,
-          "1": 495
+          "-1": 219,
+          "0": 2407,
+          "1": 506
         },
         "matched_context_multi_hop_chains_count": 51,
         "cross_context_hypothesis_chains_count": 449
@@ -6803,18 +6841,18 @@
       "layer1_ultracode_audit_reconciliation_ledger": {
         "method": "Computed from this evaluation's source studies, graph, registry, exact design and diagnostics; not an audit closure assertion",
         "source_counts": {
-          "studies": 604,
-          "arms": 714,
-          "atomic_effects": 3174,
+          "studies": 642,
+          "arms": 787,
+          "atomic_effects": 3233,
           "raw_edit_rows": 261,
           "expanded_edit_gene_occurrences": 262
         },
         "corpus_eligibility": {
-          "active_deduplicated_studies_count": 589,
-          "active_empirical_studies_count": 588,
-          "non_superseded_studies_count": 590,
+          "active_deduplicated_studies_count": 627,
+          "active_empirical_studies_count": 626,
+          "non_superseded_studies_count": 628,
           "superseded_preprint_studies_excluded_count": 14,
-          "project_summary_studies_excluded_count": 1,
+          "project_summary_studies_excluded_count": 0,
           "review_studies_in_corpus_count": 1,
           "review_studies_pmids": [
             "35482056"
@@ -6840,43 +6878,44 @@
             "42856627"
           ],
           "ring1_corpus_count_reconciliation": {
-            "validated_studies_total": 604,
+            "validated_studies_total": 642,
             "superseded_preprints_excluded": 14,
-            "project_summaries_excluded": 1,
-            "non_superseded_studies_total": 590,
-            "active_deduplicated_studies_total": 589,
+            "project_summaries_excluded": 0,
+            "citation_only_records_excluded": 1,
+            "non_superseded_studies_total": 628,
+            "active_deduplicated_studies_total": 627,
             "review_records_flagged": 1,
             "active_preprints_without_in_corpus_twin_flagged": 18,
-            "strict_active_peer_reviewed_empirical_studies_total": 570
+            "strict_active_peer_reviewed_empirical_studies_total": 608
           },
-          "active_deduplicated_arms_count": 699,
-          "active_deduplicated_effects_count": 3072,
-          "active_deduplicated_modifier_interactions_count": 1233,
-          "active_deduplicated_causal_edges_count": 1042,
-          "non_superseded_arms_count": 700,
-          "non_superseded_effects_count": 3073,
-          "non_superseded_modifier_interactions_count": 1233,
-          "non_superseded_causal_edges_count": 1043,
+          "active_deduplicated_arms_count": 772,
+          "active_deduplicated_effects_count": 3131,
+          "active_deduplicated_modifier_interactions_count": 1232,
+          "active_deduplicated_causal_edges_count": 1034,
+          "non_superseded_arms_count": 773,
+          "non_superseded_effects_count": 3132,
+          "non_superseded_modifier_interactions_count": 1232,
+          "non_superseded_causal_edges_count": 1035,
           "studies_by_biological_fidelity_tier": {
-            "Tier_1_Human_InVivo": 22,
-            "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse": 35,
-            "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture": 80,
+            "Tier_1_Human_InVivo": 37,
+            "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse": 36,
+            "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture": 82,
             "Tier_2C_NHP_Allogeneic_or_Autologous_NonIslet": 1,
-            "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse": 298,
-            "Tier_4_Rodent_or_Xenogeneic_Only": 153
+            "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse": 317,
+            "Tier_4_Rodent_or_Xenogeneic_Only": 154
           },
           "studies_by_source_text_type": {
-            "Abstract_Only": 299,
+            "Abstract_Only": 335,
             "FullText_Plus_Supplement_or_GEO": 84,
-            "FullText_XML_or_PDF": 205,
+            "FullText_XML_or_PDF": 207,
             "Review_or_Commentary": 1
           },
-          "exact_source_span_verified_effects_count": 3072,
+          "exact_source_span_verified_effects_count": 3131,
           "quantitative_lrr_effects_count": 10,
           "heuristic_penalty_effects_count": 43,
           "direction_and_penalty_method_counts": {
-            "rule_based_heuristic": 2970,
-            "source_adjudicated_curated_override": 102
+            "rule_based_heuristic": 2965,
+            "source_adjudicated_curated_override": 166
           },
           "adjudication_semantics": "Rule-based heuristic extraction; no independent manual accuracy dataset is attached. Classifier agreement is not measured sensitivity or specificity.",
           "adjudicated_penalty_effects_count": 43,
@@ -6887,18 +6926,19 @@
             }
           },
           "effects_by_direction": {
-            "Deleterious_or_Impaired": 244,
-            "Descriptive_or_Unoriented": 24,
-            "Neutral_or_NonInferior": 1537,
-            "Protective_or_Improved": 1267
+            "Deleterious_or_Impaired": 261,
+            "Descriptive_or_Unoriented": 36,
+            "Neutral_or_NonInferior": 1539,
+            "Protective_or_Improved": 1295
           },
           "effects_by_polarity_orientation_sign": {
-            "-1": 214,
-            "0": 2363,
-            "1": 495
+            "-1": 219,
+            "0": 2401,
+            "1": 511
           },
-          "matched_context_multi_hop_chains_count": 51,
-          "cross_context_hypothesis_chains_count": 449
+          "matched_context_multi_hop_chains_count": 50,
+          "cross_context_hypothesis_chains_count": 450,
+          "citation_only_studies_excluded_count": 1
         },
         "profile_counts": {
           "genes": 51,
@@ -10504,7 +10544,7 @@
         "hour0_resting_hlae_meets_25k_release_gate": false,
         "ifng24h_hlae_meets_25k_release_gate": false,
         "hour0_hlae_and_cd47_protection_status": "CONSTITUTIVE_HOUR0_HLAE_ABOVE_15K_THRESHOLD (18000 >= 15,000 molecules/cell at Hour 0; CD47 = 47919 molecules/cell)",
-        "ifng_24h_cxcl10_secretion_pg_ml": 304.0,
+        "ifng_24h_cxcl10_secretion_pg_ml": 311.8,
         "hour0_basal_serpinb9_cytosolic_uM": 0.08,
         "hour0_basal_pdl1_molecules_per_cell": 8500,
         "serpinb9_induction_half_time_hours": null,
@@ -10606,19 +10646,19 @@
           "p10": 0.608,
           "p90": 0.721
         },
-        "stage7_sc_beta_yield_fraction": 0.5819,
+        "stage7_sc_beta_yield_fraction": 0.5827,
         "stage7_sc_beta_yield_prior_scenario_interval_p10_p90": {
-          "median": 0.583,
+          "median": 0.584,
           "p10": 0.526,
-          "p90": 0.635
+          "p90": 0.636
         },
         "stage7_sc_alpha_yield_fraction": 0.3,
         "stage7_sc_delta_yield_fraction": 0.1,
-        "gsis_stimulation_index_20mM_vs_2p8mM": 3.265,
+        "gsis_stimulation_index_20mM_vs_2p8mM": 3.271,
         "gsis_prior_scenario_interval_p10_p90": {
-          "median": 3.268,
-          "p10": 2.795,
-          "p90": 3.722
+          "median": 3.274,
+          "p10": 2.801,
+          "p90": 3.728
         },
         "iec_cord_branching_index_relative": 0.97,
         "iec_cord_branching_prior_scenario_interval_p10_p90": {
@@ -10626,24 +10666,24 @@
           "p10": 0.872,
           "p90": 1.07
         },
-        "hour0_basal_cd47_molecules_per_cell": 248187,
-        "hour0_basal_hlae_molecules_per_cell": 11484,
-        "hour0_resting_unstimulated_hlae_molecules_per_cell": 11484,
-        "ifng_24h_induced_hlae_molecules_per_cell": 73458,
-        "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 61974,
+        "hour0_basal_cd47_molecules_per_cell": 253279,
+        "hour0_basal_hlae_molecules_per_cell": 11772,
+        "hour0_resting_unstimulated_hlae_molecules_per_cell": 11772,
+        "ifng_24h_induced_hlae_molecules_per_cell": 75456,
+        "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 63684,
         "hour0_resting_hlae_below_15k_nkg2a_threshold": true,
         "hour0_resting_hlae_meets_25k_release_gate": false,
         "ifng24h_hlae_meets_25k_release_gate": true,
-        "hour0_hlae_and_cd47_protection_status": "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD (11484 < 15,000 molecules/cell at Hour 0, rising to 73458 molecules/cell upon 24h IFN-gamma licensing); constitutive EEF1A1 -> CD47-IgV-GPI (248187 molecules/cell) is an unvalidated independent shield hypothesis, not demonstrated compensation for this gap; requires direct resting unstimulated vs IFN-gamma-licensed primary NK killing validation (Decision Experiment #2)",
+        "hour0_hlae_and_cd47_protection_status": "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD (11772 < 15,000 molecules/cell at Hour 0, rising to 75456 molecules/cell upon 24h IFN-gamma licensing); constitutive EEF1A1 -> CD47-IgV-GPI (253279 molecules/cell) is an unvalidated independent shield hypothesis, not demonstrated compensation for this gap; requires direct resting unstimulated vs IFN-gamma-licensed primary NK killing validation (Decision Experiment #2)",
         "ifng_24h_cxcl10_secretion_pg_ml": 0.0,
         "hour0_basal_serpinb9_cytosolic_uM": 0.09,
         "hour0_basal_pdl1_molecules_per_cell": 9100,
         "serpinb9_induction_half_time_hours": 6.0,
         "hour0_single_hit_gzmb_bolus_coverage_ratio_at_0p20uM_si_1p5": 0.3,
         "hour0_kinetic_race_status": "UNSTIMULATED_HOUR0_SERPINB9_BELOW_0P30UM_BOLUS_FLOOR_REQUIRES_GATE_0C_KINETIC_OR_L3_BFB_BASAL_FLOOR",
-        "ifng_24h_serpinb9_cytosolic_uM": 0.93,
-        "ifng_24h_pdl1_molecules_per_cell": 24462,
-        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 27797.724307406133,
+        "ifng_24h_serpinb9_cytosolic_uM": 0.96,
+        "ifng_24h_pdl1_molecules_per_cell": 25084,
+        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 28504.47181734964,
         "pdl1_downstream_2a_skip_factor_prior": 0.88,
         "surface_density_endpoint_evidence_class": "UNVALIDATED_PRIOR_REQUIRES_TIMEPOINT_AND_LINEAGE_MATCHED_FLOW_CYTOMETRY",
         "primary_nk_specific_lysis_pct_cd94_nkg2a_pos": 3.9,
@@ -10761,14 +10801,14 @@
           "p90": 0.721
         },
         "stage7_sc_beta_yield_credible_interval_p10_p90": {
-          "median": 0.583,
+          "median": 0.584,
           "p10": 0.526,
-          "p90": 0.635
+          "p90": 0.636
         },
         "gsis_credible_interval_p10_p90": {
-          "median": 3.268,
-          "p10": 2.795,
-          "p90": 3.722
+          "median": 3.274,
+          "p10": 2.801,
+          "p90": 3.728
         },
         "iec_cord_branching_credible_interval_p10_p90": {
           "median": 0.975,
@@ -10814,7 +10854,7 @@
             0.0
           ],
           "pdl1_downstream_2a_skip_factor_prior": null,
-          "ifng_24h_pdl1_molecules_per_cell": 27798,
+          "ifng_24h_pdl1_molecules_per_cell": 28504,
           "hour0_kinetic_race_status": "L3_BFB_BASAL_FLOOR_TARGET_0P30UM_CLEARS_SINGLE_AND_2PULSE_0P15UM_BOLUS_EXHAUSTS_AT_PULSE_3_REQUIRES_1P52UM_FOR_12PULSE_HYPOXIA_GATE_0C_KINETIC"
         }
       },
@@ -10840,25 +10880,25 @@
           "p10": 0.771,
           "p90": 0.867
         },
-        "stage6_neurog3_ep_fraction": 0.661,
+        "stage6_neurog3_ep_fraction": 0.662,
         "stage6_neurog3_ep_prior_scenario_interval_p10_p90": {
-          "median": 0.662,
-          "p10": 0.606,
-          "p90": 0.715
+          "median": 0.663,
+          "p10": 0.607,
+          "p90": 0.716
         },
-        "stage7_sc_beta_yield_fraction": 0.5739,
+        "stage7_sc_beta_yield_fraction": 0.5745,
         "stage7_sc_beta_yield_prior_scenario_interval_p10_p90": {
           "median": 0.573,
-          "p10": 0.516,
+          "p10": 0.517,
           "p90": 0.635
         },
         "stage7_sc_alpha_yield_fraction": 0.3,
         "stage7_sc_delta_yield_fraction": 0.1,
-        "gsis_stimulation_index_20mM_vs_2p8mM": 3.209,
+        "gsis_stimulation_index_20mM_vs_2p8mM": 3.214,
         "gsis_prior_scenario_interval_p10_p90": {
-          "median": 3.225,
-          "p10": 2.771,
-          "p90": 3.688
+          "median": 3.23,
+          "p10": 2.776,
+          "p90": 3.693
         },
         "iec_cord_branching_index_relative": 0.95,
         "iec_cord_branching_prior_scenario_interval_p10_p90": {
@@ -10866,24 +10906,24 @@
           "p10": 0.831,
           "p90": 1.062
         },
-        "hour0_basal_cd47_molecules_per_cell": 218405,
-        "hour0_basal_hlae_molecules_per_cell": 70326,
-        "hour0_resting_unstimulated_hlae_molecules_per_cell": 70326,
-        "ifng_24h_induced_hlae_molecules_per_cell": 70326,
+        "hour0_basal_cd47_molecules_per_cell": 222886,
+        "hour0_basal_hlae_molecules_per_cell": 72108,
+        "hour0_resting_unstimulated_hlae_molecules_per_cell": 72108,
+        "ifng_24h_induced_hlae_molecules_per_cell": 72108,
         "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 0,
         "hour0_resting_hlae_below_15k_nkg2a_threshold": false,
         "hour0_resting_hlae_meets_25k_release_gate": true,
         "ifng24h_hlae_meets_25k_release_gate": true,
-        "hour0_hlae_and_cd47_protection_status": "CONSTITUTIVE_HOUR0_HLAE_ABOVE_15K_THRESHOLD (70326 >= 15,000 molecules/cell at Hour 0; CD47 = 218405 molecules/cell)",
+        "hour0_hlae_and_cd47_protection_status": "CONSTITUTIVE_HOUR0_HLAE_ABOVE_15K_THRESHOLD (72108 >= 15,000 molecules/cell at Hour 0; CD47 = 222886 molecules/cell)",
         "ifng_24h_cxcl10_secretion_pg_ml": 0.0,
         "hour0_basal_serpinb9_cytosolic_uM": 0.09,
         "hour0_basal_pdl1_molecules_per_cell": 9100,
         "serpinb9_induction_half_time_hours": 6.0,
         "hour0_single_hit_gzmb_bolus_coverage_ratio_at_0p20uM_si_1p5": 0.3,
         "hour0_kinetic_race_status": "UNSTIMULATED_HOUR0_SERPINB9_BELOW_0P30UM_BOLUS_FLOOR_REQUIRES_GATE_0C_KINETIC_OR_L3_BFB_BASAL_FLOOR",
-        "ifng_24h_serpinb9_cytosolic_uM": 0.93,
-        "ifng_24h_pdl1_molecules_per_cell": 24462,
-        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 27797.724307406133,
+        "ifng_24h_serpinb9_cytosolic_uM": 0.96,
+        "ifng_24h_pdl1_molecules_per_cell": 25084,
+        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 28504.47181734964,
         "pdl1_downstream_2a_skip_factor_prior": 0.88,
         "surface_density_endpoint_evidence_class": "UNVALIDATED_PRIOR_REQUIRES_TIMEPOINT_AND_LINEAGE_MATCHED_FLOW_CYTOMETRY",
         "primary_nk_specific_lysis_pct_cd94_nkg2a_pos": 4.3,
@@ -10970,19 +11010,19 @@
           "p90": 0.867
         },
         "stage6_neurog3_ep_credible_interval_p10_p90": {
-          "median": 0.662,
-          "p10": 0.606,
-          "p90": 0.715
+          "median": 0.663,
+          "p10": 0.607,
+          "p90": 0.716
         },
         "stage7_sc_beta_yield_credible_interval_p10_p90": {
           "median": 0.573,
-          "p10": 0.516,
+          "p10": 0.517,
           "p90": 0.635
         },
         "gsis_credible_interval_p10_p90": {
-          "median": 3.225,
-          "p10": 2.771,
-          "p90": 3.688
+          "median": 3.23,
+          "p10": 2.776,
+          "p90": 3.693
         },
         "iec_cord_branching_credible_interval_p10_p90": {
           "median": 0.944,
@@ -11058,24 +11098,24 @@
           "p10": 0.448,
           "p90": 0.708
         },
-        "hour0_basal_cd47_molecules_per_cell": 228334,
-        "hour0_basal_hlae_molecules_per_cell": 70326,
-        "hour0_resting_unstimulated_hlae_molecules_per_cell": 70326,
-        "ifng_24h_induced_hlae_molecules_per_cell": 70326,
+        "hour0_basal_cd47_molecules_per_cell": 233016,
+        "hour0_basal_hlae_molecules_per_cell": 72108,
+        "hour0_resting_unstimulated_hlae_molecules_per_cell": 72108,
+        "ifng_24h_induced_hlae_molecules_per_cell": 72108,
         "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 0,
         "hour0_resting_hlae_below_15k_nkg2a_threshold": false,
         "hour0_resting_hlae_meets_25k_release_gate": true,
         "ifng24h_hlae_meets_25k_release_gate": true,
-        "hour0_hlae_and_cd47_protection_status": "CONSTITUTIVE_HOUR0_HLAE_ABOVE_15K_THRESHOLD (70326 >= 15,000 molecules/cell at Hour 0; CD47 = 228334 molecules/cell)",
+        "hour0_hlae_and_cd47_protection_status": "CONSTITUTIVE_HOUR0_HLAE_ABOVE_15K_THRESHOLD (72108 >= 15,000 molecules/cell at Hour 0; CD47 = 233016 molecules/cell)",
         "ifng_24h_cxcl10_secretion_pg_ml": 0.0,
         "hour0_basal_serpinb9_cytosolic_uM": 0.09,
         "hour0_basal_pdl1_molecules_per_cell": 9100,
         "serpinb9_induction_half_time_hours": 6.0,
         "hour0_single_hit_gzmb_bolus_coverage_ratio_at_0p20uM_si_1p5": 0.3,
         "hour0_kinetic_race_status": "UNSTIMULATED_HOUR0_SERPINB9_BELOW_0P30UM_BOLUS_FLOOR_REQUIRES_GATE_0C_KINETIC_OR_L3_BFB_BASAL_FLOOR",
-        "ifng_24h_serpinb9_cytosolic_uM": 0.93,
-        "ifng_24h_pdl1_molecules_per_cell": 24462,
-        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 27797.724307406133,
+        "ifng_24h_serpinb9_cytosolic_uM": 0.96,
+        "ifng_24h_pdl1_molecules_per_cell": 25084,
+        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 28504.47181734964,
         "pdl1_downstream_2a_skip_factor_prior": 0.88,
         "surface_density_endpoint_evidence_class": "UNVALIDATED_PRIOR_REQUIRES_TIMEPOINT_AND_LINEAGE_MATCHED_FLOW_CYTOMETRY",
         "primary_nk_specific_lysis_pct_cd94_nkg2a_pos": 4.1,
@@ -11168,17 +11208,17 @@
           "p10": 0.766,
           "p90": 0.86
         },
-        "stage6_neurog3_ep_fraction": 0.364,
+        "stage6_neurog3_ep_fraction": 0.36,
         "stage6_neurog3_ep_prior_scenario_interval_p10_p90": {
-          "median": 0.365,
-          "p10": 0.291,
-          "p90": 0.437
+          "median": 0.361,
+          "p10": 0.287,
+          "p90": 0.433
         },
-        "stage7_sc_beta_yield_fraction": 0.408,
+        "stage7_sc_beta_yield_fraction": 0.404,
         "stage7_sc_beta_yield_prior_scenario_interval_p10_p90": {
-          "median": 0.407,
-          "p10": 0.346,
-          "p90": 0.479
+          "median": 0.403,
+          "p10": 0.342,
+          "p90": 0.475
         },
         "stage7_sc_alpha_yield_fraction": 0.3,
         "stage7_sc_delta_yield_fraction": 0.1,
@@ -11194,24 +11234,24 @@
           "p10": 0.855,
           "p90": 1.062
         },
-        "hour0_basal_cd47_molecules_per_cell": 248187,
-        "hour0_basal_hlae_molecules_per_cell": 10764,
-        "hour0_resting_unstimulated_hlae_molecules_per_cell": 10764,
-        "ifng_24h_induced_hlae_molecules_per_cell": 64584,
-        "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 53820,
+        "hour0_basal_cd47_molecules_per_cell": 253279,
+        "hour0_basal_hlae_molecules_per_cell": 11034,
+        "hour0_resting_unstimulated_hlae_molecules_per_cell": 11034,
+        "ifng_24h_induced_hlae_molecules_per_cell": 66222,
+        "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 55188,
         "hour0_resting_hlae_below_15k_nkg2a_threshold": true,
         "hour0_resting_hlae_meets_25k_release_gate": false,
         "ifng24h_hlae_meets_25k_release_gate": true,
-        "hour0_hlae_and_cd47_protection_status": "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD (10764 < 15,000 molecules/cell at Hour 0, rising to 64584 molecules/cell upon 24h IFN-gamma licensing); constitutive EEF1A1 -> CD47-IgV-GPI (248187 molecules/cell) is an unvalidated independent shield hypothesis, not demonstrated compensation for this gap; requires direct resting unstimulated vs IFN-gamma-licensed primary NK killing validation (Decision Experiment #2)",
+        "hour0_hlae_and_cd47_protection_status": "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD (11034 < 15,000 molecules/cell at Hour 0, rising to 66222 molecules/cell upon 24h IFN-gamma licensing); constitutive EEF1A1 -> CD47-IgV-GPI (253279 molecules/cell) is an unvalidated independent shield hypothesis, not demonstrated compensation for this gap; requires direct resting unstimulated vs IFN-gamma-licensed primary NK killing validation (Decision Experiment #2)",
         "ifng_24h_cxcl10_secretion_pg_ml": 0.0,
         "hour0_basal_serpinb9_cytosolic_uM": 0.09,
         "hour0_basal_pdl1_molecules_per_cell": 9100,
         "serpinb9_induction_half_time_hours": 6.0,
         "hour0_single_hit_gzmb_bolus_coverage_ratio_at_0p20uM_si_1p5": 0.3,
         "hour0_kinetic_race_status": "UNSTIMULATED_HOUR0_SERPINB9_BELOW_0P30UM_BOLUS_FLOOR_REQUIRES_GATE_0C_KINETIC_OR_L3_BFB_BASAL_FLOOR",
-        "ifng_24h_serpinb9_cytosolic_uM": 0.93,
-        "ifng_24h_pdl1_molecules_per_cell": 24462,
-        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 27797.724307406133,
+        "ifng_24h_serpinb9_cytosolic_uM": 0.96,
+        "ifng_24h_pdl1_molecules_per_cell": 25084,
+        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 28504.47181734964,
         "pdl1_downstream_2a_skip_factor_prior": 0.88,
         "surface_density_endpoint_evidence_class": "UNVALIDATED_PRIOR_REQUIRES_TIMEPOINT_AND_LINEAGE_MATCHED_FLOW_CYTOMETRY",
         "primary_nk_specific_lysis_pct_cd94_nkg2a_pos": 4.2,
@@ -11237,14 +11277,14 @@
           "p90": 0.86
         },
         "stage6_neurog3_ep_credible_interval_p10_p90": {
-          "median": 0.365,
-          "p10": 0.291,
-          "p90": 0.437
+          "median": 0.361,
+          "p10": 0.287,
+          "p90": 0.433
         },
         "stage7_sc_beta_yield_credible_interval_p10_p90": {
-          "median": 0.407,
-          "p10": 0.346,
-          "p90": 0.479
+          "median": 0.403,
+          "p10": 0.342,
+          "p90": 0.475
         },
         "gsis_credible_interval_p10_p90": {
           "median": 3.273,
@@ -11281,9 +11321,9 @@
         "ifna_dominant_early_flare_branch_predictions_astra6_r4": {
           "tyk2_allele_class": "TYK2_KO_BIALLELIC",
           "ifng_24h_ctl_synapse_baseline": {
-            "hlae_molecules_per_cell": 64584,
-            "serpinb9_cytosolic_uM": 0.93,
-            "pdl1_molecules_per_cell": 24462,
+            "hlae_molecules_per_cell": 66222,
+            "serpinb9_cytosolic_uM": 0.96,
+            "pdl1_molecules_per_cell": 25084,
             "cxcl10_secretion_pg_ml": 0.0
           },
           "ifna_early_flare_isre_induction_multiplier_branches": {
@@ -11300,14 +11340,14 @@
           },
           "ifna_early_flare_serpinb9_uM_by_branch": {
             "tyk2_ko_abrogated_typeI_ifn_branch_pmid_36289205": [
-              0.132,
-              0.216
+              0.134,
+              0.221
             ]
           },
           "ifna_early_flare_pdl1_molecules_per_cell_by_branch": {
             "tyk2_ko_abrogated_typeI_ifn_branch_pmid_36289205": [
-              9868,
-              11404
+              9899,
+              11498
             ]
           }
         }
@@ -11358,24 +11398,24 @@
           "p10": 0.856,
           "p90": 1.066
         },
-        "hour0_basal_cd47_molecules_per_cell": 248187,
-        "hour0_basal_hlae_molecules_per_cell": 11484,
-        "hour0_resting_unstimulated_hlae_molecules_per_cell": 11484,
-        "ifng_24h_induced_hlae_molecules_per_cell": 73458,
-        "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 61974,
+        "hour0_basal_cd47_molecules_per_cell": 253279,
+        "hour0_basal_hlae_molecules_per_cell": 11772,
+        "hour0_resting_unstimulated_hlae_molecules_per_cell": 11772,
+        "ifng_24h_induced_hlae_molecules_per_cell": 75456,
+        "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 63684,
         "hour0_resting_hlae_below_15k_nkg2a_threshold": true,
         "hour0_resting_hlae_meets_25k_release_gate": false,
         "ifng24h_hlae_meets_25k_release_gate": true,
-        "hour0_hlae_and_cd47_protection_status": "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD (11484 < 15,000 molecules/cell at Hour 0, rising to 73458 molecules/cell upon 24h IFN-gamma licensing); constitutive EEF1A1 -> CD47-IgV-GPI (248187 molecules/cell) is an unvalidated independent shield hypothesis, not demonstrated compensation for this gap; requires direct resting unstimulated vs IFN-gamma-licensed primary NK killing validation (Decision Experiment #2)",
+        "hour0_hlae_and_cd47_protection_status": "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD (11772 < 15,000 molecules/cell at Hour 0, rising to 75456 molecules/cell upon 24h IFN-gamma licensing); constitutive EEF1A1 -> CD47-IgV-GPI (253279 molecules/cell) is an unvalidated independent shield hypothesis, not demonstrated compensation for this gap; requires direct resting unstimulated vs IFN-gamma-licensed primary NK killing validation (Decision Experiment #2)",
         "ifng_24h_cxcl10_secretion_pg_ml": 0.0,
         "hour0_basal_serpinb9_cytosolic_uM": 0.09,
         "hour0_basal_pdl1_molecules_per_cell": 9100,
         "serpinb9_induction_half_time_hours": 6.0,
         "hour0_single_hit_gzmb_bolus_coverage_ratio_at_0p20uM_si_1p5": 0.3,
         "hour0_kinetic_race_status": "UNSTIMULATED_HOUR0_SERPINB9_BELOW_0P30UM_BOLUS_FLOOR_REQUIRES_GATE_0C_KINETIC_OR_L3_BFB_BASAL_FLOOR",
-        "ifng_24h_serpinb9_cytosolic_uM": 0.93,
-        "ifng_24h_pdl1_molecules_per_cell": 24462,
-        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 27797.724307406133,
+        "ifng_24h_serpinb9_cytosolic_uM": 0.96,
+        "ifng_24h_pdl1_molecules_per_cell": 25084,
+        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 28504.47181734964,
         "pdl1_downstream_2a_skip_factor_prior": 0.88,
         "surface_density_endpoint_evidence_class": "UNVALIDATED_PRIOR_REQUIRES_TIMEPOINT_AND_LINEAGE_MATCHED_FLOW_CYTOMETRY",
         "primary_nk_specific_lysis_pct_cd94_nkg2a_pos": 3.9,
@@ -11489,24 +11529,24 @@
           "p10": 0.83,
           "p90": 1.065
         },
-        "hour0_basal_cd47_molecules_per_cell": 248187,
-        "hour0_basal_hlae_molecules_per_cell": 11484,
-        "hour0_resting_unstimulated_hlae_molecules_per_cell": 11484,
-        "ifng_24h_induced_hlae_molecules_per_cell": 73458,
-        "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 61974,
+        "hour0_basal_cd47_molecules_per_cell": 253279,
+        "hour0_basal_hlae_molecules_per_cell": 11772,
+        "hour0_resting_unstimulated_hlae_molecules_per_cell": 11772,
+        "ifng_24h_induced_hlae_molecules_per_cell": 75456,
+        "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 63684,
         "hour0_resting_hlae_below_15k_nkg2a_threshold": true,
         "hour0_resting_hlae_meets_25k_release_gate": false,
         "ifng24h_hlae_meets_25k_release_gate": true,
-        "hour0_hlae_and_cd47_protection_status": "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD (11484 < 15,000 molecules/cell at Hour 0, rising to 73458 molecules/cell upon 24h IFN-gamma licensing); constitutive EEF1A1 -> CD47-IgV-GPI (248187 molecules/cell) is an unvalidated independent shield hypothesis, not demonstrated compensation for this gap; requires direct resting unstimulated vs IFN-gamma-licensed primary NK killing validation (Decision Experiment #2)",
+        "hour0_hlae_and_cd47_protection_status": "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD (11772 < 15,000 molecules/cell at Hour 0, rising to 75456 molecules/cell upon 24h IFN-gamma licensing); constitutive EEF1A1 -> CD47-IgV-GPI (253279 molecules/cell) is an unvalidated independent shield hypothesis, not demonstrated compensation for this gap; requires direct resting unstimulated vs IFN-gamma-licensed primary NK killing validation (Decision Experiment #2)",
         "ifng_24h_cxcl10_secretion_pg_ml": 0.0,
         "hour0_basal_serpinb9_cytosolic_uM": 0.09,
         "hour0_basal_pdl1_molecules_per_cell": 9100,
         "serpinb9_induction_half_time_hours": 6.0,
         "hour0_single_hit_gzmb_bolus_coverage_ratio_at_0p20uM_si_1p5": 0.3,
         "hour0_kinetic_race_status": "UNSTIMULATED_HOUR0_SERPINB9_BELOW_0P30UM_BOLUS_FLOOR_REQUIRES_GATE_0C_KINETIC_OR_L3_BFB_BASAL_FLOOR",
-        "ifng_24h_serpinb9_cytosolic_uM": 0.93,
-        "ifng_24h_pdl1_molecules_per_cell": 24462,
-        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 27797.724307406133,
+        "ifng_24h_serpinb9_cytosolic_uM": 0.96,
+        "ifng_24h_pdl1_molecules_per_cell": 25084,
+        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 28504.47181734964,
         "pdl1_downstream_2a_skip_factor_prior": 0.88,
         "surface_density_endpoint_evidence_class": "UNVALIDATED_PRIOR_REQUIRES_TIMEPOINT_AND_LINEAGE_MATCHED_FLOW_CYTOMETRY",
         "primary_nk_specific_lysis_pct_cd94_nkg2a_pos": 4.0,
@@ -11620,24 +11660,24 @@
           "p10": 0.819,
           "p90": 1.06
         },
-        "hour0_basal_cd47_molecules_per_cell": 248187,
-        "hour0_basal_hlae_molecules_per_cell": 11484,
-        "hour0_resting_unstimulated_hlae_molecules_per_cell": 11484,
-        "ifng_24h_induced_hlae_molecules_per_cell": 73188,
-        "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 61704,
+        "hour0_basal_cd47_molecules_per_cell": 253279,
+        "hour0_basal_hlae_molecules_per_cell": 11772,
+        "hour0_resting_unstimulated_hlae_molecules_per_cell": 11772,
+        "ifng_24h_induced_hlae_molecules_per_cell": 75060,
+        "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 63288,
         "hour0_resting_hlae_below_15k_nkg2a_threshold": true,
         "hour0_resting_hlae_meets_25k_release_gate": false,
         "ifng24h_hlae_meets_25k_release_gate": true,
-        "hour0_hlae_and_cd47_protection_status": "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD (11484 < 15,000 molecules/cell at Hour 0, rising to 73188 molecules/cell upon 24h IFN-gamma licensing); constitutive EEF1A1 -> CD47-IgV-GPI (248187 molecules/cell) is an unvalidated independent shield hypothesis, not demonstrated compensation for this gap; requires direct resting unstimulated vs IFN-gamma-licensed primary NK killing validation (Decision Experiment #2)",
+        "hour0_hlae_and_cd47_protection_status": "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD (11772 < 15,000 molecules/cell at Hour 0, rising to 75060 molecules/cell upon 24h IFN-gamma licensing); constitutive EEF1A1 -> CD47-IgV-GPI (253279 molecules/cell) is an unvalidated independent shield hypothesis, not demonstrated compensation for this gap; requires direct resting unstimulated vs IFN-gamma-licensed primary NK killing validation (Decision Experiment #2)",
         "ifng_24h_cxcl10_secretion_pg_ml": 0.0,
         "hour0_basal_serpinb9_cytosolic_uM": 0.09,
         "hour0_basal_pdl1_molecules_per_cell": 9100,
         "serpinb9_induction_half_time_hours": 6.0,
         "hour0_single_hit_gzmb_bolus_coverage_ratio_at_0p20uM_si_1p5": 0.3,
         "hour0_kinetic_race_status": "UNSTIMULATED_HOUR0_SERPINB9_BELOW_0P30UM_BOLUS_FLOOR_REQUIRES_GATE_0C_KINETIC_OR_L3_BFB_BASAL_FLOOR",
-        "ifng_24h_serpinb9_cytosolic_uM": 0.93,
-        "ifng_24h_pdl1_molecules_per_cell": 24462,
-        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 27797.724307406133,
+        "ifng_24h_serpinb9_cytosolic_uM": 0.96,
+        "ifng_24h_pdl1_molecules_per_cell": 25084,
+        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 28504.47181734964,
         "pdl1_downstream_2a_skip_factor_prior": 0.88,
         "surface_density_endpoint_evidence_class": "UNVALIDATED_PRIOR_REQUIRES_TIMEPOINT_AND_LINEAGE_MATCHED_FLOW_CYTOMETRY",
         "primary_nk_specific_lysis_pct_cd94_nkg2a_pos": 4.0,
@@ -11754,23 +11794,23 @@
           "p90": 1.076
         },
         "hour0_basal_cd47_molecules_per_cell": 86254,
-        "hour0_basal_hlae_molecules_per_cell": 54540,
-        "hour0_resting_unstimulated_hlae_molecules_per_cell": 54540,
-        "ifng_24h_induced_hlae_molecules_per_cell": 54540,
+        "hour0_basal_hlae_molecules_per_cell": 55926,
+        "hour0_resting_unstimulated_hlae_molecules_per_cell": 55926,
+        "ifng_24h_induced_hlae_molecules_per_cell": 55926,
         "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 0,
         "hour0_resting_hlae_below_15k_nkg2a_threshold": false,
         "hour0_resting_hlae_meets_25k_release_gate": true,
         "ifng24h_hlae_meets_25k_release_gate": true,
-        "hour0_hlae_and_cd47_protection_status": "CONSTITUTIVE_HOUR0_HLAE_ABOVE_15K_THRESHOLD (54540 >= 15,000 molecules/cell at Hour 0; CD47 = 86254 molecules/cell)",
+        "hour0_hlae_and_cd47_protection_status": "CONSTITUTIVE_HOUR0_HLAE_ABOVE_15K_THRESHOLD (55926 >= 15,000 molecules/cell at Hour 0; CD47 = 86254 molecules/cell)",
         "ifng_24h_cxcl10_secretion_pg_ml": 0.0,
         "hour0_basal_serpinb9_cytosolic_uM": 0.09,
         "hour0_basal_pdl1_molecules_per_cell": 9100,
         "serpinb9_induction_half_time_hours": 6.0,
         "hour0_single_hit_gzmb_bolus_coverage_ratio_at_0p20uM_si_1p5": 0.3,
         "hour0_kinetic_race_status": "UNSTIMULATED_HOUR0_SERPINB9_BELOW_0P30UM_BOLUS_FLOOR_REQUIRES_GATE_0C_KINETIC_OR_L3_BFB_BASAL_FLOOR",
-        "ifng_24h_serpinb9_cytosolic_uM": 0.93,
-        "ifng_24h_pdl1_molecules_per_cell": 24462,
-        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 27797.724307406133,
+        "ifng_24h_serpinb9_cytosolic_uM": 0.96,
+        "ifng_24h_pdl1_molecules_per_cell": 25084,
+        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 28504.47181734964,
         "pdl1_downstream_2a_skip_factor_prior": 0.88,
         "surface_density_endpoint_evidence_class": "UNVALIDATED_PRIOR_REQUIRES_TIMEPOINT_AND_LINEAGE_MATCHED_FLOW_CYTOMETRY",
         "primary_nk_specific_lysis_pct_cd94_nkg2a_pos": 3.5,
@@ -11924,9 +11964,9 @@
         "ifna_dominant_early_flare_branch_predictions_astra6_r4": {
           "tyk2_allele_class": "TYK2_P1104A_HOMOZYGOUS_PRIME_EDIT",
           "ifng_24h_ctl_synapse_baseline": {
-            "hlae_molecules_per_cell": 54540,
-            "serpinb9_cytosolic_uM": 0.93,
-            "pdl1_molecules_per_cell": 24462,
+            "hlae_molecules_per_cell": 55926,
+            "serpinb9_cytosolic_uM": 0.96,
+            "pdl1_molecules_per_cell": 25084,
             "cxcl10_secretion_pg_ml": 0.0
           },
           "ifna_early_flare_isre_induction_multiplier_branches": {
@@ -11955,22 +11995,22 @@
           },
           "ifna_early_flare_serpinb9_uM_by_branch": {
             "beta_cell_ipsc_knockdown_branch_pmid_36289205": [
-              0.216,
-              0.384
+              0.221,
+              0.394
             ],
             "human_leukocyte_wt_like_high_dose_ifna_branch_pmid_30578352_42268925": [
-              0.762,
-              0.93
+              0.786,
+              0.96
             ]
           },
           "ifna_early_flare_pdl1_molecules_per_cell_by_branch": {
             "beta_cell_ipsc_knockdown_branch_pmid_36289205": [
-              11404,
-              14477
+              11498,
+              14694
             ],
             "human_leukocyte_wt_like_high_dose_ifna_branch_pmid_30578352_42268925": [
-              21390,
-              24462
+              21887,
+              25084
             ]
           }
         }
@@ -11997,17 +12037,17 @@
           "p10": 0.764,
           "p90": 0.868
         },
-        "stage6_neurog3_ep_fraction": 0.364,
+        "stage6_neurog3_ep_fraction": 0.36,
         "stage6_neurog3_ep_prior_scenario_interval_p10_p90": {
-          "median": 0.359,
-          "p10": 0.289,
-          "p90": 0.428
+          "median": 0.355,
+          "p10": 0.285,
+          "p90": 0.424
         },
-        "stage7_sc_beta_yield_fraction": 0.408,
+        "stage7_sc_beta_yield_fraction": 0.404,
         "stage7_sc_beta_yield_prior_scenario_interval_p10_p90": {
-          "median": 0.407,
-          "p10": 0.338,
-          "p90": 0.475
+          "median": 0.403,
+          "p10": 0.334,
+          "p90": 0.471
         },
         "stage7_sc_alpha_yield_fraction": 0.3,
         "stage7_sc_delta_yield_fraction": 0.1,
@@ -12024,23 +12064,23 @@
           "p90": 1.054
         },
         "hour0_basal_cd47_molecules_per_cell": 86254,
-        "hour0_basal_hlae_molecules_per_cell": 51660,
-        "hour0_resting_unstimulated_hlae_molecules_per_cell": 51660,
-        "ifng_24h_induced_hlae_molecules_per_cell": 51660,
+        "hour0_basal_hlae_molecules_per_cell": 52974,
+        "hour0_resting_unstimulated_hlae_molecules_per_cell": 52974,
+        "ifng_24h_induced_hlae_molecules_per_cell": 52974,
         "hour0_resting_hlae_vulnerability_gap_molecules_per_cell": 0,
         "hour0_resting_hlae_below_15k_nkg2a_threshold": false,
         "hour0_resting_hlae_meets_25k_release_gate": true,
         "ifng24h_hlae_meets_25k_release_gate": true,
-        "hour0_hlae_and_cd47_protection_status": "CONSTITUTIVE_HOUR0_HLAE_ABOVE_15K_THRESHOLD (51660 >= 15,000 molecules/cell at Hour 0; CD47 = 86254 molecules/cell)",
+        "hour0_hlae_and_cd47_protection_status": "CONSTITUTIVE_HOUR0_HLAE_ABOVE_15K_THRESHOLD (52974 >= 15,000 molecules/cell at Hour 0; CD47 = 86254 molecules/cell)",
         "ifng_24h_cxcl10_secretion_pg_ml": 0.0,
         "hour0_basal_serpinb9_cytosolic_uM": 0.09,
         "hour0_basal_pdl1_molecules_per_cell": 9100,
         "serpinb9_induction_half_time_hours": 6.0,
         "hour0_single_hit_gzmb_bolus_coverage_ratio_at_0p20uM_si_1p5": 0.3,
         "hour0_kinetic_race_status": "UNSTIMULATED_HOUR0_SERPINB9_BELOW_0P30UM_BOLUS_FLOOR_REQUIRES_GATE_0C_KINETIC_OR_L3_BFB_BASAL_FLOOR",
-        "ifng_24h_serpinb9_cytosolic_uM": 0.93,
-        "ifng_24h_pdl1_molecules_per_cell": 24462,
-        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 27797.724307406133,
+        "ifng_24h_serpinb9_cytosolic_uM": 0.96,
+        "ifng_24h_pdl1_molecules_per_cell": 25084,
+        "ifng_24h_pdl1_before_2a_skip_prior_molecules_per_cell": 28504.47181734964,
         "pdl1_downstream_2a_skip_factor_prior": 0.88,
         "surface_density_endpoint_evidence_class": "UNVALIDATED_PRIOR_REQUIRES_TIMEPOINT_AND_LINEAGE_MATCHED_FLOW_CYTOMETRY",
         "primary_nk_specific_lysis_pct_cd94_nkg2a_pos": 3.6,
@@ -12135,14 +12175,14 @@
           "p90": 0.868
         },
         "stage6_neurog3_ep_credible_interval_p10_p90": {
-          "median": 0.359,
-          "p10": 0.289,
-          "p90": 0.428
+          "median": 0.355,
+          "p10": 0.285,
+          "p90": 0.424
         },
         "stage7_sc_beta_yield_credible_interval_p10_p90": {
-          "median": 0.407,
-          "p10": 0.338,
-          "p90": 0.475
+          "median": 0.403,
+          "p10": 0.334,
+          "p90": 0.471
         },
         "gsis_credible_interval_p10_p90": {
           "median": 3.133,
@@ -12179,9 +12219,9 @@
         "ifna_dominant_early_flare_branch_predictions_astra6_r4": {
           "tyk2_allele_class": "TYK2_KO_BIALLELIC",
           "ifng_24h_ctl_synapse_baseline": {
-            "hlae_molecules_per_cell": 51660,
-            "serpinb9_cytosolic_uM": 0.93,
-            "pdl1_molecules_per_cell": 24462,
+            "hlae_molecules_per_cell": 52974,
+            "serpinb9_cytosolic_uM": 0.96,
+            "pdl1_molecules_per_cell": 25084,
             "cxcl10_secretion_pg_ml": 0.0
           },
           "ifna_early_flare_isre_induction_multiplier_branches": {
@@ -12198,14 +12238,14 @@
           },
           "ifna_early_flare_serpinb9_uM_by_branch": {
             "tyk2_ko_abrogated_typeI_ifn_branch_pmid_36289205": [
-              0.132,
-              0.216
+              0.134,
+              0.221
             ]
           },
           "ifna_early_flare_pdl1_molecules_per_cell_by_branch": {
             "tyk2_ko_abrogated_typeI_ifn_branch_pmid_36289205": [
-              9868,
-              11404
+              9899,
+              11498
             ]
           }
         }
@@ -12253,7 +12293,7 @@
         "hour0_resting_hlae_meets_25k_release_gate": false,
         "ifng24h_hlae_meets_25k_release_gate": false,
         "hour0_hlae_and_cd47_protection_status": "HLAE_ABSENT (0 molecules/cell; CD47 prior 311474 molecules/cell does not establish missing-self protection)",
-        "ifng_24h_cxcl10_secretion_pg_ml": 304.0,
+        "ifng_24h_cxcl10_secretion_pg_ml": 311.8,
         "hour0_basal_serpinb9_cytosolic_uM": 0.08,
         "hour0_basal_pdl1_molecules_per_cell": 8500,
         "serpinb9_induction_half_time_hours": null,
@@ -12320,31 +12360,31 @@
     ],
     "kinetics": {
       "source": "derived from the current typed profiles; no measured protection claim",
-      "arm1b_cd47_to_wt_fold": 5.179302573092093,
+      "arm1b_cd47_to_wt_fold": 5.28556522464993,
       "arm1b_cd47_to_wt_fold_status": "DEFINED_FROM_CURRENT_PRIORS",
       "cd47_ratio_denominator_genotype_id": "WT_UNEDITED_CONTROL",
       "tyk2_relative_yield_comparisons": {
         "baseline_genotype_id": "WT_UNEDITED_CONTROL",
-        "stage6_relative_change_pct": -46.31268436578172,
-        "stage7_relative_change_pct": -32.00000000000001
+        "stage6_relative_change_pct": -46.90265486725664,
+        "stage7_relative_change_pct": -32.66666666666666
       },
       "profiles": [
         {
           "genotype_id": "SCENARIO_A_ARM_1B_UNIVERSAL_LEAN_4LOCUS",
-          "resting_hlae_molecules_per_cell": 11484,
-          "resting_hlae_fraction_of_wt": 0.638,
-          "ifng24h_hlae_molecules_per_cell": 73458,
-          "hour0_cd47_molecules_per_cell": 248187
+          "resting_hlae_molecules_per_cell": 11772,
+          "resting_hlae_fraction_of_wt": 0.654,
+          "ifng24h_hlae_molecules_per_cell": 75456,
+          "hour0_cd47_molecules_per_cell": 253279
         },
         {
           "genotype_id": "SCENARIO_A_ARM_1A_BICISTRONIC_P2A_COMPARATOR",
-          "resting_hlae_molecules_per_cell": 70326,
-          "resting_hlae_fraction_of_wt": 3.907,
-          "ifng24h_hlae_molecules_per_cell": 70326,
-          "hour0_cd47_molecules_per_cell": 218405
+          "resting_hlae_molecules_per_cell": 72108,
+          "resting_hlae_fraction_of_wt": 4.006,
+          "ifng24h_hlae_molecules_per_cell": 72108,
+          "hour0_cd47_molecules_per_cell": 222886
         }
       ],
-      "arm_selection_determinacy_note": "Under a strict resting-state (Hour-0 unstimulated) threshold of 15,000 or 25,000 molecules/cell, constitutive Arm 1A (70,326 molecules/cell, 3.907x WT; 24h IFN-g 70,326 molecules/cell) clears the gate at Hour 0 whereas inducible Arm 1B (11,484 molecules/cell, 0.638x WT) is below threshold until inflammatory/islet-niche IFN stimulation (73,458 molecules/cell at 24h IFN-g) or wet-lab promoter tuning.",
+      "arm_selection_determinacy_note": "Under a strict resting-state (Hour-0 unstimulated) threshold of 15,000 or 25,000 molecules/cell, constitutive Arm 1A (72,108 molecules/cell, 4.006x WT; 24h IFN-g 72,108 molecules/cell) clears the gate at Hour 0 whereas inducible Arm 1B (11,772 molecules/cell, 0.654x WT) is below threshold until inflammatory/islet-niche IFN stimulation (75,456 molecules/cell at 24h IFN-g) or wet-lab promoter tuning.",
       "protection_status": "PREREGISTERED_PENDING_RESTING_AND_IFNG_LICENSED_NK_ASSAYS"
     },
     "model_type": "Literature-Anchored Stage-Specific Prior Lookup with Independent Per-Stage Monte Carlo Uncertainty Bands (N=1,000 draws per stage/endpoint; not a fitted ODE/GRN dynamical model)"

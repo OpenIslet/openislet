@@ -36,30 +36,30 @@ def test_context_evidence_graph_integrity_and_replay() -> None:
 
     counts = ceg_mod.verify_ceg_payload(ceg, repo_root=REPO_ROOT)
     assert counts == {
-        "studies": 1182,
-        "arms": 7749,
-        "outcomes": 14175,
-        "edges": 2494,
+        "studies": 1234,
+        "arms": 7914,
+        "outcomes": 14351,
+        "edges": 2570,
         "effectors": 20,
         "graveyard_index": 10,
     }
 
     funnel = ceg["screening_funnel"]
-    assert funnel["screened_records_total"] == 3942
-    assert funnel["ring1_existing_records_screened"] + funnel["new_candidate_records_screened"] == 3942
+    assert funnel["screened_records_total"] == 3990
+    assert funnel["ring1_existing_records_screened"] + funnel["new_candidate_records_screened"] == 3990
     assert (
         funnel["candidates_advanced_total"]
         + funnel["contextual_reviews_parked_total"]
         + funnel["off_topic_records_excluded_total"]
-        == 3942
+        == 3990
     )
-    assert funnel["candidates_advanced_total"] == 3268
-    assert funnel["wave1_ceg_records_extracted_total"] == 1182
-    assert funnel["wave1_primary_empirical_extracted_total"] == 1156
+    assert funnel["candidates_advanced_total"] == 3314
+    assert funnel["wave1_ceg_records_extracted_total"] == 1234
+    assert funnel["wave1_primary_empirical_extracted_total"] == 1207
     assert funnel["wave1_trial_registry_protocols_extracted"] == 11
     assert funnel["wave1_regulatory_or_guidance_records_extracted"] == 7
     assert funnel["wave1_computational_models_extracted"] == 4
-    assert funnel["wave1_correspondence_or_secondary_extracted"] == 1
+    assert funnel["wave1_correspondence_or_secondary_extracted"] == 2
     assert funnel["wave1_superseded_preprint_duplicates_extracted"] == 3
     assert (
         funnel["wave1_primary_empirical_extracted_total"]
@@ -68,20 +68,20 @@ def test_context_evidence_graph_integrity_and_replay() -> None:
         + funnel["wave1_computational_models_extracted"]
         + funnel["wave1_correspondence_or_secondary_extracted"]
         + funnel["wave1_superseded_preprint_duplicates_extracted"]
-        == 1182
+        == 1234
     )
     assert (
         funnel["wave1_ceg_records_extracted_total"]
         + funnel["remaining_supporting_catalog_queued_for_later_waves"]
-        == 3268
+        == 3314
     )
     assert (
         funnel["wave1_ring1_empirical_core_extracted"] + funnel["wave1_new_empirical_studies_extracted"]
-        == 1156
+        == 1207
     )
     assert (
         funnel["wave1_ring1_core_records_extracted_total"] + funnel["wave1_non_r1_records_extracted_total"]
-        == 1182
+        == 1234
     )
     # Negative controls: computational/modeling-primary, correspondence, all 3 superseded preprints, VC-01 & Sweet M3020:O1
     for _cm_qid in ("M0223", "M0263", "M0372", "R1_0367"):
@@ -309,11 +309,11 @@ def test_context_evidence_graph_integrity_and_replay() -> None:
         }
         _good_ledger = {
             "summary": {
-                "total_studies": 3942,
-                "ring1_existing_records_screened": 604,
-                "new_candidate_records_screened": 3338,
-                "overall_counts": {"ADVANCE": 3268, "PARK_CONTEXT": 521, "EXCLUDE_OFF_TOPIC": 153},
-                "candidate_extraction_waves": {"Wave_2B_Supporting_Catalog_P2_P3": 2086},
+                "total_studies": 3990,
+                "ring1_existing_records_screened": 642,
+                "new_candidate_records_screened": 3348,
+                "overall_counts": {"ADVANCE": 3314, "PARK_CONTEXT": 523, "EXCLUDE_OFF_TOPIC": 153},
+                "candidate_extraction_waves": {"Wave_2B_Supporting_Catalog_P2_P3": 2080},
             }
         }
         _pkts = _tdp / "pkts"
@@ -430,7 +430,7 @@ def test_context_evidence_graph_integrity_and_replay() -> None:
     assert "cell-free" not in json.dumps(ceg["studies"]["PMID:16177096"]).lower() and "sheep erythrocytes" in json.dumps(ceg["studies"]["PMID:16177096"]).lower()
     assert ceg["outcomes"]["M0237:O6"]["comparison_arms"].startswith("A1_eBC vs A3_NEC")
     assert "60 baricitinib, 31 placebo" in str(ceg["outcomes"]["M0155:O2"].get("n_summary") or "") and "0.35" in str(ceg["outcomes"]["M0155:O2"].get("comparator_value") or "")
-    assert ceg["outcomes"]["M0002:O1"]["manuscript_tier"] == "T5_Rodent_or_CellLine"
+    assert ceg["outcomes"]["M0002:O1"]["manuscript_tier"] == "T5_Rodent_or_Xenogeneic_Only"
     assert ceg["outcomes"]["M0002:O6"]["stat_type"] == "qualitative_no_pvalue"
     assert ceg["outcomes"]["PMID:16177096:O1"].get("p_value_or_ci") is None
     # Negative controls: flipping ONLY M0155:L3 to eligible MUST fail; dropping provenance on curated model outcomes MUST fail
@@ -473,7 +473,7 @@ def test_context_evidence_graph_integrity_and_replay() -> None:
     _bad_dup_edge["edges"].append(_m69_clone)
     _bad_dup_edge["studies"]["M0069"]["links_count"] += 1
     _bad_dup_edge["counts"]["edges"] += 1
-    with _pytest.raises(ValueError, match="Duplicate edge_id|Expected 2,494"):
+    with _pytest.raises(ValueError, match="Duplicate edge_id|Expected 2,570"):
         ceg_mod.verify_ceg_payload(_bad_dup_edge, repo_root=REPO_ROOT)
     # Also test duplicate edge_id preserving exact total edge count (2,483)
     _bad_dup_edge2 = _copy.deepcopy(ceg)
@@ -514,7 +514,7 @@ def test_context_evidence_graph_integrity_and_replay() -> None:
         _rp_reg = _tdp_reg / "raw_reg.json"
         _lp_reg = _tdp_reg / "ledger_reg.json"
         _rp_reg.write_text(_json_reg.dumps(_raw_reg), encoding="utf-8")
-        _lp_reg.write_text(_json_reg.dumps({"summary": {"total_studies": 3942, "ring1_existing_records_screened": 604, "new_candidate_records_screened": 3338, "overall_counts": {"ADVANCE": 3268, "PARK_CONTEXT": 521, "EXCLUDE_OFF_TOPIC": 153}, "candidate_extraction_waves": {"Wave_2B_Supporting_Catalog_P2_P3": 2086}}}), encoding="utf-8")
+        _lp_reg.write_text(_json_reg.dumps({"summary": {"total_studies": 3990, "ring1_existing_records_screened": 642, "new_candidate_records_screened": 3348, "overall_counts": {"ADVANCE": 3314, "PARK_CONTEXT": 523, "EXCLUDE_OFF_TOPIC": 153}, "candidate_extraction_waves": {"Wave_2B_Supporting_Catalog_P2_P3": 2080}}}), encoding="utf-8")
         _imp_reg, _ = ceg_mod.import_and_materialize(_rp_reg, _lp_reg, _pkts_reg, repo_root=REPO_ROOT)
         assert _imp_reg["studies"][_reg_qid]["biological_model"].startswith("[Structured ")
         assert _imp_reg["studies"][_reg_qid]["record_class"] == "regulatory_or_guidance_document"
@@ -524,8 +524,10 @@ def test_context_evidence_graph_integrity_and_replay() -> None:
     # Rights & token hygiene: zero inline verbatim quotes, valid SHA-256 digests, zero invalid redaction markers
     for oid, out_node in ceg["outcomes"].items():
         assert "verbatim_quote" not in out_node or out_node["verbatim_quote"] is None, oid
-        if "quote_sha256" in out_node:
+        if out_node.get("quote_sha256") is not None:
             assert re.fullmatch(r"[0-9a-f]{64}", out_node["quote_sha256"]), oid
+        elif isinstance(out_node.get("source_pin"), dict) and out_node["source_pin"].get("abstract_summary_quote_sha256") is not None:
+            assert re.fullmatch(r"[0-9a-f]{64}", out_node["source_pin"]["abstract_summary_quote_sha256"]), oid
 
     assert manifest_mod.public_token_errors(ceg) == []
     assert manifest_mod.public_token_errors(atlas) == []
@@ -534,29 +536,29 @@ def test_context_evidence_graph_integrity_and_replay() -> None:
     replayed_atlas = ceg_mod.build_layer1_atlas_from_ceg(ceg)
     replayed_bytes = (json.dumps(replayed_atlas, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
     assert atlas_bytes == replayed_bytes
-    assert atlas["summary"]["ceg_records_total"] == 1182
-    assert atlas["summary"]["primary_empirical_studies_extracted"] == 1156
+    assert atlas["summary"]["ceg_records_total"] == 1234
+    assert atlas["summary"]["primary_empirical_studies_extracted"] == 1207
     assert atlas["summary"]["trial_registry_protocols_in_ceg"] == 11
     assert atlas["summary"]["regulatory_or_guidance_records_in_ceg"] == 7
     assert atlas["summary"]["computational_models_in_ceg"] == 4
-    assert atlas["summary"]["correspondence_or_secondary_records_in_ceg"] == 1
+    assert atlas["summary"]["correspondence_or_secondary_records_in_ceg"] == 2
     assert atlas["summary"]["superseded_preprint_duplicates_in_ceg"] == 3
     assert atlas["summary"]["ring1_core_records_in_ceg_total"] == 404
     assert atlas["summary"]["ring1_empirical_core_studies_in_ceg"] == 400
-    assert atlas["summary"]["new_expansion_empirical_studies_in_ceg"] == 756
-    assert atlas["summary"]["non_r1_ceg_records_total"] == 778
+    assert atlas["summary"]["new_expansion_empirical_studies_in_ceg"] == 807
+    assert atlas["summary"]["non_r1_ceg_records_total"] == 830
     assert atlas["record_class_distribution"] == {
         "computational_model_or_simulation": 4,
-        "correspondence_or_secondary_summary": 1,
-        "empirical_primary_study": 1156,
+        "correspondence_or_secondary_summary": 2,
+        "empirical_primary_study": 1207,
         "regulatory_or_guidance_document": 7,
         "superseded_preprint_duplicate": 3,
         "trial_registry_protocol": 11,
     }
-    assert atlas["summary"]["experimental_and_control_arms_total"] == 7749
-    assert atlas["summary"]["structured_outcomes_total"] == 14175
-    assert atlas["summary"]["blueprint_links_total"] == 2494
-    assert atlas["summary"]["ring1_scoring_baseline_studies_unchanged"] == 604
+    assert atlas["summary"]["experimental_and_control_arms_total"] == 7914
+    assert atlas["summary"]["structured_outcomes_total"] == 14351
+    assert atlas["summary"]["blueprint_links_total"] == 2570
+    assert atlas["summary"]["ring1_scoring_baseline_studies_unchanged"] == 642
     assert atlas["summary"]["inline_verbatim_quotes_shipped"] == 0
     assert atlas["summary"]["unresolved_outcome_citations"] == 0
 
@@ -565,15 +567,91 @@ def test_context_evidence_graph_integrity_and_replay() -> None:
     if manifest_path.is_file():
         mf = json.loads(manifest_path.read_text(encoding="utf-8"))
         mf_counts = mf["counts"]
-        assert mf_counts["extracted_studies_total"] == 604
-        assert mf_counts["extracted_atomic_effects_total"] == 3173
-        assert mf_counts["ceg_studies_total"] == 1182
-        assert mf_counts["ceg_empirical_primary_studies_total"] == 1156
+        assert mf_counts["extracted_studies_total"] == 642
+        assert mf_counts["extracted_atomic_effects_total"] == 3233
+        assert mf_counts["ceg_studies_total"] == 1234
+        assert mf_counts["ceg_empirical_primary_studies_total"] == 1207
         assert mf_counts["ceg_trial_registry_protocols_total"] == 11
         assert mf_counts["ceg_regulatory_or_guidance_records_total"] == 7
         assert mf_counts["ceg_computational_models_total"] == 4
-        assert mf_counts["ceg_correspondence_secondary_total"] == 1
+        assert mf_counts["ceg_correspondence_secondary_total"] == 2
         assert mf_counts["ceg_superseded_preprint_duplicates_total"] == 3
-        assert mf_counts["ceg_arms_total"] == 7749
-        assert mf_counts["ceg_outcomes_total"] == 14175
-        assert mf_counts["ceg_blueprint_links_total"] == 2494
+        assert mf_counts["ceg_arms_total"] == 7914
+        assert mf_counts["ceg_outcomes_total"] == 14351
+        assert mf_counts["ceg_blueprint_links_total"] == 2570
+
+
+def test_ceg_v1_tier_split_backfill_and_quality_repairs() -> None:
+    import copy as _copy
+    import pytest as _pytest
+
+    ceg_mod = _load_module("scripts/build_context_evidence_graph.py", "openislet_ceg_builder_44")
+    ceg = json.loads((REPO_ROOT / ceg_mod.CEG_REL_PATH).read_text(encoding="utf-8"))
+    edge_map = {e["edge_id"]: e for e in ceg["edges"]}
+
+    # 1. Zero legacy T5_Rodent_or_CellLine or non-standard T1_Human_Clinical_InVivo anywhere
+    assert all(s["fidelity_tier"] in ceg_mod.CANONICAL_8_FIDELITY_TIERS for s in ceg["studies"].values())
+    assert all(o["manuscript_tier"] in ceg_mod.CANONICAL_8_FIDELITY_TIERS for o in ceg["outcomes"].values())
+    assert all(type(s.get("pub_year")) is int for s in ceg["studies"].values())
+
+    # 2. M0452 in-place upgrade (0 duplicate PMID:26670609) & semantic ID preservation
+    assert "PMID:26670609" not in ceg["studies"]
+    assert ceg["studies"]["M0452"]["fidelity_tier"] == "T4B_Human_CellLine_InVitro"
+    assert "M0452:O5" not in ceg["outcomes"]
+    assert edge_map["M0452:L1"]["primary_certification_eligible"] is False
+    assert edge_map["M0452:L2"]["primary_certification_eligible"] is False
+
+    # 3. Critical Part-B & net-new review fixes
+    assert edge_map["PMID:30569273:L1"]["relation"] == "scoping_qualification"
+    assert edge_map["PMID:33632742:L1"]["relation"] == "scoping_qualification"
+    assert set(edge_map["PMID:30967424:L1"]["cited_outcome_ids"]) == {"O1", "O2", "O3", "O4"}
+    assert set(edge_map["PMID:37861217:L1"]["cited_outcome_ids"]) == {"O1", "O2"}
+    assert ceg["studies"]["PMID:37127662"]["fidelity_tier"] == "T3_Humanized_Mouse"
+    assert ceg["outcomes"]["PMID:37127662:O1"]["outcome_context_override"]["outcome_effective_assay_tier"] == "T4B_Human_CellLine_InVitro"
+    assert ceg["outcomes"]["PMID:41840058:O5"]["evidence_provenance"] == "computational_model_or_simulation"
+    assert edge_map["PMID:42660457:L1"]["primary_certification_eligible"] is False
+    assert edge_map["PMID:42660457:L2"]["primary_certification_eligible"] is False
+    assert edge_map["PMID:42660457:L3"]["primary_certification_eligible"] is False
+    assert "O5" not in edge_map["PMID:38401844:L1"]["cited_outcome_ids"]
+    assert "minifh" not in edge_map["PMID:38401844:L1"]["claim_summary"].lower()
+    assert ceg["outcomes"]["PMID:40769155:O3"]["outcome_context_override"]["outcome_effective_assay_tier"] == "T5_Rodent_or_Xenogeneic_Only"
+
+    # 3B. Post-review CEG v1 quality-sweep regression invariants
+    # Restored PMID:42749803:O2 with exact Fig. 5g caption pin
+    assert "PMID:42749803:O2" in ceg["outcomes"]
+    assert set(edge_map["PMID:42749803:L1"]["cited_outcome_ids"]) == {"O1", "O2"}
+    # Mixed-species net-new studies cleanly separated
+    assert "O6" not in edge_map["PMID:42547502:L1"]["cited_outcome_ids"]
+    assert "O7" not in edge_map["PMID:42547502:L2"]["cited_outcome_ids"]
+    assert edge_map["PMID:38879678:L2"]["primary_certification_eligible"] is False
+    assert edge_map["PMID:38879678:L3"]["primary_certification_eligible"] is False
+    # Bulk-T5X source adjudication + T5U cleanup + computational T6 routing
+    assert ceg["studies"]["M0039"]["fidelity_tier"] == "T3_Humanized_Mouse"
+    assert ceg["studies"]["M0612"]["fidelity_tier"] == "T4B_Human_CellLine_InVitro"
+    assert ceg["outcomes"]["M0612:O1"]["outcome_context_override"]["outcome_effective_assay_tier"] == "T5_Rodent_or_Xenogeneic_Only"
+    assert ceg["studies"]["M2721"]["fidelity_tier"] == "T2_NHP"
+    assert {q for q, s in ceg["studies"].items() if s["fidelity_tier"] == "T5U_Unresolved_Species_or_Model"} == {"M0147", "M0148"}
+    assert ceg["studies"]["M0086"]["fidelity_tier"] == "T4B_Human_CellLine_InVitro"
+    assert ceg["studies"]["M1736"]["fidelity_tier"] == "T4B_Human_CellLine_InVitro"
+    assert ceg["studies"]["M0114"]["fidelity_tier"] == "T5_Rodent_or_Xenogeneic_Only"
+    assert ceg["outcomes"]["M1964:O1"]["evidence_provenance"] == "computational_model_or_simulation"
+    assert ceg["outcomes"]["M1964:O1"]["outcome_context_override"]["outcome_effective_assay_tier"] == "T6_Biophysical_Model_or_Regulatory"
+    assert ceg["outcomes"]["M1964:O17"]["outcome_context_override"]["outcome_effective_assay_tier"] == "T4_Human_Islet_or_SC_Islet_InVitro"
+    for comp_ok in ("M0651:O11", "M1716:O5", "R1_0212:O9", "R1_0311:O1"):
+        assert ceg["outcomes"][comp_ok]["outcome_context_override"]["outcome_effective_assay_tier"] == "T6_Biophysical_Model_or_Regulatory"
+    # Preserved requires_figure_digitization on net-new outcomes & canonical Crossref title
+    assert sum(1 for o in ceg["outcomes"].values() if o.get("requires_figure_digitization") is True) >= 4989
+    assert ceg["studies"]["DOI:10.1016/j.celbio.2026.100455"]["title"] == (
+        "Multi-compartment bioartificial organs engineered via iterative sacrificial 3D printing and vascular integration"
+    )
+
+    # 4. Negative controls: legacy T5_Rodent_or_CellLine or null pub_year MUST fail verify_ceg_payload
+    bad_tier = _copy.deepcopy(ceg)
+    bad_tier["studies"]["M0002"]["fidelity_tier"] = "T5_Rodent_or_CellLine"
+    with _pytest.raises(ValueError, match="non-canonical fidelity_tier"):
+        ceg_mod.verify_ceg_payload(bad_tier, repo_root=REPO_ROOT)
+
+    bad_year = _copy.deepcopy(ceg)
+    bad_year["studies"]["M0002"]["pub_year"] = None
+    with _pytest.raises(ValueError, match="pub_year"):
+        ceg_mod.verify_ceg_payload(bad_year, repo_root=REPO_ROOT)

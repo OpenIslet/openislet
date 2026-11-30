@@ -1,0 +1,586 @@
+{
+  "schema_version": "iip0041_abx_cd64t_il1rn_side_contract_v0.8.0",
+  "contribution_id": "IIP-0041",
+  "decision_id": "DEC-120",
+  "candidate_id": "CAND-031",
+  "investigation_id": "EXP-028",
+  "remediation_round": "R13",
+  "generated_date": "2026-11-28",
+  "zero_lims_touch_implementation_compliance": {
+    "implementation_architecture": "ZERO_LIMS_TOUCH_ADDITIVE_SIDE_CONTRACT",
+    "frozen_lims_files_modified": [],
+    "stage0_execution_playbook_sec4120_canonical_body_modified": false,
+    "stage0_execution_playbook_footer_refreshed_deterministically": true,
+    "playbook_sec4120_invariant": true,
+    "playbook_sec4120_canonical_body_sha256": "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8",
+    "playbook_rendered_layer_scope_footer_sha256": "2377b9ca900090493d537884ecc0906eb3e17562eb8bb686cee7480b00846117",
+    "playbook_footer_refresh_note": "Playbook §4.1.20 canonical body (e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8) is 0-byte preserved; only the rendered Layer-2 scope footer deterministically refreshed (da7f53e8... -> 2377b9ca900090493d537884ecc0906eb3e17562eb8bb686cee7480b00846117).",
+    "companion_protocol_doc": "docs/GATE-28-ABX-CD64T-IL1RN-AND-H1-PROTOCOL.md",
+    "modeb_construct_fasta": "data/constructs/islet1_abx_cd64t_il1rn_modeb_v0.8.0.fasta",
+    "modeb_construct_fasta_sha256": "77280c9a1bf8050b02e7aea0dba69ff40f4f71892e0bca23bc8b77c47601725e",
+    "standalone_verifier": "scripts/verify_iip0041_clinical_h1_cd64t_siglec.py",
+    "decision_tree_append_only_key": "clinical_h1_abx_cd64t_il1rn_siglec_iip_0041",
+    "graveyard_rule_allocated": {
+      "guardrail_id": "OFFGRID_GUARD_019_ECTOPIC_ST6GAL1_SIALYLTRANSFERASE_NONSPECIFIC_GLYCAN_REMODELING",
+      "graveyard_card_id": "GY-029",
+      "severity_level": "BLOCK"
+    }
+  },
+  "live_headline_odds_policy": {
+    "live_h1_held": 0.88,
+    "live_headline_odds_delta_pp": 0.0,
+    "core_3arm_locked_pct": 50.7782,
+    "five_arm_w_u3_locked_pct": 60.6439,
+    "autologous_d1b_p1_held": 0.62,
+    "blueprint_h1_estimand_separation": {
+      "blueprint_h1_primary_estimand": "ISLET-1-BLUEPRINT.md:37 establishes the released-product post-release scope and 88% illustrative class-level Hurdle-1 judgment; Gate 28-A (IIP-0041 / DEC-120) operationalizes this clinical post-release estimand for promotion adjudication as H1_Blueprint = P(durable >= 6-month adjudicated C2b glycemic target restoration under de novo chronic glucocorticoid-free systemic IS | released full-dose GMP allogeneic SC-islet lot infused intraportally into an enrolled T1D recipient). Held live at 0.88 (+0.00 pp); Reichman-anchored Beta(8.8, 1.2) applies solely to non-overlapping post-release clinical cohorts on this same estimand.",
+      "release_only_cmc_yield_metric": "P_release_CMC = N_released_lots / N_attempted_lots = P(GMP lot passes pre-infusion release specifications | GMP lot initiated). Reported cleanly as a separate standalone operational CMC yield metric.",
+      "p_infuse_given_released_unit": "infused_primary_course_equivalents_per_released_lot",
+      "separate_cmc_readiness_metric": "Projected readiness: H1_CMC_ATTEMPTED_LOT_READINESS = P_release_CMC * P_infuse_given_released * H1_Blueprint, where P_infuse_given_released = infused_primary_course_equivalents / released_lots_n carries explicit unit infused primary-course equivalents per released lot (course-equivalent weighted rate, distinct from raw physical-lot utilization — e.g., under a 2-lot pooled course both physical lots are infused [100% physical-lot utilization] while course-equivalent p_infuse_given_released = 1.0 / 2 = 0.50; worked single-lot example: 0.80 * 0.50 * 0.88 = 0.352 [35.2%, NOT 70.4%], while release-only P_release_CMC = 80.0% is reported separately); authoritative measured audited readiness: measured_weighted_cmc_readiness = lot_weighted_primary_successes / attempted_lots_n; empirical_product_readiness (= P_release_CMC * P_infuse_given_released * empirical_h1_post_release) is strictly labeled DIAGNOSTIC_UNWEIGHTED_RECIPIENT_RATE_PRODUCT_ONLY because it multiplies lot-level release/infusion rates by an unweighted recipient-rate estimate and can diverge from authoritative measured_weighted_cmc_readiness under unequal split-lot weights. Projected and authoritative measured readiness are reported separately with matching primary-course conditioning and outcome weights across every lot topology, tracked strictly in the separate CMC Readiness Ledger and never overloaded onto Blueprint H1 or Reichman's conditional clinical prior.",
+      "authoritative_attempted_lot_metric": "measured_weighted_cmc_readiness",
+      "empirical_product_readiness_scope": "DIAGNOSTIC_UNWEIGHTED_RECIPIENT_RATE_PRODUCT_ONLY",
+      "cmc_lot_level_accounting_and_weights": {
+        "single_recipient_lot": "Counts as 1 attempted lot, 1 released lot if released, and 1.0 infused primary-course lot-equivalent if infused (0.0 if released-but-uninfused); requires explicit recipient_outcomes mapping recipient_id -> binary outcome.",
+        "released_but_uninfused_lot": "Counts as 1 attempted lot, 1 released lot, 1 uninfused released lot, and primary-course infusion weight = 0.0 (lowers course-equivalent P_infuse_given_released [infused primary-course equivalents per released lot] and H1_CMC_ATTEMPTED_LOT_READINESS; excluded from clinical H1 denominator; not required to appear in VERIFIED_LOT_TO_BANK_MANIFEST, but any declared lot_id -> mcb_id, lot_id -> wcb_id, or wcb_id -> mcb_id ancestry MUST NOT contradict VERIFIED_LOT_TO_BANK_MANIFEST or the unified WCB-to-MCB parentage tree).",
+        "failed_release_lot": "Counts as 1 attempted lot, 0 released lots, 1 failed-release lot, and primary-course infusion weight = 0.0 (not required to appear in VERIFIED_LOT_TO_BANK_MANIFEST, but any declared lot_id -> mcb_id, lot_id -> wcb_id, or wcb_id -> mcb_id ancestry MUST NOT contradict VERIFIED_LOT_TO_BANK_MANIFEST or the unified WCB-to-MCB parentage tree).",
+        "split_lot": "Lot-level release event carries weight 1 in P_release_CMC; conditional infusion weight in course-equivalent P_infuse_given_released (infused primary-course equivalents per released lot) is recipient-dose-weighted w_infuse = infused_doses_n / planned_doses_n in [0, 1] (unused split aliquots count as 0 and stay exclusively in the CMC Readiness Ledger); requires explicit recipient-keyed recipient_outcomes (or recipient_records) with ZERO positional array-order inference; clinical outcome weight in measured CMC ledger is non_rescued_responder_doses_n / planned_doses_n, while each full-dose split-lot recipient receiving a complete prespecified single-lot dose is eligible in clinical H1 1:1 with cluster ancestry bound uniquely to that single lot_id/mcb_id (and optional verified wcb_id).",
+        "multi_lot_course": "Every initiated lot enters lot-level CMC denominators; a prespecified pooled multi-lot course MUST reconcile complete membership against validated pooled_course_lot_ids/course_lot_ids sets (order-independent set comparison after unique non-empty literal validation) with ONE agreed primary_lot_id across all constituent rows (inconsistent or incomplete pooled courses fail closed), binds course ownership to typed identity ('POOLED_COURSE', course_id) strictly disjoint from ('SINGLE_OR_SPLIT_LOT', lot_id) rejecting any recipient in multiple initial courses before writing outcomes, and assigns matching course-equivalent weight 1 / len(course_lot_ids) per constituent lot to BOTH infused_primary_course_equivalents (w_infuse) AND lot_weighted_primary_successes (w_success) — e.g., under a 2-lot pooled course both physical lots are infused (100% physical-lot utilization) while course-equivalent p_infuse_given_released = 1.0 / 2 = 0.50 infused primary-course equivalents per released lot. Pooled multi-lot courses spanning >= 2 lots for one recipient are tracked in the CMC Readiness Ledger and EXCLUDED from primary single-lot nested-cluster Gate 28-A promotion unless a prespecified multi-membership cluster model is registered. An unplanned rescue repeat-lot infusion MUST reference an existing infused initial primary lot and recipient (rejecting orphan rescue-only rows fail-closed), MUST declare explicit canonical clinical rescue_lot_id (or non-empty unique rescue_lot_ids) on every clinically declared rescue event (ANY presence of an undocumented *rescue*lot* alias key such as rescue_repeat_lot_id / rescue_repeat_lot_ids — even with value null/None/empty or on intercurrent_event='NONE' — and omitting an explicit canonical clinical rescue lot ID fail closed with UNRECOGNIZED_CLINICAL_RESCUE_LOT_ALIAS / CLINICAL_RESCUE_MISSING_EXPLICIT_LOT_ID and parallel_cmc_ledger_verified=false), MUST run bidirectional raw clinical-vs-CMC rescue identity, cardinality, and bank-lineage reconciliation unconditionally BEFORE ordinary CMC validation can short-circuit it (so unrelated CMC shape errors such as invalid split-lot planned_doses_n can never mask rescue-identity mismatches or bypass full ancestry nullification; 0 clinical rescues requires 0 CMC infused rescue lots; >= 1 clinical rescues requires explicit canonical clinical rescue_lot_id / rescue_lot_ids matching sorted CMC infused rescue lot IDs identically; duplicate clinical recipient rows extract rescue claims across every raw row in Pass 0 and deterministically fail closed with parallel_cmc_ledger_verified=false and DUPLICATE_CLINICAL_RECIPIENT_INVALIDATES_CMC_RECONCILIATION; ANY clinical-vs-CMC rescue identity, cardinality, omission, unindexed-rescue, or contradictory duplicate rescue conflict [CLINICAL_CMC_RESCUE_IDENTITY_CONFLICT / CLINICAL_RESCUE_LOT_ID_MISMATCH_IN_CMC_LEDGER / CLINICAL_RESCUE_OMITTED_FROM_CMC_LEDGER / CMC_EXTRA_RESCUE_LOT_OMITTED_FROM_CLINICAL_COHORT / RESCUE_LOT_CARDINALITY_MISMATCH / CONFLICTING_DUPLICATE_RECIPIENT_RESCUE / CONFLICTING_DUPLICATE_RECIPIENT_RESCUE_ANCESTRY] routes unconditionally through the full fail-closed ancestry nullification path returning parallel_cmc_ledger_verified=false, lot_bank_hierarchy_valid=false, lot_to_mcb_manifest_verified=false, lot_to_wcb_manifest_verified=false, icc_sensitivity_report_attached=false, and null deff/n_eff/k_eff identically across all row permutations and Python modes), MUST have independent verified ancestry in VERIFIED_LOT_TO_BANK_MANIFEST matching the raw CMC row's mcb_id AND explicit wcb_id whenever declared in VERIFIED_LOT_TO_BANK_MANIFEST with zero contradiction on lot_id -> mcb_id, lot_id -> wcb_id, or wcb_id -> mcb_id (failing closed with CMC_INFUSED_LOT_MISSING_FROM_VERIFIED_MANIFEST, CMC_INFUSED_LOT_MISSING_DECLARED_WCB_ID, or CMC_ROW_ANCESTRY_CONFLICTS_WITH_VERIFIED_MANIFEST), contributes w_infuse = 0 and w_success = 0 toward primary courses (reducing course-equivalent p_infuse_given_released even though physical rescue lots are infused), and forces the initial primary outcome to 0 in both clinical H1 and primary-lot CMC readiness while logging rescue lots in attempted_lots_n and rescue_lots_n."
+      },
+      "is_free_spillover_credit": 0.0
+    },
+    "non_overlapping_gate_28a_flip_criteria": {
+      "blueprint_h1_primary_estimand": "Gate 28-A (IIP-0041 / DEC-120) operationalization of the ISLET-1-BLUEPRINT.md:37 post-release clinical scope: P(durable >= 6-month adjudicated C2b glycemic target restoration under de novo chronic glucocorticoid-free systemic IS | released full-dose GMP allogeneic SC-islet lot infused intraportally into an enrolled T1D recipient)",
+      "release_only_cmc_yield_metric": "P_release_CMC = N_released_lots / N_attempted_lots",
+      "p_infuse_given_released_unit": "infused_primary_course_equivalents_per_released_lot",
+      "separate_cmc_readiness_metric": "Projected: H1_CMC_ATTEMPTED_LOT_READINESS = P_release_CMC * P_infuse_given_released * H1_Blueprint (where P_infuse_given_released = infused_primary_course_equivalents / released_lots_n is a course-equivalent weighted rate per released lot, distinct from raw physical-lot utilization — e.g., under a 2-lot pool both physical lots are infused while course-equivalent p_infuse_given_released = 0.50); Authoritative measured audited readiness: measured_weighted_cmc_readiness = lot_weighted_primary_successes / attempted_lots_n (empirical_product_readiness is strictly DIAGNOSTIC_UNWEIGHTED_RECIPIENT_RATE_PRODUCT_ONLY; logged strictly in the separate CMC Readiness Ledger with matching conditioning and outcome weights; failed, unreleased, released-but-uninfused lots, unused split-lot aliquots, and pooled multi-lot courses are excluded from the primary single-lot clinical H1 binomial denominator)",
+      "promotion_cohort_restriction": "SINGLE_PRESPECIFIED_COMPATIBLE_INFUSED_RECIPIENT_COHORT_ONLY",
+      "single_compatibility_target": {
+        "product_class": "ALLOGENEIC_GMP_SC_ISLET",
+        "transplant_site": "INTRAPORTAL_HEPATIC",
+        "disease_population": "TYPE_1_DIABETES",
+        "immunosuppression_protocol_class": "DE_NOVO_CHRONIC_GLUCOCORTICOID_FREE_SYSTEMIC_IS",
+        "dose_regimen": "FULL_DOSE_SINGLE_INFUSION",
+        "durability_months_min": 6
+      },
+      "observation_unit": "1:1 unique enrolled infused full-dose single-lot T1D recipient (each unique recipient enters the clinical binomial likelihood at most once; full-dose split-lot recipients receiving a complete prespecified single-lot dose are eligible with cluster ancestry bound uniquely to that single lot_id/mcb_id while unused aliquots stay in CMC; pooled multi-lot courses spanning >= 2 lots for one recipient are tracked in CMC and excluded from primary single-lot nested-cluster Gate 28-A promotion unless a prespecified multi-membership cluster model is registered)",
+      "unified_intercurrent_event_adjudication_table": {
+        "NONE": "PRIMARY_RESPONDER_1_IF_ALL_C2B_CRITERIA_MET_ELSE_0",
+        "RESCUE_REPEAT_INFUSION": 0,
+        "PROHIBITED_PERI_INFUSION_GLUCOCORTICOIDS": 0,
+        "MISSING_PRIMARY_ENDPOINT_OR_LTFU": 0,
+        "PRE_LANDMARK_DEATH": 0,
+        "PRIMARY_GRAFT_NON_FUNCTION": 0
+      },
+      "repeat_infusion_and_intercurrent_event_rule": "Unified deterministic primary adjudication for the primary glucocorticoid-free H1 estimand: rescue repeat full-dose infusion = primary non-responder (0); protocol-prohibited peri-infusion systemic glucocorticoids = primary non-responder (0) (any steroid-exposed treatment-policy analysis is segregated strictly as a non-promoting secondary sensitivity); lost-to-follow-up, missing primary CGM/HbA1c/C-peptide measurements (MISSING_PRIMARY_ENDPOINT_OR_LTFU), primary graft non-function (PRIMARY_GRAFT_NON_FUNCTION), or pre-landmark death (PRE_LANDMARK_DEATH) = primary non-responder (0). All deterministic ITT non-response events adjudicate to clinical outcome 0 BEFORE endpoint or follow-up validation even when met_c2b_criteria and followup_months are naturally omitted/null, and CMC reconciliation strictly requires a present reconciled clinical adjudication matching CMC primary_outcome for EVERY primary CMC recipient (failing closed with CMC_OUTCOME_MISMATCH or CMC_OUTCOME_UNRECONCILED_MISSING_CLINICAL_ADJUDICATION and parallel_cmc_ledger_verified=false whenever any CMC primary recipient disagrees or lacks clinical adjudication).",
+      "bank_and_lot_cluster_promotion_rule": {
+        "distinct_gmp_lots_min": 3,
+        "distinct_mcb_min": 2,
+        "max_single_lot_recipient_share": 0.4,
+        "prespecified_intra_lot_icc_rho_lot_min": 0.05,
+        "prespecified_intra_bank_icc_rho_bank_min": 0.02,
+        "icc_variance_component_convention": "SEPARATE_ADDITIVE_VARIANCE_COMPONENTS_RHO_LOT_PLUS_RHO_BANK_LE_1",
+        "icc_sum_max": 1.0,
+        "icc_sensitivity_reporting_required_before_reanchor": true,
+        "icc_sensitivity_prespecified_scenarios": [
+          {"scenario": "primary_floor", "rho_lot": 0.05, "rho_mcb": 0.02},
+          {"scenario": "moderate_sensitivity", "rho_lot": 0.1, "rho_mcb": 0.05},
+          {"scenario": "high_clustering_sensitivity", "rho_lot": 0.15, "rho_mcb": 0.1}
+        ],
+        "icc_sensitivity_review_status_enum": [
+          "ROBUST_ACROSS_ALL_THREE_PRESPECIFIED_ICC_SCENARIOS",
+          "BOUNDARY_SENSITIVE_DISCLOSED_CLEARS_PRIMARY_AND_MODERATE",
+          "HOLD_FAILS_MODERATE_ICC_SENSITIVITY",
+          "HOLD_FAILS_PRIMARY_ICC_FLOOR"
+        ],
+        "icc_sensitivity_decision_rule": "Every valid-hierarchy Gate 28-A evaluation attaches icc_sensitivity_report_attached=true and icc_sensitivity_report evaluating the same cohort across all 3 prespecified scenarios: primary_floor (rho_lot=0.05, rho_mcb=0.02), moderate_sensitivity (rho_lot=0.10, rho_mcb=0.05), and high_clustering_sensitivity (rho_lot=0.15, rho_mcb=0.10), each reporting rho_lot, rho_mcb, deff_cluster, n_eff, posterior_mean, posterior_p_ge_090, and meets_reanchor_bar (Uniform Beta(1,1) P(H1>=0.90)>=0.90 AND anchored Beta(8.8,1.2) P(H1>=0.90)>=0.85), plus boundary_sensitive_under_high_icc and 4-state icc_sensitivity_review_status: ROBUST_ACROSS_ALL_THREE_PRESPECIFIED_ICC_SCENARIOS (all 3 clear -> promote), BOUNDARY_SENSITIVE_DISCLOSED_CLEARS_PRIMARY_AND_MODERATE (primary & moderate clear, high holds -> promote ONLY with attached sensitivity report disclosing boundary_sensitive_under_high_icc=true and high-ICC hold), HOLD_FAILS_MODERATE_ICC_SENSITIVITY (moderate (0.10, 0.05) fails -> HARD HOLD, never PROMOTE_H1_88_TO_90), HOLD_FAILS_PRIMARY_ICC_FLOOR (primary floor (0.05, 0.02) fails -> HARD HOLD). Invalid or early-rejected cohorts return icc_sensitivity_report_attached=false and explicit false for all four ancestry/ledger verification flags.",
+        "icc_convention_and_sensitivity_note": "Under the nested random-effects variance-component model Y_{c,g,i} = mu + u_c + v_{c,g} + e_{c,g,i}, rho_bank = sigma_bank^2 / sigma_tot^2 is the separate MCB-level variance share (correlation between recipients from different lots of the same MCB) and rho_lot = sigma_lot^2 / sigma_tot^2 is the separate lot-within-MCB variance share (so total same-lot correlation is rho_lot + rho_bank and residual individual variance share is 1 - rho_lot - rho_bank >= 0). Valid inputs strictly require 0 <= rho_lot, 0 <= rho_bank, and rho_lot + rho_bank <= 1.0 (in addition to conservative floors rho_lot >= 0.05, rho_bank >= 0.02), failing closed with INVALID_ICC_SUM_EXCEEDS_ONE / INVALID_ICC_DOMAIN, icc_sensitivity_report_attached=false, and null DEFF/n_eff/k_eff if violated. Every valid-hierarchy evaluation computes and attaches the 3-scenario same-cohort icc_sensitivity_report (primary_floor (0.05, 0.02), moderate_sensitivity (0.10, 0.05), high_clustering_sensitivity (0.15, 0.10)) and enforces the 4-state icc_sensitivity_review_status decision rule (e.g., on a balanced 60-recipient / 15-lot / 3-MCB cohort: primary_floor DEFF=1.53, n_eff=39.215686 [PASS]; moderate_sensitivity DEFF=2.25, n_eff=26.666667 [PASS]; high_clustering_sensitivity DEFF=3.35, n_eff=17.910448 < 20.854345 [HOLD] -> BOUNDARY_SENSITIVE_DISCLOSED_CLEARS_PRIMARY_AND_MODERATE with boundary_sensitive_under_high_icc=true; whereas any cohort failing moderate_sensitivity (0.10, 0.05) receives HARD HOLD HOLD_FAILS_MODERATE_ICC_SENSITIVITY).",
+        "typed_raw_cmc_ancestry_error_propagation_enforced": true,
+        "strict_duplicate_key_json_intake_nullifies_ancestry_outputs": true,
+        "pass0_unconditional_clinical_ancestry_reconciliation_enforced": true,
+        "exact_bidirectional_rescue_identity_and_cardinality_enforced": true,
+        "deterministic_nonresponse_reconciled_against_cmc": true,
+        "duplicate_clinical_rescue_order_independent_and_explicit_lot_id_required": true,
+        "three_scenario_icc_sensitivity_report_enforced": true,
+        "early_rejection_explicit_false_flags_enforced": true,
+        "decision_control_flags_bound_in_canonical_digest": true,
+        "recipient_wcb_alias_canonicalized_before_hashing": true,
+        "contradictory_duplicate_rescue_nullifies_ancestry_and_cluster_outputs": true,
+        "explicit_rescue_fields_strictly_narrowed_to_rescue_lot_id_and_rescue_lot_ids": true,
+        "rescue_cardinality_schema_rule": "0 clinical rescues requires 0 infused CMC rescue lots; every clinically declared rescue repeat infusion (>= 1 rescue) MUST supply explicit canonical clinical rescue_lot_id (or unique non-empty list rescue_lot_ids) matching sorted CMC infused rescue lot IDs identically — ANY presence of an undocumented *rescue*lot* alias key (e.g., rescue_repeat_lot_id / rescue_repeat_lot_ids, even when value is null/None/empty or intercurrent_event='NONE') and omitting explicit canonical clinical rescue lot IDs fail closed with UNRECOGNIZED_CLINICAL_RESCUE_LOT_ALIAS / CLINICAL_RESCUE_MISSING_EXPLICIT_LOT_ID and parallel_cmc_ledger_verified=false; bidirectional raw clinical-vs-CMC rescue identity, cardinality, and bank-lineage reconciliation runs unconditionally BEFORE evaluate_cmc_attempted_lot_readiness so unrelated CMC shape errors can never mask rescue-identity mismatches or bypass ancestry nullification, and ANY single-row or duplicate-row clinical-vs-CMC rescue identity/cardinality/omission/lineage contradiction (CLINICAL_CMC_RESCUE_IDENTITY_CONFLICT / CLINICAL_RESCUE_LOT_ID_MISMATCH_IN_CMC_LEDGER / CLINICAL_RESCUE_OMITTED_FROM_CMC_LEDGER / CMC_EXTRA_RESCUE_LOT_OMITTED_FROM_CLINICAL_COHORT / CONFLICTING_DUPLICATE_RECIPIENT_RESCUE / CONFLICTING_DUPLICATE_RECIPIENT_RESCUE_ANCESTRY) routes unconditionally through the full fail-closed ancestry nullification path (lot_bank_hierarchy_valid=false, lot_to_mcb_manifest_verified=false, lot_to_wcb_manifest_verified=false, parallel_cmc_ledger_verified=false, icc_sensitivity_report_attached=false, and null deff/n_eff/k_eff) identically across all row permutations.",
+        "ancestry_alias_semantic_canonicalization_note": "Semantic canonicalization of ancestry aliases BEFORE hashing: replacing recipient wcb_id with equivalent working_cell_bank_id (or adding a matching working_cell_bank_id alongside wcb_id) canonicalizes to wcb_id before digest computation, and adding a matching top-level lot_to_wcb_manifest alongside identical nested WCB declarations inside lot_to_mcb_manifest preserves the canonical WCB map — leaving cohort_canonical_sha256 invariant so unchanged stored attestations verify cleanly — whereas any conflicting working_cell_bank_id vs wcb_id, invalid non-string/whitespace value, semantic ancestry mutation, widening, control-flag mutation/omission, or post-attestation addition of lot_to_bank_manifest or unrecognized manifest alias keys is preserved in the digest, alters cohort_canonical_sha256, and fails closed.",
+        "infused_cmc_explicit_wcb_attestation_required_when_manifest_declares_wcb": true,
+        "verified_lot_to_mcb_manifest_required": true,
+        "verified_lot_to_wcb_manifest_required_when_wcb_declared": true,
+        "absent_external_store_nullifies_hierarchy_and_cluster_outputs": true,
+        "missing_or_invalid_manifest_nullifies_cluster_outputs": true,
+        "unverified_ancestry_fallback_prohibited": true,
+        "conflicting_lot_bank_labels_rejected_before_deff": true,
+        "contradictory_wcb_manifest_aliases_rejected_before_merge": true,
+        "unique_wcb_to_mcb_parentage_required": true,
+        "alternate_manifest_aliases_canonicalized_in_digest_and_unified_validator": true,
+        "unrecognized_or_widening_bank_manifest_aliases_rejected": true,
+        "bidirectional_rescue_cmc_reconciliation_required": true,
+        "raw_cmc_ancestry_reconciled_across_all_dispositions": true,
+        "infused_primary_and_rescue_lots_require_verified_manifest_ancestry": true,
+        "non_infused_cmc_rows_zero_contradiction_with_verified_manifest": true,
+        "raw_cmc_ancestry_requirements_by_disposition": {
+          "infused_primary_and_split_lots": "REQUIRED_IN_VERIFIED_LOT_TO_BANK_MANIFEST_WITH_EXACT_MCB_AND_EXPLICIT_MATCHING_WCB_WHENEVER_DECLARED_IN_MANIFEST",
+          "infused_rescue_repeat_lots": "REQUIRED_IN_VERIFIED_LOT_TO_BANK_MANIFEST_WITH_EXACT_MCB_AND_EXPLICIT_MATCHING_WCB_WHENEVER_DECLARED_IN_MANIFEST",
+          "non_infused_released_uninfused_and_failed_release_lots": "OPTIONAL_IN_VERIFIED_MANIFEST_BUT_ZERO_CONTRADICTION_ALLOWED_ON_LOT_MCB_LOT_WCB_OR_UNIFIED_WCB_TO_MCB_PARENTAGE_TREE"
+        },
+        "trusted_clinical_store_required": true,
+        "self_attested_inline_clinical_records_accepted": false,
+        "trusted_clinical_store_required_records": [
+          "PRESPECIFICATION_ATTESTATION",
+          "SOURCE_VERIFICATION_ATTESTATION",
+          "VERIFIED_LOT_TO_BANK_MANIFEST",
+          "PARALLEL_CMC_READINESS_LEDGER"
+        ],
+        "trusted_clinical_store_deployment_prerequisite": "Runtime Gate 28-A clinical provenance verification depends operationally on independent QA/clinical governance custody, verified external store provenance, write-restricted access policy, and separation of duties over trusted_clinical_store; the repository snapshot supplies verification logic with synthetic test fixtures rather than a live clinical governance deployment.",
+        "canonical_cohort_digest_bound_fields": [
+          "cohort_id",
+          "product_class",
+          "transplant_site",
+          "disease_population",
+          "immunosuppression_protocol_class",
+          "dose_regimen",
+          "includes_reichman",
+          "primary_peer_reviewed_full_text_verified",
+          "parallel_cmc_readiness_ledger_disclosed",
+          "rho_lot",
+          "rho_bank",
+          "lot_to_mcb_manifest",
+          "lot_to_wcb_manifest",
+          "lot_to_bank_manifest",
+          "extra_manifest_aliases",
+          "parallel_cmc_readiness_ledger_sha256",
+          "recipients"
+        ],
+        "cohort_bound_attestations_required": [
+          "PRESPECIFICATION_ATTESTATION",
+          "SOURCE_VERIFICATION_ATTESTATION"
+        ],
+        "design_effect_formula": "DEFF = 1 + rho_lot * ((sum(m_g^2) / n) - 1) + rho_bank * ((sum(b_c^2) / n) - 1); n_eff = n / DEFF; k_eff = n_eff * (k / n), where rho_lot and rho_bank are separate lot-within-MCB and MCB-level variance-component shares satisfying 0 <= rho_lot, 0 <= rho_bank, and rho_lot + rho_bank <= 1.0 (same-lot total correlation = rho_lot + rho_bank)",
+        "posterior_evaluation_rule": "Promotion AND valid bank/lot cluster computation strictly require: (A) Pass-0 unconditional raw clinical ancestry AND rescue extraction over EVERY raw row in recipients BEFORE any follow-up, endpoint, intercurrent-event, or duplicate-recipient skipping (rejecting ANY presence of undocumented *rescue*lot* alias keys such as rescue_repeat_lot_id / rescue_repeat_lot_ids even when null/None/empty or on intercurrent_event='NONE' with UNRECOGNIZED_CLINICAL_RESCUE_LOT_ALIAS; conflicting duplicate clinical recipient rows trigger CONFLICTING_DUPLICATE_RECIPIENT_ANCESTRY / CONFLICTING_DUPLICATE_RECIPIENT_RESCUE and duplicate clinical recipient rows deterministically set parallel_cmc_ledger_verified=false with order-independent sorted diagnostics in any row permutation; all deterministic ITT non-response events adjudicate to clinical outcome 0 BEFORE endpoint/follow-up validation even when met_c2b_criteria or followup_months are omitted/null; recipients with missing/invalid follow-up or outcome fields are STILL cross-reconciled against VERIFIED_LOT_TO_BANK_MANIFEST and raw PARALLEL_CMC_READINESS_LEDGER before ordinary CMC validation can short-circuit it, unconditionally clearing all four verification flags and setting deff/n_eff/k_eff to null and icc_sensitivity_report_attached=false whenever any ancestry conflict, clinical-vs-CMC rescue identity/cardinality/omission/lineage contradiction, contradictory duplicate rescue claim, or early n==0 rejection occurs); (B) resolving VERIFIED_LOT_TO_BANK_MANIFEST from an independent external trusted_clinical_store (NEVER trusting self-attested inline caller dicts or emitting valid hierarchy or non-null deff/n_eff/k_eff when trusted_clinical_store is absent or fails manifest verification: absent store or failed manifest resolution IMMEDIATELY returns lot_bank_hierarchy_valid=false, lot_to_mcb_manifest_verified=false, lot_to_wcb_manifest_verified=false, and null deff/n_eff/k_eff), strict functional lot -> MCB (and verified lot_to_wcb_manifest whenever any recipient or manifest declares WCB) hierarchy with ZERO fallback to unverified recipient rows, unified semantic canonicalization and validation of ALL supported manifest aliases (lot_to_mcb_manifest, lot_to_wcb_manifest, lot_to_bank_manifest) in BOTH cohort payloads and external VERIFIED_LOT_TO_BANK_MANIFEST records (replacing/adding matching recipient working_cell_bank_id <-> wcb_id before hashing and adding matching explicit lot_to_wcb_manifest vs identical nested WCB declarations preserve semantic ancestry identity and canonical digest invariance, whereas overlapping conflicts, invalid non-string/whitespace WCB aliases, semantic mutations, unrecognized extra alias keys, widening/extra alias declarations, and any non-unique wcb_id -> mcb_id parentage across the combined declarations from all aliases and cohort rows are preserved in the digest and fail closed with CONFLICTING_BANK_MANIFEST_ALIASES / CONFLICTING_WCB_MANIFEST_ALIAS / NON_UNIQUE_WCB_PARENTAGE, lot_bank_hierarchy_valid=false, lot_to_wcb_manifest_verified=false, and null deff/n_eff/k_eff); (C) independent external trusted_clinical_store resolution of PRESPECIFICATION_ATTESTATION and SOURCE_VERIFICATION_ATTESTATION bound to cohort_id and the full canonical cohort digest (injectively binding all compatibility fields, includes_reichman, top-level decision-control flags primary_peer_reviewed_full_text_verified and parallel_cmc_readiness_ledger_disclosed with presence/absence tagging and SOURCE_VERIFICATION_ATTESTATION conflict reconciliation, rho_lot, rho_bank, canonicalized lot_to_mcb_manifest and lot_to_wcb_manifest, lot_to_bank_manifest, any extra manifest aliases, parallel_cmc_readiness_ledger_sha256 preserving alias conflicts, and canonical recipients); (D) actual PARALLEL_CMC_READINESS_LEDGER payload bytes decoded strictly (rejecting duplicate JSON keys and non-finite numbers fail-closed with null cluster outputs), matching SHA-256, running unconditional raw CMC ancestry auditing AND bidirectional raw clinical-vs-CMC rescue identity/cardinality/lineage reconciliation BEFORE evaluate_cmc_attempted_lot_readiness so unrelated CMC shape errors (e.g., invalid split-lot planned_doses_n) can NEVER mask rescue-identity mismatches or bypass full ancestry nullification (with typed CMCAncestryValidationError propagation; ANY ancestry contradiction OR ANY single-row or duplicate-row clinical-vs-CMC rescue identity/cardinality/omission/lineage contradiction [CLINICAL_CMC_RESCUE_IDENTITY_CONFLICT / CLINICAL_RESCUE_LOT_ID_MISMATCH_IN_CMC_LEDGER / CLINICAL_RESCUE_OMITTED_FROM_CMC_LEDGER / CMC_EXTRA_RESCUE_LOT_OMITTED_FROM_CLINICAL_COHORT / RESCUE_LOT_CARDINALITY_MISMATCH / CLINICAL_RESCUE_MISSING_EXPLICIT_LOT_ID / CONFLICTING_DUPLICATE_RECIPIENT_RESCUE] IMMEDIATELY returns parallel_cmc_ledger_verified=false, lot_bank_hierarchy_valid=false, lot_to_mcb_manifest_verified=false, lot_to_wcb_manifest_verified=false, icc_sensitivity_report_attached=false, and null deff/n_eff/k_eff identically across all row orders and Python modes), reconciling EVERY primary CMC recipient outcome against a present clinical adjudication (failing closed with CMC_OUTCOME_UNRECONCILED_MISSING_CLINICAL_ADJUDICATION / CMC_OUTCOME_MISMATCH and parallel_cmc_ledger_verified=false if missing or contradictory), AND reconciling raw CMC row ancestry across EVERY disposition (all clinically infused primary, split, and rescue lots MUST have matching independent verified ancestry in VERIFIED_LOT_TO_BANK_MANIFEST AND MUST explicitly attest matching wcb_id whenever VERIFIED_LOT_TO_BANK_MANIFEST declares a wcb_id for that lot; non-infused rows MUST NOT contradict VERIFIED_LOT_TO_BANK_MANIFEST or the unified wcb_id -> mcb_id parentage tree); (E) valid separate variance-component ICC bounds (0 <= rho_lot, 0 <= rho_bank, rho_lot >= 0.05, rho_bank >= 0.02, and rho_lot + rho_bank <= 1.0, failing closed with INVALID_ICC_SUM_EXCEEDS_ONE / INVALID_ICC_DOMAIN, icc_sensitivity_report_attached=false, and null deff/n_eff/k_eff if violated), ALL structural diversity floors (distinct_gmp_lots_n >= 3, distinct_mcb_n >= 2, max_single_lot_share <= 0.40 via exact context-independent Fraction), cluster-adjusted (k_eff, n_eff) clearing BOTH Uniform Beta(1, 1) P(H1 >= 0.90) >= 0.90 AND non-Reichman anchored Beta(8.8, 1.2) P(H1 >= 0.90) >= 0.85, AND attached 3-scenario same-cohort icc_sensitivity_report enforcing the 4-state icc_sensitivity_review_status rule (HARD HOLD on HOLD_FAILS_PRIMARY_ICC_FLOOR or HOLD_FAILS_MODERATE_ICC_SENSITIVITY; promotion permitted only on ROBUST_ACROSS_ALL_THREE_PRESPECIFIED_ICC_SCENARIOS or BOUNDARY_SENSITIVE_DISCLOSED_CLEARS_PRIMARY_AND_MODERATE with attached high-ICC disclosure). A skewed 20+1 split, single-bank 21/21, or moderate-ICC-failing cohort fails closed."
+      },
+      "uniform_beta11_posterior_p_ge_0p90_min": 0.9,
+      "uniform_minimum_unclustered_iid_lower_bound_zero_fail": "21/21 nominal integer lower bound (90.1523%; 20/20 = 89.0581% fails; unclustered DEFF=1.0 i.i.d. lower bound only; exact continuous fractional all-success Uniform transition occurs at n_eff ~= 20.854345, and exchangeability and ICC assumptions dominate near the threshold)",
+      "uniform_continuous_all_success_n_eff_transition": 20.854345,
+      "uniform_minimum_unclustered_iid_lower_bound_one_fail": "36/37 nominal integer lower bound (90.4705%; 35/36 = 89.6369% fails; unclustered DEFF=1.0 i.i.d. lower bound only)",
+      "non_reichman_beta_8p8_1p2_posterior_p_ge_0p90_min": 0.85,
+      "durability_months_min": 6,
+      "distinct_gmp_lots_min": 3,
+      "distinct_mcb_min": 2,
+      "max_single_lot_recipient_share": 0.4,
+      "cohort_transport_rule": "Gate 28-A promotion is restricted strictly to a single prespecified, protocol-compatible infused-recipient cohort matching the single compatibility target (allogeneic GMP SC-islet class, intraportal hepatic site, T1D disease population, de novo chronic glucocorticoid-free systemic IS, full-dose single infusion). Naive fixed-effect pooling across distinct products, sites, diseases, or IS regimens is prohibited, and unparameterized hierarchical transport pooling is NOT authorized. Mixed-cohort intervals and posteriors (including 13/13) are descriptive sensitivities conditional on assumed common-endpoint counts only, with zero spillover onto IS-free H2/H3.",
+      "published_13_of_13_adjudication_status": "DESCRIPTIVE_SENSITIVITY_ONLY_NOT_PRIMARY_VERIFIED_COMMON_C2B",
+      "published_13_of_13_per_study_summary": "Reichman et al. 2025 (NEJM; PMID:40544428): analyzed population comprises 14 dosed participants in Parts A-C with >= 12 months of follow-up (2 half-dose Part A + 12 full-dose Parts B/C; excludes any dosed participants with < 12 months follow-up at data cutoff), with 14/14 C-peptide+ engraftment in that analyzed population; in the 12 full-dose Parts B/C 12-month analysis, 12/12 met the original NEJM glycemic endpoint, 11/12 had Day-365 CGM records in Fig. 3, 10/12 were insulin-independent at Day 365, and 2/12 received protocol-prohibited peri-infusion glucocorticoids (both remained on insulin); 2 deaths occurred among the 14 analyzed participants: 1 fatal cryptococcal meningitis (~19.5 months post-infusion) following surgery complicated by skull-base injury, prolonged protocol-prohibited systemic glucocorticoids, and concurrent chronic immunosuppression (assessed by investigators as unrelated to zimislecel [cell product] BUT related to the chronic immunosuppressive medication regimen), and 1 progression of pre-existing neurocognitive disease (~30 months post-infusion, unrelated to zimislecel or immunosuppression). Wang et al. 2024 (Cell; PMID:39326417): 1 autologous CiPSC recipient in abdominal anterior rectus sheath on continued 3-drug liver-transplant IS plus peri-infusion induction."
+    }
+  },
+  "modeb_core_abx_ciita_exon5_suite": {
+    "execution_supported": false,
+    "delta_K": 0,
+    "contract_separation_rule": "Autologous D1b-Auto-C v2 (L1A/L1B) stays governed exclusively by IIP-0035 (DEC-114 45-cell contract); allogeneic Core A/B/X Mode-B donors stay governed exclusively by IIP-0041 (DEC-120 Gate 28-B). Evidence double-counting across autologous D1b and allogeneic A/B/X is prohibited.",
+    "track2_b_prime_sct_compatibility": "INCOMPATIBLE_AT_LOCUS_2",
+    "gravina_2023_cds_provenance": {
+      "cd64t_cds_bp": 942,
+      "cd64t_cds_sha256": "0390bb1d298aa7dc4eea19909377bf6e3200091f05f28918e94d6dc148beea86",
+      "amino_acid_differences_vs_gravina_2023": 0,
+      "synonymous_nucleotide_differences_vs_gravina_2023": 235,
+      "gravina_2023_cds_comparison_scope": "Embedded-reference comparison against the curated 942-bp Gravina 2023 coding sequence (76300c42..., encoding UniProt P12314[1-313] as described in Gravina et al. 2023 PMC10188358; external GenBank/supplement nucleotide confirmation lies outside the public snapshot).",
+      "uniprot_p12314_span": "1-313 (TM 293-313; 0-aa cytoplasmic tail; Arg314-Tyr374 deleted)",
+      "pdb_4w4o_4x4m_fc_glycan_engineered_contacts_within_4p5A": 0,
+      "pdb_4w4o_4x4m_contact_scope": "COGNATE_DEPOSITED_BIOLOGICAL_ASSEMBLIES_ONLY",
+      "pdb_mmcif_chain_id_namespace": "label_asym_id_preferred_with_auth_asym_id_fallback",
+      "pdb_4w4o_biological_assembly_ids": ["1"],
+      "pdb_4x4m_biological_assembly_ids": ["1", "2"],
+      "pdb_4x4m_asm2_label_chains_L_M_glycan_heavy_atoms": 24,
+      "pdb_4x4m_asm2_min_engineered_mutation_dist_to_partner_protein_A": 7.709,
+      "pdb_4x4m_asm2_min_engineered_mutation_dist_to_partner_glycan_A": 21.821,
+      "pdb_4x4m_asymmetric_unit_non_cognate_note": "In the 4X4M asymmetric unit crystal lattice, engineered N163S (F:SER163 OG, Biological Assembly 2) lies 4.225 A (4.2252 A) from A:GLN438 O on non-cognate Fc chain A of Biological Assembly 1; both deposited cognate biological assemblies (4W4O Assembly 1; 4X4M Assemblies 1 and 2, parsed via wwPDB canonical label_asym_id so Assembly 2 glycan label chains L [14 heavy atoms] and M [10 heavy atoms, 24 heavy atoms sharing auth_asym_id='D'] are included in the partner glycan inventory) have 0 resolved engineered positions within 4.5 A of cognate Fc protein (>=8.420 A asm1 / >=7.709 A asm2) or Fc-linked glycans (>=21.047 A asm1 / >=21.821 A asm2)."
+    },
+    "promotion_eligible_lead_donor": "ABX_L2_v2_CD64T_IL1RN",
+    "included_non_promotable_single_cargo_controls": [
+      "ABX_L2_v2_CTRL_CD64T_ONLY",
+      "ABX_L2_v2_CTRL_IL1RN_ONLY"
+    ],
+    "wave5_scope_eligibility_distinction": "Within the 3-donor active Wave-5 Go Scope, ONLY ABX_L2_v2_CD64T_IL1RN is a promotion-eligible therapeutic lead candidate (promotion_eligible=true); ABX_L2_v2_CTRL_CD64T_ONLY and ABX_L2_v2_CTRL_IL1RN_ONLY are included strictly as non-promotable single-cargo attribution controls (promotion_eligible=false).",
+    "active_wave5_go_scope_donors": [
+      {
+        "fasta_record_id": "ABX_L2_v2_CD64T_IL1RN",
+        "donor_sha256": "e03a0582bc17db37ff89531065fef503402ef5d15ad3a8253cab752ee6c725ec",
+        "nominal_aav6_packaged_bp": 3745,
+        "donor_role": "LEAD_THERAPEUTIC_CANDIDATE",
+        "promotion_eligible": true,
+        "status": "ACTIVE_WAVE5_GO_SCOPE_MODE_B",
+        "eligible_chassis": ["ISLET1_A", "ISLET1_B", "ISLET1_X"],
+        "matches_iip0035_l1a_sequence_identity": true
+      },
+      {
+        "fasta_record_id": "ABX_L2_v2_CTRL_CD64T_ONLY",
+        "donor_sha256": "d910b23faafb42d28e5d524d27a3cd571998e6581f3c2c3d02f26613852c0967",
+        "nominal_aav6_packaged_bp": 2745,
+        "donor_role": "SINGLE_CARGO_ATTRIBUTION_CONTROL",
+        "promotion_eligible": false,
+        "status": "ACTIVE_WAVE5_GO_SCOPE_SYMMETRIC_2CTCF_CONTROL",
+        "eligible_chassis": ["ISLET1_A", "ISLET1_B", "ISLET1_X"]
+      },
+      {
+        "fasta_record_id": "ABX_L2_v2_CTRL_IL1RN_ONLY",
+        "donor_sha256": "0c14d76fce9fabe31ecf67eb1fa047dee202003dd70f711f22c1b31881832c7e",
+        "nominal_aav6_packaged_bp": 2366,
+        "donor_role": "SINGLE_CARGO_ATTRIBUTION_CONTROL",
+        "promotion_eligible": false,
+        "status": "ACTIVE_WAVE5_GO_SCOPE_SYMMETRIC_2CTCF_CONTROL",
+        "eligible_chassis": ["ISLET1_A", "ISLET1_B", "ISLET1_X"]
+      }
+    ],
+    "archived_hold_comparator_donors": [
+      {
+        "fasta_record_id": "ABX_L2_v2_CD64T_CD46WT_COMP",
+        "donor_sha256": "4ff3748792ecf8d8cb6f0e17f9b016552a67a3f81b7677c524984703986a4b97",
+        "nominal_aav6_packaged_bp": 4390,
+        "donor_role": "ARCHIVED_HOLD_COMPARATOR",
+        "promotion_eligible": false,
+        "status": "ARCHIVED_HOLD_COMPARATOR_BLOCKED_PENDING_IIP0043_CD46_TROPIC_ADDENDUM",
+        "manufacture_authorized": false,
+        "blocking_prerequisite": "IIP-0043 (DEC-122) executable cd46_tropic_addendum (HHV-6A vs HHV-6B, vaccine vs WT measles, AdV-B); core Gate 0V-B (CVB4/CVB3/HCMV) is non-citable for CD46_WT."
+      },
+      {
+        "fasta_record_id": "ABX_L2_v2_CTRL_CD46WT_ONLY",
+        "donor_sha256": "133b21ab226b7c454fd2b79565a2aac2c796664ee4e098d8d4b136ce62f9658f",
+        "nominal_aav6_packaged_bp": 3011,
+        "donor_role": "ARCHIVED_HOLD_COMPARATOR_CONTROL",
+        "promotion_eligible": false,
+        "status": "ARCHIVED_HOLD_COMPARATOR_BLOCKED_PENDING_IIP0043_CD46_TROPIC_ADDENDUM",
+        "manufacture_authorized": false,
+        "blocking_prerequisite": "IIP-0043 (DEC-122) executable cd46_tropic_addendum."
+      },
+      {
+        "fasta_record_id": "ABX_L2_v2_CD64T_CFH_CD55_COMP",
+        "donor_sha256": "1c35d00e01010a13a4545e5a08cd4ef3489c60052ce33678571f2ea84efca9f1",
+        "nominal_aav6_packaged_bp": 4294,
+        "donor_role": "TERTIARY_HOLD_COMPARATOR",
+        "promotion_eligible": false,
+        "status": "TERTIARY_HOLD_PIGK_1_SWISSPROT_ABSENT_26_12",
+        "manufacture_authorized": false,
+        "blocking_prerequisite": "IIP-0043 (DEC-122) cd55_full_length_addendum plus explicit immunogenicity, matched CTRL_CFH_CD55_ONLY control, and PIGK GPI-anchor qualification."
+      }
+    ],
+    "cr1_short_stalk_disposition": "HELD_BLOCKED_BY_GY026"
+  },
+  "executable_stage0_gates": {
+    "Gate_28_A": {
+      "gate_id": "GATE_28_A_CLINICAL_H1_POST_RELEASE_AUDIT",
+      "live_h1_held": 0.88,
+      "blueprint_h1_estimand": "Gate 28-A (IIP-0041 / DEC-120) operationalization of ISLET-1-BLUEPRINT.md:37 post-release clinical scope: P(durable >= 6-month adjudicated C2b glycemic target restoration under de novo chronic glucocorticoid-free systemic IS | released full-dose GMP allogeneic SC-islet lot infused intraportally into an enrolled T1D recipient)",
+      "release_only_cmc_yield_metric": "P_release_CMC = N_released_lots / N_attempted_lots",
+      "p_infuse_given_released_unit": "infused_primary_course_equivalents_per_released_lot",
+      "separate_cmc_readiness_metric": "Projected: H1_CMC_ATTEMPTED_LOT_READINESS = P_release_CMC * P_infuse_given_released * H1_Blueprint (where P_infuse_given_released = infused_primary_course_equivalents / released_lots_n carries course-equivalent weighted unit infused primary-course equivalents per released lot, distinct from raw physical-lot utilization — e.g., under a 2-lot pool both physical lots are infused while course-equivalent p_infuse_given_released = 0.50); Authoritative measured audited readiness: measured_weighted_cmc_readiness = lot_weighted_primary_successes / attempted_lots_n (empirical_product_readiness is strictly DIAGNOSTIC_UNWEIGHTED_RECIPIENT_RATE_PRODUCT_ONLY)",
+      "authoritative_attempted_lot_metric": "measured_weighted_cmc_readiness",
+      "empirical_product_readiness_scope": "DIAGNOSTIC_UNWEIGHTED_RECIPIENT_RATE_PRODUCT_ONLY",
+      "estimand_separation_invariant": true,
+      "projected_and_measured_cmc_readiness_separated": true,
+      "promotion_cohort_restriction": "SINGLE_PRESPECIFIED_COMPATIBLE_INFUSED_RECIPIENT_COHORT_ONLY",
+      "bank_and_lot_clustering_enforced": true,
+      "strict_lot_to_mcb_manifest_enforced": true,
+      "verified_lot_to_wcb_manifest_required_when_wcb_declared": true,
+      "absent_external_store_nullifies_hierarchy_and_cluster_outputs": true,
+      "contradictory_wcb_manifest_aliases_rejected_before_merge": true,
+      "unique_wcb_to_mcb_parentage_required": true,
+      "alternate_manifest_aliases_canonicalized_in_digest_and_unified_validator": true,
+      "unrecognized_or_widening_bank_manifest_aliases_rejected": true,
+      "bidirectional_rescue_cmc_reconciliation_required": true,
+      "raw_cmc_ancestry_reconciled_across_all_dispositions": true,
+      "infused_primary_and_rescue_lots_require_verified_manifest_ancestry": true,
+      "non_infused_cmc_rows_zero_contradiction_with_verified_manifest": true,
+      "unverified_ancestry_fallback_prohibited": true,
+      "trusted_clinical_store_required": true,
+      "self_attested_inline_records_accepted": false,
+      "canonical_cohort_digest_binds_all_declarations": true,
+      "pooled_multilot_courses_excluded_from_primary_single_lot_promotion": true,
+      "nominal_integer_lower_bound_zero_fail": "21/21",
+      "continuous_all_success_uniform_n_eff_transition": 20.854345,
+      "cohort_bound_attestations_required": true,
+      "distinct_gmp_lots_min": 3,
+      "distinct_mcb_min": 2,
+      "max_single_lot_recipient_share": 0.4,
+      "prespecified_intra_lot_icc_rho_lot_min": 0.05,
+      "prespecified_intra_bank_icc_rho_bank_min": 0.02,
+      "icc_variance_component_convention": "SEPARATE_ADDITIVE_VARIANCE_COMPONENTS_RHO_LOT_PLUS_RHO_BANK_LE_1",
+      "icc_sum_max": 1.0,
+      "icc_sensitivity_reporting_required_before_reanchor": true,
+      "icc_sensitivity_prespecified_scenarios": [
+        {"scenario": "primary_floor", "rho_lot": 0.05, "rho_mcb": 0.02},
+        {"scenario": "moderate_sensitivity", "rho_lot": 0.1, "rho_mcb": 0.05},
+        {"scenario": "high_clustering_sensitivity", "rho_lot": 0.15, "rho_mcb": 0.1}
+      ],
+      "icc_sensitivity_review_status_enum": [
+        "ROBUST_ACROSS_ALL_THREE_PRESPECIFIED_ICC_SCENARIOS",
+        "BOUNDARY_SENSITIVE_DISCLOSED_CLEARS_PRIMARY_AND_MODERATE",
+        "HOLD_FAILS_MODERATE_ICC_SENSITIVITY",
+        "HOLD_FAILS_PRIMARY_ICC_FLOOR"
+      ],
+      "typed_raw_cmc_ancestry_error_propagation_enforced": true,
+      "strict_duplicate_key_json_intake_nullifies_ancestry_outputs": true,
+      "pass0_unconditional_clinical_ancestry_reconciliation_enforced": true,
+      "exact_bidirectional_rescue_identity_and_cardinality_enforced": true,
+      "deterministic_nonresponse_reconciled_against_cmc": true,
+      "duplicate_clinical_rescue_order_independent_and_explicit_lot_id_required": true,
+      "three_scenario_icc_sensitivity_report_enforced": true,
+      "early_rejection_explicit_false_flags_enforced": true,
+      "decision_control_flags_bound_in_canonical_digest": true,
+      "recipient_wcb_alias_canonicalized_before_hashing": true,
+      "contradictory_duplicate_rescue_nullifies_ancestry_and_cluster_outputs": true,
+      "explicit_rescue_fields_strictly_narrowed_to_rescue_lot_id_and_rescue_lot_ids": true,
+      "infused_cmc_explicit_wcb_attestation_required_when_manifest_declares_wcb": true,
+      "unified_intercurrent_event_adjudication_locked": true,
+      "published_13_of_13_common_c2b_primary_verified": false,
+      "status": "HOLD_H1_AT_88PCT_PENDING_SINGLE_COMPATIBLE_POST_RELEASE_COHORT",
+      "shi_2026_pmid_41765034_disposition": "All four outcomes (3/3, 2/3, 1/3, 0/3) hold live H1 at 88% (descriptive sensitivities only; retired contradictory >=2/3 flip rule)."
+    },
+    "Gate_28_B": {
+      "gate_id": "GATE_28_B_CORE_ABX_CD64T_IL1RN_ARBITRATION",
+      "runtime_policy_pin_required": true,
+      "unpinned_policy_status": "NON_AUTHORIZING_UNPINNED_POLICY_DIAGNOSTIC",
+      "trusted_qualification_store_required_for_full_authorization": true,
+      "self_attested_inline_records_accepted": false,
+      "trusted_store_deployment_prerequisite": "Runtime record-content, issuer-authority, and SHA-256 verification depend operationally on independent QA operator control, verified external store provenance, write-restricted access policy, and separation of duties over trusted_qualification_store; the repository snapshot supplies record/reference verification logic with synthetic test fixtures rather than a live QA deployment.",
+      "trusted_store_operational_deployment_dependencies": {
+        "independent_qa_operator_control": true,
+        "external_store_provenance_confirmation_required_before_live_use": true,
+        "write_restricted_access_policy_required": true,
+        "separation_of_duties_required": true,
+        "repository_snapshot_scope": "RECORD_AND_REFERENCE_VERIFICATION_WITH_SYNTHETIC_TEST_FIXTURES_ONLY"
+      },
+      "allowed_issuer_authorities": [
+        "OPENISLET_QA_RELEASE_BOARD_V1",
+        "OPENISLET_INDEPENDENT_ASSAY_REGISTRY_V1"
+      ],
+      "eligible_product_tracks": ["CORE_ABX"],
+      "blocked_product_tracks": ["TRACK_2_B_PRIME_SCT"],
+      "eligible_chassis": ["ISLET1_A", "ISLET1_B", "ISLET1_X"],
+      "promotion_eligible_construct_ids": ["ABX_L2_v2_CD64T_IL1RN"],
+      "non_promotable_control_construct_ids": [
+        "ABX_L2_v2_CTRL_CD64T_ONLY",
+        "ABX_L2_v2_CTRL_IL1RN_ONLY",
+        "CTRL_CD64T_ONLY",
+        "CTRL_IL1RN_ONLY"
+      ],
+      "blocked_cd46_hold_construct_ids": [
+        "ABX_L2_v2_CD64T_CD46WT_COMP",
+        "ABX_L2_v2_CTRL_CD46WT_ONLY"
+      ],
+      "blocked_tertiary_cfh_cd55_hold_construct_ids": [
+        "ABX_L2_v2_CD64T_CFH_CD55_COMP"
+      ],
+      "eligible_incumbent_comparators_by_chassis": {
+        "ISLET1_A": [
+          "L2_V3_CO_PRIMARY_CD200",
+          "L2_V3_CO_PRIMARY_MANF",
+          "L2_V3_ALT2_CCL22",
+          "L2_V3_CD274P_ZERO_TATATA",
+          "L2_V3_BARRIER_CHS4_250"
+        ],
+        "ISLET1_X": [
+          "L2_V3_CO_PRIMARY_CD200",
+          "L2_V3_CO_PRIMARY_MANF",
+          "L2_V3_ALT2_CCL22",
+          "L2_V3_CD274P_ZERO_TATATA",
+          "L2_V3_BARRIER_CHS4_250"
+        ],
+        "ISLET1_B": [
+          "L2_V3_DESIGN_B_CD200",
+          "L2_V3_DESIGN_B_MANF"
+        ]
+      },
+      "required_identity_binding_fields": [
+        "product_track",
+        "chassis_id",
+        "construct_id",
+        "lot_id",
+        "mcb_id",
+        "incumbent_comparator_construct_id",
+        "incumbent_comparator_lot_id",
+        "paired_assay_run_id",
+        "t1d_sera_panel_ids",
+        "nk_donor_panel_ids",
+        "differentiation_batch_ids",
+        "panel_digest"
+      ],
+      "required_authenticated_upstream_records": {
+        "gate0v_record": {
+          "gate_id": "GATE_0V_WHOLEGRAFT",
+          "required_verdict": "PASS_WHOLEGRAFT_GATE0V_AND_STRESS_AP1903",
+          "store_category": "upstream_qualifications"
+        },
+        "rule_s11_record": {
+          "gate_id": "RULE_S11_MOLECULAR_BATTERY",
+          "required_verdict": "PASS_RULE_S11_MOLECULAR_BATTERY",
+          "store_category": "upstream_qualifications"
+        },
+        "gy025_tier6b_record": {
+          "gate_id": "GY025_TIER6B_MASTER_LOT_OUTGROWTH",
+          "required_verdict": "PASS_GY025_TIER6B_MASTER_LOT_OUTGROWTH",
+          "store_category": "upstream_qualifications"
+        }
+      },
+      "required_trusted_paired_comparator_record": {
+        "gate_id": "PAIRED_L2V3_INCUMBENT_COMPARATOR",
+        "store_category": "paired_comparator_records",
+        "allowed_verdicts": [
+          "PAIRED_COMPARATOR_L2V3_CONCLUSIVELY_BROKEN",
+          "PAIRED_COMPARATOR_L2V3_UNRESOLVED_STRADDLING_CAP",
+          "PAIRED_COMPARATOR_L2V3_INTACT_WITHIN_CAPS"
+        ],
+        "required_head_to_head_panel_fields": [
+          "paired_assay_run_id",
+          "t1d_sera_panel_ids",
+          "nk_donor_panel_ids",
+          "differentiation_batch_ids",
+          "panel_digest"
+        ],
+        "required_candidate_arm_evidence_fields": [
+          "copy1_monoallelic",
+          "copy2_biallelic",
+          "classical_c4b2a_l95_pct",
+          "classical_c4b2a_u95_pct",
+          "lectin_c4b2a_l95_pct",
+          "lectin_c4b2a_u95_pct"
+        ],
+        "required_quantitative_evidence_fields": [
+          "incumbent_intact_serum_cd16_adcc_l95_pct",
+          "incumbent_intact_serum_cd16_adcc_u95_pct",
+          "incumbent_igg_attributable_cd16_adcc_l95_pct",
+          "incumbent_igg_attributable_cd16_adcc_u95_pct",
+          "incumbent_ap_c5b9_l95_pct",
+          "incumbent_ap_c5b9_u95_pct",
+          "incumbent_overall_20pct_nhs_l95_pct",
+          "incumbent_overall_20pct_nhs_u95_pct",
+          "incumbent_classical_c4b2a_l95_pct",
+          "incumbent_classical_c4b2a_u95_pct",
+          "incumbent_lectin_c4b2a_l95_pct",
+          "incumbent_lectin_c4b2a_u95_pct"
+        ],
+        "head_to_head_reconciliation_rule": "ONE SHA-256-authenticated PAIRED_L2V3_INCUMBENT_COMPARATOR record in trusted_qualification_store binds BOTH candidate_arm_evidence AND incumbent evidence_summary AND the matched assay panel (paired_assay_run_id, t1d_sera_panel_ids, nk_donor_panel_ids, differentiation_batch_ids, panel_digest). Every candidate head-to-head metric and panel identifier on the payload MUST reconcile exactly against this trusted record.",
+        "incumbent_three_state_adjudication_rule": "Symmetric 3-state incumbent adjudication (uncertainty NEVER equals failure): (1) INCUMBENT_CONCLUSIVELY_BROKEN iff at least one incumbent endpoint has its lower 95% bound conclusively above its cap (L95 > 5.0% for intact ADCC, IgG-attributable ADCC, AP C5b-9, or 20% NHS; OR L95 > 10.0% for classical or lectin C4b2a) -> authorizes promotion only if candidate also clears all criteria; (2) INCUMBENT_UNRESOLVED_STRADDLING_CAP iff no incumbent endpoint has L95 > cap but >= 1 straddles its cap (L95 <= cap < U95) -> emits HOLD_INCUMBENT_COMPARATOR_UNRESOLVED (full_promotion_authorized=false, lead_promotion_authorized=false, arbitration_closed=false, incumbent_retained=false); (3) INCUMBENT_INTACT_WITHIN_CAPS iff all 6 incumbent endpoints have U95 <= cap -> emits PASS_FULL_GY025_AND_GATE28B_RETAIN_L2V3 (lead_promotion_authorized=false, incumbent_retained=true)."
+      },
+      "summary_flag_only_max_verdict": "COMPONENT_PASS_CIITA_ARBITRATION_ONLY_PENDING_FULL_GY025",
+      "clone_screening_cap_per_design": 96,
+      "gmp_aav6_locus2_donor_family_cap": 1,
+      "independent_t1d_sera_min": 6,
+      "independent_nk_donors_min": 3,
+      "independent_differentiations_min": 3,
+      "allowed_zygosities": ["HOMOTYPIC_BIALLELIC_2COPY", "MONOALLELIC_1COPY_HDR_KO"],
+      "quantibrite_surface_density_min_molecules_per_cell": 50000,
+      "day90_mfi_retention_min_pct": 75.0,
+      "day90_mfi_retention_max_assay_domain_pct": 1000.0,
+      "day90_mfi_retention_reconciliation_tolerance_pp": 0.5,
+      "display_formatting_overflow_immune": true,
+      "day90_mfi_retention_reconciliation_rule": "Each copy block (copy1_monoallelic, copy2_biallelic) requires linked raw t0_mfi (> 0 MFI units) and day90_mfi (>= 0 MFI units); authorization uses context-independent exact rational cross-product comparison via fractions.Fraction (Fraction(day90_mfi) * 100 >= Fraction(t0_mfi) * 75 and derived retention <= 1000.0% physical assay domain cap, immune to caller decimal.getcontext() precision, exponent bounds, AND traps), performing display rounding after exact Fraction decisions inside a clean decimal.Context(prec=50, rounding=ROUND_HALF_EVEN, Emin=-999999, Emax=999999, traps=[InvalidOperation, DivisionByZero, Overflow]) that clears Inexact/Rounded/Clamped/Subnormal/Underflow; finite raw MFI pairs yielding derived retention > 1000.0% (including extreme ratios beyond IEEE-754 float range) are rejected fail-closed with OUT_OF_ASSAY_RANGE_MFI_RETENTION and trap-/overflow-immune Decimal scientific display formatting (never throwing OverflowError), and any caller-supplied day90_mfi_retention_pct_vs_t0 is reconciled in exact rational arithmetic within <= 0.5 percentage points.",
+      "empirical_fcrgamma_coip_and_psyk_gate_required": true,
+      "intact_and_igg_adcc_u95_max_pct": 5.0,
+      "ap_c5b9_u95_max_pct": 5.0,
+      "overall_20pct_nhs_u95_max_pct": 5.0,
+      "classical_c1q_c4b2a_u95_max_pct": 10.0,
+      "lectin_mbl_c4b2a_u95_max_pct": 10.0,
+      "il1rn_to_il1b_molar_excess_min": 100.0,
+      "il1rn_basal_leak_max_pct": 5.0,
+      "il1rn_threshold_classification": "PROSPECTIVE_OPENISLET_DESIGN_CRITERIA",
+      "il1rn_threshold_provenance_note": "Prospective OpenIslet engineering design criteria (NOT directly measured in Dror 2017, Arend 1990, or Giannoukakis 1999): stimulated IL-1Ra:IL-1beta >= 100:1 molar excess is motivated by Arend 1990's assay-specific up-to-100-fold 50% inhibition benchmark in non-islet cells; unstimulated basal leak <= 5.0% of induced output is a prospective design criterion motivated by Dror 2017's physiological mouse postprandial IL-1beta finding (Dror 2017 did not measure CD274p basal leak); Giannoukakis 1999 demonstrated protective effects under adenoviral expression in cultured primary human islets.",
+      "gsis_retention_min_pct": 90.0,
+      "ap1903_icasp9_ablation_min_pct": 99.0,
+      "efferocytosis_abs_min_pct": 80.0,
+      "efferocytosis_wt_min_pct": 70.0,
+      "iec_morphogenesis_t50_max_h": 36.0,
+      "iec_viability_min_pct": 85.0,
+      "gate0g_pericyte_min_pct": 70.0,
+      "strict_literal_identifier_matching": true,
+      "identifier_normalization_policy": "ZERO_SILENT_STRIPPING_EXACT_LITERAL_STRING_MATCH_ONLY (leading, trailing, or embedded whitespace fails closed).",
+      "numeric_precision_and_units_policy": {
+        "boundary_comparison_arithmetic": "Context-independent exact rational comparison via fractions.Fraction(Decimal(str(val))) after strict finite JSON/IEEE-754 validation (completely immune to binary-float drift AND caller decimal.getcontext() precision, exponent bounds, and traps; all display formatting runs inside a clean decimal.Context(prec=50, rounding=ROUND_HALF_EVEN, Emin=-999999, Emax=999999, traps=[InvalidOperation, DivisionByZero, Overflow]) clearing Inexact/Rounded/Clamped/Subnormal/Underflow, rejecting derived Day-90 MFI retention > 1000.0% fail-closed with overflow-immune Decimal formatting so finite API inputs never raise OverflowError).",
+        "endpoint_units": {
+          "quantibrite_t0_molecules_per_cell": "molecules_per_cell",
+          "quantibrite_day90_molecules_per_cell": "molecules_per_cell",
+          "t0_mfi": "MFI_arbitrary_fluorescence_units",
+          "day90_mfi": "MFI_arbitrary_fluorescence_units",
+          "day90_mfi_retention_pct_vs_t0": "percent",
+          "adcc_cdc_c4b2a_viability_ablation_leak_gsis_efferocytosis_pericyte": "percent",
+          "il1rn_to_il1b_molar_excess": "molar_ratio_IL1Ra_to_IL1beta",
+          "iec_morphogenesis_t50_h": "hours"
+        }
+      },
+      "strict_type_and_domain_invariants": "All string identifiers use exact literal matching with zero silent whitespace stripping; all count fields require explicit exact non-boolean Python int; all boolean gates require exact Python bool; percentage U95/L95/viability/ablation/leak endpoints bounded to [0.0, 100.0] evaluated via context-independent exact Fraction arithmetic; iEC morphogenesis t50 strictly > 0.0 h; raw linked t0_mfi (>0) and day90_mfi (>=0) required per copy block for context-independent exact rational Day-90 MFI retention check; quantitative IL-1Ra:IL-1beta molar excess, basal leak, dynamic GSIS, and AP1903 ablation required numerically; full authorization requires runtime-pinned side contract plus independently stored, issuer-authenticated, SHA-256-verified Gate 0V, Rule S11, GY-025 Tier 6B, and head-to-head paired comparator records binding BOTH candidate and incumbent arms, matched panel IDs, and 3-state incumbent adjudication.",
+      "component_only_verdict": "COMPONENT_PASS_CIITA_ARBITRATION_ONLY_PENDING_FULL_GY025",
+      "full_promotion_verdict": "PASS_FULL_GY025_AND_GATE28B_PROMOTE",
+      "retain_incumbent_verdict": "PASS_FULL_GY025_AND_GATE28B_RETAIN_L2V3",
+      "unresolved_incumbent_verdict": "HOLD_INCUMBENT_COMPARATOR_UNRESOLVED",
+      "lead_promote_authorization_semantics": {
+        "status": "PASS_FULL_GY025_AND_GATE28B_PROMOTE",
+        "full_promotion_authorized": true,
+        "lead_promotion_authorized": true,
+        "arbitration_closed": true,
+        "incumbent_retained": false
+      },
+      "retain_incumbent_authorization_semantics": {
+        "status": "PASS_FULL_GY025_AND_GATE28B_RETAIN_L2V3",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": true,
+        "incumbent_retained": true
+      },
+      "unresolved_incumbent_authorization_semantics": {
+        "status": "HOLD_INCUMBENT_COMPARATOR_UNRESOLVED",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false
+      }
+    },
+    "Gate_28_C0": {
+      "gate_id": "GATE_28_C0_PRECELL_RHTGM2_4C_UW_KILL_FAST",
+      "scope": "UNFUNDED_RESEARCH_COMPARATOR_PRECELL_BIOCHEMICAL_SCREEN",
+      "operational_verifier_enforcement_status": "PRESPECIFIED_RESEARCH_CRITERIA_NOT_YET_WIRED_TO_LIMS_OR_RUNTIME_VERIFIER",
+      "rhtgm2_requirement_attribution": "GMP recombinant human TGM2 (excluding guinea-pig gtTGase) is established on its own terms by DEC-120 Gate 28-C0; GY-013 is cited strictly as a xenogeneic-protein rationale because GY-013's standing rule governs catalase.",
+      "transamidation_conversion_min_pct_vs_37c_ctrl": 50.0,
+      "min_independent_enzyme_lots": 3,
+      "residual_washout_max": "LOQ"
+    },
+    "Gate_28_C1": {
+      "gate_id": "GATE_28_C1_CELLULAR_SIGLEC_RESEARCH_COMPARATOR",
+      "scope": "UNFUNDED_RESEARCH_COMPARATOR_CONTINGENT_ON_28_C0_PASS",
+      "operational_verifier_enforcement_status": "PRESPECIFIED_RESEARCH_CRITERIA_NOT_YET_WIRED_TO_LIMS_OR_RUNTIME_VERIFIER",
+      "required_linked_c0_provenance_schema_for_future_c1_execution": {
+        "c0_record_sha256": "64-hex SHA-256 of passed Gate 28-C0 record in independent trusted store",
+        "c0_issuer_authority_id": "Allowlisted QA/assay registry authority ID",
+        "rhtgm2_supplier_and_grade": "GMP recombinant human TGM2 required on its own terms by DEC-120 Gate 28-C0 (citing GY-013 strictly as xenogeneic-protein rationale; GY-013 governs catalase)",
+        "enzyme_lot_ids": "List of >= 3 distinct GMP rhTGM2 lot IDs",
+        "per_lot_conversion_pct_4c_uw_vs_37c_ca2_ctrl": "Per-lot transamidation conversion percentages (all >= 50.0%)",
+        "washout_assay_method": "Analytical assay ID/method for residual rhTGM2 quantification",
+        "washout_loq_value_and_units": "Numeric LOQ and explicit units for washout assay",
+        "per_lot_residual_rhtgm2_after_washout": "Per-lot measured residual rhTGM2 (all <= LOQ)",
+        "washout_determination_protocol_id": "Documented SOP/protocol ID for washout and LOQ determination"
+      },
+      "c3b_suppression_min_pct": 50.0,
+      "pbmc_nk_cytotoxicity_suppression_min_pct": 50.0,
+      "accessible_cd47_hlae_cd64t_retention_min_pct": 85.0,
+      "gsis_retention_vs_sham_uw_min_pct": 90.0,
+      "efferocytosis_abs_min_pct": 80.0,
+      "efferocytosis_wt_min_pct": 70.0,
+      "genetic_st6gal1_status": "PERMANENTLY_BLOCKED_BY_GY029"
+    }
+  },
+  "primary_citations": [
+    "PMID:2139669",
+    "PMID:10480601",
+    "PMID:18023480",
+    "PMID:28092375",
+    "PMID:28494868",
+    "PMID:34130115",
+    "PMID:37643018",
+    "PMID:39326417",
+    "PMID:40544428",
+    "PMID:41543848",
+    "PMID:42875686"
+  ]
+}

@@ -2592,7 +2592,9 @@ def _extract_dec_from_cell_threshold(threshold_str: str, pattern: str, label: st
     return dv
 
 
-EXPECTED_PLAYBOOK_LAYER_SCOPE_BODY_SHA256 = "da7f53e8102cbedbb23e24afcee1b188bb175c46a98a0d1aca67311c98475afa"
+# Updated from da7f53e8... (114/148) -> 2377b9ca... (121/148) after community #36-#40 + Wave-5 Ring-1 expansion (604->642) refreshed Layer-2 atlas;
+# Playbook §4.1.20 canonical body SHA (e3fb5ec7...) & frozen IIP-0035 JSON (9361b7ba...) remain 0-byte unchanged.
+EXPECTED_PLAYBOOK_LAYER_SCOPE_BODY_SHA256 = "2377b9ca900090493d537884ecc0906eb3e17562eb8bb686cee7480b00846117"
 
 
 def _strict_typed_equal(a: Any, b: Any) -> bool:

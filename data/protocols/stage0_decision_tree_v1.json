@@ -3496,5 +3496,552 @@
       "d1_04_d1_05_tandem_404bp_clybl_g0_silence_and_dec053": "D1-04 L4 chr13 CLYBL tandem 404-bp insulated CDK1_300::hTMPK-F105Y located on chr13 separate from chr19 (joint dual-switch failure probability unmeasured): Stage-7 G0-beta leak <= 0.1%, HLA-C*07:01/02 RYAFSGVAY ELISpot <= 0.1% above background, explicit forced-chr19-loss assay condition (d1_04_azt_kill_measured_after_forced_chr19_loss==True) with >= 4.0-log10 AZT dividing kill (admissible range [0, 10] log10) after forced chr19 loss, and chr19 AAVS1 AP1903 iCasp9 clonogenic escape where k >= 1 is FAIL_HARD_STOP while k == 0 evaluates the exact 80-digit sound Decimal Clopper-Pearson upper bound U95 <= 1.0e-8 (outward-directed ln()/exp() Taylor bounds + exact rational/budgeted comparison; alpha_eta in [0.05, 0.10] when eta < 1.0; exact canonical ASCII sampling_design allowlist {INDEPENDENT_BIOLOGICAL_OPPORTUNITIES, INDEPENDENT, IID, INDEPENDENT_TRIALS, INDEPENDENT_REPLICATES, INDEPENDENT_BIOLOGICAL_REPLICATES} with explicit UNSPECIFIED vs EXPLICIT_INDEPENDENT provenance; mathematical count subgate arithmetic only: exact binomial k = 0, N_eff = 299,573,226 PASS vs 299,573,225 HOLD [Poisson ceiling 299,573,228], conditional on validated recovery/eligible-fraction calibration and supplying no empirical safety clearance). D1-05 L3 UCOE_2strand_455 and L4 TUBA1B_250::FSP1 Stage-7 Day-28 retention tracks per-locus retention individually (both L3 >= 80.0% AND L4 >= 80.0%, min(L3, L4) >= 80.0%) plus RSL3 ferroptosis survival >= 80.0% (preregistered to test Stage-7 beta-cell retention; Uenaka 2026 PMID:41690310 tested neuronal/microglial constructs).",
       "d1_06_d1_09_kir3dl1_nrd1_hlac0304_and_cmc_turnaround": "D1-06 KIR3DL1+ missing-Bw4 autologous NK cytotoxicity <= 8.0% (E:T 10:1 + IFN-gamma); D1-07 VTCN1/NRD1 soluble sB7-H4 shedding <= 10.0% (Radichev 2014/2016 PMID:24848066, PMID:26773144); D1-08 allele-conditional residual CD8+ T-cell screening requiring explicit patient HLA-C*03:04 carrier status or optional derivation from raw patient_hla_c_alleles (negative derivation requires both alleles in the pinned 23-allele Lin 2023 Table 1 inventory; if C*03:04+: mandatory valid positive control and HLA-C*03:04 insulin A-chain CD8+ lysis; if non-C*03:04: mandatory valid positive control and matched-allele CD8+ screen; Amdare 2026 PMID:41764741; Sutherland 1989 PMID:2642862; Lin 2024 PMID:38843830) AND intact non-DTT T1D serum complement C5b-9 where k >= 1 is FAIL_HARD_STOP while k == 0 evaluates the exact 80-digit sound Decimal Clopper-Pearson upper bound U95 <= 5.0% with mandatory submitted reported_u95_pct floor-checked against the unrounded exact bound when n is sufficient (mathematical count subgate arithmetic only: k = 0, N = 59 PASS [4.9508%] vs N = 58 HOLD [5.0340% conservative upper ceiling; exact 0.050339338...], conditional on validated assay recovery/calibration and supplying no empirical safety clearance); D1-09 N=1 sequential 6-locus GMP biopsy-to-release turnaround <= 41.0 weeks (admissible range [1, 104] wk; 29-41 week realistic modeled target; p1 = 0.62 screened / 0.55 ITT modeling assumptions)."
     }
+  },
+  "clinical_h1_abx_cd64t_il1rn_siglec_iip_0041": {
+    "gate_id": "STAGE0_CLINICAL_H1_ABX_CD64T_IL1RN_SIGLEC_IIP_0041",
+    "decision_id": "DEC-120",
+    "contribution_id": "IIP-0041",
+    "remediation_round": "R13",
+    "live_h1_held": 0.88,
+    "live_headline_odds_delta_pp": 0.0,
+    "blueprint_h1_estimand": "ISLET-1-BLUEPRINT.md:37 establishes the released-product post-release scope and 88% illustrative class-level Hurdle-1 judgment; Gate 28-A (IIP-0041 / DEC-120) operationalizes this clinical post-release estimand for promotion adjudication as H1_Blueprint = P(durable >= 6-month adjudicated C2b glycemic restoration under de novo chronic glucocorticoid-free systemic IS | released full-dose GMP allogeneic SC-islet lot infused intraportally into an enrolled T1D recipient)",
+    "release_only_cmc_yield_metric": "P_release_CMC = N_released_lots / N_attempted_lots (standalone operational manufacturing release yield)",
+    "p_infuse_given_released_unit": "infused_primary_course_equivalents_per_released_lot",
+    "separate_cmc_readiness_metric": "Projected readiness: H1_CMC_ATTEMPTED_LOT_READINESS = P_release_CMC * P_infuse_given_released * H1_Blueprint, where P_infuse_given_released = infused_primary_course_equivalents / released_lots_n carries explicit course-equivalent weighted unit infused primary-course equivalents per released lot (distinct from raw physical-lot utilization — e.g., under a 2-lot pooled course both physical lots are infused [100% physical-lot utilization] while course-equivalent p_infuse_given_released = 1.0 / 2 = 0.50; worked single-lot example: 0.80 * 0.50 * 0.88 = 35.2%, NOT 70.4%); Authoritative measured audited readiness: measured_weighted_cmc_readiness = lot_weighted_primary_successes / attempted_lots_n; empirical_product_readiness (= P_release_CMC * P_infuse_given_released * empirical_h1_post_release) is strictly labeled DIAGNOSTIC_UNWEIGHTED_RECIPIENT_RATE_PRODUCT_ONLY because it multiplies release/infusion terms by an unweighted recipient-rate estimate and can diverge from authoritative measured_weighted_cmc_readiness under unequal split-lot weights; projected and authoritative measured readiness are reported separately with matching primary-course conditioning and outcome weights in the CMC Readiness Ledger (released-but-uninfused lots: w_infuse=0; split lots: w_infuse=infused_doses_n/planned_doses_n with explicit recipient-keyed recipient_outcomes and zero positional inference, full-dose split-lot recipients eligible 1:1 in clinical H1 with single-lot ancestry while unused aliquots stay in CMC; reconciled pooled multi-lot courses: order-independent set comparison on validated pooled_course_lot_ids/course_lot_ids, single primary_lot_id, typed course identity ('POOLED_COURSE', course_id) strictly disjoint from ('SINGLE_OR_SPLIT_LOT', lot_id) rejecting repeated initial courses before writing outcomes, matching course-equivalent w_infuse=w_success=1/len(course_lot_ids), tracked in CMC and excluded from primary single-lot nested-cluster Gate 28-A promotion unless a prespecified multi-membership cluster model is registered; rescue repeat lots: validated against existing infused primary lot/recipient rejecting orphan rescue rows, reconciled BIDIRECTIONALLY between clinical cohort and raw PARALLEL_CMC_READINESS_LEDGER so any clinically declared rescue repeat infusion omitted from the raw CMC ledger fails closed with CLINICAL_RESCUE_OMITTED_FROM_CMC_LEDGER and parallel_cmc_ledger_verified=false, requiring independent verified ancestry in VERIFIED_LOT_TO_BANK_MANIFEST matching raw CMC row mcb_id and declared wcb_id, primary w_infuse=0 and forced 0 primary credit); never overloaded onto Blueprint H1 or Reichman's Beta(8.8, 1.2) clinical prior; R11 strict narrowing: every clinically declared rescue repeat infusion requires explicit clinical rescue_lot_id/rescue_lot_ids (CLINICAL_RESCUE_MISSING_EXPLICIT_LOT_ID on omission), Pass-0 raw rescue extraction makes duplicate recipient rescue rows order-independent parallel_cmc_ledger_verified=false, and deterministic ITT non-response events adjudicate to 0 prior to endpoint/follow-up validation and reconcile strictly against every primary CMC recipient; R12 strict narrowing: explicit clinical rescue fields restricted strictly to canonical rescue_lot_id / rescue_lot_ids (rejecting undocumented rescue_repeat_lot_id / rescue_repeat_lot_ids via UNRECOGNIZED_CLINICAL_RESCUE_LOT_ALIAS + CLINICAL_RESCUE_MISSING_EXPLICIT_LOT_ID), and contradictory duplicate clinical rescue identities (CONFLICTING_DUPLICATE_RECIPIENT_RESCUE / CONFLICTING_DUPLICATE_RECIPIENT_RESCUE_ANCESTRY) route unconditionally through full fail-closed ancestry and cluster-statistic nullification identically in all row permutations; R13 strict narrowing: bidirectional raw clinical-vs-CMC rescue identity, cardinality, and bank-lineage reconciliation runs unconditionally BEFORE evaluate_cmc_attempted_lot_readiness so unrelated CMC shape errors cannot mask rescue-identity mismatches, routing any single-row or duplicate-row rescue identity/omission/lineage contradiction (CLINICAL_CMC_RESCUE_IDENTITY_CONFLICT) unconditionally through full fail-closed ancestry and cluster-statistic nullification across all row orders, and rejecting ANY undocumented *rescue*lot* alias key by key presence even when value is null/None/empty or on intercurrent_event='NONE'",
+    "gate_28a_promotion_scope": "SINGLE_PRESPECIFIED_COMPATIBLE_INFUSED_RECIPIENT_COHORT_ONLY (exact compatibility target: ALLOGENEIC_GMP_SC_ISLET, INTRAPORTAL_HEPATIC, TYPE_1_DIABETES, DE_NOVO_CHRONIC_GLUCOCORTICOID_FREE_SYSTEMIC_IS, FULL_DOSE_SINGLE_INFUSION; 1:1 unique full-dose single-lot recipient observation unit [full-dose split-lot recipients eligible with single-lot ancestry; pooled multi-lot courses excluded from primary single-lot promotion unless a prespecified multi-membership cluster model is registered]; ZERO unverified ancestry fallback: absent trusted_clinical_store, failed VERIFIED_LOT_TO_BANK_MANIFEST resolution, unified normalization and validation across ALL supported manifest aliases [lot_to_mcb_manifest, lot_to_wcb_manifest, lot_to_bank_manifest] rejecting overlapping conflicts, extra/widening alias declarations, and unrecognized manifest alias keys [CONFLICTING_BANK_MANIFEST_ALIASES / CONFLICTING_WCB_MANIFEST_ALIAS / UNRECOGNIZED_BANK_MANIFEST_ALIAS] in BOTH cohort payloads and VERIFIED_LOT_TO_BANK_MANIFEST, non-unique WCB-to-MCB parentage across the combined declarations from all aliases and cohort rows [every distinct literal wcb_id MUST map to at most ONE mcb_id; assigning one literal wcb_id to multiple MCBs anywhere fails closed with NON_UNIQUE_WCB_PARENTAGE], or missing/invalid/conflicting/mismatched lot_to_mcb_manifest or lot_to_wcb_manifest immediately returns lot_bank_hierarchy_valid=false, lot_to_mcb_manifest_verified=false, lot_to_wcb_manifest_verified=false, and null deff/n_eff/k_eff; promotion strictly requires resolving ALL FOUR records from independent external trusted_clinical_store [NEVER self-attested inline dicts; operational deployment dependency: independent QA/clinical governance custody, external store provenance confirmation, write-restricted access policy, and separation of duties]: PRESPECIFICATION_ATTESTATION and SOURCE_VERIFICATION_ATTESTATION bound to cohort_id and full cohort_canonical_sha256 [covering all compatibility fields, includes_reichman, rho_lot, rho_bank, lot_to_mcb_manifest, lot_to_wcb_manifest, lot_to_bank_manifest, any extra manifest aliases, parallel_cmc_readiness_ledger_sha256, and canonical recipients], VERIFIED_LOT_TO_BANK_MANIFEST matching payload MCB/WCB manifests with unified alias-conflict and unique WCB-to-MCB parentage validation, and raw PARALLEL_CMC_READINESS_LEDGER payload bytes matching SHA-256, passing evaluate_cmc_attempted_lot_readiness, reconciling infused recipients AND rescue repeat infusions BIDIRECTIONALLY [both CMC -> clinical and clinical -> CMC, failing closed with CLINICAL_RESCUE_OMITTED_FROM_CMC_LEDGER if any clinically declared rescue infusion is omitted from the raw CMC ledger], AND reconciling raw CMC row ancestry across EVERY disposition [all clinically infused primary/split AND rescue lots MUST have matching independent verified ancestry in VERIFIED_LOT_TO_BANK_MANIFEST, failing closed with CMC_INFUSED_LOT_MISSING_FROM_VERIFIED_MANIFEST if omitted; non-infused RELEASED_UNINFUSED and FAILED_RELEASE rows are optional in the verified manifest but MUST NOT contradict VERIFIED_LOT_TO_BANK_MANIFEST or the unified wcb_id -> mcb_id parentage tree on any declared lot_id -> mcb_id, lot_id -> wcb_id, or wcb_id -> mcb_id, failing closed immediately with CMC_ROW_ANCESTRY_CONFLICTS_WITH_VERIFIED_MANIFEST, parallel_cmc_ledger_verified=false, lot_bank_hierarchy_valid=false, and null deff/n_eff/k_eff]; >= 3 distinct GMP lots, >= 2 distinct MCBs, <= 40% max single-lot share via exact Fraction, and DEFF-adjusted (k_eff, n_eff) with rho_lot >= 0.05 and rho_bank >= 0.02 clearing BOTH Uniform Beta(1,1) P(H1>=0.90) >= 0.90 [21/21 is the nominal integer lower bound under unclustered DEFF=1.0 i.i.d. assumptions; continuous fractional all-success Uniform transition occurs at n_eff ~= 20.854345, with exchangeability and ICC assumptions dominating near the threshold] AND non-Reichman Beta(8.8,1.2) P(H1>=0.90) >= 0.85; unified deterministic intercurrent-event adjudication where rescue repeat infusion = 0, prohibited peri-infusion systemic glucocorticoids = 0 in primary glucocorticoid-free H1 estimand, missingness/LTFU = 0, pre-landmark death = 0, and primary graft non-function = 0; unparameterized hierarchical transport not authorized; typed CMCAncestryValidationError propagation, unconditional raw-CMC ancestry auditing across all dispositions, and strict duplicate-key/non-finite JSON decoding guarantee that ANY initial-validation or cross-reconciliation ancestry contradiction (including WCB reuse across infused and failed-release lots, canonical MCB vs recognized MCB/WCB alias conflicts on non-infused rows, compound non-ancestry mask errors, duplicate JSON keys, or recipient lot_id swaps) returns parallel_cmc_ledger_verified=false, lot_bank_hierarchy_valid=false, lot_to_mcb_manifest_verified=false, lot_to_wcb_manifest_verified=false, and null deff/n_eff/k_eff, while preserving valid hierarchy and cluster outputs on ordinary non-ancestry clinical holds; separate additive variance-component ICC shares enforce 0 <= rho_lot, 0 <= rho_bank, rho_lot >= 0.05, rho_bank >= 0.02, and rho_lot + rho_bank <= 1.0 fail-closed (INVALID_ICC_SUM_EXCEEDS_ONE -> null cluster outputs); Round-10 closure enforces exact bidirectional rescue-event identity and cardinality reconciliation (0, scalar 1, or explicit rescue_lot_ids list for >= 2 rescues, rejecting extra/missing/duplicate CMC rescue lots via CMC_EXTRA_RESCUE_LOT_OMITTED_FROM_CLINICAL_COHORT / RESCUE_LOT_CARDINALITY_MISMATCH), dedicated Pass-0 unconditional raw clinical ancestry extraction across all rows prior to follow-up, endpoint, intercurrent-event, or duplicate-recipient skipping (catching conflicting duplicate recipients via CONFLICTING_DUPLICATE_RECIPIENT_ANCESTRY and missing-follow-up cross-MCB swaps on both normal and CMC-exception error-audit paths, clearing all 4 verification flags and nullifying deff/n_eff/k_eff), and explicit infused CMC wcb_id attestation whenever declared in VERIFIED_LOT_TO_BANK_MANIFEST (CMC_INFUSED_LOT_MISSING_DECLARED_WCB_ID)); R12 digest & alias closure: injectively binds primary_peer_reviewed_full_text_verified and parallel_cmc_readiness_ledger_disclosed (with presence/absence tagging and SOURCE_VERIFICATION_ATTESTATION reconciliation) in type-injective cohort_canonical_sha256, normalizes equivalent recipient working_cell_bank_id <-> wcb_id before hashing while preserving conflicts/invalid values in the digest, and nullifies ancestry flags and cluster stats on contradictory duplicate clinical rescue identities; R13 rescue & provenance closure: runs bidirectional raw clinical-vs-CMC rescue identity/lineage reconciliation before ordinary CMC validation can short-circuit it (nullifying ancestry flags and cluster stats on single-row substitutions, omissions, or compound split-lot shape errors), rejects undocumented *rescue*lot* alias keys by presence even when null, and labels the Gravina 942-bp 235-nt/0-aa check as an embedded-reference comparison (76300c42...; external GenBank/supplement nucleotide confirmation lies outside the public snapshot)",
+    "published_13_of_13_common_c2b_status": "DESCRIPTIVE_SENSITIVITY_ONLY_PRIMARY_VERIFIED_FALSE (Reichman 2025: n=14 analyzed population comprises 14 dosed participants in Parts A-C with >= 12 months follow-up [2 half-dose Part A + 12 full-dose Parts B/C; excludes any dosed participants with < 12 months follow-up], 14/14 C-peptide+ engraftment in that analyzed population, 12/12 full-dose original NEJM glycemic endpoint, 11/12 D365 CGM Fig. 3, 10/12 insulin-independent + 2/12 prohibited peri-infusion glucocorticoids; 2 deaths in the 14 analyzed participants: 1 fatal cryptococcal meningitis (~19.5 months post-infusion following surgery complicated by skull-base injury, prolonged protocol-prohibited systemic glucocorticoids, and concurrent chronic immunosuppression) assessed as unrelated to zimislecel BUT related to the chronic immunosuppressive regimen, and 1 progression of pre-existing neurocognitive disease unrelated to zimislecel or IS; Wang 2024: 1 autologous CiPSC rectus-sheath on continued 3-drug liver-tx IS + induction)",
+    "gate_28b_eligibility_binding": {
+      "bound_to_runtime_pinned_side_contract": true,
+      "pinned_side_contract_sha256": "fb774f86c2bac445df8d2c9fdee1cf6bc3b4106566aaeb6b5be4ec37c890ce4b",
+      "unpinned_policy_status": "NON_AUTHORIZING_UNPINNED_POLICY_DIAGNOSTIC",
+      "strict_literal_identifier_matching": true,
+      "day90_mfi_retention_derived_from_linked_raw_mfi": true,
+      "day90_mfi_retention_max_assay_domain_pct": 1000.0,
+      "context_independent_rational_mfi_boundary_enforced": true,
+      "clean_display_decimal_context_trap_immune": true,
+      "display_formatting_overflow_immune": true,
+      "head_to_head_paired_panel_and_candidate_reconciliation_enforced": true,
+      "three_state_incumbent_adjudication_enforced": true,
+      "unresolved_incumbent_verdict": "HOLD_INCUMBENT_COMPARATOR_UNRESOLVED",
+      "eligible_product_tracks": [
+        "CORE_ABX"
+      ],
+      "promotion_eligible_lead_construct_ids": [
+        "ABX_L2_v2_CD64T_IL1RN"
+      ],
+      "non_promotable_controls_and_holds_fail_closed": true,
+      "strict_domain_exact_int_rational_and_bool_validation": true,
+      "quantitative_il1rn_basal_leak_gsis_ap1903_required": true,
+      "il1rn_criteria_classification": "PROSPECTIVE_DESIGN_CRITERIA_NOT_DIRECTLY_MEASURED_IN_DROR_AREND_GIANNOUKAKIS",
+      "trusted_qualification_store_required": true,
+      "trusted_store_operational_deployment_dependencies": "Independent QA operator control, verified external store provenance, write-restricted access policy, and separation of duties (repository snapshot provides record/reference handling with synthetic test fixtures).",
+      "self_attested_inline_records_accepted": false,
+      "summary_flag_only_max_verdict": "COMPONENT_PASS_CIITA_ARBITRATION_ONLY_PENDING_FULL_GY025",
+      "retain_incumbent_lead_promotion_authorized": false,
+      "full_promotion_requires_trusted_store_same_lot_records": [
+        "GATE_0V_WHOLEGRAFT",
+        "RULE_S11_MOLECULAR_BATTERY",
+        "GY025_TIER6B_MASTER_LOT_OUTGROWTH",
+        "PAIRED_L2V3_INCUMBENT_COMPARATOR"
+      ]
+    },
+    "structural_contact_assembly_scope": {
+      "pdb_4w4o_biological_assembly_ids": [
+        "1"
+      ],
+      "pdb_4x4m_biological_assembly_ids": [
+        "1",
+        "2"
+      ],
+      "cognate_assembly_engineered_contacts_within_4p5A": 0,
+      "asymmetric_unit_non_cognate_note": "In the 4X4M asymmetric unit crystal lattice, N163S (F:SER163 OG, Biological Assembly 2) lies 4.225 A from A:GLN438 O on non-cognate Fc chain A of Biological Assembly 1.",
+      "pdb_mmcif_chain_id_namespace": "label_asym_id_preferred_with_auth_asym_id_fallback",
+      "pdb_4x4m_asm2_label_chains_L_M_glycan_heavy_atoms": 24,
+      "pdb_4x4m_asm2_min_engineered_mutation_dist_to_partner_protein_A": 7.709,
+      "pdb_4x4m_asm2_min_engineered_mutation_dist_to_partner_glycan_A": 21.821
+    },
+    "siglec_research_comparator_operational_status": "PRESPECIFIED_RESEARCH_CRITERIA_NOT_YET_WIRED_TO_LIMS_OR_RUNTIME_VERIFIER",
+    "gate_28c0_rhtgm2_requirement_attribution": "Established on its own terms by DEC-120 Gate 28-C0 to exclude guinea-pig gtTGase (GY-013 is cited strictly as xenogeneic-protein rationale; GY-013 governs catalase).",
+    "portable_installed_check_contract": {
+      "modeb_fasta_required": true,
+      "side_contract_runtime_pin_enforced": true,
+      "decoupled_from_python_version_and_private_xml_cache": true,
+      "gate_28a_and_cmc_unit_tests_total": 68,
+      "arbitration_unit_tests_total": 60
+    },
+    "companion_protocol_doc": "docs/GATE-28-ABX-CD64T-IL1RN-AND-H1-PROTOCOL.md",
+    "side_contract_path": "data/protocols/iip0041_abx_cd64t_il1rn_side_contract_v0.8.0.json",
+    "side_contract_sha256": "fb774f86c2bac445df8d2c9fdee1cf6bc3b4106566aaeb6b5be4ec37c890ce4b",
+    "modeb_construct_fasta": "data/constructs/islet1_abx_cd64t_il1rn_modeb_v0.8.0.fasta",
+    "modeb_construct_fasta_sha256": "77280c9a1bf8050b02e7aea0dba69ff40f4f71892e0bca23bc8b77c47601725e",
+    "standalone_verifier": "scripts/verify_iip0041_clinical_h1_cd64t_siglec.py",
+    "graveyard_guardrail_id": "OFFGRID_GUARD_019_ECTOPIC_ST6GAL1_SIALYLTRANSFERASE_NONSPECIFIC_GLYCAN_REMODELING",
+    "graveyard_card_id": "GY-029",
+    "go_scope_donors": [
+      "ABX_L2_v2_CD64T_IL1RN",
+      "ABX_L2_v2_CTRL_CD64T_ONLY",
+      "ABX_L2_v2_CTRL_IL1RN_ONLY"
+    ],
+    "archived_hold_comparator_donors": [
+      "ABX_L2_v2_CD64T_CD46WT_COMP",
+      "ABX_L2_v2_CTRL_CD46WT_ONLY",
+      "ABX_L2_v2_CD64T_CFH_CD55_COMP"
+    ],
+    "gates": [
+      "Gate_28_A",
+      "Gate_28_B",
+      "Gate_28_C0",
+      "Gate_28_C1"
+    ],
+    "playbook_sec4120_untouched": true,
+    "playbook_sec4120_canonical_body_sha256": "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8",
+    "playbook_rendered_layer_scope_footer_sha256": "2377b9ca900090493d537884ecc0906eb3e17562eb8bb686cee7480b00846117",
+    "primary_citations": [
+      "PMID:2139669",
+      "PMID:10480601",
+      "PMID:18023480",
+      "PMID:28092375",
+      "PMID:28494868",
+      "PMID:34130115",
+      "PMID:37643018",
+      "PMID:39326417",
+      "PMID:40544428",
+      "PMID:41543848",
+      "PMID:42875686"
+    ],
+    "authoritative_attempted_lot_metric": "measured_weighted_cmc_readiness",
+    "empirical_product_readiness_scope": "DIAGNOSTIC_UNWEIGHTED_RECIPIENT_RATE_PRODUCT_ONLY",
+    "promotion_eligible_lead_donor": "ABX_L2_v2_CD64T_IL1RN",
+    "included_non_promotable_single_cargo_controls": [
+      "ABX_L2_v2_CTRL_CD64T_ONLY",
+      "ABX_L2_v2_CTRL_IL1RN_ONLY"
+    ],
+    "wave5_scope_eligibility_distinction": "Within the 3-donor active Wave-5 Go Scope, ONLY ABX_L2_v2_CD64T_IL1RN is a promotion-eligible therapeutic lead candidate (promotion_eligible=true); ABX_L2_v2_CTRL_CD64T_ONLY and ABX_L2_v2_CTRL_IL1RN_ONLY are included strictly as non-promotable single-cargo attribution controls (promotion_eligible=false).",
+    "typed_raw_cmc_ancestry_error_propagation_enforced": true,
+    "strict_duplicate_key_json_intake_nullifies_ancestry_outputs": true,
+    "icc_variance_component_convention": {
+      "definition": "Separate additive variance-component shares rho_bank = sigma_bank^2 / sigma_tot^2 (MCB level) and rho_lot = sigma_lot^2 / sigma_tot^2 (lot-within-MCB level), with total same-lot correlation rho_lot + rho_bank and non-negative residual 1 - rho_lot - rho_bank >= 0.",
+      "rho_lot_min": 0.05,
+      "rho_bank_min": 0.02,
+      "icc_sum_max": 1.0,
+      "sum_exceeds_one_failure_code": "INVALID_ICC_SUM_EXCEEDS_ONE",
+      "sensitivity_reporting_required_before_reanchor": true,
+      "sensitivity_examples_60_recipients": {
+        "0.05_0.02": {
+          "deff": 1.53,
+          "n_eff": 39.215686
+        },
+        "0.10_0.05": {
+          "deff": 2.25,
+          "n_eff": 26.666667
+        },
+        "0.15_0.10": {
+          "deff": 3.35,
+          "n_eff": 17.910448,
+          "note": "HOLD"
+        }
+      },
+      "prespecified_scenarios": [
+        {
+          "scenario": "primary_floor",
+          "rho_lot": 0.05,
+          "rho_mcb": 0.02
+        },
+        {
+          "scenario": "moderate_sensitivity",
+          "rho_lot": 0.1,
+          "rho_mcb": 0.05
+        },
+        {
+          "scenario": "high_clustering_sensitivity",
+          "rho_lot": 0.15,
+          "rho_mcb": 0.1
+        }
+      ],
+      "review_status_enum": [
+        "ROBUST_ACROSS_ALL_THREE_PRESPECIFIED_ICC_SCENARIOS",
+        "BOUNDARY_SENSITIVE_DISCLOSED_CLEARS_PRIMARY_AND_MODERATE",
+        "HOLD_FAILS_MODERATE_ICC_SENSITIVITY",
+        "HOLD_FAILS_PRIMARY_ICC_FLOOR"
+      ],
+      "decision_rule": "Every valid-hierarchy Gate 28-A evaluation attaches icc_sensitivity_report across all three prespecified same-cohort scenarios. Failure at primary_floor (0.05, 0.02) or moderate_sensitivity (0.10, 0.05) forces HARD HOLD (HOLD_FAILS_PRIMARY_ICC_FLOOR / HOLD_FAILS_MODERATE_ICC_SENSITIVITY); clearing primary and moderate while high_clustering_sensitivity (0.15, 0.10) holds is explicitly flagged boundary_sensitive_under_high_icc=true with status BOUNDARY_SENSITIVE_DISCLOSED_CLEARS_PRIMARY_AND_MODERATE."
+    },
+    "pass0_unconditional_clinical_ancestry_reconciliation_enforced": true,
+    "exact_bidirectional_rescue_identity_and_cardinality_enforced": true,
+    "infused_cmc_explicit_wcb_attestation_required_when_manifest_declares_wcb": true,
+    "deterministic_nonresponse_reconciled_against_cmc": true,
+    "duplicate_clinical_rescue_order_independent_and_explicit_lot_id_required": true,
+    "three_scenario_icc_sensitivity_report_enforced": true,
+    "early_rejection_explicit_false_flags_enforced": true,
+    "ancestry_alias_semantic_canonicalization_note": "Semantic canonicalization preserves matching working_cell_bank_id <-> wcb_id aliases and matching explicit lot_to_wcb_manifest vs nested WCB declarations (leaving cohort_canonical_sha256 invariant when ancestry identity is preserved), whereas any semantic ancestry mutation, conflict, widening, or unrecognized alias changes the canonical digest and fails closed.",
+    "decision_control_flags_bound_in_cohort_digest": true,
+    "recipient_wcb_alias_normalized_before_digest": true,
+    "duplicate_rescue_conflict_nullifies_ancestry_and_cluster_stats": true,
+    "explicit_clinical_rescue_fields_strictly_canonical": [
+      "rescue_lot_id",
+      "rescue_lot_ids"
+    ]
+  },
+  "master_2pow20_portfolio_and_option1_trackb_contingency_iip_0042": {
+    "gate_id": "STAGE0_MULTILAYER_PORTFOLIO_CROSSWALK_AND_POLICY_OPTION1_IIP_0042",
+    "decision_id": "DEC-121",
+    "contribution_id": "IIP-0042",
+    "live_headline_odds_delta_pp": 0.0,
+    "current_active_trackb_ev_pp": 0.0,
+    "implementation_scope": "Zero-LIMS-Touch implementation architecture (under Locked Clinical Policy Option 1) split-ship specification backed by standalone verifier scripts/verify_iip0042_master_multilayer_portfolio_crosswalk.py (default canonical IIP-0035 SHA-256 fixture pinning 31320c0e..., strict duplicate-key and finite-number JSON decoder rejecting raw JSON decimal tokens |d| > 10^300 at parse time, preserving exact Decimal for design_effect_deff without binary64 rounding, and enforcing IEEE-754 binary64 float >1e300 / exact int >10**300 in Python callables, mutually exclusive fail-closed --standalone vs --cross-track-dir modes, 24/24 live IIP-0035 scalars exact at shipped 4-dp display precision alongside unrounded L0 <= 5e-9 and 4,096-state <= 1e-12 parity, within-lot crossed paired-donor / two-pass order-independent run-level lot_positive_controls >=90.0% reconciliation covering EVERY observation & fab2_deconvolution plate_or_run_id / global normal_rabbit_igg_isotype_valid=False invalidating inheriting rows unless strictly reconciled unpadded independent matched-IgG provenance [no silent whitespace stripping, exact cross-level agreement with zero silent row override of conflicting lot-level IDs, traceable resolution to verified two-pass independent_matched_igg_controls] / pure subtractive cross-run fab2_deconvolution withholding [fab_run != obs_run unconditionally withheld to HOLD_INVALID_OR_INCOMPLETE_ASSAY with CROSS_RUN_FAB_DECONVOLUTION_UNSUPPORTED_REQUIRES_SAME_RUN_PAIRED_CONTROL until quantitative donor/stratum/dose-matched IgG controls are measured on the same run] / pre-AUC 0.0 ug/mL vehicle baseline validation quarantining invalid or missing vehicle series BEFORE point-level and 0..50 / 1..15 ug/mL AUC adjudication / prespecified matched normal rabbit IgG baselines [cd47 >=80%, hla_e >=80%, viability >=80%, c3d/c5b9 <=10%, lysis <=5%, cd64t <=10%, gsis >=2.5, AUC_IgG >=80%] excluding compromised-control, duplicated-observation, invalid-vehicle, cross-run Fab, and linked intact-IgG-conflicted endpoints from BOTH point-level AND AUC biological FAIL / direct HLA-E binding retention [>=80% abs & >=85% paired PASS, <70% FAIL] / paired trapezoidal 0..50 & 1..15 ug/mL AUC across ALL endpoints / lot-, donor-, and same-run-linked Fab deconvolution Gate 30-ATG-XREACT evaluator [74 self-tests], mirrored full typed Gate 30-SHIELD-SPR evaluator [104 self-tests] synchronized character-for-character across 77/77 shared AST symbols with verify_iip0044 on mandatory cryptographically SHA-256-pinned outcome-blind preregistered_donor_family_roster [reconciled 100% on ALL raw submitted + excluded donor IDs BEFORE deduplication; NEVER optional, NEVER defaults to submitted row count; unpinned/tampered/incomplete/unrostered rosters fail closed to non-authorizing HOLD_INVALID_OR_MISSING_INPUT for donor adjudication while independent valid non-donor SPR failures remain fail-first FAIL with failure_domain='INDEPENDENT_NON_DONOR_SPR' and out-of-spec physicochemical SEC-MALS/DLS material holds as unqualified material with failure_domain=None and physicochemical_out_of_spec_disposition='HOLD_INVALID_OR_MISSING_INPUT_UNQUALIFIED_MATERIAL'; confirmatory cytotoxicity PASS requires 100% measured valid rostered donors with 0 pre-assay exclusions; exact Boole FWER <= 0.05 applies strictly to the fixed-roster donor cytotoxicity family [fwer_bound_scope='FIXED_ROSTER_DONOR_CYTOTOXICITY_FAMILY_ONLY_NOT_UNION_WITH_SPR_OR_SUPPRESSION'] conditional on external outcome-blind custody before readouts], machine-checked read-only trackb_shield_trigger_state + adjudicator chain, cluster-conservative distribution-free exact Clopper-Pearson donor responder-proportion suppression inference [estimand P(suppression_pct >= 70.0%) over fixed N_roster and expression-batch/assay-run/joint connected-component clusters; narrowed strictly to sampling_design_class == 'SIMPLE_RANDOM_OR_CONSECUTIVE_INDEPENDENT_T1D_COHORT', routing STRATIFIED_INDEPENDENT_T1D_HLA_DQ_COHORT to non-authorizing HOLD with STRATIFIED_COHORT_REQUIRES_TARGET_WEIGHTED_SUPPRESSION_ESTIMATOR while preserving independent SPR FAIL and fixed-roster Bonferroni cytotoxicity FAIL; mandatory donor_sampling_and_independence_design + per-donor assay_run_id; confirmatory PASS requires >= 9 disjoint batch/run clusters + suppression assay acceptance range [-1000.0, 100.0]% + anti-enhancement min >= 0.0% + mean >= 70.0%; FAIL requires suppression_inference_authorized_by_sampling_design=True and cluster-conservative L95_CP(k_lt_40) > 60.0%; suppression_responder_u95_scope='DESCRIPTIVE_DIAGNOSTIC_ONLY_NO_MARGINAL_UPPER_COVERAGE_GUARANTEE'; overflow-immune Student-t strictly non-authorizing diagnostic], two-pass order-independent canonical key uniqueness across all 5 evidence lists prior to biological adjudication, row-level SPR validity/registration gating excluding invalid/unregistered/conflicted rows from bio FAIL, pre-adjudication HIP11 parent-batch register-QC binding AND WT15 peptide_sequence + peptide_reagent_lot_id linkage on BOTH on-target HLA-DQ8 + native WT InsB:9-23 and cross-allele off-target HLA-DQ8-trans + WT InsB:9-23 against validated parent-batch register_qc_records, construct-bound expression_batch_ids rejecting empty construct_ids with >= 3 distinct linked passing Comp1 batches + >= 3 distinct linked passing Comp2 batches + comparator/cocktail construct binding, all 4 on-target analytes / 4 Comp1 + 3 Comp2 off-target controls / 6 comparators / optional physical 14-aa 1JK8 control [omitted or JSON null both PASS; non-null strictly validated] vs mandatory 15-aa WT InsB:9-23 + 12-aa 6DFX register QC / quantitative SEC-MALS >=95.0% monomer + DLS PDI <=0.15 + zero-aggregate QC reconciliation distinguishing PHYSICOCHEMICAL_OUT_OF_SPEC_MATERIAL_UNQUALIFIED_HOLD from PHYSICOCHEMICAL_MISSING_OR_MALFORMED_INPUT_HOLD / mandatory typed T1D donor eligibility, qualifying T1D donor hla_genotype allowlist, mandatory typed contradiction-guarded gy018_independence_justification, GY-018-compliant exact design_effect_deff == 1.0 [zero tolerance preserved as exact Decimal from JSON] and n_eff == raw_independent_units_n >= 60 gating invalid/ineligible donors out of confidence bounds / fixed-roster Bonferroni FWER <= 0.05 cytotoxicity FAIL rule at alpha_donor=0.05/N_roster & two-sided cytotoxicity CI validation, verified published trial-cohort NCT mapping audit [4 self-tests], bounded deterministic GATE-30 Markdown alignment parity check, Track-B HOLD/owner-reauth EV model, L1_LIVE_5ARM_WU3 [phi=0.25] & L1_LIVE_5ARM_WU4 [phi=0.50] baseline IDs, 3-incumbent-arm / 4,096-state checkerboard stress test, Foundry-only [+0.0225-0.0852 pp] vs full Wave-5 zero-drug [+0.66-1.18 pp] additive EV distinction at phi=0.25 with PK/renal discount, fail-closed Gate 30-TOS-QUARANTINE verifying per-artifact manifest.json SHA-256 + byte size, symmetric public-bundle .openislet_public_bundle marker requirement whenever public_export_file_inventory is declared [failing closed with invalid-public-marker if deleted/invalid], exact public disk membership + 17/17 hardcoded pre-Wave-5 structure pins + 23 distinct Wave-5 files + DEC-120..118 + decoded JSON coordinate scanning with explicit external root-manifest trust boundary), additive side-contract data/protocols/iip0042_portfolio_and_trackb_side_contract_v0.8.0.json, and standalone companion doc docs/GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md. Existing scripts/wetlab_contract.py, scripts/ingest_wetlab_results.py, data/protocols/wetlab_endpoint_contract_v0.8.0.json, Playbook canonical §4.1.20 authored section body (e3fb5ec7..., rendered footer 2377b9ca... tracked separately), and all live Idea Graveyard rules remain 0-byte untouched. Adds 11 primary publication records to Ring-1 (explicitly noting repeated trial cohorts NCT02215200 x2 [TrialNet low-dose ATG / ATG+GCSF new-onset T1D: PMID:30012675, PMID:30967424] and NCT01030861 x4 [TrialNet TN-10 teplizumab prevention trial, enrolled participants who already had stage 2 T1D at baseline with 16/44 vs 4/32 endpoint denoting no diagnosed stage 3 T1D: PMID:31180194, PMID:33658358, PMID:39137044, PMID:41026533], plus separate cohorts NCT01106157 [Lin 2021 5-year established-T1D ATG/GCSF follow-up: PMID:33632742 / PMC8173803] and NCT04509791 [MELD-ATG: PMID:40976248], and PETITE-T1D PMID:41196293 enrolling stage 2 T1D at baseline), moves Beese 2025 (PMID:40598585) strictly to secondary_summary_citations, and marks M0300:L2 unvalidated_transfer non-certifying (primary_certification_eligible=false).",
+    "locked_policy_option": "POLICY_OPTION_1: Design A excludes ATG/lymphodepleting induction unconditionally (Track A targets zero chronic systemic recipient immunosuppression; rescue fail-safe prodrug AP1903 and any future investigational Islet-SHIELD protein exposure are explained individually to patients); Track A (Stage-0 investigational 2-component Islet-SHIELD cocktail with unspecified delivery/formulation/dosing pending qualification: rounded sequence-derived unmodified average masses 6.77 kDa [6.76672 kDa] QF09_pI2 + 6.49 kDa [6.49247 kDa] Comp2_T006; expected to undergo rapid renal clearance unless formulated/extended, construct-specific PK unmeasured) is the primary strategy under full typed fail-first Gate 30-SHIELD-SPR precedence (pre-adjudication ValueError on non-finite or overflowing inputs [raw JSON decimal |d| > 10^300; Python binary64 float > 1e300 and exact int > 10**300]; FAIL > HOLD_INVALID_OR_MISSING_INPUT > HOLD_CYTOTOXICITY_U95_EXCEEDS_5PCT > HOLD_OBSERVED_NONZERO_CYTOTOXICITY > HOLD > PASS; mandatory cryptographically SHA-256-pinned outcome-blind preregistered_donor_family_roster reconciled 100% on ALL raw submitted + excluded donor IDs BEFORE deduplication [NEVER optional, NEVER defaults to submitted row count; invalid rosters block overall PASS and donor-based FAIL while independent valid non-donor SPR FAIL remains fail-first FAIL with failure_domain='INDEPENDENT_NON_DONOR_SPR' and out-of-spec physicochemical SEC-MALS/DLS material holds as unqualified material with failure_domain=None; confirmatory cytotoxicity PASS requires 100% measured valid rostered donors with 0 pre-assay exclusions; exact Boole FWER <= 0.05 applies strictly to the fixed-roster donor cytotoxicity family conditional on external outcome-blind custody before readouts]; cluster-conservative distribution-free exact Clopper-Pearson suppression responder-proportion inference over fixed N_roster and expression-batch/assay-run/joint connected-component clusters [narrowed strictly to sampling_design_class == 'SIMPLE_RANDOM_OR_CONSECUTIVE_INDEPENDENT_T1D_COHORT', routing STRATIFIED_INDEPENDENT_T1D_HLA_DQ_COHORT to non-authorizing HOLD with STRATIFIED_COHORT_REQUIRES_TARGET_WEIGHTED_SUPPRESSION_ESTIMATOR while preserving independent SPR FAIL and fixed-roster Bonferroni cytotoxicity FAIL; mandatory donor_sampling_and_independence_design + assay_run_id; PASS: >= 9 disjoint batch/run clusters + suppression assay acceptance range [-1000.0, 100.0]% + anti-enhancement min >= 0.0% + mean >= 70.0%; FAIL: suppression_inference_authorized_by_sampling_design=True and cluster-conservative L95_CP(k_lt_40) > 60.0%; U95 descriptive diagnostic only; overflow-immune Student-t non-authorizing diagnostic only]; two-pass order-independent canonical key uniqueness and row-level SPR validity/registration gating; pre-adjudication HIP11 parent-batch register-QC binding and WT15 peptide_sequence + peptide_reagent_lot_id linkage on BOTH on-target and cross-allele off-target rows; construct-bound expression batches with >= 3 Comp1 and >= 3 Comp2 passing batches; mandatory typed T1D donor eligibility, typed contradiction-guarded gy018_independence_justification, and exact GY-018 design_effect_deff == 1.0 [zero tolerance preserved as exact Decimal from JSON] and N_eff == raw_independent_units_n >= 60 per qualifying HLA-DQ donor; fixed-roster Bonferroni FWER <= 0.05 cytotoxicity FAIL at alpha_donor = 0.05 / N_roster; separating mandatory reference identities 14-aa PDB 1JK8 chain C LVEALYLVCGERGG [optional physical bench reagent — omitted or JSON null both PASS], 15-aa native WT InsB:9-23 SHLVEALYLVCGERG target reagent, and 12-aa 6DFX p8E9E VEELYLVAGEEG Register-3 comparator); Gate 30-ATG-XREACT is the first adjudicated gate (ordered BEFORE Gate 30-SHIELD-SPR) governing the optional Track-B Day-1 0.5 mg/kg MELD-ATG (+ Day-2 masked placebo with protocol concomitant/corticosteroid premedication context) fallback, strictly gated on within-lot crossed paired-donor / two-pass order-independent run-level lot_positive_controls >= 90.0% / global normal_rabbit_igg_isotype_valid=False invalidating inheriting rows absent unpadded, cross-level-consistent, traceable independent_matched_igg_controls provenance / pure subtractive cross-run fab2_deconvolution withholding (fab_run != obs_run unconditionally withheld to HOLD_INVALID_OR_INCOMPLETE_ASSAY with CROSS_RUN_FAB_DECONVOLUTION_UNSUPPORTED_REQUIRES_SAME_RUN_PAIRED_CONTROL until quantitative donor/stratum/dose-matched IgG controls are measured on the same run) / pre-AUC 0.0 ug/mL vehicle baseline validation / prespecified matched rabbit-IgG baselines (incl. HLA-E >= 80.0%, excluding compromised-control, invalid-vehicle, cross-run Fab, and linked intact-IgG-conflicted endpoints from BOTH point-level AND AUC bio FAIL) / direct HLA-E binding retention & paired AUC across all endpoints / lot-, donor-, and same-run-linked Fab-deconvolution worst-lot independent Gate 30-ATG-XREACT PASS across >= 2 commercial lots AND Gate 30-SHIELD-SPR complete zero-hold FAIL with machine-checked derived_summary.trackb_shield_trigger_state in {ELIGIBLE_CANDIDATE_SHIELD1_ONLY_COMP2_FAIL_PENDING_XREACT_AND_OWNER_REAUTH, ELIGIBLE_CANDIDATE_OVERALL_SHIELD_FAIL_PENDING_XREACT_AND_OWNER_REAUTH} AND explicit owner re-authorization (0.00 pp live active EV today; live public odds held at 50.7782% 3x2 / 60.6439% locked [61.5921% modular, ~62% shorthand] W_U3 baseline). Zero new Idea Graveyard IDs allocated.",
+    "primary_citations": [
+      "PMID:20086230",
+      "PMID:22099783",
+      "PMID:30012675",
+      "PMID:30569273",
+      "PMID:30967424",
+      "PMID:31180194",
+      "PMID:33632742",
+      "PMID:33658358",
+      "PMID:37861217",
+      "PMID:39137044",
+      "PMID:40447640",
+      "PMID:40976248",
+      "PMID:41026533",
+      "PMID:41196293"
+    ],
+    "secondary_summary_citations": [
+      "PMID:40598585"
+    ],
+    "secondary_citation_role_note": "PMID:40598585 (Beese et al. 2025 network meta-analysis) is classified as correspondence_or_secondary_summary in CEG (PMID:40598585:L1 primary_certification_eligible=false) and excluded from Ring-1 primary publications; cited strictly as secondary synthesis context."
+  },
+  "wholegraft_gate0v_composite_and_nw08_calibration_iip_0043": {
+    "gate_id": "STAGE0_WHOLEGRAFT_GATE0V_COMPOSITE_AND_NW08_CALIBRATION_IIP_0043",
+    "decision_id": "DEC-122",
+    "contribution_id": "IIP-0043",
+    "live_headline_odds_delta_pp": 0.0,
+    "companion_protocol_doc": "docs/GATE-0V-WHOLEGRAFT-PROTOCOL.md",
+    "required_evaluators": [
+      "scripts/wetlab_contract.py",
+      "scripts/verify_iip0043_wholegraft_gate0v_and_calibration.py",
+      "scripts/evaluate_gate0v_composite_release.py"
+    ],
+    "product_family_to_tier_allowlist": {
+      "ALLOGENEIC_MCB_BANKED": [
+        "BANK_QUALIFICATION",
+        "LOT_RELEASE_SURROGATE"
+      ],
+      "ALLOGENEIC_ABX_SIDE_CONTRACT": [
+        "BANK_QUALIFICATION",
+        "LOT_RELEASE_SURROGATE"
+      ],
+      "AUTOLOGOUS_D1B_AUTO_C": [
+        "AUTOLOGOUS_D1B_PROCESS_QUAL"
+      ],
+      "enforcement_rule": "AUTOLOGOUS_D1B_PROCESS_QUAL is strictly allowed ONLY for canonical autologous D1b-Auto-C variants (ISLET1_D1_AUTO_*). Allogeneic products submitted under AUTOLOGOUS_D1B_PROCESS_QUAL (even with matching external QA process-record digest and product_variant_id) and autologous D1b products submitted under BANK_QUALIFICATION or LOT_RELEASE_SURROGATE fail closed with HOLD_INAPPLICABLE_QUALIFICATION_TIER_FOR_PRODUCT_FAMILY (exit 2)."
+    },
+    "mandatory_bank_genotype_stratum_binding_rule": "Every authenticated BANK_QUALIFICATION record in --trusted-qualification-store MUST declare a recognized canonical antiviral_genotype_stratum matching BOTH the current LOT_RELEASE_SURROGATE lot AND the mandatory verified original JSON-object archived BANK_QUALIFICATION payload. Missing, unrecognized, or contradictory strata fail closed with HOLD_UNVERIFIED_OR_MISMATCHED_BANK_GENOTYPE_STRATUM and HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE (exit 2); absent or non-object archived bank payloads fail closed with HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD (exit 2).",
+    "extra_lineage_key_and_control_hold_hard_stop_rule": "Every lineage dictionary across required and supplemental stress regimes, pathogen persistence tables, CD55 strain blocks, and Gate 0V-A panels inspects all submitted keys: unexpected non-canonical lineage keys fail closed with HOLD_UNRECOGNIZED_LINEAGE_KEY_* and undergo full adverse adjudication so failing kill counts, caspase blockade, or viral survivors emit FAIL_HARD_STOP (exit 3). Under a concurrent vehicle-control HOLD (missing, invalid, or s_veh_L975 < 0.10), the 3-state ideal s_veh = 1.0 survivor check evaluates ALL 0 <= k <= n (including zero-event counts k == 0) and escalates to FAIL_HARD_STOP ONLY when conclusively adverse (deterministic hard stop such as k > n, viable viral outgrowth/survivors >= 1, caspase < 5.0x, or one-sided LOWER Clopper-Pearson bound L_ideal > cap); intervals straddling the cap (L_ideal <= cap < U_ideal, including zero-event cases such as 0/1,000 at 24 h or 72 h giving L_ideal = 0 <= cap < U_ideal = 0.00368208 as well as 1/5,000 vs 0.001 or 1/20,000 vs 0.0001) remain HOLD_INCOMPLETE_OR_UNDERPOWERED with INDETERMINATE_INTERVAL_STRADDLING_CAP_UNDER_CONTROL_HOLD and sentinel hold HOLD_INDETERMINATE_INTERVAL_STRADDLING_CAP_UNDER_CONTROL_HOLD.",
+    "composite_release_authority_rule": "BANK_QUALIFICATION emits PASS_WHOLEGRAFT_BANK_QUALIFICATION / PASS_COMPOSITE_BANK_QUALIFICATION (never clinical release) exclusively for canonical allogeneic MCB-banked products. LOT_RELEASE_SURROGATE emits PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE (standalone verify_iip0043 evidence boundary) or PASS_COMPOSITE_CLINICAL_RELEASE (composite clinical release) strictly for canonical allogeneic MCB-banked products upon resolving and verifying BOTH prior MCB BANK_QUALIFICATION approval AND its mandatory original JSON-object archived BANK_QUALIFICATION payload (archived_bank_payload_verified == true) solely from an independent external --trusted-qualification-store (verifying sha256, mcb_id, canonical product_variant_id, canonical product-family-to-tier allowlist, bank_payload_sha256, bank_lot_id, BANK_QUALIFICATION tier, mandatory recognized antiviral_genotype_stratum bound across bank record, archived bank payload, and current lot, operational_tier==BANK_QUALIFICATION, approved_by_authority_id, and underlying dual-evaluator PASS). In composite clinical release (legacy_evaluator active), the archived bank payload MUST be a complete composite bank archive containing BOTH gate0v_wholegraft_payload AND legacy_stage0_observations, validated through the EXACT SAME shared canonical composite-envelope validator (validate_canonical_composite_envelope: mandatory canonical top-level product_variant_id — never alias-only — plus exhaustive independent reconciliation of every supplied tier field across top-level, nested Gate-0V, and legacy sections against BANK_QUALIFICATION) AND MUST pass live Gate-0V replay (archived_bank_payload_live_g0v_revalidation_passed == true), live read-only wetlab_contract.py replay (archived_bank_payload_live_legacy_revalidation_passed == true), AND live composite bank replay (archived_bank_payload_live_composite_revalidation_passed == true, archived_bank_payload_live_revalidation_passed == true); any archived envelope mismatch emits HOLD_ARCHIVED_BANK_ENVELOPE_MISMATCH plus the exact direct composite hold token (HOLD_COMPOSITE_OPERATIONAL_TIER_MISMATCH / HOLD_COMPOSITE_MISSING_TOP_PRODUCT_VARIANT_ID) with archived_bank_payload_live_revalidation_passed == false (exit 2). Plain standalone whole-graft-only bank archives lacking archived legacy observations fail closed immediately in composite mode with HOLD_MISSING_ARCHIVED_LEGACY_PAYLOAD_FOR_COMPOSITE_RELEASE, HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD, and HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE (exit 2; plain standalone whole-graft archive support — likewise requiring canonical product_variant_id and reconciling operational_tier against BANK_QUALIFICATION — is retained strictly at the standalone verify_iip0043 evidence boundary when legacy_evaluator is None). AUTOLOGOUS_D1B_PROCESS_QUAL emits PASS_WHOLEGRAFT_AUTOLOGOUS_PROCESS_QUAL / PASS_COMPOSITE_AUTOLOGOUS_CLINICAL_RELEASE (contingent on legacy execution_supported promotion) strictly for canonical autologous ISLET1_D1_AUTO_* variants via externally verified process-qualification store, active edited-genotype non-inferiority, and adventitious-agent panel digest. Deployment prerequisite: independent QA operator administration, write-restricted/tamper-evident storage control, and separation of duties over --trusted-qualification-store. Required and supplemental stress/pathogen arms inspect all submitted keys (rejecting extra non-canonical lineage keys fail-closed), preserve independently conclusive FAIL_HARD_STOP evidence under concurrent vehicle-control holds, and adjudicate every submitted supplemental observation consistently (exit 3 on adverse findings; exit 2 on incomplete/uncalibrated/underpowered arms).",
+    "trusted_qualification_store_deployment_prerequisite": "Software record-content, authority-ID, and canonical SHA-256 verification leave independent QA operator administration, write-restricted/tamper-evident storage control, and separation of duties between lot submitters and --trusted-qualification-store administrators as mandatory deployment prerequisites.",
+    "canonical_product_reconciliation_rule": "Resolve product_variant_id strictly against data/protocols/islet1_product_definitions_v0.8.0.json plus allowlisted IIP-0041 side-contract ABX_L2_v2_* donors (zero substring inference); reconcile exact product_variant_id, product-family-to-tier allowlist, lot_id/current_lot_id, and mcb_id across composite envelope, wetlab_contract.py output, external QA store, and Gate 0V record; verify genotype compatibility against canonical product alleles.",
+    "tier_distinct_gate0v_pass_verdicts": {
+      "BANK_QUALIFICATION": "PASS_WHOLEGRAFT_BANK_QUALIFICATION",
+      "LOT_RELEASE_SURROGATE": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "AUTOLOGOUS_D1B_PROCESS_QUAL": "PASS_WHOLEGRAFT_AUTOLOGOUS_PROCESS_QUAL"
+    },
+    "gates": [
+      "Gate_0V_A",
+      "Gate_0V_B",
+      "Gate_0V_Geno",
+      "Gate_0V_Kill",
+      "NW_08_3DFVM_OCR_Dispatch_Solver"
+    ],
+    "proposed_assay_cutoffs_note": "All quantitative Gate 0V cutoffs, dual ddPCR targets, and non-inferiority margins are proposed engineering qualification criteria pending physical exact-product wet-lab validation.",
+    "negative_control_u95_pct_max": 0.15,
+    "negative_control_n_min": 20000,
+    "negative_control_max_admissible_k_at_n20000": 20,
+    "negative_control_u95_at_k20_pct": 0.145277,
+    "negative_control_u95_at_k21_pct": 0.151167,
+    "modeled_two_stage_screening_control_15panel_pass_pct": 97.6508,
+    "modeled_two_stage_screening_control_scope": "97.6508% is strictly the modeled two-stage screening/control clean-lot pass probability at fixed sample sizes (n_panel = 15,990 cells/panel, n_ctrl = 20,000 uninfected controls/panel) across 15 independent panels at nominal Stage-1 FPR = 5e-4 under perfect Stage-2 confirmation; it models ONLY the Stage-1 screen-burden and negative-control FPR checks and does NOT model full-protocol pass probability across spike calibrants, latent ddPCR, Gate 0V-A, Gate 0V-Geno, or Gate 0V-Kill.",
+    "negative_control_15panel_clean_lot_pass_pct_at_fpr_5e4": 97.6508,
+    "negative_control_15panel_pass_probability_scope": "97.6508% is strictly the modeled two-stage screening/control clean-lot pass probability at fixed sample sizes (n_panel = 15,990 cells/panel, n_ctrl = 20,000 uninfected controls/panel) across 15 independent panels at nominal Stage-1 FPR = 5e-4 under perfect Stage-2 confirmation; it models ONLY the Stage-1 screen-burden and negative-control FPR checks and does NOT model full-protocol pass probability across spike calibrants, latent ddPCR, Gate 0V-A, Gate 0V-Geno, or Gate 0V-Kill.",
+    "numerical_evidence_scope_distinction": {
+      "supplied_assay_interval_and_replicate_summaries": "Gate 0V-Geno paired edited-vs-WT antiviral non-inferiority (edited_minus_wt_day14_log10_reduction_l95, paired_noninferiority_replicates_n >= 6) and Gate 0V-B acute 72-h titer U95 / Day-14 log10 reduction L95 fields consume caller-supplied assay interval and replicate summaries rather than recomputing confidence intervals from raw replicate titers.",
+      "raw_count_recomputed_decimal_clopper_pearson_bounds": "Gate 0V-B Day-28 viral persistence U_lin, uninfected negative-control U95 (<= 0.15% on n >= 20,000), dual healthy + fragile spike-calibrant recovery lower bounds (eta >= 0.80), dual-target latent/defective-genome ddPCR bounds, powered CD46_WT / per-strain per-lineage CD55_FULL_LENGTH persistence bounds, and ALL Gate 0V-Kill 24-h, 72-h, vehicle-survival, calibrant, Estimand 1, and Estimand 2 erasure bounds are independently recomputed from raw integer counts via outward-directed Decimal Clopper-Pearson arithmetic."
+    },
+    "gate0v_kill_bonferroni_per_estimand_alpha_budgets": {
+      "scope": "Guarantees >= 95.0% directional one-sided confidence across all estimated component parameters within each individual lineage x stress-regime estimand. For paired 24-h and 72-h ratio bounds, the upper limit (u_treated / prod_i l_den_i) and lower limit (l_treated / prod_i u_den_i) are separate directional one-sided confidence statements at >= 1 - (alpha_treated + alpha_veh) = 0.950 each using the same per-component tail budgets, NOT a simultaneous two-sided interval at that same unsplit alpha (by intersection-union, min(eta_healthy_L, eta_fragile_L) uses single alpha_eta = 0.005); NOT simultaneous familywise coverage across all 5 lineages x 5 regimes. Exact Clopper-Pearson directional confidence is certified strictly at deff == 1.0 (verified independent binary observations, matching GY-018 and IIP-0044); clustered deff > 1.0 routes to non-authorizing HOLD_CLUSTERED_DEFF_GT_1_REQUIRES_CLUSTER_LEVEL_INFERENCE.",
+      "paired_24h_and_72h_vehicle_adjusted_ratios": {
+        "alpha_veh": 0.025,
+        "alpha_surv": 0.025,
+        "union_bound_sum": 0.05,
+        "confidence_statement_type": "DIRECTIONAL_ONE_SIDED_SEPARATE_AT_1_MINUS_ALPHA_SUM"
+      },
+      "estimand1_per_total_input": {
+        "alpha_veh": 0.025,
+        "alpha_eta": 0.005,
+        "alpha_escape": 0.005,
+        "union_bound_sum": 0.035,
+        "confidence_statement_type": "DIRECTIONAL_ONE_SIDED_UPPER_AT_1_MINUS_ALPHA_SUM"
+      },
+      "estimand2_indirect_conditional_on_sveh_inf_ge_bulk": {
+        "alpha_veh": 0.015,
+        "alpha_prev": 0.015,
+        "alpha_eta": 0.005,
+        "alpha_escape": 0.015,
+        "union_bound_sum": 0.05,
+        "confidence_statement_type": "DIRECTIONAL_ONE_SIDED_UPPER_AT_1_MINUS_ALPHA_SUM"
+      },
+      "estimand2_direct_without_indirect_survival_inequality": {
+        "alpha_inf_veh": 0.025,
+        "alpha_eta": 0.005,
+        "alpha_escape": 0.02,
+        "union_bound_sum": 0.05,
+        "sampling_model_qualifier": "DIRECT_EXACT_BINOMIAL_RATIO_WITHOUT_INDIRECT_SURVIVAL_INEQUALITY_CONDITIONAL_ON_REPRESENTATIVE_PAIRED_ALIQUOTS",
+        "confidence_statement_type": "DIRECTIONAL_ONE_SIDED_UPPER_AT_1_MINUS_ALPHA_SUM"
+      },
+      "confidence_statement_type": "DIRECTIONAL_ONE_SIDED_SEPARATE_AT_1_MINUS_ALPHA_SUM",
+      "ratio_estimand_domain": "[0, +infinity)",
+      "u_ratio_clamped_to_unity": false,
+      "exact_directional_confidence_deff_scope": "EXACT_INDEPENDENT_BINOMIAL_BONFERRONI_DEFF_EQ_1_ONLY",
+      "clustered_deff_gt_1_disposition": "HOLD_CLUSTERED_DEFF_GT_1_REQUIRES_CLUSTER_LEVEL_INFERENCE",
+      "zero_denominator_boundary_conventions": {
+        "0_over_0": "empirical_ratio_point_estimate_dec=None, bounds_ordered_l_le_point_le_u=None, bounds_ordered_l_le_u=true, u_ratio=+Infinity",
+        "k_gt_0_over_0": "empirical_ratio_point_estimate_dec=+Infinity, bounds_ordered_l_le_point_le_u=true, u_ratio=+Infinity"
+      }
+    },
+    "mandatory_dual_ddpcr_target_panels": {
+      "hcmv": [
+        "UL138",
+        "UL55"
+      ],
+      "cvb4_e2_and_cvb3": [
+        "CVB_5PRIME_DELETION_POS_RNA",
+        "CVB_5PRIME_DELETION_NEG_RNA"
+      ]
+    },
+    "lineage_accounting_reconciliation_rule": "Enforce exact total_viable_cells_acquired_n == sum(cells_assigned_n) + lineage_unassigned_cells_n, unassigned <= 5.0%, and mandatory unassigned_fraction_viral_readout (stage2_confirmed_infectious_k == 0 hard stop).",
+    "stressed_switch_same_aliquot_reconciliation_rule": "Infected Gate 0V-Kill arms strictly require the published SAME_72H_ALIQUOT count-reconciliation mode (pre_ap1903_lineage_input_cells_n == ap1903_72h_input_n and post_ap1903_viable_survivors_total_n == ap1903_72h_viable_survivors_k) with a valid aliquot_linkage_id for release authorization. Any non-same-aliquot mode (including PAIRED_HIGH_INPUT_ALIQUOT with mismatched counts, even with a syntactically valid 64-hex digest) fails closed to non-authorizing HOLD (HOLD_NON_SAME_ALIQUOT_UNVERIFIED_COUNT_RECONCILIATION, exit 2; never PASS_WHOLEGRAFT_BANK_QUALIFICATION), while all downstream adverse escape, caspase, and viable viral-survivor checks continue to execute so adverse findings always preserve FAIL_HARD_STOP (exit 3).",
+    "ectopic_receptor_addenda": [
+      "CD46_WT",
+      "CD55_FULL_LENGTH"
+    ],
+    "cd55_required_echovirus_strains": [
+      "echovirus_7",
+      "echovirus_11"
+    ],
+    "cd55_addendum_powered_denominator_required": true,
+    "cd55_per_strain_per_lineage_attributable_addendum_rule": "cd55_tropic_echovirus_addendum requires separate attributable strain_results blocks for BOTH echovirus_7 AND echovirus_11, each with per-strain acute/Day-14/Day-28 clearance, per-strain SHA-256 evidence digest, and per-strain x 5-lineage (beta, alpha, delta, plvap_iec, pericyte) raw persistence counts (confirmed_k == 0, cells_screened_n) individually clearing exact-Decimal Clopper-Pearson U <= 5e-4. Legacy aggregate-only blocks or missing strains/lineages fail closed with HOLD_INCOMPLETE_OR_UNDERPOWERED; any confirmed_k >= 1 emits FAIL_HARD_STOP.",
+    "nw08_live_3dfvm_dispatch_entrypoint": "dispatch_and_solve_nw08_measured_ocr",
+    "nw08_min_conservative_z_one_sided_95": 1.6448536269514722,
+    "nw08_live_3dfvm_dispatch_contract": "dispatch_and_solve_nw08_measured_ocr wraps the non-authorizing preliminary screen evaluate_nw08_measured_ocr_trigger (which scales linearized vascular OCR share monotonically with baseline_vasc_ocr_mult and emits release_authorizing=false), carries any caller-supplied p_bed_mmhg boundary-pressure or baseline_vasc_ocr_mult override consistently into BOTH the preliminary screen and the live route-specific 3D FVM solver kwargs (bed_po2_mmhg, verified at runtime inside the FVM operator; unsupported or contradictory overrides fail closed with ValueError), unconditionally computes and verifies the native float64 unrounded baseline directly from the 3D FVM solver at the active (route_id, effective_p_bed, baseline_vasc_ocr_mult) on EVERY call path including default bed pressure (immediately raising ValueError on any stale mismatched caller baseline_min_face_mmhg and never labeling a 4-dp display string as unrounded), strictly enforces conservative one-sided confidence quantile z_one_sided_95 >= 1.6448536269514722 (rejecting negative, zero, or sub-95% quantiles with ValueError in both screen and dispatch), and NEVER skips the candidate 3D FVM solve to emit a release PASS outside the provably monotone zero-increase canonical baseline domain (zero parameter overrides, verified native baseline >= 15.0 mmHg, and measured_ocr_u95 <= baseline_vasc_ocr_mult). For EVERY positive vascular OCR increase (measured_ocr_u95 > baseline_vasc_ocr_mult), EVERY p_bed_mmhg or baseline_vasc_ocr_mult override (including near-floor Route-2 overrides such as p_bed=32.0, base=2.0, meas=2.0997527523 and default 40.0 mmHg base=5.0, meas=10.0), EVERY near-boundary case, and EVERY screen trigger, dispatch_and_solve_nw08_measured_ocr ALWAYS executes the live candidate 3D FVM solver and strictly enforces the immutable canonical CANONICAL_NW08_PO2_FLOOR_MMHG = 15.0 mmHg floor on passes_15mmhg_floor_unrounded and adjudicated_verdict (guaranteeing 100% PASS/FAIL agreement with forced always_solve_3d=True; any custom diagnostic floor is reported strictly in non-authorizing diagnostic_custom_floor_mmhg / diagnostic_passes_custom_floor fields), serializing in-process FVM callback hooks under a thread-safe RLock + try/finally guard; canonical baseline/pressure equality uses exact IEEE-754 float64 equality (zero 1e-12 deadband) plus exact Decimal comparison on measured OCR upper confidence bound so any 1-ULP override or positive OCR increase executes live native 3D FVM. On the monotone zero-increase fast path (solver_executed=false), the returned payload carries the verified native float64 baseline (baseline_min_face_unrounded_mmhg) while leaving candidate face value unset (face_min_mmhg_unrounded=None); across all exercised native-solver cases, the physical 15.0 mmHg floor remains conditional on actual graft geometry, boundary conditions, OCR measurement accuracy, and model validity. Standalone unbound --dispatch-nw08-ocr (STANDALONE_UNBOUND_DIAGNOSTIC_ONLY, lot_binding_verified=false) and direct dispatch_and_solve_nw08_measured_ocr ALWAYS emit release_authorizing=false recursively across all nested dicts (separating physical clearance into solver_cleared_oxygen_floor_diagnostic). Whenever a lot declares require_trusted_nw08_ocr_record=true (strictly bool; non-bool -> HOLD) and OCR input is omitted, BOTH Python API and CLI (including uncoupled standalone runs) fail closed to HOLD_NW08_REQUIRED_OCR_RECORD_MISSING (release_authorizing=false, exit 2) while preserving any independent biological FAIL_HARD_STOP / FAIL_HARD_STOP_COMPOSITE_RELEASE (exit 3).",
+    "nw08_r1_390_coupled_matched_lower_linear_mmhg": 15.0279,
+    "graveyard_guardrail_id": "OFFGRID_GUARD_020_BETA_ONLY_VIRAL_GATE_AND_UNVERIFIED_STRESSED_AP1903_ERASURE",
+    "graveyard_card_id": "GY-030",
+    "gy030_programmatic_parity_check": "verify_iip0043_wholegraft_gate0v_and_calibration.py programmatically checks data/graveyard/idea_graveyard_v0.5.json GY-030 parity against exact tier-specific PASS statuses (PASS_WHOLEGRAFT_BANK_QUALIFICATION, PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE, PASS_WHOLEGRAFT_AUTOLOGOUS_PROCESS_QUAL) and true Clopper-Pearson U95 <= 0.15% on n >= 20,000 negative controls.",
+    "playbook_sec4120_untouched": true,
+    "playbook_sec4120_body_vs_refreshed_footer_distinction": {
+      "playbook_sec4120_canonical_body_sha256_untouched": "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8",
+      "playbook_rendered_layer_scope_footer_sha256_refreshed": "2377b9ca900090493d537884ecc0906eb3e17562eb8bb686cee7480b00846117",
+      "note": "docs/STAGE-0-EXECUTION-PLAYBOOK.md preserves its §4.1.20 canonical body 0-byte untouched (e3fb5ec7...), strictly distinguished from its deterministically refreshed rendered Layer-scope footer (2377b9ca...) produced by render_documentation.py."
+    },
+    "wave5_strict_gate30_hygiene_scope": {
+      "strict_wave5_files_count": 23,
+      "decision_tree_blocks_count": 4
+    },
+    "citation_attribution_by_hazard": {
+      "cvb_endocrine_and_vascular_persistence": [
+        "PMID:11024144",
+        "PMID:17494992"
+      ],
+      "hcmv_latent_lytic_and_reactivation_gate": "Proposed precautionary herpesvirus surveillance gate for HLA-I-modified allogeneic grafts (Chehadeh 2000 & Zanone 2007 are CVB studies and do not validate HCMV in this product).",
+      "cxadr_secretory_granule_localization": [
+        "PMID:30074059"
+      ],
+      "antiviral_genotype_ifih1_and_stat1_context": [
+        "PMID:19264985",
+        "PMID:28553952",
+        "PMID:26061776"
+      ],
+      "tyk2_p1104a_hom_mycobacterial_precaution": [
+        "PMID:30578352"
+      ],
+      "icasp9_downstream_escape_cell_line_context": [
+        "PMID:35013114"
+      ],
+      "nw08_ocr_and_microvascular_calibration": [
+        "PMID:26258815",
+        "PMID:29514070",
+        "PMID:35883656"
+      ],
+      "cvb_chehadeh_2000_scope_note": "Chehadeh et al. 2000 (PMID:11024144) observed persistent whole-islet CVB3/CVB4 infection in cultured human islets (up to 30 days) and early double-IF viral positivity in glucagon+ alpha cells and insulin+ beta cells (distinguishing whole-islet culture persistence from early alpha-cell positivity; model-specific rationale for multi-lineage surveillance)."
+    },
+    "primary_citations": [
+      "PMID:11024144",
+      "PMID:17494992",
+      "PMID:19264985",
+      "PMID:26061776",
+      "PMID:26258815",
+      "PMID:28553952",
+      "PMID:29514070",
+      "PMID:30074059",
+      "PMID:30578352",
+      "PMID:35013114",
+      "PMID:35883656"
+    ],
+    "mandatory_archived_bank_payload_rule": "Clinical LOT_RELEASE_SURROGATE MANDATES a structurally complete, self-digest-verified, envelope-aligned, live-revalidated archived original BANK_QUALIFICATION payload in --trusted-qualification-store across BOTH store layouts (embedded-dict registry JSON and file-backed directory store). Composite clinical release (evaluate_gate0v_composite_release.py, legacy_evaluator active) STRICTLY REQUIRES a complete composite bank archive containing BOTH legacy_stage0_observations AND gate0v_wholegraft_payload validated through the EXACT SAME shared canonical composite-envelope contract as direct composite submission (validate_canonical_composite_envelope: mandatory canonical top-level product_variant_id — never alias-only — 100% reconciled lot_id/mcb_id/product_variant_id/antiviral_genotype_stratum across all layers, verified outer and inner payload_sha256 digests, and exhaustive reconciliation of EVERY supplied tier field — top-level qualification_tier/operational_tier, nested Gate-0V qualification_tier/operational_tier, and any legacy tier fields — against BANK_QUALIFICATION), AND live evaluate_wholegraft_gate0v_and_stress_ap1903 replay (archived_bank_payload_live_g0v_revalidation_passed == true), live wetlab_contract.py replay (archived_bank_payload_live_legacy_revalidation_passed == true), AND live composite bank replay (archived_bank_payload_live_composite_revalidation_passed == true, archived_bank_payload_live_revalidation_passed == true). Any conflicting tier field or alias-only envelope fails closed identically across direct and archived boundaries in BOTH store layouts with HOLD_ARCHIVED_BANK_ENVELOPE_MISMATCH plus the exact direct hold token (HOLD_COMPOSITE_OPERATIONAL_TIER_MISMATCH / HOLD_COMPOSITE_MISSING_TOP_PRODUCT_VARIANT_ID) and archived_bank_payload_live_revalidation_passed == false (exit 2). Plain standalone whole-graft-only bank archives lacking archived legacy observations are rejected immediately in composite clinical release with HOLD_MISSING_ARCHIVED_LEGACY_PAYLOAD_FOR_COMPOSITE_RELEASE, HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD, and HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE (exit 2; never PASS_COMPOSITE_CLINICAL_RELEASE), and are accepted strictly at the standalone verify_iip0043 evidence boundary when legacy_evaluator is None (where standalone archives likewise require canonical product_variant_id and reconcile any supplied operational_tier against BANK_QUALIFICATION). Thin metadata-only stubs, tampered digests, contradictory nested identities, or archives failing either live evaluator replay fail closed with HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD (exit 2).",
+    "nw08_canonical_po2_floor_mmhg": 15.0,
+    "ceg_delta_v33_eight_crosslinks_edge_ids": [
+      "M0085:L4",
+      "M0630:L4",
+      "M0458:L3",
+      "M0184:L4",
+      "M0066:L3",
+      "R1_0287:L4",
+      "R1_0099:L3",
+      "R1_0095:L4"
+    ],
+    "protocol_scope_and_blueprint_gate_mapping": {
+      "framing": "Introduces and extends Stage-0 candidate qualification checks targeting five pre-IND surveillance and calibration blindspots pending physical confirmation.",
+      "blueprint_sec1_2_gate_mapping": {
+        "gates_1_2b_4": "Whole-graft 5-lineage viral persistence, innate sensing, and antiviral genotype non-inferiority resilience.",
+        "gate_5": "NW-08 microvascular oxygen-bridge 3D FVM calibration and quantitative pan-lineage stressed AP1903 safety-switch clearance."
+      }
+    },
+    "direct_infected_vehicle_denominator_release_rule": "Release-authorizing PASS across BANK_QUALIFICATION, LOT_RELEASE_SURROGATE, AUTOLOGOUS_D1B_PROCESS_QUAL, and composite release REQUIRES validated direct infected-vehicle denominator counts (infected_cell_escape_mode == DIRECT_INFECTED_VEHICLE_DENOMINATOR with measured pretreat_infected_veh_survivor_n out of veh_72h_input_n; sampling-model qualifier DIRECT_EXACT_BINOMIAL_RATIO_WITHOUT_INDIRECT_SURVIVAL_INEQUALITY_CONDITIONAL_ON_REPRESENTATIVE_PAIRED_ALIQUOTS, removing the unverified indirect survival inequality while remaining conditional on valid measured fractions, calibrated detection efficiency eta, and representative paired aliquots). Indirect marginal estimation (bulk_s_veh * p_pre) is computed strictly as CONDITIONAL_INDIRECT_DIAGNOSTIC_ONLY_UNVERIFIED_SURVIVAL_INEQUALITY and ALWAYS emits HOLD_INDIRECT_CONDITIONAL_ESCAPE_UNSUPPORTED_FOR_RELEASE (exit 2, never PASS), while preserving FAIL_HARD_STOP on conclusive adverse findings.",
+    "exact_component_probability_ratio_bound_rule": "All Gate 0V-Kill ratio bounds (24-h paired, 72-h paired, Estimand 1, Direct Estimand 2, and Indirect diagnostic Estimand 2) use exact conservative component-probability Bonferroni ratio limits computed with outward-directed 80-digit Decimal arithmetic on actual sampling denominators (never adjusted-denominator Clopper-Pearson shortcuts): upper limit u_treated(k, n_treated_eff; alpha_treated) / prod_i L_den_i(k_i, n_i; alpha_i) and paired lower limit l_treated(k_eff, n_treated_eff; alpha_treated) / prod_i U_den_i(k_i, n_i; alpha_i). Because both paired directions reuse the same per-component one-sided tail budgets (alpha_treated, alpha_veh), the upper and lower ratio limits are explicitly labeled as separate directional (one-sided) confidence statements at >= 1 - (alpha_treated + alpha_veh) each (confidence_statement_type = DIRECTIONAL_ONE_SIDED_SEPARATE_AT_1_MINUS_ALPHA_SUM), NOT a simultaneous two-sided confidence interval at that same unsplit alpha. At clustering design effect deff >= 1.0 with n_eff = floor(n / deff), outward-consistent effective numerator counts k_eff_lower = floor(k * n_eff / n) and k_eff_upper = ceil(k * n_eff / n) guarantee 0 <= l_ratio <= empirical_point <= u_ratio unconditionally across the entire admitted domain (0 <= k_t <= n_t, 0 <= k_v <= n_v, deff >= 1.0, 0 < alpha_treated, alpha_veh <= 0.5, alpha_treated + alpha_veh < 1), eliminating the floor(k/deff)/floor(n/deff) > k/n inward-bias bug.",
+    "cd55_detection_efficiency_assurance_level": "CONDITIONAL_ON_ASSUMED_MINIMUM_ETA_PENDING_LINKED_CALIBRANT_EVIDENCE",
+    "autologous_process_qualification_verdict_allowlist": [
+      "PASS_WHOLEGRAFT_AUTOLOGOUS_PROCESS_QUAL",
+      "PASS_COMPOSITE_AUTOLOGOUS_PROCESS_QUAL"
+    ],
+    "strict_json_intake_contract": "Single canonical strict RFC-8259 JSON decoder (strict_json_loads) enforced across all direct lot, standalone CLI, external registry, directory record, archived payload, and NW-08 measured-OCR intake boundaries; rejects duplicate object keys at any depth, non-standard NaN/Infinity constants, overflowing non-finite floats (e.g. 1e500), and out-of-float64-range finite integers (abs(val) > 10**300, e.g. 10**400) on all operator/store intake files, paired with isinstance-guarded membership checks and safe float64 conversion so schema-invalid types (e.g. JSON arrays/objects in scalar fields) and out-of-range numerics ALWAYS return structured JSON HOLD (exit 2) with zero uncaught tracebacks.",
+    "nw08_operator_cli_paths": [
+      "scripts/verify_iip0043_wholegraft_gate0v_and_calibration.py --dispatch-nw08-ocr <ocr.json>",
+      "scripts/evaluate_gate0v_composite_release.py --lot-json <lot.json> --trusted-qualification-store <store> --nw08-ocr-json <ocr.json>"
+    ],
+    "nw08_coupled_composite_lot_binding_contract": "When --nw08-ocr-json is supplied to evaluate_gate0v_composite_release.py (binding_mode=COUPLED_COMPOSITE_LOT_BOUND), the composite lot MUST declare its canonical planned geometry route via nw08_route_id (reconciled across any route aliases; omitted planned route fails closed with HOLD_NW08_COUPLED_LOT_MISSING_PLANNED_ROUTE, exit 2), and the OCR sidecar MUST cryptographically bind matching lot_id, mcb_id, canonical product_variant_id, exact route_id == nw08_route_id, current verified lot_payload_sha256, measurement_record_id, measurement_evidence_sha256 (reconciled with lot nw08_measurement_evidence_sha256 when declared), strict UTC measurement_timestamp_utc, canonical ocr_record_sha256 self-digest, and external --trusted-qualification-store nw08_ocr_records verification whenever active or required. Route swaps, stale lot hashes, tampered digests, or ID mismatches fail closed to HOLD_COMPOSITE_RELEASE (exit 2, solver_executed=false). Standalone --dispatch-nw08-ocr remains unbound diagnostic (binding_mode=STANDALONE_UNBOUND_DIAGNOSTIC_ONLY). Standalone unbound --dispatch-nw08-ocr (STANDALONE_UNBOUND_DIAGNOSTIC_ONLY, lot_binding_verified=false) and direct dispatch_and_solve_nw08_measured_ocr ALWAYS emit release_authorizing=false recursively across all nested dicts (separating physical clearance into solver_cleared_oxygen_floor_diagnostic). Whenever a lot declares require_trusted_nw08_ocr_record=true (strictly bool; non-bool -> HOLD) and OCR input is omitted, BOTH Python API and CLI (including uncoupled standalone runs) fail closed to HOLD_NW08_REQUIRED_OCR_RECORD_MISSING (release_authorizing=false, exit 2) while preserving any independent biological FAIL_HARD_STOP / FAIL_HARD_STOP_COMPOSITE_RELEASE (exit 3). Measured-OCR release gating (require_trusted_nw08_ocr_record=true) applies strictly to clinical LOT_RELEASE_SURROGATE and AUTOLOGOUS_D1B_PROCESS_QUAL lots and is forbidden on BANK_QUALIFICATION across BOTH direct admission and archived bank replay via validate_canonical_composite_envelope (HOLD_NW08_REQUIRED_OCR_NOT_PERMITTED_ON_BANK_QUALIFICATION, release_authorizing=false, bank_qualification_authorized=false, solver_executed=false, exit 2).",
+    "ceg_delta_v33_eight_crosslinks_scope": "All 8 CEG-DELTA V3.3 cross-link edges are indirect/contextual scoping links (primary_certification_eligible=false); PMID:41403780 (M0066:L3, CD155/CD276 mouse study) provides immune-engraftment context and PMID:38956087 (M0184:L4, human islet stress study) provides stress-response context, both indirect to NW-08.",
+    "strict_json_parser_limits_rule": "All direct lot, standalone CLI, coupled OCR, external registry, directory record, and archived-payload JSON intake boundaries enforce MAX_JSON_NESTING_DEPTH = 64 via iterative pre-validation and map both excessive nesting depth and parser RecursionError to structured exit-2 HOLD (HOLD_INVALID_INPUT_JSON / JSON_DEPTH_OR_RECURSION_LIMIT_EXCEEDED, release_authorizing=false, zero uncaught tracebacks).",
+    "per_estimand_sampling_unit_basis_rule": "Exact directional confidence certification requires a valid, reconciled per-estimand sampling-unit basis: independent_biological_units_n >= 6, strict canonical independent_sampling_unit_class allowlist (INDEPENDENT_SINGLE_CELL_OR_LIMITING_DILUTION_UNIT requiring independent_biological_units_n >= max_binomial_denominator_n for EXACT_INDEPENDENT_BINOMIAL_BONFERRONI_DEFF_EQ_1_UNIT_MATCHED and forbidding submitted per_unit_counts fail-closed with HOLD_UNEXPECTED_PER_UNIT_COUNTS_IN_SINGLE_CELL_MODE, OR RECONCILED_MULTI_WELL_CELL_ASSAY_WITH_UNIT_PARTITION requiring reconciled per_unit_counts summing to (k, n) across all independent_biological_units_n >= 6 units with exact cross-estimand canonical unit_id set parity and within-unit subset inequalities such as 0 <= direct_infected_veh_72h_k_u <= veh_72h_k_u <= veh_72h_n_u and SAME_72H_ALIQUOT viral-positive subset bounds, rejecting any contradiction with HOLD_SAMPLING_UNIT_SUBSET_OR_ID_CONTRADICTION and scope CONDITIONAL_ON_EXTERNALLY_VALIDATED_WITHIN_WELL_INDEPENDENCE_DEFF_EQ_1). Before any sampling-class, schema, or row-ID gating, an unconditional pre-schema adverse unit scanner inspects every interpretable per_unit_counts row across all required, supplemental, and unrecognized arms in BOTH modes without early return on malformed rows, preserving deterministic biological FAIL_HARD_STOP (HARD_STOP_ADVERSE_PER_UNIT_POST_AP1903_VIRAL_ESCAPE / HARD_STOP_ADVERSE_PER_UNIT_VIRAL_PERSISTENCE / HARD_STOP_ADVERSE_PER_UNIT_CONTRADICTS_AGGREGATE_OR_BREACHES_KILL_FLOOR, exit 3). Whenever the sampling specification is missing/invalid or any partition fails reconciliation, clustering_design_effect_deff is emitted as None (never retaining an unvalidated numeric deff), raw submitted deff is reported separately under submitted_clustering_design_effect_deff_unvalidated, exact_directional_confidence_certified is False (scrubbed recursively), and output returns structured HOLD (exit 2).",
+    "exact_decimal_boundary_and_underflow_rule": "Across all Gate 0V, composite, and NW-08 JSON intake boundaries, strict_json_loads decodes float tokens via exact Decimal in an untrapped context, rejecting nonzero float64 underflow (-1e-400, 1e-400 -> NONZERO_FLOAT_UNDERFLOW_REJECTED) and signed negative zero (-0, -0.0, \"-0\", \"-0.0\" -> INVALID_NEGATIVE_OR_SIGNED_ZERO_BOUNDARY_VALUE; covering integer -0 in parse_int as well as float -0.0 and quoted strings \"-0\"/\"-0.0\") to structured exit-2 HOLD (release_authorizing=False, solver_executed=False), and preserving exact Decimal precision on adjudication-boundary keys (clustering_design_effect_deff, measured_ocr, uncertainty_se, p_bed_mmhg, baseline_vasc_ocr_mult, floor_mmhg) so JSON number 1.00000000000000001 and JSON string \"1.00000000000000001\" fail closed identically with HOLD_CLUSTERED_DEFF_GT_1_REQUIRES_CLUSTER_LEVEL_INFERENCE.",
+    "graft_non_beta_reference_design_fraction_scope": "48.58% non-beta share (453.5M / 933.5M modeled cells across alpha, delta, PLVAP+ iEC, pericyte) is explicitly the reference design fraction; actual lot cellular composition remains to be measured experimentally, and all software PASS_WHOLEGRAFT_* / PASS_COMPOSITE_* statuses carry explicit Conditional Modeled Release Scope pending physical exact-product qualification. Every live API and CLI evaluation response across all tiers directly carries machine-readable qualification_scope = CONDITIONAL_ON_MODELED_ASSUMPTIONS_PENDING_PHYSICAL_QUALIFICATION and physical_qualification_complete = false."
+  },
+  "foundry_v1_3_cleanroom_biologics_registration_iip_0044": {
+    "gate_id": "STAGE0_FOUNDRY_V1_3_CLEANROOM_BIOLOGICS_REGISTRATION_IIP_0044",
+    "decision_id": "DEC-123",
+    "contribution_id": "IIP-0044",
+    "live_headline_odds_delta_pp": 0.0,
+    "companion_protocol_doc": "docs/FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md",
+    "side_contract_path": "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json",
+    "side_contract_file_sha256": "be8c7ca449623252bc36b9851c2ed65ecd9f59db06157d459059f6cc39e01525",
+    "side_contract_canonical_sha256": "b72e405f4a2c4c7b55ea892afdb2f437210af399f7aa18b75372537483eaa69b",
+    "tier1_summary_path": "data/extracted/iip0044_tier1_metrics_cleanroom_summary_v0.8.0.json",
+    "standalone_verifier": "scripts/verify_iip0044_foundry_v1_3_biologics.py",
+    "deposited_cc_by_4_fastas": {
+      "all_leads": {
+        "path": "data/constructs/openislet_cleanroom_v1_3_all_leads.fasta",
+        "sha256": "c4f7d79ea97efe578bb39c56e686eea927d5b36cd9351fc9502579ba41ad20e9"
+      },
+      "comp2_comparators": {
+        "path": "data/constructs/islet_shield_comp2_comparators_v1_3.fasta",
+        "sha256": "99375dcd8fd4033b1db59c9d6c28579169c041401a5eb84dcc84e5702a08fdd2"
+      }
+    },
+    "source_bundle_sha256sums_sha256": "b63474247137db5c635946b964101e9003f1a3bc3c11ce8c808a113b62da1452",
+    "spdx_tier1_bundle_licenses": {
+      "CC-BY-4.0": 68,
+      "MIT": 1,
+      "BSD-3-Clause": 2,
+      "tier1_total_files": 71,
+      "excluded_tier2_carveout_files": 5,
+      "runtime_open_weights_engines": [
+        "Apache-2.0",
+        "MIT",
+        "LGPL"
+      ],
+      "openislet_deposited_files_spdx": "CC-BY-4.0"
+    },
+    "provenance_scope_note": "Locally verifies deposited CC-BY-4.0 FASTAs (12 sequences, byte sizes, SHA-256, UniProt P07204 M406L diff), pinned IIP-0044 side-contract enforcement across all three validate_islet_guard_eligibility call modes (None -> frozen in-code policy; Path -> raw file SHA-256 + canonical JSON SHA-256 + policy parity; dict -> canonical JSON SHA-256 + policy parity), local JSON/protocol/DEC-123/test/IIP-0042 digests, frozen LIMS/Playbook §4.1.20 invariance, internal consistency of the embedded 71+5 manifest (positive byte sizes, SPDX labels, 76-line SHA256SUMS.txt reconstruction b6347424...), locally recomputed verdicts from deposited structured measurements for 6/10 Comp1 gates (celiac threshold FAIL derived from disclosed cel_glutenin_L1=0.823 > 0.25 while 5/6 full-panel pass count is upstream-reported provenance), 11/11 Comp2 gates (including model-specific heterodimer thresholds OpenFold3 <= 0.25 vs Boltz-2 MIT <= 0.20, CLIP1 chain-pair (C,D) 0.4112-0.4227 vs glia-g1a 2.32 A pose match), and GUARD MD RMSD verdict (5.487 A > 3.0 A; 0.94-1.02 A 1DX5 geometry and 0 Ca2+ setup upstream-reported provenance) while tagging 4/10 Comp1 gates and GUARD bimodal docking as UPSTREAM_REPORTED_PROVENANCE_ONLY, authoritative typed JSON reference and rule bindings (18 active PMIDs, 4 typed role-enum PMID bindings [PMID:18252895, PMID:21912932, PMID:22315720, PMID:31556206], 6 PDB-to-primary-PMID bindings, 3 UniProt-to-gene/slice bindings, typed 1JK8/WT15/6DFX peptide records, and min_expression_batches=3), bounded deterministic prose regression checks across all 4 authored surfaces (DEC-123, side contract, Tier-1 summary JSON, and protocol) and aligned IIP-0042 surfaces for documented citation-role, bidirectional 1JK8 conflation, and < 3 batch contradiction families (complementing, not replacing, human/blind text review), full typed Gate 30-SHIELD-SPR adjudicator (104 self-tests synchronized character-for-character across 77/77 shared AST symbols with verify_iip0042 on two-pass order-independent canonical key uniqueness across all 5 evidence lists, row-level SPR validity/registration gating excluding conflicted/invalid/unregistered rows from bio FAIL, Pass-1 raw pre-dedup roster membership and overlap checks over ALL raw submitted + excluded donor IDs so unpinned/tampered/incomplete/unrostered submissions NEVER return overall PASS or donor-based FAIL [independent valid non-donor SPR (with out-of-spec SEC-MALS/DLS intentionally gated as unqualified-material HOLD_INVALID_OR_MISSING_INPUT) failures remain fail-first FAIL with failure_domain='INDEPENDENT_NON_DONOR_SPR'], 100%-measured full-roster cytotoxicity required for confirmatory PASS [0 pre-assay exclusions; full N_roster Bonferroni FAIL preserved], mandatory donor_sampling_and_independence_design [narrowed strictly to sampling_design_class==\"SIMPLE_RANDOM_OR_CONSECUTIVE_INDEPENDENT_T1D_COHORT\", routing STRATIFIED_INDEPENDENT_T1D_HLA_DQ_COHORT to non-authorizing HOLD with STRATIFIED_COHORT_REQUIRES_TARGET_WEIGHTED_SUPPRESSION_ESTIMATOR while preserving independent SPR FAIL and within-donor fixed-family Bonferroni cytotoxicity FAIL even when between-donor donor_sampling_and_independence_design is missing, malformed, or stratified (with trackb_shield_trigger_state remaining INELIGIBLE_NON_FAIL_OR_HELD_OR_INCOMPLETE due to the concurrent sampling-design HOLD)] + per-donor assay_run_id + Union-Find connected-component cluster-conservative one-sided Clopper-Pearson suppression inference over donor/expression-batch/assay-run/joint clusters [>= 9 disjoint batch/run clusters for PASS, >= 6 for suppression FAIL; hard anti-enhancement min >= 0.0% + mean >= 70.0%; suppression assay acceptance range [-1000.0, 100.0]% & overflow-immune non-authorizing Student-t diagnostics], Comp1+Comp2 off-targets, construct-bound expression_batch_ids rejecting empty construct_ids with >=3 Comp1 & >=3 Comp2 passing batches counted strictly from validated SPR/comparator rows [never credited from register_qc_records] + comparator/cocktail construct binding [donor material is matched to physical lot pair while 1:1 molar ratio remains a laboratory attestation when optional ratio fields are omitted], mandatory pairwise-distinct peptide reagent lot IDs across HIP11, WT15, 6DFX, and optional 1JK8 when present + WT15 peptide_sequence=='SHLVEALYLVCGERG' + matching peptide_reagent_lot_id linkage across on_target_analytes, off_target_controls, and register_qc_records, quantitative SEC-MALS >=95.0% / DLS PDI <=0.15, optional physical 14-aa 1JK8 control [omitted or JSON null both PASS], mandatory typed T1D donor eligibility [t1d_diagnosis_confirmed=True, donor_clinical_cohort='T1D', non-empty unpadded t1d_prequalification_ref, rejecting contradictory non-T1D donor tokens] & qualifying donor HLA-DQ allowlist, exact GY-018 design_effect_deff==1.0 [zero tolerance preserved as exact Decimal through load_strict_json_text] & N_eff==raw_n >= 60 with strict 1:1 class-compatible canonical enum allowlists and closed schemas on gy018_independence_justification and donor_sampling_and_independence_design (zero free-text contradiction regexes), explicit external_preregistration_custody_required=true local-replay scope disclosure, two-sided cytotoxicity CI validation, and pre-adjudication ValueError on non-finite or overflowing inputs [raw JSON decimal |d|>10^300; Python binary64 float>1e300 & exact int>10**300]), and independent full-clause IIP-0042 JSON/Markdown alignment (23 self-tests including documented < 3 batch and bidirectional 1JK8 regression checks); raw upstream Foundry v1.3 .cif/.pdb/MD bytes, upstream metadata for the 69 non-deposited files, model settings/runs, and UPSTREAM_REPORTED_PROVENANCE_ONLY statuses remain external declared provenance outside the public OpenIslet snapshot. R12 whole-class closures: mandatory WT15/HIP11/6DFX register-QC and reagent-lot reconciliation strictly BEFORE biological adjudication and batch-linkage credit (wt15_register_qc_reconciled_before_bio=True), Pass-1b donor batch/run Union-Find topology retention independently of unrelated optional APC CI errors, signed non-inverted [-1000.0, 100.0]% Student-t suppression diagnostic, and explicit HLA-DQ-eligible T1D sampling frame plus component-vs-marginal probability dominance assumptions.",
+    "public_portal_url": "https://openislet.org/therapeutics",
+    "tier2_hosted_files_deposited": 0,
+    "graveyard_new_ids_allocated": 0,
+    "playbook_sec4120_untouched": true,
+    "register_and_peptide_reference_records": {
+      "deposited_crystal_reference_1jk8": {
+        "pdb_id": "1JK8",
+        "chain": "C",
+        "sequence": "LVEALYLVCGERGG",
+        "length_aa": 14,
+        "role": "DEPOSITED_CRYSTAL_REFERENCE_INSB11_23_PLUS_G"
+      },
+      "modeled_native_target_wt_insb9_23": {
+        "uniprot_anchor": "P01308[33..47]",
+        "sequence": "SHLVEALYLVCGERG",
+        "length_aa": 15,
+        "role": "NATIVE_HUMAN_WT_INSB9_23_TARGET"
+      },
+      "engineered_register3_comparator_6dfx": {
+        "pdb_id": "6DFX",
+        "sequence": "VEELYLVAGEEG",
+        "length_aa": 12,
+        "role": "ENGINEERED_REGISTER3_MIMOTOPE_COMPARATOR"
+      }
+    },
+    "structural_and_sequence_references": {
+      "pdb_ids": [
+        "1JK8",
+        "6DFX",
+        "1S9V",
+        "1PT6",
+        "1DX5",
+        "2M32"
+      ],
+      "uniprot_accessions": [
+        "P01308",
+        "P56199",
+        "P07204"
+      ]
+    },
+    "programs_registered": [
+      "Islet-SHIELD Component 1 (IsletSHIELD_QF09_pI2; 58 aa; rounded sequence-derived unmodified average mass 6.77 kDa [6.76672 kDa]; expected to undergo rapid renal clearance unless formulated/extended, PK/immunogenicity conditional on route/formulation/dosing and unmeasured; HLA-DQ2.5/DQ8-trans/DQ2.2 + HIP11; Blueprint Gate 2B; 4 PASS / 1 PARTIAL / 5 FAIL of 10 [6 locally recomputed incl. celiac FAIL from cel_glutenin_L1=0.823 > 0.25, 4 upstream-reported plus upstream 5/6 celiac count])",
+      "Islet-SHIELD Component 2 (IsletSHIELD_Comp2_T006; 56 aa; rounded sequence-derived unmodified average mass 6.49 kDa [6.49247 kDa]; expected to undergo rapid renal clearance unless formulated/extended, PK/immunogenicity conditional on route/formulation/dosing and unmeasured; HLA-DQ8 + 15-aa native WT InsB:9-23 SHLVEALYLVCGERG [UniProt P01308[33..47]], distinct from 14-aa deposited PDB 1JK8 chain C crystal peptide LVEALYLVCGERGG [optional physical bench control — omitted or JSON null both PASS] and 12-aa 6DFX p8E9E Register-3 mimotope VEELYLVAGEEG; Blueprint Gate 2B; 4 PASS / 3 PARTIAL / 4 FAIL of 11 [11/11 locally recomputed]; 13/14 unique off-target peptides <= 0.25 with DQ8_glia_gamma1a modeled Protenix-v1 b_pep score 0.5289; OpenFold3 heterodimer <= 0.25 vs Boltz-2 MIT <= 0.20; plus 5 shipped comparators SHIELD2_QQ, R3_shv2_stk1, SH2_MP01, SH2_MP06, SH2_MP08)",
+      "Islet-SORT (IsletSORT_CD49a_t003_s10; 72 aa; 0 NG; Blueprint Gate 1 lineage sorting; ITGA2 paralog inversion explicitly OPEN pending 5-10 sibling wet-lab screen)",
+      "Islet-GUARD (IsletGUARD_THBD_M406L; 118 aa; P07204[363..480] M406L; aligns primarily to Blueprint Gate 3 thrombo-inflammation / peri-graft bleeding in Route 1 context, not Gate 4 cytoprotection; 18 Cys / 9 disulfides and 2 N-glyc sequons [N20/N47 = P07204 382/409] are UniProt P07204 reference expectations, unmeasured in expressed product; mammalian/insect expression QC requirement; GUARD 10 ns MD FAIL 5.487 A > 3.0 A locally recomputed while 0.94-1.02 A 1DX5 geometry & 0 Ca2+ setup are upstream-reported; enforced across all three validate_islet_guard_eligibility call modes [None -> frozen in-code policy; Path -> raw file SHA-256 + canonical JSON SHA-256; dict -> canonical JSON SHA-256] restricting strictly to ROUTE_1_CAO2_HYDROGEL arms A and X with 0.00 pp live modular credit)"
+    ],
+    "iip0042_gate30_alignment_rules": [
+      "Retire stale 'HOLD for v1.3 affinity maturation' wording in IIP-0042 (next maturation is post-SPR v1.4 yeast-display / combinatorial library).",
+      "Require ALL 4 mandatory on-target SPR analytes (HLA-DQ2.5 + HIP11, HLA-DQ8-trans + HIP11, HLA-DQ2.2 + HIP11, and HLA-DQ8 + native WT InsB:9-23 [SHLVEALYLVCGERG]) with typed mandatory_on_target_spr_analyte_specs and full-clause Markdown coverage enforcement on both IIP-0042 surfaces.",
+      "Enforce Gate 30-SHIELD-SPR Component 1 (HLA-DQ2.5 + CLIP1, HLA-DQ2.5 + Self_IGKV2_EAED, HLA-DQ2.5 + cel_glutenin_L1, HLA-DQ8-trans + Cpep_Nterm_EAED) AND Component 2 (HLA-DQ8 + CLIP1, HLA-DQ8 + DQ8-glia-gamma1a, HLA-DQ8-trans + WT InsB:9-23) off-target SPR analytes (7 mandatory controls total, each replicates_n >= 3 and construct-bound expression_batch_ids-linked).",
+      "Enforce mandatory quantitative SEC-MALS / DLS monomer (>= 95.0% for Comp1, Comp2, and 1:1 cocktail; dls_pdi <= 0.15; no_aggregates_or_precipitation=True reconciled against boolean QC flags) explicitly testing the Component 2 homodimer flag (Protenix-v1 max iPTM 0.6691) prior to cellular blockade assays.",
+      "Enforce parallel SPR/BLI screening of IsletSHIELD_Comp2_T006 alongside SHIELD2_QQ, R3_shv2_stk1, SH2_MP01, SH2_MP06, and SH2_MP08 separating mandatory reference identities 15-aa native WT InsB:9-23 (SHLVEALYLVCGERG, mandatory orthogonal Register-2 QC), 14-aa PDB 1JK8 chain C InsB:11-23+G (LVEALYLVCGERGG; optional physical reagent in register_qc_records — omitted or JSON null both PASS, any non-null value validated strictly), and 12-aa 6DFX p8E9E Register-3 mimotope (VEELYLVAGEEG, mandatory).",
+      "Enforce full typed Gate 30-SHIELD-SPR evidence contract mirrored character-for-character across 77/77 shared AST symbols in verify_iip0044 and verify_iip0042 (104/104 self-tests; 0 ast.Assert nodes; two-pass order-independent canonical key uniqueness across all 5 evidence lists prior to biological adjudication, row-level SPR validity/registration gating excluding conflicted/invalid/unregistered rows from bio FAIL, WT15 peptide_sequence=='SHLVEALYLVCGERG' and matching unpadded peptide_reagent_lot_id linkage between on_target_analytes and register_qc_records.native_wt_insb9_23_15aa, mandatory donor_sampling_and_independence_design + per-donor assay_run_id + Union-Find connected-component cluster-conservative one-sided Clopper-Pearson responder-proportion suppression inference over donor, expression-batch, assay-run, and joint (batch U run) clusters [estimand P(suppression_pct >= 70.0%) over fixed N_roster; PASS requires >= 9 disjoint batch/run clusters with L95_CP(k_ge_70, N_eff_cluster) >= 70.0% + hard anti-enhancement min_donor_suppression >= 0.0% + mean >= 70.0%; FAIL requires >= 6 clusters with L95_CP(k_lt_40, N_eff_cluster) > 60.0%; suppression assay acceptance range [-1000.0, 100.0]% & overflow-immune Student-t strictly non-authorizing diagnostic only], construct-bound expression_batch_ids rejecting empty construct_ids with >= 3 distinct linked passing Comp1 batches + >= 3 distinct linked passing Comp2 batches + comparator/cocktail construct binding + bounded deterministic Markdown regression checks for documented < 3 batch and bidirectional 1JK8 contradiction families complementing human/blind review, mandatory typed T1D donor eligibility [t1d_diagnosis_confirmed=True, donor_clinical_cohort='T1D', non-empty unpadded t1d_prequalification_ref, rejecting contradictory non-T1D donor tokens] & qualifying T1D donor hla_genotype allowlist, pre-adjudication ValueError on non-finite or overflowing inputs [raw JSON decimal |d|>10^300; Python binary64 float>1e300 and exact int>10**300], 6-level fail-first precedence FAIL > HOLD_INVALID_OR_MISSING_INPUT > HOLD_CYTOTOXICITY_U95_EXCEEDS_5PCT > HOLD_OBSERVED_NONZERO_CYTOTOXICITY > HOLD > PASS with explicit derived_summary['failure_domain'] separation [NEVER overall PASS or donor-based FAIL on invalid/missing roster; independent valid non-donor SPR (with out-of-spec SEC-MALS/DLS intentionally gated as unqualified-material HOLD_INVALID_OR_MISSING_INPUT) failures remain fail-first FAIL with failure_domain='INDEPENDENT_NON_DONOR_SPR'], exact AND conjunction for PASS, 100%-measured full-roster cytotoxicity required for confirmatory PASS [0 pre-assay exclusions; full N_roster Bonferroni FAIL preserved], exact GY-018 design_effect_deff == 1.0 [zero tolerance preserved as exact Decimal from JSON] and N_eff == raw_independent_units_n >= 60 per donor with strict 1:1 class-compatible canonical enum allowlists and closed schemas on gy018_independence_justification and donor_sampling_and_independence_design (zero free-text contradiction regexes), mandatory cryptographically SHA-256-pinned outcome-blind preregistered_donor_family_roster reconciled 100% on ALL raw submitted + excluded donor IDs BEFORE deduplication [N_roster=len(roster_donor_ids), alpha_donor=0.05/N_roster; exact Boole FWER <= 0.05 conditional on external outcome-blind custody before readouts; external_preregistration_custody_required=true local-replay scope disclosure; 4.870291% max zero-event U95 at 0/60 decreasing monotonically with n_eff], and two-sided <= 0.05 pp caller cytotoxicity CI validation). Unweighted Clopper-Pearson population-suppression inference is narrowed strictly to sampling_design_class==\"SIMPLE_RANDOM_OR_CONSECUTIVE_INDEPENDENT_T1D_COHORT\", routing STRATIFIED_INDEPENDENT_T1D_HLA_DQ_COHORT to non-authorizing HOLD with STRATIFIED_COHORT_REQUIRES_TARGET_WEIGHTED_SUPPRESSION_ESTIMATOR while preserving independent SPR FAIL and fixed-roster Bonferroni cytotoxicity FAIL. R12 co-aligned closures: WT15/HIP11/6DFX register-QC & reagent-lot reconciliation runs strictly BEFORE biological adjudication and batch-linkage credit (wt15_register_qc_reconciled_before_bio=True); Pass-1b preserves donor batch/run Union-Find topology independently of unrelated optional APC CI errors; suppression Student-t diagnostic stays signed and non-inverted on [-1000.0, 100.0]%; and HLA-DQ-eligible T1D sampling frame plus component-vs-marginal probability dominance assumptions are explicitly disclosed as external QA conditions."
+    ],
+    "typed_citation_roles": {
+      "PMID:18252895": "EPIDEMIOLOGICAL_HLA_RISK_CONTEXT",
+      "PMID:21912932": "EPIDEMIOLOGICAL_HLA_RISK_CONTEXT",
+      "PMID:22315720": "EPIDEMIOLOGICAL_HLA_RISK_CONTEXT",
+      "PMID:31556206": "CROSS_PRODUCT_MHCII_PEPTIDOMICS_ASSAY_ANALOGY"
+    },
+    "citation_role_note": "Erlich 2008 (PMID:18252895) and Noble reviews (PMID:21912932, PMID:22315720) provide T1D HLA-DQ epidemiological risk context and PMID:31556206 provides cross-product MHC-II peptidomics assay analogy context; none establishes clinical validation, direct T1D clinical efficacy, or therapeutic coverage of these unvalidated Stage-0 constructs.",
+    "primary_citations": [
+      "PMID:1334978",
+      "PMID:7865457",
+      "PMID:8384206",
+      "PMID:9652824",
+      "PMID:10761923",
+      "PMID:11376336",
+      "PMID:14660600",
+      "PMID:15020763",
+      "PMID:18252895",
+      "PMID:21912932",
+      "PMID:22315720",
+      "PMID:24187131",
+      "PMID:25135637",
+      "PMID:25502872",
+      "PMID:26707565",
+      "PMID:30952805",
+      "PMID:31556206",
+      "PMID:34113344"
+    ],
+    "r13_coaligned_subtractive_closure": "Round-13 through Round-17 co-aligned closure (104/104 SHIELD self-tests, 77/77 character-identical shared AST symbols): binds hip11_exchange_qc_valid to validated parent register_qc_records.expression_batch_ids, enforces pairwise-distinct peptide reagent lot IDs across ALL mandatory peptide reagents (HIP11, WT15, 6DFX, plus optional 1JK8 when present) before dependent biological or batch credit, excludes register_qc_records from Comp1/Comp2 SPR assay batch counts (counting Comp1 SPR batches strictly from validated Comp1 on/off-target SPR rows), binds cross-allele WT15 off-target (HLA-DQ8-trans + WT InsB:9-23) peptide_sequence and exact unpadded peptide_reagent_lot_id directly to validated register_qc_records.native_wt_insb9_23_15aa strictly before biological adjudication and batch-linkage credit, matches donor material to physical lot pair via qualified_coformulation_mixtures while 1:1 molar ratio remains a laboratory attestation when optional ratio fields are omitted, preserves within-donor fixed-family Bonferroni cytotoxicity FAIL (failure_domain='ROSTERED_DONOR_COHORT', authorization_grade_fwer_bound_valid=True under valid fixed-N single-look preregistered roster) even when between-donor donor_sampling_and_independence_design is missing, malformed, or stratified (while Track-B stays INELIGIBLE_NON_FAIL_OR_HELD_OR_INCOMPLETE due to the concurrent sampling-design HOLD and unweighted suppression PASS/FAIL + confirmatory overall PASS strictly require valid SIMPLE_RANDOM_OR_CONSECUTIVE_INDEPENDENT_T1D_COHORT); narrows independent non-donor failure_domain strictly to INDEPENDENT_NON_DONOR_SPR while separating valid out-of-spec SEC-MALS/DLS material holds (PHYSICOCHEMICAL_OUT_OF_SPEC_MATERIAL_UNQUALIFIED_HOLD) from missing/malformed inputs (PHYSICOCHEMICAL_MISSING_OR_MALFORMED_INPUT_HOLD, physicochemical_out_of_spec_disposition = HOLD_INVALID_OR_MISSING_INPUT_UNQUALIFIED_MATERIAL); emits deterministic machine-checked trackb_shield_trigger_state (INELIGIBLE_NON_FAIL_OR_HELD_OR_INCOMPLETE on all non-FAIL or partial-FAIL-with-HOLD states, ELIGIBLE_CANDIDATE_SHIELD1_ONLY_COMP2_FAIL_PENDING_XREACT_AND_OWNER_REAUTH strictly on complete zero-hold Comp2-only SPR FAIL, ELIGIBLE_CANDIDATE_OVERALL_SHIELD_FAIL_PENDING_XREACT_AND_OWNER_REAUTH on complete zero-hold Comp1/T-cell FAIL); and emits explicit suppression_responder_u95_scope (DESCRIPTIVE_DIAGNOSTIC_ONLY_NO_MARGINAL_UPPER_COVERAGE_GUARANTEE) and fwer_bound_scope (FIXED_ROSTER_DONOR_CYTOTOXICITY_FAMILY_ONLY_NOT_UNION_WITH_SPR_OR_SUPPRESSION)."
   }
 }

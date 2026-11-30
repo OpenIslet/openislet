@@ -52,7 +52,7 @@
           "ensembl_gene_id": "ENSG00000154639",
           "sub_molecular_coordinate": {
             "region_class": "Specific_Exon_or_Splice_Isoform",
-            "exact_variant_or_swap_description": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=exact_variant_or_swap_description mod=CRISPR_Cas9_KO genes=CXADR quote_sha256=70baa63fdc9188d8fad2102c8518e4d590df5ad14a955799b6787f2e4e41ce9a]"
+            "exact_variant_or_swap_description": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=exact_variant_or_swap_description mod=CRISPR_Cas9_KO genes=CXADR quote_sha256=70baa63fdc9188d8fad2102c8518e4d590df5ad14a955799b6787f2e4e41ce9a]"
           },
           "functional_gate": "Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield",
           "target_autoantibody_or_tcr_evaded": [
@@ -136,7 +136,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR pert=NONE quote_sha256=c379ee1dc15720eb4c2a1a85983b76a166e93a8053cd9cecc9a4e104f576e80c]",
+      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR pert=NONE quote_sha256=c379ee1dc15720eb4c2a1a85983b76a166e93a8053cd9cecc9a4e104f576e80c]",
       "focal_arm_id": "pmid30074059_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -304,7 +304,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR pert=NONE quote_sha256=34aeeefd64009c73e10b9556c12ecc90f5e93a808ce9585d062ccb8889212282]",
+      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR pert=NONE quote_sha256=34aeeefd64009c73e10b9556c12ecc90f5e93a808ce9585d062ccb8889212282]",
       "focal_arm_id": "pmid30074059_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -360,7 +360,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR pert=NONE quote_sha256=1e25196f27b6efb76c7311dc41c7141ee41bf719092ab2b7e3a9ca6b12dad7d4]",
+      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR pert=NONE quote_sha256=1e25196f27b6efb76c7311dc41c7141ee41bf719092ab2b7e3a9ca6b12dad7d4]",
       "focal_arm_id": "pmid30074059_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -416,7 +416,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR pert=NONE quote_sha256=8033e78bd7d9e7f68f064d76c10fae2847fec59b8b653ef1ee6b071ec2fdbfd2]",
+      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR pert=NONE quote_sha256=8033e78bd7d9e7f68f064d76c10fae2847fec59b8b653ef1ee6b071ec2fdbfd2]",
       "focal_arm_id": "pmid30074059_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -472,7 +472,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR pert=NONE quote_sha256=3b142b0f2ddd9fc5e5b9f4cc90e77f66594009ff479685060a5c178917c16b7e]",
+      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR pert=NONE quote_sha256=3b142b0f2ddd9fc5e5b9f4cc90e77f66594009ff479685060a5c178917c16b7e]",
       "focal_arm_id": "pmid30074059_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -528,7 +528,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR pert=NONE quote_sha256=e35daedd868dc177c29c7878dd78b316cfa406e4bed6d9fb97be94672e00733e]",
+      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR pert=NONE quote_sha256=e35daedd868dc177c29c7878dd78b316cfa406e4bed6d9fb97be94672e00733e]",
       "focal_arm_id": "pmid30074059_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -565,11 +565,11 @@
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
       "modifier_variable_Z": "Regime dependency on CXADR_IFIH1_Enterovirus_CVB_Infection",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",
-      "level_1_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=level_1_condition_and_effect quote_sha256=a0867b49f5d74334e2c0888e440eebfbedb07de88feecdfc850ddd844b2347ac]",
-      "level_2_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=level_2_condition_and_effect quote_sha256=999597aac3a3ac39a1c8cea6a3ba89de83fac3ec651bf7af93f3ee38b8bc448f]",
+      "level_1_condition_and_effect": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=level_1_condition_and_effect quote_sha256=a0867b49f5d74334e2c0888e440eebfbedb07de88feecdfc850ddd844b2347ac]",
+      "level_2_condition_and_effect": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=level_2_condition_and_effect quote_sha256=999597aac3a3ac39a1c8cea6a3ba89de83fac3ec651bf7af93f3ee38b8bc448f]",
       "modification_type": "Quantitative_Attenuation",
       "critical_threshold_value_and_unit": null,
-      "mechanistic_explanation": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=mechanistic_explanation quote_sha256=a0867b49f5d74334e2c0888e440eebfbedb07de88feecdfc850ddd844b2347ac]"
+      "mechanistic_explanation": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=mechanistic_explanation quote_sha256=a0867b49f5d74334e2c0888e440eebfbedb07de88feecdfc850ddd844b2347ac]"
     },
     {
       "interaction_id": "pmid30074059_int2",
@@ -578,11 +578,11 @@
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
       "modifier_variable_Z": "Condition_1 vs. Condition_2",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",
-      "level_1_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=level_1_condition_and_effect quote_sha256=2a7d0a302fd4fd81efe5fe3be4628b8d15788138a6f48c31945542ad568daed6]",
-      "level_2_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=level_2_condition_and_effect quote_sha256=5c34ac570993952e85e3db5f0fb94ec0bec4a3ea0445493dfea415e2bf4ed28c]",
+      "level_1_condition_and_effect": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=level_1_condition_and_effect quote_sha256=2a7d0a302fd4fd81efe5fe3be4628b8d15788138a6f48c31945542ad568daed6]",
+      "level_2_condition_and_effect": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=level_2_condition_and_effect quote_sha256=5c34ac570993952e85e3db5f0fb94ec0bec4a3ea0445493dfea415e2bf4ed28c]",
       "modification_type": "Synergistic_Amplification",
       "critical_threshold_value_and_unit": null,
-      "mechanistic_explanation": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=mechanistic_explanation quote_sha256=4fd9029376d39cf16ea3da8c688d6aad70a3a9b4382b8798ec18952d22747fa0]"
+      "mechanistic_explanation": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=mechanistic_explanation quote_sha256=4fd9029376d39cf16ea3da8c688d6aad70a3a9b4382b8798ec18952d22747fa0]"
     },
     {
       "interaction_id": "pmid30074059_int3",
@@ -591,11 +591,11 @@
       "outcome_Y": "Metabolic_and_Biphasic_GSIS_Maturation",
       "modifier_variable_Z": "Regime dependency on Experimental_Context",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",
-      "level_1_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=level_1_condition_and_effect quote_sha256=118e26bf3a489f0a425e59048a98030fe1bfe79d430ad177eddd20e80b41a2ea]",
+      "level_1_condition_and_effect": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=level_1_condition_and_effect quote_sha256=118e26bf3a489f0a425e59048a98030fe1bfe79d430ad177eddd20e80b41a2ea]",
       "level_2_condition_and_effect": "Reference regime (Experimental_Context)",
       "modification_type": "Synergistic_Amplification",
       "critical_threshold_value_and_unit": null,
-      "mechanistic_explanation": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=mechanistic_explanation quote_sha256=118e26bf3a489f0a425e59048a98030fe1bfe79d430ad177eddd20e80b41a2ea]"
+      "mechanistic_explanation": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=mechanistic_explanation quote_sha256=118e26bf3a489f0a425e59048a98030fe1bfe79d430ad177eddd20e80b41a2ea]"
     },
     {
       "interaction_id": "pmid30074059_int4",
@@ -604,11 +604,11 @@
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
       "modifier_variable_Z": "CXADR_IFIH1_Enterovirus_CVB_Infection vs. MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",
-      "level_1_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=level_1_condition_and_effect quote_sha256=b345bbcd34cb752b4062b1fc5005082aeefbed66586cc96ab1c3cc44a033d761]",
-      "level_2_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=level_2_condition_and_effect quote_sha256=360652d3c7e167fbb5b54e5152c5742e82bd70614ea5f5e852ce4ade25e046bd]",
+      "level_1_condition_and_effect": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=level_1_condition_and_effect quote_sha256=b345bbcd34cb752b4062b1fc5005082aeefbed66586cc96ab1c3cc44a033d761]",
+      "level_2_condition_and_effect": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=level_2_condition_and_effect quote_sha256=360652d3c7e167fbb5b54e5152c5742e82bd70614ea5f5e852ce4ade25e046bd]",
       "modification_type": "Quantitative_Attenuation",
       "critical_threshold_value_and_unit": null,
-      "mechanistic_explanation": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=mechanistic_explanation quote_sha256=51507215ebde1558f792e9729a93a022607ba8e8b31428e811a0d078a92a8fb1]"
+      "mechanistic_explanation": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=mechanistic_explanation quote_sha256=51507215ebde1558f792e9729a93a022607ba8e8b31428e811a0d078a92a8fb1]"
     }
   ],
   "causal_mechanism_edges": [],
@@ -617,14 +617,14 @@
     "residual_failure_and_escape_vectors": [
       {
         "arm_or_intervention": "CXADR (CRISPR_Cas9_KO — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
-        "residual_loss_or_limitation": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=omitted_text quote_sha256=ca02a1cfd7cb2299ae43061b41b9369c69324a026952d667a8d510c16cdd604a]",
-        "escape_mechanism_identified": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=omitted_text quote_sha256=f7172c118784e8dad4aaab70fe93cb2736dce5c4176a088ae41a303326356f20]",
+        "residual_loss_or_limitation": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=omitted_text quote_sha256=359107de75120b4c9f0f8f5b389adb0ec56b0f727930811704d2afda4ece4fc8]",
+        "escape_mechanism_identified": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=omitted_text quote_sha256=9d58dc73090b4547c60877d965aaac1c3da3d1cf10b0a542b8eb24ebd1c1904a]",
         "complementary_lever_needed": "Empirical head-to-head comparison required"
       },
       {
         "arm_or_intervention": "CXADR (CRISPR_Cas9_KO — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
-        "residual_loss_or_limitation": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=omitted_text quote_sha256=8dfd7f258e3ce9cd9c506c89ab60ae9d9cd353a786f139c7fcf51773cc11bee0]",
-        "escape_mechanism_identified": "[REDACTED_NON_OA_EXCERPT: see PMID:30074059 field=omitted_text quote_sha256=89a43130a65d599e0997467932cbba8820ee8b77d9245ed1cd54e6bf29532ec7]",
+        "residual_loss_or_limitation": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=omitted_text quote_sha256=4449d9a2271579e188db1fe105fcb4b97139f01a114946700e1fa668456a136c]",
+        "escape_mechanism_identified": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=omitted_text quote_sha256=441f0163b5f38175d76b5c9e0053c54f7fda17d3807770bc791bc76078f24d20]",
         "complementary_lever_needed": "Empirical head-to-head comparison required"
       }
     ],

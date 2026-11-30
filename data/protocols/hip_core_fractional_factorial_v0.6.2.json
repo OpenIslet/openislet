@@ -4494,18 +4494,18 @@
   "layer1_ultracode_audit_reconciliation_ledger": {
     "method": "Computed from this evaluation's source studies, graph, registry, exact design and diagnostics; not an audit closure assertion",
     "source_counts": {
-      "studies": 604,
-      "arms": 714,
-      "atomic_effects": 3174,
+      "studies": 642,
+      "arms": 787,
+      "atomic_effects": 3233,
       "raw_edit_rows": 261,
       "expanded_edit_gene_occurrences": 262
     },
     "corpus_eligibility": {
-      "active_deduplicated_studies_count": 589,
-      "active_empirical_studies_count": 588,
-      "non_superseded_studies_count": 590,
+      "active_deduplicated_studies_count": 627,
+      "active_empirical_studies_count": 626,
+      "non_superseded_studies_count": 628,
       "superseded_preprint_studies_excluded_count": 14,
-      "project_summary_studies_excluded_count": 1,
+      "project_summary_studies_excluded_count": 0,
       "review_studies_in_corpus_count": 1,
       "review_studies_pmids": [
         "35482056"
@@ -4531,43 +4531,44 @@
         "42856627"
       ],
       "ring1_corpus_count_reconciliation": {
-        "validated_studies_total": 604,
+        "validated_studies_total": 642,
         "superseded_preprints_excluded": 14,
-        "project_summaries_excluded": 1,
-        "non_superseded_studies_total": 590,
-        "active_deduplicated_studies_total": 589,
+        "project_summaries_excluded": 0,
+        "citation_only_records_excluded": 1,
+        "non_superseded_studies_total": 628,
+        "active_deduplicated_studies_total": 627,
         "review_records_flagged": 1,
         "active_preprints_without_in_corpus_twin_flagged": 18,
-        "strict_active_peer_reviewed_empirical_studies_total": 570
+        "strict_active_peer_reviewed_empirical_studies_total": 608
       },
-      "active_deduplicated_arms_count": 699,
-      "active_deduplicated_effects_count": 3072,
-      "active_deduplicated_modifier_interactions_count": 1233,
-      "active_deduplicated_causal_edges_count": 1042,
-      "non_superseded_arms_count": 700,
-      "non_superseded_effects_count": 3073,
-      "non_superseded_modifier_interactions_count": 1233,
-      "non_superseded_causal_edges_count": 1043,
+      "active_deduplicated_arms_count": 772,
+      "active_deduplicated_effects_count": 3131,
+      "active_deduplicated_modifier_interactions_count": 1232,
+      "active_deduplicated_causal_edges_count": 1034,
+      "non_superseded_arms_count": 773,
+      "non_superseded_effects_count": 3132,
+      "non_superseded_modifier_interactions_count": 1232,
+      "non_superseded_causal_edges_count": 1035,
       "studies_by_biological_fidelity_tier": {
-        "Tier_1_Human_InVivo": 22,
-        "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse": 35,
-        "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture": 80,
+        "Tier_1_Human_InVivo": 37,
+        "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse": 36,
+        "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture": 82,
         "Tier_2C_NHP_Allogeneic_or_Autologous_NonIslet": 1,
-        "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse": 298,
-        "Tier_4_Rodent_or_Xenogeneic_Only": 153
+        "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse": 317,
+        "Tier_4_Rodent_or_Xenogeneic_Only": 154
       },
       "studies_by_source_text_type": {
-        "Abstract_Only": 299,
+        "Abstract_Only": 335,
         "FullText_Plus_Supplement_or_GEO": 84,
-        "FullText_XML_or_PDF": 205,
+        "FullText_XML_or_PDF": 207,
         "Review_or_Commentary": 1
       },
-      "exact_source_span_verified_effects_count": 3072,
+      "exact_source_span_verified_effects_count": 3131,
       "quantitative_lrr_effects_count": 10,
       "heuristic_penalty_effects_count": 43,
       "direction_and_penalty_method_counts": {
-        "rule_based_heuristic": 2970,
-        "source_adjudicated_curated_override": 102
+        "rule_based_heuristic": 2965,
+        "source_adjudicated_curated_override": 166
       },
       "adjudication_semantics": "Rule-based heuristic extraction; no independent manual accuracy dataset is attached. Classifier agreement is not measured sensitivity or specificity.",
       "adjudicated_penalty_effects_count": 43,
@@ -4578,18 +4579,19 @@
         }
       },
       "effects_by_direction": {
-        "Deleterious_or_Impaired": 244,
-        "Descriptive_or_Unoriented": 24,
-        "Neutral_or_NonInferior": 1537,
-        "Protective_or_Improved": 1267
+        "Deleterious_or_Impaired": 261,
+        "Descriptive_or_Unoriented": 36,
+        "Neutral_or_NonInferior": 1539,
+        "Protective_or_Improved": 1295
       },
       "effects_by_polarity_orientation_sign": {
-        "-1": 214,
-        "0": 2363,
-        "1": 495
+        "-1": 219,
+        "0": 2401,
+        "1": 511
       },
-      "matched_context_multi_hop_chains_count": 51,
-      "cross_context_hypothesis_chains_count": 449
+      "matched_context_multi_hop_chains_count": 50,
+      "cross_context_hypothesis_chains_count": 450,
+      "citation_only_studies_excluded_count": 1
     },
     "profile_counts": {
       "genes": 51,

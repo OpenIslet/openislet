@@ -1,0 +1,764 @@
+{
+  "schema_version": "iip0042_multilayer_portfolio_and_trackb_side_contract_v0.8.0",
+  "contribution_id": "IIP-0042",
+  "decision_id": "DEC-121",
+  "candidate_id": "CAND-033",
+  "investigation_id": "EXP-030",
+  "generated_date": "2026-11-28",
+  "zero_lims_touch_implementation_compliance": {
+    "implementation_architecture": "ZERO_LIMS_TOUCH_SIDE_CONTRACT_UNDER_CLINICAL_POLICY_OPTION_1",
+    "frozen_lims_files_modified": [],
+    "stage0_execution_playbook_sec4120_body_untouched": true,
+    "stage0_execution_playbook_sec4120_sha256": "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8",
+    "stage0_execution_playbook_rendered_footer_tracked_separately": true,
+    "stage0_execution_playbook_rendered_footer_sha256": "2377b9ca900090493d537884ecc0906eb3e17562eb8bb686cee7480b00846117",
+    "stage0_execution_playbook_lock_scope_note": "Zero-byte invariance applies specifically to the canonical authored §4.1.20 section body (SHA-256 e3fb5ec7...); the auto-rendered Layer-scope footer block (2377b9ca...) managed by scripts/render_documentation.py is tracked and pinned separately.",
+    "playbook_sec4120_invariant": true,
+    "companion_protocol_doc": "docs/GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md",
+    "companion_doc_render_rule": "Run scripts/render_documentation.py BEFORE pinning final post-render SHA-256 at Stage S5.",
+    "decision_tree_append_only_key": "master_2pow20_portfolio_and_option1_trackb_contingency_iip_0042",
+    "graveyard_new_ids_allocated": 0,
+    "graveyard_existing_rules_modified": false,
+    "graveyard_note": "Allocates ZERO new Idea Graveyard IDs under Locked Policy Option 1 (does NOT claim GY-029 or GY-030; does NOT falsely attribute rabbit-ATG/serum sickness to live GY-010 or GY-013)."
+  },
+  "locked_owner_policy": {
+    "policy_option": "POLICY_OPTION_1_LOCKED",
+    "split_ship_scope": "Ship exact 2^20 portfolio/Foundry crosswalk engine + cleaned §5.6 evidence bundle + additive Zero-LIMS-Touch implementation side-contract (under Locked Clinical Policy Option 1); hold live public odds strictly at verified baseline (+0.00 pp today; live 3x2 core 50.7782% locked / 54.1163% modular; staged IIP-0035 5-arm W_U3 baseline 60.6439% locked / 61.5921% modular [~62% shorthand]).",
+    "design_a_drug_free_invariant": true,
+    "live_trackb_activation_status_today": "INACTIVE_PENDING_XREACT_SHIELD_AND_OWNER_REAUTH",
+    "current_p_owner_reauth_live_today": 0.0,
+    "current_p_hold_or_pending_live_today": 1.0,
+    "current_active_trackb_ev_pp": 0.0,
+    "primary_track_a_sequence": "Adopt Islet-SHIELD / SHIELD-2 Track-A path (zero chronic systemic recipient immunosuppression; Stage-0 investigational SHIELD proteins have unspecified delivery/formulation/dosing pending qualification) as the primary strategy; keep Day-1 0.5 mg/kg MELD-ATG strictly as a gated optional Track-B fallback contingent on passing Gate 30-ATG-XREACT as the first adjudicated gate (ordered BEFORE Gate 30-SHIELD-SPR) AND Gate 30-SHIELD-SPR emitting a complete zero-hold FAIL with machine-checked derived_summary.trackb_shield_trigger_state in {ELIGIBLE_CANDIDATE_SHIELD1_ONLY_COMP2_FAIL_PENDING_XREACT_AND_OWNER_REAUTH, ELIGIBLE_CANDIDATE_OVERALL_SHIELD_FAIL_PENDING_XREACT_AND_OWNER_REAUTH} AND explicit owner re-authorization.",
+    "track_a_zero_drug_scope_clarification": "Design A excludes ATG/lymphodepleting induction unconditionally, and Track A targets zero chronic systemic recipient immunosuppression. Rescue fail-safe prodrug AP1903 (rimiducid, iCasp9 emergency ablation) and any future investigational localized or formulated Islet-SHIELD protein exposure (IsletSHIELD_QF09_pI2 and IsletSHIELD_Comp2_T006, unvalidated Stage-0 miniproteins with route, formulation, and dosing pending Stage-0 qualification) are explained individually to patients rather than grouped under a blanket 'drug-free' label.",
+    "trackb_eligibility_rule": "Under Locked Policy Option 1, Design A excludes ATG/lymphodepleting induction unconditionally (Track A targets zero chronic systemic recipient immunosuppression; rescue fail-safe prodrug AP1903 and any future investigational Islet-SHIELD protein exposure are explained individually to patients); optional Track-B reset (Day-1 active 0.5 mg/kg IV rabbit ATG + Day-2 IV placebo) is eligible ONLY if Gate 30-ATG-XREACT passes FIRST (ordered BEFORE Gate 30-SHIELD-SPR) AND Gate 30-SHIELD-SPR emits a complete zero-hold FAIL with machine-checked derived_summary.trackb_shield_trigger_state in {ELIGIBLE_CANDIDATE_SHIELD1_ONLY_COMP2_FAIL_PENDING_XREACT_AND_OWNER_REAUTH, ELIGIBLE_CANDIDATE_OVERALL_SHIELD_FAIL_PENDING_XREACT_AND_OWNER_REAUTH} (all non-FAIL, held, invalid, and partial-FAIL-with-HOLD states emit INELIGIBLE_NON_FAIL_OR_HELD_OR_INCOMPLETE and remain ineligible) AND explicit owner re-authorization (adjudicator chain: GATE30_SHIELD_SPR_SOFTWARE_PLUS_GATE30_ATG_XREACT_PASS_PLUS_OWNER_REAUTHORIZATION). Full-cocktail branch carries strictly 0.0000 pp Track-B credit.",
+    "trackb_shield_trigger_contract": {
+      "derived_field": "derived_summary.trackb_shield_trigger_state",
+      "adjudicator_chain": "GATE30_SHIELD_SPR_SOFTWARE_PLUS_GATE30_ATG_XREACT_PASS_PLUS_OWNER_REAUTHORIZATION",
+      "new_input_fields_added": 0,
+      "eligible_candidate_states": [
+        "ELIGIBLE_CANDIDATE_SHIELD1_ONLY_COMP2_FAIL_PENDING_XREACT_AND_OWNER_REAUTH",
+        "ELIGIBLE_CANDIDATE_OVERALL_SHIELD_FAIL_PENDING_XREACT_AND_OWNER_REAUTH"
+      ],
+      "ineligible_state": "INELIGIBLE_NON_FAIL_OR_HELD_OR_INCOMPLETE",
+      "minimum_component_level_evidence_required": "Complete valid evidence across ALL 7 Gate 30-SHIELD-SPR blocks with verdict == FAIL AND non_fail_hold_or_invalid_reasons_count == 0 (zero holds, invalid inputs, missing controls, pre-assay exclusions, or partial-FAIL-with-HOLD states). SHIELD-1-only interim eligibility (ELIGIBLE_CANDIDATE_SHIELD1_ONLY_COMP2_FAIL_PENDING_XREACT_AND_OWNER_REAUTH) additionally requires ALL 3 Comp1 on-target analytes (HLA-DQ2.5/DQ8-trans/DQ2.2 + HIP11) and ALL 4 Comp1 off-target controls to pass with valid HIP11 parent-batch register QC, Comp2 SPR failure (HLA-DQ8 + native WT InsB:9-23 or any of the 3 Comp2 off-target controls), and no independent donor T-cell blockade/cytotoxicity FAIL; any overall Comp1 or donor T-cell blockade/cytotoxicity zero-hold FAIL emits ELIGIBLE_CANDIDATE_OVERALL_SHIELD_FAIL_PENDING_XREACT_AND_OWNER_REAUTH.",
+      "explicitly_excluded_states": "ALL non-FAIL verdicts (PASS, HOLD, HOLD_OBSERVED_NONZERO_CYTOTOXICITY, HOLD_CYTOTOXICITY_U95_EXCEEDS_5PCT, HOLD_INVALID_OR_MISSING_INPUT) AND ANY partial FAIL carrying >= 1 concurrent non-FAIL hold/invalid reason (e.g., missing/invalid roster, invalid QC, incomplete batches/donors, or out-of-spec physicochemical material) emit INELIGIBLE_NON_FAIL_OR_HELD_OR_INCOMPLETE and do NOT open Track-B."
+    },
+    "ring1_evidence_increment_summary": {
+      "primary_publication_records_added": 11,
+      "repeated_trial_cohorts_disclosed": {
+        "NCT02215200": "2 primary publication records — TrialNet low-dose ATG / ATG+GCSF new-onset T1D (Haller 2018 PMID:30012675; Haller 2019 PMID:30967424)",
+        "NCT01030861": "4 primary publication records — TrialNet TN-10 teplizumab prevention trial reports/reanalyses (Herold 2019 PMID:31180194; Sims 2021 PMID:33658358; Lledó-Delgado 2024 PMID:39137044; Sassi 2025 PMID:41026533)"
+      },
+      "secondary_synthesis_excluded_from_ring1": "PMID:40598585 (Beese et al. 2025 network meta-analysis) is retained strictly in CEG/dossier as correspondence_or_secondary_summary with primary_certification_eligible=false and listed in secondary_summary_citations only.",
+      "ceg_unvalidated_transfer_guard": "M0300:L2 (Vendrame 2010 novel_upgrade_hypothesis / unvalidated_transfer on unedited islets) is pinned in CURATED_INELIGIBLE_EDGE_IDS with primary_certification_eligible=false; empirical graft observations remain eligible only for the setting they directly support (M0300:L1).",
+      "separate_single_record_trial_cohorts_disclosed": {
+        "NCT01106157": "1 primary publication record — 5-year established-T1D ATG/GCSF follow-up (Lin 2021 PMID:33632742 / PMC8173803)",
+        "NCT04509791": "1 primary publication record — MELD-ATG phase 2 adaptive dose-ranging trial (Mathieu 2025 PMID:40976248)"
+      },
+      "published_trial_cohort_nct_mapping": {
+        "NCT02215200": {
+          "trial_name": "TrialNet low-dose ATG / ATG+GCSF new-onset T1D",
+          "pmids": [
+            "PMID:30012675",
+            "PMID:30967424"
+          ]
+        },
+        "NCT01030861": {
+          "trial_name": "TrialNet TN-10 teplizumab prevention trial",
+          "pmids": [
+            "PMID:31180194",
+            "PMID:33658358",
+            "PMID:39137044",
+            "PMID:41026533"
+          ]
+        },
+        "NCT01106157": {
+          "trial_name": "5-year established-T1D ATG/GCSF follow-up",
+          "pmids": [
+            "PMID:33632742"
+          ]
+        },
+        "NCT04509791": {
+          "trial_name": "MELD-ATG phase 2 adaptive dose-ranging trial",
+          "pmids": [
+            "PMID:40976248"
+          ]
+        }
+      }
+    },
+    "meld_atg_exact_reference_regimen": {
+      "pmid": "40976248",
+      "nct_id": "NCT04509791",
+      "active_schedule": "Day 1 active 0.5 mg/kg IV rabbit ATG + Day 2 IV placebo (masked 2-day schedule; Day-2 placebo was part of double-masking and only higher-dose arms received active drug on Day 2)",
+      "masking_and_premedication_context": "Trial protocol (DOI:10.1136/bmjopen-2021-053669) calls for concomitant medication and recommends premedication including corticosteroids around infusions; schedule label and event rates must travel with this co-medication context.",
+      "population": "Ages 5-25 recent-onset Stage-3 native T1D (no transplant graft; leaves transplant graft injury, infusion-context risk, and durable immune reconstitution unanswered)",
+      "assigned_n": 35,
+      "safety_denominator_n": 34,
+      "crs_events": "8/34 (24%)",
+      "serum_sickness_events": "11/34 (32%)",
+      "graft_durability_status": "UNKNOWN_UNMEASURED"
+    },
+    "clinical_evidence_scope_notes": {
+      "nguyen_pmid_34704801": "Models cost-effectiveness of 2.5 mg/kg ATG and alternatives in native T1D; does NOT estimate real-world access or affordability for the proposed transplant graft protocol.",
+      "sassi_pmid_41026533": "Evaluates teplizumab (reusing TN10 and AbATE human RNA-seq datasets) rather than rabbit ATG; its baseline neutrophil transcriptomic signal is strictly an exploratory covariate for rabbit ATG requiring prospective validation.",
+      "lledo_delgado_pmid_39137044_tn10_repertoire": "Lledó-Delgado et al. (PMID:39137044, TN10 T-cell receptor repertoire study) evaluates teplizumab rather than rabbit ATG; its repertoire signal is strictly an exploratory covariate for rabbit ATG requiring prospective validation.",
+      "lledo_delgado_pmid_40447640_latent_ebv": "Lledó-Delgado et al. (PMID:40447640, latent EBV serostatus/reactivation association study) evaluates teplizumab rather than rabbit ATG; logged as an EBV stratification covariate requiring prospective validation for rabbit ATG.",
+      "petite_t1d_pmid_41196293": "23-person open-label study enrolling participants who already had stage 2 T1D at baseline, reporting 3 discontinuations and 2 participants experiencing 2 serious adverse events each (2 participants x 2 SAEs = 4 SAEs total); high-risk transfer to peri-graft durability is unsupported.",
+      "tn10_teplizumab_stage3_endpoint_wording": "TrialNet TN-10 (NCT01030861; Herold 2019 PMID:31180194; Sims 2021 PMID:33658358; Lledó-Delgado 2024 PMID:39137044) enrolled participants who already had stage 2 type 1 diabetes (dysglycemia plus >=2 islet autoantibodies) at baseline; the 16/44 teplizumab vs 4/32 placebo clinical endpoint denotes participants with no diagnosed stage 3 T1D (same Stage-2 baseline enrollment context applies to PETITE-T1D PMID:41196293).",
+      "per_row_trackb_status_mapping": "All 12 Track-B rows per sensitivity in the crosswalk receipt carry option1_eligible=false while pending: the 3 reset-alone sensitivity rows carry scenario_activation_status=PENDING_SHIELD_DISPOSITION_AND_OWNER_REAUTH, while the other 9 conditional Track-B rows carry scenario_activation_status=CONDITIONAL_SCENARIO_PENDING_XREACT_PASS_AND_OWNER_REAUTH."
+    },
+    "bounded_contextual_case_report": {
+      "pmid": "22099783",
+      "pmcid": "PMC3234161",
+      "role": "Single post-ATG, pre-proposed-graft-infusion rabbit-ATG hypersensitivity case report (n=1, prior rabbit exposure history; hypersensitivity followed rabbit-ATG infusion and preceded the proposed islet graft infusion) outside primary cohort totals; flags hypersensitivity risk and does NOT validate screening ELISA sensitivity or specificity."
+    }
+  },
+  "executable_stage0_and_conditional_gates": {
+    "execution_order": [
+      "Gate 30-ATG-XREACT (ORDER 1: independent kill-fast screen for optional Track-B fallback, run BEFORE SHIELD SPR)",
+      "Gate 30-SHIELD-SPR (ORDER 2: primary Track-A zero-drug Foundry Islet-SHIELD / SHIELD-2 bench validation)",
+      "Gate 30-RECONSTITUTION (ORDER 3: strictly conditional — activates ONLY if Gate 30-ATG-XREACT PASSES AND SHIELD fails or yields SHIELD-1-only interim AND owner re-authorizes Track-B)",
+      "Gate 30-TOS-QUARANTINE (CONTINUOUS CI: automated leak-scan enforcing zero local home paths, zero hosted Tier-2 numeric outputs/markers, and authorized coordinate provenance across the full public manifest inventory, plus zero currency and zero commercial AI vendor identifiers across all Wave-5 public files including DEC-121 and DEC-123)"
+    ],
+    "Gate_30_ATG_XREACT": {
+      "gate_id": "GATE_30_ATG_XREACT",
+      "activation_tier": "POLICY_OPTION_1_CONDITIONAL_FALLBACK_KILL_FAST_ORDERED_FIRST",
+      "ordered_before": "GATE_30_SHIELD_SPR",
+      "executable_evaluator": "scripts/verify_iip0042_master_multilayer_portfolio_crosswalk.py::evaluate_gate30_atg_xreact",
+      "regimen_anchor": "Single Day-1 active 0.5 mg/kg IV rabbit ATG + Day-2 placebo exposure bracket",
+      "concentration_curve_ug_ml": [
+        0.0,
+        1.0,
+        5.0,
+        15.0,
+        50.0
+      ],
+      "serum_concentration_scope_note": "The 5-15 ug/mL peak total rabbit-IgG bracket for a single 0.5 mg/kg infusion is a modeled plasma-volume PK estimate (~45 mL/kg distribution scaling) rather than a measured MELD-ATG trial pharmacokinetic endpoint; full 1-50 ug/mL dose-response is mandatory.",
+      "independent_sampling_unit": "Primary human PBMC/serum biological donor within each independently adjudicated commercial ATG lot (donor-level mean across technical triplicates computed strictly per lot; ONE common crossed >= 6-donor panel is enforced within each commercial lot, while distinct commercial lots are adjudicated independently without pooling and need not share the same physical donor panel; optional cross-lot donor overlap is logged if present)",
+      "min_independent_donors_n": 6,
+      "min_commercial_atg_lots_n": 2,
+      "lot_aggregation_rule": "WORST_LOT_INDEPENDENT_PASS_REQUIRED_NO_LOT_POOLING",
+      "lot_pooling_prohibited": true,
+      "cross_lot_donor_panel_policy": "WITHIN_LOT_COMMON_CROSSED_PANEL_REQUIRED_CROSS_LOT_OVERLAP_OPTIONAL_LOGGED",
+      "required_target_strata": [
+        "sc_islet_cd64t_null",
+        "sc_islet_cd64t_pos",
+        "iec_cd64t_null",
+        "iec_cd64t_pos"
+      ],
+      "typed_observation_contract": {
+        "anonymous_arrays_rejected": true,
+        "distinct_donor_ids_required_per_lot_stratum_dose": 6,
+        "crossed_paired_donor_continuity_required": true,
+        "crossed_donor_continuity_rule": "Within EVERY independently adjudicated commercial ATG lot, ONE consistent crossed donor panel (len(donor_panel) >= 6) with the EXACT SAME set of donor_ids MUST appear across ALL 5 required doses {0, 1, 5, 15, 50} ug/mL AND ALL 4 required strata (sc_islet_cd64t_null, sc_islet_cd64t_pos, iec_cd64t_null, iec_cd64t_pos); any disconnected or partially paired donor panel within a lot fails closed to HOLD_INVALID_OR_INCOMPLETE_ASSAY. Distinct commercial lots need not share the same physical donors (optional cross-lot donor overlap is recorded if present).",
+        "required_doses_ug_ml": [
+          0.0,
+          1.0,
+          5.0,
+          15.0,
+          50.0
+        ],
+        "clinical_adjudication_bracket_doses_ug_ml": [
+          1.0,
+          5.0,
+          15.0
+        ],
+        "matched_normal_rabbit_igg_per_observation_required": true,
+        "lot_specific_positive_controls_required": true,
+        "run_level_positive_control_coverage_enforced": true,
+        "order_independent_positive_control_reconciliation_enforced": true,
+        "global_isotype_invalidates_inheriting_rows_without_independent_provenance": true,
+        "lot_positive_control_min_pct": 90.0,
+        "lot_positive_controls_rule": "Every commercial ATG lot dict in lots MUST carry a typed lot_positive_controls block (either a single per-run dict for a single-run lot OR a non-empty list of per-run dicts for a multi-run lot) bound to that exact lot_id and covering EVERY distinct non-empty plate_or_run_id appearing across BOTH that lot's observations AND fab2_deconvolution records, with every run entry verifying cd3_pos_ctrl_pct (>= 90.0% active rabbit-ATG binding/lysis on primary human CD3+ T cells, [0.0, 100.0] finite) and b6h12_pos_ctrl_pct (>= 90.0% anti-CD47 blocking dynamic range, [0.0, 100.0] finite). Two-pass order-independent reconciliation runs across ALL lot_positive_controls entries BEFORE adjudicating any observation or fab2_deconvolution row: ANY (lot_id, plate_or_run_id) with > 1 record (duplicate/conflicting controls such as [pass, zero-CD3] or [zero-CD3, pass]) OR any failing/invalid control is added to conflicted_or_invalid_ctrl_run_ids and EXCLUDED from passing_ctrl_run_ids regardless of record order, emitting HOLD_INVALID_OR_INCOMPLETE_ASSAY and excluding all rows on that conflicted/invalid run from biological FAIL adjudication (while unrelated valid runs/lots remain eligible for fail-first FAIL).",
+        "invalid_control_rows_excluded_from_bio_fail": true,
+        "matched_rabbit_igg_validity_baselines": {
+          "cd47_sirpa_retention_pct_min": 80.0,
+          "hla_e_binding_retention_pct_min": 80.0,
+          "sc_islet_viability_pct_min": 80.0,
+          "iec_viability_pct_min": 80.0,
+          "c3d_pct_max": 10.0,
+          "c5b9_pct_max": 10.0,
+          "lysis_pct_max": 5.0,
+          "cd64t_displacement_pct_max": 10.0,
+          "gsis_si_min": 2.5,
+          "auc_igg_cd47_hla_e_and_viability_mean_min_pct": 80.0,
+          "invalid_igg_baseline_verdict": "HOLD_INVALID_OR_INCOMPLETE_ASSAY",
+          "compromised_control_row_bio_exclusion_rule": "When top-level controls.normal_rabbit_igg_isotype_valid is False (or global isotype control is missing/invalid), EVERY lot/row inheriting the shared matched normal rabbit IgG control is marked control-invalid (HOLD_INVALID_OR_INCOMPLETE_ASSAY and EXCLUDED from biological FAIL adjudication) UNLESS that lot/row carries strictly reconciled independent matched-IgG provenance: (a) ALL declared independent_matched_igg_isotype_lot_id values MUST be unpadded strings (raw == raw.strip(); leading/trailing whitespace is NEVER silently stripped) matching ^[A-Za-z0-9][A-Za-z0-9._:-]{1,63}$ with literal boolean independent_matched_igg_isotype_valid == True; (b) cross-level reconciliation across lot-level, observation-level, nested matched_rabbit_igg, and fab2_deconvolution declarations requires exact agreement on control ID and validity whenever more than one level declares independent provenance (silent row-level override of a conflicting lot-level control ID is strictly PROHIBITED and fails closed to HOLD_INVALID_OR_INCOMPLETE_ASSAY, excluding that row from biological FAIL); and (c) every independent matched-IgG claim MUST resolve to a traceable, unambiguous, non-conflicted passing control record in the lot/run independent_matched_igg_controls table bound to (lot_id, plate_or_run_id, control_lot_id) reconciled order-independently in two passes BEFORE biological adjudication. PURE SUBTRACTIVE CROSS-RUN FAB WITHHOLDING: ANY linked fab2_deconvolution observation measured on a separate run (fab_run != obs_run) is UNCONDITIONALLY WITHHELD from biological adjudication (HOLD_INVALID_OR_INCOMPLETE_ASSAY, diagnostic CROSS_RUN_FAB_DECONVOLUTION_UNSUPPORTED_REQUIRES_SAME_RUN_PAIRED_CONTROL, zero Fab point or paired-AUC biological FAIL/PASS adjudication) regardless of global or independent_matched_igg_controls metadata, because quantitative donor/stratum/dose-matched normal rabbit IgG controls MUST be measured on the exact same plate_or_run_id as the parent observation (fab_run == obs_run) for valid paired AUC calculations (while preserving biological FAIL on separate valid same-run lots/endpoints). Likewise, 0.0 ug/mL vehicle controls are validated strictly BEFORE point-level, 1..15 ug/mL AUC, AND 0..50 ug/mL AUC adjudication — enforcing BOTH measurement sanity AND positive-control / matched-IgG control validity flags at dose 0.0 ug/mL for observation and linked Fab endpoints (any series whose 0.0 ug/mL vehicle fails positive-control, matched-IgG, or baseline sanity or is missing/conflicted quarantines that affected (stratum, donor_id, endpoint) series to HOLD_INVALID_OR_INCOMPLETE_ASSAY with ZERO biological FAIL reasons, while preserving biological FAIL on separate independently validated series/strata/lots), and any row whose per-observation matched normal rabbit IgG control violates ANY prespecified validity baseline, whose (lot_id, plate_or_run_id) is conflicted/uncovered in finalized passing_ctrl_run_ids, or whose (donor_id, stratum, dose_ug_ml) key is duplicated/conflicted emits HOLD_INVALID_OR_INCOMPLETE_ASSAY and is EXCLUDED order-independently from biological toxicity/failure adjudication, while preserving fail-first biological FAIL strictly on separate, independently control-valid unambiguous rows/runs/lots."
+        },
+        "per_donor_trapezoidal_dose_auc_required": {
+          "full_curve_span_ug_ml": [
+            0.0,
+            50.0
+          ],
+          "clinical_bracket_span_ug_ml": [
+            1.0,
+            15.0
+          ],
+          "comparator": "matched normal rabbit IgG measured per (lot_id, donor_id, stratum, dose_ug_ml) governing EVERY endpoint with prespecified independent baseline validity floors and caps at every dose {0, 1, 5, 15, 50} ug/mL",
+          "endpoint_paired_estimands": {
+            "cd47_sirpa_retention_pct": "Matched normal rabbit IgG control cd47_sirpa_retention_pct MUST be >= 80.0% at every dose {0, 1, 5, 15, 50} ug/mL and mean AUC_IgG >= 80.0% (< 80.0% fails closed to HOLD_INVALID_OR_INCOMPLETE_ASSAY); uncapped 100 * AUC_ATG / AUC_IgG (NEVER clipped to 100.0%, preserving true across-donor ratio variance in Student-t L95_t)",
+            "hla_e_binding_retention_pct": "Matched normal rabbit IgG control hla_e_binding_retention_pct MUST be >= 80.0% at every dose {0, 1, 5, 15, 50} ug/mL and mean AUC_IgG >= 80.0% (< 80.0% fails closed to HOLD_INVALID_OR_INCOMPLETE_ASSAY and excludes that row from biological FAIL); adjudicates BOTH absolute retention (cohort L95_t >= 80.0% AND min_donor >= 80.0% PASS; U95_t < 70.0% OR count(donor < 70.0%) >= 2 FAIL) AND uncapped paired ATG / IgG retention 100 * ATG / IgG (per-dose and trapezoidal AUC_ATG / AUC_IgG, NEVER clipped to 100.0%: cohort L95_t >= 85.0% [0.85] paired lower-bound criterion AND min_donor >= 80.0% PASS; U95_t < 70.0% OR count(donor < 70.0%) >= 2 FAIL)",
+            "cd64t_displacement_pct": "Matched normal rabbit IgG negative-control displacement MUST be <= 10.0% at every dose {0, 1, 5, 15, 50} ug/mL (> 10.0% fails closed to HOLD_INVALID_OR_INCOMPLETE_ASSAY); adjudicates BOTH raw AUC_ATG and paired excess max(0, AUC_ATG - AUC_IgG) against <= 20.0% U95 / <= 25.0% max_donor PASS and > 20.0% L95 FAIL",
+            "c3d_c5b9_lysis_and_fab2": "Matched normal rabbit IgG background MUST satisfy c3d_pct <= 10.0%, c5b9_pct <= 10.0%, and lysis_pct <= 5.0% at every dose {0, 1, 5, 15, 50} ug/mL (any breach fails closed to HOLD_INVALID_OR_INCOMPLETE_ASSAY and excludes that invalid row from biological FAIL); adjudicates BOTH raw AUC_ATG and paired excess max(0, AUC_ATG - AUC_IgG) against <= 5.0% U95 / <= 8.0% max_donor PASS and > 5.0% L95 FAIL strictly on control-valid rows",
+            "sc_islet_and_iec_viability_pct": "Matched normal rabbit IgG control viability MUST be >= 80.0% for BOTH sc_islet_viability_pct and iec_viability_pct at every dose {0, 1, 5, 15, 50} ug/mL and mean AUC_IgG >= 80.0% (< 80.0% fails closed to HOLD_INVALID_OR_INCOMPLETE_ASSAY); uncapped 100 * AUC_ATG / AUC_IgG (NEVER clipped to 100.0%)",
+            "gsis_si": "Matched normal rabbit IgG control GSIS SI MUST be >= 2.5 at every dose {0, 1, 5, 15, 50} ug/mL (< 2.5 including 0.0 fails closed to HOLD_INVALID_OR_INCOMPLETE_ASSAY); adjudicates absolute min_donor SI (>= 2.5 PASS, < 2.0 FAIL) AND paired ratio ATG/IgG at both clinical-bracket doses and trapezoidal AUCs (AUC_ATG / AUC_IgG: cohort L95_t >= 0.85 AND min_donor >= 0.85 PASS; U95_t < 0.70 OR min_donor < 0.65 FAIL; intermediate HOLD)"
+          },
+          "uncapped_paired_ratios_enforced": true,
+          "missing_igg_or_auc_breach_behavior": "Missing or invalid matched normal rabbit IgG records (cd47_sirpa_retention_pct < 80.0%, hla_e_binding_retention_pct < 80.0%, sc_islet_viability_pct < 80.0%, iec_viability_pct < 80.0%, mean AUC_IgG < 80.0%, c3d_pct > 10.0%, c5b9_pct > 10.0%, lysis_pct > 5.0%, cd64t_displacement_pct > 10.0%, or gsis_si < 2.5) fail closed to HOLD_INVALID_OR_INCOMPLETE_ASSAY and exclude that compromised row from biological FAIL adjudication; paired AUC or per-dose ratio breaching endpoint thresholds on control-valid rows triggers FAIL or HOLD under the exact endpoint rules."
+        },
+        "lot_and_donor_linked_fab2_deconvolution_required": true,
+        "linked_endpoint_conflict_quarantine_enforced": true,
+        "fab2_same_run_paired_control_required": true,
+        "cross_run_fab2_deconvolution_withheld": true,
+        "vehicle_validated_before_auc_enforced": true,
+        "adjudicable_vs_withheld_fab_maxima_separated": true,
+        "fab2_deconvolution_reconciliation_rule": "Every (lot_id, donor_id, stratum, dose_ug_ml) observation MUST supply paired fab2_deconvolution measurements linked to the exact lot_id, donor_id, AND the EXACT SAME plate_or_run_id as its parent observation (fab_run == obs_run, covered by that lot's passing lot_positive_controls) so its paired quantitative (donor, stratum, dose) matched_rabbit_igg comparator comes from the exact same run (F(ab')2 vs intact IgG for c3d_pct, c5b9_pct, lysis_pct across cd64t_null and cd64t_pos). PURE SUBTRACTIVE CROSS-RUN WITHHOLDING: ALL cross-run fab2_deconvolution endpoints (fab_run != obs_run) are UNCONDITIONALLY WITHHELD from biological point and paired-AUC adjudication (HOLD_INVALID_OR_INCOMPLETE_ASSAY, diagnostic CROSS_RUN_FAB_DECONVOLUTION_UNSUPPORTED_REQUIRES_SAME_RUN_PAIRED_CONTROL, zero biological FAIL/PASS credit on the cross-run endpoint) regardless of global or independent_matched_igg_controls metadata, until quantitative donor/stratum/dose-matched IgG controls are measured on the same run (while preserving biological FAIL on separate valid same-run lots/endpoints). Reported derived_direct_fab_maxima_pct aggregates strictly over adjudicable same-run linked observations (withheld cross-run Fab rows are reported separately under withheld_cross_run_fab_maxima with withheld_cross_run_fab_rows_count, and linked_fab2_deconvolution_reconciled is set to False whenever ANY cross-run or invalid Fab row is withheld); biological F(ab')2 breaches on control-valid consistent same-run rows with positive-control- and matched-IgG-validated 0.0 ug/mL vehicle baselines trigger FAIL, and ANY discrepancy (> 1e-6) between a primary observation endpoint and its linked fab2_deconvolution intact-IgG copy quarantines that disputed (lot_id, stratum, donor_id, dose) endpoint (and its corresponding (lot_id, stratum, donor_id) AUC series) BEFORE BOTH point-level AND AUC biological adjudication — emitting HOLD_INVALID_OR_INCOMPLETE_ASSAY and NEVER triggering biological FAIL from the disputed endpoint (while preserving fail-first FAIL when primary and linked intact-IgG values agree consistently on a failing value OR when a separate consistent control-valid lot/endpoint fails).",
+        "required_distinct_endpoints": [
+          "cd47_sirpa_retention_pct",
+          "hla_e_binding_retention_pct",
+          "cd64t_displacement_pct",
+          "c3d_pct",
+          "c5b9_pct",
+          "lysis_pct",
+          "sc_islet_viability_pct",
+          "iec_viability_pct",
+          "gsis_si"
+        ],
+        "required_controls": {
+          "cd3_pos_ctrl_pct": "strict finite non-bool numeric in [0.0, 100.0]: >= 90.0% required inside EVERY lot's typed lot_positive_controls (bound to lot_id and plate_or_run_id) and >= 80.0% in top-level controls",
+          "b6h12_pos_ctrl_pct": "strict finite non-bool numeric in [0.0, 100.0]: >= 90.0% required inside EVERY lot's typed lot_positive_controls (bound to lot_id and plate_or_run_id) and >= 80.0% in top-level controls",
+          "normal_rabbit_igg_isotype_matched_doses_ug_ml": [
+            0.0,
+            1.0,
+            5.0,
+            15.0,
+            50.0
+          ],
+          "fab2_vs_intact_igg_deconvolution": "lot- and donor-linked paired F(ab')2 vs intact IgG observations across all 5 doses {0, 1, 5, 15, 50} ug/mL on isogenic CD64t-null and CD64t+ SC-islet and iEC strata, reconciled against summary maxima"
+        },
+        "physical_domain_validation": {
+          "percentage_fields_closed_interval": [
+            0.0,
+            100.0
+          ],
+          "gsis_si_min": 0.0,
+          "strict_finite_non_bool_numeric": true,
+          "invalid_domain_verdict_if_no_biological_fail": "HOLD_INVALID_OR_INCOMPLETE_ASSAY"
+        },
+        "independent_matched_igg_traceable_reconciliation_enforced": true,
+        "independent_matched_igg_unpadded_id_regex": "^[A-Za-z0-9][A-Za-z0-9._:-]{1,63}$"
+      },
+      "lot_evaluation_specification": "Every independently adjudicated commercial rabbit-ATG lot (n >= 2 distinct lots; distinct lots need not share the same physical donors, with optional cross-lot overlap logged if present) MUST supply typed lot_positive_controls (single dict or per-run list) bound to that exact lot_id and covering EVERY plate_or_run_id appearing in that lot's observations AND fab2_deconvolution records (cd3_pos_ctrl_pct >= 90.0% AND b6h12_pos_ctrl_pct >= 90.0% in [0, 100]%), typed matched donor/stratum/dose observation records from ONE consistent crossed donor panel within that lot (exact same >= 6 non-duplicate donor_ids across ALL 4 required strata and ALL 5 required doses {0, 1, 5, 15, 50} ug/mL), valid numeric matched normal rabbit IgG comparator values per (lot_id, donor_id, stratum, dose_ug_ml) satisfying prespecified independent validity baselines at every dose (cd47_sirpa_retention_pct >= 80.0%, hla_e_binding_retention_pct >= 80.0%, sc_islet_viability_pct >= 80.0%, iec_viability_pct >= 80.0%, c3d_pct <= 10.0%, c5b9_pct <= 10.0%, lysis_pct <= 5.0%, cd64t_displacement_pct <= 10.0%, gsis_si >= 2.5) and governing EVERY endpoint via exact trapezoidal per-donor dose-response AUC (0..50 and 1..15 ug/mL; requiring mean AUC_IgG >= 80.0% for CD47, HLA-E, and viability), lot-/donor-/run-linked F(ab')2 vs intact IgG deconvolution observations reconciled against control summaries, and separate endpoints for CD47-SIRPa retention, direct HLA-E binding retention, CD64t displacement, direct Fab C3d, direct Fab C5b-9, direct lysis, SC-islet viability, iEC viability, and dynamic GSIS SI. Rows with compromised matched normal rabbit IgG controls or uncovered run positive controls emit HOLD_INVALID_OR_INCOMPLETE_ASSAY and are excluded from biological FAIL adjudication (preserving fail-first biological FAIL strictly on separate, independently control-valid rows/lots). Anonymous arrays, missing or failing lot/run positive controls, disconnected within-lot donor panels, duplicate donor IDs, missing doses, missing or invalid matched IgG records, unbound/contradictory Fab deconvolution summaries, collapsed endpoints, or out-of-domain values are rejected fail-closed. Donor means are NEVER pooled across lots.",
+      "combined_adjudication_precedence": [
+        "1. FAIL: Any control-valid, non-conflicted tested lot, required stratum, clinical-bracket dose, per-donor paired dose-response AUC vs matched normal rabbit IgG (including direct HLA-E retention and paired GSIS ATG/IgG collapse), direct F(ab')2 deconvolution arm, or separate endpoint triggers a biological FAIL -> overall FAIL (permanent hard kill-switch for Day-1 co-dosed Track-B rabbit ATG; biological FAIL on a separate consistent control-valid row/lot dominates any missing lot, linked intact-IgG conflict, or invalid control on another plate/row).",
+        "2. HOLD_INVALID_OR_INCOMPLETE_ASSAY: Missing required commercial lot (< 2 lots tested), missing/mismatched/failing lot-specific lot_positive_controls (cd3_pos_ctrl_pct < 90.0% or b6h12_pos_ctrl_pct < 90.0% on any run, or any observation/fab2_deconvolution plate_or_run_id not covered by passing lot_positive_controls), anonymous arrays without donor_ids, disconnected/unpaired within-lot donor panels across doses or strata, duplicate donor_ids or < 6 crossed paired donors per lot, incomplete 5-point dose coverage ({0, 1, 5, 15, 50} ug/mL), missing or invalid matched normal rabbit IgG comparator records (cd47_sirpa_retention_pct < 80.0%, hla_e_binding_retention_pct < 80.0%, sc_islet_viability_pct < 80.0%, iec_viability_pct < 80.0%, mean AUC_IgG < 80.0%, c3d_pct > 10.0%, c5b9_pct > 10.0%, lysis_pct > 5.0%, cd64t_displacement_pct > 10.0%, or gsis_si < 2.5 — all such compromised rows are excluded from biological FAIL adjudication), ANY cross-run fab2_deconvolution endpoint (fab_run != obs_run — unconditionally withheld with CROSS_RUN_FAB_DECONVOLUTION_UNSUPPORTED_REQUIRES_SAME_RUN_PAIRED_CONTROL until quantitative donor/stratum/dose-matched IgG controls are measured on the same run), missing/unlinked/contradictory F(ab')2 vs intact IgG deconvolution evidence (any primary endpoint contradicted by its linked fab2_deconvolution intact-IgG copy by > 1e-6 is quarantined BEFORE BOTH point-level AND AUC biological adjudication so disputed endpoints NEVER authorize biological FAIL), missing required stratum or separate endpoint (including hla_e_binding_retention_pct), out-of-domain values (outside [0, 100]% or gsis_si < 0 or bool), OR any failed mandatory control when no independent control-valid consistent biological FAIL occurred -> cannot PASS; requires completion/repeat before adjudication.",
+        "3. HOLD_UNCLASSIFIED_DONOR_OUTLIER_REQUIRES_INVESTIGATION: Any control-valid lot/stratum/endpoint produces an unclassified donor outlier (e.g., single donor < 75.0% CD47 while cohort L95_t >= 85.0%; single donor < 70.0% HLA-E while cohort L95_t >= 80.0%/85.0%; donor > 25.0% displacement while L95_t <= 20.0%; donor > 8.0% C3d, C5b-9, or lysis while L95_t <= 5.0%) -> mandatory root-cause audit + n >= 12 donor expansion.",
+        "4. HOLD: Any control-valid lot/stratum/endpoint falls in an intermediate zone or straddling 95% t-CI.",
+        "5. PASS: Granted ONLY when >= 2 commercial ATG lots are tested, ALL lot-/run-specific positive controls (>= 90.0% bound to exact lot_id and covering every observation and fab2_deconvolution plate_or_run_id), global controls, and lot/donor/run-linked Fab deconvolutions pass and reconcile cleanly within physical domain [0, 100]%, ONE consistent crossed panel of >= 6 donors within each lot covers ALL 5 doses and ALL 4 strata with valid matched rabbit IgG comparators meeting all prespecified baseline floors and caps (including HLA-E >= 80.0%), and ALL point-level, per-donor paired trapezoidal AUC (0..50 & 1..15 ug/mL), and direct F(ab')2 endpoints across ALL required strata and ALL tested lots independently achieve PASS."
+      ],
+      "mandatory_controls": {
+        "isotype_control": "Pooled normal non-immune rabbit IgG matched at equal ug/mL (0, 1, 5, 15, 50 ug/mL) in every assay arm satisfying prespecified independent validity baselines (cd47_sirpa_retention_pct >= 80.0%, hla_e_binding_retention_pct >= 80.0%, sc_islet_viability_pct >= 80.0%, iec_viability_pct >= 80.0%, c3d_pct <= 10.0%, c5b9_pct <= 10.0%, lysis_pct <= 5.0%, cd64t_displacement_pct <= 10.0%, gsis_si >= 2.5)",
+        "positive_control_atg": "Lot- and run-specific primary human CD3+ T-cell positive control bound to every commercial ATG lot_id and covering every observation and fab2_deconvolution plate_or_run_id confirming active rabbit-ATG binding and >= 90.0% CDC/ADCC lysis for THAT exact lot/run",
+        "positive_control_cd47": "Lot- and run-specific anti-CD47 blocking mAb (B6H12) bound to every commercial ATG lot_id and covering every observation and fab2_deconvolution plate_or_run_id confirming >= 90.0% SIRPa-Fc displacement dynamic range",
+        "fc_vs_fab_deconvolution": "Parallel isogenic CD64t-null vs CD64t+ SC-islets and iECs PLUS F(ab')2-digested ATG vs intact IgG ATG to strictly separate direct Fab recognition of shared graft antigens (CD47, HLA-E, CD46/55/59, ICAM-1, endothelial epitopes) from high-affinity CD64t rabbit-Fc capture"
+      },
+      "endpoints_and_3state_rules": [
+        {
+          "endpoint_id": "XREACT_CD47_SIRPA_RETENTION",
+          "measure": "Per-lot CD47-SIRPa-Fc binding retention at 15 ug/mL (and 1-15 ug/mL AUC) vs equal-ug/mL normal rabbit IgG",
+          "pass_rule": "For EVERY tested commercial ATG lot independently: cohort L95_t >= 85.0% AND min_donor >= 80.0%",
+          "fail_rule": "In ANY tested lot: cohort U95_t < 85.0% OR count(donor < 75.0%) >= 2",
+          "hold_rule": "In any lot: CI straddles 85.0% OR single donor in [75.0%, 80.0%) -> HOLD requiring n >= 12 donor expansion; single donor < 75.0% while cohort L95_t >= 85.0% (or any otherwise unclassified donor-outlier / boundary result not matching PASS or FAIL) -> HOLD_UNCLASSIFIED_DONOR_OUTLIER_REQUIRES_INVESTIGATION",
+          "unclassified_fallback_state": "HOLD_UNCLASSIFIED_DONOR_OUTLIER_REQUIRES_INVESTIGATION"
+        },
+        {
+          "endpoint_id": "XREACT_HLA_E_BINDING_RETENTION",
+          "measure": "Per-lot direct HLA-E binding retention (hla_e_binding_retention_pct) at {1, 5, 15} ug/mL and 0-50 / 1-15 ug/mL per-donor trapezoidal AUC (both absolute retention and paired ATG / IgG retention) vs equal-ug/mL normal rabbit IgG",
+          "matched_igg_control_rule": "Matched normal rabbit IgG control hla_e_binding_retention_pct MUST be >= 80.0% at every dose {0, 1, 5, 15, 50} ug/mL and mean AUC_IgG >= 80.0% (< 80.0% -> HOLD_INVALID_OR_INCOMPLETE_ASSAY and excludes that row from biological FAIL adjudication)",
+          "pass_rule": "For EVERY tested commercial ATG lot independently (control-valid rows): valid matched IgG baseline (>= 80.0% at all doses) AND absolute retention cohort L95_t >= 80.0% & min_donor >= 80.0% AND paired ATG/IgG retention (per-dose and trapezoidal AUC) cohort L95_t >= 85.0% (0.85) & min_donor >= 80.0%",
+          "fail_rule": "In ANY control-valid tested lot: absolute or paired ATG/IgG retention cohort U95_t < 70.0% OR count(donor < 70.0%) >= 2",
+          "hold_rule": "In any lot: invalid matched IgG (< 80.0%) -> HOLD_INVALID_OR_INCOMPLETE_ASSAY (not bio FAIL); single donor < 70.0% while cohort L95_t meets PASS bar -> HOLD_UNCLASSIFIED_DONOR_OUTLIER_REQUIRES_INVESTIGATION; intermediate retention [70.0%, 80.0%/85.0%) without severe outlier -> HOLD",
+          "unclassified_fallback_state": "HOLD_UNCLASSIFIED_DONOR_OUTLIER_REQUIRES_INVESTIGATION"
+        },
+        {
+          "endpoint_id": "XREACT_CD64T_RABBIT_FC_DISPLACEMENT",
+          "measure": "Per-lot human-IgG1 capture capacity displacement by rabbit Fc on CD64t+ cells vs CD64t-null baseline and matched equal-ug/mL normal rabbit IgG control",
+          "matched_igg_control_rule": "Matched normal rabbit IgG control displacement MUST be <= 10.0% at every dose {0, 1, 5, 15, 50} ug/mL (> 10.0% -> HOLD_INVALID_OR_INCOMPLETE_ASSAY)",
+          "pass_rule": "For EVERY tested commercial ATG lot independently: valid matched IgG baseline (<= 10.0% at all doses) AND both raw ATG and paired excess (max(0, AUC_ATG - AUC_IgG)) cohort U95_t <= 20.0% AND max_donor <= 25.0%",
+          "fail_rule": "In ANY tested lot: raw ATG or paired excess cohort L95_t > 20.0%",
+          "hold_rule": "In any lot: invalid matched IgG (> 10.0%) -> HOLD_INVALID_OR_INCOMPLETE_ASSAY; CI straddles 20.0% -> HOLD; one or more donors > 25.0% while cohort L95_t <= 20.0% (or any otherwise unclassified result) -> HOLD_UNCLASSIFIED_DONOR_OUTLIER_REQUIRES_INVESTIGATION",
+          "unclassified_fallback_state": "HOLD_UNCLASSIFIED_DONOR_OUTLIER_REQUIRES_INVESTIGATION"
+        },
+        {
+          "endpoint_id": "XREACT_COMPLEMENT_C3D_AND_C5B9_SEPARATE_FROM_LYSIS",
+          "separate_measurements_required": [
+            "c3d_pct",
+            "c5b9_pct",
+            "lysis_pct"
+          ],
+          "measure": "Per-lot direct Fab-mediated C3d deposition (c3d_pct), direct Fab-mediated C5b-9 deposition (c5b9_pct), and NK/macrophage specific lysis (lysis_pct) evaluated SEPARATELY across all 4 required strata (sc_islet_cd64t_null, sc_islet_cd64t_pos, iec_cd64t_null, iec_cd64t_pos) in intact human serum across {1, 5, 15} ug/mL clinical bracket (with full {0, 1, 5, 15, 50} ug/mL curve logged)",
+          "pass_rule": "For EVERY tested commercial ATG lot, ALL 4 required strata, and EACH of c3d_pct, c5b9_pct, and lysis_pct independently: cohort U95_t <= 5.0% AND max_donor <= 8.0%",
+          "fail_rule": "In ANY tested lot, required stratum, or separate endpoint (c3d_pct, c5b9_pct, or lysis_pct): cohort L95_t > 5.0%",
+          "hold_rule": "In any lot/stratum/endpoint: CI straddles 5.0% -> HOLD; one or more donors > 8.0% while cohort L95_t <= 5.0% (or any otherwise unclassified result) -> HOLD_UNCLASSIFIED_DONOR_OUTLIER_REQUIRES_INVESTIGATION",
+          "unclassified_fallback_state": "HOLD_UNCLASSIFIED_DONOR_OUTLIER_REQUIRES_INVESTIGATION"
+        },
+        {
+          "endpoint_id": "XREACT_VIABILITY_SC_ISLET_IEC_AND_DYNAMIC_GSIS_SEPARATE",
+          "separate_measurements_required": [
+            "sc_islet_viability_pct",
+            "iec_viability_pct",
+            "gsis_si"
+          ],
+          "measure": "Per-lot 24-h SC-islet viability (sc_islet_viability_pct on sc_islet_cd64t_null and sc_islet_cd64t_pos), 24-h iEC viability (iec_viability_pct on iec_cd64t_null and iec_cd64t_pos), and dynamic perifusion GSIS stimulation index (gsis_si on sc_islet_cd64t_null and sc_islet_cd64t_pos) evaluated SEPARATELY vs equal-ug/mL normal rabbit IgG",
+          "matched_igg_gsis_rule": "Matched normal rabbit IgG control GSIS SI MUST be >= 2.5 at every dose {0, 1, 5, 15, 50} ug/mL (< 2.5 including 0.0 -> HOLD_INVALID_OR_INCOMPLETE_ASSAY); paired ratio ATG / IgG (both per-dose in {1, 5, 15} ug/mL and trapezoidal AUC_ATG / AUC_IgG over 0..50 and 1..15 ug/mL) MUST achieve cohort L95_t >= 0.85 AND min_donor >= 0.85 for PASS (FAIL if U95_t < 0.70 OR min_donor < 0.65)",
+          "pass_rule": "For EVERY tested commercial ATG lot independently: SC-islet viability cohort L95_t >= 90.0% AND iEC viability cohort L95_t >= 90.0% AND dynamic GSIS min_donor SI >= 2.5 AND valid matched IgG GSIS SI >= 2.5 at all doses AND paired GSIS ATG/IgG (per-dose and AUC_ATG/AUC_IgG) cohort L95_t >= 0.85 and min_donor >= 0.85",
+          "fail_rule": "In ANY tested lot: SC-islet viability U95_t < 85.0% OR iEC viability U95_t < 85.0% OR dynamic GSIS min_donor SI < 2.0 OR paired GSIS ATG/IgG (per-dose or AUC_ATG/AUC_IgG) cohort U95_t < 0.70 OR min_donor < 0.65",
+          "hold_rule": "In any lot: invalid matched IgG GSIS (< 2.5) -> HOLD_INVALID_OR_INCOMPLETE_ASSAY; either viability in [85.0%, 90.0%), GSIS SI in [2.0, 2.5), paired GSIS ATG/IgG intermediate (< 0.85 without FAIL), straddling CI, or any otherwise unclassified result -> HOLD or HOLD_UNCLASSIFIED_DONOR_OUTLIER_REQUIRES_INVESTIGATION",
+          "unclassified_fallback_state": "HOLD_UNCLASSIFIED_DONOR_OUTLIER_REQUIRES_INVESTIGATION"
+        }
+      ],
+      "unclassified_result_rule": "Fail-closed default: ANY result not unambiguously matching PASS or FAIL — explicitly including a single donor < 75.0% while cohort L95_t >= 85.0% — routes automatically to HOLD_UNCLASSIFIED_DONOR_OUTLIER_REQUIRES_INVESTIGATION and requires root-cause audit plus n >= 12 donor expansion before any PASS adjudication; missing lots or failed controls route to HOLD_INVALID_OR_INCOMPLETE_ASSAY (unless a biological FAIL already occurred, which triggers FAIL).",
+      "hard_kill_switch": "Any FAIL across any tested lot, required stratum, or endpoint permanently kills Day-1 co-dosed Track-B rabbit ATG."
+    },
+    "Gate_30_SHIELD_SPR": {
+      "gate_id": "GATE_30_SHIELD_SPR",
+      "activation_tier": "PRIMARY_TRACK_A_ZERO_DRUG_STAGE0_GATE",
+      "ordered_after": "GATE_30_ATG_XREACT",
+      "executable_evaluator": "scripts/verify_iip0044_foundry_v1_3_biologics.py::evaluate_gate30_shield_spr",
+      "mirrored_executable_evaluator": "scripts/verify_iip0042_master_multilayer_portfolio_crosswalk.py::evaluate_gate30_shield_spr",
+      "registered_cocktail_identity": {
+        "architecture": "2-component Islet-SHIELD cocktail (registered under IIP-0044 / DEC-123; full open-weights cross-engine tables in docs/FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md)",
+        "component_1_lead_id": "IsletSHIELD_QF09_pI2",
+        "component_1_mw_kda": 6.77,
+        "component_1_unmodified_average_mw_kda_exact": 6.76672,
+        "component_1_target": "HLA-DQ2.5 / HLA-DQ8-trans / HLA-DQ2.2 + HIP11",
+        "component_2_lead_id": "IsletSHIELD_Comp2_T006",
+        "component_2_mw_kda": 6.49,
+        "component_2_unmodified_average_mw_kda_exact": 6.49247,
+        "component_2_target": "HLA-DQ8 (DQA1*03:01 / DQB1*03:02) + native WT InsB:9-23 (15-aa SHLVEALYLVCGERG, UniProt P01308[33..47])",
+        "pk_and_immunogenicity_scope_note": "6.77 kDa (6.76672 kDa) for QF09_pI2 and 6.49 kDa (6.49247 kDa) for Comp2_T006 are rounded sequence-derived unmodified average molecular masses; unformulated small miniproteins are expected to undergo rapid renal clearance unless formulated or half-life extended, and actual in-vivo exposure, clearance, and immunogenicity remain conditional on route, formulation, and dosing schedule (construct-specific PK and repeat-dosing measurements are unmeasured)."
+      },
+      "min_independent_expression_batches_n": 3,
+      "min_technical_spr_replicates_per_analyte_n": 3,
+      "min_human_t1d_donors_functional_n": 3,
+      "student_t_critical_value_table_policy": "Exact complete two-sided 95% Student-t critical value table explicitly tabulated for EVERY integer df=1..30 (zero linear interpolation) plus identical Cornish-Fisher expansion for df > 30 shared verbatim between verify_iip0044 and verify_iip0042 strictly for descriptive diagnostics (suppression_student_t_authorizing=false, cohort_t_lower_authorizing=false) and conservative upper cytotoxicity U95_t.",
+      "mandatory_on_target_spr_analytes": [
+        "HLA-DQ2.5 + HIP11",
+        "HLA-DQ8-trans + HIP11",
+        "HLA-DQ2.2 + HIP11",
+        "HLA-DQ8 + native WT InsB:9-23 (15-aa SHLVEALYLVCGERG)"
+      ],
+      "mandatory_on_target_spr_analyte_specs": [
+        {
+          "analyte_id": "HLA-DQ2.5 + HIP11",
+          "required": true,
+          "min_replicates_n": 3,
+          "ic50_pass_u95_max_nm": 100.0,
+          "ic50_fail_l95_gt_nm": 500.0,
+          "selectivity_pass_l95_min_fold": 50.0,
+          "selectivity_fail_u95_lt_fold": 10.0
+        },
+        {
+          "analyte_id": "HLA-DQ8-trans + HIP11",
+          "required": true,
+          "min_replicates_n": 3,
+          "ic50_pass_u95_max_nm": 100.0,
+          "ic50_fail_l95_gt_nm": 500.0,
+          "selectivity_pass_l95_min_fold": 50.0,
+          "selectivity_fail_u95_lt_fold": 10.0
+        },
+        {
+          "analyte_id": "HLA-DQ2.2 + HIP11",
+          "required": true,
+          "min_replicates_n": 3,
+          "ic50_pass_u95_max_nm": 100.0,
+          "ic50_fail_l95_gt_nm": 500.0,
+          "selectivity_pass_l95_min_fold": 50.0,
+          "selectivity_fail_u95_lt_fold": 10.0
+        },
+        {
+          "analyte_id": "HLA-DQ8 + native WT InsB:9-23",
+          "peptide_sequence": "SHLVEALYLVCGERG",
+          "required": true,
+          "min_replicates_n": 3,
+          "ic50_pass_u95_max_nm": 100.0,
+          "ic50_fail_l95_gt_nm": 500.0,
+          "selectivity_pass_l95_min_fold": 50.0,
+          "selectivity_fail_u95_lt_fold": 10.0
+        }
+      ],
+      "mandatory_component1_off_target_spr_analytes_iip0044": [
+        "HLA-DQ2.5 + CLIP1",
+        "HLA-DQ2.5 + Self_IGKV2_EAED",
+        "HLA-DQ2.5 + cel_glutenin_L1",
+        "HLA-DQ8-trans + Cpep_Nterm_EAED"
+      ],
+      "typed_evidence_contract": {
+        "scalar_summaries_without_typed_records_rejected": true,
+        "expression_batch_linkage_required_every_assay_block": true,
+        "construct_bound_expression_batch_provenance_enforced": true,
+        "empty_construct_batches_rejected": true,
+        "invalid_or_unregistered_spr_rows_excluded_from_bio_fail": true,
+        "order_independent_canonical_key_uniqueness_enforced": true,
+        "mandatory_typed_t1d_donor_eligibility_enforced": true,
+        "required_donor_clinical_cohort": "T1D",
+        "required_donor_eligibility_fields": [
+          "t1d_diagnosis_confirmed",
+          "donor_clinical_cohort",
+          "t1d_prequalification_ref"
+        ],
+        "min_distinct_referenced_expression_batches_n": 3,
+        "min_distinct_linked_comp1_batches_n": 3,
+        "min_distinct_linked_comp2_batches_n": 3,
+        "row_level_spr_validity_gating_policy": "Two-pass order-independent canonical key uniqueness runs BEFORE biological threshold adjudication across ALL five SHIELD evidence lists (expression_batches, on_target_analytes, off_target_controls, comp2_comparators_screened, and tcell_blockade_and_apc_cytotoxicity_donors): ANY duplicated or alias-colliding canonical key (e.g. [pass, 650-800 nM] or [650-800 nM, pass] for HLA-DQ2.5 + HIP11) emits HOLD_INVALID_OR_MISSING_INPUT and excludes ALL occurrences of that key from biological FAIL/PASS adjudication and batch-linkage credit regardless of record order. Mandatory register_qc_records (hip11_dq25_dq8t_dq22_exchange_qc_passed + unpadded hip11_peptide_reagent_lot_id bound jointly to validated parent register_qc_records.expression_batch_ids, native_wt_insb9_23_15aa LC-MS/Register-2/unpadded peptide_reagent_lot_id bound jointly to validated parent register_qc_records.expression_batch_ids, and engineered_6dfx_p8e9e_12aa with unpadded peptide_reagent_lot_id, enforcing pairwise-distinct peptide reagent lot IDs across ALL mandatory peptide reagents HIP11, WT15, and 6DFX plus optional 1JK8 whenever supplied) are validated and reconciled STRICTLY BEFORE on-target and off-target SPR biological adjudication and batch-linkage credit so missing, failing, batch-invalid, sequence-mismatched, lot-mismatched, or lot-colliding register QC quarantines dependent rows — including Comp1 HIP11 on-target rows AND BOTH the on-target HLA-DQ8 + native WT InsB:9-23 row AND the cross-allele off-target HLA-DQ8-trans + WT InsB:9-23 row — to HOLD_INVALID_OR_MISSING_INPUT with zero biological FAIL and zero batch-linkage credit while retaining independent qualified evidence. Every unambiguous SPR row MUST then pass registration/scope verification, register-QC/lot reconciliation, construct-bound expression_batch_ids verification, replicates_n >= 3, and non-inverted valid numeric interval checks BEFORE biological threshold adjudication on that row; any invalid row emits HOLD_INVALID_OR_MISSING_INPUT and skips biological FAIL adjudication, while preserving fail-first biological FAIL strictly when a SEPARATE, unambiguous independently valid registered row fails biological thresholds.",
+        "mandatory_t1d_donor_eligibility_policy": "Raw-set roster integrity runs on ALL canonical submitted and excluded donor IDs (including duplicated and malformed rows) BEFORE deduplication or quarantine filtering so duplicating an unrostered donor ID never drops it from unrostered_submitted_donor_ids or restores authorization_grade_fwer_bound_valid. Every submitted donor's syntactically valid expression_batch_ids and assay_run_id dependency links are extracted and retained in the Union-Find cluster graph INDEPENDENTLY OF AND BEFORE per-donor optional APC cytotoxicity CI or outcome validation so disqualifying a bridge donor for an unrelated summary error NEVER splits a connected component into singletons (and corrupted/missing/conflicted donor batch/run topology sets donor_topology_complete_for_suppression = false, withholding suppression inference to HOLD_INVALID_OR_MISSING_INPUT while preserving independent SPR FAIL and fixed-roster Bonferroni cytotoxicity FAIL). Every donor record in tcell_blockade_and_apc_cytotoxicity_donors MUST belong to preregistered_donor_family_roster, declare an unpadded assay_run_id plus explicit typed T1D eligibility fields (t1d_diagnosis_confirmed == True, donor_clinical_cohort == 'T1D', non-empty unpadded t1d_prequalification_ref; contradictory non-T1D donor tokens rejected even if booleans are forged), a closed-schema top-level donor_sampling_and_independence_design record (ONLY sampling_design_class == 'SIMPLE_RANDOM_OR_CONSECUTIVE_INDEPENDENT_T1D_COHORT' authorizes unweighted Clopper-Pearson population suppression PASS/FAIL inference; recognized non-authorizing stratified cohort 'STRATIFIED_INDEPENDENT_T1D_HLA_DQ_COHORT' sets suppression_inference_authorized_by_sampling_design = false and routes population suppression adjudication to HOLD with reason code STRATIFIED_COHORT_REQUIRES_TARGET_WEIGHTED_SUPPRESSION_ESTIMATOR while preserving independent SPR FAIL, fixed-roster Bonferroni cytotoxicity FAIL, and anti-enhancement HOLD; unrecognized/quota/legacy sampling classes fail closed to HOLD_INVALID_OR_MISSING_INPUT; independent_donor_sampling_attested == True, between_donor_shared_shock_controls_verified == True, unpadded sampling_protocol_ref, strict canonical allowlisted between_donor_independence_justification with zero free-text prose or extra keys), suppression_pct inside the assay acceptance range [-1000.0, 100.0]%, AND a mandatory closed-schema gy018_independence_justification object (typed independent_unit_class in {'INDEPENDENT_REPLICATE_WELLS', 'INDEPENDENT_DROPLET_PARTITIONS', 'INDEPENDENT_CLONAL_COLONIES'}, within_donor_units_physically_independent == True, clustering_controls_present_and_verified == True, shared_well_technical_reads_excluded == True, unpadded independence_evidence_record_id, independent_experimental_unit and clustering_controls restricted strictly to 1:1 class-compatible canonical allowlist tokens rejecting all free-text prose and extra keys, predeclared_per_donor_unit_count_n == raw_independent_units_n >= 60; physical laboratory unit independence remains an external QA requirement). Missing, malformed, or non-allowlisted per-donor eligibility, assay_run_id, suppression assay acceptance range, or GY-018 justification emits HOLD_INVALID_OR_MISSING_INPUT and excludes that donor's outcome vote from BOTH PASS authorization and donor-based FAIL adjudication without shrinking the immutable fixed pre-registered roster denominator N_roster = len(roster_donor_ids) or dropping validated batch/run dependency edges. By contrast, top-level between-donor donor_sampling_and_independence_design governs unweighted population-proportion suppression PASS/FAIL inference and confirmatory overall PASS (which strictly require valid sampling_design_class == 'SIMPLE_RANDOM_OR_CONSECUTIVE_INDEPENDENT_T1D_COHORT'): when donor_sampling_and_independence_design is missing, malformed, or valid stratified ('STRATIFIED_INDEPENDENT_T1D_HLA_DQ_COHORT'), unweighted suppression PASS/FAIL and confirmatory overall PASS are withheld (HOLD_INVALID_OR_MISSING_INPUT for missing/malformed; HOLD with STRATIFIED_COHORT_REQUIRES_TARGET_WEIGHTED_SUPPRESSION_ESTIMATOR for stratified), whereas a within-donor fixed-family Bonferroni cytotoxicity FAIL (failure_domain='ROSTERED_DONOR_COHORT', authorization_grade_fwer_bound_valid=True when the preregistered roster + fixed-N single-look plan is valid) is preserved under fail-first precedence while trackb_shield_trigger_state remains INELIGIBLE_NON_FAIL_OR_HELD_OR_INCOMPLETE due to the concurrent sampling-design HOLD.",
+        "construct_to_assay_binding_policy": "Every declared batch in expression_batches MUST declare a non-empty list of unique string construct_ids (or constructs alias); empty, non-string, or duplicate construct_ids fail closed to HOLD_INVALID_OR_MISSING_INPUT. Comp1 on-target analytes (HLA-DQ2.5 + HIP11, HLA-DQ8-trans + HIP11, HLA-DQ2.2 + HIP11) and Comp1 off-target controls (4 controls) MUST link exclusively to passing batches declaring IsletSHIELD_QF09_pI2 (>= 3 distinct linked passing Comp1 batches counted strictly from validated Comp1 on-target and off-target SPR rows, NEVER credited from register_qc_records); Comp2 on-target (HLA-DQ8 + native WT InsB:9-23), Comp2 off-target controls (3 controls), and dual-register Comp2 lead comparator screens MUST link exclusively to passing batches declaring IsletSHIELD_Comp2_T006 (>= 3 distinct linked passing Comp2 batches counted strictly from validated Comp2 SPR/comparator rows, NEVER credited from register_qc_records or optional 1JK8 QC, while register_qc_records and present non-null crystal_ref_1jk8_14aa validate parent Comp1/Comp2 batch coverage without inflating SPR assay batch counts); each of the 6 comp2_comparators_screened entries MUST link exclusively to passing batches declaring that comparator construct (canonical ID or short alias); cocktail assays (sec_mals_dls_monomer_coformulation and tcell_blockade_and_apc_cytotoxicity_donors) MUST link BOTH an IsletSHIELD_QF09_pI2 (Comp1) passing batch AND an IsletSHIELD_Comp2_T006 (Comp2) passing batch (with >= 3 distinct Comp1 and >= 3 distinct Comp2 batches linked across the assay evidence; donor material is matched to physical lot pair while 1:1 molar ratio remains a laboratory attestation when optional ratio fields are omitted).",
+        "qualifying_t1d_donor_hla_dq_allowlist": [
+          "HLA-DQ2.5",
+          "HLA-DQ8",
+          "HLA-DQ8-trans",
+          "HLA-DQ2.2",
+          "DQA1*05:01/DQB1*02:01",
+          "DQA1*03:01/DQB1*03:02",
+          "DQA1*05:01/DQB1*03:02",
+          "DQA1*02:01/DQB1*02:02"
+        ],
+        "sec_mals_dls_quantitative_pass_thresholds": {
+          "comp1_monomer_pct_min": 95.0,
+          "comp2_monomer_pct_min": 95.0,
+          "cocktail_1to1_monomer_pct_min": 95.0,
+          "dls_pdi_max": 0.15,
+          "no_aggregates_or_precipitation_required": true,
+          "per_mixture_coformulation_binding_enforced": true,
+          "required_per_mixture_schema_keys": [
+            "mixture_id",
+            "comp1_expression_batch_id",
+            "comp2_expression_batch_id",
+            "monomer_pct",
+            "dls_pdi",
+            "no_aggregates_or_precipitation",
+            "qc_passed"
+          ],
+          "physicochemical_out_of_spec_disposition": "HOLD_INVALID_OR_MISSING_INPUT_UNQUALIFIED_MATERIAL",
+          "out_of_spec_vs_malformed_diagnostic_policy": "Valid measured out-of-spec protein material (< 95.0% monomer, dls_pdi > 0.15, or no_aggregates_or_precipitation=False with consistent qc_passed=False, either top-level or on any physical mixture in qualified_coformulation_mixtures) is an unqualified material input (HOLD_INVALID_OR_MISSING_INPUT, failure_domain=None, PHYSICOCHEMICAL_OUT_OF_SPEC_MATERIAL_UNQUALIFIED_HOLD), NOT biological target FAIL; missing/malformed SEC-MALS inputs, top-level overstatement relative to any mixture, crossed/unqualified donor cocktail_mixture_id bindings, or boolean qc_passed=True contradicting measured threshold failure emit PHYSICOCHEMICAL_MISSING_OR_MALFORMED_INPUT_HOLD (also HOLD_INVALID_OR_MISSING_INPUT, failure_domain=None).",
+          "boolean_qc_contradiction_policy": "Any boolean qc_passed=True flag contradicting measured monomer < 95.0%, dls_pdi > 0.15, or no_aggregates_or_precipitation != True fails closed to HOLD_INVALID_OR_MISSING_INPUT (PHYSICOCHEMICAL_MISSING_OR_MALFORMED_INPUT_HOLD)."
+        },
+        "physical_1jk8_reagent_policy": "Reference identity separation (14-aa PDB 1JK8 chain C LVEALYLVCGERGG != 15-aa native WT InsB:9-23 SHLVEALYLVCGERG != 12-aa 6DFX p8E9E VEELYLVAGEEG) is mandatory in contracts/protocols; the physical 14-aa 1JK8 synthetic control reagent inside register_qc_records is OPTIONAL: omitting crystal_ref_1jk8_14aa OR setting crystal_ref_1jk8_14aa to JSON null both represent an omitted optional physical reagent and PASS cleanly when HIP11 exchange + 15-aa WT InsB:9-23 + 12-aa 6DFX p8E9E QC pass, while any non-null crystal_ref_1jk8_14aa value is validated strictly for sequence LVEALYLVCGERGG, qc_passed=True, Comp2-bound expression_batch_ids, and (whenever peptide_reagent_lot_id is present) a distinct unpadded canonical lot ID (rejecting numeric, boolean, null, empty/padded, or reused HIP11/WT15/6DFX lots fail-closed to HOLD_INVALID_OR_MISSING_INPUT).",
+        "required_top_level_evidence_blocks": [
+          "expression_batches (>= 3 distinct passing Comp1 batch_ids declaring IsletSHIELD_QF09_pI2 AND >= 3 distinct passing Comp2 batch_ids declaring IsletSHIELD_Comp2_T006, plus comparator batches; every batch must declare non-empty unique string construct_ids; confirmatory suppression PASS additionally requires >= 9 disjoint expression-batch and assay-run clusters across rostered donors)",
+          "on_target_analytes (all 4 mandatory complexes, each replicates_n >= 3 with construct-bound expression_batch_ids, ic50_l95_nm, ic50_u95_nm, selectivity_l95_fold, selectivity_u95_fold; Comp1 HIP11 rows require validated parent-batch-linked HIP11 register QC; HLA-DQ8 + native WT InsB:9-23 additionally requires exact peptide_sequence == 'SHLVEALYLVCGERG' and matching unpadded peptide_reagent_lot_id reconciled BEFORE biological adjudication with validated parent-batch-linked register_qc_records.native_wt_insb9_23_15aa)",
+          "off_target_controls (all 7 mandatory off-target SPR analytes — 4 Component 1 look-alikes [HLA-DQ2.5 + CLIP1, HLA-DQ2.5 + Self_IGKV2_EAED, HLA-DQ2.5 + cel_glutenin_L1, HLA-DQ8-trans + Cpep_Nterm_EAED] bound to IsletSHIELD_QF09_pI2 batches AND 3 Component 2 controls [HLA-DQ8 + CLIP1, HLA-DQ8 + DQ8-glia-gamma1a, HLA-DQ8-trans + WT InsB:9-23] bound to IsletSHIELD_Comp2_T006 batches — each with replicates_n >= 3 and verified selectivity ratios; cross-allele HLA-DQ8-trans + WT InsB:9-23 additionally enforces exact peptide_sequence == 'SHLVEALYLVCGERG' and matching unpadded peptide_reagent_lot_id reconciled BEFORE selectivity biological adjudication and batch-linkage credit with validated register_qc_records.native_wt_insb9_23_15aa)",
+          "comp2_comparators_screened (all 6 parallel comparators with replicates_n >= 3 and comparator-construct-bound expression_batch_ids: IsletSHIELD_Comp2_T006, SHIELD2_QQ, R3_shv2_stk1, SH2_MP01, SH2_MP06, SH2_MP08)",
+          "register_qc_records (mandatory HIP11 exchange QC bound jointly to validated parent expression_batch_ids, 15-aa native WT InsB:9-23 [SHLVEALYLVCGERG] LC-MS + Register-2 QC with unpadded peptide_reagent_lot_id matching BOTH the WT15 on_target_analytes row and the cross-allele WT15 off_target_controls row, 12-aa 6DFX p8E9E [VEELYLVAGEEG] QC, and Comp2-bound expression_batch_ids; physical 14-aa PDB 1JK8 [LVEALYLVCGERGG] synthetic control is optional — omitted or JSON null both PASS, any non-null value is validated strictly)",
+          "sec_mals_dls_monomer_coformulation (resolving Protenix-v1 0.6691 homodimer flag with cocktail expression_batch_ids covering BOTH Comp1 and Comp2 and quantitative thresholds comp1_monomer_pct >= 95.0, comp2_monomer_pct >= 95.0, cocktail_1to1_monomer_pct >= 95.0, dls_pdi <= 0.15, no_aggregates_or_precipitation=true reconciled against boolean QC flags; out-of-spec physical material classifies strictly as unqualified material HOLD_INVALID_OR_MISSING_INPUT with failure_domain=None)",
+          "donor_sampling_and_independence_design (mandatory top-level typed cohort sampling/independence design record: ONLY sampling_design_class == 'SIMPLE_RANDOM_OR_CONSECUTIVE_INDEPENDENT_T1D_COHORT' authorizes unweighted Clopper-Pearson suppression PASS/FAIL inference; 'STRATIFIED_INDEPENDENT_T1D_HLA_DQ_COHORT' routes suppression to non-authorizing HOLD with STRATIFIED_COHORT_REQUIRES_TARGET_WEIGHTED_SUPPRESSION_ESTIMATOR while preserving independent SPR FAIL and fixed-roster Bonferroni cytotoxicity FAIL; independent_donor_sampling_attested == True, between_donor_shared_shock_controls_verified == True, unpadded sampling_protocol_ref, and contradiction-guarded between_donor_independence_justification)",
+          "preregistered_donor_family_roster (mandatory cryptographically SHA-256-pinned outcome-blind pre-registered T1D donor roster with roster_id, preregistration_timestamp_utc, outcome_blind_lock_attestation=True, >= 3 unique unpadded canonical T1D roster_donor_ids [>= 9 required for confirmatory suppression PASS], planned_t1d_donor_family_n == len(roster_donor_ids), and exact roster_sha256; reconciled 100% on ALL raw submitted + excluded donor IDs BEFORE deduplication; confirmatory cytotoxicity PASS requires 100% measured valid rostered donors with 0 pre-assay exclusions)",
+          "tcell_blockade_and_apc_cytotoxicity_donors (100% reconciled against preregistered_donor_family_roster BEFORE deduplication; each donor carries mandatory typed T1D eligibility, qualifying T1D hla_genotype, unpadded assay_run_id, cocktail expression_batch_ids covering BOTH Comp1 and Comp2, finite suppression_pct in assay acceptance range [-1000.0, 100.0]% [including negative enhancement values evaluated by anti-enhancement min >= 0.0%], raw_independent_units_n, exact design_effect_deff == 1.0 with zero tolerance, cytotoxicity_independence_model == EXACT_BINOMIAL_INDEPENDENT_UNITS, mandatory typed contradiction-guarded gy018_independence_justification, and verified k_obs / n_eff == raw_independent_units_n >= 60 under GY-018; invalid/ineligible donors excluded from confidence bounds without shrinking fixed N_roster)"
+        ],
+        "preregistered_donor_family_roster_mandatory": true,
+        "preregistered_donor_family_roster_sha256_verified": true,
+        "raw_submitted_donor_roster_integrity_before_dedup_enforced": true,
+        "cytotoxicity_pass_requires_100pct_measured_rostered_donors": true,
+        "between_donor_batch_and_run_cluster_conservative_inference_enforced": true,
+        "donor_sampling_and_independence_design_mandatory": true,
+        "suppression_authorizing_sampling_designs": [
+          "SIMPLE_RANDOM_OR_CONSECUTIVE_INDEPENDENT_T1D_COHORT"
+        ],
+        "suppression_non_authorizing_stratified_designs": [
+          "STRATIFIED_INDEPENDENT_T1D_HLA_DQ_COHORT"
+        ],
+        "stratified_cohort_hold_reason_code": "STRATIFIED_COHORT_REQUIRES_TARGET_WEIGHTED_SUPPRESSION_ESTIMATOR",
+        "min_distinct_confirmatory_batch_run_clusters_n": 9,
+        "gy018_independence_justification_mandatory": true,
+        "gy018_typed_unit_class_and_contradiction_guard_enforced": true,
+        "suppression_assay_acceptance_range_pct": [
+          -1000.0,
+          100.0
+        ],
+        "wt15_peptide_sequence_and_reagent_lot_linkage_enforced": true,
+        "wt15_offtarget_register_qc_reconciled_before_bio": true,
+        "hip11_register_qc_parent_batch_reconciled_before_bio": true,
+        "r6dfx_reagent_lot_reconciled_before_bio": true,
+        "donor_positive_secmals_cocktail_qualification_required": true,
+        "per_mixture_coformulation_binding_enforced": true,
+        "comparator_per_construct_wt15_and_6dfx_coverage_required": true,
+        "comparator_shared_batch_required_across_wt15_and_6dfx": true,
+        "preregistered_fixed_per_donor_n_and_single_look_locked_in_sha256": true,
+        "optional_1jk8_present_lot_id_strictly_validated": true,
+        "physicochemical_out_of_spec_disposition": "HOLD_INVALID_OR_MISSING_INPUT_UNQUALIFIED_MATERIAL",
+        "suppression_responder_u95_scope": "DESCRIPTIVE_DIAGNOSTIC_ONLY_NO_MARGINAL_UPPER_COVERAGE_GUARANTEE",
+        "fwer_bound_scope": "FIXED_ROSTER_DONOR_CYTOTOXICITY_FAMILY_ONLY_NOT_UNION_WITH_SPR_OR_SUPPRESSION",
+        "external_preregistration_custody_required": true,
+        "suppression_estimand": "POPULATION_DONOR_RESPONDER_PROPORTION_GE_70PCT",
+        "suppression_inference_method": "EXACT_ONE_SIDED_CLOPPER_PEARSON_RESPONDER_PROPORTION",
+        "suppression_student_t_authorizing": false,
+        "suppression_confirmatory_min_donors_n": 9,
+        "suppression_anti_enhancement_min_pct": 0.0,
+        "mandatory_preregistered_donor_roster_policy": "Authorization-grade Gate 30-SHIELD-SPR overall PASS or donor-based FAIL REQUIRES a mandatory, immutable, outcome-blind, closed-schema cryptographically hash-pinned preregistered_donor_family_roster block (NEVER optional and NEVER defaulting to submitted row count): roster_id (unpadded canonical ID), preregistration_timestamp_utc (strict ISO-8601 UTC preceding any assay_readout_timestamp_utc if supplied), outcome_blind_lock_attestation == True, single_look_fixed_horizon_plan_locked == True, planned_analysis_looks == 1, roster_donor_ids (list of >= 3 unique unpadded canonical T1D donor IDs rejecting non-T1D tokens), planned_t1d_donor_family_n == len(roster_donor_ids), fixed per-donor cytotoxicity sample size commitment (predeclared_per_donor_unit_count_n >= 60 or exact per-donor map predeclared_per_donor_unit_counts), and exact lowercase 64-hex roster_sha256 over canonical UTF-8 sorted compact JSON committing the full fixed-horizon analysis plan {planned_analysis_looks, predeclared_per_donor_unit_counts, preregistration_timestamp_utc, roster_donor_ids, roster_id, single_look_fixed_horizon_plan_locked[, predeclared_per_donor_unit_count_n]}. 100% of roster_donor_ids MUST be reconciled on ALL raw submitted T1D donor IDs plus optional documented pre-assay excluded_donor_records BEFORE deduplication or quarantine filtering AND every donor row's raw_independent_units_n, apc_cytotoxicity_n_eff, and gy018_independence_justification.predeclared_per_donor_unit_count_n MUST match that donor's hash-pinned pre-committed N; missing, tampered, multi-look, sample-size-mismatched, or incompletely reconciled rosters set authorization_grade_fwer_bound_valid=false and fail closed to non-authorizing HOLD_INVALID_OR_MISSING_INPUT for donor-based adjudication, NEVER authorizing overall PASS or donor-based FAIL (independent valid non-donor SPR failures remain fail-first FAIL with failure_domain='INDEPENDENT_NON_DONOR_SPR', while out-of-spec physicochemical SEC-MALS/DLS measurements hold as unqualified material inputs with failure_domain=None and physicochemical_out_of_spec_disposition='HOLD_INVALID_OR_MISSING_INPUT_UNQUALIFIED_MATERIAL'). Confirmatory cytotoxicity PASS additionally requires 100% measured valid cytotoxicity evidence across EVERY rostered donor (0 pre-assay exclusions; any documented pre-assay exclusion withholds confirmatory PASS to HOLD while preserving the full N_roster Bonferroni denominator for conservative cytotoxicity FAIL adjudication). Local JSON replay verifies internal cryptographic hash integrity, per-mixture physical co-formulation binding, matched WT15/6DFX comparator-batch coverage, and timestamps only — independent external outcome-blind pre-readout custody/time-stamping of the full analysis plan (roster membership + fixed per-donor N + single-look horizon) is required before authorization-grade statistical error-rate claims."
+      },
+      "register_and_peptide_identity_spec": {
+        "deposited_crystal_reference_1jk8": {
+          "pdb_id": "1JK8",
+          "chain": "C",
+          "sequence": "LVEALYLVCGERGG",
+          "length_aa": 14,
+          "role": "DEPOSITED_CRYSTAL_REFERENCE_INSB11_23_PLUS_G",
+          "composition": "InsB:11-23 (UniProt P01308[35..47]) + trailing non-native C-terminal Gly; lacks N-terminal B9-10 (SH); crystallographic Register-2 core EALYLVCGE",
+          "transfer_limitation": "PDB 1JK8 does NOT establish physical peptide identity or binding-register occupancy of full-length 15-aa synthetic WT InsB:9-23 on the bench."
+        },
+        "modeled_native_target_wt_insb9_23": {
+          "name": "WT InsB:9-23",
+          "uniprot_anchor": "P01308[33..47]",
+          "sequence": "SHLVEALYLVCGERG",
+          "length_aa": 15,
+          "role": "NATIVE_HUMAN_WT_INSB9_23_TARGET",
+          "register_transfer_assumption": "In-silico folding models 15-aa WT InsB:9-23 in the 1JK8-informed Register-2 frame (EALYLVCGE); physical register occupancy MUST be verified orthogonally on the bench prior to SPR adjudication."
+        },
+        "engineered_register3_comparator_6dfx": {
+          "pdb_id": "6DFX",
+          "name": "6DFX p8E9E Register-3 mimotope",
+          "sequence": "VEELYLVAGEEG",
+          "length_aa": 12,
+          "role": "ENGINEERED_REGISTER3_MIMOTOPE_COMPARATOR"
+        },
+        "bench_spr_physical_reagents": [
+          "Primary native target reagent: synthetic 15-aa native WT InsB:9-23 (SHLVEALYLVCGERG, UniProt P01308[33..47]) loaded on HLA-DQ8 with orthogonal LC-MS peptide-identity and Register-2 vs Register-3 occupancy QC",
+          "Optional crystal-matched Register-2 control: synthetic 14-aa 1JK8-matched InsB:11-23+G peptide (LVEALYLVCGERGG, PDB 1JK8 chain C) to isolate N-terminal B9-10 (SH) and C-terminal Gly transfer effects",
+          "Engineered Register-3 mimotope comparator: synthetic 12-aa 6DFX p8E9E peptide (VEELYLVAGEEG, PDB 6DFX)"
+        ]
+      },
+      "mandatory_reagent_qc": "Register-controlled peptide-exchange QC (LC-MS peptide identity + orthogonal Register-2 vs Register-3 occupancy confirmation of HIP11 on HLA-DQ2.5 / HLA-DQ8-trans / HLA-DQ2.2 and of 15-aa native WT InsB:9-23 [SHLVEALYLVCGERG] on HLA-DQ8, alongside optional 14-aa 1JK8 crystal-matched InsB:11-23+G [LVEALYLVCGERGG] control and 12-aa 6DFX p8E9E Register-3 mimotope [VEELYLVAGEEG] comparator) required prior to SPR adjudication.",
+      "mandatory_component2_bench_controls_iip0044": {
+        "control_1_off_target_spr_analytes": [
+          "HLA-DQ8 + CLIP1",
+          "HLA-DQ8 + DQ8-glia-gamma1a",
+          "HLA-DQ8-trans + WT InsB:9-23"
+        ],
+        "control_2_secmals_dls_monomer_and_coformulation": "Mandatory SEC-MALS / DLS monomer and 1:1 co-formulation stability screen explicitly testing the Component 2 homodimer flag (Protenix-v1 max iPTM 0.6691) on IsletSHIELD_Comp2_T006 alone, IsletSHIELD_QF09_pI2 alone, and mixed 1:1 prior to cellular blockade assays, enforcing quantitative release thresholds comp1_monomer_pct >= 95.0%, comp2_monomer_pct >= 95.0%, cocktail_1to1_monomer_pct >= 95.0%, dls_pdi <= 0.15, and no_aggregates_or_precipitation=true reconciled against boolean QC flags.",
+        "control_3_parallel_comparator_and_register_screen": {
+          "parallel_comparators": [
+            "IsletSHIELD_Comp2_T006",
+            "SHIELD2_QQ",
+            "R3_shv2_stk1",
+            "SH2_MP01",
+            "SH2_MP06",
+            "SH2_MP08"
+          ],
+          "register_controls": [
+            "Native target reagent: 15-aa WT InsB:9-23 (SHLVEALYLVCGERG, UniProt P01308[33..47]) with orthogonal Register-2 occupancy QC",
+            "Crystal-matched Register-2 reference control (optional): 14-aa 1JK8 chain C peptide InsB:11-23+G (LVEALYLVCGERGG)",
+            "Engineered Register-3 comparator: 12-aa 6DFX p8E9E mimotope (VEELYLVAGEEG)"
+          ],
+          "per_comparator_mandatory_register_coverage_schema": {
+            "closed_comparator_row_keys": [
+              "comparator_id",
+              "screened",
+              "replicates_n",
+              "expression_batch_ids",
+              "register_control_screens"
+            ],
+            "mandatory_register_conditions_per_comparator": [
+              "native_wt_insb9_23_15aa",
+              "engineered_6dfx_p8e9e_12aa"
+            ],
+            "optional_register_conditions_per_comparator": [
+              "crystal_ref_1jk8_14aa"
+            ],
+            "distinct_wt15_and_6dfx_reagent_lots_required": true,
+            "unique_evidence_record_ids_required": true,
+            "min_replicates_per_condition_n": 3
+          }
+        }
+      },
+      "decision_precedence_table": {
+        "pre_adjudication_nonfinite_rejection": "Non-dict payloads or any non-finite (NaN/Inf) or overflowing numeric anywhere in the input tree raise ValueError BEFORE decision precedence: strict JSON decoding (load_strict_json_text) parses floats with Decimal, rejects any raw JSON decimal token with Decimal(raw_token).copy_abs() > Decimal('1e300') (including '1.00000000000000001e300') at parse time, and preserves exact Decimal values for design_effect_deff without binary64 rounding (rejecting raw JSON 1.00000000000000001 and 0.99999999999999999), while direct Python callables enforce IEEE-754 binary64 abs(x) > 1e300 for float and exact abs(x) > 10**300 for int; all finite schema, row-validity/registration, denominator (N_eff < 60 or exact design_effect_deff != 1.0 with zero tolerance), two-sided interval-consistency, donor HLA eligibility, SEC-MALS quantitative threshold, construct-bound batch-linkage, and coverage violations are adjudicated under fail-first decision precedence below (gating invalid/unregistered SPR rows and invalid donors strictly out of biological FAIL calculations).",
+        "precedence_order": [
+          "FAIL",
+          "HOLD_INVALID_OR_MISSING_INPUT",
+          "HOLD_CYTOTOXICITY_U95_EXCEEDS_5PCT",
+          "HOLD_OBSERVED_NONZERO_CYTOTOXICITY",
+          "HOLD",
+          "PASS"
+        ],
+        "fail_first_conflict_resolution_rule": "After pre-adjudication ValueError rejection of non-finite or >10^300 inputs (exact raw JSON decimal |d| > 10^300 during JSON parsing; IEEE-754 binary64 abs(x) > 1e300 float and exact abs(x) > 10**300 int in direct Python calls), unique fail-first total ordering applies: FAIL > HOLD_INVALID_OR_MISSING_INPUT > HOLD_CYTOTOXICITY_U95_EXCEEDS_5PCT > HOLD_OBSERVED_NONZERO_CYTOTOXICITY > HOLD > PASS. Any valid biological FAIL trigger on a separate unambiguous independently valid registered SPR row (L95(IC50) > 500.0 nM or U95(selectivity) < 10.0x; failure_domain='INDEPENDENT_NON_DONOR_SPR') ALWAYS dominates concurrent missing/invalid roster or donor-block issues (while out-of-spec physicochemical SEC-MALS/DLS material [<95.0% monomer, PDI > 0.15, or aggregates] routes strictly to unqualified-material HOLD_INVALID_OR_MISSING_INPUT with failure_domain=None and physicochemical_out_of_spec_disposition='HOLD_INVALID_OR_MISSING_INPUT_UNQUALIFIED_MATERIAL'), AND — strictly when authorization_grade_fwer_bound_valid is True (100% reconciled SHA-256-pinned preregistered_donor_family_roster across ALL raw submitted/excluded donor IDs before deduplication) — cluster-conservative exact Clopper-Pearson T-cell suppression non-responder (<40.0%) L95_CP(k_lt_40, N_roster) > 60.0% across donor, expression-batch, assay-run, and joint connected-component cluster levels (authorized STRICTLY when sampling_design_class == 'SIMPLE_RANDOM_OR_CONSECUTIVE_INDEPENDENT_T1D_COHORT'; STRATIFIED_INDEPENDENT_T1D_HLA_DQ_COHORT routes unweighted suppression inference to non-authorizing HOLD with STRATIFIED_COHORT_REQUIRES_TARGET_WEIGHTED_SUPPRESSION_ESTIMATOR) OR exact fixed-roster Bonferroni off-target APC cytotoxicity lower bound simultaneous_worst_donor_bonferroni_lower_pct > 5.0% under H0_all: max_{i=1..N_roster} p_i <= 5.0% at alpha_donor = 0.05 / N_roster (failure_domain='ROSTERED_DONOR_COHORT'; remains active even when between-donor donor_sampling_and_independence_design is missing, malformed, or stratified [while trackb_shield_trigger_state stays INELIGIBLE_NON_FAIL_OR_HELD_OR_INCOMPLETE due to the concurrent sampling-design HOLD]; distribution-free FWER <= 0.05 applies strictly to the fixed-roster donor cytotoxicity family [fwer_bound_scope='FIXED_ROSTER_DONOR_CYTOTOXICITY_FAMILY_ONLY_NOT_UNION_WITH_SPR_OR_SUPPRESSION', NOT the union with SPR or suppression] conditional on external outcome-blind custody of the pre-registered roster; Student-t is strictly non-authorizing for BOTH suppression and cytotoxicity FAIL) uniquely yields FAIL. Conversely, missing, tampered, or incompletely reconciled preregistered_donor_family_roster, unrostered donors (including duplicated unrostered donor IDs), duplicated/conflicted canonical keys in any order, an invalid/unregistered SPR row alone, or an invalid/ineligible donor alone NEVER authorize overall PASS or donor-based FAIL (independent valid non-donor SPR FAIL still returns fail-first FAIL). Downstream Track-B activation eligibility additionally requires complete zero-hold FAIL with machine-checked derived_summary.trackb_shield_trigger_state in {'ELIGIBLE_CANDIDATE_SHIELD1_ONLY_COMP2_FAIL_PENDING_XREACT_AND_OWNER_REAUTH', 'ELIGIBLE_CANDIDATE_OVERALL_SHIELD_FAIL_PENDING_XREACT_AND_OWNER_REAUTH'} (all non-FAIL, held, invalid, and partial-FAIL-with-HOLD states emit 'INELIGIBLE_NON_FAIL_OR_HELD_OR_INCOMPLETE').",
+        "missing_or_invalid_input_default": "When no independent valid biological FAIL trigger has fired, ANY scalar-only summary lacking typed evidence blocks, missing/malformed/tampered/incompletely reconciled preregistered_donor_family_roster (invalid roster_sha256, outcome_blind_lock_attestation != True, preregistration_timestamp_utc >= assay_readout_timestamp_utc, omitted roster donor without valid pre-assay excluded_donor_records, or unrostered extra donor_id detected BEFORE deduplication), missing/invalid donor_sampling_and_independence_design or per-donor assay_run_id, duplicate/conflicting canonical key across expression_batches / on_target_analytes / off_target_controls / comp2_comparators_screened / donors (order-independent two-pass exclusion), unregistered SPR analyte/off-target/comparator row, HIP11 register-QC failure or invalid parent register_qc_records expression_batch_ids, WT15 peptide_sequence != 'SHLVEALYLVCGERG' or missing/mismatched peptide_reagent_lot_id between BOTH the WT15 on_target_analytes row and the cross-allele WT15 off_target_controls row (HLA-DQ8-trans + WT InsB:9-23) and register_qc_records.native_wt_insb9_23_15aa, empty/non-string/duplicate batch construct_ids, wrong-construct or missing expression_batch_ids (< 3 distinct linked passing Comp1 batches or < 3 distinct linked passing Comp2 batches or comparator/cocktail construct mismatch), replicates_n < 3 on any SPR row, missing mandatory on-target analyte or Component 1/2 off-target control or comparator or mandatory register-QC (HIP11, 15-aa WT InsB:9-23, 12-aa 6DFX) or malformed present non-null optional 14-aa 1JK8 control (omitted or JSON null both PASS) or SEC-MALS out-of-spec physical material (<95.0% monomer, PDI > 0.15, or aggregates -> PHYSICOCHEMICAL_OUT_OF_SPEC_MATERIAL_UNQUALIFIED_HOLD) or missing/malformed/contradictory SEC-MALS QC input (-> PHYSICOCHEMICAL_MISSING_OR_MALFORMED_INPUT_HOLD) or missing/invalid typed T1D donor eligibility (t1d_diagnosis_confirmed != True, donor_clinical_cohort != 'T1D', missing/padded t1d_prequalification_ref, or contradictory non-T1D donor token) or missing/non-qualifying donor hla_genotype (e.g., HLA-DQ6) or suppression_pct outside assay acceptance range [-1000.0, 100.0]% (including -1e200) or missing/mismatched/contradictory typed gy018_independence_justification or GY-018 denominator violation (exact design_effect_deff != 1.0 with zero tolerance preserved as exact Decimal from JSON, n_eff != raw_independent_units_n, or N_eff < 60 per donor rejecting 58 and 59) or two-sided caller-reported cytotoxicity CI discrepancy (|reported - recomputed| > 0.05 pp) or bool-typed numeric or out-of-domain finite value routes fail-closed to HOLD_INVALID_OR_MISSING_INPUT."
+      },
+      "cytotoxicity_confidence_unit_specification": {
+        "min_n_eff_per_donor": 60,
+        "min_independent_donors_n": 3,
+        "clopper_pearson_alpha_one_sided": 0.05,
+        "exact_deff_equality_zero_tolerance": true,
+        "exact_deff_preserved_as_decimal_from_json": true,
+        "invalid_donors_excluded_from_confidence_bounds": true,
+        "cytotoxicity_estimand": "TESTED_DONOR_FAMILY_GLOBAL_NULL_MAX_P_I_LE_5PCT",
+        "simultaneous_fwer_alpha": 0.05,
+        "per_donor_bonferroni_alpha_formula": "0.05 / N_roster",
+        "fwer_bound_scope": "FIXED_ROSTER_DONOR_CYTOTOXICITY_FAMILY_ONLY_NOT_UNION_WITH_SPR_OR_SUPPRESSION",
+        "fixed_preexclusion_family_denominator_enforced": true,
+        "bonferroni_family_denominator_formula": "N_roster = len(preregistered_donor_family_roster.roster_donor_ids)",
+        "cohort_t_lower_authorizing": false,
+        "gy018_denominator_compliance_rule": "Under GY-018 (which bars naive N_raw / DEFF substitution for clustered rare events), every donor record MUST belong to the mandatory SHA-256-pinned preregistered_donor_family_roster (verified on ALL raw submitted/excluded donor IDs BEFORE deduplication), declare explicit typed T1D eligibility (t1d_diagnosis_confirmed == True, donor_clinical_cohort == 'T1D', non-empty unpadded t1d_prequalification_ref), unpadded assay_run_id, explicit integer raw_independent_units_n (or cytotoxicity_n_raw_units), exact design_effect_deff == 1.0 with zero tolerance preserved as an exact Decimal object through load_strict_json_text without binary64 rounding (rejecting raw JSON 1.00000000000000001, 0.99999999999999999, 1.0000000000005, and any deff != 1.0 while accepting 1.0 and 1), explicit cytotoxicity_independence_model == 'EXACT_BINOMIAL_INDEPENDENT_UNITS', and a mandatory typed contradiction-guarded gy018_independence_justification object (independent_unit_class in {'INDEPENDENT_REPLICATE_WELLS', 'INDEPENDENT_DROPLET_PARTITIONS', 'INDEPENDENT_CLONAL_COLONIES'}, within_donor_units_physically_independent == True, clustering_controls_present_and_verified == True, shared_well_technical_reads_excluded == True, unpadded independence_evidence_record_id, unpadded contradiction-guarded independent_experimental_unit len>=10 and clustering_controls len>=10, predeclared_per_donor_unit_count_n == raw_independent_units_n >= 60); exact Clopper-Pearson bounds require exact design_effect_deff == 1.0 AND apc_cytotoxicity_n_eff == raw_independent_units_n >= 60 per donor (with sum(n_eff) >= 60 and 0 <= k_obs <= n_eff). ALL Clopper-Pearson and descriptive summaries are gated strictly on VALID ELIGIBLE ROSTERED T1D donors without ever shrinking N_roster.",
+        "observational_unit": "Primary human qualifying HLA-DQ (HLA-DQ2.5, HLA-DQ8, HLA-DQ8-trans, or HLA-DQ2.2) T1D donor APC biological replicate (n >= 3 independent biological donor_ids with verified t1d_diagnosis_confirmed=True, donor_clinical_cohort='T1D', t1d_prequalification_ref, hla_genotype, assay_run_id, and cocktail batch linkage under a valid donor_sampling_and_independence_design; technical replicate wells within a donor are collapsed to a single donor-level summary prior to across-donor inference so clustered technical replicates are NEVER treated as independent observations).",
+        "within_donor_denominator_and_ci_method": "Exact one-sided 95% Clopper-Pearson U95 (and diagnostic unadjusted L95) plus fixed-roster Bonferroni-calibrated lower bound at alpha_donor = 0.05 / N_roster (where N_roster = len(preregistered_donor_family_roster.roster_donor_ids) is mandatory, SHA-256-pinned, 100% reconciled across ALL raw submitted/excluded IDs before deduplication, and NEVER shrinks on row exclusions) are recomputed directly from each VALID ELIGIBLE ROSTERED T1D donor's raw independent counts (k_obs, n_eff) ONLY when exact design_effect_deff == 1.0 (zero tolerance preserved as exact Decimal from JSON), n_eff == raw_independent_units_n >= 60, and typed contradiction-guarded gy018_independence_justification is valid (4.870291% = 1 - 0.05^(1/60) is the exact one-sided 95% Clopper-Pearson upper bound at 0/60 [n_eff = 60], decreasing monotonically as n_eff increases; any caller-supplied cytotoxicity L95 or U95 disagreeing by > 0.05 percentage points two-sided fails closed to HOLD_INVALID_OR_MISSING_INPUT). Confirmatory cytotoxicity PASS additionally requires 100% measured valid cytotoxicity evidence across EVERY rostered donor (0 pre-assay exclusions; any documented pre-assay exclusion withholds confirmatory PASS to HOLD).",
+        "across_donor_and_conservative_u95_rule": "Primary authorization-grade cytotoxicity estimand: fixed pre-registered roster global null H0_all: max_{i=1..N_roster} p_i <= 5.0% ('no donor in the cryptographically hash-pinned pre-registered roster of size N_roster has true cytotoxicity > 5.0%'). Donor-based cytotoxicity FAIL is authorized ONLY when authorization_grade_fwer_bound_valid is True (100% of roster_donor_ids reconciled across ALL raw submitted records and optional documented pre-assay excluded_donor_records BEFORE deduplication, zero unrostered donors, verified roster_sha256) AND exact one-sided Clopper-Pearson Bonferroni lower bound at fixed alpha_donor = 0.05 / N_roster satisfies simultaneous_worst_donor_bonferroni_lower_pct > 5.0% (exact distribution-free FWER <= 0.05 Boole guarantee applies strictly to the fixed-roster donor cytotoxicity family [fwer_bound_scope='FIXED_ROSTER_DONOR_CYTOTOXICITY_FAMILY_ONLY_NOT_UNION_WITH_SPR_OR_SUPPRESSION', NOT the union with SPR or suppression] conditional on external outcome-blind custody of preregistered_donor_family_roster prior to assay readouts and remains active even when between-donor donor_sampling_and_independence_design is missing, malformed, or stratified [while trackb_shield_trigger_state stays INELIGIBLE_NON_FAIL_OR_HELD_OR_INCOMPLETE due to the concurrent sampling-design HOLD]; missing/tampered/incomplete rosters fail closed to non-authorizing HOLD_INVALID_OR_MISSING_INPUT for donor-based adjudication, NEVER authorizing overall PASS or donor-based FAIL, while independent valid non-donor SPR failures remain fail-first FAIL and out-of-spec physicochemical SEC-MALS/DLS measurements hold as unqualified material inputs with failure_domain=None). Confirmatory cytotoxicity PASS requires 100% measured valid rostered donors (0 pre-assay exclusions; any excluded rostered donor withholds PASS to HOLD). Primary authorization-grade T-cell suppression estimand: HLA-DQ-eligible (HLA-DQ2.5, HLA-DQ8, HLA-DQ8-trans, or HLA-DQ2.2) T1D donor responder proportion p_resp = P(donor_suppression_pct >= 70.0%) evaluated over immutable N_roster AND cluster-conservatively over expression-batch, assay-run, and joint (batch U run) connected-component clusters (retaining every submitted donor's validated batch/run links independently of unrelated per-donor CI/summary errors, and requiring donor_topology_complete_for_suppression=true) via exact one-sided Clopper-Pearson eff_L95_CP = min(donor, batch-cluster, run-cluster, joint-cluster) >= 70.0% — authorized STRICTLY for simple random or consecutive independent cohorts (sampling_design_class == 'SIMPLE_RANDOM_OR_CONSECUTIVE_INDEPENDENT_T1D_COHORT'; stratified/quota designs such as 'STRATIFIED_INDEPENDENT_T1D_HLA_DQ_COHORT' set suppression_inference_authorized_by_sampling_design = false and route population suppression adjudication to non-authorizing HOLD with STRATIFIED_COHORT_REQUIRES_TARGET_WEIGHTED_SUPPRESSION_ESTIMATOR rather than certifying unweighted PASS or firing unweighted suppression FAIL); cluster-level all-positive probability dominance P(all donors in component C_j meet threshold) <= p_donor holds ONLY across independent connected components with non-informative cluster sizes and identical marginal response distributions across assay conditions (informative cluster sizes or systematically differing batch/run assay conditions remain external sampling/QA assumptions not verified by ID graph topology alone); only the one-sided lower bounds drive PASS/FAIL adjudication while suppression_responder_u95_clopper_pearson_pct carries suppression_responder_u95_scope='DESCRIPTIVE_DIAGNOSTIC_ONLY_NO_MARGINAL_UPPER_COVERAGE_GUARANTEE' (no general marginal upper-coverage guarantee under cluster-all-positive events) — requiring >= 9 disjoint batch/run clusters for confirmatory PASS (sharing 3 batches across 9 donors collapses batch-cluster L95_CP to 36.84% -> HOLD!) AND suppression assay acceptance range [-1000.0, 100.0]% AND hard anti-enhancement safety guard min_donor_suppression >= 0.0% AND cohort mean >= 70.0%; distribution-free suppression FAIL triggers strictly when suppression_inference_authorized_by_sampling_design is True AND donor_topology_complete_for_suppression is True AND cluster-conservative eff_L95_CP(k_lt_40) > 60.0% (requiring >= 6 disjoint batch/run clusters). Overflow-immune signed Student-t bounds on [-1000.0, 100.0]% (suppression_l95_t_diagnostic_only_pct <= mean <= suppression_u95_t_diagnostic_only_pct, never inverted on negative values) and cohort_mean_cytotoxicity_t_lower_diagnostic_only_pct on [0.0, 100.0]% are strictly NON-AUTHORIZING DESCRIPTIVE DIAGNOSTICS.",
+        "min_confirmatory_donors_n": 9,
+        "preregistered_donor_roster_mandatory": true,
+        "preregistered_donor_roster_sha256_verified": true,
+        "gy018_independence_justification_mandatory": true,
+        "fwer_external_custody_condition": "Exact distribution-free FWER <= 0.05 Boole bound applies strictly to the fixed-roster donor cytotoxicity family (fwer_bound_scope='FIXED_ROSTER_DONOR_CYTOTOXICITY_FAMILY_ONLY_NOT_UNION_WITH_SPR_OR_SUPPRESSION', NOT the union with SPR or suppression) and holds alongside cluster-conservative suppression calibration mathematically conditional on external outcome-blind custody/time-stamping of preregistered_donor_family_roster prior to assay readouts and genuine physical independence across declared donor/batch/run clusters; local JSON replay verifies internal cryptographic integrity and timestamps only, and unpinned, tampered, or incompletely reconciled submissions fail closed to non-authorizing HOLD_INVALID_OR_MISSING_INPUT for donor-based adjudication.",
+        "suppression_estimand": "POPULATION_DONOR_RESPONDER_PROPORTION_GE_70PCT",
+        "suppression_inference_method": "EXACT_ONE_SIDED_CLOPPER_PEARSON_RESPONDER_PROPORTION",
+        "suppression_responder_u95_scope": "DESCRIPTIVE_DIAGNOSTIC_ONLY_NO_MARGINAL_UPPER_COVERAGE_GUARANTEE",
+        "suppression_student_t_authorizing": false
+      },
+      "endpoints_and_3state_rules": [
+        {
+          "endpoint_id": "SHIELD_AFFINITY_AND_SELECTIVITY",
+          "measure": "SPR/BLI K_D / IC50 on target pMHC (HLA-DQ2.5 + HIP11, HLA-DQ8-trans + HIP11, HLA-DQ2.2 + HIP11, and HLA-DQ8 + 15-aa native WT InsB:9-23 [SHLVEALYLVCGERG]) for the 2-component Islet-SHIELD cocktail (IsletSHIELD_QF09_pI2 + IsletSHIELD_Comp2_T006) vs all 4 mandatory Component 1 off-target look-alikes (HLA-DQ2.5 + CLIP1, HLA-DQ2.5 + Self_IGKV2_EAED, HLA-DQ2.5 + cel_glutenin_L1, HLA-DQ8-trans + Cpep_Nterm_EAED) and all 3 mandatory Component 2 off-target analytes (HLA-DQ8 + CLIP1, HLA-DQ8 + DQ8-glia-gamma1a, HLA-DQ8-trans + WT InsB:9-23), alongside parallel screening of SHIELD2_QQ, R3_shv2_stk1, SH2_MP01, SH2_MP06, and SH2_MP08 on mandatory 15-aa native WT InsB:9-23, optional physical 14-aa 1JK8 crystal-matched InsB:11-23+G (LVEALYLVCGERGG), and mandatory 12-aa 6DFX p8E9E Register-3 mimotope (VEELYLVAGEEG) controls, with expression_batch_ids linkage across all assay blocks",
+          "thresholds_spec": {
+            "ic50_pass_u95_max_nm": 100.0,
+            "ic50_fail_l95_gt_nm": 500.0,
+            "selectivity_pass_l95_min_fold": 50.0,
+            "selectivity_fail_u95_lt_fold": 10.0
+          },
+          "pass_rule": "U95(IC50) <= 100.0 nM AND L95(off_target_selectivity_ratio) >= 50.0x",
+          "fail_rule": "L95(IC50) > 500.0 nM OR U95(selectivity) < 10.0x",
+          "hold_rule": "Intermediate affinity (100-500 nM) or selectivity (10-50x) -> HOLD for post-SPR v1.4 affinity/selectivity maturation (yeast-display / combinatorial library)"
+        },
+        {
+          "endpoint_id": "SHIELD_HUMAN_TCELL_BLOCKADE",
+          "measure": "Primary human HIP11- or InsB:9-23-specific CD4+ T-cell proliferation and IFN-gamma suppression evaluated over a mandatory cryptographically SHA-256-pinned outcome-blind preregistered_donor_family_roster (N_roster >= 3 exploratory/safety; minimum confirmatory N_roster >= 9 qualifying HLA-DQ2.5/DQ8/DQ8-trans/DQ2.2 T1D donors with verified hla_genotype, structured gy018_independence_justification, exact GY-018 design_effect_deff == 1.0, and N_eff == raw_independent_units_n >= 60), preceded by quantitative SEC-MALS / DLS monomer (>= 95.0%) & 1:1 co-formulation (PDI <= 0.15, zero aggregates) stability clearance of the Component 2 homodimer flag (Protenix-v1 max iPTM 0.6691)",
+          "pass_rule_spec": {
+            "logical_operator": "AND",
+            "suppression_estimand": "POPULATION_DONOR_RESPONDER_PROPORTION_GE_70PCT",
+            "suppression_inference_method": "EXACT_ONE_SIDED_CLOPPER_PEARSON_RESPONDER_PROPORTION",
+            "suppression_student_t_authorizing": false,
+            "suppression_confirmatory_min_donors_n": 9,
+            "suppression_responder_threshold_pct": 70.0,
+            "suppression_responder_l95_clopper_pearson_min_pct": 70.0,
+            "suppression_anti_enhancement_min_pct": 0.0,
+            "suppression_cohort_mean_min_pct": 70.0,
+            "observed_offtarget_apc_cytotoxicity_exact_pct": 0.0,
+            "offtarget_apc_cytotoxicity_u95_max_pct": 5.0,
+            "min_n_eff_per_donor": 60,
+            "fail_logical_operator": "OR",
+            "fail_suppression_nonresponder_lt_40pct_l95_clopper_pearson_gt_pct": 60.0,
+            "fail_offtarget_apc_cytotoxicity_l95_gt_pct": 5.0,
+            "cytotoxicity_estimand": "TESTED_DONOR_FAMILY_GLOBAL_NULL_MAX_P_I_LE_5PCT",
+            "simultaneous_fwer_alpha": 0.05,
+            "per_donor_bonferroni_alpha_formula": "0.05 / N_roster",
+            "preregistered_donor_roster_mandatory": true,
+            "cohort_t_lower_authorizing": false,
+            "nonzero_u95_gt_5pct_hold_state": "HOLD_CYTOTOXICITY_U95_EXCEEDS_5PCT",
+            "nonzero_cytotoxicity_hold_state": "HOLD_OBSERVED_NONZERO_CYTOTOXICITY"
+          },
+          "pass_rule": "100% reconciled SHA-256-pinned preregistered_donor_family_roster (100% measured rostered donors with 0 pre-assay exclusions) AND sampling_design_class == 'SIMPLE_RANDOM_OR_CONSECUTIVE_INDEPENDENT_T1D_COHORT' AND cluster-conservative exact one-sided Clopper-Pearson suppression responder L95_CP(k_ge_70, N_roster) >= 70.0% across donor, expression-batch, assay-run, and joint connected-component clusters (minimum N_roster = 9 disjoint batch/run clusters; excluded/missing donors count as non-responders Y_i = 0) AND valid donor_sampling_and_independence_design AND anti-enhancement min_donor_suppression >= 0.0% AND cohort mean >= 70.0% AND 0% observed off-target APC cytotoxicity AND off-target APC cytotoxicity U95 <= 5.0%",
+          "fail_rule": "Strictly with authorization_grade_fwer_bound_valid=True (100% reconciled SHA-256-pinned preregistered_donor_family_roster across all raw submitted/excluded donor IDs before deduplication): cluster-conservative exact Clopper-Pearson suppression non-responder (<40.0%) L95_CP(k_lt_40, N_roster) > 60.0% (authorized strictly when sampling_design_class == 'SIMPLE_RANDOM_OR_CONSECUTIVE_INDEPENDENT_T1D_COHORT'; stratified cohorts route unweighted suppression to HOLD with STRATIFIED_COHORT_REQUIRES_TARGET_WEIGHTED_SUPPRESSION_ESTIMATOR) OR off-target APC cytotoxicity exact fixed-roster Bonferroni lower bound simultaneous_worst_donor_bonferroni_lower_pct > 5.0% under H0_all: max_{i=1..N_roster} p_i <= 5.0% (distribution-free FWER <= 0.05 at fixed alpha_donor = 0.05 / N_roster applies strictly to the fixed-roster donor cytotoxicity family [fwer_bound_scope='FIXED_ROSTER_DONOR_CYTOTOXICITY_FAMILY_ONLY_NOT_UNION_WITH_SPR_OR_SUPPRESSION', NOT the union with SPR or suppression] conditional on external outcome-blind custody of the pre-registered roster, remaining active on stratified cohorts; independent valid non-donor SPR failures remain fail-first FAIL with failure_domain='INDEPENDENT_NON_DONOR_SPR' even when donor roster is invalid, while out-of-spec physicochemical SEC-MALS/DLS measurements hold as unqualified material inputs with failure_domain=None; Student-t is strictly non-authorizing diagnostic only)",
+          "hold_rule": "If no FAIL and all typed inputs valid (including 100% reconciled SHA-256-pinned preregistered_donor_family_roster before deduplication, donor_sampling_and_independence_design, per-donor assay_run_id, typed contradiction-guarded gy018_independence_justification, suppression assay acceptance range [-1000.0, 100.0]%, exact design_effect_deff == 1.0 preserved as Decimal from JSON, N_eff == raw_independent_units_n >= 60 per donor): positive observed off-target APC cytotoxicity > 0% with calibrated simultaneous lower bound <= 5.0% AND U95 > 5.0% -> HOLD_CYTOTOXICITY_U95_EXCEEDS_5PCT; positive observed off-target APC cytotoxicity > 0% while U95 <= 5.0% -> HOLD_OBSERVED_NONZERO_CYTOTOXICITY (cannot PASS); stratified sampling_design_class == 'STRATIFIED_INDEPENDENT_T1D_HLA_DQ_COHORT' (STRATIFIED_COHORT_REQUIRES_TARGET_WEIGHTED_SUPPRESSION_ESTIMATOR), ANY documented pre-assay exclusion (incomplete full-roster cytotoxicity measurement), clustered batch/run sharing (< 9 disjoint clusters), exploratory/underpowered donor roster (N_roster < 9), cluster-conservative L95_CP(k_ge_70, N_roster) < 70.0%, anti-enhancement breach (min_donor_suppression < 0.0%), or mean < 70.0% -> HOLD"
+        }
+      ],
+      "zero_credit_prerequisites_other_foundry_modules": {
+        "Islet_SORT": "0.00 pp headline credit until 5-10 sibling screen resolves ITGA2 paralog inversion vs WT ITGA1.",
+        "Islet_GUARD": "0.00 pp headline credit (primarily Blueprint Gate 3 thrombo-inflammation / peri-graft bleeding risk in Route 1 context, not Gate 4 intrinsic cytoprotection) until mammalian/insect expression confirms folding and activity of the 18-Cys / 9-disulfide / 2-N-glycan-sequon construct (UniProt P07204 reference expectations; unmeasured in expressed product) AND surgical-site bleeding-risk assay clears; Stage-0 registration and standalone gate policy restricts Islet-GUARD strictly to ROUTE_1_CAO2_HYDROGEL arms (A, X) only."
+      },
+      "min_human_t1d_donors_confirmatory_n": 9
+    },
+    "Gate_30_RECONSTITUTION": {
+      "gate_id": "GATE_30_RECONSTITUTION",
+      "activation_tier": "STRICTLY_CONDITIONAL_REQUIRES_XREACT_PASS_AND_SHIELD_COMPLETE_ZERO_HOLD_FAIL_AND_OWNER_REAUTHORIZATION",
+      "required_shield_trigger_states": [
+        "ELIGIBLE_CANDIDATE_SHIELD1_ONLY_COMP2_FAIL_PENDING_XREACT_AND_OWNER_REAUTH",
+        "ELIGIBLE_CANDIDATE_OVERALL_SHIELD_FAIL_PENDING_XREACT_AND_OWNER_REAUTH"
+      ],
+      "adjudicator_chain": "GATE30_SHIELD_SPR_SOFTWARE_PLUS_GATE30_ATG_XREACT_PASS_PLUS_OWNER_REAUTHORIZATION",
+      "model": "Humanized T1D PBMC / NSG-HLA-DQ8 graft model (Design D intact self-HLA-I and Design X; Day-1 0.5 mg/kg ATG vs vehicle; 180-day follow-up + matched CD8+ re-challenge; donor-clustered random-effects analysis required across distinct PBMC donors)",
+      "min_mice_per_arm_n": 10,
+      "min_independent_t1d_pbmc_donors_n": 3,
+      "endpoints_and_3state_rules": [
+        {
+          "endpoint_id": "RECONST_DAY180_GRAFT_DURABILITY",
+          "measure": "Day-180 stimulated human C-peptide retention and normoglycemic graft survival vs vehicle",
+          "pass_rule": "Day-180 stimulated C-peptide L95 >= 70.0% of Day-30 baseline AND normoglycemic survival >= 80.0% (vs < 30.0% vehicle, two-sided P < 0.05)",
+          "fail_rule": "Day-180 graft survival < 50.0% OR C-peptide U95 < 50.0% of baseline",
+          "hold_rule": "Survival in [50.0%, 80.0%) -> HOLD (cannot pass on Day-30 C-peptide alone)"
+        },
+        {
+          "endpoint_id": "RECONST_TCR_HOMEOSTATIC_PROLIFERATION",
+          "measure": "Day 90-180 autoreactive CD4+/CD8+ clonotype expansion and Treg:Teff ratio post-lymphodepletion",
+          "pass_rule": "Autoreactive clonotype fold-expansion U95 <= 2.0x baseline AND Treg:Teff L95 >= 1.5x vehicle",
+          "fail_rule": "Conserved autoreactive TCR clone rebound > 3.0x accompanied by C-peptide decline (Vendrame 2010 kill)",
+          "hold_rule": "Expansion in (2.0x, 3.0x] without glycemic loss -> HOLD"
+        },
+        {
+          "endpoint_id": "RECONST_COMBINATION_EFFEROCYTOSIS",
+          "measure": "Apoptotic beta-cell debris clearance by reconstituting macrophages under co-scheduled myeloid-checkpoint edits",
+          "pass_rule": "Efferocytosis clearance L95 >= 70.0% of untreated control AND 0% hyperacute necrosis/anaphylaxis",
+          "fail_rule": "Efferocytosis U95 < 50.0% OR any hyperacute anaphylaxis event (k >= 1)",
+          "hold_rule": "Efferocytosis in [50.0%, 70.0%) -> HOLD"
+        }
+      ],
+      "mandatory_biomarker_stratification_logged": [
+        "EBV serostatus (Lledó-Delgado et al. latent EBV study PMID:40447640 efficacy and infectious-reactivation stratification; distinct from Lledó-Delgado et al. TN10 repertoire study PMID:39137044)",
+        "Pre-infusion anti-rabbit IgG titer (bounded by Soleimanpour 2011 PMID:22099783 / PMC3234161 n=1 post-ATG, pre-proposed-graft-infusion hypersensitivity case report; assay sensitivity/specificity must be independently validated)",
+        "Baseline neutrophil transcriptomic profile (Sassi 2025 PMID:41026533 teplizumab TN10/AbATE RNA-seq exploratory covariate for rabbit ATG; prospective validation required)"
+      ]
+    },
+    "Gate_30_TOS_QUARANTINE": {
+      "gate_id": "GATE_30_TOS_QUARANTINE",
+      "activation_tier": "CONTINUOUS_CI_FAIL_CLOSED",
+      "enforced_scope_specification": {
+        "full_public_manifest_inventory_rules": "Directly parses manifest.json (requiring artifacts + public_redistribution_allowlist_spec, reconciling public_export_file_inventory against the full allowlisted public set so truncated/sterile 1-file inventories fail closed, requiring a regular single-hardlink .openislet_public_bundle marker file matching 'openislet_public_bundle_v0.8.0\\n' whenever manifest.json declares public_export_file_inventory — failing closed with invalid-public-marker rather than falling back to research-checkout mode if the marker is deleted or tampered, matching generate_release_manifest.py --verify-public-bundle — verifying EVERY manifest-listed public artifact's exact SHA-256 digest and byte size against manifest.json['artifacts'], enforcing exact public disk-membership confirming ZERO unmanifested extra files across the public bundle root [or across all allowlisted public paths in a local checkout], and independently verifying ALL 17/17 hardcoded SHA-256-pinned pre-Wave-5 authorized data/structures/ files AND all 23 strict Wave-5 public files before emitting declared_manifest_sha256_and_disk_membership_verified=true or all_clean=true; explicitly noting that cryptographic authentication of the root manifest.json file itself depends on external release verification rather than self-reference) and scans EVERY allowlisted public file (all 864+ public inventory entries) fail-closed for: (1) local macOS/Linux/Windows user-home directory paths (excluding http(s) URL path segments), (2) hosted Tier-2 tokens, endpoints, prediction IDs, and numeric outputs (with strict pre-masking scalar-schema validation ONLY for the 5-item metadata-only excluded_tier2_carveout_files_5 inventory in iip0044_tier1_metrics_cleanroom_summary_v0.8.0.json), and (3) PDB/mmCIF coordinate rows (scanned across both raw text lines AND recursively decoded JSON string values) strictly prohibited outside the exact SHA-256-pinned 17/17 pre-Wave-5 authorized RCSB-CC0 and pre-existing AFDB v6 data/structures/ origin allowlist.",
+        "wave5_authored_public_surfaces_4class_rules": "Enforces ALL four prohibited classes — local user-home paths, currency symbols or major ISO fiat currency codes paired with monetary amounts, commercial AI vendor/review-model identifiers, and hosted Tier-2 / unauthorized coordinate rows (including inside decoded JSON strings) — across ALL 23 distinct installed Wave-5 public files (reported without double-counting extra scan invocations) plus ALL 4 extracted Wave-5 decision-tree blocks (DEC-120, DEC-121, DEC-122, DEC-123 from stage0_decision_tree_v1.json, failing closed if any declared file or block is missing). Footer scanning masks ONLY the single exact verbatim canonical Layer-2 quarantine disclaimer sentence (never stripping the full footer block); legacy pre-Wave-5 blueprints and third-party license notices are scoped outside the Wave-5 currency/vendor-name rule."
+      },
+      "automated_leak_scan_rules": {
+        "zero_personal_home_paths_across_public_manifest": true,
+        "zero_currency_or_money_figures_in_wave5_public_files": true,
+        "zero_vendor_or_model_identifiers_in_wave5_public_files": true,
+        "zero_hosted_tier2_numeric_outputs_or_unauthorized_coords_across_public_manifest": true,
+        "decoded_json_coordinate_row_scan_enforced": true,
+        "pre_wave5_17_of_17_structure_sha256_digests_verified_required": true,
+        "declared_manifest_sha256_and_disk_membership_verified_enforced": true,
+        "public_bundle_marker_required_for_public_manifest": true,
+        "root_manifest_authentication_external_note": "Cryptographic authentication of the root manifest.json file itself depends on external release verification rather than self-reference.",
+        "distinct_wave5_files_count_exact": 23,
+        "missing_manifest_or_dec_blocks_fail_closed": true
+      },
+      "enforced_in_scripts": [
+        "scripts/verify_iip0042_master_multilayer_portfolio_crosswalk.py",
+        "scripts/verify_iip0044_foundry_v1_3_biologics.py"
+      ]
+    }
+  },
+  "stage0_decision_tree_v1_append_only_block": {
+    "master_2pow20_portfolio_and_option1_trackb_contingency_iip_0042": {
+      "gate_id": "STAGE0_MULTILAYER_PORTFOLIO_CROSSWALK_AND_POLICY_OPTION1_IIP_0042",
+      "decision_id": "DEC-121",
+      "contribution_id": "IIP-0042",
+      "live_headline_odds_delta_pp": 0.0,
+      "current_active_trackb_ev_pp": 0.0,
+      "implementation_scope": "Zero-LIMS-Touch implementation architecture (under Locked Clinical Policy Option 1) split-ship specification backed by standalone verifier scripts/verify_iip0042_master_multilayer_portfolio_crosswalk.py (default canonical IIP-0035 SHA-256 fixture pinning 31320c0e..., strict duplicate-key and finite-number JSON decoder rejecting raw JSON decimal tokens |d| > 10^300 at parse time, preserving exact Decimal for design_effect_deff without binary64 rounding, and enforcing IEEE-754 binary64 float >1e300 / exact int >10**300 in Python callables, mutually exclusive fail-closed --standalone vs --cross-track-dir modes, 24/24 live IIP-0035 scalars exact at shipped 4-dp display precision alongside unrounded L0 <= 5e-9 and 4,096-state <= 1e-12 parity, within-lot crossed paired-donor / two-pass order-independent run-level lot_positive_controls >=90.0% reconciliation covering EVERY observation & fab2_deconvolution plate_or_run_id / global normal_rabbit_igg_isotype_valid=False invalidating inheriting rows unless strictly reconciled unpadded independent matched-IgG provenance [no silent whitespace stripping, exact cross-level agreement with zero silent row override of conflicting lot-level IDs, traceable resolution to verified two-pass independent_matched_igg_controls] / pure subtractive cross-run fab2_deconvolution withholding [fab_run != obs_run unconditionally withheld to HOLD_INVALID_OR_INCOMPLETE_ASSAY with CROSS_RUN_FAB_DECONVOLUTION_UNSUPPORTED_REQUIRES_SAME_RUN_PAIRED_CONTROL until quantitative donor/stratum/dose-matched IgG controls are measured on the same run] / pre-AUC 0.0 ug/mL vehicle baseline validation quarantining invalid or missing vehicle series BEFORE point-level and 0..50 / 1..15 ug/mL AUC adjudication / prespecified matched normal rabbit IgG baselines [cd47 >=80%, hla_e >=80%, viability >=80%, c3d/c5b9 <=10%, lysis <=5%, cd64t <=10%, gsis >=2.5, AUC_IgG >=80%] excluding compromised-control, duplicated-observation, invalid-vehicle, cross-run Fab, and linked intact-IgG-conflicted endpoints from BOTH point-level AND AUC biological FAIL / direct HLA-E binding retention [>=80% abs & >=85% paired PASS, <70% FAIL] / paired trapezoidal 0..50 & 1..15 ug/mL AUC across ALL endpoints / lot-, donor-, and same-run-linked Fab deconvolution Gate 30-ATG-XREACT evaluator [74 self-tests], mirrored full typed Gate 30-SHIELD-SPR evaluator [104 self-tests] synchronized character-for-character across 77/77 shared AST symbols with verify_iip0044 on mandatory cryptographically SHA-256-pinned outcome-blind preregistered_donor_family_roster [reconciled 100% on ALL raw submitted + excluded donor IDs BEFORE deduplication; NEVER optional, NEVER defaults to submitted row count; unpinned/tampered/incomplete/unrostered rosters fail closed to non-authorizing HOLD_INVALID_OR_MISSING_INPUT for donor adjudication while independent valid non-donor SPR failures remain fail-first FAIL with failure_domain='INDEPENDENT_NON_DONOR_SPR' and out-of-spec physicochemical SEC-MALS/DLS material holds as unqualified material with failure_domain=None and physicochemical_out_of_spec_disposition='HOLD_INVALID_OR_MISSING_INPUT_UNQUALIFIED_MATERIAL'; confirmatory cytotoxicity PASS requires 100% measured valid rostered donors with 0 pre-assay exclusions; exact Boole FWER <= 0.05 applies strictly to the fixed-roster donor cytotoxicity family [fwer_bound_scope='FIXED_ROSTER_DONOR_CYTOTOXICITY_FAMILY_ONLY_NOT_UNION_WITH_SPR_OR_SUPPRESSION'] conditional on external outcome-blind custody before readouts], machine-checked read-only trackb_shield_trigger_state + adjudicator chain, cluster-conservative distribution-free exact Clopper-Pearson donor responder-proportion suppression inference [estimand P(suppression_pct >= 70.0%) over fixed N_roster and expression-batch/assay-run/joint connected-component clusters; narrowed strictly to sampling_design_class == 'SIMPLE_RANDOM_OR_CONSECUTIVE_INDEPENDENT_T1D_COHORT', routing STRATIFIED_INDEPENDENT_T1D_HLA_DQ_COHORT to non-authorizing HOLD with STRATIFIED_COHORT_REQUIRES_TARGET_WEIGHTED_SUPPRESSION_ESTIMATOR while preserving independent SPR FAIL and fixed-roster Bonferroni cytotoxicity FAIL; mandatory donor_sampling_and_independence_design + per-donor assay_run_id; confirmatory PASS requires >= 9 disjoint batch/run clusters + suppression assay acceptance range [-1000.0, 100.0]% + anti-enhancement min >= 0.0% + mean >= 70.0%; FAIL requires suppression_inference_authorized_by_sampling_design=True and cluster-conservative L95_CP(k_lt_40) > 60.0%; suppression_responder_u95_scope='DESCRIPTIVE_DIAGNOSTIC_ONLY_NO_MARGINAL_UPPER_COVERAGE_GUARANTEE'; overflow-immune Student-t strictly non-authorizing diagnostic], two-pass order-independent canonical key uniqueness across all 5 evidence lists prior to biological adjudication, row-level SPR validity/registration gating excluding invalid/unregistered/conflicted rows from bio FAIL, pre-adjudication HIP11 parent-batch register-QC binding AND WT15 peptide_sequence + peptide_reagent_lot_id linkage on BOTH on-target HLA-DQ8 + native WT InsB:9-23 and cross-allele off-target HLA-DQ8-trans + WT InsB:9-23 against validated parent-batch register_qc_records, construct-bound expression_batch_ids rejecting empty construct_ids with >= 3 distinct linked passing Comp1 batches + >= 3 distinct linked passing Comp2 batches + comparator/cocktail construct binding, all 4 on-target analytes / 4 Comp1 + 3 Comp2 off-target controls / 6 comparators / optional physical 14-aa 1JK8 control [omitted or JSON null both PASS; non-null strictly validated] vs mandatory 15-aa WT InsB:9-23 + 12-aa 6DFX register QC / quantitative SEC-MALS >=95.0% monomer + DLS PDI <=0.15 + zero-aggregate QC reconciliation distinguishing PHYSICOCHEMICAL_OUT_OF_SPEC_MATERIAL_UNQUALIFIED_HOLD from PHYSICOCHEMICAL_MISSING_OR_MALFORMED_INPUT_HOLD / mandatory typed T1D donor eligibility, qualifying T1D donor hla_genotype allowlist, mandatory typed contradiction-guarded gy018_independence_justification, GY-018-compliant exact design_effect_deff == 1.0 [zero tolerance preserved as exact Decimal from JSON] and n_eff == raw_independent_units_n >= 60 gating invalid/ineligible donors out of confidence bounds / fixed-roster Bonferroni FWER <= 0.05 cytotoxicity FAIL rule at alpha_donor=0.05/N_roster & two-sided cytotoxicity CI validation, verified published trial-cohort NCT mapping audit [4 self-tests], bounded deterministic GATE-30 Markdown alignment parity check, Track-B HOLD/owner-reauth EV model, L1_LIVE_5ARM_WU3 [phi=0.25] & L1_LIVE_5ARM_WU4 [phi=0.50] baseline IDs, 3-incumbent-arm / 4,096-state checkerboard stress test, Foundry-only [+0.0225-0.0852 pp] vs full Wave-5 zero-drug [+0.66-1.18 pp] additive EV distinction at phi=0.25 with PK/renal discount, fail-closed Gate 30-TOS-QUARANTINE verifying per-artifact manifest.json SHA-256 + byte size, symmetric public-bundle .openislet_public_bundle marker requirement whenever public_export_file_inventory is declared [failing closed with invalid-public-marker if deleted/invalid], exact public disk membership + 17/17 hardcoded pre-Wave-5 structure pins + 23 distinct Wave-5 files + DEC-120..118 + decoded JSON coordinate scanning with explicit external root-manifest trust boundary), additive side-contract data/protocols/iip0042_portfolio_and_trackb_side_contract_v0.8.0.json, and standalone companion doc docs/GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md. Existing scripts/wetlab_contract.py, scripts/ingest_wetlab_results.py, data/protocols/wetlab_endpoint_contract_v0.8.0.json, Playbook canonical §4.1.20 authored section body (e3fb5ec7..., rendered footer 2377b9ca... tracked separately), and all live Idea Graveyard rules remain 0-byte untouched. Adds 11 primary publication records to Ring-1 (explicitly noting repeated trial cohorts NCT02215200 x2 [TrialNet low-dose ATG / ATG+GCSF new-onset T1D: PMID:30012675, PMID:30967424] and NCT01030861 x4 [TrialNet TN-10 teplizumab prevention trial, enrolled participants who already had stage 2 T1D at baseline with 16/44 vs 4/32 endpoint denoting no diagnosed stage 3 T1D: PMID:31180194, PMID:33658358, PMID:39137044, PMID:41026533], plus separate cohorts NCT01106157 [Lin 2021 5-year established-T1D ATG/GCSF follow-up: PMID:33632742 / PMC8173803] and NCT04509791 [MELD-ATG: PMID:40976248], and PETITE-T1D PMID:41196293 enrolling stage 2 T1D at baseline), moves Beese 2025 (PMID:40598585) strictly to secondary_summary_citations, and marks M0300:L2 unvalidated_transfer non-certifying (primary_certification_eligible=false).",
+      "locked_policy_option": "POLICY_OPTION_1: Design A excludes ATG/lymphodepleting induction unconditionally (Track A targets zero chronic systemic recipient immunosuppression; rescue fail-safe prodrug AP1903 and any future investigational Islet-SHIELD protein exposure are explained individually to patients); Track A (Stage-0 investigational 2-component Islet-SHIELD cocktail with unspecified delivery/formulation/dosing pending qualification: rounded sequence-derived unmodified average masses 6.77 kDa [6.76672 kDa] QF09_pI2 + 6.49 kDa [6.49247 kDa] Comp2_T006; expected to undergo rapid renal clearance unless formulated/extended, construct-specific PK unmeasured) is the primary strategy under full typed fail-first Gate 30-SHIELD-SPR precedence (pre-adjudication ValueError on non-finite or overflowing inputs [raw JSON decimal |d| > 10^300; Python binary64 float > 1e300 and exact int > 10**300]; FAIL > HOLD_INVALID_OR_MISSING_INPUT > HOLD_CYTOTOXICITY_U95_EXCEEDS_5PCT > HOLD_OBSERVED_NONZERO_CYTOTOXICITY > HOLD > PASS; mandatory cryptographically SHA-256-pinned outcome-blind preregistered_donor_family_roster reconciled 100% on ALL raw submitted + excluded donor IDs BEFORE deduplication [NEVER optional, NEVER defaults to submitted row count; invalid rosters block overall PASS and donor-based FAIL while independent valid non-donor SPR FAIL remains fail-first FAIL with failure_domain='INDEPENDENT_NON_DONOR_SPR' and out-of-spec physicochemical SEC-MALS/DLS material holds as unqualified material with failure_domain=None; confirmatory cytotoxicity PASS requires 100% measured valid rostered donors with 0 pre-assay exclusions; exact Boole FWER <= 0.05 applies strictly to the fixed-roster donor cytotoxicity family conditional on external outcome-blind custody before readouts]; cluster-conservative distribution-free exact Clopper-Pearson suppression responder-proportion inference over fixed N_roster and expression-batch/assay-run/joint connected-component clusters [narrowed strictly to sampling_design_class == 'SIMPLE_RANDOM_OR_CONSECUTIVE_INDEPENDENT_T1D_COHORT', routing STRATIFIED_INDEPENDENT_T1D_HLA_DQ_COHORT to non-authorizing HOLD with STRATIFIED_COHORT_REQUIRES_TARGET_WEIGHTED_SUPPRESSION_ESTIMATOR while preserving independent SPR FAIL and fixed-roster Bonferroni cytotoxicity FAIL; mandatory donor_sampling_and_independence_design + assay_run_id; PASS: >= 9 disjoint batch/run clusters + suppression assay acceptance range [-1000.0, 100.0]% + anti-enhancement min >= 0.0% + mean >= 70.0%; FAIL: suppression_inference_authorized_by_sampling_design=True and cluster-conservative L95_CP(k_lt_40) > 60.0%; U95 descriptive diagnostic only; overflow-immune Student-t non-authorizing diagnostic only]; two-pass order-independent canonical key uniqueness and row-level SPR validity/registration gating; pre-adjudication HIP11 parent-batch register-QC binding and WT15 peptide_sequence + peptide_reagent_lot_id linkage on BOTH on-target and cross-allele off-target rows; construct-bound expression batches with >= 3 Comp1 and >= 3 Comp2 passing batches; mandatory typed T1D donor eligibility, typed contradiction-guarded gy018_independence_justification, and exact GY-018 design_effect_deff == 1.0 [zero tolerance preserved as exact Decimal from JSON] and N_eff == raw_independent_units_n >= 60 per qualifying HLA-DQ donor; fixed-roster Bonferroni FWER <= 0.05 cytotoxicity FAIL at alpha_donor = 0.05 / N_roster; separating mandatory reference identities 14-aa PDB 1JK8 chain C LVEALYLVCGERGG [optional physical bench reagent — omitted or JSON null both PASS], 15-aa native WT InsB:9-23 SHLVEALYLVCGERG target reagent, and 12-aa 6DFX p8E9E VEELYLVAGEEG Register-3 comparator); Gate 30-ATG-XREACT is the first adjudicated gate (ordered BEFORE Gate 30-SHIELD-SPR) governing the optional Track-B Day-1 0.5 mg/kg MELD-ATG (+ Day-2 masked placebo with protocol concomitant/corticosteroid premedication context) fallback, strictly gated on within-lot crossed paired-donor / two-pass order-independent run-level lot_positive_controls >= 90.0% / global normal_rabbit_igg_isotype_valid=False invalidating inheriting rows absent unpadded, cross-level-consistent, traceable independent_matched_igg_controls provenance / pure subtractive cross-run fab2_deconvolution withholding (fab_run != obs_run unconditionally withheld to HOLD_INVALID_OR_INCOMPLETE_ASSAY with CROSS_RUN_FAB_DECONVOLUTION_UNSUPPORTED_REQUIRES_SAME_RUN_PAIRED_CONTROL until quantitative donor/stratum/dose-matched IgG controls are measured on the same run) / pre-AUC 0.0 ug/mL vehicle baseline validation / prespecified matched rabbit-IgG baselines (incl. HLA-E >= 80.0%, excluding compromised-control, invalid-vehicle, cross-run Fab, and linked intact-IgG-conflicted endpoints from BOTH point-level AND AUC bio FAIL) / direct HLA-E binding retention & paired AUC across all endpoints / lot-, donor-, and same-run-linked Fab-deconvolution worst-lot independent Gate 30-ATG-XREACT PASS across >= 2 commercial lots AND Gate 30-SHIELD-SPR complete zero-hold FAIL with machine-checked derived_summary.trackb_shield_trigger_state in {ELIGIBLE_CANDIDATE_SHIELD1_ONLY_COMP2_FAIL_PENDING_XREACT_AND_OWNER_REAUTH, ELIGIBLE_CANDIDATE_OVERALL_SHIELD_FAIL_PENDING_XREACT_AND_OWNER_REAUTH} AND explicit owner re-authorization (0.00 pp live active EV today; live public odds held at 50.7782% 3x2 / 60.6439% locked [61.5921% modular, ~62% shorthand] W_U3 baseline). Zero new Idea Graveyard IDs allocated.",
+      "primary_citations": [
+        "PMID:20086230",
+        "PMID:22099783",
+        "PMID:30012675",
+        "PMID:30569273",
+        "PMID:30967424",
+        "PMID:31180194",
+        "PMID:33632742",
+        "PMID:33658358",
+        "PMID:37861217",
+        "PMID:39137044",
+        "PMID:40447640",
+        "PMID:40976248",
+        "PMID:41026533",
+        "PMID:41196293"
+      ],
+      "secondary_summary_citations": [
+        "PMID:40598585"
+      ],
+      "secondary_citation_role_note": "PMID:40598585 (Beese et al. 2025 network meta-analysis) is classified as correspondence_or_secondary_summary in CEG (PMID:40598585:L1 primary_certification_eligible=false) and excluded from Ring-1 primary publications; cited strictly as secondary synthesis context."
+    }
+  }
+}

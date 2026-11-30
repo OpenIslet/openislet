@@ -2061,16 +2061,16 @@ def test_05b_table_driven_conformance_matrix_full_panel_helper_and_docs(tmp_path
 
 def test_06_ring1_604_studies_celltype_grounding_and_frozen_studies() -> None:
     ext_files = sorted((ROOT / "data" / "extracted").glob("[0-9]*.json"))
-    assert len(ext_files) == 604
+    assert len(ext_files) == 642
     docs = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in ext_files}
     new10 = ("2642862", "31427818", "35953586", "36944335", "38843830", "39753706", "41436438", "41690310", "41764741", "41999746")
     for pm in new10:
         assert pm in docs, f"Missing new Ring-1 study {pm}"
     assert "41201433" not in docs, "Jetley 41201433 stays in CEG M0051 + dossier cache only so Layer-1 Pareto remains 0-byte identical"
-    assert sum(len(d.get("arms", [])) for d in docs.values()) == 714
-    assert sum(1 for d in docs.values() for a in d.get("arms", []) if a.get("is_reference_control") is True) == 67
+    assert sum(len(d.get("arms", [])) for d in docs.values()) == 787
+    assert sum(1 for d in docs.values() for a in d.get("arms", []) if a.get("is_reference_control") is True) == 87
     assert sum(len(a.get("gate2_3_4_genetic_and_epitope_edits", [])) for d in docs.values() for a in d.get("arms", [])) == 261
-    assert sum(len(d.get("atomic_effects", [])) for d in docs.values()) == 3173
+    assert sum(len(d.get("atomic_effects", [])) for d in docs.values()) == 3233
 
     # Grounding & structured challenge/edit checks (Amdare non-islet T-cell line peptide assay,
     # Deuse 2-arm mouse autologous neoantigen in-vivo vs human in-vitro split, Uenaka non-Stage0_PSC + unredacted curator description,
@@ -2127,14 +2127,14 @@ def test_06_ring1_604_studies_celltype_grounding_and_frozen_studies() -> None:
 def test_07_ceg_1182_typed_arms_crosslink_provenance_and_sourceguard(tmp_path: Path) -> None:
     ceg = json.loads((ROOT / "data" / "extracted" / "context_evidence_graph_v1.json").read_text(encoding="utf-8"))
     bceg = _load_mod("scripts/build_context_evidence_graph.py", "openislet_bceg_iip0035_test")
-    assert len(bceg.CURATED_INELIGIBLE_EDGE_IDS) == 66
-    assert len(ceg["studies"]) == 1182
-    assert len(ceg["arms"]) == 7749
-    assert len(ceg["outcomes"]) == 14175
-    assert len(ceg["edges"]) == 2494
+    assert len(bceg.CURATED_INELIGIBLE_EDGE_IDS) == 183
+    assert len(ceg["studies"]) == 1234
+    assert len(ceg["arms"]) == 7914
+    assert len(ceg["outcomes"]) == 14351
+    assert len(ceg["edges"]) == 2570
     elig = sum(1 for e in ceg["edges"] if e.get("primary_certification_eligible") is True)
     inelig = sum(1 for e in ceg["edges"] if e.get("primary_certification_eligible") is False)
-    assert (elig, inelig) == (2273, 221)
+    assert (elig, inelig) == (2232, 338)
 
     # All 8 new IIP-0035 outcomes carry typed disjoint intervention_arm_ids, comparator_arm_ids, focal_arm_id & singular intervention_arm_id
     for oid, exp_iv, exp_cmp in (
@@ -2162,7 +2162,7 @@ def test_07_ceg_1182_typed_arms_crosslink_provenance_and_sourceguard(tmp_path: P
     assert ceg["outcomes"]["M0206:O13"]["stat_type"] == "descriptive_scalar"
     assert ceg["outcomes"]["M0206:O14"]["stat_type"] == "descriptive_scalar"
     for oid_159 in ("M0159:O1", "M0159:O2", "M0159:O3"):
-        assert ceg["outcomes"][oid_159]["manuscript_tier"] == "T5_Rodent_or_CellLine"
+        assert ceg["outcomes"][oid_159]["manuscript_tier"] == "T5_Rodent_or_Xenogeneic_Only"
     edges_by_id = {e["edge_id"]: e for e in ceg["edges"]}
     for leg_inelig in ("M0051:L1", "M0051:L2", "M0051:L3", "M0154:L1", "M0154:L2", "M0159:L1", "M0159:L2", "M0206:L2", "M0241:L1", "M0241:L2"):
         assert edges_by_id[leg_inelig]["primary_certification_eligible"] is False
@@ -2479,14 +2479,14 @@ def test_08_schema_2160_stack_invariance_lims_0byte_and_public_reexport(tmp_path
         assert u in props["arms"]["items"]["properties"]["sample_size_unit"]["enum"]
         assert u in props["atomic_effects"]["items"]["properties"]["n_unit"]["enum"]
 
-    # HIP-Core audit ledger corpus_eligibility synchronized to 604 / 589 / 570 (zero stale 594/579/560!)
+    # HIP-Core audit ledger corpus_eligibility synchronized to 642 / 627 / 608
     hip_doc = json.loads((ROOT / "data" / "protocols" / "hip_core_fractional_factorial_v0.6.2.json").read_text(encoding="utf-8"))
     l1_led = hip_doc["layer1_ultracode_audit_reconciliation_ledger"]
-    assert l1_led["source_counts"]["studies"] == 604
+    assert l1_led["source_counts"]["studies"] == 642
     elig_rec = l1_led["corpus_eligibility"]["ring1_corpus_count_reconciliation"]
-    assert elig_rec["validated_studies_total"] == 604
-    assert elig_rec["active_deduplicated_studies_total"] == 589
-    assert elig_rec["strict_active_peer_reviewed_empirical_studies_total"] == 570
+    assert elig_rec["validated_studies_total"] == 642
+    assert elig_rec["active_deduplicated_studies_total"] == 627
+    assert elig_rec["strict_active_peer_reviewed_empirical_studies_total"] == 608
 
     # Protected LIMS 0-byte invariance & untouched 366 / 77 / 122 counts
     for rel, exp_sha in EXPECTED_LIMS_SHA256.items():
@@ -2534,7 +2534,7 @@ def test_08_schema_2160_stack_invariance_lims_0byte_and_public_reexport(tmp_path
     subprocess.run([sys.executable, "-B", str(src_free / "scripts" / "generate_release_manifest.py"), "--export-public-bundle", str(reexp_out)], cwd=str(src_free), env=env, check=True, capture_output=True)
     grm_re = _load_mod("scripts/generate_release_manifest.py", "openislet_grm_reexp_iip0035")
     assert grm_re.verify_public_bundle_snapshot(reexp_out)["passed"] is True
-    assert len(list((reexp_out / "data" / "extracted").glob("[0-9]*.json"))) == 604
+    assert len(list((reexp_out / "data" / "extracted").glob("[0-9]*.json"))) == 642
     # Idempotent byte-identical preservation across ALL public files in sealed public bundle re-export
     # (including 17375075.json, 39571901.json, and Sutherland 2642862.json factual arm_label!)
     src_files = {p.relative_to(src_free).as_posix(): p.read_bytes() for p in src_free.rglob("*") if p.is_file() and "__pycache__" not in p.parts}

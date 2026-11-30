@@ -143,19 +143,19 @@ def test_04_cylindrical_prevascular_traps_recomputed() -> None:
 
 def test_05_ring1_corpus_6_studies_and_citation_accuracy() -> None:
     ext_files = sorted((ROOT / "data" / "extracted").glob("[0-9]*.json"))
-    assert len(ext_files) == 604
+    assert len(ext_files) == 642
     new_pmids = ("19555051", "25893782", "31527312", "36591328", "41536981", "42176117")
     docs = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in ext_files}
     for pmid in new_pmids:
         assert pmid in docs, f"Missing new Ring-1 study {pmid}"
-    assert sum(len(d.get("arms", [])) for d in docs.values()) == 714
+    assert sum(len(d.get("arms", [])) for d in docs.values()) == 787
     assert sum(
         1
         for d in docs.values()
         for a in d.get("arms", [])
         if a.get("is_reference_control") is True
-    ) == 67
-    assert sum(len(d.get("atomic_effects", [])) for d in docs.values()) == 3173
+    ) == 87
+    assert sum(len(d.get("atomic_effects", [])) for d in docs.values()) == 3233
 
     # Verify verified primary-source citations on Jin (Day 105 Fig. 6F / Day 182 Fig. 7) & Balboni (Methods 2.11)
     jin_text = json.dumps(docs["41536981"])
@@ -168,8 +168,8 @@ def test_06_live_oq016_and_2160_stack_invariance() -> None:
     vmod = _load_verifier_module()
     parity = vmod.verify_live_oq016_baseline()
     assert parity["evaluated_stacks_checked"] == 2160
-    assert parity["pre_iip0033_studies_count"] == 598
-    assert parity["post_iip0033_studies_count"] == 604
+    assert parity["pre_iip0033_studies_count"] == 636
+    assert parity["post_iip0033_studies_count"] == 642
     assert parity["mutated_stacks_vs_pre_iip0033"] == 0
     assert parity["mutated_stacks_vs_committed_pareto"] == 0
     assert parity["iip0033_live_headline_delta_pp"] == 0.0
@@ -182,13 +182,13 @@ def test_06_live_oq016_and_2160_stack_invariance() -> None:
 
 def test_07_ceg_expansion_and_ineligible_edges() -> None:
     ceg = json.loads((ROOT / "data" / "extracted" / "context_evidence_graph_v1.json").read_text(encoding="utf-8"))
-    assert len(ceg["studies"]) == 1182
-    assert len(ceg["arms"]) == 7749
-    assert len(ceg["outcomes"]) == 14175
-    assert len(ceg["edges"]) == 2494
+    assert len(ceg["studies"]) == 1234
+    assert len(ceg["arms"]) == 7914
+    assert len(ceg["outcomes"]) == 14351
+    assert len(ceg["edges"]) == 2570
     elig = sum(1 for e in ceg["edges"] if e.get("primary_certification_eligible") is True)
     inelig = sum(1 for e in ceg["edges"] if e.get("primary_certification_eligible") is False)
-    assert (elig, inelig) == (2273, 221)
+    assert (elig, inelig) == (2232, 338)
 
     for qid in ("M1453", "M1422", "M1421", "M2036", "M2449", "PMID:19555051", "NCT:NCT03513939"):
         assert qid in ceg["studies"], f"Missing CEG study {qid}"
@@ -203,8 +203,8 @@ def test_08_graveyard_gy028_structure_and_qualifiers() -> None:
     gy = json.loads((ROOT / "data" / "graveyard" / "idea_graveyard_v0.5.json").read_text(encoding="utf-8"))
     og_block = gy["off_grid_molecular_dead_end_guardrails"]
     og_list = og_block["guardrails"]
-    assert len(gy["graveyard_entries"]) == 10 and len(og_list) == 18
-    assert og_block["latest_update_decision_id"] == "DEC-112"
+    assert len(gy["graveyard_entries"]) == 10 and len(og_list) == 20
+    assert og_block["latest_update_decision_id"] == "DEC-122"
     gy28 = [g for g in og_list if g.get("graveyard_card_id") == "GY-028"]
     assert len(gy28) == 1
     card = gy28[0]

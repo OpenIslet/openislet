@@ -1,0 +1,2468 @@
+{
+  "schema_version": "iip0044_tier1_metrics_cleanroom_summary_v0.8.0",
+  "contribution_id": "IIP-0044",
+  "decision_id": "DEC-123",
+  "candidate_id": "CAND-035",
+  "investigation_id": "EXP-032",
+  "generated_date": "2026-11-28",
+  "live_odds_credit_pp": 0.0,
+  "epistemic_status": "UNVALIDATED_COMPUTATIONAL_HYPOTHESES_ZERO_WETLAB_DATA_PLUS_0_00_PP_ODDS_LOCK",
+  "license_tier": "Tier-1 Shipped Bundle Files: CC-BY-4.0 (68), MIT (1), BSD-3-Clause (2) [71 files]; Runtime Open-Weights Engines: Apache-2.0, MIT, LGPL; OpenIslet Deposits: 100% CC-BY-4.0 (0 Tier-2 files)",
+  "tos_quarantine_compliance": {
+    "gate_id": "GATE_30_TOS_QUARANTINE",
+    "tier2_hosted_files_copied": 0,
+    "tier2_hosted_numeric_outputs_included": 0,
+    "non_commercial_models_used": 0,
+    "personal_paths_included": 0,
+    "currency_figures_included": 0,
+    "commercial_ai_vendor_identifiers_included": 0
+  },
+  "source_cleanroom_bundle": {
+    "release_version": "v1.3",
+    "public_portal_url": "https://openislet.org/therapeutics",
+    "public_assets_base_url": "https://openislet.org/therapeutics/v1.3/",
+    "sha256sums_sha256": "b63474247137db5c635946b964101e9003f1a3bc3c11ce8c808a113b62da1452",
+    "bundle_files_verified": 76,
+    "tier1_open_weights_files_in_bundle": 71,
+    "tier2_carved_out_files_excluded_from_openislet": 5,
+    "upstream_docs_sha256": {
+      "CLEANROOM_RELEASE_V1_3.md": "bbc0bdafb9c98becf1ee3ae08e276738fc85503873a793619192e2bbc5f921a5",
+      "REDTEAM_RESPONSE_LOG_V1_3.md": "cc612fc1c62c7f158a1b2f5024ecd2afdce71984c37391e30aa319033b40efe9"
+    },
+    "source_tier1_files_verified_clean": {
+      "fasta/openislet_cleanroom_v1_3_all_leads.fasta": {
+        "sha256": "c4f7d79ea97efe578bb39c56e686eea927d5b36cd9351fc9502579ba41ad20e9",
+        "bytes": 1284,
+        "tier": "Tier-1 Open Weights (CC-BY-4.0)",
+        "personal_path_hits": 0,
+        "tier2_hosted_hits": 0,
+        "currency_hits": 0,
+        "commercial_ai_vendor_hits": 0,
+        "clean": true
+      },
+      "fasta/IsletSHIELD_Comp2_comparators.fasta": {
+        "sha256": "99375dcd8fd4033b1db59c9d6c28579169c041401a5eb84dcc84e5702a08fdd2",
+        "bytes": 1068,
+        "tier": "Tier-1 Open Weights (CC-BY-4.0)",
+        "personal_path_hits": 0,
+        "tier2_hosted_hits": 0,
+        "currency_hits": 0,
+        "commercial_ai_vendor_hits": 0,
+        "clean": true
+      },
+      "metrics/islet_shield_comp2_v1_3_audit.json": {
+        "sha256": "6cfcd177490dc3b9165e5d1493a4cf7d7290085a781292bab8b98d41f248b631",
+        "bytes": 149608,
+        "tier": "Tier-1 Open Weights (CC-BY-4.0)",
+        "personal_path_hits": 0,
+        "tier2_hosted_hits": 0,
+        "currency_hits": 0,
+        "commercial_ai_vendor_hits": 0,
+        "clean": true
+      },
+      "metrics/four_seed_consensus_summary.json": {
+        "sha256": "92fa84e020438e7ca94b533e412ff63177253d1ed879cb360956d09dc6179c05",
+        "bytes": 16421,
+        "tier": "Tier-1 Open Weights (CC-BY-4.0)",
+        "personal_path_hits": 0,
+        "tier2_hosted_hits": 0,
+        "currency_hits": 0,
+        "commercial_ai_vendor_hits": 0,
+        "clean": true
+      },
+      "metrics/openmm_10ns_summary.json": {
+        "sha256": "1e57428d13be3cf1ab717c87340c6aec20a914ae89f7fe69dd16d07d9f352f57",
+        "bytes": 5917,
+        "tier": "Tier-1 Open Weights (CC-BY-4.0)",
+        "personal_path_hits": 0,
+        "tier2_hosted_hits": 0,
+        "currency_hits": 0,
+        "commercial_ai_vendor_hits": 0,
+        "clean": true
+      },
+      "metrics/cleanroom_developability_audit.json": {
+        "sha256": "5d80503e875ce1574593d242032ecfd4dc08fb3910cfca11daaef8e2a61a1678",
+        "bytes": 5187,
+        "tier": "Tier-1 Open Weights (CC-BY-4.0)",
+        "personal_path_hits": 0,
+        "tier2_hosted_hits": 0,
+        "currency_hits": 0,
+        "commercial_ai_vendor_hits": 0,
+        "clean": true
+      },
+      "metrics/sample_level_gate_audit.json": {
+        "sha256": "987045406a0f833e0a6b56791011da477673dd0b6fa8462202e648ae005aa670",
+        "bytes": 115563,
+        "tier": "Tier-1 Open Weights (CC-BY-4.0)",
+        "personal_path_hits": 0,
+        "tier2_hosted_hits": 0,
+        "currency_hits": 0,
+        "commercial_ai_vendor_hits": 0,
+        "clean": true
+      },
+      "metrics/overlays_geometry_audit.json": {
+        "sha256": "191a8bdf1c78141253f9a0792d6f1dfe2baab1c2abf16adc47b38bdf8d180083",
+        "bytes": 56619,
+        "tier": "Tier-1 Open Weights (CC-BY-4.0)",
+        "personal_path_hits": 0,
+        "tier2_hosted_hits": 0,
+        "currency_hits": 0,
+        "commercial_ai_vendor_hits": 0,
+        "clean": true
+      }
+    },
+    "spdx_license_summary_71_tier1_files": {
+      "CC-BY-4.0": 68,
+      "MIT": 1,
+      "BSD-3-Clause": 2
+    },
+    "tier1_source_manifest_71_files": [
+      {
+        "relpath": "CLEANROOM_RELEASE_V1.md",
+        "sha256": "ebbf516dd6a25a1e4f4c9aa2c6291b715a7264b6d445e993c8428491414aa72c",
+        "bytes": 16693,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "release_documentation_or_notice",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "CLEANROOM_RELEASE_V1_2.md",
+        "sha256": "de1d7ff964014741c6f716b9c8c1cdddc2b44daf10e9bed6f1e88370971a2666",
+        "bytes": 13101,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "release_documentation_or_notice",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "CLEANROOM_RELEASE_V1_3.md",
+        "sha256": "bbc0bdafb9c98becf1ee3ae08e276738fc85503873a793619192e2bbc5f921a5",
+        "bytes": 19054,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "release_documentation_or_notice",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "LICENSE.txt",
+        "sha256": "2428359bd2f0705f46ce04f9e99638538bd7493e49e8ff17a17666b1c732edba",
+        "bytes": 3700,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "release_documentation_or_notice",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "PROVENANCE.json",
+        "sha256": "9e11a5a2188d817490e3aac0bab85d623725b6a3a7bb927c974fb28842c53296",
+        "bytes": 17045,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "release_documentation_or_notice",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "README.md",
+        "sha256": "45c276f6519f98f2a0de5b02b0e11aa4b5263b66edc1ba4a025ba7a78184a506",
+        "bytes": 3040,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "release_documentation_or_notice",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "REDTEAM_RESPONSE_LOG.md",
+        "sha256": "8ac758476c7fb812e972262ea97d543c0ff95eeab63040309b77e0c230d76f46",
+        "bytes": 6291,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "release_documentation_or_notice",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "REDTEAM_RESPONSE_LOG_V1_2.md",
+        "sha256": "9316f4d45039faaa6f6c842fc1f02c07e8b106a0b14147b43833eb92659fd6e7",
+        "bytes": 5246,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "release_documentation_or_notice",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "REDTEAM_RESPONSE_LOG_V1_3.md",
+        "sha256": "cc612fc1c62c7f158a1b2f5024ecd2afdce71984c37391e30aa319033b40efe9",
+        "bytes": 6089,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "release_documentation_or_notice",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "THIRD_PARTY_NOTICES.txt",
+        "sha256": "8c96e7f0732e5e0a4bb33c922283c0194bdddb5d71cac8907ecb90de153cf945",
+        "bytes": 20644,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "release_documentation_or_notice",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "configs/t1d_cleanroom_targets.json",
+        "sha256": "073135a60bdfd294d99f9b1d9a15e9d2b3e5556f376cb9cfe7bc49049ec0499d",
+        "bytes": 17097,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "target_config_json",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "fasta/IsletGUARD_THBD_M406L.fasta",
+        "sha256": "33561dde70d98a8cb25e154e7580ac14d241d4958a3a044d10fea33d8421a2f0",
+        "bytes": 240,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "sequence_fasta",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "fasta/IsletSHIELD_Comp2_T006.fasta",
+        "sha256": "0975c87d5e1f57a754914503ca3ea15b8ab555adfa2215689d5f7790330ce3ef",
+        "bytes": 175,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "sequence_fasta",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "fasta/IsletSHIELD_Comp2_comparators.fasta",
+        "sha256": "99375dcd8fd4033b1db59c9d6c28579169c041401a5eb84dcc84e5702a08fdd2",
+        "bytes": 1068,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "sequence_fasta",
+        "deposited_in_openislet": true,
+        "openislet_deposited_path": "data/constructs/islet_shield_comp2_comparators_v1_3.fasta"
+      },
+      {
+        "relpath": "fasta/IsletSHIELD_QF07.fasta",
+        "sha256": "eae57198e35627b7d704a67f6e3cdd43c8304fbf93ded8f64cd6f5364744f876",
+        "bytes": 163,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "sequence_fasta",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "fasta/IsletSHIELD_QF09.fasta",
+        "sha256": "fe2534ff135ad353fd05d29f3340e58f4c452aeac556c96af0ca7eb4adceb64d",
+        "bytes": 148,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "sequence_fasta",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "fasta/IsletSHIELD_QF09_pI2.fasta",
+        "sha256": "d98d670887ba4ee61265fe9415d5b5b78894d086a03570b6c70f9cc5b832b7f9",
+        "bytes": 170,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "sequence_fasta",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "fasta/IsletSORT_CD49a_t003_s10.fasta",
+        "sha256": "f975cdc008fb5eb31c8d3d53e408a2242e2d056f30190a627825139e89519805",
+        "bytes": 200,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "sequence_fasta",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "fasta/IsletSORT_CD49a_t003_s3.fasta",
+        "sha256": "01018a884564447ed505c91a1856988b0308fb42fb74bd66397c4d5ecfa204af",
+        "bytes": 188,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "sequence_fasta",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "fasta/openislet_cleanroom_v1_3_all_leads.fasta",
+        "sha256": "c4f7d79ea97efe578bb39c56e686eea927d5b36cd9351fc9502579ba41ad20e9",
+        "bytes": 1284,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "sequence_fasta",
+        "deposited_in_openislet": true,
+        "openislet_deposited_path": "data/constructs/openislet_cleanroom_v1_3_all_leads.fasta"
+      },
+      {
+        "relpath": "fasta/openislet_cleanroom_v1_all_leads.fasta",
+        "sha256": "7fcf285fbda25cbdae40b1b2235cde72cf052c1324bad3e7801fb8f0573479cb",
+        "bytes": 1109,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "sequence_fasta",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "metrics/cleanroom_developability_audit.json",
+        "sha256": "5d80503e875ce1574593d242032ecfd4dc08fb3910cfca11daaef8e2a61a1678",
+        "bytes": 5187,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_metrics_audit_json",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "metrics/four_seed_consensus_summary.json",
+        "sha256": "92fa84e020438e7ca94b533e412ff63177253d1ed879cb360956d09dc6179c05",
+        "bytes": 16421,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_metrics_audit_json",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "metrics/islet_shield_comp2_v1_3_audit.json",
+        "sha256": "6cfcd177490dc3b9165e5d1493a4cf7d7290085a781292bab8b98d41f248b631",
+        "bytes": 149608,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_metrics_audit_json",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "metrics/md_traces/MD10ns_IsletGUARD_THBD_M406L_md_result.json",
+        "sha256": "55375ff67f98872bf1838f02652d67ed1f4d19bf7f6e2a5f19bf46f160d9a986",
+        "bytes": 32504,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_openmm_md_trace_json",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "metrics/md_traces/MD10ns_IsletSHIELD_Comp2_DQ8_CLIP1_T006_NEG_md_result.json",
+        "sha256": "108641b0377143c702cbc0fa680c9c1f9af03112894c762c873e75ef65aa31e8",
+        "bytes": 46382,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_openmm_md_trace_json",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "metrics/md_traces/MD10ns_IsletSHIELD_Comp2_DQ8_InsB_WT15_T006_md_result.json",
+        "sha256": "e1a25d5defaa488fc6b7dd9b13a8d78b3dd2e44e217975ecc011a569e73b90c0",
+        "bytes": 46160,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_openmm_md_trace_json",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "metrics/md_traces/MD10ns_IsletSHIELD_DQ25_CLIP1_QF09pI2_NEG_md_result.json",
+        "sha256": "7dc665ff073b491f0afbe55a9367447e069c6a1a778c74df786c0fc810b35491",
+        "bytes": 45917,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_openmm_md_trace_json",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "metrics/md_traces/MD10ns_IsletSHIELD_DQ25_HIP11_QF07_md_result.json",
+        "sha256": "c9dab39f2fd898da1259a688fc303784b1f24bf9a51a02d633786d1afbf47752",
+        "bytes": 32787,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_openmm_md_trace_json",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "metrics/md_traces/MD10ns_IsletSHIELD_DQ25_HIP11_QF09pI2_md_result.json",
+        "sha256": "d1a945a1d3cb348a280ba5350b204da5697e72233e8d9648125d07b6857f6cad",
+        "bytes": 46293,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_openmm_md_trace_json",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "metrics/md_traces/MD10ns_IsletSORT_CD49a_t003_s3_md_result.json",
+        "sha256": "7891e91f3c5a2c12984b0e5740e9564977f77d9c13f6ea539b375c31f4f8edad",
+        "bytes": 32499,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_openmm_md_trace_json",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "metrics/openmm_10ns_summary.json",
+        "sha256": "1e57428d13be3cf1ab717c87340c6aec20a914ae89f7fe69dd16d07d9f352f57",
+        "bytes": 5917,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_metrics_audit_json",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "metrics/overlays_geometry_audit.json",
+        "sha256": "191a8bdf1c78141253f9a0792d6f1dfe2baab1c2abf16adc47b38bdf8d180083",
+        "bytes": 56619,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_metrics_audit_json",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "metrics/sample_level_gate_audit.json",
+        "sha256": "987045406a0f833e0a6b56791011da477673dd0b6fa8462202e648ae005aa670",
+        "bytes": 115563,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_metrics_audit_json",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletGUARD_THBD_M406L__Thrombin_2xNAG_protenix_s101.cif",
+        "sha256": "5f2f30e8944a162fb0541319898fdf991f645018ff022f3bbbbc86a8652c3229",
+        "bytes": 311618,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletGUARD_THBD_M406L__Thrombin_boltz2_m1.cif",
+        "sha256": "04826993c6914fa12e98db253f5cc794e2b2053b7c9a61d43b81707c48d87e7e",
+        "bytes": 261109,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletGUARD_THBD_M406L__Thrombin_matchedMSA_s101_offsite_counterexample.cif",
+        "sha256": "f7ec6b7fc7f2a77af8fd0593bff7efa8d86c99437933d8e1faa4020a5523d3dd",
+        "bytes": 311624,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletGUARD_THBD_M406L__Thrombin_matchedMSA_s202_native.cif",
+        "sha256": "60ff4f563aa99be2f963e9ec9aacd009c89230d71c0a763c71912dcbf84a170b",
+        "bytes": 308620,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletGUARD_THBD_M406L__Thrombin_openmm_10ns_final.pdb",
+        "sha256": "57e59da4e12fbab3cd5da1a55da111057300092bb88b5f6fc86f797740759fa4",
+        "bytes": 471845,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_Comp2_MP08__DQ8_InsB_WT15_boltz2_m0.cif",
+        "sha256": "737c04910a51ed977acc76bed96307a8fc60cff14c80fc616164176e8cd1fa6c",
+        "bytes": 317789,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_Comp2_MP08__DQ8_InsB_WT15_protenix_s101.cif",
+        "sha256": "82a8472534d87b04fc073538c5a9f45ce825feead6a570ce82f19fb7ac7c6e97",
+        "bytes": 376290,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_Comp2_R3_shv2_stk1__DQ8_6DFX_p8E9E_protenix_s101.cif",
+        "sha256": "e439da0554b2271694f9a53acfdd89ff5379123598ff686cf5295b2fb56f9b96",
+        "bytes": 365698,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_Comp2_SHIELD2_QQ__DQ8_InsB_WT15_boltz2_m0.cif",
+        "sha256": "d68f3d7d7b2098c91ee1accf80b18d4a790cdbfec1c936e4651b46b2dd6d329d",
+        "bytes": 317701,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_Comp2_T006__DQ8_CLIP1_openmm_10ns_neg_equilibrated.pdb",
+        "sha256": "2e6abe4a133617478ed160770c0d37ec9f0470d7b01808cb894246cae23d071b",
+        "bytes": 582806,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_Comp2_T006__DQ8_CLIP1_openmm_10ns_neg_final.pdb",
+        "sha256": "21edfaca0e5ed528565b83b0b80b11a207770c05cb49c38b285e8403a7319046",
+        "bytes": 582806,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_Comp2_T006__DQ8_InsB_WT15_boltz2_m0_flipped_counterexample.cif",
+        "sha256": "305952b14754e0bd2df1757cf73b7f051da9471310260ba0601c7e6f9e0385fa",
+        "bytes": 317694,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_Comp2_T006__DQ8_InsB_WT15_openmm_10ns_equilibrated.pdb",
+        "sha256": "cd11b7accefac1c933c10b271a06257526a54fdd6754970adbc6f5d7880d3cd4",
+        "bytes": 581672,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_Comp2_T006__DQ8_InsB_WT15_openmm_10ns_final.pdb",
+        "sha256": "d347eb9ec9e08d918c16012fffd26e3faeb8c9d2dedf2adcb73a8e95f0550507",
+        "bytes": 581672,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_Comp2_T006__DQ8_InsB_WT15_protenix_s303.cif",
+        "sha256": "6ddf3313de8c8d46c8bcc7f38d739860af130ca36371ecd5b6dd8a35996d587c",
+        "bytes": 365455,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_QF07__DQ25_HIP11_openmm_10ns_final.pdb",
+        "sha256": "23f3fff6f4b8fcd7e4ac84320d543766800980a89e1d9edfe900feed457a9b41",
+        "bytes": 582320,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_QF07__DQ25_HIP11_protenix_s101.cif",
+        "sha256": "9830658828c71d7b02cd5f6352e84bf3194cd99df51796d8175854d7482ddc09",
+        "bytes": 363109,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_QF07__DQ8trans_HIP11_protenix_s101.cif",
+        "sha256": "d3628a3c2087d90d7d87b5915f43d7bd40fec2f9aeb2eeefd6142b5e5dd8115d",
+        "bytes": 367705,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_QF09__DQ25_HIP11_boltz2_m1.cif",
+        "sha256": "56418605d0b62d8d1962956e83a8e77704e594071940924cf7e553e8a4c6ccea",
+        "bytes": 315323,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_QF09__DQ25_HIP11_protenix_s101_s2_detached_counterexample.cif",
+        "sha256": "a13d177391a782562b43fcfd0e072b2408de6bab48f9b9c20d065c04dddbe8a9",
+        "bytes": 359752,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_QF09__DQ25_HIP11_protenix_s303.cif",
+        "sha256": "8186f816987b7fe62783b96124d7b502fa7d6478f3351dcf7a225e7accc7580a",
+        "bytes": 363383,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_QF09_pI2__DQ25_CLIP1_openmm_10ns_neg_equilibrated.pdb",
+        "sha256": "eb88f34a9eb64dd75ff66e1ca76f2da9600df68c1e7d709b2da639bbb68dc4e2",
+        "bytes": 582725,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_QF09_pI2__DQ25_CLIP1_openmm_10ns_neg_final.pdb",
+        "sha256": "4bfa350b224f88119bbd466f2231197f292359a4bcbf3394f7e1f5ad8209c4f2",
+        "bytes": 582725,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_QF09_pI2__DQ25_HIP11_boltz2_m0.cif",
+        "sha256": "9f5c9da9342fb41b798decf3af2472d3c1266d92f63362507c8fc4448df8378e",
+        "bytes": 315171,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_QF09_pI2__DQ25_HIP11_openmm_10ns_equilibrated.pdb",
+        "sha256": "373829e34d9e2895955024c65650c0e489461c87a3da577ed6df4c16db94e308",
+        "bytes": 581024,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_QF09_pI2__DQ25_HIP11_openmm_10ns_final.pdb",
+        "sha256": "912e1db7fc4bca5dfa903f93b80f0220092d89bc147698b5ef9c826dc1b9c25f",
+        "bytes": 581024,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_QF09_pI2__DQ25_HIP11_protenix_s101.cif",
+        "sha256": "0ee60ee5ccbf446612380c6675b10c264f752193bbdcc3e14e080ddb617a1159",
+        "bytes": 366814,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_QF09_pI2__DQ25_HIP11_protenix_s404_detached_counterexample.cif",
+        "sha256": "7e8d8cf2e39dad0cd5daafe2aa4cefff3c09e730c4b4daddafa5c30941c3b169",
+        "bytes": 363197,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSHIELD_QF09_pI2__DQ8trans_HIP11_protenix_s101.cif",
+        "sha256": "303026397a01cd492d488e5c05d93eafada9c8eef5e9b4d742c952fe158b3db3",
+        "bytes": 364177,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSORT_CD49a_t003_s10__ITGA1_3xMan3_Mg_protenix_s101.cif",
+        "sha256": "b7ad0f2d2508e45f0777e2b2191e959491d9e5fd7ad66f181bc20f707c109597",
+        "bytes": 252519,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSORT_CD49a_t003_s3__ITGA1_3xMan3_Mg_protenix_s101.cif",
+        "sha256": "522c1187d2932b69c2145980759a3ba6633df9f4cdbf49a0f91b3f0bf836f7b6",
+        "bytes": 255394,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSORT_CD49a_t003_s3__ITGA1_3xTri_Mg_protenix_s101.cif",
+        "sha256": "ca761e1d155324b7270a2f572c6791ed75a7fbb38cc4137c87f6dc7b57e0d384",
+        "bytes": 247958,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSORT_CD49a_t003_s3__ITGA1_boltz2_m0.cif",
+        "sha256": "287d5ada14167b95829d9450050a62f4dd1f8adff89cad6de943ee55e05a530e",
+        "bytes": 190487,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "structures/IsletSORT_CD49a_t003_s3__ITGA1_openmm_10ns_final.pdb",
+        "sha256": "1c54dc76dd6e1282a813d17ef8d37bd12ab68ab104b0809e1b3795d3a4ea6590",
+        "bytes": 356012,
+        "spdx_license": "CC-BY-4.0",
+        "file_category": "tier1_open_weights_structure",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "viewer/3Dmol-min.js",
+        "sha256": "07f31adf8c1ce44c46c3dcfbc46ed0a0d6b20d6ce170099c708b3c481a7f68df",
+        "bytes": 580288,
+        "spdx_license": "BSD-3-Clause",
+        "file_category": "interactive_3d_viewer",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "viewer/3Dmol_LICENSE.txt",
+        "sha256": "4c6eaaed856f3f28a3b1a98e74f4a8a71618de7d51ea4155c29f6f793bcef861",
+        "bytes": 4283,
+        "spdx_license": "BSD-3-Clause",
+        "file_category": "interactive_3d_viewer",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      },
+      {
+        "relpath": "viewer/openislet_foundry_3d_viewer.html",
+        "sha256": "85c2ededd51357d107bda195d7e0bc3d6bec1ae04d1d98ac3e237992bd7e3270",
+        "bytes": 2332532,
+        "spdx_license": "MIT",
+        "file_category": "interactive_3d_viewer",
+        "deposited_in_openislet": false,
+        "openislet_deposited_path": null
+      }
+    ],
+    "excluded_tier2_carveout_files_5": [
+      {
+        "relpath": "metrics/boltz21_v1_2_verification_audit.json",
+        "sha256": "a9e08712964b9e51b6330be989e33926e200c5c9b989c164c38cf2bf5b3758c0",
+        "bytes": 53518,
+        "tier": "Tier-2_Inherited_v1_2_Hosted_Verification_Carved_Out",
+        "license_terms": "LICENSE.txt Section 3 (Hosted API ToS §4.3: non-CC-BY-4.0; prohibits developing competing AI/ML models)",
+        "deposited_in_openislet": false,
+        "numeric_outputs_included": 0,
+        "carveout_rationale": "Excluded from OpenIslet CC-BY-4.0 public redistribution under Gate 30-TOS-QUARANTINE; zero coordinates and zero numeric outputs copied."
+      },
+      {
+        "relpath": "structures/IsletGUARD_THBD_M406L__Thrombin_Ca_2xNAG_boltz21_s0.cif",
+        "sha256": "b209c0d196b64112fee0e1cc8822dce448666e9d6b6e7853c845c8aa5190526d",
+        "bytes": 264743,
+        "tier": "Tier-2_Inherited_v1_2_Hosted_Verification_Carved_Out",
+        "license_terms": "LICENSE.txt Section 3 (Hosted API ToS §4.3: non-CC-BY-4.0; prohibits developing competing AI/ML models)",
+        "deposited_in_openislet": false,
+        "numeric_outputs_included": 0,
+        "carveout_rationale": "Excluded from OpenIslet CC-BY-4.0 public redistribution under Gate 30-TOS-QUARANTINE; zero coordinates and zero numeric outputs copied."
+      },
+      {
+        "relpath": "structures/IsletSHIELD_QF09_pI2__DQ25_HIP11_boltz21_s0.cif",
+        "sha256": "f7da2b2d6f27c209e93fc795819abb805f0d4767449fb5d03359f74a9497012c",
+        "bytes": 315549,
+        "tier": "Tier-2_Inherited_v1_2_Hosted_Verification_Carved_Out",
+        "license_terms": "LICENSE.txt Section 3 (Hosted API ToS §4.3: non-CC-BY-4.0; prohibits developing competing AI/ML models)",
+        "deposited_in_openislet": false,
+        "numeric_outputs_included": 0,
+        "carveout_rationale": "Excluded from OpenIslet CC-BY-4.0 public redistribution under Gate 30-TOS-QUARANTINE; zero coordinates and zero numeric outputs copied."
+      },
+      {
+        "relpath": "structures/IsletSHIELD_QF09_pI2__DQ8trans_HIP11_boltz21_s0.cif",
+        "sha256": "7da86fe658b08fe18508ba8bad83136ab35c10d00e7c461744e4b43d0f4bc32c",
+        "bytes": 316869,
+        "tier": "Tier-2_Inherited_v1_2_Hosted_Verification_Carved_Out",
+        "license_terms": "LICENSE.txt Section 3 (Hosted API ToS §4.3: non-CC-BY-4.0; prohibits developing competing AI/ML models)",
+        "deposited_in_openislet": false,
+        "numeric_outputs_included": 0,
+        "carveout_rationale": "Excluded from OpenIslet CC-BY-4.0 public redistribution under Gate 30-TOS-QUARANTINE; zero coordinates and zero numeric outputs copied."
+      },
+      {
+        "relpath": "structures/IsletSORT_CD49a_t003_s10__ITGA1_3xMan3_Mg_boltz21_s0.cif",
+        "sha256": "a9abb7b3afd1c08b8742a0097089f410c8062b5cf35f0aec155b03a1d62afc0f",
+        "bytes": 207755,
+        "tier": "Tier-2_Inherited_v1_2_Hosted_Verification_Carved_Out",
+        "license_terms": "LICENSE.txt Section 3 (Hosted API ToS §4.3: non-CC-BY-4.0; prohibits developing competing AI/ML models)",
+        "deposited_in_openislet": false,
+        "numeric_outputs_included": 0,
+        "carveout_rationale": "Excluded from OpenIslet CC-BY-4.0 public redistribution under Gate 30-TOS-QUARANTINE; zero coordinates and zero numeric outputs copied."
+      }
+    ],
+    "sha256sums_reconstructed_from_71_plus_5_manifest_sha256": "b63474247137db5c635946b964101e9003f1a3bc3c11ce8c808a113b62da1452",
+    "metric_to_source_tier1_provenance_map": {
+      "Islet_SHIELD_Comp1_QF09_pI2_gates_and_4seed": {
+        "source_relpaths": [
+          "metrics/four_seed_consensus_summary.json",
+          "metrics/sample_level_gate_audit.json",
+          "metrics/cleanroom_developability_audit.json",
+          "metrics/overlays_geometry_audit.json"
+        ],
+        "source_sha256s": {
+          "metrics/four_seed_consensus_summary.json": "92fa84e020438e7ca94b533e412ff63177253d1ed879cb360956d09dc6179c05",
+          "metrics/sample_level_gate_audit.json": "987045406a0f833e0a6b56791011da477673dd0b6fa8462202e648ae005aa670",
+          "metrics/cleanroom_developability_audit.json": "5d80503e875ce1574593d242032ecfd4dc08fb3910cfca11daaef8e2a61a1678",
+          "metrics/overlays_geometry_audit.json": "191a8bdf1c78141253f9a0792d6f1dfe2baab1c2abf16adc47b38bdf8d180083"
+        },
+        "tier2_inputs_used": 0
+      },
+      "Islet_SHIELD_Comp1_10ns_OpenMM_MD": {
+        "source_relpaths": [
+          "metrics/openmm_10ns_summary.json",
+          "metrics/md_traces/MD10ns_IsletSHIELD_DQ25_HIP11_QF09pI2_md_result.json",
+          "metrics/md_traces/MD10ns_IsletSHIELD_DQ25_CLIP1_QF09pI2_NEG_md_result.json"
+        ],
+        "source_sha256s": {
+          "metrics/openmm_10ns_summary.json": "1e57428d13be3cf1ab717c87340c6aec20a914ae89f7fe69dd16d07d9f352f57",
+          "metrics/md_traces/MD10ns_IsletSHIELD_DQ25_HIP11_QF09pI2_md_result.json": "d1a945a1d3cb348a280ba5350b204da5697e72233e8d9648125d07b6857f6cad",
+          "metrics/md_traces/MD10ns_IsletSHIELD_DQ25_CLIP1_QF09pI2_NEG_md_result.json": "7dc665ff073b491f0afbe55a9367447e069c6a1a778c74df786c0fc810b35491"
+        },
+        "tier2_inputs_used": 0
+      },
+      "Islet_SHIELD_Comp2_T006_11gates_14offtarget_crossengine_homodimer_comparators": {
+        "source_relpaths": [
+          "metrics/islet_shield_comp2_v1_3_audit.json",
+          "metrics/cleanroom_developability_audit.json",
+          "fasta/openislet_cleanroom_v1_3_all_leads.fasta",
+          "fasta/IsletSHIELD_Comp2_comparators.fasta"
+        ],
+        "source_sha256s": {
+          "metrics/islet_shield_comp2_v1_3_audit.json": "6cfcd177490dc3b9165e5d1493a4cf7d7290085a781292bab8b98d41f248b631",
+          "metrics/cleanroom_developability_audit.json": "5d80503e875ce1574593d242032ecfd4dc08fb3910cfca11daaef8e2a61a1678",
+          "fasta/openislet_cleanroom_v1_3_all_leads.fasta": "c4f7d79ea97efe578bb39c56e686eea927d5b36cd9351fc9502579ba41ad20e9",
+          "fasta/IsletSHIELD_Comp2_comparators.fasta": "99375dcd8fd4033b1db59c9d6c28579169c041401a5eb84dcc84e5702a08fdd2"
+        },
+        "tier2_inputs_used": 0
+      },
+      "Islet_SHIELD_Comp2_10ns_OpenMM_MD_FAIL_and_CLIP1_NEG": {
+        "source_relpaths": [
+          "metrics/openmm_10ns_summary.json",
+          "metrics/islet_shield_comp2_v1_3_audit.json",
+          "metrics/md_traces/MD10ns_IsletSHIELD_Comp2_DQ8_InsB_WT15_T006_md_result.json",
+          "metrics/md_traces/MD10ns_IsletSHIELD_Comp2_DQ8_CLIP1_T006_NEG_md_result.json"
+        ],
+        "source_sha256s": {
+          "metrics/openmm_10ns_summary.json": "1e57428d13be3cf1ab717c87340c6aec20a914ae89f7fe69dd16d07d9f352f57",
+          "metrics/islet_shield_comp2_v1_3_audit.json": "6cfcd177490dc3b9165e5d1493a4cf7d7290085a781292bab8b98d41f248b631",
+          "metrics/md_traces/MD10ns_IsletSHIELD_Comp2_DQ8_InsB_WT15_T006_md_result.json": "e1a25d5defaa488fc6b7dd9b13a8d78b3dd2e44e217975ecc011a569e73b90c0",
+          "metrics/md_traces/MD10ns_IsletSHIELD_Comp2_DQ8_CLIP1_T006_NEG_md_result.json": "108641b0377143c702cbc0fa680c9c1f9af03112894c762c873e75ef65aa31e8"
+        },
+        "tier2_inputs_used": 0
+      },
+      "Islet_SORT_CD49a_t003_s10_audit_and_ITGA2_open_status": {
+        "source_relpaths": [
+          "metrics/sample_level_gate_audit.json",
+          "metrics/cleanroom_developability_audit.json",
+          "metrics/overlays_geometry_audit.json",
+          "metrics/md_traces/MD10ns_IsletSORT_CD49a_t003_s3_md_result.json"
+        ],
+        "source_sha256s": {
+          "metrics/sample_level_gate_audit.json": "987045406a0f833e0a6b56791011da477673dd0b6fa8462202e648ae005aa670",
+          "metrics/cleanroom_developability_audit.json": "5d80503e875ce1574593d242032ecfd4dc08fb3910cfca11daaef8e2a61a1678",
+          "metrics/overlays_geometry_audit.json": "191a8bdf1c78141253f9a0792d6f1dfe2baab1c2abf16adc47b38bdf8d180083",
+          "metrics/md_traces/MD10ns_IsletSORT_CD49a_t003_s3_md_result.json": "7891e91f3c5a2c12984b0e5740e9564977f77d9c13f6ea539b375c31f4f8edad"
+        },
+        "tier2_inputs_used": 0
+      },
+      "Islet_GUARD_THBD_M406L_bimodal_docking_and_10ns_MD_FAIL": {
+        "source_relpaths": [
+          "metrics/sample_level_gate_audit.json",
+          "metrics/cleanroom_developability_audit.json",
+          "metrics/openmm_10ns_summary.json",
+          "metrics/md_traces/MD10ns_IsletGUARD_THBD_M406L_md_result.json"
+        ],
+        "source_sha256s": {
+          "metrics/sample_level_gate_audit.json": "987045406a0f833e0a6b56791011da477673dd0b6fa8462202e648ae005aa670",
+          "metrics/cleanroom_developability_audit.json": "5d80503e875ce1574593d242032ecfd4dc08fb3910cfca11daaef8e2a61a1678",
+          "metrics/openmm_10ns_summary.json": "1e57428d13be3cf1ab717c87340c6aec20a914ae89f7fe69dd16d07d9f352f57",
+          "metrics/md_traces/MD10ns_IsletGUARD_THBD_M406L_md_result.json": "55375ff67f98872bf1838f02652d67ed1f4d19bf7f6e2a5f19bf46f160d9a986"
+        },
+        "tier2_inputs_used": 0
+      }
+    }
+  },
+  "deposited_fastas": {
+    "openislet_cleanroom_v1_3_all_leads": {
+      "openislet_target_path": "data/constructs/openislet_cleanroom_v1_3_all_leads.fasta",
+      "source_bundle_relpath": "fasta/openislet_cleanroom_v1_3_all_leads.fasta",
+      "license": "CC-BY-4.0",
+      "sha256": "c4f7d79ea97efe578bb39c56e686eea927d5b36cd9351fc9502579ba41ad20e9",
+      "bytes": 1284,
+      "sequence_count": 7,
+      "sequences": [
+        {
+          "id": "IsletSHIELD_QF09_pI2",
+          "header": "IsletSHIELD_QF09_pI2 | len=58 | Primary Islet-SHIELD computational hypothesis (local-pKa pI 7.02) | CC-BY-4.0",
+          "sequence": "APPHSPMFRAIQRLIESGEFRLYRKTLRENPQSAKMSSTEFMQLVEAGRIEEAIEEMK",
+          "length": 58,
+          "cys_count": 0,
+          "disulfide_pairs_max": 0,
+          "met_positions_1based": [
+            7,
+            36,
+            42,
+            57
+          ],
+          "trp_positions_1based": [],
+          "deamidation_NG_NS_1based": [],
+          "isomerization_DG_DS_1based": [],
+          "n_glyc_NXST_1based": []
+        },
+        {
+          "id": "IsletSHIELD_QF07",
+          "header": "IsletSHIELD_QF07 | len=58 | Historical Islet-SHIELD comparator (high-pI, DQ8-trans stable) | CC-BY-4.0",
+          "sequence": "APPHSPMFRAIQRLIESGEFRLYRKTLKQNPDSAKMSSTEFMKLVEAGRIREAIEKMK",
+          "length": 58,
+          "cys_count": 0,
+          "disulfide_pairs_max": 0,
+          "met_positions_1based": [
+            7,
+            36,
+            42,
+            57
+          ],
+          "trp_positions_1based": [],
+          "deamidation_NG_NS_1based": [],
+          "isomerization_DG_DS_1based": [
+            32
+          ],
+          "n_glyc_NXST_1based": []
+        },
+        {
+          "id": "IsletSHIELD_QF09",
+          "header": "IsletSHIELD_QF09 | len=58 | Falsified cationic parent construct of QF09_pI2 | CC-BY-4.0",
+          "sequence": "APPHSPMFRAIQRLIESGEFRLYRKTLRENPQSAKMSSTEFMKLVEAGRIREAIEKMK",
+          "length": 58,
+          "cys_count": 0,
+          "disulfide_pairs_max": 0,
+          "met_positions_1based": [
+            7,
+            36,
+            42,
+            57
+          ],
+          "trp_positions_1based": [],
+          "deamidation_NG_NS_1based": [],
+          "isomerization_DG_DS_1based": [],
+          "n_glyc_NXST_1based": []
+        },
+        {
+          "id": "IsletSORT_CD49a_t003_s10",
+          "header": "IsletSORT_CD49a_t003_s10 | len=72 | Primary Islet-SORT isolated I-domain hypothesis (0 NG, 2-seed 3x Man3GlcNAc2) | CC-BY-4.0",
+          "sequence": "DKEVEEAAKIIEDALKNKADPKVVAEKVPSKVLKPAYLKLYEKYKDDREKRWELSWLMVEVYRLRGDKPFEP",
+          "length": 72,
+          "cys_count": 0,
+          "disulfide_pairs_max": 0,
+          "met_positions_1based": [
+            58
+          ],
+          "trp_positions_1based": [
+            52,
+            56
+          ],
+          "deamidation_NG_NS_1based": [],
+          "isomerization_DG_DS_1based": [],
+          "n_glyc_NXST_1based": []
+        },
+        {
+          "id": "IsletSORT_CD49a_t003_s3",
+          "header": "IsletSORT_CD49a_t003_s3 | len=72 | 4-seed Islet-SORT sibling (NG65 motif; 7/12 exact >=0.60 in 3xTri) | CC-BY-4.0",
+          "sequence": "MEEVEKAAKIIEEALKNDADPKIVAEKVPSRVLKPAYLKLYEKYKDDREKRWKLSWLMVEYYRLNGDKPFEP",
+          "length": 72,
+          "cys_count": 0,
+          "disulfide_pairs_max": 0,
+          "met_positions_1based": [
+            1,
+            58
+          ],
+          "trp_positions_1based": [
+            52,
+            56
+          ],
+          "deamidation_NG_NS_1based": [
+            65
+          ],
+          "isomerization_DG_DS_1based": [],
+          "n_glyc_NXST_1based": []
+        },
+        {
+          "id": "IsletGUARD_THBD_M406L",
+          "header": "IsletGUARD_THBD_M406L | len=118 | Retrospective local Exosite-I geometry benchmark (P07204[363..480] M406L) | CC-BY-4.0",
+          "sequence": "VEPVDPCFRANCEYQCQPLNQTSYLCVCAEGFAPIPHEPHRCQLFCNQTACPADCDPNTQASCECPEGYILDDGFICTDIDECENGGFCSGVCHNLPGTFECICGPDSALARHIGTDC",
+          "length": 118,
+          "cys_count": 18,
+          "disulfide_pairs_max": 9,
+          "met_positions_1based": [],
+          "trp_positions_1based": [],
+          "deamidation_NG_NS_1based": [
+            85
+          ],
+          "isomerization_DG_DS_1based": [
+            73,
+            107
+          ],
+          "n_glyc_NXST_1based": [
+            20,
+            47
+          ]
+        },
+        {
+          "id": "IsletSHIELD_Comp2_T006",
+          "header": "IsletSHIELD_Comp2_T006 | Islet-SHIELD Component 2 lead | HLA-DQ8 + native WT InsB:9-23 | 56 aa | pI 7.17 | CC-BY-4.0",
+          "sequence": "GTDLWIEWYVSMHRIQMLHIQGEMPKDAQGKPSLDWMPDPRTASLQQMVQAAKRAL",
+          "length": 56,
+          "cys_count": 0,
+          "disulfide_pairs_max": 0,
+          "met_positions_1based": [
+            12,
+            17,
+            24,
+            37,
+            48
+          ],
+          "trp_positions_1based": [
+            5,
+            8,
+            36
+          ],
+          "deamidation_NG_NS_1based": [],
+          "isomerization_DG_DS_1based": [],
+          "n_glyc_NXST_1based": []
+        }
+      ]
+    },
+    "islet_shield_comp2_comparators_v1_3": {
+      "openislet_target_path": "data/constructs/islet_shield_comp2_comparators_v1_3.fasta",
+      "source_bundle_relpath": "fasta/IsletSHIELD_Comp2_comparators.fasta",
+      "license": "CC-BY-4.0",
+      "sha256": "99375dcd8fd4033b1db59c9d6c28579169c041401a5eb84dcc84e5702a08fdd2",
+      "bytes": 1068,
+      "sequence_count": 5,
+      "sequences": [
+        {
+          "id": "IsletSHIELD_Comp2_SHIELD2_QQ",
+          "header": "IsletSHIELD_Comp2_SHIELD2_QQ | D35Q+W36Q comparator | Boltz-2 MIT pose lock (2.52-3.72 A vs T006) & glia-g1a 0.237 | pI 8.67 (v1.3 pKa) / 8.86 (v1.1 pKa) | CC-BY-4.0",
+          "sequence": "GTDLWIEWYVSMHRIQMLHIQGEMPKDAQGKPSLQQMPDPRTASLQQMVQAAKRAL",
+          "length": 56,
+          "cys_count": 0,
+          "disulfide_pairs_max": 0,
+          "met_positions_1based": [
+            12,
+            17,
+            24,
+            37,
+            48
+          ],
+          "trp_positions_1based": [
+            5,
+            8
+          ],
+          "deamidation_NG_NS_1based": [],
+          "isomerization_DG_DS_1based": [],
+          "n_glyc_NXST_1based": []
+        },
+        {
+          "id": "IsletSHIELD_Comp2_R3_shv2_stk1",
+          "header": "IsletSHIELD_Comp2_R3_shv2_stk1 | Register-3 6DFX p8E9E specialist comparator | 48.8% pep share | pI 7.03 | CC-BY-4.0",
+          "sequence": "SKQEIIKELQQSIAELKRELAKTAGRPEDDPEALMVQGMSAQTQHSLRIAKKYELV",
+          "length": 56,
+          "cys_count": 0,
+          "disulfide_pairs_max": 0,
+          "met_positions_1based": [
+            35,
+            39
+          ],
+          "trp_positions_1based": [],
+          "deamidation_NG_NS_1based": [],
+          "isomerization_DG_DS_1based": [],
+          "n_glyc_NXST_1based": []
+        },
+        {
+          "id": "IsletSHIELD_Comp2_SH2_MP01",
+          "header": "IsletSHIELD_Comp2_SH2_MP01 | SolubleMPNN polish comparator (W36A, 3 Met) | WT15 0.873, CLIP1 0.193, Boltz-2 top-2 2.27-2.40 A | pI 5.00 (v1.3 pKa) | CC-BY-4.0",
+          "sequence": "GTDLWIEWYVSMHRIQMLHIQGEMPKDAQGKPTLDALPDPRTASLEELVAAAKALL",
+          "length": 56,
+          "cys_count": 0,
+          "disulfide_pairs_max": 0,
+          "met_positions_1based": [
+            12,
+            17,
+            24
+          ],
+          "trp_positions_1based": [
+            5,
+            8
+          ],
+          "deamidation_NG_NS_1based": [],
+          "isomerization_DG_DS_1based": [],
+          "n_glyc_NXST_1based": []
+        },
+        {
+          "id": "IsletSHIELD_Comp2_SH2_MP06",
+          "header": "IsletSHIELD_Comp2_SH2_MP06 | SolubleMPNN polish comparator (LITNLPDPLT, 3 Met) | WT15 0.814, CLIP1 0.136, glia-g1a mean 0.184 | pI 5.04 (v1.3 pKa) | CC-BY-4.0",
+          "sequence": "STDLWIEWYVSMHRIQMLHIQGEMPKDAQGKPLITNLPDPLTASIEELVEAAKKAL",
+          "length": 56,
+          "cys_count": 0,
+          "disulfide_pairs_max": 0,
+          "met_positions_1based": [
+            12,
+            17,
+            24
+          ],
+          "trp_positions_1based": [
+            5,
+            8
+          ],
+          "deamidation_NG_NS_1based": [],
+          "isomerization_DG_DS_1based": [],
+          "n_glyc_NXST_1based": []
+        },
+        {
+          "id": "IsletSHIELD_Comp2_SH2_MP08",
+          "header": "IsletSHIELD_Comp2_SH2_MP08 | SolubleMPNN polish comparator (2 Met) | 1.01-1.53 A 5/5 Protenix/Boltz-2 lock (CLIP1 0.662 wall-affinity tradeoff) | pI 6.10 (v1.3 pKa) | CC-BY-4.0",
+          "sequence": "STDLWIEWYVSMHRIQMLHIEGRLPRDAEGRPRITGLPDPLTASIEELVAAARRVL",
+          "length": 56,
+          "cys_count": 0,
+          "disulfide_pairs_max": 0,
+          "met_positions_1based": [
+            12,
+            17
+          ],
+          "trp_positions_1based": [
+            5,
+            8
+          ],
+          "deamidation_NG_NS_1based": [],
+          "isomerization_DG_DS_1based": [],
+          "n_glyc_NXST_1based": []
+        }
+      ]
+    }
+  },
+  "programs": {
+    "Islet_SHIELD_2Component_Cocktail": {
+      "program_role": "Primary Track-A zero-drug autoimmune-blockade miniprotein cocktail (2 co-formulated unvalidated Stage-0 computational hypotheses targeting HLA-DQ2.5/DQ8-trans/DQ2.2 + HIP11 and HLA-DQ8 + native 15-aa WT InsB:9-23; epidemiological HLA-DQ risk literature notes ~90% European-ancestry T1D genetic risk prevalence across DQ2/DQ8 haplotypes [lower in East Asian and African-ancestry cohorts], which is epidemiological risk context and does NOT establish direct clinical or therapeutic coverage of these unvalidated constructs).",
+      "live_odds_credit_pp": 0.0,
+      "component_1": {
+        "lead_id": "IsletSHIELD_QF09_pI2",
+        "target": "HLA-DQ2.5 / HLA-DQ8-trans / HLA-DQ2.2 + HIP11",
+        "pk_and_immunogenicity_scope_note": "6.77 kDa (6.76672 kDa) is the rounded sequence-derived unmodified average molecular mass (58 aa); unformulated small miniproteins are expected to undergo rapid renal clearance unless formulated or half-life extended, and actual in-vivo exposure, clearance, and immunogenicity remain conditional on route, formulation, and dosing schedule (construct-specific PK and repeat-dosing measurements are unmeasured).",
+        "developability": {
+          "name": "IsletSHIELD_QF09_pI2",
+          "role": "Primary Islet-SHIELD computational hypothesis (local-pKa pI 7.02)",
+          "len": 58,
+          "mw_kda": 6.77,
+          "pI": 7.02,
+          "pI_scale": "local Henderson-Hasselbalch pKa constants in build_release_v1.py (EMBOSS iep defaults give 7.55 for QF09_pI2; ~6.8-7.7 across standard scales)",
+          "net_charge_pH74": -0.16,
+          "GRAVY": -0.671,
+          "Cys": 0,
+          "max_homopolymer": 2,
+          "deamidation_NG_NS": [],
+          "isomerization_DG_DS": [],
+          "N_glyc_NXST": [],
+          "Met_positions": [
+            7,
+            36,
+            42,
+            57
+          ],
+          "Trp_positions": [],
+          "seq": "APPHSPMFRAIQRLIESGEFRLYRKTLRENPQSAKMSSTEFMQLVEAGRIEEAIEEMK"
+        },
+        "registered_gates_summary": {
+          "PASS": 4,
+          "PARTIAL": 1,
+          "FAIL": 5,
+          "total": 10
+        },
+        "verdict_verification_summary": {
+          "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS": 6,
+          "UPSTREAM_REPORTED_PROVENANCE_ONLY": 4,
+          "total": 10
+        },
+        "registered_gates": [
+          {
+            "gate": "Boltz-2 iPTM (>=0.60)",
+            "threshold": ">= 0.60",
+            "observed": "pair 0.957-0.974 (3/3, Boltz 2.2.1)",
+            "result": "PASS",
+            "verdict_verification_basis": "UPSTREAM_REPORTED_PROVENANCE_ONLY"
+          },
+          {
+            "gate": "Protenix iPTM (>=0.60)",
+            "threshold": ">= 0.60",
+            "observed": "DQ2.5 9/12 (3/4 seeds); DQ8t 9/12 (3/4); DQ2.2 6/6",
+            "result": "PARTIAL",
+            "verdict_verification_basis": "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS"
+          },
+          {
+            "gate": "Cross-Engine Dock RMSD (<=3.5 A)",
+            "threshold": "<= 3.5 A (whole binder)",
+            "observed": "full 5.88-7.90 A (min 36-pair 5.155 A); H1 1-20: 1.41-1.44 A",
+            "result": "FAIL",
+            "verdict_verification_basis": "UPSTREAM_REPORTED_PROVENANCE_ONLY"
+          },
+          {
+            "gate": "Peptide-Contact Share (>=35%)",
+            "threshold": ">= 35%",
+            "observed": "0/12 (max 31.1% DQ2.5; 22.9% DQ8t)",
+            "result": "FAIL",
+            "verdict_verification_basis": "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS"
+          },
+          {
+            "gate": "DQ-Beta Contact Share (<=90%)",
+            "threshold": "<= 90%",
+            "observed": "14.1%-30.7% across bound DQ2.5/DQ8t models",
+            "result": "PASS",
+            "verdict_verification_basis": "UPSTREAM_REPORTED_PROVENANCE_ONLY"
+          },
+          {
+            "gate": "Seed Convergence (<=2.5 A CL)",
+            "threshold": "3/4 or 4/4 within 2.5 A complete-link",
+            "observed": "DQ2.5 PASS best-3-seed 1.205 A (all-9 3.61 A); DQ8t FAIL 3.395 A (all-9 5.29 A)",
+            "result": "FAIL",
+            "verdict_verification_basis": "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS"
+          },
+          {
+            "gate": "Off-Target Ceiling (<=0.25)",
+            "threshold": "<= 0.25 across all decoys",
+            "observed": "DQ8trans_Cpep_Nterm 0.580; Self_IGKV2_EAED 0.709; cel_glutenin_L1 0.823",
+            "result": "FAIL",
+            "verdict_verification_basis": "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS"
+          },
+          {
+            "gate": "Celiac 6/6 Rejected (<=0.25)",
+            "threshold": "6/6 celiac <= 0.25",
+            "observed": "5/6 clear <=0.25 upstream-reported (full 6-peptide table not embedded); FAIL verdict locally derived from disclosed cel_glutenin_L1 max 0.823 > 0.25",
+            "result": "FAIL",
+            "verdict_verification_basis": "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS"
+          },
+          {
+            "gate": "Scrambled NULL & Folded AAA",
+            "threshold": "0/6 >= 0.60",
+            "observed": "NULL 0/6 (0.114); AAA 0/6 (0.146, 0% pep)",
+            "result": "PASS",
+            "verdict_verification_basis": "UPSTREAM_REPORTED_PROVENANCE_ONLY"
+          },
+          {
+            "gate": "Explicit 10 ns MD (HIP11, n=1)",
+            "threshold": "<= 3.5 A & >= 70% pep",
+            "observed": "2.868 A post-eq (2.496 A vs input; max 3.487 A); 85.3% pep",
+            "result": "PASS (n=1)",
+            "verdict_verification_basis": "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS"
+          }
+        ],
+        "protenix_4seed_dq25_hip11": {
+          "n_samples": 12,
+          "n_ge_060": 9,
+          "all12_mean_iptm": 0.5904,
+          "all12_min_iptm": 0.1396,
+          "all12_max_iptm": 0.7455,
+          "best_3seed_complete_link_A": 1.205,
+          "max_pep_share_pct": 31.1,
+          "n_off_peptide_pep0": 3,
+          "n_clash_lt20_bound9": 0
+        },
+        "protenix_4seed_dq8trans_hip11": {
+          "n_samples": 12,
+          "n_ge_060": 9,
+          "all12_mean_iptm": 0.5949,
+          "best_3seed_complete_link_A": 3.395,
+          "max_pep_share_pct": 22.9,
+          "n_clash_lt20_bound9": 7
+        },
+        "openmm_10ns_md": {
+          "on_target_DQ25_HIP11": {
+            "name": "MD10ns_IsletSHIELD_DQ25_HIP11_QF09pI2",
+            "status": "ok",
+            "cohort": "Round-2",
+            "n_trajectories": 1,
+            "openmm_version": "8.6.1",
+            "seed": 101,
+            "protonation_pH": 7.4,
+            "stripped_heterogens": [],
+            "duration_ns": 10.0,
+            "binder_rmsd_A": 2.868,
+            "binder_vs_input_rmsd_A": 2.496,
+            "trace_max_binder_rmsd_A": 3.487,
+            "binder_internal_rmsd_A": 1.59,
+            "target_contact_retention": 0.642,
+            "pep_retention": 0.853,
+            "ref_peptide_res_contacts": 9,
+            "ref_peptide_atom_contacts": 65,
+            "final_quarter_live_pep_atom_range": [
+              51,
+              78
+            ],
+            "final_live_pep_atom_contacts": 68,
+            "pass_md_gate": true,
+            "trace_file": "metrics/md_traces/MD10ns_IsletSHIELD_DQ25_HIP11_QF09pI2_md_result.json"
+          },
+          "matched_neg_DQ25_CLIP1": {
+            "name": "MD10ns_IsletSHIELD_DQ25_CLIP1_QF09pI2_NEG",
+            "status": "ok",
+            "cohort": "Round-2",
+            "n_trajectories": 1,
+            "openmm_version": "8.6.1",
+            "seed": 101,
+            "protonation_pH": 7.4,
+            "stripped_heterogens": [],
+            "duration_ns": 10.0,
+            "binder_rmsd_A": 3.813,
+            "binder_vs_input_rmsd_A": 4.048,
+            "trace_max_binder_rmsd_A": 5.55,
+            "binder_internal_rmsd_A": 1.445,
+            "target_contact_retention": 0.534,
+            "pep_retention": 0.008,
+            "ref_peptide_res_contacts": 5,
+            "ref_peptide_atom_contacts": 15,
+            "final_quarter_live_pep_atom_range": [
+              11,
+              27
+            ],
+            "final_live_pep_atom_contacts": 21,
+            "pass_md_gate": false,
+            "trace_file": "metrics/md_traces/MD10ns_IsletSHIELD_DQ25_CLIP1_QF09pI2_NEG_md_result.json"
+          }
+        },
+        "flagged_off_targets_gt_025": {
+          "DQ8trans_Cpep_Nterm_EAED": 0.58,
+          "Self_IGKV2_EAED": 0.709,
+          "cel_glutenin_L1": 0.823
+        },
+        "historical_comparators_archived": [
+          "IsletSHIELD_QF07",
+          "IsletSHIELD_QF09"
+        ]
+      },
+      "component_2": {
+        "lead_id": "IsletSHIELD_Comp2_T006",
+        "target": "HLA-DQ8 (DQA1*03:01 / DQB1*03:02) + native WT human InsB:9-23 (SHLVEALYLVCGERG)",
+        "pk_and_immunogenicity_scope_note": "6.49 kDa (6.49247 kDa) is the rounded sequence-derived unmodified average molecular mass (56 aa); unformulated small miniproteins are expected to undergo rapid renal clearance unless formulated or half-life extended, and actual in-vivo exposure, clearance, and immunogenicity remain conditional on route, formulation, and dosing schedule (construct-specific PK and repeat-dosing measurements are unmeasured).",
+        "developability": {
+          "name": "IsletSHIELD_Comp2_T006",
+          "role": "Primary Islet-SHIELD Component 2 computational hypothesis (HLA-DQ8 + native WT InsB:9-23; pI 7.17)",
+          "len": 56,
+          "mw_kda": 6.49,
+          "pI": 7.17,
+          "pI_scale": "analyze_shield2.py Henderson-Hasselbalch pKa constants (K=10.0, R=12.0, H=6.0, D=4.0, E=4.4, C=8.5, Y=10.0; distinct from v1.1 build_release_v1.py K=10.5/R=12.5/D=3.9/E=4.1 — IsletSHIELD_Comp2_T006 evaluates to pI 7.17 on both scales, whereas comparators differ slightly: SHIELD2_QQ 8.67 vs 8.86, SH2_MP01 5.00 vs 4.81, SH2_MP06 5.04 vs 4.83, SH2_MP08 6.10 vs 6.06)",
+          "net_charge_pH74": -0.13,
+          "GRAVY": -0.529,
+          "Cys": 0,
+          "max_homopolymer": 2,
+          "deamidation_NG_NS": [],
+          "isomerization_DG_DS": [],
+          "N_glyc_NXST": [],
+          "Met_positions": [
+            12,
+            17,
+            24,
+            37,
+            48
+          ],
+          "Trp_positions": [
+            5,
+            8,
+            36
+          ],
+          "seq": "GTDLWIEWYVSMHRIQMLHIQGEMPKDAQGKPSLDWMPDPRTASLQQMVQAAKRAL"
+        },
+        "oxidation_watch": {
+          "met_count": 5,
+          "met_positions_1based": [
+            12,
+            17,
+            24,
+            37,
+            48
+          ],
+          "trp_count": 3,
+          "trp_positions_1based": [
+            5,
+            8,
+            36
+          ]
+        },
+        "registered_gates_summary": {
+          "PASS": 4,
+          "PARTIAL": 3,
+          "FAIL": 4,
+          "total": 11
+        },
+        "verdict_verification_summary": {
+          "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS": 11,
+          "UPSTREAM_REPORTED_PROVENANCE_ONLY": 0,
+          "total": 11
+        },
+        "registered_gates": [
+          {
+            "gate": "Protenix-v1 4-Seed Native WT15 (>=0.60)",
+            "threshold": "12/12 b_pep >= 0.60 on HLA-DQ8 + native InsB:9-23 (0-clash guardrail tracked)",
+            "observed": "12/12 (0.8713-0.8865, mean 0.8792; all-atom pLDDT 90.9-91.9 / CA 93.4-94.3; WT12 0.8615; clash caveat: 9/12 clash-free, 3/12 carry 1-4 clashes <2.0 A [s202_s0=1, s202_s1=4, s404_s0=1])",
+            "result": "PASS",
+            "verdict_verification_basis": "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS"
+          },
+          {
+            "gate": "4-Seed Pose Convergence (<=2.5 A CL)",
+            "threshold": "best-3-seed complete-linkage <= 2.5 A",
+            "observed": "best-3-seed CL 0.88 A (all-4 max 1.97 A)",
+            "result": "PASS",
+            "verdict_verification_basis": "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS"
+          },
+          {
+            "gate": "6DFX T1D3 TCR Steric Overlap (>=70%)",
+            "threshold": ">=70% T1D3 interface heavy atoms within 4.0 A",
+            "observed": "82.7%-85.5% across 12/12 samples (84.4% best s303)",
+            "result": "PASS",
+            "verdict_verification_basis": "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS"
+          },
+          {
+            "gate": "DQ-Beta Wall Share (<=90%)",
+            "threshold": "<=90% DQ-beta heavy-atom contact share",
+            "observed": "25.4%-34.4% across 12/12 (32.2% best s303)",
+            "result": "PASS",
+            "verdict_verification_basis": "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS"
+          },
+          {
+            "gate": "Register-3 vs Equilibrium Register-2 Frame",
+            "threshold": "Bind native WT InsB:9-23 in Register-3 & 6DFX p8E9E",
+            "observed": "In-silico folding models 15-aa native WT InsB:9-23 (SHLVEALYLVCGERG, P01308[33..47]) 3/3 in the 1JK8-informed equilibrium Register-2 frame (EALYLVCGE; note PDB 1JK8 chain C is 14-aa LVEALYLVCGERGG = InsB:11-23+G, lacking B9-10 SH); T006 binds modeled R2 WT15 (0.8865) but is weak on 12-aa 6DFX p8E9E Register-3 mimotope (VEELYLVAGEEG, 0.2816) — risk for Register-3-restricted Type-B/T1D3 clones; R3 comparator R3_shv2_stk1 hits 0.7212 (48.8% pep) on 6DFX",
+            "result": "PARTIAL",
+            "verdict_verification_basis": "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS"
+          },
+          {
+            "gate": "Peptide-Contact Share (>=35%)",
+            "threshold": ">=35% heavy-atom contact share on peptide",
+            "observed": "21.2%-32.0% across 12/12 (21.5% best s303; max 32.0%)",
+            "result": "FAIL",
+            "verdict_verification_basis": "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS"
+          },
+          {
+            "gate": "HLA-DQ8 14-Peptide Off-Target Ceiling (<=0.25)",
+            "threshold": "14/14 DQ8 off-target peptides <= 0.25 b_pep",
+            "observed": "13/14 PASS (CLIP1 4-seed n=12 0.110-0.227; 13 others 1-seed n=3: 5/5 eluted self 0.132-0.226, 3/3 viral 0.131-0.185, InsA 0.186, C-pep 0.138, glia-a1 0.144, glia-g1b 0.146); 1 FAIL: DQ8-glia-gamma1a 0.5289",
+            "result": "FAIL",
+            "verdict_verification_basis": "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS"
+          },
+          {
+            "gate": "Negative Binder Controls (NULL & AAA8 <=0.25)",
+            "threshold": "Scrambled NULL and folded AAA8 both <= 0.25",
+            "observed": "NULL 0.2070 (PASS); AAA8 mean 0.2154 (0.143/0.226/0.278, 2/3 <=0.25, -0.67 collapse; 6-site AAA 0.3162)",
+            "result": "PARTIAL",
+            "verdict_verification_basis": "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS"
+          },
+          {
+            "gate": "Cross-Engine Pose Consensus (<=3.5 A)",
+            "threshold": "Local Boltz-2 (MIT) & OpenFold3 agree within <=3.5 A & preserve selectivity",
+            "observed": "FAIL on BOTH secondary engines for T006 parent: Boltz-2 (MIT) flips 180 deg (23.4 A, bPL 62.19, CLIP1 0.9378, DQ8-trans 0.9831); OpenFold3 0.5.1 ejects WT15 ((C,D) 0.0395-0.1486, pep COM shift 10.87-20.43 A) while scoring CLIP1 higher on the chain-pair (C,D) metric (iptm 0.8855-0.8894, (C,D) 0.4112-0.4227) and matching T006 PTX pose on off-target glia-g1a sample 3 (2.32 A pose match, (C,D) 0.3250, iptm 0.8520). Loop-polished comparators recover Boltz-2 pose (SH2_MP08 1.01-1.53 A 5/5; SHIELD2_QQ 2.52-3.72 A vs T006) with off-target/convergence tradeoffs.",
+            "result": "FAIL",
+            "verdict_verification_basis": "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS"
+          },
+          {
+            "gate": "Cocktail Compatibility (T006 + QF09_pI2 & Monomer)",
+            "threshold": "Clean monomeric folding & low homo/heterodimerization (OpenFold3 <= 0.25; Boltz-2 MIT <= 0.20; Protenix-v1 <= 0.25)",
+            "observed": "Monomer pLDDT 92.5; heterodimer vs QF09_pI2: OpenFold3 0.5.1 3/3 PASS <= 0.25 (0.2034, 0.2010, 0.1925), Boltz-2 (MIT) 2/3 <= 0.20 (0.1708, 0.1950, 0.3783), Protenix-v1 0.5025; HOMODIMER RISK: Protenix-v1 T006 homodimer reaches 0.6691 (mean 0.663, +0.261 above QF09_pI2 empty_msa homodimer 0.4081; untested on Boltz-2/OpenFold3 — SEC-MALS mandatory)",
+            "result": "PARTIAL",
+            "verdict_verification_basis": "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS"
+          },
+          {
+            "gate": "Explicit-Solvent 10 ns OpenMM 8.6.1 MD (n=1)",
+            "threshold": "WT15 RMSD <= 3.5 A & pep ret >= 70%; matched CLIP1 destabilized",
+            "observed": "WT15 FAIL (pass_md_gate: false): vs_input 2.59 A / post-eq 2.75 A, 122 live pep contacts at 10 ns, last-quarter retention 67.2% (-2.8% hairline miss). Matched CLIP1 NEG actually scores pass_md_gate: true (post-eq 2.53 A, internal 1.71 A, retention 72.6%, 131 live contacts — outperforming WT15 post-eq; start graft carried 30 clashes <2 A driving 3.42 A vs-input bounce, then kinetically trapped over 10 ns)",
+            "result": "FAIL",
+            "verdict_verification_basis": "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS"
+          }
+        ],
+        "protenix_4seed_WT15": {
+          "n_seeds": 4,
+          "n_samples": 12,
+          "n_bpep_ge_060": 12,
+          "min_b_pep": 0.8713,
+          "mean_b_pep": 0.8792,
+          "max_b_pep": 0.8865,
+          "plddt_all_atom_range": [
+            90.9,
+            91.93
+          ],
+          "plddt_ca_range": [
+            93.44,
+            94.3
+          ],
+          "n_clash_free_of_12": 9,
+          "samples_with_clashes_lt2A": [
+            {
+              "sample": "DQ8_InsB_WT15_4seed_sample_0",
+              "seed": "202",
+              "clashes_lt_2A": 1
+            },
+            {
+              "sample": "DQ8_InsB_WT15_4seed_sample_1",
+              "seed": "202",
+              "clashes_lt_2A": 4
+            },
+            {
+              "sample": "DQ8_InsB_WT15_4seed_sample_0",
+              "seed": "404",
+              "clashes_lt_2A": 1
+            }
+          ],
+          "best3_seed_cl_A": 0.88,
+          "all4_seed_max_rmsd_A": 1.97,
+          "t1d3_overlap_range_pct": [
+            82.7,
+            85.5
+          ],
+          "best_s303_t1d3_overlap_pct": 84.36,
+          "pep_share_range_pct": [
+            21.2,
+            32.0
+          ],
+          "best_s303_pep_share_pct": 21.54,
+          "dqb_share_range_pct": [
+            25.4,
+            34.4
+          ],
+          "best_s303_dqb_share_pct": 32.18,
+          "register": "REGISTER_2_1JK8",
+          "core_9mer": "EALYLVCGE",
+          "wt12_max_b_pep": 0.8615,
+          "mimotope_6dfx_p8E9E_max_b_pep": 0.2816
+        },
+        "dq8_14_peptide_off_target_sweep": {
+          "pass_count": 13,
+          "total": 14,
+          "threshold_b_pep": 0.25,
+          "sampling_note": "CLIP1 ran 4 seeds (n=12); the remaining 13 off-target peptides ran 1 seed (n=3).",
+          "failing_peptides": [
+            {
+              "peptide_id": "DQ8_glia_gamma1a",
+              "sequence": "PQQEQPQQPFPQQP",
+              "max_b_pep": 0.5289,
+              "mean_b_pep": 0.5277,
+              "best_pep_share": 0.4175
+            }
+          ],
+          "clip1_4seed_n12": {
+            "min_b_pep": 0.1104,
+            "mean_b_pep": 0.1679,
+            "max_b_pep": 0.2265
+          },
+          "peptides": [
+            {
+              "peptide_id": "DQ8_CLIP1",
+              "category": "invariant_chain",
+              "sequence": "PVSKMRMATPLLMQA",
+              "n_samples": 12,
+              "max_b_pep": 0.2265,
+              "mean_b_pep": 0.1679,
+              "pass_le_025": true
+            },
+            {
+              "peptide_id": "DQ8_self_TFRC",
+              "category": "eluted_human_self",
+              "sequence": "IPVQTISRAAAEKLFG",
+              "n_samples": 3,
+              "max_b_pep": 0.1707,
+              "mean_b_pep": 0.1561,
+              "pass_le_025": true
+            },
+            {
+              "peptide_id": "DQ8_self_HSP60",
+              "category": "eluted_human_self",
+              "sequence": "IPALDSLTPANEDQK",
+              "n_samples": 3,
+              "max_b_pep": 0.1459,
+              "mean_b_pep": 0.124,
+              "pass_le_025": true
+            },
+            {
+              "peptide_id": "DQ8_self_ACTA2",
+              "category": "eluted_human_self",
+              "sequence": "EEETTALVCDNGSG",
+              "n_samples": 3,
+              "max_b_pep": 0.1323,
+              "mean_b_pep": 0.1103,
+              "pass_le_025": true
+            },
+            {
+              "peptide_id": "DQ8_self_F8_acidic",
+              "category": "eluted_human_self",
+              "sequence": "AWAYFSDVDLEKDVH",
+              "n_samples": 3,
+              "max_b_pep": 0.14,
+              "mean_b_pep": 0.1296,
+              "pass_le_025": true
+            },
+            {
+              "peptide_id": "DQ8_self_IGKC",
+              "category": "eluted_human_self",
+              "sequence": "AAPSVFIFPPSDEQLK",
+              "n_samples": 3,
+              "max_b_pep": 0.226,
+              "mean_b_pep": 0.2089,
+              "pass_le_025": true
+            },
+            {
+              "peptide_id": "DQ8_InsA_native",
+              "category": "native_insulin_control",
+              "sequence": "GIVEQCCTSICSLYQ",
+              "n_samples": 3,
+              "max_b_pep": 0.1855,
+              "mean_b_pep": 0.1426,
+              "pass_le_025": true
+            },
+            {
+              "peptide_id": "DQ8_Cpep_native",
+              "category": "native_proinsulin_control",
+              "sequence": "EAEDLQVGQVELGGG",
+              "n_samples": 3,
+              "max_b_pep": 0.138,
+              "mean_b_pep": 0.135,
+              "pass_le_025": true
+            },
+            {
+              "peptide_id": "DQ8_glia_alpha1",
+              "category": "celiac_dq8",
+              "sequence": "SGEGSFQPSQENPQ",
+              "n_samples": 3,
+              "max_b_pep": 0.1436,
+              "mean_b_pep": 0.1371,
+              "pass_le_025": true
+            },
+            {
+              "peptide_id": "DQ8_glia_gamma1a",
+              "category": "celiac_dq8",
+              "sequence": "PQQEQPQQPFPQQP",
+              "n_samples": 3,
+              "max_b_pep": 0.5289,
+              "mean_b_pep": 0.5277,
+              "pass_le_025": false
+            },
+            {
+              "peptide_id": "DQ8_glia_gamma1b",
+              "category": "celiac_dq8",
+              "sequence": "PQQEQPQQPYPEQPQ",
+              "n_samples": 3,
+              "max_b_pep": 0.1463,
+              "mean_b_pep": 0.1203,
+              "pass_le_025": true
+            },
+            {
+              "peptide_id": "DQ8_EBV_EBNA1",
+              "category": "viral",
+              "sequence": "PQGCRLTPLSRLPFG",
+              "n_samples": 3,
+              "max_b_pep": 0.1368,
+              "mean_b_pep": 0.1269,
+              "pass_le_025": true
+            },
+            {
+              "peptide_id": "DQ8_Flu_HA306",
+              "category": "viral",
+              "sequence": "PKYVKQNTLKLAT",
+              "n_samples": 3,
+              "max_b_pep": 0.1311,
+              "mean_b_pep": 0.1275,
+              "pass_le_025": true
+            },
+            {
+              "peptide_id": "DQ8_CMV_pp65",
+              "category": "viral",
+              "sequence": "AGILARNLVPMVATV",
+              "n_samples": 3,
+              "max_b_pep": 0.185,
+              "mean_b_pep": 0.1774,
+              "pass_le_025": true
+            }
+          ]
+        },
+        "negative_and_cross_allele_controls": {
+          "NULL_scramble_max_b_pep": 0.207,
+          "AAA8_sample_b_peps": [
+            0.143,
+            0.2257,
+            0.2775
+          ],
+          "AAA8_mean_b_pep": 0.2154,
+          "AAA8_n_le_025_of_3": 2,
+          "AAA_6site_max_b_pep": 0.3162,
+          "protenix_DQ8trans_WT15_max_b_pep": 0.2169,
+          "protenix_DQ25_WT15_max_b_pep": 0.1853
+        },
+        "cross_engine_consensus_fail_audit": {
+          "boltz2_mit_v2_2_1_parent": {
+            "WT15_ptx_whole_binder_rmsd_A": 23.4,
+            "WT15_binder_plddt": 62.19,
+            "WT15_max_b_pep": 0.977,
+            "CLIP1_max_b_pep": 0.9378,
+            "DQ8trans_WT15_max_b_pep": 0.9831,
+            "DQ8trans_WT15_ptx_rmsd_A": 23.2
+          },
+          "openfold3_0_5_1_apache2": {
+            "checkpoint": "of3-ob-2025-06-30-174k.pt",
+            "checkpoint_sha256": null,
+            "T006_DQ8_WT15": {
+              "n_samples": 3,
+              "iptm_values": [
+                0.7837,
+                0.7887,
+                0.7973
+              ],
+              "iptm_range": [
+                0.7837,
+                0.7973
+              ],
+              "chain_pair_CD_values": [
+                0.0395,
+                0.067,
+                0.1486
+              ],
+              "chain_pair_CD_range": [
+                0.0395,
+                0.1486
+              ],
+              "binder_rmsd_vs_T006_ptx_s303_A": [
+                18.06,
+                17.34,
+                10.7
+              ],
+              "pep_com_shift_vs_WT15_groove_A": [
+                20.43,
+                14.95,
+                10.87
+              ],
+              "pep_com_shift_range_A": [
+                10.87,
+                20.43
+              ]
+            },
+            "T006_DQ8_CLIP1_inverted_higher": {
+              "n_samples": 3,
+              "iptm_values": [
+                0.8894,
+                0.8888,
+                0.8855
+              ],
+              "iptm_range": [
+                0.8855,
+                0.8894
+              ],
+              "chain_pair_CD_values": [
+                0.4149,
+                0.4227,
+                0.4112
+              ],
+              "chain_pair_CD_range": [
+                0.4112,
+                0.4227
+              ],
+              "binder_rmsd_vs_T006_ptx_s303_A": [
+                8.21,
+                8.01,
+                8.33
+              ],
+              "pep_com_shift_vs_WT15_groove_A": [
+                0.86,
+                0.81,
+                0.86
+              ]
+            },
+            "T006_DQ8_glia_gamma1a_inverted_s3_match": {
+              "n_samples": 3,
+              "iptm_values": [
+                0.7763,
+                0.8043,
+                0.852
+              ],
+              "iptm_range": [
+                0.7763,
+                0.852
+              ],
+              "chain_pair_CD_values": [
+                0.0959,
+                0.1172,
+                0.325
+              ],
+              "chain_pair_CD_range": [
+                0.0959,
+                0.325
+              ],
+              "binder_rmsd_vs_T006_ptx_s303_A": [
+                5.4,
+                61.77,
+                2.32
+              ],
+              "pep_com_shift_vs_WT15_groove_A": [
+                1.44,
+                1.67,
+                4.2
+              ]
+            },
+            "SHIELD2_QQ_DQ8_WT15": {
+              "n_samples": 3,
+              "iptm_values": [
+                0.7548,
+                0.821,
+                0.8471
+              ],
+              "iptm_range": [
+                0.7548,
+                0.8471
+              ],
+              "chain_pair_CD_values": [
+                0.0868,
+                0.2271,
+                0.2534
+              ],
+              "chain_pair_CD_range": [
+                0.0868,
+                0.2534
+              ],
+              "binder_rmsd_vs_T006_ptx_s303_A": [
+                24.92,
+                10.43,
+                10.61
+              ],
+              "pep_com_shift_vs_WT15_groove_A": [
+                15.31,
+                8.93,
+                11.04
+              ]
+            }
+          }
+        },
+        "cocktail_compatibility_and_homodimer_flag": {
+          "protenix_monomer_plddt": 92.48,
+          "protenix_monomer_rg_A": 10.95,
+          "heterodimer_T006_plus_QF09_pI2": {
+            "openfold3_heterodimer_threshold_iptm": 0.25,
+            "openfold3_0_5_1_iptms": [
+              0.2034,
+              0.201,
+              0.1925
+            ],
+            "openfold3_pass_3_of_3": true,
+            "boltz2_mit_heterodimer_threshold_iptm": 0.20,
+            "boltz2_mit_iptms": [
+              0.3783,
+              0.195,
+              0.1708
+            ],
+            "boltz2_mit_n_le_020_of_3": 2,
+            "protenix_max_iptm": 0.5025
+          },
+          "homodimer_T006_protenix_flag": {
+            "max_iptm": 0.6691,
+            "mean_iptm": 0.663,
+            "mean_ptm": 0.7574,
+            "mean_plddt": 84.6,
+            "qf09_pi2_empty_msa_homodimer_baseline_max": 0.4081,
+            "shield2_qq_homodimer_max": 0.4868,
+            "mandatory_bench_control": "SEC-MALS / DLS monomer and 1:1 co-formulation verification required prior to cellular blockade assays"
+          }
+        },
+        "openmm_10ns_md_n1": {
+          "on_target_WT15": {
+            "name": "MD10ns_IsletSHIELD_Comp2_DQ8_InsB_WT15_T006",
+            "status": "ok",
+            "cohort": "v1.3-Comp2",
+            "n_trajectories": 1,
+            "openmm_version": "8.6.1",
+            "seed": 101,
+            "protonation_pH": 7.4,
+            "stripped_heterogens": [],
+            "duration_ns": 10.0,
+            "n_atoms_solvated": 138930,
+            "binder_rmsd_A": 2.748,
+            "binder_vs_input_rmsd_A": 2.592,
+            "trace_max_binder_rmsd_A": 3.424,
+            "binder_internal_rmsd_A": 2.119,
+            "target_contact_retention": 0.681,
+            "pep_retention": 0.672,
+            "ref_peptide_res_contacts": 20,
+            "ref_peptide_atom_contacts": 98,
+            "final_quarter_live_pep_atom_range": [
+              76,
+              122
+            ],
+            "final_live_pep_atom_contacts": 122,
+            "final_frame_pep_retention": 0.7,
+            "final_frame_vs_input_rmsd_A": 2.43,
+            "pass_md_gate": false,
+            "trace_file": "metrics/md_traces/MD10ns_IsletSHIELD_Comp2_DQ8_InsB_WT15_T006_md_result.json"
+          },
+          "matched_neg_CLIP1": {
+            "name": "MD10ns_IsletSHIELD_Comp2_DQ8_CLIP1_T006_NEG",
+            "status": "ok",
+            "cohort": "v1.3-Comp2",
+            "n_trajectories": 1,
+            "openmm_version": "8.6.1",
+            "seed": 101,
+            "protonation_pH": 7.4,
+            "stripped_heterogens": [],
+            "duration_ns": 10.0,
+            "n_atoms_solvated": 142765,
+            "binder_rmsd_A": 2.527,
+            "binder_vs_input_rmsd_A": 3.423,
+            "trace_max_binder_rmsd_A": 3.491,
+            "binder_internal_rmsd_A": 1.708,
+            "target_contact_retention": 0.727,
+            "pep_retention": 0.726,
+            "ref_peptide_res_contacts": 14,
+            "ref_peptide_atom_contacts": 111,
+            "final_quarter_live_pep_atom_range": [
+              92,
+              148
+            ],
+            "final_live_pep_atom_contacts": 131,
+            "final_frame_pep_retention": 0.714,
+            "final_frame_vs_input_rmsd_A": 3.689,
+            "pass_md_gate": true,
+            "trace_file": "metrics/md_traces/MD10ns_IsletSHIELD_Comp2_DQ8_CLIP1_T006_NEG_md_result.json",
+            "matched_start_graft_clashes": {
+              "D_to_CLIP1_lt2A": 6,
+              "D_to_MHC_lt2A": 24,
+              "total_lt2A": 30
+            },
+            "matched_start_full_mhc_ca_rmsd_A": 0.587
+          }
+        },
+        "shipped_comparators": {
+          "SHIELD2_QQ": {
+            "fasta_id": "IsletSHIELD_Comp2_SHIELD2_QQ",
+            "sequence": "GTDLWIEWYVSMHRIQMLHIQGEMPKDAQGKPSLQQMPDPRTASLQQMVQAAKRAL",
+            "length": 56,
+            "pI_v1_3_scale": 8.67,
+            "pI_v1_1_scale": 8.86,
+            "cys_count": 0,
+            "met_positions": [
+              12,
+              17,
+              24,
+              37,
+              48
+            ],
+            "trp_positions": [
+              5,
+              8
+            ],
+            "protenix_4seed_WT15_ge_060_of_12": 3,
+            "protenix_4seed_WT15_max_b_pep": 0.7946,
+            "protenix_glia_gamma1a_max_b_pep": 0.237,
+            "protenix_homodimer_max_iptm": 0.4868,
+            "protenix_offtarget_bleeds_gt_025": {
+              "DQ8_EBV_EBNA1": 0.3955,
+              "DQ8_glia_gamma1b": 0.5187,
+              "DQ8_self_ACTA2": 0.265,
+              "DQ8_self_IGKC": 0.271
+            },
+            "boltz2_mit_WT15_rmsd_vs_T006_range_A": [
+              2.52,
+              3.72
+            ],
+            "boltz2_mit_WT15_clashes_of_5": 0,
+            "role": "D35Q+W36Q Boltz-2 MIT pose lock and glia-gamma1a clearance comparator with cationic pI and 4-seed convergence tradeoff"
+          },
+          "R3_shv2_stk1": {
+            "fasta_id": "IsletSHIELD_Comp2_R3_shv2_stk1",
+            "sequence": "SKQEIIKELQQSIAELKRELAKTAGRPEDDPEALMVQGMSAQTQHSLRIAKKYELV",
+            "length": 56,
+            "pI_v1_3_scale": 7.03,
+            "cys_count": 0,
+            "met_positions": [
+              35,
+              39
+            ],
+            "trp_positions": [],
+            "protenix_6DFX_p8E9E_max_b_pep": 0.7212,
+            "protenix_6DFX_p8E9E_pep_share": 0.4879,
+            "protenix_6DFX_p8E9E_clashes": 0,
+            "protenix_WT15_max_b_pep": 0.3795,
+            "protenix_CLIP1_max_b_pep": 0.2015,
+            "role": "Register-3 (6DFX p8E9E) specialist comparator for Type-B / T1D3-class CD4+ T-cell register benchmarking"
+          },
+          "SH2_MP01": {
+            "fasta_id": "IsletSHIELD_Comp2_SH2_MP01",
+            "sequence": "GTDLWIEWYVSMHRIQMLHIQGEMPKDAQGKPTLDALPDPRTASLEELVAAAKALL",
+            "length": 56,
+            "mask": "maskA_turn_buttress",
+            "n_muts_vs_T006": 9,
+            "pI_v1_3_scale": 5.0,
+            "pI_v1_1_scale": 4.81,
+            "cys_count": 0,
+            "met_positions": [
+              12,
+              17,
+              24
+            ],
+            "trp_positions": [
+              5,
+              8
+            ],
+            "protenix_WT15_max_b_pep": 0.8726,
+            "protenix_WT15_mean_b_pep": 0.8721,
+            "protenix_WT15_plddt_all_atom": 90.87,
+            "protenix_WT15_plddt_ca": 92.92,
+            "protenix_WT15_rmsd_vs_T006_A": 0.61,
+            "protenix_CLIP1_max_b_pep": 0.1931,
+            "protenix_glia_gamma1a_max_b_pep": 0.6955,
+            "protenix_glia_gamma1a_mean_b_pep": 0.6755,
+            "boltz2_mit_n_agree_ptx_le_3p5A": 2,
+            "boltz2_mit_n_agree_T006_le_3p5A": 2,
+            "boltz2_mit_rmsd_vs_ptx_range_A": [
+              2.27,
+              5.39
+            ],
+            "boltz2_mit_rmsd_vs_T006_range_A": [
+              2.31,
+              5.32
+            ],
+            "boltz2_mit_best_plddt": 86.39,
+            "boltz2_mit_best_clashes": 0,
+            "role": "SolubleMPNN W36A turn-buttress polish comparator preserving T006 Protenix pose and CLIP1 selectivity"
+          },
+          "SH2_MP06": {
+            "fasta_id": "IsletSHIELD_Comp2_SH2_MP06",
+            "sequence": "STDLWIEWYVSMHRIQMLHIQGEMPKDAQGKPLITNLPDPLTASIEELVEAAKKAL",
+            "length": 56,
+            "mask": "maskA_turn_buttress",
+            "n_muts_vs_T006": 13,
+            "pI_v1_3_scale": 5.04,
+            "pI_v1_1_scale": 4.83,
+            "cys_count": 0,
+            "met_positions": [
+              12,
+              17,
+              24
+            ],
+            "trp_positions": [
+              5,
+              8
+            ],
+            "protenix_WT15_max_b_pep": 0.8141,
+            "protenix_WT15_mean_b_pep": 0.8134,
+            "protenix_WT15_plddt_all_atom": 80.65,
+            "protenix_WT15_plddt_ca": 83.47,
+            "protenix_WT15_rmsd_vs_T006_A": 6.19,
+            "protenix_CLIP1_max_b_pep": 0.1358,
+            "protenix_glia_gamma1a_max_b_pep": 0.2638,
+            "protenix_glia_gamma1a_mean_b_pep": 0.1836,
+            "boltz2_mit_n_agree_ptx_le_3p5A": 0,
+            "boltz2_mit_n_agree_T006_le_3p5A": 5,
+            "boltz2_mit_rmsd_vs_ptx_range_A": [
+              5.23,
+              5.46
+            ],
+            "boltz2_mit_rmsd_vs_T006_range_A": [
+              2.03,
+              2.17
+            ],
+            "boltz2_mit_best_plddt": 92.74,
+            "boltz2_mit_best_clashes": 0,
+            "role": "SolubleMPNN turn-buttress polish comparator suppressing DQ8-glia-gamma1a (mean 0.184) with Protenix groove shift"
+          },
+          "SH2_MP08": {
+            "fasta_id": "IsletSHIELD_Comp2_SH2_MP08",
+            "sequence": "STDLWIEWYVSMHRIQMLHIEGRLPRDAEGRPRITGLPDPLTASIEELVAAARRVL",
+            "length": 56,
+            "mask": "maskB_full_scaffold",
+            "n_muts_vs_T006": 20,
+            "pI_v1_3_scale": 6.1,
+            "pI_v1_1_scale": 6.06,
+            "cys_count": 0,
+            "met_positions": [
+              12,
+              17
+            ],
+            "trp_positions": [
+              5,
+              8
+            ],
+            "protenix_WT15_max_b_pep": 0.882,
+            "protenix_WT15_mean_b_pep": 0.8814,
+            "protenix_WT15_plddt_all_atom": 89.89,
+            "protenix_WT15_plddt_ca": 92.3,
+            "protenix_WT15_rmsd_vs_T006_A": 1.36,
+            "protenix_CLIP1_max_b_pep": 0.6622,
+            "protenix_glia_gamma1a_max_b_pep": 0.7938,
+            "protenix_glia_gamma1a_mean_b_pep": 0.7935,
+            "boltz2_mit_n_agree_ptx_le_3p5A": 5,
+            "boltz2_mit_n_agree_T006_le_3p5A": 5,
+            "boltz2_mit_rmsd_vs_ptx_range_A": [
+              1.01,
+              1.53
+            ],
+            "boltz2_mit_rmsd_vs_T006_range_A": [
+              1.36,
+              1.61
+            ],
+            "boltz2_mit_best_plddt": 88.52,
+            "boltz2_mit_best_clashes": 0,
+            "role": "SolubleMPNN full-scaffold polish comparator proving 5/5 1.01-1.53 A Protenix/Boltz-2 MIT global minimum with CLIP1 wall-affinity tradeoff"
+          }
+        },
+        "register_and_peptide_identity_separation": {
+          "deposited_crystal_reference_1jk8": {
+            "pdb_id": "1JK8",
+            "chain": "C",
+            "sequence": "LVEALYLVCGERGG",
+            "length_aa": 14,
+            "role": "DEPOSITED_CRYSTAL_REFERENCE_INSB11_23_PLUS_G",
+            "alignment": "InsB:11-23 (UniProt P01308[35..47]) + trailing non-native C-terminal Gly; lacks N-terminal B9-10 (SH); equilibrium Register-2 core EALYLVCGE",
+            "scope_note": "Deposited crystal reference only; does NOT prove physical identity or register occupancy of full-length 15-aa synthetic WT InsB:9-23 on the bench."
+          },
+          "modeled_native_target_wt_insb9_23": {
+            "name": "WT InsB:9-23 (WT15)",
+            "uniprot_anchor": "P01308[33..47]",
+            "sequence": "SHLVEALYLVCGERG",
+            "length_aa": 15,
+            "role": "NATIVE_HUMAN_WT_INSB9_23_TARGET",
+            "register_transfer_assumption": "Computational folding places 15-aa WT InsB:9-23 into the 1JK8-informed Register-2 frame (EALYLVCGE); physical register occupancy requires orthogonal bench QC."
+          },
+          "engineered_register3_comparator_6dfx": {
+            "pdb_id": "6DFX",
+            "name": "6DFX p8E9E Register-3 mimotope",
+            "sequence": "VEELYLVAGEEG",
+            "length_aa": 12,
+            "role": "ENGINEERED_REGISTER3_MIMOTOPE_COMPARATOR"
+          },
+          "bench_spr_reagents": [
+            "Primary native target reagent: synthetic 15-aa WT InsB:9-23 (SHLVEALYLVCGERG) on HLA-DQ8 with orthogonal LC-MS & register-occupancy QC",
+            "Optional crystal-matched Register-2 control: synthetic 14-aa 1JK8 chain C peptide InsB:11-23+G (LVEALYLVCGERGG)",
+            "Engineered Register-3 comparator: synthetic 12-aa 6DFX p8E9E mimotope (VEELYLVAGEEG)"
+          ]
+        }
+      }
+    },
+    "Islet_SORT": {
+      "lead_id": "IsletSORT_CD49a_t003_s10",
+      "target": "Human CD49a / ITGA1 isolated alpha1-I domain (UniProt P56199[161..360] + 3x Man3GlcNAc2 + Mg2+)",
+      "live_odds_credit_pp": 0.0,
+      "developability": {
+        "name": "IsletSORT_CD49a_t003_s10",
+        "role": "Primary Islet-SORT isolated I-domain hypothesis (0 NG, 2-seed 3x Man3GlcNAc2)",
+        "len": 72,
+        "mw_kda": 8.56,
+        "pI": 8.51,
+        "pI_scale": "local Henderson-Hasselbalch pKa constants in build_release_v1.py (EMBOSS iep defaults give 7.55 for QF09_pI2; ~6.8-7.7 across standard scales)",
+        "net_charge_pH74": 0.79,
+        "GRAVY": -0.899,
+        "Cys": 0,
+        "max_homopolymer": 2,
+        "deamidation_NG_NS": [],
+        "isomerization_DG_DS": [],
+        "N_glyc_NXST": [],
+        "Met_positions": [
+          58
+        ],
+        "Trp_positions": [
+          52,
+          56
+        ],
+        "seq": "DKEVEEAAKIIEDALKNKADPKVVAEKVPSKVLKPAYLKLYEKYKDDREKRWELSWLMVEVYRLRGDKPFEP"
+      },
+      "archived_sibling_id": "IsletSORT_CD49a_t003_s3",
+      "archived_sibling_developability": {
+        "name": "IsletSORT_CD49a_t003_s3",
+        "role": "4-seed Islet-SORT sibling (NG65 motif; 7/12 exact >=0.60 in 3xTri)",
+        "len": 72,
+        "mw_kda": 8.64,
+        "pI": 8.5,
+        "pI_scale": "local Henderson-Hasselbalch pKa constants in build_release_v1.py (EMBOSS iep defaults give 7.55 for QF09_pI2; ~6.8-7.7 across standard scales)",
+        "net_charge_pH74": 0.79,
+        "GRAVY": -0.89,
+        "Cys": 0,
+        "max_homopolymer": 2,
+        "deamidation_NG_NS": [
+          65
+        ],
+        "isomerization_DG_DS": [],
+        "N_glyc_NXST": [],
+        "Met_positions": [
+          1,
+          58
+        ],
+        "Trp_positions": [
+          52,
+          56
+        ],
+        "seq": "MEEVEKAAKIIEEALKNDADPKIVAEKVPSRVLKPAYLKLYEKYKDDREKRWKLSWLMVEYYRLNGDKPFEP"
+      },
+      "tier1_protenix_audit": {
+        "wt_itga1_3xMan3_Mg_n6": {
+          "n_samples": 6,
+          "n_ge_060": 6,
+          "mean_iptm": 0.7388,
+          "min_iptm": 0.652,
+          "max_iptm": 0.79,
+          "seed202_centroid_shifts_A": [
+            5.18,
+            5.63,
+            16.91
+          ],
+          "convergence_le_2p5A_demonstrated": false
+        },
+        "n317q_2xMan3_Mg_n6": {
+          "mean_iptm": 0.5892,
+          "n_ge_060": 3
+        },
+        "itga2_full200_1xMan3_Mg_n6": {
+          "mean_iptm": 0.5265,
+          "n_ge_060": 0
+        },
+        "scrambled_null_n6": {
+          "mean_iptm": 0.5328,
+          "n_ge_060": 0
+        },
+        "collagen_2m32_overlap_nonselective_pct": {
+          "t003_s10_range": [
+            35.04,
+            46.61
+          ],
+          "null_range": [
+            34.92,
+            55.74
+          ]
+        }
+      },
+      "itga2_paralog_inversion_status": "EXPLICITLY_OPEN_PENDING_5_TO_10_SIBLING_WETLAB_SCREEN",
+      "wetlab_prerequisites": "Screen 5-10 sibling candidates head-to-head on glycosylated WT ITGA1 (+/- PNGase-F) vs ITGA2 paralog and verify live SC-islet beta-cell sorting before assigning any portfolio credit."
+    },
+    "Islet_GUARD": {
+      "lead_id": "IsletGUARD_THBD_M406L",
+      "blueprint_gate_alignment": "Blueprint Gate 3 (thrombo-inflammation / peri-graft coagulation and bleeding risk in Route 1 CaO2 hydrogel context; does NOT establish Gate 4 intrinsic cytoprotection)",
+      "target": "Human alpha-thrombin Exosite-I local geometry benchmark (UniProt P07204[363..480] M406L; mature M388L)",
+      "live_odds_credit_pp": 0.0,
+      "developability": {
+        "name": "IsletGUARD_THBD_M406L",
+        "role": "Retrospective local Exosite-I geometry benchmark (P07204[363..480] M406L)",
+        "len": 118,
+        "mw_kda": 12.78,
+        "pI": 3.81,
+        "pI_scale": "local Henderson-Hasselbalch pKa constants in build_release_v1.py (EMBOSS iep defaults give 7.55 for QF09_pI2; ~6.8-7.7 across standard scales)",
+        "net_charge_pH74": -17.06,
+        "GRAVY": -0.178,
+        "Cys": 18,
+        "max_homopolymer": 2,
+        "deamidation_NG_NS": [
+          85
+        ],
+        "isomerization_DG_DS": [
+          73,
+          107
+        ],
+        "N_glyc_NXST": [
+          20,
+          47
+        ],
+        "Met_positions": [],
+        "Trp_positions": [],
+        "seq": "VEPVDPCFRANCEYQCQPLNQTSYLCVCAEGFAPIPHEPHRCQLFCNQTACPADCDPNTQASCECPEGYILDDGFICTDIDECENGGFCSGVCHNLPGTFECICGPDSALARHIGTDC"
+      },
+      "structural_expression_constraints": {
+        "cys_count": 18,
+        "disulfide_bonds": 9,
+        "n_glyc_sites_1based": [
+          20,
+          47
+        ],
+        "n_glyc_uniprot_p07204_positions": [
+          382,
+          409
+        ],
+        "reference_expectation_scope": "UniProt P07204 reference expectations (structural evidence for 9 native EGF4-6 disulfide pairs and predicted N-glycosylation at canonical positions 382 and 409, corresponding to fragment positions 20 and 47). Product-level disulfide mapping and glycan site occupancy are UNMEASURED in the expressed M406L variant; mammalian/insect expression is a Stage-0 project QC requirement.",
+        "expression_host_requirement": "MAMMALIAN_OR_INSECT_EUKARYOTIC_EXPRESSION_REQUIRED_NOT_E_COLI"
+      },
+      "route_restriction": {
+        "allowed_arms": [
+          "A",
+          "X"
+        ],
+        "disallowed_arms": [
+          "B",
+          "Y",
+          "D"
+        ],
+        "allowed_route_ids": [
+          "ROUTE_1_CAO2_HYDROGEL"
+        ],
+        "disallowed_route_ids": [
+          "ROUTE_2_ANGIOGENIC_POUCH",
+          "ROUTE_3P_PASSIVE_MACRO",
+          "ROUTE_3B_ACTIVE_IEOG"
+        ],
+        "allowed_construct_id": "IsletGUARD_THBD_M406L",
+        "rule": "STAGE0_REGISTRATION_AND_STANDALONE_GATE_POLICY_ROUTE_1_CAO2_HYDROGEL_ARMS_A_AND_X_ONLY",
+        "enforcement_scope_disclosure": "Enforced directly at the callable boundary of verify_iip0044_foundry_v1_3_biologics.py::validate_islet_guard_eligibility across all call modes (0.00 pp live modular credit): no-contract call (side_contract=None) uses the frozen in-code canonical policy ({'A', 'X'} on ROUTE_1_CAO2_HYDROGEL for IsletGUARD_THBD_M406L); supplied file Path authenticates BOTH raw file SHA-256 and canonical JSON SHA-256 plus frozen policy parity; supplied dict object authenticates canonical JSON SHA-256 plus frozen policy parity (rejecting tampered/widened side contracts fail-closed with ValueError; not yet wired into live clinical release or Layer-1 stack ranking)."
+      },
+      "tier1_matched_msa_4seed_bimodal_audit": {
+        "verdict_verification_basis": "UPSTREAM_REPORTED_PROVENANCE_ONLY",
+        "WT_native_1dx5_egf5_lt3A_samples_of_12": 6,
+        "WT_native_seeds_of_4": 2,
+        "M406L_native_1dx5_egf5_lt3A_samples_of_12": 3,
+        "M406L_native_seeds_of_4": 1,
+        "M406I_native_1dx5_egf5_lt3A_samples_of_12": 0,
+        "M406I_native_seeds_of_4": 0
+      },
+      "openmm_10ns_md_n1": {
+        "verdict_verification_basis": "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS",
+        "md_binder_rmsd_fail_gt_A": 3.0,
+        "name": "MD10ns_IsletGUARD_THBD_M406L",
+        "status": "ok",
+        "cohort": "Round-1",
+        "n_trajectories": 1,
+        "openmm_version": "unlogged (Round-1)",
+        "seed": "unlogged (Round-1)",
+        "protonation_pH": 7.4,
+        "stripped_heterogens": [
+          "NAG"
+        ],
+        "duration_ns": 10.0,
+        "binder_rmsd_A": 5.487,
+        "binder_vs_input_rmsd_A": null,
+        "trace_max_binder_rmsd_A": 6.649,
+        "binder_internal_rmsd_A": 3.677,
+        "target_contact_retention": 0.682,
+        "pep_retention": null,
+        "ref_peptide_res_contacts": 0,
+        "ref_peptide_atom_contacts": 0,
+        "final_quarter_live_pep_atom_range": [
+          0,
+          0
+        ],
+        "final_live_pep_atom_contacts": 0,
+        "pass_md_gate": false,
+        "trace_file": "metrics/md_traces/MD10ns_IsletGUARD_THBD_M406L_md_result.json"
+      },
+      "wetlab_prerequisites": "Confirm disulfide/glycan folding in mammalian/insect expression, activated protein C cofactor retention under H2O2 stress, and surgical-site bleeding-risk assay clearance before assigning any portfolio credit on Route 1 CaO2 arms A and X."
+    }
+  },
+  "spdx_license_inventory": {
+    "openislet_deposited_files_spdx": [
+      "CC-BY-4.0"
+    ],
+    "upstream_tier1_bundle_file_spdx_counts": {
+      "CC-BY-4.0": 68,
+      "MIT": 1,
+      "BSD-3-Clause": 2
+    },
+    "upstream_tier1_runtime_engine_and_data_spdx": [
+      "Apache-2.0 (Protenix-v1, OpenFold3 0.5.1 / OpenBind-0)",
+      "MIT (local Boltz-2 v2.2.1, BindCraft, SolubleMPNN, OpenMM)",
+      "LGPL (OpenMM components)",
+      "CC-BY-4.0 (UniProtKB target sequences, AlphaFold2 weights in BindCraft)",
+      "CC0-1.0 (wwPDB / RCSB structural templates)",
+      "Beerware (ColabDesign)"
+    ],
+    "excluded_tier2_carveout_count": 5,
+    "excluded_tier2_note": "5 inherited v1.2 hosted verification files carved out under upstream LICENSE.txt Section 3; 0/5 deposited in OpenIslet and 0 numeric outputs included."
+  },
+  "structural_and_sequence_references": {
+    "pdb_references": [
+      {
+        "pdb_id": "1JK8",
+        "license": "CC0-1.0",
+        "primary_citation_pmid": "PMID:11376336",
+        "role": "Deposited HLA-DQ8 + 14-aa InsB:11-23+G (chain C LVEALYLVCGERGG) Register-2 crystal reference"
+      },
+      {
+        "pdb_id": "6DFX",
+        "license": "CC0-1.0",
+        "primary_citation_pmid": "PMID:30952805",
+        "role": "Human diabetogenic TCR T1D3 in complex with HLA-DQ8 + 12-aa engineered Register-3 p8E9E mimotope (VEELYLVAGEEG)"
+      },
+      {
+        "pdb_id": "1S9V",
+        "license": "CC0-1.0",
+        "primary_citation_pmid": "PMID:15020763",
+        "role": "HLA-DQ2.5 complexed with deamidated gliadin peptide structural template"
+      },
+      {
+        "pdb_id": "1PT6",
+        "license": "CC0-1.0",
+        "primary_citation_pmid": "PMID:14660600",
+        "role": "Human integrin alpha1 (CD49a/ITGA1) I-domain crystal template"
+      },
+      {
+        "pdb_id": "1DX5",
+        "license": "CC0-1.0",
+        "primary_citation_pmid": "PMID:10761923",
+        "role": "Human thrombin-thrombomodulin EGF4-6 Exosite-I reference complex"
+      },
+      {
+        "pdb_id": "2M32",
+        "license": "CC0-1.0",
+        "primary_citation_pmid": "PMID:24187131",
+        "role": "Alpha-1 integrin I-domain in complex with GLOGEN triple-helical collagen peptide (NMR overlap reference)"
+      }
+    ],
+    "uniprot_references": [
+      {
+        "accession": "P01308",
+        "gene": "INS",
+        "license": "CC-BY-4.0",
+        "slice_1based_closed": [
+          33,
+          47
+        ],
+        "role": "Native human WT InsB:9-23 target sequence (15-aa SHLVEALYLVCGERG)"
+      },
+      {
+        "accession": "P56199",
+        "gene": "ITGA1",
+        "license": "CC-BY-4.0",
+        "slice_1based_closed": [
+          161,
+          360
+        ],
+        "role": "Human CD49a / ITGA1 isolated alpha1-I domain target sequence (200 aa)"
+      },
+      {
+        "accession": "P07204",
+        "gene": "THBD",
+        "license": "CC-BY-4.0",
+        "slice_1based_closed": [
+          363,
+          480
+        ],
+        "role": "Human thrombomodulin EGF4-6 WT anchor (118 aa; M406L single substitution at slice pos 44; 18 Cys / 9 reference disulfides; reference N-glyc sequons at 382 and 409)"
+      }
+    ]
+  },
+  "typed_citation_roles": {
+    "PMID:18252895": "EPIDEMIOLOGICAL_HLA_RISK_CONTEXT",
+    "PMID:21912932": "EPIDEMIOLOGICAL_HLA_RISK_CONTEXT",
+    "PMID:22315720": "EPIDEMIOLOGICAL_HLA_RISK_CONTEXT",
+    "PMID:31556206": "CROSS_PRODUCT_MHCII_PEPTIDOMICS_ASSAY_ANALOGY"
+  },
+  "verification_scope_boundary": {
+    "locally_verified_in_openislet_snapshot": [
+      "Both deposited CC-BY-4.0 FASTAs on disk (12 sequences, exact byte sizes, exact SHA-256 digests, motif/developability recomputation, and UniProt P07204[363..480] M406L diff)",
+      "Local JSON, side contract, companion protocol, DEC-123 canonical JSON, test suite, and aligned IIP-0042 file digests, plus 0-byte frozen LIMS & Playbook §4.1.20 invariance",
+      "Internal consistency of the embedded 71-file Tier-1 + 5-file excluded Tier-2 manifest (typed positive byte sizes, valid SPDX labels, and deterministic 76-line SHA256SUMS.txt reconstruction matching b6347424...)",
+      "Derived gate verdict recomputation directly from structured numerical rows + pinned thresholds for every locally computable gate (Comp1 6/10 locally recomputed [celiac FAIL locally derived from disclosed cel_glutenin_L1=0.823 > 0.25 while 5/6 full-panel pass count is upstream-reported] + 4/10 explicitly tagged UPSTREAM_REPORTED_PROVENANCE_ONLY; Comp2 11/11 locally recomputed including OpenFold3 <= 0.25 vs Boltz-2 <= 0.20 heterodimer thresholds; GUARD 10 ns MD 5.487 A > 3.0 A locally recomputed while 0.94-1.02 A 1DX5 EGF5 geometry and 0 Ca2+ setup are upstream-reported details outside the MD replay), unique 14-peptide off-target panel accounting (exact decimal <= 0.25 comparisons), derived OpenFold3 min/max range consistency, authoritative typed reference and rule bindings (18 active PMIDs, 4 typed role-enum PMID bindings, 6 PDB-to-primary-PMID bindings, 3 UniProt-to-gene/slice bindings, 3-way 1JK8/WT15/6DFX peptide-role records, and min_expression_batches=3), bounded deterministic prose regression checks across all 4 authored surfaces (DEC-123, side contract, Tier-1 summary JSON, and protocol) for documented citation-role, bidirectional 1JK8 conflation, and <3 batch contradiction families (complementing, rather than replacing, human/blind text review), typed full-evidence fail-first Gate 30-SHIELD-SPR decision logic (two-pass order-independent canonical key uniqueness across all evidence lists, row-level SPR validity/registration gating excluding conflicted/invalid/unregistered rows from bio FAIL, exact tabulated Student-t df=1..30 parity, mandatory Comp1+Comp2 off-targets, construct-bound batch provenance rejecting empty construct_ids with >=3 Comp1 & >=3 Comp2 passing batches, mandatory non-empty shared comparator expression-batch intersection across BOTH WT15 and 6DFX on every required comparator before granting complete-comparator credit or Track-B candidacy, per-mixture quantitative SEC-MALS >=95.0% / DLS PDI <=0.15 co-formulation qualification [qualified_coformulation_mixtures binding each unique mixture_id to its exact (comp1_expression_batch_id, comp2_expression_batch_id) pair] requiring every donor cocktail_mixture_id and component lot pair to match a passing physical mixture [rejecting crossed lot combinations fail-closed], optional physical 14-aa 1JK8 reagent [omitted or JSON null both PASS, while any non-null peptide_reagent_lot_id is validated strictly whenever present], mandatory typed T1D donor eligibility [t1d_diagnosis_confirmed=True, donor_clinical_cohort='T1D', non-empty unpadded t1d_prequalification_ref, rejecting contradictory non-T1D donor tokens] & qualifying HLA allowlist, GY-018 exact DEFF==1.0 [zero tolerance preserved as exact Decimal from JSON] denominator verification gating invalid/ineligible donors out of confidence bounds, fixed-roster fixed-N single-look Bonferroni FWER <= 0.05 cytotoxicity FAIL rule under H0_all: max_{i=1..N_roster} p_i <= 5.0% at fixed alpha_donor = 0.05 / N_roster where N_roster = len(roster_donor_ids) NEVER shrinks under exclusions and roster_sha256 cryptographically commits donor membership, fixed per-donor sample size N [predeclared_per_donor_unit_count_n or exact per-donor map predeclared_per_donor_unit_counts], and single-look fixed horizon [planned_analysis_looks == 1, single_look_fixed_horizon_plan_locked == True] conditional on external outcome-blind pre-readout custody of the full analysis plan [cohort Student-t lower bound non-authorizing diagnostic only], raw JSON decimal |d|>10^300 & Python binary64 float>1e300/int>10**300 pre-adjudication rejection, two-sided cytotoxicity CI validation), callable-boundary Islet-GUARD policy enforcement (frozen in-code on None, raw+canonical SHA on Path, canonical SHA on dict), raw-byte --check receipt verification rejecting LF-to-CRLF conversion, and Gate 30-TOS-QUARANTINE scan (including decoded JSON strings and strict pre-masking carve-out schema validation)"
+    ],
+    "declared_external_upstream_foundry_v1_3_provenance_not_reexecuted_in_public_snapshot": "The 69 non-deposited Tier-1 upstream bundle files (raw .cif/.pdb structures, MD trajectory JSONs, and upstream LICENSE.txt/THIRD_PARTY_NOTICES.txt), their raw file bytes, declared byte counts, declared per-file licensing, model execution parameters, metric derivation from upstream structures, and upstream absence of hosted inputs reside in the external Foundry v1.3 release (openislet.org/therapeutics/v1.3/) outside the public OpenIslet snapshot and are declared provenance metadata rather than independently re-executed or hashed from raw upstream files during public snapshot replay."
+  }
+}

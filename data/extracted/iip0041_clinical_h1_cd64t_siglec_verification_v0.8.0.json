@@ -1,0 +1,1179 @@
+{
+  "mode": "INSTALLED_READ_ONLY_SELF_CHECK",
+  "receipt_determinism_policy": "PORTABLE_HOST_INDEPENDENT_EXCLUDES_RUNTIME_PYTHON_VERSION_AND_PRIVATE_CACHE_STATE",
+  "private_cache_attestation_included": false,
+  "experiment_id": "EXP-028",
+  "candidate_id": "CAND-031",
+  "target_iip": "IIP-0041",
+  "remediation_stage": "R13",
+  "receipt_revision": "R17",
+  "receipt_content_stage": "R17_CMC_RAW_RESCUE_OUTCOME_AND_FRACTION_CLOSURE",
+  "verified_date": "2026-11-28",
+  "portable_receipt_scope_note": "Portable read-only self-check performs an embedded-reference comparison against the curated 942-bp Gravina 2023 coding sequence (76300c42..., encoding UniProt P12314[1-313], published directly in Gravina et al. 2023 public Methods [PMC10188358]; independent live retrieval of that external article text lies outside the public snapshot) and verifies staged Mode-B FASTA pins, runtime-pinned side contract, executable Gate 28-A/CMC and Gate 28-B unit suites (Gate 28-C0/C1 remain prespecified research criteria outside the installed runtime evaluator), domain-guard and G2b self-tests, and locked live portfolio parity without private cache or network access; Ring-1/CEG integrity, raw RCSB mmCIF parsing, live external PMC10188358 Methods text retrieval, and full Swiss-Prot scans execute in dedicated repository and full-mode verifiers.",
+  "side_contract_sha256": "bfcbe96492b6a063335ca20f1fb43eb4227c81932ba81690046419cc20a26050",
+  "pinned_side_contract_sha256": "bfcbe96492b6a063335ca20f1fb43eb4227c81932ba81690046419cc20a26050",
+  "side_contract_pin_verified": true,
+  "live_h1_held": 0.88,
+  "live_headline_delta_pp": 0.0,
+  "blueprint_h1_estimand_separated": true,
+  "release_only_cmc_yield_metric": "P_release_CMC",
+  "p_infuse_given_released_unit": "infused_primary_course_equivalents_per_released_lot",
+  "separate_cmc_readiness_metric": "H1_CMC_ATTEMPTED_LOT_READINESS = P_release_CMC * P_infuse_given_released * H1_Blueprint",
+  "cmc_projected_and_measured_readiness_separated": true,
+  "cmc_empirical_product_readiness_labeled_diagnostic_only": true,
+  "cmc_typed_course_identity_and_set_alias_enforced": true,
+  "gate_28a_single_compatible_cohort_only": true,
+  "gate_28a_bank_lot_clustering_enforced": true,
+  "gate_28a_strict_lot_to_mcb_manifest_and_cohort_attestations_enforced": true,
+  "gate_28a_independent_trusted_clinical_store_and_full_digest_enforced": true,
+  "gate_28a_zero_unverified_ancestry_fallback_and_wcb_provenance_enforced": true,
+  "gate_28a_absent_store_nullifies_hierarchy_and_cluster_outputs": true,
+  "gate_28a_bidirectional_rescue_cmc_reconciliation_enforced": true,
+  "gate_28a_exact_bidirectional_rescue_identity_and_cardinality_enforced": true,
+  "gate_28a_pass0_unconditional_clinical_ancestry_reconciliation_enforced": true,
+  "gate_28a_infused_cmc_explicit_wcb_attestation_required": true,
+  "gate_28a_wcb_alias_conflict_and_unique_parentage_enforced": true,
+  "gate_28a_alternate_manifest_aliases_canonicalized_and_validated": true,
+  "gate_28a_raw_cmc_ancestry_reconciled_across_all_dispositions": true,
+  "gate_28a_typed_raw_cmc_ancestry_error_propagation_enforced": true,
+  "gate_28a_strict_duplicate_key_json_intake_nullifies_ancestry_outputs": true,
+  "gate_28a_icc_variance_component_sum_le_1_enforced": true,
+  "gate_28a_deterministic_nonresponse_reconciled_against_cmc": true,
+  "gate_28a_duplicate_clinical_rescue_order_independent_and_explicit_lot_id_required": true,
+  "gate_28a_three_scenario_icc_sensitivity_report_enforced": true,
+  "gate_28a_early_rejection_explicit_false_flags_enforced": true,
+  "gate_28a_decision_control_flags_bound_in_canonical_digest": true,
+  "gate_28a_recipient_wcb_alias_canonicalized_before_hashing": true,
+  "gate_28a_contradictory_duplicate_rescue_nullifies_ancestry": true,
+  "gate_28a_explicit_rescue_fields_strictly_narrowed": true,
+  "gate_28a_rescue_linkage_and_recipient_binding_prevalidated": true,
+  "gate_28a_primary_lot_cmc_disposition_prevalidated": true,
+  "gate_28a_duplicate_recipient_primary_lot_cmc_disposition_audited": true,
+  "gate_28a_raw_cmc_rescue_primary_outcome_reconciled": true,
+  "gate_28a_clopper_pearson_95_ci_scope": "NOMINAL_IID_UNADJUSTED_RECIPIENT_COUNTS_ONLY_NOT_CLUSTER_ADJUSTED",
+  "gate_28a_cluster_adjusted_beta_probability_scope": "Prespecified decision-model quantities conditional on assumed lot/bank variance-component ICCs (rho_lot, rho_bank) and cohort exchangeability rather than independent empirical calibration; attaching the 3-scenario icc_sensitivity_report documents sensitivity across prespecified ICC grids rather than independent calibration of those variance components.",
+  "structural_mmcif_label_asym_id_enforced": true,
+  "gate_28b_head_to_head_paired_panel_and_candidate_reconciliation_enforced": true,
+  "gate_28b_three_state_incumbent_adjudication_enforced": true,
+  "gate_28b_context_independent_rational_mfi_boundary_enforced": true,
+  "gate_28b_direct_fraction_mfi_supported": true,
+  "gate_28b_mfi_exact_fraction_precision_scope": "Exact fractions.Fraction cross-product comparisons operate on already-decoded Python inputs: for strict JSON-ingested payloads decoded via IEEE-754 binary64 (float64) in load_strict_json_text / load_strict_json_bytes, exactness starts at JSON-decoded float64 precision (not raw decimal text beyond 53-bit binary64 significand precision), whereas direct Python Fraction, Decimal, or int inputs retain exact rational/decimal/integer precision.",
+  "gate_28b_clean_display_decimal_context_trap_immune": true,
+  "gate_28b_mfi_display_formatting_overflow_immune": true,
+  "published_13_of_13_primary_verified": false,
+  "per_study_adjudication_ledger_count": 4,
+  "uniform_prior_minimum_threshold_verification": {
+    "zero_failure_minimum_k_of_n": "21/21",
+    "zero_failure_minimum_classification": "nominal_integer_lower_bound_unclustered_iid",
+    "continuous_all_success_uniform_n_eff_transition": 20.854345,
+    "threshold_modeling_note": "21/21 is the nominal integer lower bound under unclustered DEFF=1.0 i.i.d. assumptions; under the continuous fractional likelihood approximation Beta(1 + n_eff, 1), the exact all-success Uniform transition occurs at n_eff ~= 20.854345, and near the threshold exchangeability and ICC assumptions dominate over display rounding. All cluster-adjusted Beta-Binomial probabilities on fractional (k_eff, n_eff) are prespecified decision-model quantities conditional on assumed lot/bank variance-component ICCs (rho_lot, rho_bank) and cohort exchangeability rather than independently calibrated empirical probabilities.",
+    "prob_ge_90pct_at_20_of_20": 89.0581,
+    "prob_ge_90pct_at_21_of_21": 90.1523,
+    "one_failure_minimum_k_of_n": "36/37",
+    "prob_ge_90pct_at_35_of_36": 89.6369,
+    "prob_ge_90pct_at_36_of_37": 90.4705
+  },
+  "gate_28a_and_cmc_unit_tests": {
+    "total_cases": 70,
+    "all_passed": true,
+    "cases": [
+      {
+        "case": "b1_cmc_worked_example_0p80_0p50_0p88_equals_0p352",
+        "passed": true,
+        "projected": 0.352,
+        "measured": 0.4
+      },
+      {
+        "case": "b1_cmc_split_lot_recipient_weighted_accounting",
+        "passed": true,
+        "projected": 0.66,
+        "measured": 0.75
+      },
+      {
+        "case": "b1_cmc_multilot_course_matching_conditioning_and_outcome_weights",
+        "passed": true,
+        "infused_equiv": 1.0,
+        "measured": 0.5,
+        "projected": 0.44
+      },
+      {
+        "case": "b1_cmc_rescue_repeat_lot_forces_primary_nonresponder",
+        "passed": true,
+        "measured": 0.0
+      },
+      {
+        "case": "b1_cmc_reject_incomplete_pooled_course_missing_constituent",
+        "passed": true,
+        "rejected_with_value_error": true
+      },
+      {
+        "case": "b1_cmc_reject_pooled_course_conflicting_primary_lot_id",
+        "passed": true,
+        "rejected_with_value_error": true
+      },
+      {
+        "case": "b1_cmc_reject_split_lot_without_explicit_recipient_outcomes",
+        "passed": true,
+        "rejected_with_value_error": true
+      },
+      {
+        "case": "b1_cmc_split_lot_plus_rescue_100pct_order_invariant",
+        "passed": true,
+        "measured": 0.25
+      },
+      {
+        "case": "b1_cmc_reject_orphan_rescue_only_row",
+        "passed": true,
+        "rejected_with_value_error": true
+      },
+      {
+        "case": "b1_r06_cmc_reject_single_and_pooled_id_collision_fwd",
+        "passed": true,
+        "rejected_with_value_error": true
+      },
+      {
+        "case": "b1_r06_cmc_reject_single_and_pooled_id_collision_rev",
+        "passed": true,
+        "rejected_with_value_error": true
+      },
+      {
+        "case": "b1_r06_cmc_accept_reordered_equivalent_course_lot_ids_aliases",
+        "passed": true
+      },
+      {
+        "case": "b1_r06_cmc_reject_duplicate_inside_course_lot_ids_alias",
+        "passed": true,
+        "rejected_with_value_error": true
+      },
+      {
+        "case": "b2_gate28a_skewed_20_plus_1_single_bank_21of21_fails",
+        "passed": true,
+        "n_eff": 9.11157
+      },
+      {
+        "case": "b2_gate28a_single_bank_3_lots_21of21_fails",
+        "passed": true,
+        "n_eff": 12.352941
+      },
+      {
+        "case": "b2_gate28a_single_bank_6_lots_30of30_holds",
+        "passed": true,
+        "n_eff": 16.853933
+      },
+      {
+        "case": "b2_gate28a_replicated_45of45_15lots_5mcbs_promotes_with_trusted_store",
+        "passed": true,
+        "n_eff": 35.714286
+      },
+      {
+        "case": "b2_r06_gate28a_directory_store_promotes_identically",
+        "passed": true
+      },
+      {
+        "case": "b2_r06_gate28a_reject_inline_only_without_trusted_clinical_store",
+        "passed": true
+      },
+      {
+        "case": "b2_r06_gate28a_reject_post_attestation_mutation_of_declarations_and_icc",
+        "passed": true
+      },
+      {
+        "case": "b2_r06_gate28a_reject_tampered_or_unreconciled_cmc_ledger_bytes",
+        "passed": true
+      },
+      {
+        "case": "b2_gate28a_reject_conflicting_mcb_within_same_lot_before_deff",
+        "passed": true
+      },
+      {
+        "case": "b2_gate28a_reject_conflicting_wcb_within_same_lot_before_deff",
+        "passed": true
+      },
+      {
+        "case": "b3_r06_gate28a_missing_or_mismatched_mcb_manifest_returns_null_cluster_outputs",
+        "passed": true
+      },
+      {
+        "case": "b3_r06_gate28a_wcb_provenance_enforced_and_missing_returns_null_outputs",
+        "passed": true
+      },
+      {
+        "case": "b2_gate28a_reject_bare_booleans_and_wrong_cohort_or_digest_attestation",
+        "passed": true
+      },
+      {
+        "case": "b2_gate28a_prohibited_glucocorticoid_counts_as_zero_and_fails",
+        "passed": true,
+        "k": 29
+      },
+      {
+        "case": "b2_gate28a_rescue_missing_death_all_adjudicate_zero",
+        "passed": true,
+        "k": 27
+      },
+      {
+        "case": "b2_gate28a_incompatible_site_fails_closed",
+        "passed": true
+      },
+      {
+        "case": "b2_b5_gate28a_max_single_lot_share_context_independent_prec2_vs_prec28",
+        "passed": true
+      },
+      {
+        "case": "b4_r06_gate28a_and_cmc_immune_to_all_caller_decimal_traps",
+        "passed": true
+      },
+      {
+        "case": "m2_r07_cmc_empirical_product_diagnostic_vs_authoritative_measured_weighted",
+        "passed": true,
+        "measured_weighted": 0.5,
+        "diagnostic_empirical_product": 0.366667
+      },
+      {
+        "case": "b1_r07_gate28a_absent_store_60_recipient_nullifies_hierarchy_and_cluster_outputs",
+        "passed": true
+      },
+      {
+        "case": "b2_r07_gate28a_59of60_with_rescue_matching_16lot_cmc_92p1875pct_promotes",
+        "passed": true,
+        "measured_weighted_pct": 92.1875
+      },
+      {
+        "case": "b2_r07_gate28a_59of60_with_rescue_omitted_in_15lot_cmc_98p3333pct_fails_closed",
+        "passed": true,
+        "omitted_measured_weighted_pct": 98.3333
+      },
+      {
+        "case": "b3_r07_gate28a_reject_contradictory_wcb_manifest_aliases_before_merge",
+        "passed": true
+      },
+      {
+        "case": "b3_r07_gate28a_reject_single_literal_wcb_assigned_to_three_mcbs",
+        "passed": true
+      },
+      {
+        "case": "b1a_r08_gate28a_reject_wcb_parent_conflict_in_cohort_lot_to_bank_manifest_and_change_digest",
+        "passed": true
+      },
+      {
+        "case": "b1b_r08_gate28a_reject_wcb_parent_conflict_in_store_lot_to_bank_manifest",
+        "passed": true
+      },
+      {
+        "case": "b1c_r08_gate28a_reject_widening_and_unrecognized_bank_manifest_aliases",
+        "passed": true
+      },
+      {
+        "case": "b2a_r08_gate28a_rescue_lot_verified_ancestry_required_and_mcb_conflict_rejected",
+        "passed": true
+      },
+      {
+        "case": "b2b_r08_gate28a_noninfused_released_and_failed_cmc_rows_mcb_conflict_rejected",
+        "passed": true
+      },
+      {
+        "case": "b2c_r08_gate28a_noninfused_cmc_row_wcb_parentage_conflict_rejected",
+        "passed": true
+      },
+      {
+        "case": "m2_r08_cmc_p_infuse_given_released_course_equivalent_unit_surfaced",
+        "passed": true
+      },
+      {
+        "case": "b1a_r09_gate28a_raw_cmc_wcb_reuse_infused_and_failed_lot_invalidates_hierarchy",
+        "passed": true
+      },
+      {
+        "case": "b1b_r09_gate28a_raw_cmc_mcb_and_wcb_alias_conflict_on_noninfused_row_invalidates_hierarchy",
+        "passed": true
+      },
+      {
+        "case": "b1c_r09_gate28a_compound_mask_duplicate_json_key_and_recipient_lot_mismatch_invalidate_hierarchy",
+        "passed": true
+      },
+      {
+        "case": "b1d_r09_gate28a_ordinary_clinical_hold_preserves_valid_hierarchy_and_cluster_outputs",
+        "passed": true
+      },
+      {
+        "case": "m3_r09_gate28a_icc_variance_component_sum_le_1_enforced_and_sensitivity_verified",
+        "passed": true
+      },
+      {
+        "case": "b1_r10_gate28a_exact_bidirectional_rescue_identity_and_cardinality_0_1_2_enforced",
+        "passed": true
+      },
+      {
+        "case": "b2a_r10_gate28a_pass0_cross_mcb_swap_masked_by_missing_followup_invalidates_ancestry",
+        "passed": true
+      },
+      {
+        "case": "b2b_r10_gate28a_pass0_conflicting_duplicate_clinical_recipient_invalidates_ancestry",
+        "passed": true
+      },
+      {
+        "case": "b2c_r10_gate28a_pass0_error_path_audit_catches_swap_masked_by_followup_and_cmc_shape",
+        "passed": true
+      },
+      {
+        "case": "m1_r10_gate28a_infused_cmc_row_missing_manifest_declared_wcb_fails_closed",
+        "passed": true
+      },
+      {
+        "case": "m2_r10_reichman_cryptococcal_death_clinical_context_preserved",
+        "passed": true
+      },
+      {
+        "case": "b1_r11_gate28a_deterministic_nonresponse_omitted_fields_reconciled_against_cmc",
+        "passed": true
+      },
+      {
+        "case": "b2_r11_gate28a_duplicate_clinical_rescue_order_independent_and_explicit_lot_id_required",
+        "passed": true
+      },
+      {
+        "case": "b3_r11_gate28a_three_scenario_icc_sensitivity_report_and_four_state_rule",
+        "passed": true
+      },
+      {
+        "case": "m1_r11_mmcif_label_asym_id_glycan_inventory_and_distance_audit",
+        "passed": true
+      },
+      {
+        "case": "m2_r11_gate28a_early_rejection_explicit_false_flags_and_no_sensitivity_report",
+        "passed": true
+      },
+      {
+        "case": "m3_r11_gate28a_semantic_canonicalization_wcb_aliases_and_mutation_rejection",
+        "passed": true
+      },
+      {
+        "case": "b1_r12_gate28a_control_flags_bound_in_canonical_digest_and_tamper_rejected",
+        "passed": true
+      },
+      {
+        "case": "b2_r12_gate28a_recipient_wcb_alias_semantic_canonicalization_and_conflict_preservation",
+        "passed": true
+      },
+      {
+        "case": "b3_r12_gate28a_contradictory_duplicate_rescue_ancestry_nullification_both_orders",
+        "passed": true
+      },
+      {
+        "case": "m1_r12_gate28a_narrowed_explicit_rescue_fields_reject_undocumented_aliases",
+        "passed": true
+      },
+      {
+        "case": "b1a_r13_gate28a_single_row_rescue_substitution_and_omission_full_nullification",
+        "passed": true
+      },
+      {
+        "case": "b1b_r13_gate28a_compound_rescue_substitution_plus_invalid_split_lot_no_masking",
+        "passed": true
+      },
+      {
+        "case": "m1_r13_gate28a_null_undocumented_rescue_alias_rejected_by_presence",
+        "passed": true
+      },
+      {
+        "case": "b1_r17_gate28a_raw_cmc_rescue_primary_outcome_reconciliation_all_4_orders",
+        "passed": true
+      },
+      {
+        "case": "b1_r18_gate28a_contradictory_primary_recipient_bindings_full_nullification_all_4_orders",
+        "passed": true
+      }
+    ]
+  },
+  "gravina_2023_sequence_comparison": {
+    "source_pmcid": "PMC10188358",
+    "comparison_method": "programmatic_base_by_base_and_translation_diff",
+    "gravina_reference_origin": "embedded_curated_PMC10188358_942bp_cds",
+    "portable_verification_scope": "PORTABLE_EMBEDDED_PMC10188358_REFERENCE_NO_PRIVATE_CACHE_DEPENDENCY",
+    "local_private_xml_cache_checked": false,
+    "local_pmc_xml_substring_verified": null,
+    "compared_bp": 942,
+    "compared_aa_excl_stop": 313,
+    "staged_cds_sha256": "0390bb1d298aa7dc4eea19909377bf6e3200091f05f28918e94d6dc148beea86",
+    "gravina_published_cds_sha256": "76300c42d602eaf14e24d66df1b84e992590f02309127e4a3a0e2dbecc5ad7df",
+    "staged_terminal_ile_codon": "ATT",
+    "gravina_published_terminal_ile_codon": "ATA",
+    "staged_stop_codon": "TAG",
+    "gravina_published_stop_codon": "TAG",
+    "synonymous_nucleotide_differences_vs_gravina": 235,
+    "synonymous_codon_differences_vs_gravina": 200,
+    "amino_acid_differences_vs_gravina": 0,
+    "exact_protein_match": true,
+    "exact_nucleotide_match": false,
+    "note": "Embedded-reference comparison against the curated 942-bp Gravina 2023 coding sequence (76300c42..., encoding UniProt P12314[1-313], published directly in Gravina et al. 2023 public Methods [PMC10188358]; independent live retrieval of that external article text lies outside the public snapshot): exact 313-aa protein match (0 aa diffs), with 235 synonymous nucleotide differences (200 synonymous codon changes; terminal Ile313 ATT vs ATA) — NOT a 942-bp nucleotide identity match."
+  },
+  "modeb_fasta_check": {
+    "required": true,
+    "present": true,
+    "verified": true,
+    "filename": "islet1_abx_cd64t_il1rn_modeb_v0.8.0.fasta",
+    "record_count": 6,
+    "sha256": "77280c9a1bf8050b02e7aea0dba69ff40f4f71892e0bca23bc8b77c47601725e",
+    "matches_live_iip0035_l1a_l1b": true,
+    "matches_side_contract_donor_pins": true
+  },
+  "locus2_arbitration_unit_tests": {
+    "total_cases": 61,
+    "all_passed": true,
+    "cases": [
+      {
+        "case": "full_qualification_pass_promotes_winner",
+        "status": "PASS_FULL_GY025_AND_GATE28B_PROMOTE",
+        "full_promotion_authorized": true,
+        "lead_promotion_authorized": true,
+        "arbitration_closed": true,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "full_qualification_dir_store_promotes_winner",
+        "status": "PASS_FULL_GY025_AND_GATE28B_PROMOTE",
+        "full_promotion_authorized": true,
+        "lead_promotion_authorized": true,
+        "arbitration_closed": true,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "full_qualification_retain_incumbent_l2v3",
+        "status": "PASS_FULL_GY025_AND_GATE28B_RETAIN_L2V3",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": true,
+        "incumbent_retained": true,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "self_attested_inline_records_without_trusted_store_capped",
+        "status": "COMPONENT_PASS_CIITA_ARBITRATION_ONLY_PENDING_FULL_GY025",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [
+          "trusted_qualification_store",
+          "trusted_gate0v_record",
+          "trusted_rule_s11_record",
+          "trusted_gy025_tier6b_record",
+          "trusted_paired_comparator_record"
+        ],
+        "passed": true
+      },
+      {
+        "case": "bare_caller_l2v3_boolean_without_trusted_paired_comparator_capped",
+        "status": "COMPONENT_PASS_CIITA_ARBITRATION_ONLY_PENDING_FULL_GY025",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [
+          "trusted_paired_comparator_record"
+        ],
+        "passed": true
+      },
+      {
+        "case": "caller_l2v3_flag_contradicting_trusted_quantitative_comparator_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "untrusted_issuer_authority_in_store_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "mutated_alternate_side_contract_non_authorizing_diagnostic",
+        "status": "NON_AUTHORIZING_UNPINNED_POLICY_DIAGNOSTIC",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": false,
+        "pending_full_qualification_fields": [
+          "pinned_side_contract_sha256_verification"
+        ],
+        "passed": true
+      },
+      {
+        "case": "whitespace_padded_construct_id_rejected",
+        "status": "FAIL_HARD_STOP",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "whitespace_padded_lot_id_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "missing_raw_t0_mfi_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "contradictory_day90_mfi_retention_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "partial_component_only_pending_full_gy025",
+        "status": "COMPONENT_PASS_CIITA_ARBITRATION_ONLY_PENDING_FULL_GY025",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [
+          "exact_stack_efferocytosis_abs_pct_and_pct_of_wt",
+          "iec_morphogenesis_t50_h_and_iec_viability_pct",
+          "gate0g_pericyte_pct",
+          "trusted_gate0v_record",
+          "trusted_rule_s11_record",
+          "trusted_gy025_tier6b_record",
+          "trusted_paired_comparator_record"
+        ],
+        "passed": true
+      },
+      {
+        "case": "summary_flags_only_without_trusted_store_refs_capped_at_component",
+        "status": "COMPONENT_PASS_CIITA_ARBITRATION_ONLY_PENDING_FULL_GY025",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [
+          "trusted_gate0v_record",
+          "trusted_rule_s11_record",
+          "trusted_gy025_tier6b_record",
+          "trusted_paired_comparator_record"
+        ],
+        "passed": true
+      },
+      {
+        "case": "mismatched_lot_upstream_gate0v_record_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "tampered_upstream_record_sha256_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "missing_lectin_c4b2a_interval_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "classical_c4b2a_inconclusive_hold_band",
+        "status": "HOLD_UNDERPOWERED_EXPAND_N",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "lectin_c4b2a_inconclusive_hold_band",
+        "status": "HOLD_UNDERPOWERED_EXPAND_N",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "track2_b_prime_sct_blocked",
+        "status": "FAIL_HARD_STOP",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "non_core_track_autologous_d1b_blocked",
+        "status": "FAIL_HARD_STOP",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "cd46wt_archived_hold_blocked",
+        "status": "HOLD_BLOCKED",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [
+          "iip0043_cd46_tropic_addendum_and_contract_amendment"
+        ],
+        "passed": true
+      },
+      {
+        "case": "tertiary_cfh_cd55_hold_blocked",
+        "status": "HOLD_BLOCKED",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [
+          "iip0043_cd55_full_length_addendum_and_pigk_qualification"
+        ],
+        "passed": true
+      },
+      {
+        "case": "single_cargo_control_cd64t_only_non_promotable",
+        "status": "CONTROL_ATTRIBUTION_ONLY_NON_PROMOTABLE",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "short_alias_control_ctrl_cd64t_only_non_promotable",
+        "status": "CONTROL_ATTRIBUTION_ONLY_NON_PROMOTABLE",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "absent_construct_id_blocked",
+        "status": "FAIL_HARD_STOP",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "mismatched_incumbent_comparator_for_chassis_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "monoallelic_1copy_fail_blocks_promotion",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "pending_fcr_gamma_blocks_promotion",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "failed_gate0v_blocks_promotion",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "negative_intact_adcc_u95_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "adcc_u95_over_100_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "negative_iec_morphogenesis_t50_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "omitted_clone_count_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "omitted_donor_family_count_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "fractional_clone_count_96p9_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "non_bool_string_l2v3_broken_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "missing_il1rn_molar_excess_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "missing_il1rn_basal_leak_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "missing_dynamic_gsis_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "missing_ap1903_ablation_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "bool_count_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "empty_evidence_summary_in_trusted_store_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "trusted_quantitative_paired_comparator_authorizes_without_caller_boolean",
+        "status": "PASS_FULL_GY025_AND_GATE28B_PROMOTE",
+        "full_promotion_authorized": true,
+        "lead_promotion_authorized": true,
+        "arbitration_closed": true,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "b3_missing_paired_assay_run_id_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "b3_mismatched_paired_assay_run_id_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "b3_mismatched_t1d_sera_panel_ids_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "b3_mismatched_nk_donor_panel_ids_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "b3_mismatched_differentiation_batch_ids_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "b3_mismatched_candidate_copy1_adcc_vs_paired_record_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "b3_mismatched_candidate_classical_c4b2a_vs_paired_record_rejected",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "b4_incumbent_straddling_classical_c4b2a_9_to_11_hold_unresolved",
+        "status": "HOLD_INCUMBENT_COMPARATOR_UNRESOLVED",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [
+          "incumbent_comparator_conclusive_resolution"
+        ],
+        "passed": true
+      },
+      {
+        "case": "b4_incumbent_straddling_adcc_4_to_6_hold_unresolved",
+        "status": "HOLD_INCUMBENT_COMPARATOR_UNRESOLVED",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [
+          "incumbent_comparator_conclusive_resolution"
+        ],
+        "passed": true
+      },
+      {
+        "case": "b4_incumbent_conclusively_broken_classical_l95_gt_10_promotes",
+        "status": "PASS_FULL_GY025_AND_GATE28B_PROMOTE",
+        "full_promotion_authorized": true,
+        "lead_promotion_authorized": true,
+        "arbitration_closed": true,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "b5_day90_mfi_74p999_of_100_rejected_identically_under_prec4_and_prec28",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "b5_day90_mfi_exact_75_of_100_passes_identically_under_prec4_and_prec28",
+        "status": "PASS_FULL_GY025_AND_GATE28B_PROMOTE",
+        "full_promotion_authorized": true,
+        "lead_promotion_authorized": true,
+        "arbitration_closed": true,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "b4_r06_day90_mfi_80_of_99_nonterminating_passes_under_all_decimal_traps",
+        "status": "PASS_FULL_GY025_AND_GATE28B_PROMOTE",
+        "full_promotion_authorized": true,
+        "lead_promotion_authorized": true,
+        "arbitration_closed": true,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "b4_r06_day90_mfi_74_of_99_nonterminating_fails_under_all_decimal_traps",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "m1_r08_day90_mfi_extreme_finite_ratio_returns_structured_fail_without_overflow_error",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "m1_r08_day90_mfi_assay_domain_cap_1000pct_boundary_enforced",
+        "status": "FAIL_OR_PENDING",
+        "full_promotion_authorized": false,
+        "lead_promotion_authorized": false,
+        "arbitration_closed": false,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      },
+      {
+        "case": "m1_r17_day90_mfi_direct_fraction_75_of_100_promotes_identically_to_decimal",
+        "status": "PASS_FULL_GY025_AND_GATE28B_PROMOTE",
+        "full_promotion_authorized": true,
+        "lead_promotion_authorized": true,
+        "arbitration_closed": true,
+        "incumbent_retained": false,
+        "policy_pin_verified": true,
+        "pending_full_qualification_fields": [],
+        "passed": true
+      }
+    ]
+  },
+  "domain_and_ceiling_guard_unit_tests": {
+    "total_negative_tests": 7,
+    "all_rejected_fail_closed": true,
+    "cases": [
+      {
+        "case": "reversed_nested_h2_ceiling_0p88_gt_0p87",
+        "rejected_with_ValueError": true,
+        "error": "TEST_reversed_nested_h2_ceiling_0p88_gt_0p87: reversed nested H2 ceilings rejected (c2_abx=0.88 > c2_y=0.87)"
+      },
+      {
+        "case": "micro_epsilon_reversed_h2_ceiling_0p8700000000005_gt_0p87_at_caps",
+        "rejected_with_ValueError": true,
+        "error": "TEST_micro_epsilon_reversed_h2_ceiling_0p8700000000005_gt_0p87_at_caps: reversed nested H2 ceilings rejected (c2_abx=0.8700000000005 > c2_y=0.87)"
+      },
+      {
+        "case": "reversed_nested_h3_ceiling_0p90_gt_0p89",
+        "rejected_with_ValueError": true,
+        "error": "TEST_reversed_nested_h3_ceiling_0p90_gt_0p89: reversed nested H3 ceilings rejected (c3_abx=0.9 > c3_y=0.89)"
+      },
+      {
+        "case": "micro_epsilon_reversed_h3_ceiling_0p8900000000005_gt_0p89",
+        "rejected_with_ValueError": true,
+        "error": "TEST_micro_epsilon_reversed_h3_ceiling_0p8900000000005_gt_0p89: reversed nested H3 ceilings rejected (c3_abx=0.8900000000005 > c3_y=0.89)"
+      },
+      {
+        "case": "marginal_exceeds_ceiling_h2",
+        "rejected_with_ValueError": true,
+        "error": "TEST_marginal_exceeds_ceiling_h2: H2 marginal exceeds assigned ceiling"
+      },
+      {
+        "case": "out_of_range_phi_gt_1",
+        "rejected_with_ValueError": true,
+        "error": "TEST_out_of_range_phi_gt_1: scalar phi_c=1.05 outside [0, 1]"
+      },
+      {
+        "case": "non_finite_nan_c1",
+        "rejected_with_ValueError": true,
+        "error": "TEST_non_finite_nan_c1: non-finite scalar c1=nan"
+      }
+    ]
+  },
+  "core_3arm_h1_only_delta_S0_to_S2a_pp": 1.154,
+  "core_3arm_h1_only_delta_S0_to_S2a_exact_pp": 1.154049955346,
+  "five_arm_unrounded_parity_max_abs_err": 0.0,
+  "g2b_tamper_resistance_self_test": {
+    "valid_token_accepted": true,
+    "tampered_digest_rejected": true,
+    "optimize_safe_no_assert": true
+  },
+  "overall_status": "INSTALLED_SELF_CHECK_PASSED",
+  "portable_payload_sha256": "85cf38f814160645aed43c59e0bfd7f19d7761ba2012d231ba45f9a83675f189"
+}

@@ -136,6 +136,47 @@ CURATED_LANDMARK_PMIDS = {
     "37043559",  # Hu/Schrepfer 2023 Sci Transl Med (IIP-0039/DEC-118: curated Abstract_Only Tier_2A primary human HIP pseudoislets removing spurious background hypoxia finding, fixing HIP acronym collision, indexing Test 2B autoimmune evasion, and re-filing anti-CD47 antibody clearance as Test 5 safety-switch context rather than Test 3 impairment)
     "36593395",  # Gravina/Schrepfer 2023 Nat Biotechnol (IIP-0039/DEC-118 corpus-wide HIP acronym collision cleanup: hypoimmune HIP iECs relabeled from CHGA_WE14_Hybrid_Insulin_Peptide_HIP)
     "39758817",  # Hu/Schrepfer 2025 Cell Stem Cell (IIP-0039/DEC-118 corpus-wide HIP acronym collision cleanup: hypoimmune HIP mouse relabeled from CHGA_WE14_Hybrid_Insulin_Peptide_HIP)
+    # Wave-5 IIP-0041 (CAND-031 / EXP-028): +8 primary empirical studies
+    "2139669",   # Arend 1990 J Clin Invest (IIP-0041)
+    "10480601",  # Arnush 1999 / M3217 (IIP-0041)
+    "18023480",  # Garcia-Diaz 2008 (IIP-0041)
+    "28092375",  # Dror 2017 Nat Immunol (IIP-0041)
+    "28494868",  # Garcia-Diaz 2017 Cell Rep (IIP-0041)
+    "34130115",  # Gu 2021 J Autoimmun (IIP-0041)
+    "37643018",  # Bhalerao 2023 JCI Insight (IIP-0041)
+    "42875686",  # Rana 2026 Adv Sci (IIP-0041)
+    # Wave-5 IIP-0042 (CAND-033 / EXP-030): +11 primary empirical studies
+    "20086230",  # Vendrame 2010 Diabetes / M0300 (IIP-0042)
+    "30012675",  # Haller 2018 Diabetes (IIP-0042)
+    "30569273",  # Diggins 2019 (IIP-0042)
+    "30967424",  # Haller 2019 Diabetes Care (IIP-0042)
+    "31180194",  # Herold 2019 NEJM (IIP-0042)
+    "33632742",  # Diggins 2021 (IIP-0042)
+    "33658358",  # Sims 2021 Sci Transl Med (IIP-0042)
+    "37861217",  # Ramos 2023 NEJM PROTECT (IIP-0042)
+    "39137044",  # Jacobsen 2024 (IIP-0042)
+    "41026533",  # Sassi 2025 (IIP-0042)
+    "41196293",  # Sims 2026 (IIP-0042)
+    # Wave-5 IIP-0043 (CAND-034 / EXP-031): +19 primary empirical studies
+    "11024144",  # Chehadeh 2000 J Virol (IIP-0043)
+    "17494992",  # Dotta 2007 PNAS (IIP-0043)
+    "19264985",  # Nejentsev 2009 Science (IIP-0043)
+    "26061776",  # Marroqui 2015 Diabetes (IIP-0043)
+    "26258815",  # Papas 2015 PLoS One / M0458 (IIP-0043)
+    "28553952",  # Gorman 2017 Nature (IIP-0043)
+    "29514070",  # Almaca 2018 Cell Metab (IIP-0043)
+    "30578352",  # M1054 (IIP-0043)
+    "35013114",  # Yuan 2022 / M0630 (IIP-0043)
+    "35228745",  # M0941 (IIP-0043)
+    "35883656",  # Stabenow 2022 Cells (IIP-0043)
+    "36094518",  # M2123 (IIP-0043)
+    "36982731",  # Perez-Serna 2023 / M0612 (IIP-0043)
+    "37531253",  # Dos Santos 2023 (IIP-0043)
+    "37854597",  # M0085 (IIP-0043)
+    "38956087",  # M0184 (IIP-0043)
+    "39715591",  # Wave-5 Gate 0V empirical study (IIP-0043)
+    "39915484",  # Wave-5 Gate 0V empirical study (IIP-0043)
+    "41403780",  # M0066 (IIP-0043)
 }
 
 # Perturbation verbs/nouns required within a window of a gene symbol to classify it as a true perturbation
@@ -3949,7 +3990,7 @@ def validate_study_semantics(doc: dict[str, Any], dossier: dict[str, Any] | None
             if not _flab_chk.startswith("[REDACTED_"):
                 _q_toks = _tok_text(q)
                 _y_str = str(eff.get("outcome_variable_Y") or "")
-                _y_unredacted = "" if _y_str.startswith("[REDACTED_") else _y_str
+                _y_unredacted = "" if (_y_str.startswith("[REDACTED_") or (_y_str.startswith("[Endpoint: ") and " | polarity=" in _y_str)) else _y_str
                 _ev_y_toks = _q_toks | _tok_text(_y_unredacted)
                 _y_figs, _y_tabs = _fig_table_refs(_y_unredacted)
                 _f_figs, _f_tabs = _figs_by_arm.get(f_id, (set(), set()))

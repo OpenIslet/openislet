@@ -1,0 +1,725 @@
+{
+  "schema_version": "iip0044_foundry_v1_3_biologics_verification_receipt_v0.8.2",
+  "contribution_id": "IIP-0044",
+  "decision_id": "DEC-123",
+  "candidate_id": "CAND-035",
+  "investigation_id": "EXP-032",
+  "generated_date": "2026-11-28",
+  "verification_mode": "INSTALLED_OPENISLET_CHECK",
+  "overall_status": "INSTALLED_CHECK_PASSED",
+  "live_odds_credit_pp": 0.0,
+  "zero_wetlab_contract_import": true,
+  "zero_assert_runtime": true,
+  "portable_receipt_no_interpreter_version_coupling": true,
+  "local_vs_upstream_verification_scope": {
+    "locally_verified_in_public_snapshot": [
+      "Deposited CC-BY-4.0 FASTAs on disk (12 sequences, exact byte sizes, exact SHA-256, motif/developability recomputation, sequence-derived IUPAC elemental average molecular weights [IsletSHIELD_QF09_pI2 6.76672 / 6.77 kDa; IsletSHIELD_Comp2_T006 6.49247 / 6.49 kDa] reconciled directly against side contract, UniProt P07204[363..480] M406L diff)",
+      "Pinned IIP-0044 side-contract enforcement across all three validate_islet_guard_eligibility call modes (None -> frozen in-code policy; Path -> raw file SHA-256 + canonical JSON SHA-256 + policy parity; dict -> canonical JSON SHA-256 + policy parity), plus local JSON, companion protocol, DEC-123 canonical JSON, test suite, aligned IIP-0042 file digests, and 0-byte frozen LIMS & Playbook §4.1.20 invariance",
+      "Internal consistency of embedded 71+5 manifest (strict positive integer byte sizes, valid SPDX labels, and deterministic 76-line SHA256SUMS.txt reconstruction b6347424...)",
+      "Locally recomputed verdicts from structured deposited measurements for 6/10 Comp1 gates (Protenix iPTM, peptide share, DQ2.5/DQ8-trans seed convergence, off-target ceiling, celiac threshold FAIL derived from disclosed cel_glutenin_L1=0.823 > 0.25 [5/6 full-panel pass count upstream-reported], 10 ns MD), 11/11 Comp2 gates (including 14 unique off-target peptides, OpenFold3 min/max shifts, model-specific heterodimer thresholds OpenFold3 <= 0.25 & Boltz-2 MIT <= 0.20, and 10 ns MD), and GUARD 10 ns MD RMSD verdict (5.487 A > 3.0 A; 0.94-1.02 A 1DX5 geometry and 0 Ca2+ setup upstream-reported), explicitly distinguishing the 4/10 Comp1 gates and GUARD bimodal audit tagged UPSTREAM_REPORTED_PROVENANCE_ONLY",
+      "Authoritative typed JSON bindings (18 active PMIDs, 4 typed role-enum PMID bindings [PMID:18252895, PMID:21912932, PMID:22315720, PMID:31556206], 6 wwPDB-to-primary-PMID bindings, 3 UniProtKB-to-gene/slice bindings, typed 3-way 1JK8/WT15/6DFX peptide-record bindings, and min_expression_batches=3) complemented by bounded deterministic prose regression checks across all 4 authored surfaces (DEC-123, IIP-0044 side contract, Tier-1 summary JSON, and FOUNDRY-V1-3 protocol) and aligned IIP-0042 surfaces for documented citation-role, bidirectional 1JK8 conflation, and <3 batch contradiction families (complementing, not replacing, human/blind text review); typed fail-first Gate 30-SHIELD-SPR adjudicator (104 self-tests synchronized identically across 77/77 shared AST symbols with verify_iip0042 on pre-adjudication WT15/HIP11/6DFX register-QC enforcing pairwise-distinct peptide reagent lot IDs across ALL mandatory peptide reagents [HIP11, WT15, 6DFX, plus optional 1JK8 whenever supplied] before dependent biological or batch credit and excluding register_qc_records from Comp1/Comp2 SPR assay batch counts [counting Comp1 SPR batches strictly from validated Comp1 on/off-target SPR rows], strict validation of optional non-null 1JK8 peptide_reagent_lot_id whenever supplied [keeping 1JK8 omitted or JSON null optional], hip11_peptide_reagent_lot_id & Comp1/Comp2 parent-batch coverage, cross-allele WT15 off-target reagent-lot reconciliation, mandatory per-comparator WT15 + 6DFX register-control screens requiring a non-empty shared comparator expression-batch intersection evaluated across BOTH WT15 and 6DFX with construct-bound batches and unique evidence IDs before granting complete-comparator credit or Track-B candidacy [optional physical 14-aa 1JK8 omitted or JSON null], and pre-adjudication physicochemical SEC-MALS/DLS material qualification [component-level SEC-MALS/DLS lot qualification for single-component Comp1/Comp2 SPR rows plus per-mixture physical co-formulation qualification via qualified_coformulation_mixtures binding each unique mixture_id to its exact (comp1_expression_batch_id, comp2_expression_batch_id) pair, per-mixture monomer_pct >= 95.0% / dls_pdi <= 0.15 / no_aggregates_or_precipitation=True, and laboratory-attested 1:1 molar ratio metadata — donor material is matched to physical lot pair while 1:1 molar ratio remains a laboratory attestation when optional ratio fields are omitted] requiring single-component SPR rows to use qualified component expression lots AND every rostered donor cocktail row's exact cocktail_mixture_id and component lot pair to match a passing physical mixture before fail-first arbitration [excluding crossed, unlisted, omitted, disjoint, or off-spec rows from biological FAIL, batch-linkage credit, and Track-B candidacy while preserving donor dependency topology, fixed N_roster, and independent qualified SPR FAIL], mandatory closed-schema cryptographically SHA-256-pinned outcome-blind preregistered_donor_family_roster committing donor membership, fixed per-donor cytotoxicity sample size N [predeclared_per_donor_unit_count_n or exact per-donor map predeclared_per_donor_unit_counts], and single-look fixed horizon [planned_analysis_looks == 1, single_look_fixed_horizon_plan_locked == True] inside roster_sha256 and reconciled 100% on ALL raw submitted + excluded donor IDs AND fixed-N unit counts across ALL raw submitted rostered donor rows BEFORE duplicate-donor exclusion [unified fail-first precedence with explicit failure_domain='INDEPENDENT_NON_DONOR_SPR' preserving independent valid qualified-material non-donor SPR FAIL while out-of-spec/missing physicochemical SEC-MALS/DLS measurements hold as unqualified material inputs with failure_domain=None and invalid, multi-look, or sample-size-mismatched rosters block overall PASS and donor-based FAIL; confirmatory cytotoxicity PASS and Track-B candidate eligibility requiring 100% measured rostered donors with 0 pre-assay exclusions; exact Boole FWER <= 0.05 scoped strictly to the fixed-roster, fixed-N, single-look donor cytotoxicity family conditional on external outcome-blind custody of the full analysis plan before readouts], machine-checked trackb_shield_trigger_state distinguishing complete zero-hold full-roster SHIELD-1-only Comp2 failure vs overall SHIELD failure while excluding all non-FAIL/held/incomplete/pre-assay-excluded/partial-FAIL states, retained donor batch/run Union-Find dependency topology independent of unrelated per-donor CI/summary errors, cluster-conservative distribution-free exact Clopper-Pearson responder-proportion suppression inference across donor/expression-batch/assay-run/joint connected-component clusters [narrowed strictly to sampling_design_class=='SIMPLE_RANDOM_OR_CONSECUTIVE_INDEPENDENT_T1D_COHORT' paired 1:1 with class-specific between_donor_independence_justification tokens, rejecting contradictory class-vs-justification declarations as invalid HOLD in both directions and routing matching STRATIFIED_INDEPENDENT_T1D_HLA_DQ_COHORT to non-authorizing HOLD with STRATIFIED_COHORT_REQUIRES_TARGET_WEIGHTED_SUPPRESSION_ESTIMATOR while preserving independent SPR FAIL and fixed-roster Bonferroni cytotoxicity FAIL; >= 9 disjoint batch/run clusters for confirmatory PASS, mandatory closed-schema donor_sampling_and_independence_design + per-donor assay_run_id, suppression assay acceptance range [-1000.0, 100.0]%, anti-enhancement min >= 0.0%, L95_CP(k_lt_40) > 60.0% FAIL, descriptive-only responder U95 without marginal upper-coverage guarantee, signed non-inverted overflow-immune Student-t non-authorizing diagnostic], mandatory closed-schema 1:1 canonical allowlisted gy018_independence_justification rejecting free-text prose and extra keys, two-pass order-independent canonical key uniqueness across all evidence lists, WT15 peptide_sequence + peptide_reagent_lot_id linkage across both on-target and cross-allele off-target rows, row-level SPR validity/registration gating excluding invalid/unregistered/conflicted rows from bio FAIL, Comp1+Comp2 off-targets, construct-bound expression_batch_ids provenance rejecting empty construct_ids and requiring >=3 distinct Comp1 & >=3 distinct Comp2 linked batches, quantitative SEC-MALS >= 95.0% / PDI <= 0.15, optional physical 14-aa 1JK8 omitted or JSON null, mandatory typed T1D donor eligibility [t1d_diagnosis_confirmed=True, donor_clinical_cohort='T1D', non-empty unpadded t1d_prequalification_ref, rejecting contradictory non-T1D donor tokens], qualifying donor HLA allowlist, exact GY-018 design_effect_deff == 1.0 [zero tolerance preserved as exact Decimal through load_strict_json_text] with invalid/ineligible donors gated out of confidence bounds, fixed-roster Bonferroni FWER <= 0.05 cytotoxicity FAIL rule under H0_all: max_i p_i <= 5.0% at alpha_donor = 0.05 / N_roster [cohort Student-t lower bound non-authorizing diagnostic only], two-sided CI validation, and exact raw JSON decimal |d| > 10^300 / Python binary64 >1e300 ValueError), independent full-clause IIP-0042 JSON/Markdown alignment checker (23 self-tests), raw-byte --check receipt verification rejecting LF-to-CRLF mutation, and targeted 10-surface Foundry/aligned-IIP-0042 Gate 30-TOS-QUARANTINE hygiene scan (complete public manifest.json SHA-256, exact public disk membership, 17/17 pre-Wave-5 structure pins, and 23-file/4-DEC Wave-5 inventory authentication are assigned to scripts/verify_iip0042_master_multilayer_portfolio_crosswalk.py per GATE-30 Protocol §2.4)"
+    ],
+    "external_upstream_foundry_v1_3_not_reexecuted_locally": "Raw upstream Foundry v1.3 .cif/.pdb/MD trajectory bytes, upstream byte counts and per-file license claims for the 69 non-deposited files, upstream model runs/settings, metric derivation from raw structures, Comp1's full 6-peptide celiac panel underlying the reported 5/6 passing count, GUARD's reported 0.94-1.02 A 1DX5 EGF5 reference geometry and 0 Ca2+ MD setup outside the locally recomputed 5.487 A > 3.0 A RMSD verdict, verdicts tagged UPSTREAM_REPORTED_PROVENANCE_ONLY (4/10 Comp1 gates and GUARD bimodal docking), and upstream absence of hosted inputs are declared external provenance outside the public OpenIslet snapshot."
+  },
+  "checked_inputs_sha256": {
+    "verifier_script": {
+      "filename": "verify_iip0044_foundry_v1_3_biologics.py",
+      "sha256": "bccb1bc3cb9857c182543480fc5634d2518476ca8b3752c4979e69b315b5d8a4",
+      "bytes": 633806
+    },
+    "side_contract": {
+      "filename": "iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json",
+      "sha256": "be8c7ca449623252bc36b9851c2ed65ecd9f59db06157d459059f6cc39e01525",
+      "bytes": 59163
+    },
+    "tier1_summary": {
+      "filename": "iip0044_tier1_metrics_cleanroom_summary_v0.8.0.json",
+      "sha256": "0064276e42328ad42a1bf46f4eb9ad73754b6daee3a2735b978f2c7b8048102f",
+      "bytes": 106414
+    },
+    "protocol_doc": {
+      "filename": "FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md",
+      "sha256": "d003742502c524303034f8d36f7267b11cee7e3c1c77a7848482648a9af7bf9d",
+      "bytes": 61892
+    },
+    "dec123_canonical_json": {
+      "key": "foundry_v1_3_cleanroom_biologics_registration_iip_0044",
+      "sha256": "0652bb1936cd498eea9412b34997bff15a796d251044e1182d61ee237bf529dd",
+      "bytes": 20447
+    },
+    "iip0044_test_suite": {
+      "filename": "test_iip0044_foundry_v1_3_biologics.py",
+      "sha256": "6a2763ec5c5ea42c4031c43e8df54a57962007c98e1061d87cbc4adbd4bc9b3d",
+      "bytes": 248196
+    },
+    "iip0042_side_contract": {
+      "filename": "iip0042_portfolio_and_trackb_side_contract_v0.8.0.json",
+      "sha256": "5d9d0e9fd85f403f38128bcab3bbd57ee209fa3e0e5952b791bc8bc1545d4ea3",
+      "bytes": 125642
+    },
+    "iip0042_protocol_doc": {
+      "filename": "GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md",
+      "sha256": "4c85c31b6b4b9f03d20fd8f79bcad5c09874f9a4237ed8429cc0a2c17cacb293",
+      "bytes": 91179
+    }
+  },
+  "fasta_verification": {
+    "all_leads": {
+      "filename": "openislet_cleanroom_v1_3_all_leads.fasta",
+      "sha256": "c4f7d79ea97efe578bb39c56e686eea927d5b36cd9351fc9502579ba41ad20e9",
+      "bytes": 1284,
+      "sequence_count": 7,
+      "all_sequences_verified": true,
+      "sequences": {
+        "IsletSHIELD_QF09_pI2": {
+          "length": 58,
+          "cys": 0,
+          "disulfide_pairs": 0,
+          "met_count": 4,
+          "trp_count": 0,
+          "ng_ns_count": 0,
+          "dg_ds_count": 0,
+          "n_glyc_count": 0,
+          "unmodified_average_mw_da": 6766.71998,
+          "unmodified_average_mw_kda": 6.76672,
+          "unmodified_average_mw_kda_2dp": 6.77,
+          "sha256_seq": "ce14e36ffacb3e6d0113480df87fd803e904a666f2a8c942a8d0f574b65899f5"
+        },
+        "IsletSHIELD_QF07": {
+          "length": 58,
+          "cys": 0,
+          "disulfide_pairs": 0,
+          "met_count": 4,
+          "trp_count": 0,
+          "ng_ns_count": 0,
+          "dg_ds_count": 1,
+          "n_glyc_count": 0,
+          "unmodified_average_mw_da": 6750.85306,
+          "unmodified_average_mw_kda": 6.75085,
+          "unmodified_average_mw_kda_2dp": 6.75,
+          "sha256_seq": "2b64a90feaca1d67940d699880d31f97f4a1d65ddc1e9a63a78ff0bb8fabb8e7"
+        },
+        "IsletSHIELD_QF09": {
+          "length": 58,
+          "cys": 0,
+          "disulfide_pairs": 0,
+          "met_count": 4,
+          "trp_count": 0,
+          "ng_ns_count": 0,
+          "dg_ds_count": 0,
+          "n_glyc_count": 0,
+          "unmodified_average_mw_da": 6792.89304,
+          "unmodified_average_mw_kda": 6.79289,
+          "unmodified_average_mw_kda_2dp": 6.79,
+          "sha256_seq": "d226dd69e788929630cb1b0832b26fc341c1cebd727fe4f91a8f619820ea0212"
+        },
+        "IsletSORT_CD49a_t003_s10": {
+          "length": 72,
+          "cys": 0,
+          "disulfide_pairs": 0,
+          "met_count": 1,
+          "trp_count": 2,
+          "ng_ns_count": 0,
+          "dg_ds_count": 0,
+          "n_glyc_count": 0,
+          "unmodified_average_mw_da": 8563.83264,
+          "unmodified_average_mw_kda": 8.56383,
+          "unmodified_average_mw_kda_2dp": 8.56,
+          "sha256_seq": "1de43fdfcb8c547691fcfcd383150228d04c27847e4fa54b4f651dfc0da528ea"
+        },
+        "IsletSORT_CD49a_t003_s3": {
+          "length": 72,
+          "cys": 0,
+          "disulfide_pairs": 0,
+          "met_count": 2,
+          "trp_count": 2,
+          "ng_ns_count": 1,
+          "dg_ds_count": 0,
+          "n_glyc_count": 0,
+          "unmodified_average_mw_da": 8643.94044,
+          "unmodified_average_mw_kda": 8.64394,
+          "unmodified_average_mw_kda_2dp": 8.64,
+          "sha256_seq": "7211c954fa829e2b0269a73bdbfdf6f4826f610d4d6aef4fa65070a56a7b8860"
+        },
+        "IsletGUARD_THBD_M406L": {
+          "length": 118,
+          "cys": 18,
+          "disulfide_pairs": 9,
+          "met_count": 0,
+          "trp_count": 0,
+          "ng_ns_count": 1,
+          "dg_ds_count": 2,
+          "n_glyc_count": 2,
+          "unmodified_average_mw_da": 12775.16862,
+          "unmodified_average_mw_kda": 12.77517,
+          "unmodified_average_mw_kda_2dp": 12.78,
+          "sha256_seq": "7e3da7f9576458bfd7aff60160d3f1f1a1ad55b5faf41ad894449da1a3b06732"
+        },
+        "IsletSHIELD_Comp2_T006": {
+          "length": 56,
+          "cys": 0,
+          "disulfide_pairs": 0,
+          "met_count": 5,
+          "trp_count": 3,
+          "ng_ns_count": 0,
+          "dg_ds_count": 0,
+          "n_glyc_count": 0,
+          "unmodified_average_mw_da": 6492.47094,
+          "unmodified_average_mw_kda": 6.49247,
+          "unmodified_average_mw_kda_2dp": 6.49,
+          "sha256_seq": "c021fd76557f67bd706e74c5ede124de434737f966578c274ffcece60befe092"
+        }
+      }
+    },
+    "comp2_comparators": {
+      "filename": "islet_shield_comp2_comparators_v1_3.fasta",
+      "sha256": "99375dcd8fd4033b1db59c9d6c28579169c041401a5eb84dcc84e5702a08fdd2",
+      "bytes": 1068,
+      "sequence_count": 5,
+      "all_sequences_verified": true,
+      "sequences": {
+        "IsletSHIELD_Comp2_SHIELD2_QQ": {
+          "length": 56,
+          "cys": 0,
+          "disulfide_pairs": 0,
+          "met_count": 5,
+          "trp_count": 2,
+          "ng_ns_count": 0,
+          "dg_ds_count": 0,
+          "n_glyc_count": 0,
+          "unmodified_average_mw_da": 6447.43208,
+          "unmodified_average_mw_kda": 6.44743,
+          "unmodified_average_mw_kda_2dp": 6.45,
+          "sha256_seq": "d7a3c0be36e6ec6c53cd043aa9bf1960ac5b8113e1d68d5dce18b0cb0f49a692"
+        },
+        "IsletSHIELD_Comp2_R3_shv2_stk1": {
+          "length": 56,
+          "cys": 0,
+          "disulfide_pairs": 0,
+          "met_count": 2,
+          "trp_count": 0,
+          "ng_ns_count": 0,
+          "dg_ds_count": 0,
+          "n_glyc_count": 0,
+          "unmodified_average_mw_da": 6336.21452,
+          "unmodified_average_mw_kda": 6.33621,
+          "unmodified_average_mw_kda_2dp": 6.34,
+          "sha256_seq": "6947b924eaf2de838e0d05b0c5f0a00a0618f01c6e0bfd28eb15e443c838fbbf"
+        },
+        "IsletSHIELD_Comp2_SH2_MP01": {
+          "length": 56,
+          "cys": 0,
+          "disulfide_pairs": 0,
+          "met_count": 3,
+          "trp_count": 2,
+          "ng_ns_count": 0,
+          "dg_ds_count": 0,
+          "n_glyc_count": 0,
+          "unmodified_average_mw_da": 6257.17884,
+          "unmodified_average_mw_kda": 6.25718,
+          "unmodified_average_mw_kda_2dp": 6.26,
+          "sha256_seq": "9cd84f696284e697aff4c16493920a210ec9a89a9ad37b49646b97e962c75bea"
+        },
+        "IsletSHIELD_Comp2_SH2_MP06": {
+          "length": 56,
+          "cys": 0,
+          "disulfide_pairs": 0,
+          "met_count": 3,
+          "trp_count": 2,
+          "ng_ns_count": 0,
+          "dg_ds_count": 0,
+          "n_glyc_count": 0,
+          "unmodified_average_mw_da": 6358.32248,
+          "unmodified_average_mw_kda": 6.35832,
+          "unmodified_average_mw_kda_2dp": 6.36,
+          "sha256_seq": "80007ad61a3c62193fcba206364f39973d649f69ee75aeef84acf9f16f8b1d05"
+        },
+        "IsletSHIELD_Comp2_SH2_MP08": {
+          "length": 56,
+          "cys": 0,
+          "disulfide_pairs": 0,
+          "met_count": 2,
+          "trp_count": 2,
+          "ng_ns_count": 0,
+          "dg_ds_count": 0,
+          "n_glyc_count": 0,
+          "unmodified_average_mw_da": 6437.37268,
+          "unmodified_average_mw_kda": 6.43737,
+          "unmodified_average_mw_kda_2dp": 6.44,
+          "sha256_seq": "22759be3df107a6c3d4c964c75f74f745f2571ef65bf6b8d9f890b174fb0959b"
+        }
+      }
+    },
+    "total_sequences_verified": 12,
+    "sequence_derived_shield_lead_masses_kda": {
+      "method": "IUPAC_STANDARD_ELEMENTAL_AVERAGE_ATOMIC_WEIGHTS_PLUS_H2O_TERMINI",
+      "IsletSHIELD_QF09_pI2": {
+        "unmodified_average_mw_da": 6766.71998,
+        "unmodified_average_mw_kda": 6.76672,
+        "unmodified_average_mw_kda_2dp": 6.77
+      },
+      "IsletSHIELD_Comp2_T006": {
+        "unmodified_average_mw_da": 6492.47094,
+        "unmodified_average_mw_kda": 6.49247,
+        "unmodified_average_mw_kda_2dp": 6.49
+      },
+      "matches_side_contract_masses": true
+    }
+  },
+  "uniprot_p07204_m406l_verification": {
+    "uniprot_accession": "P07204",
+    "slice_1based_closed": [
+      363,
+      480
+    ],
+    "length_aa": 118,
+    "single_substitution_verified": {
+      "pos_1based_slice": 44,
+      "uniprot_pos_1based": 406,
+      "wt": "M",
+      "shipped": "L"
+    },
+    "cys_count": 18,
+    "reference_disulfide_pairs_uniprot_p07204": 9,
+    "reference_n_glyc_sequon_positions_1based": [
+      20,
+      47
+    ],
+    "reference_n_glyc_uniprot_p07204_positions": [
+      382,
+      409
+    ],
+    "product_glycan_and_disulfide_measured": false,
+    "mammalian_or_insect_expression_required": true,
+    "passed": true
+  },
+  "islet_guard_route1_arm_restriction_tests": {
+    "policy_binding": "CALLABLE_BOUNDARY_FROZEN_POLICY_AND_PINNED_SIDE_CONTRACT_SHA256",
+    "pinned_side_contract_canonical_sha256": "b72e405f4a2c4c7b55ea892afdb2f437210af399f7aa18b75372537483eaa69b",
+    "enforcement_scope": "STAGE0_REGISTRATION_AND_STANDALONE_GATE_POLICY_0_00_PP_LIVE_CREDIT",
+    "allowed_arms": [
+      "A",
+      "X"
+    ],
+    "disallowed_arms": [
+      "B",
+      "Y",
+      "D"
+    ],
+    "allowed_route_ids": [
+      "ROUTE_1_CAO2_HYDROGEL"
+    ],
+    "allowed_construct_id": "IsletGUARD_THBD_M406L",
+    "arm_eligibility_map": {
+      "A": true,
+      "B": false,
+      "X": true,
+      "Y": false,
+      "D": false
+    },
+    "wrong_route_ax_rejected": true,
+    "disallowed_arms_on_r1_rejected": true,
+    "widened_side_contract_rejected_at_callable_boundary": true,
+    "wrong_construct_rejected": true,
+    "unknown_arm_rejected_fail_closed": true,
+    "unknown_route_rejected_fail_closed": true,
+    "passed": true
+  },
+  "gate30_shield_spr_decision_table_self_tests": {
+    "total_cases": 104,
+    "all_passed": true,
+    "cases": {
+      "clean_pass_neff_60": "PASS",
+      "scalar_only_summary_rejected_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "dq22_hip11_650_800nm_returns_fail": "FAIL",
+      "missing_dq22_analyte_returns_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "missing_offtarget_control_returns_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "missing_comp2_comparator_returns_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "neff_58_returns_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "neff_59_returns_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "inconsistent_0pct_with_l95_2pct_returns_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "nonzero_1pct_u95_le_5pct_returns_hold_nonzero": "HOLD_OBSERVED_NONZERO_CYTOTOXICITY",
+      "nonzero_1pct_u95_gt_5pct_returns_hold_u95_exceeds_5pct": "HOLD_CYTOTOXICITY_U95_EXCEEDS_5PCT",
+      "cytotoxicity_l95_gt_5pct_returns_fail": "FAIL",
+      "conflicting_suppression_fail_and_cyto_1pct_returns_fail": "FAIL",
+      "fail_dominates_missing_comparator": "FAIL",
+      "intermediate_ic50_returns_hold": "HOLD",
+      "nan_with_concurrent_fail_raises_valueerror": true,
+      "optional_1jk8_omitted_passes": "PASS",
+      "optional_1jk8_malformed_seq_rejected_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "missing_comp1_offtarget_controls_rejected_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "missing_expression_batch_linkage_rejected_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "under_referenced_expression_batches_rejected_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "monomer_1pct_with_qc_passed_true_rejected_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "dls_pdi_exceeds_0p15_rejected_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "missing_donor_hla_genotype_rejected_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "nonqualifying_donor_hla_dq6_rejected_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "gy018_clustered_deff_gt_1_rejected_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "gy018_neff_ne_raw_units_rejected_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "overstated_u95_99pct_on_0_of_60_rejected_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "float_magnitude_gt_1e300_raises_valueerror": true,
+      "df21_22donor_student_t_nonauthorizing_and_clopper_pearson_verified": true,
+      "empty_construct_batches_linked_all_assays_rejected_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "wrong_construct_unrelated_batch_dq25_hip11_rejected_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "wrong_construct_comparator_batch_rejected_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "separate_comp1_and_comp2_batches_pass": "PASS",
+      "exact_deff_1p0000000000005_rejected_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "invalid_donor_deff_1p1_15of60_holds_not_bio_fail": "HOLD_INVALID_OR_MISSING_INPUT",
+      "independent_spr_fail_dominates_invalid_deff_donor": "FAIL",
+      "bonferroni_calibrated_7_0_0_of_60_holds_not_false_fail": "HOLD_CYTOTOXICITY_U95_EXCEEDS_5PCT",
+      "bonferroni_calibrated_9_0_0_of_60_triggers_fail": "FAIL",
+      "optional_1jk8_explicit_null_passes": "PASS",
+      "invalid_wrong_batch_650_800nm_holds_not_fail": "HOLD_INVALID_OR_MISSING_INPUT",
+      "invalid_replicates1_650_800nm_holds_not_fail": "HOLD_INVALID_OR_MISSING_INPUT",
+      "unregistered_analyte_650_800nm_holds_not_fail": "HOLD_INVALID_OR_MISSING_INPUT",
+      "unregistered_offtarget_low_sel_holds_not_fail": "HOLD_INVALID_OR_MISSING_INPUT",
+      "invalid_row_plus_separate_valid_fail_returns_fail": "FAIL",
+      "raw_json_exact_deff_precision_preserved": true,
+      "correlated_4_4_4_of_60_holds_not_false_fail": "HOLD_CYTOTOXICITY_U95_EXCEEDS_5PCT",
+      "exact_binomial_bonferroni_fwer_le_0p05_verified": true,
+      "duplicate_on_target_analyte_both_orders_hold_invalid": true,
+      "duplicate_alias_analyte_both_orders_hold_invalid": true,
+      "duplicate_analyte_plus_separate_valid_fail_returns_fail": "FAIL",
+      "duplicate_offtarget_batch_donor_order_independent_hold_invalid": true,
+      "six_donor_8_of_60_preexclusion_denom6_preserved_hold": "HOLD_INVALID_OR_MISSING_INPUT",
+      "ten_donor_8_of_60_preexclusion_denom10_preserved_hold": "HOLD_INVALID_OR_MISSING_INPUT",
+      "planned_family_n_enforced_without_shrinkage_hold": true,
+      "ten_donor_genuine_9_of_60_with_7_corrupt_returns_fail": "FAIL",
+      "healthy_control_donors_rejected_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "forged_t1d_flags_on_healthy_control_rejected_hold_invalid": "HOLD_INVALID_OR_MISSING_INPUT",
+      "missing_or_invalid_t1d_eligibility_fields_rejected_hold_invalid": true,
+      "ineligible_nont1d_donor_15of60_excluded_from_bio_fail_hold": "HOLD_INVALID_OR_MISSING_INPUT",
+      "missing_preregistered_roster_800_and_900_hold_invalid_never_fail": true,
+      "tampered_roster_sha256_hold_invalid_never_pass_or_fail": true,
+      "incomplete_10donor_roster_7_omitted_hold_invalid_never_fail": "HOLD_INVALID_OR_MISSING_INPUT",
+      "full_10donor_8_of_60_holds_and_excl7_9_of_60_fails_at_n10": true,
+      "unrostered_donor_false_lock_late_prereg_all_hold_invalid": true,
+      "zero_variance_n3_80_80_80_and_n8_hold_never_false_pass": true,
+      "confirmatory_n9_9of9_passes_and_8of9_holds": true,
+      "anti_enhancement_negative_suppression_holds_and_n3_30_holds": true,
+      "exact_clopper_pearson_suppression_calibration_le_0p05_verified": true,
+      "gy018_independence_justification_enforced_hold_invalid": true,
+      "r10_duplicated_unrostered_donor_with_18of60_holds_invalid": true,
+      "r10_preassay_exclusion_13of14_holds_never_pass_and_9of60_still_fails": true,
+      "r10_clustered_3x3_shared_batches_all80_and_all30_hold": true,
+      "r10_single_shared_assay_run_all80_and_all30_hold": true,
+      "r10_missing_or_invalid_donor_sampling_design_holds_invalid": true,
+      "r10_gy018_explicitly_clustered_text_and_invalid_class_hold_invalid": true,
+      "r10_unified_missing_roster_vs_independent_spr_fail_and_donor_hold": true,
+      "r10_extreme_finite_suppression_neg1e200_no_overflow_hold_invalid": true,
+      "r10_wt15_analyte_peptide_sequence_and_reagent_lot_linkage_enforced": true,
+      "r10_external_custody_required_and_cluster_calibration_proof": true,
+      "r11_0037_b1_stratified_8to1_9of9_holds_not_pass": true,
+      "r11_0039_b1_stratified_20to1_20of21_holds_not_pass": "HOLD",
+      "r11_stratified_1to20_low_rate_holds_not_fail_and_legacy_quota_rejected": true,
+      "r11_stratified_preserves_spr_and_bonferroni_cyto_fail_plus_m1_range": true,
+      "r12_0039_b1_wt15_and_hip11_register_qc_reconciled_before_bio_and_batch_credit": true,
+      "r12_0037_b2_bridge_donor_topology_retained_and_incomplete_topology_holds": true,
+      "r12_0037_b3_strict_gy018_and_sampling_canonical_allowlist_closed_schema": true,
+      "r12_0039_m1_non_inverted_signed_student_t_suppression_diagnostic": true,
+      "r13_0039_b1_0037_b2_hip11_parent_batch_register_qc_bound": true,
+      "r13_0039_b1_0037_b2_wt15_offtarget_lot_and_sequence_bound": true,
+      "r13_0039_b2_0037_m1_physicochemical_out_of_spec_vs_malformed_vs_spr_fail": true,
+      "r13_0037_b3_trackb_shield_trigger_state_and_m1_m2_scope_tags": true,
+      "r16_shared_b1_per_mixture_coformulation_crossed_lots_hold_invalid": true,
+      "r16_shared_b2_comparator_shared_wt15_6dfx_batch_required_hold_invalid": true,
+      "r16_shared_b3_fixed_n_and_single_look_locked_in_roster_sha256": true,
+      "r16_0039_m3_optional_1jk8_malformed_lot_rejected_hold_invalid": true,
+      "r16_shared_b1_duplicate_donor_60_70_order_holds_invalid_and_flags_n_mismatch": true,
+      "r16_shared_b1_duplicate_donor_70_60_reverse_order_holds_invalid_and_flags_n_mismatch": true,
+      "r16_shared_b1_matching_count_duplicate_60_60_zero_credit_no_false_n_mismatch": true,
+      "r16_shared_b1_duplicate_60_70_plus_independent_spr_fail_preserves_spr_domain_only": true,
+      "r16_0039_m2_per_mixture_1to1_molar_ratio_attestation_closed_schema": true,
+      "r17_0044_b1_register_qc_not_counted_as_comp1_or_comp2_spr_batch_coverage": true,
+      "r17_0044_b2_mandatory_pairwise_distinct_peptide_lots_hip11_wt15_6dfx": true,
+      "r17_0044_b3_sampling_design_missing_malformed_stratified_preserves_bonf_cyto_fail": true
+    }
+  },
+  "stage0_tier1_audit_parity": {
+    "live_odds_credit_pp": 0.0,
+    "active_pmids_verified_count": 18,
+    "core_hla_dq_pmids_verified": [
+      "PMID:18252895",
+      "PMID:21912932",
+      "PMID:22315720"
+    ],
+    "typed_citation_roles_verified_count": 4,
+    "typed_citation_roles_verified": {
+      "PMID:18252895": "EPIDEMIOLOGICAL_HLA_RISK_CONTEXT",
+      "PMID:21912932": "EPIDEMIOLOGICAL_HLA_RISK_CONTEXT",
+      "PMID:22315720": "EPIDEMIOLOGICAL_HLA_RISK_CONTEXT",
+      "PMID:31556206": "CROSS_PRODUCT_MHCII_PEPTIDOMICS_ASSAY_ANALOGY"
+    },
+    "recursive_citation_contradiction_surfaces_scanned": 4,
+    "recursive_citation_contradiction_strings_scanned": 1150,
+    "typed_pdb_references_verified_count": 6,
+    "typed_pdb_references_verified": [
+      "1DX5",
+      "1JK8",
+      "1PT6",
+      "1S9V",
+      "2M32",
+      "6DFX"
+    ],
+    "typed_pdb_to_primary_pmid_bound": true,
+    "typed_uniprot_references_verified_count": 3,
+    "typed_uniprot_references_verified": [
+      "P01308",
+      "P07204",
+      "P56199"
+    ],
+    "typed_uniprot_gene_and_slice_bound": true,
+    "typed_insb_peptide_roles_verified": [
+      "deposited_crystal_reference_1jk8",
+      "engineered_register3_comparator_6dfx",
+      "modeled_native_target_wt_insb9_23"
+    ],
+    "reconstructed_76_file_sha256sums_verified": true,
+    "tier1_manifest_positive_bytes_and_spdx_verified": true,
+    "tier1_manifest_spdx_counts": {
+      "CC-BY-4.0": 68,
+      "BSD-3-Clause": 2,
+      "MIT": 1
+    },
+    "excluded_tier2_carveout_count": 5,
+    "comp1_gates_recomputed": {
+      "PASS": 4,
+      "PARTIAL": 1,
+      "FAIL": 5,
+      "total": 10
+    },
+    "comp1_verdict_verification_basis_counts": {
+      "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS": 6,
+      "UPSTREAM_REPORTED_PROVENANCE_ONLY": 4,
+      "total": 10
+    },
+    "comp2_gates_recomputed": {
+      "PASS": 4,
+      "PARTIAL": 3,
+      "FAIL": 4,
+      "total": 11
+    },
+    "comp2_verdict_verification_basis_counts": {
+      "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS": 11,
+      "UPSTREAM_REPORTED_PROVENANCE_ONLY": 0,
+      "total": 11
+    },
+    "comp2_protenix_4seed_pass": "12/12 (9/12 clash-free)",
+    "comp2_dq8_offtarget_sweep": "13/14 unique peptides PASS (DQ8_glia_gamma1a FAIL modeled Protenix-v1 b_pep score 0.5289)",
+    "comp2_openfold3_wt15_shift_range_derived_A": [
+      10.87,
+      20.43
+    ],
+    "comp2_cross_engine_consensus": "FAIL (Boltz-2 MIT 23.4 A flip; OpenFold3 WT15 ejection 10.87-20.43 A; CLIP1 higher chain-pair (C,D) 0.4112-0.4227 vs WT15 0.0395-0.1486; glia-g1a sample 3 pose match 2.32 A)",
+    "comp2_heterodimer_thresholds_verified": {
+      "openfold3_iptm_le": 0.25,
+      "boltz2_mit_iptm_le": 0.2
+    },
+    "comp2_openmm_10ns_md": "FAIL (WT15 2.748 A / 67.2% vs 70%; CLIP1 NEG 2.527 A / 72.6% pass_md_gate=true)",
+    "comp2_protenix_homodimer_flag_iptm": 0.6691,
+    "comp2_comparators_verified": [
+      "R3_shv2_stk1",
+      "SH2_MP01",
+      "SH2_MP06",
+      "SH2_MP08",
+      "SHIELD2_QQ"
+    ],
+    "islet_sort_itga2_inversion_open": true,
+    "islet_guard_blueprint_gate_alignment": "Blueprint Gate 3 (thrombo-inflammation / peri-graft bleeding in Route 1 CaO2 context)",
+    "islet_guard_10ns_md_fail_verified": "FAIL (5.487 A binder RMSD > 3.0 A threshold, max 6.649 A, NAG stripped, pass_md_gate=false)",
+    "islet_guard_route1_arms_only": [
+      "A",
+      "X"
+    ],
+    "islet_guard_allowed_route_ids": [
+      "ROUTE_1_CAO2_HYDROGEL"
+    ],
+    "passed": true
+  },
+  "zero_lims_touch_invariance": {
+    "frozen_lims_files": {
+      "scripts/wetlab_contract.py": {
+        "sha256": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+        "zero_byte_untouched": true
+      },
+      "scripts/ingest_wetlab_results.py": {
+        "sha256": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
+        "zero_byte_untouched": true
+      },
+      "data/protocols/wetlab_endpoint_contract_v0.8.0.json": {
+        "sha256": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f",
+        "zero_byte_untouched": true
+      }
+    },
+    "playbook_sec4120_sha256": "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8",
+    "playbook_sec4120_untouched": true,
+    "all_zero_lims_touch_invariants_passed": true
+  },
+  "gate_30_tos_quarantine_hygiene": {
+    "scan_scope": "TARGETED_10_SURFACE_FOUNDRY_AND_ALIGNED_IIP0042_SCAN_ONLY",
+    "full_public_manifest_and_disk_inventory_verified_here": false,
+    "full_inventory_gate30_entry_point": "scripts/verify_iip0042_master_multilayer_portfolio_crosswalk.py::verify_gate30_tos_quarantine_full_inventory",
+    "scanned_files_count": 10,
+    "all_scanned_files_clean": true,
+    "file_hit_counts": {
+      "verify_iip0044_foundry_v1_3_biologics.py": {
+        "home_path_hits": 0,
+        "currency_hits": 0,
+        "tier2_hosted_hits": 0,
+        "commercial_ai_vendor_hits": 0,
+        "unauthorized_coordinate_row_hits": 0
+      },
+      "openislet_cleanroom_v1_3_all_leads.fasta": {
+        "home_path_hits": 0,
+        "currency_hits": 0,
+        "tier2_hosted_hits": 0,
+        "commercial_ai_vendor_hits": 0,
+        "unauthorized_coordinate_row_hits": 0
+      },
+      "islet_shield_comp2_comparators_v1_3.fasta": {
+        "home_path_hits": 0,
+        "currency_hits": 0,
+        "tier2_hosted_hits": 0,
+        "commercial_ai_vendor_hits": 0,
+        "unauthorized_coordinate_row_hits": 0
+      },
+      "iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json": {
+        "home_path_hits": 0,
+        "currency_hits": 0,
+        "tier2_hosted_hits": 0,
+        "commercial_ai_vendor_hits": 0,
+        "unauthorized_coordinate_row_hits": 0
+      },
+      "iip0044_tier1_metrics_cleanroom_summary_v0.8.0.json": {
+        "home_path_hits": 0,
+        "currency_hits": 0,
+        "tier2_hosted_hits": 0,
+        "commercial_ai_vendor_hits": 0,
+        "unauthorized_coordinate_row_hits": 0
+      },
+      "FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md": {
+        "home_path_hits": 0,
+        "currency_hits": 0,
+        "tier2_hosted_hits": 0,
+        "commercial_ai_vendor_hits": 0,
+        "unauthorized_coordinate_row_hits": 0
+      },
+      "DEC-123::stage0_decision_tree_v1.json": {
+        "home_path_hits": 0,
+        "currency_hits": 0,
+        "tier2_hosted_hits": 0,
+        "commercial_ai_vendor_hits": 0,
+        "unauthorized_coordinate_row_hits": 0
+      },
+      "test_iip0044_foundry_v1_3_biologics.py": {
+        "home_path_hits": 0,
+        "currency_hits": 0,
+        "tier2_hosted_hits": 0,
+        "commercial_ai_vendor_hits": 0,
+        "unauthorized_coordinate_row_hits": 0
+      },
+      "iip0042_portfolio_and_trackb_side_contract_v0.8.0.json": {
+        "home_path_hits": 0,
+        "currency_hits": 0,
+        "tier2_hosted_hits": 0,
+        "commercial_ai_vendor_hits": 0,
+        "unauthorized_coordinate_row_hits": 0
+      },
+      "GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md": {
+        "home_path_hits": 0,
+        "currency_hits": 0,
+        "tier2_hosted_hits": 0,
+        "commercial_ai_vendor_hits": 0,
+        "unauthorized_coordinate_row_hits": 0
+      }
+    },
+    "negative_self_tests": {
+      "total_negative_probes": 14,
+      "all_rejected_fail_closed": true,
+      "probes": {
+        "mac_home_path_probe": true,
+        "linux_home_path_probe": true,
+        "win_home_path_probe": true,
+        "usd_currency_probe": true,
+        "eur_currency_probe": true,
+        "gbp_currency_probe": true,
+        "tier2_file_probe": true,
+        "tier2_numeric_probe": true,
+        "commercial_ai_vendor_probe": true,
+        "pdb_coord_probe": true,
+        "mmcif_coord_probe": true,
+        "json_string_pdb_coord_probe": true,
+        "json_string_mmcif_coord_probe": true,
+        "carveout_nested_dict_probe": true
+      }
+    }
+  },
+  "iip0042_alignment_audit": {
+    "mode": "INSTALLED_STRICT_INDEPENDENT_ENFORCED",
+    "aligned": true,
+    "independent_surface_enforcement": true,
+    "checks": {
+      "sc_typed_gate_present": true,
+      "sc_stale_v13_hold_note_retired": true,
+      "sc_post_spr_v14_maturation_present": true,
+      "sc_comp1_qf09_pi2_lead": true,
+      "sc_comp2_t006_lead": true,
+      "sc_two_component_cocktail": true,
+      "sc_all_4_mandatory_on_target_analytes_and_qc": true,
+      "sc_dq22_in_target_analytes_and_qc": true,
+      "sc_ctrl1_all_3_offtarget_analytes": true,
+      "sc_comp1_all_4_offtarget_analytes": true,
+      "sc_r05_quant_secmals_batch_hla_gy018_optional_1jk8": true,
+      "sc_ctrl2_secmals_dls_homodimer_06691": true,
+      "sc_ctrl3_all_6_parallel_comparators": true,
+      "sc_register_1jk8_wt15_6dfx_separated": true,
+      "sc_unified_cytotoxicity_pass_and_hold_tiebreak": true,
+      "sc_fail_first_precedence_and_cytotoxicity_unit": true,
+      "md_stale_v13_hold_note_retired": true,
+      "md_post_spr_v14_maturation_present": true,
+      "md_comp1_qf09_pi2_lead": true,
+      "md_comp2_t006_lead": true,
+      "md_two_component_cocktail": true,
+      "md_all_4_mandatory_on_target_analytes_and_qc": true,
+      "md_dq22_in_target_analytes_and_qc": true,
+      "md_ctrl1_all_3_offtarget_analytes": true,
+      "md_comp1_all_4_offtarget_analytes": true,
+      "md_r05_quant_secmals_batch_hla_gy018_optional_1jk8": true,
+      "md_construct_bound_three_batch_clause_no_contradiction": true,
+      "md_ctrl2_secmals_dls_homodimer_06691": true,
+      "md_ctrl3_all_6_parallel_comparators": true,
+      "md_register_1jk8_wt15_6dfx_separated": true,
+      "md_unified_cytotoxicity_pass_and_hold_tiebreak": true,
+      "md_fail_first_precedence_and_cytotoxicity_unit": true,
+      "iip0042_legacy_vendor_hygiene_compatible": true
+    },
+    "gaps": [],
+    "self_tests": {
+      "total_cases": 23,
+      "unaligned_pre_s5_rejected": true,
+      "aligned_post_s5_accepted": true,
+      "side_contract_only_deletion_rejected": true,
+      "protocol_md_only_deletion_rejected": true,
+      "missing_dq22_rejected": true,
+      "missing_dq25_rejected": true,
+      "json_and_to_or_flip_rejected": true,
+      "markdown_and_to_or_flip_rejected": true,
+      "json_dq22_omit_instruction_rejected": true,
+      "markdown_one_optional_complex_rejected": true,
+      "markdown_cyto_l95_50pct_rejected": true,
+      "json_missing_comp1_offtargets_rejected": true,
+      "markdown_missing_r05_gy018_rejected": true,
+      "markdown_single_linked_batch_mutation_rejected": true,
+      "markdown_contradictory_single_batch_clause_rejected": true,
+      "markdown_pair_of_batches_sufficient_rejected": true,
+      "markdown_two_batches_adequate_rejected": true,
+      "markdown_batches_as_low_as_two_rejected": true,
+      "markdown_reversed_endash_1jk8_conflation_rejected": true,
+      "json_reversed_endash_1jk8_conflation_rejected": true,
+      "stale_student_t_suppression_reversion_rejected": true,
+      "missing_mandatory_preregistered_roster_rejected": true,
+      "aligned_iip0042_legacy_hygiene_clean": true,
+      "passed": true
+    }
+  }
+}

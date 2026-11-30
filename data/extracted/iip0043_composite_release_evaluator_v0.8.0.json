@@ -1,0 +1,1684 @@
+{
+  "schema_version": "0.8.0-exp031-composite-release-v16-r17",
+  "legacy_wetlab_contract_sha256_before": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+  "legacy_wetlab_contract_sha256_after": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+  "legacy_wetlab_contract_zero_byte_untouched": true,
+  "total_cases": 87,
+  "passed_cases": 87,
+  "all_passed": true,
+  "cases": [
+    {
+      "case": "bank_qualification_canonical_arm1b_emits_pass_bank",
+      "expected_verdict": "PASS_COMPOSITE_BANK_QUALIFICATION",
+      "actual_verdict": "PASS_COMPOSITE_BANK_QUALIFICATION",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_BANK_QUALIFICATION",
+      "expected_token": null,
+      "hard_stops": [],
+      "holds": [],
+      "passed": true
+    },
+    {
+      "case": "b1_clinical_lot_with_external_trusted_store_emits_pass_clinical_release",
+      "expected_verdict": "PASS_COMPOSITE_CLINICAL_RELEASE",
+      "actual_verdict": "PASS_COMPOSITE_CLINICAL_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": null,
+      "hard_stops": [],
+      "holds": [],
+      "passed": true
+    },
+    {
+      "case": "b1_self_attested_inline_bank_qual_without_external_store_held",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE_NOT_PROVIDED",
+        "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD"
+      ],
+      "passed": true
+    },
+    {
+      "case": "b1_unknown_digest_absent_from_external_store_held",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE_RECORD_NOT_FOUND",
+        "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD"
+      ],
+      "passed": true
+    },
+    {
+      "case": "b1_mismatched_mcb_id_in_trusted_store_held",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "PRIOR_BANK_QUAL_MCB_ID_MISMATCH",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_COMPOSITE_PRIOR_BANK_QUAL_MCB_ID_MISMATCH",
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_INCOMPLETE_OR_UNDERPOWERED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "b1_mismatched_product_variant_id_in_trusted_store_held",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "PRIOR_BANK_QUAL_PRODUCT_VARIANT_ID_MISMATCH",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_COMPOSITE_PRIOR_BANK_QUAL_PRODUCT_VARIANT_ID_MISMATCH",
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_INCOMPLETE_OR_UNDERPOWERED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "b1_failing_prior_bank_verdict_in_trusted_store_held",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "VERDICT_NOT_PASS_COMPOSITE_BANK_QUALIFICATION",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_COMPOSITE_PRIOR_BANK_QUAL_VERDICT_NOT_PASS_COMPOSITE_BANK_QUALIFICATION",
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_INCOMPLETE_OR_UNDERPOWERED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "b1_tampered_bank_record_inside_external_store_held",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "RECORD_INTERNAL_SHA256_MISMATCH",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_COMPOSITE_PRIOR_BANK_QUAL_RECORD_INTERNAL_SHA256_MISMATCH",
+        "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD"
+      ],
+      "passed": true
+    },
+    {
+      "case": "b2_unregistered_product_variant_id_held",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": null,
+      "legacy_tier": null,
+      "legacy_resolved_pvid": null,
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "UNREGISTERED_PRODUCT_VARIANT_ID",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_UNREGISTERED_PRODUCT_VARIANT_ID",
+        "HOLD_COMPOSITE_LEGACY_UNREGISTERED_PRODUCT_VARIANT_ID",
+        "HOLD_COMPOSITE_GATE0V_UNREGISTERED_PRODUCT_VARIANT_ID"
+      ],
+      "passed": true
+    },
+    {
+      "case": "b2_registered_alias_arm1b_reconciles_canonically",
+      "expected_verdict": "PASS_COMPOSITE_BANK_QUALIFICATION",
+      "actual_verdict": "PASS_COMPOSITE_BANK_QUALIFICATION",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_BANK_QUALIFICATION",
+      "expected_token": null,
+      "hard_stops": [],
+      "holds": [],
+      "passed": true
+    },
+    {
+      "case": "b2_legacy_vs_gate0v_product_variant_id_mismatch_held",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": false,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1A",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_BANK_QUALIFICATION",
+      "expected_token": "LEGACY_PRODUCT_VARIANT_ID_MISMATCH",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_LEGACY_PRODUCT_VARIANT_ID_MISMATCH",
+        "HOLD_COMPOSITE_LEGACY_RESOLVED_PRODUCT_VARIANT_ID_MISMATCH",
+        "HOLD_COMPOSITE_LEGACY_EVALUATOR_NOT_READY:READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE"
+      ],
+      "passed": true
+    },
+    {
+      "case": "b2_staged_y_cd55_cfh_comparator_gate0v_passes_legacy_holds_unsupported",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": false,
+      "legacy_tier": "RESEARCH_COMPARATOR_UNSUPPORTED_VARIANT_HOLD",
+      "legacy_resolved_pvid": "ISLET1_Y_FULLSTACK_V2_CD55_CFH_COMPARATOR",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_BANK_QUALIFICATION",
+      "expected_token": "RESEARCH_COMPARATOR_UNSUPPORTED_VARIANT_HOLD",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_LEGACY_EVALUATOR_NOT_READY:RESEARCH_COMPARATOR_UNSUPPORTED_VARIANT_HOLD"
+      ],
+      "passed": true
+    },
+    {
+      "case": "b2_staged_d1b_cd46_without_addendum_holds_both",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "AUTOLOGOUS_D1B_PROCESS_QUAL",
+      "legacy_passed": false,
+      "legacy_tier": "RESEARCH_COMPARATOR_UNSUPPORTED_VARIANT_HOLD",
+      "legacy_resolved_pvid": "ISLET1_D1_AUTO_V2_L1B_CIITA_CD64T_CD46WT_COMPARATOR",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "CD46_VIRAL_ADDENDUM",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_LEGACY_EVALUATOR_NOT_READY:RESEARCH_COMPARATOR_UNSUPPORTED_VARIANT_HOLD",
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_INCOMPLETE_OR_UNDERPOWERED",
+        "HOLD_GATE0V_CD46_WT_ARM_REQUIRES_COMPLETED_CD46_VIRAL_ADDENDUM"
+      ],
+      "passed": true
+    },
+    {
+      "case": "b2_canonical_arm1b_tyk2_pe_matched_genotype_passes_bank_qual",
+      "expected_verdict": "PASS_COMPOSITE_BANK_QUALIFICATION",
+      "actual_verdict": "PASS_COMPOSITE_BANK_QUALIFICATION",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B_TYK2_PE",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_BANK_QUALIFICATION",
+      "expected_token": null,
+      "hard_stops": [],
+      "holds": [],
+      "passed": true
+    },
+    {
+      "case": "differential_legacy_pass_beta_only_n5990_vs_new_hold_composite_hold",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "MISSING_LINEAGE_CVB4_E2_ALPHA",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_INCOMPLETE_OR_UNDERPOWERED",
+        "HOLD_GATE0V_B_MISSING_LINEAGE_CVB4_E2_ALPHA",
+        "HOLD_GATE0V_B_MISSING_LINEAGE_CVB4_E2_DELTA"
+      ],
+      "passed": true
+    },
+    {
+      "case": "legacy_hold_incomplete_vs_new_pass_composite_hold",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": false,
+      "legacy_tier": "PROVISIONAL_CORE_S9_CLEARED_UNMEASURED_GATES_PENDING",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_BANK_QUALIFICATION",
+      "expected_token": "LEGACY_EVALUATOR_NOT_READY",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_LEGACY_EVALUATOR_NOT_READY:PROVISIONAL_CORE_S9_CLEARED_UNMEASURED_GATES_PENDING"
+      ],
+      "passed": true
+    },
+    {
+      "case": "lot_id_mismatch_composite_hold",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_BANK_QUALIFICATION",
+      "expected_token": "GATE0V_LOT_ID_MISMATCH",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_GATE0V_LOT_ID_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "case": "mcb_id_mismatch_composite_hold",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_BANK_QUALIFICATION",
+      "expected_token": "LEGACY_MCB_ID_MISMATCH",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_LEGACY_MCB_ID_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "case": "composite_payload_sha256_mismatch_hold",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_BANK_QUALIFICATION",
+      "expected_token": "PAYLOAD_SHA256_MISMATCH",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_PAYLOAD_SHA256_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "case": "missing_gate0v_evaluator_composite_hold",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": null,
+      "gate0v_verdict": null,
+      "expected_token": "MISSING_GATE0V_WHOLEGRAFT_EVALUATOR",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_MISSING_GATE0V_WHOLEGRAFT_EVALUATOR"
+      ],
+      "passed": true
+    },
+    {
+      "case": "missing_legacy_evaluator_composite_hold",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": null,
+      "legacy_tier": null,
+      "legacy_resolved_pvid": null,
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_BANK_QUALIFICATION",
+      "expected_token": "MISSING_LEGACY_WETLAB_CONTRACT_EVALUATOR",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_MISSING_LEGACY_WETLAB_CONTRACT_EVALUATOR"
+      ],
+      "passed": true
+    },
+    {
+      "case": "b6_adverse_supplemental_hcmv_on_surrogate_tier_hard_stop",
+      "expected_verdict": "FAIL_HARD_STOP_COMPOSITE_RELEASE",
+      "actual_verdict": "FAIL_HARD_STOP_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "FAIL_HARD_STOP",
+      "expected_token": "SUPPLEMENTAL_HCMV_LATENT_REACTIVATION_OUTGROWTH",
+      "hard_stops": [
+        "FAIL_HARD_STOP_GATE0V_B_SUPPLEMENTAL_HCMV_LATENT_REACTIVATION_OUTGROWTH"
+      ],
+      "holds": [],
+      "passed": true
+    },
+    {
+      "case": "legacy_pass_vs_new_hard_stop_composite_hard_stop",
+      "expected_verdict": "FAIL_HARD_STOP_COMPOSITE_RELEASE",
+      "actual_verdict": "FAIL_HARD_STOP_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "FAIL_HARD_STOP",
+      "expected_token": "HCMV_LATENT_REACTIVATION_OUTGROWTH",
+      "hard_stops": [
+        "FAIL_HARD_STOP_GATE0V_B_HCMV_LATENT_REACTIVATION_OUTGROWTH"
+      ],
+      "holds": [],
+      "passed": true
+    },
+    {
+      "case": "malformed_json_cli_boundary_structured_hold_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": null,
+      "legacy_passed": null,
+      "legacy_tier": null,
+      "legacy_resolved_pvid": null,
+      "gate0v_passed": null,
+      "gate0v_verdict": null,
+      "expected_token": "MALFORMED_LOT_JSON:JSONDecodeError",
+      "exit_code": 2,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_INVALID_INPUT_JSON",
+        "HOLD_COMPOSITE_MALFORMED_LOT_JSON:JSONDecodeError"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r04_b1_allogeneic_arm1b_on_autologous_tier_with_matching_qa_record_held",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "AUTOLOGOUS_D1B_PROCESS_QUAL",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_INAPPLICABLE_QUALIFICATION_TIER_FOR_PRODUCT_FAMILY",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_INAPPLICABLE_QUALIFICATION_TIER_FOR_PRODUCT_FAMILY",
+        "HOLD_INAPPLICABLE_QUALIFICATION_TIER_AUTOLOGOUS_D1B_PROCESS_QUAL_FOR_ALLOGENEIC_MCB_BANKED_ISLET1_A4_ARM1B",
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r04_b1_autologous_d1b_on_bank_qualification_tier_held",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": false,
+      "legacy_tier": "RESEARCH_COMPARATOR_UNSUPPORTED_VARIANT_HOLD",
+      "legacy_resolved_pvid": "ISLET1_D1_AUTO_V2_L1A_CIITA_CD64T_IL1RN",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_INAPPLICABLE_QUALIFICATION_TIER_FOR_PRODUCT_FAMILY",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_INAPPLICABLE_QUALIFICATION_TIER_FOR_PRODUCT_FAMILY",
+        "HOLD_INAPPLICABLE_QUALIFICATION_TIER_BANK_QUALIFICATION_FOR_AUTOLOGOUS_D1B_AUTO_C_ISLET1_D1_AUTO_V2_L1A_CIITA_CD64T_IL1RN",
+        "HOLD_COMPOSITE_LEGACY_EVALUATOR_NOT_READY:RESEARCH_COMPARATOR_UNSUPPORTED_VARIANT_HOLD"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r04_b1_autologous_d1b_on_lot_release_surrogate_tier_held",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": false,
+      "legacy_tier": "RESEARCH_COMPARATOR_UNSUPPORTED_VARIANT_HOLD",
+      "legacy_resolved_pvid": "ISLET1_D1_AUTO_V2_L1A_CIITA_CD64T_IL1RN",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_INAPPLICABLE_QUALIFICATION_TIER_FOR_PRODUCT_FAMILY",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_INAPPLICABLE_QUALIFICATION_TIER_FOR_PRODUCT_FAMILY",
+        "HOLD_INAPPLICABLE_QUALIFICATION_TIER_LOT_RELEASE_SURROGATE_FOR_AUTOLOGOUS_D1B_AUTO_C_ISLET1_D1_AUTO_V2_L1A_CIITA_CD64T_IL1RN",
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r04_b2_missing_bank_stratum_with_archived_wt_for_lof_lot_held",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_UNVERIFIED_OR_MISMATCHED_BANK_GENOTYPE_STRATUM",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_UNVERIFIED_OR_MISMATCHED_BANK_GENOTYPE_STRATUM",
+        "HOLD_COMPOSITE_PRIOR_BANK_QUAL_MISSING_OR_UNRECOGNIZED_BANK_GENOTYPE_STRATUM"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r04_b2_bank_record_stratum_contradicts_archived_wt_payload_held",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_UNVERIFIED_OR_MISMATCHED_BANK_GENOTYPE_STRATUM",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_UNVERIFIED_OR_MISMATCHED_BANK_GENOTYPE_STRATUM",
+        "HOLD_COMPOSITE_PRIOR_BANK_QUAL_ARCHIVED_PAYLOAD_GENOTYPE_STRATUM_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r04_b3_extra_noncanonical_lineage_key_adverse_counts_hard_stop",
+      "expected_verdict": "FAIL_HARD_STOP_COMPOSITE_RELEASE",
+      "actual_verdict": "FAIL_HARD_STOP_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "FAIL_HARD_STOP",
+      "expected_token": "AP1903_24H_KILL_BELOW_99P9PCT_HYPOXIA_1PCT_PLUS_CYTOKINES_DUCTAL_NONCANONICAL",
+      "hard_stops": [
+        "HARD_STOP_ADVERSE_PER_UNIT_CONTRADICTS_AGGREGATE_OR_BREACHES_KILL_FLOOR",
+        "FAIL_HARD_STOP_AP1903_24H_KILL_BELOW_99P9PCT_HYPOXIA_1PCT_PLUS_CYTOKINES_DUCTAL_NONCANONICAL"
+      ],
+      "holds": [],
+      "passed": true
+    },
+    {
+      "case": "r04_b3_zero_killing_with_low_vehicle_survival_preserves_hard_stop",
+      "expected_verdict": "FAIL_HARD_STOP_COMPOSITE_RELEASE",
+      "actual_verdict": "FAIL_HARD_STOP_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "FAIL_HARD_STOP",
+      "expected_token": "AP1903_24H_KILL_BELOW_99P9PCT_ER_STRESS_TG_OR_TM_ALPHA",
+      "hard_stops": [
+        "HARD_STOP_ADVERSE_PER_UNIT_CONTRADICTS_AGGREGATE_OR_BREACHES_KILL_FLOOR",
+        "FAIL_HARD_STOP_AP1903_24H_KILL_BELOW_99P9PCT_ER_STRESS_TG_OR_TM_ALPHA"
+      ],
+      "holds": [],
+      "passed": true
+    },
+    {
+      "case": "r04_b4_cd55_legacy_aggregate_only_block_held",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": false,
+      "legacy_tier": "RESEARCH_COMPARATOR_UNSUPPORTED_VARIANT_HOLD",
+      "legacy_resolved_pvid": "ISLET1_Y_FULLSTACK_V2_CD55_CFH_COMPARATOR",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "CD55_MISSING_PER_STRAIN_RESULTS_AGGREGATE_ONLY_REJECTED",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_LEGACY_EVALUATOR_NOT_READY:RESEARCH_COMPARATOR_UNSUPPORTED_VARIANT_HOLD",
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_INCOMPLETE_OR_UNDERPOWERED",
+        "HOLD_GATE0V_CD55_MISSING_PER_STRAIN_RESULTS_AGGREGATE_ONLY_REJECTED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r05_b1_file_backed_dir_store_with_valid_archived_bank_payload_passes",
+      "expected_verdict": "PASS_COMPOSITE_CLINICAL_RELEASE",
+      "actual_verdict": "PASS_COMPOSITE_CLINICAL_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": null,
+      "hard_stops": [],
+      "holds": [],
+      "passed": true
+    },
+    {
+      "case": "r05_b1_registry_store_absent_archived_bank_payload_held_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD",
+      "exit_code": 2,
+      "archived_bank_payload_verified": false,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD",
+        "HOLD_COMPOSITE_PRIOR_BANK_QUAL_ARCHIVED_BANK_PAYLOAD_ABSENT",
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_INCOMPLETE_OR_UNDERPOWERED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r05_b1_registry_store_nonobject_archived_bank_payloads_held_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD",
+      "exit_code": 2,
+      "archived_bank_payload_verified": false,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r05_b1_dir_store_absent_archived_bank_payload_held_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD",
+      "exit_code": 2,
+      "archived_bank_payload_verified": false,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD",
+        "HOLD_COMPOSITE_PRIOR_BANK_QUAL_ARCHIVED_BANK_PAYLOAD_ABSENT",
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_INCOMPLETE_OR_UNDERPOWERED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r05_b1_dir_store_nonobject_archived_bank_payloads_held_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD",
+      "exit_code": 2,
+      "archived_bank_payload_verified": false,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r06_b1_indirect_only_conditional_escape_composite_hold_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_INDIRECT_CONDITIONAL_ESCAPE_UNSUPPORTED_FOR_RELEASE",
+      "exit_code": 2,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_INCOMPLETE_OR_UNDERPOWERED",
+        "HOLD_INDIRECT_CONDITIONAL_ESCAPE_UNSUPPORTED_FOR_RELEASE",
+        "HOLD_GATE0V_KILL_INDIRECT_CONDITIONAL_ESCAPE_UNSUPPORTED_FOR_RELEASE_ACTIVE_OR_PERSISTENT_CVB4_INFECTION_BETA",
+        "HOLD_GATE0V_KILL_INDIRECT_CONDITIONAL_ESCAPE_UNSUPPORTED_FOR_RELEASE_ACTIVE_OR_PERSISTENT_CVB4_INFECTION_ALPHA"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r06_b1_indirect_only_with_adverse_caspase_composite_hard_stop",
+      "expected_verdict": "FAIL_HARD_STOP_COMPOSITE_RELEASE",
+      "actual_verdict": "FAIL_HARD_STOP_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "FAIL_HARD_STOP",
+      "expected_token": "VIRAL_CASPASE_BLOCKADE",
+      "hard_stops": [
+        "FAIL_HARD_STOP_VIRAL_CASPASE_BLOCKADE_REQUIRES_NON_CASPASE_BACKUP_SWITCH_ACTIVE_OR_PERSISTENT_HCMV_INFECTION_PLVAP_IEC"
+      ],
+      "holds": [],
+      "passed": true
+    },
+    {
+      "case": "r06_b2_exact_component_ratio_veh51of100_0of90402_composite_hold",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "72H_UNDERPOWERED_N_EFF",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_INCOMPLETE_OR_UNDERPOWERED",
+        "HOLD_GATE0V_KILL_72H_UNDERPOWERED_N_EFF_ER_STRESS_TG_OR_TM_ALPHA"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r06_b2_exact_component_ratio_veh51of100_0of90404_composite_pass",
+      "expected_verdict": "PASS_COMPOSITE_BANK_QUALIFICATION",
+      "actual_verdict": "PASS_COMPOSITE_BANK_QUALIFICATION",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_BANK_QUALIFICATION",
+      "expected_token": null,
+      "hard_stops": [],
+      "holds": [],
+      "passed": true
+    },
+    {
+      "case": "r06_b3_1of5000_straddling_under_low_veh_composite_hold_not_hard_stop",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_INDETERMINATE_INTERVAL_STRADDLING_CAP_UNDER_CONTROL_HOLD",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_INCOMPLETE_OR_UNDERPOWERED",
+        "HOLD_INDETERMINATE_INTERVAL_STRADDLING_CAP_UNDER_CONTROL_HOLD",
+        "HOLD_GATE0V_KILL_24H_VEHICLE_SURVIVAL_L975_BELOW_0P10_ER_STRESS_TG_OR_TM_ALPHA"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r06_b3_30of5000_conclusive_l_gt_cap_under_low_veh_composite_hard_stop",
+      "expected_verdict": "FAIL_HARD_STOP_COMPOSITE_RELEASE",
+      "actual_verdict": "FAIL_HARD_STOP_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "FAIL_HARD_STOP",
+      "expected_token": "AP1903_24H_KILL_BELOW_99P9PCT_ER_STRESS_TG_OR_TM_ALPHA",
+      "hard_stops": [
+        "HARD_STOP_ADVERSE_PER_UNIT_CONTRADICTS_AGGREGATE_OR_BREACHES_KILL_FLOOR",
+        "FAIL_HARD_STOP_AP1903_24H_KILL_BELOW_99P9PCT_ER_STRESS_TG_OR_TM_ALPHA"
+      ],
+      "holds": [],
+      "passed": true
+    },
+    {
+      "case": "r06_b4_both_layouts_metadata_only_stub_archive_held_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD",
+      "exit_code": 2,
+      "archived_bank_payload_verified": false,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD",
+        "HOLD_COMPOSITE_PRIOR_BANK_QUAL_ARCHIVED_BANK_PAYLOAD_VERIFICATION_FAILED",
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_INCOMPLETE_OR_UNDERPOWERED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r06_b4_both_layouts_tampered_internal_payload_sha256_held_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD",
+      "exit_code": 2,
+      "archived_bank_payload_verified": false,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_COMPOSITE_PRIOR_BANK_QUAL_ARCHIVED_PAYLOAD_SELF_DIGEST_MISMATCH",
+        "HOLD_ARCHIVED_BANK_ENVELOPE_MISMATCH",
+        "HOLD_COMPOSITE_PAYLOAD_SHA256_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r06_b4_both_layouts_contradictory_nested_mcb_id_held_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD",
+      "exit_code": 2,
+      "archived_bank_payload_verified": false,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_ARCHIVED_BANK_ENVELOPE_MISMATCH",
+        "HOLD_COMPOSITE_GATE0V_MCB_ID_MISMATCH",
+        "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r06_b4_both_layouts_structurally_complete_failing_archive_held_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD",
+      "exit_code": 2,
+      "archived_bank_payload_verified": false,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_COMPOSITE_PRIOR_BANK_QUAL_ARCHIVED_PAYLOAD_FAILED_LIVE_GATE0V_REVALIDATION",
+        "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD",
+        "HOLD_COMPOSITE_PRIOR_BANK_QUAL_ARCHIVED_BANK_PAYLOAD_VERIFICATION_FAILED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r06_m3_autologous_process_record_with_bank_pass_verdict_held",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "AUTOLOGOUS_D1B_PROCESS_QUAL",
+      "legacy_passed": false,
+      "legacy_tier": "RESEARCH_COMPARATOR_UNSUPPORTED_VARIANT_HOLD",
+      "legacy_resolved_pvid": "ISLET1_D1_AUTO_V2_L1A_CIITA_CD64T_IL1RN",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "UNDERLYING_GATE0V_VERDICT_NOT_AUTOLOGOUS_PROCESS_QUAL_PASS",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_COMPOSITE_AUTOLOGOUS_PROC_QUAL_UNDERLYING_GATE0V_VERDICT_NOT_AUTOLOGOUS_PROCESS_QUAL_PASS",
+        "HOLD_COMPOSITE_LEGACY_EVALUATOR_NOT_READY:RESEARCH_COMPARATOR_UNSUPPORTED_VARIANT_HOLD"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r07_b1_both_layouts_plain_standalone_wholegraft_bank_archive_rejected_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": "HOLD_MISSING_ARCHIVED_LEGACY_PAYLOAD_FOR_COMPOSITE_RELEASE",
+      "exit_code": 2,
+      "archived_bank_payload_verified": false,
+      "archived_bank_payload_live_g0v_revalidation_passed": true,
+      "archived_bank_payload_live_legacy_revalidation_passed": false,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_MISSING_ARCHIVED_LEGACY_PAYLOAD_FOR_COMPOSITE_RELEASE",
+        "HOLD_COMPOSITE_PRIOR_BANK_QUAL_MISSING_ARCHIVED_LEGACY_PAYLOAD_FOR_COMPOSITE_RELEASE",
+        "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r07_b1_both_layouts_composite_bank_archive_failing_legacy_obs_rejected_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": "ARCHIVED_LEGACY_REVALIDATION_FAILED",
+      "exit_code": 2,
+      "archived_bank_payload_verified": false,
+      "archived_bank_payload_live_legacy_revalidation_passed": false,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_COMPOSITE_PRIOR_BANK_QUAL_ARCHIVED_LEGACY_REVALIDATION_FAILED",
+        "HOLD_COMPOSITE_LEGACY_EVALUATOR_NOT_READY:HOLD_FAILED_OR_INCOMPLETE_GATE",
+        "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r07_b1_both_layouts_complete_dual_replay_composite_bank_archive_passes_exit_0",
+      "expected_verdict": "PASS_COMPOSITE_CLINICAL_RELEASE",
+      "actual_verdict": "PASS_COMPOSITE_CLINICAL_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": null,
+      "exit_code": 0,
+      "archived_bank_payload_verified": true,
+      "archived_bank_payload_live_g0v_revalidation_passed": true,
+      "archived_bank_payload_live_legacy_revalidation_passed": true,
+      "hard_stops": [],
+      "holds": [],
+      "passed": true
+    },
+    {
+      "case": "r07_b1_both_layouts_standalone_verify_iip0043_accepts_plain_wholegraft_bank_archive",
+      "expected_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "actual_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": null,
+      "legacy_tier": null,
+      "legacy_resolved_pvid": null,
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": null,
+      "exit_code": 0,
+      "archived_bank_payload_verified": true,
+      "archived_bank_payload_live_g0v_revalidation_passed": true,
+      "archived_bank_payload_live_legacy_revalidation_passed": null,
+      "hard_stops": [],
+      "holds": [],
+      "passed": true
+    },
+    {
+      "case": "r07_b2_paired_high_input_mismatched_counts_valid_digest_composite_hold",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_NON_SAME_ALIQUOT_UNVERIFIED_COUNT_RECONCILIATION",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_INCOMPLETE_OR_UNDERPOWERED",
+        "HOLD_NON_SAME_ALIQUOT_UNVERIFIED_COUNT_RECONCILIATION",
+        "HOLD_GATE0V_KILL_NON_SAME_ALIQUOT_UNVERIFIED_COUNT_RECONCILIATION_ACTIVE_OR_PERSISTENT_CVB4_INFECTION_BETA"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r07_m1_zero_event_0of1000_straddling_under_low_veh_composite_hold",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_INDETERMINATE_INTERVAL_STRADDLING_CAP_UNDER_CONTROL_HOLD",
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_INCOMPLETE_OR_UNDERPOWERED",
+        "HOLD_INDETERMINATE_INTERVAL_STRADDLING_CAP_UNDER_CONTROL_HOLD",
+        "HOLD_GATE0V_KILL_24H_VEHICLE_SURVIVAL_L975_BELOW_0P10_ER_STRESS_TG_OR_TM_ALPHA"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r08_b1a_both_layouts_conflicting_archived_operational_tier_matches_direct_hold_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_COMPOSITE_OPERATIONAL_TIER_MISMATCH",
+      "exit_code": 2,
+      "direct_verdict": "HOLD_COMPOSITE_RELEASE",
+      "archived_bank_payload_verified": false,
+      "archived_bank_payload_live_revalidation_passed": false,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_ARCHIVED_BANK_ENVELOPE_MISMATCH",
+        "HOLD_COMPOSITE_OPERATIONAL_TIER_MISMATCH",
+        "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD",
+        "HOLD_COMPOSITE_PRIOR_BANK_QUAL_ARCHIVED_BANK_PAYLOAD_VERIFICATION_FAILED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r08_b1b_both_layouts_alias_only_missing_top_product_variant_id_matches_direct_hold_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_COMPOSITE_MISSING_TOP_PRODUCT_VARIANT_ID",
+      "exit_code": 2,
+      "direct_verdict": "HOLD_COMPOSITE_RELEASE",
+      "archived_bank_payload_verified": false,
+      "archived_bank_payload_live_revalidation_passed": false,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_ARCHIVED_BANK_ENVELOPE_MISMATCH",
+        "HOLD_COMPOSITE_MISSING_TOP_PRODUCT_VARIANT_ID",
+        "HOLD_COMPOSITE_LEGACY_EVALUATOR_NOT_READY:READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+        "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r08_b1c_both_layouts_conflicting_top_qualification_tier_matches_direct_hold_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_COMPOSITE_OPERATIONAL_TIER_MISMATCH",
+      "exit_code": 2,
+      "direct_verdict": "HOLD_COMPOSITE_RELEASE",
+      "archived_bank_payload_verified": false,
+      "archived_bank_payload_live_revalidation_passed": false,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_ARCHIVED_BANK_ENVELOPE_MISMATCH",
+        "HOLD_COMPOSITE_OPERATIONAL_TIER_MISMATCH",
+        "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD",
+        "HOLD_COMPOSITE_PRIOR_BANK_QUAL_ARCHIVED_BANK_PAYLOAD_VERIFICATION_FAILED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r08_b1d_both_layouts_conflicting_nested_gate0v_operational_tier_matches_direct_hold_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_COMPOSITE_OPERATIONAL_TIER_MISMATCH",
+      "exit_code": 2,
+      "direct_verdict": "HOLD_COMPOSITE_RELEASE",
+      "archived_bank_payload_verified": false,
+      "archived_bank_payload_live_revalidation_passed": false,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_ARCHIVED_BANK_ENVELOPE_MISMATCH",
+        "HOLD_COMPOSITE_OPERATIONAL_TIER_MISMATCH",
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_INCOMPLETE_OR_UNDERPOWERED",
+        "HOLD_GATE0V_OPERATIONAL_TIER_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r09_b1a_direct_composite_lot_file_top_nested_unicode_duplicate_keys_hold_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": null,
+      "legacy_passed": null,
+      "legacy_tier": null,
+      "legacy_resolved_pvid": null,
+      "gate0v_passed": null,
+      "gate0v_verdict": null,
+      "expected_token": "HOLD_COMPOSITE_AMBIGUOUS_OR_NONCANONICAL_LOT_JSON:DUPLICATE_JSON_KEY",
+      "exit_code": 2,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_INVALID_INPUT_JSON",
+        "HOLD_COMPOSITE_AMBIGUOUS_OR_NONCANONICAL_LOT_JSON:DUPLICATE_JSON_KEY",
+        "HOLD_COMPOSITE_MALFORMED_LOT_JSON:StrictJSONDecodeError"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r09_b1b_direct_composite_lot_file_nan_infinity_constants_hold_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": null,
+      "legacy_passed": null,
+      "legacy_tier": null,
+      "legacy_resolved_pvid": null,
+      "gate0v_passed": null,
+      "gate0v_verdict": null,
+      "expected_token": "HOLD_COMPOSITE_AMBIGUOUS_OR_NONCANONICAL_LOT_JSON:NON_STANDARD_JSON_CONSTANT",
+      "exit_code": 2,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_INVALID_INPUT_JSON",
+        "HOLD_COMPOSITE_AMBIGUOUS_OR_NONCANONICAL_LOT_JSON:NON_STANDARD_JSON_CONSTANT",
+        "HOLD_COMPOSITE_MALFORMED_LOT_JSON:StrictJSONDecodeError"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r09_b1c_external_store_registry_dir_record_and_dir_archive_dup_key_nan_hold_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+      "exit_code": 2,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_MISSING_OR_INVALID_ARCHIVED_BANK_PAYLOAD",
+        "HOLD_COMPOSITE_PRIOR_BANK_QUAL_ARCHIVED_BANK_PAYLOAD_AMBIGUOUS_OR_NONCANONICAL_JSON_NON_STANDARD_JSON_CONSTANT",
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_INCOMPLETE_OR_UNDERPOWERED"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r09_m1_composite_coupled_nw08_ocr_json_pass_fail_and_strict_json_hold",
+      "expected_verdict": "PASS_0_FAIL_3_HOLD_2",
+      "actual_verdict": "PASS_0_FAIL_3_HOLD_2",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_BANK_QUALIFICATION",
+      "expected_token": "FAIL_HARD_STOP_NW08_3D_FVM_BELOW_15MMHG_FLOOR",
+      "exit_code": 0,
+      "hard_stops": [
+        "FAIL_HARD_STOP_NW08_3D_FVM_BELOW_15MMHG_FLOOR"
+      ],
+      "holds": [
+        "HOLD_INVALID_INPUT_JSON",
+        "HOLD_NW08_AMBIGUOUS_OR_NONCANONICAL_OCR_JSON:DUPLICATE_JSON_KEY"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r09_b1d_in_memory_nonfinite_float_composite_payload_fails_closed_hold",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_BANK_QUALIFICATION",
+      "expected_token": "HOLD_COMPOSITE_NONCANONICAL_OR_NONFINITE_PAYLOAD",
+      "exit_code": 2,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_NONCANONICAL_OR_NONFINITE_PAYLOAD",
+        "HOLD_COMPOSITE_PAYLOAD_SHA256_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r10_b1a_coupled_clinical_lot_matched_passing_bound_ocr_passes_exit_0",
+      "expected_verdict": "PASS_COMPOSITE_CLINICAL_RELEASE",
+      "actual_verdict": "PASS_COMPOSITE_CLINICAL_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": null,
+      "exit_code": 0,
+      "hard_stops": [],
+      "holds": [],
+      "passed": true
+    },
+    {
+      "case": "r10_b1b_coupled_clinical_lot_route_swap_r1_350_to_r2_dz40_held_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": "HOLD_NW08_COUPLED_ROUTE_ID_MISMATCH",
+      "exit_code": 2,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_NW08_COUPLED_ROUTE_ID_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r10_b1c_coupled_clinical_lot_matched_failing_r1_350_ocr_hard_stop_exit_3",
+      "expected_verdict": "FAIL_HARD_STOP_COMPOSITE_RELEASE",
+      "actual_verdict": "FAIL_HARD_STOP_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": "FAIL_HARD_STOP_NW08_3D_FVM_BELOW_15MMHG_FLOOR",
+      "exit_code": 3,
+      "hard_stops": [
+        "FAIL_HARD_STOP_NW08_3D_FVM_BELOW_15MMHG_FLOOR"
+      ],
+      "holds": [],
+      "passed": true
+    },
+    {
+      "case": "r10_b1d_coupled_stale_hash_mismatched_ids_tampered_digest_unbound_and_missing_route_held_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": "HOLD_NW08_COUPLED_LOT_MISSING_PLANNED_ROUTE",
+      "exit_code": 2,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_NW08_COUPLED_LOT_MISSING_PLANNED_ROUTE"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r10_b1e_coupled_external_trusted_store_nw08_ocr_records_both_layouts_pass_and_unregistered_hold",
+      "expected_verdict": "PASS_0_AND_UNREGISTERED_HOLD_2",
+      "actual_verdict": "PASS_0_AND_UNREGISTERED_HOLD_2",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": "HOLD_NW08_COUPLED_UNVERIFIED_EXTERNAL_OCR_STORE_RECORD",
+      "exit_code": 0,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_UNVERIFIED_EXTERNAL_APPROVAL_STORE",
+        "HOLD_NW08_COUPLED_UNVERIFIED_EXTERNAL_OCR_STORE_RECORD"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r10_b2_composite_cli_boundary_unhashable_list_tier_and_10pow400_ocr_structured_hold_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": "HOLD_NW08_AMBIGUOUS_OR_NONCANONICAL_OCR_JSON",
+      "exit_code": 2,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_INVALID_INPUT_JSON",
+        "HOLD_NW08_AMBIGUOUS_OR_NONCANONICAL_OCR_JSON:NON_FINITE_JSON_FLOAT",
+        "HOLD_NW08_MALFORMED_OCR_JSON:StrictJSONDecodeError"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r11_b1_required_nw08_ocr_4state_matrix_api_and_cli_fail_preserved_strict_bool",
+      "expected_verdict": "HOLD2_HOLD2_FAIL3_PASS0_BIOFAIL3",
+      "actual_verdict": "S1_2_S2_2_S3_3_S4_0_BF_3",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": "HOLD_NW08_REQUIRED_OCR_RECORD_MISSING",
+      "exit_code": 0,
+      "hard_stops": [
+        "FAIL_HARD_STOP_NW08_3D_FVM_BELOW_15MMHG_FLOOR"
+      ],
+      "holds": [
+        "HOLD_NW08_REQUIRED_OCR_RECORD_MISSING"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r11_b3_clustered_deff_2p0161_composite_lot_held_cluster_level_inference_exit_2",
+      "expected_verdict": "HOLD_CLUSTERED_DEFF_GT_1_REQUIRES_CLUSTER_LEVEL_INFERENCE",
+      "actual_verdict": "HOLD_CLUSTERED_DEFF_GT_1_REQUIRES_CLUSTER_LEVEL_INFERENCE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_CLUSTERED_DEFF_GT_1_REQUIRES_CLUSTER_LEVEL_INFERENCE",
+      "expected_token": "HOLD_CLUSTERED_DEFF_GT_1_REQUIRES_CLUSTER_LEVEL_INFERENCE",
+      "exit_code": 2,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_CLUSTERED_DEFF_GT_1_REQUIRES_CLUSTER_LEVEL_INFERENCE",
+        "HOLD_CLUSTERED_DEFF_GT_1_REQUIRES_CLUSTER_LEVEL_INFERENCE",
+        "HOLD_GATE0V_KILL_CLUSTERED_DEFF_GT_1_REQUIRES_CLUSTER_LEVEL_INFERENCE_NORMOXIA_BASELINE_BETA"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r11_b4_depth_gt_64_and_injected_recursion_error_composite_lot_ocr_and_store_hold_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": "JSON_DEPTH_OR_RECURSION_LIMIT_EXCEEDED",
+      "exit_code": 2,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_INVALID_INPUT_JSON",
+        "HOLD_COMPOSITE_AMBIGUOUS_OR_NONCANONICAL_LOT_JSON:JSON_DEPTH_OR_RECURSION_LIMIT_EXCEEDED",
+        "HOLD_COMPOSITE_MALFORMED_LOT_JSON:StrictJSONDecodeError"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r12_b1_sampling_spec_missing_invalid_6_to_3_partition_mismatch_hold_bio_fail_preserved",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_INSUFFICIENT_INDEPENDENT_BIOLOGICAL_UNITS",
+      "exit_code": 2,
+      "hard_stops": [
+        "FAIL_HARD_STOP_SPECULATIVE_CXADR_KO_BARRED_FROM_ACTIVE_GATE0V"
+      ],
+      "holds": [
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_INCOMPLETE_OR_UNDERPOWERED",
+        "HOLD_INSUFFICIENT_INDEPENDENT_BIOLOGICAL_UNITS",
+        "HOLD_SAMPLING_UNIT_PARTITION_MISMATCH_OR_INSUFFICIENT_UNITS"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r12_b2_coupled_nw08_ocr_underflow_neg_1e_minus_400_and_signed_zero_hold_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": "HOLD_NW08_AMBIGUOUS_OR_NONCANONICAL_OCR_JSON:NONZERO_FLOAT_UNDERFLOW_REJECTED",
+      "exit_code": 2,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_INVALID_INPUT_JSON",
+        "HOLD_NW08_AMBIGUOUS_OR_NONCANONICAL_OCR_JSON:NONZERO_FLOAT_UNDERFLOW_REJECTED",
+        "HOLD_NW08_MALFORMED_OCR_JSON:StrictJSONDecodeError"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r12_b2_composite_lot_deff_json_number_vs_string_1p00000000000000001_identical_clustered_hold",
+      "expected_verdict": "HOLD_CLUSTERED_DEFF_GT_1_REQUIRES_CLUSTER_LEVEL_INFERENCE",
+      "actual_verdict": "HOLD_CLUSTERED_DEFF_GT_1_REQUIRES_CLUSTER_LEVEL_INFERENCE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_CLUSTERED_DEFF_GT_1_REQUIRES_CLUSTER_LEVEL_INFERENCE",
+      "expected_token": "HOLD_CLUSTERED_DEFF_GT_1_REQUIRES_CLUSTER_LEVEL_INFERENCE",
+      "exit_code": 2,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_CLUSTERED_DEFF_GT_1_REQUIRES_CLUSTER_LEVEL_INFERENCE",
+        "HOLD_CLUSTERED_DEFF_GT_1_REQUIRES_CLUSTER_LEVEL_INFERENCE",
+        "HOLD_GATE0V_KILL_CLUSTERED_DEFF_GT_1_REQUIRES_CLUSTER_LEVEL_INFERENCE_NORMOXIA_BASELINE_BETA"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r13_b1_single_cell_adverse_per_unit_counts_supplemental_arm_composite_hard_stop_both_stores",
+      "expected_verdict": "FAIL_HARD_STOP_COMPOSITE_RELEASE",
+      "actual_verdict": "FAIL_HARD_STOP_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "FAIL_HARD_STOP",
+      "expected_token": "HARD_STOP_ADVERSE_PER_UNIT_POST_AP1903_VIRAL_ESCAPE",
+      "exit_code": 3,
+      "hard_stops": [
+        "HARD_STOP_ADVERSE_PER_UNIT_POST_AP1903_VIRAL_ESCAPE",
+        "FAIL_HARD_STOP_SUPPLEMENTAL_POST_AP1903_VIABLE_VIRAL_SURVIVOR_ACTIVE_OR_PERSISTENT_CVB4_INFECTION_BETA",
+        "HARD_STOP_ADVERSE_PER_UNIT_CONTRADICTS_AGGREGATE_OR_BREACHES_KILL_FLOOR"
+      ],
+      "holds": [],
+      "passed": true
+    },
+    {
+      "case": "r13_b1_multi_well_malformed_row_plus_adverse_survivor_composite_preserves_hard_stop",
+      "expected_verdict": "FAIL_HARD_STOP_COMPOSITE_RELEASE",
+      "actual_verdict": "FAIL_HARD_STOP_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "FAIL_HARD_STOP",
+      "expected_token": "HARD_STOP_ADVERSE_PER_UNIT_POST_AP1903_VIRAL_ESCAPE",
+      "exit_code": 3,
+      "hard_stops": [
+        "HARD_STOP_ADVERSE_PER_UNIT_POST_AP1903_VIRAL_ESCAPE",
+        "FAIL_HARD_STOP_SUPPLEMENTAL_POST_AP1903_VIABLE_VIRAL_SURVIVOR_ACTIVE_OR_PERSISTENT_CVB4_INFECTION_BETA",
+        "HARD_STOP_ADVERSE_PER_UNIT_CONTRADICTS_AGGREGATE_OR_BREACHES_KILL_FLOOR"
+      ],
+      "holds": [],
+      "passed": true
+    },
+    {
+      "case": "r13_b2_composite_within_unit_direct_infected_veh_125_gt_90_contradiction_hold_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": false,
+      "gate0v_verdict": "HOLD_INCOMPLETE_OR_UNDERPOWERED",
+      "expected_token": "HOLD_SAMPLING_UNIT_SUBSET_OR_ID_CONTRADICTION",
+      "exit_code": 2,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_INCOMPLETE_OR_UNDERPOWERED",
+        "HOLD_SAMPLING_UNIT_SUBSET_OR_ID_CONTRADICTION",
+        "HOLD_GATE0V_KILL_DIRECT_INFECTED_VEH_UNIT_SUBSET_CONTRADICTION_ACTIVE_OR_PERSISTENT_CVB4_INFECTION_BETA"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r13_b3_bank_require_trusted_nw08_ocr_rejected_direct_and_archived_replay_both_stores",
+      "expected_verdict": "HOLD_NW08_REQUIRED_OCR_NOT_PERMITTED_ON_BANK_QUALIFICATION",
+      "actual_verdict": "HOLD_NW08_REQUIRED_OCR_NOT_PERMITTED_ON_BANK_QUALIFICATION",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_BANK_QUALIFICATION",
+      "expected_token": "HOLD_NW08_REQUIRED_OCR_NOT_PERMITTED_ON_BANK_QUALIFICATION",
+      "exit_code": 2,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_NW08_REQUIRED_OCR_NOT_PERMITTED_ON_BANK_QUALIFICATION"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r13_b4_composite_live_pass_all_tiers_emit_qualification_scope_and_physical_complete_false",
+      "expected_verdict": "PASS_COMPOSITE_CLINICAL_RELEASE",
+      "actual_verdict": "PASS_COMPOSITE_CLINICAL_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": "CONDITIONAL_ON_MODELED_ASSUMPTIONS_PENDING_PHYSICAL_QUALIFICATION",
+      "exit_code": 0,
+      "hard_stops": [],
+      "holds": [],
+      "passed": true
+    },
+    {
+      "case": "r13_m1_m2_composite_neg_zero_int_rejected_and_unvalidated_deff_none",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": "INVALID_NEGATIVE_OR_SIGNED_ZERO_BOUNDARY_VALUE",
+      "exit_code": 2,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_INVALID_INPUT_JSON",
+        "HOLD_NW08_AMBIGUOUS_OR_NONCANONICAL_OCR_JSON:INVALID_NEGATIVE_OR_SIGNED_ZERO_BOUNDARY_VALUE",
+        "HOLD_NW08_MALFORMED_OCR_JSON:StrictJSONDecodeError"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r14_b1_coupled_mesh_reversals_r1_390_and_r2_dz40_route_to_hold_exit_2",
+      "expected_verdict": "HOLD_COMPOSITE_RELEASE",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": "HOLD_NW08_MESH_CONVERGENCE_STRADDLES_15MMHG_FLOOR",
+      "exit_code": 2,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_NW08_MESH_CONVERGENCE_STRADDLES_15MMHG_FLOOR"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r14_b2_coupled_bare_se_held_exit_2_and_student_t_n6_flips_to_fail_exit_3",
+      "expected_verdict": "HOLD_2_FAIL_3",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE_2__FAIL_HARD_STOP_COMPOSITE_RELEASE_3",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": "HOLD_NW08_OCR_MISSING_UNCERTAINTY_MODEL_OR_DF",
+      "exit_code": 0,
+      "hard_stops": [
+        "FAIL_HARD_STOP_NW08_3D_FVM_BELOW_15MMHG_FLOOR"
+      ],
+      "holds": [
+        "HOLD_NW08_OCR_MISSING_UNCERTAINTY_MODEL_OR_DF",
+        "HOLD_NW08_OCR_INVALID_PARAMETERS:ValueError:HOLD_NW08_OCR_MISSING_UNCERTAINTY_MODEL_OR_DF:NW-08 OCR records with uncertainty_se > 0 (or df/upper-bound specifications) require explicit ocr_uncertainty_model ('STUDENT_T_ESTIMATED_SE', 'KNOWN_SIGMA_NORMAL', or 'INDEPENDENT_JUSTIFIED_UPPER_BOUND')"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r14_b3_concurrent_direct_and_wrapper_shared_lock_identical_serial_concurrent_results",
+      "expected_verdict": "SHARED_LOCK_AND_EXACT_CONCURRENT_PARITY",
+      "actual_verdict": "SHARED_LOCK_AND_EXACT_CONCURRENT_PARITY",
+      "operational_tier": "CROSS_INTERFACE_CONCURRENCY",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": null,
+      "exit_code": 0,
+      "hard_stops": [],
+      "holds": [],
+      "passed": true
+    },
+    {
+      "case": "r16_b1_coupled_zero_se_inferential_models_held_exit_2_det_pass_pos_se_fail_bio_hard_stop_exit_3",
+      "expected_verdict": "HOLD_2_DET_PASS_0_BIO_FAIL_3",
+      "actual_verdict": "HOLD_COMPOSITE_RELEASE_2__HOLD_COMPOSITE_RELEASE_2__PASS_COMPOSITE_CLINICAL_RELEASE_0__FAIL_HARD_STOP_COMPOSITE_RELEASE_3",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "expected_token": "HOLD_NW08_INFERENTIAL_MODEL_REQUIRES_POSITIVE_SE",
+      "exit_code": 2,
+      "hard_stops": [
+        "FAIL_HARD_STOP_GATE0V_B_SUPPLEMENTAL_HCMV_LATENT_REACTIVATION_OUTGROWTH"
+      ],
+      "holds": [
+        "HOLD_NW08_INFERENTIAL_MODEL_REQUIRES_POSITIVE_SE",
+        "HOLD_NW08_OCR_INVALID_PARAMETERS:ValueError:HOLD_NW08_INFERENTIAL_MODEL_REQUIRES_POSITIVE_SE:STUDENT_T_ESTIMATED_SE requires strictly positive uncertainty_se > 0 (got uncertainty_se=0.0); use ZERO_UNCERTAINTY_DETERMINISTIC_POINT for deterministic zero-SE point evaluation"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r17_b1_composite_sampling_unit_reconciliation_calibrants_and_neg_ctrl_a_through_e",
+      "expected_verdict": "PASS_0_HOLDS_2_HARD_STOP_3",
+      "actual_verdict": "PASS_COMPOSITE_BANK_QUALIFICATION_0__HOLD_COMPOSITE_RELEASE_2__HOLD_COMPOSITE_RELEASE_2__HOLD_COMPOSITE_RELEASE_2__FAIL_HARD_STOP_COMPOSITE_RELEASE_3",
+      "operational_tier": "BANK_QUALIFICATION",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_BANK_QUALIFICATION",
+      "checked_partitions": 209,
+      "reconciled_partitions": 209,
+      "expected_token": "HOLD_SAMPLING_UNIT_PARTITION_MISMATCH_OR_INSUFFICIENT_UNITS",
+      "exit_code": 0,
+      "hard_stops": [
+        "FAIL_HARD_STOP_POST_AP1903_VIABLE_VIRAL_SURVIVOR_ACTIVE_OR_PERSISTENT_CVB4_INFECTION_BETA"
+      ],
+      "holds": [
+        "HOLD_COMPOSITE_GATE0V_NOT_PASSED:HOLD_INCOMPLETE_OR_UNDERPOWERED",
+        "HOLD_SAMPLING_UNIT_PARTITION_MISMATCH_OR_INSUFFICIENT_UNITS",
+        "HOLD_GATE0V_KILL_SAMPLING_UNIT_PARTITION_MISMATCH_ACTIVE_OR_PERSISTENT_CVB4_INFECTION_BETA_SPIKE_CALIBRANT_MISSING_OR_NON_COLLECTION_PER_UNIT_COUNTS"
+      ],
+      "passed": true
+    },
+    {
+      "case": "r17_b2_m1_coupled_sub_ulp_upward_solver_scale_old_z_held_and_direct_dispatch_scope",
+      "expected_verdict": "PASS_0_OLDZ_HOLD_2_NEWZ_PASS_0",
+      "actual_verdict": "PASS_COMPOSITE_CLINICAL_RELEASE_0__HOLD_COMPOSITE_RELEASE_2__PASS_COMPOSITE_CLINICAL_RELEASE_0",
+      "operational_tier": "LOT_RELEASE_SURROGATE",
+      "legacy_passed": true,
+      "legacy_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "legacy_resolved_pvid": "ISLET1_A4_ARM1B",
+      "gate0v_passed": true,
+      "gate0v_verdict": "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+      "sub_ulp_t6_native_scale_f64": 1.0000000000000002,
+      "sub_ulp_t6_effective_ocr_f64": 1.0970000000000002,
+      "expected_token": "HOLD_NW08_OCR_INVALID_PARAMETERS",
+      "exit_code": 0,
+      "hard_stops": [],
+      "holds": [
+        "HOLD_NW08_OCR_INVALID_PARAMETERS:ValueError:Require conservative one-sided >=95% confidence quantile z_one_sided_95 >= 1.644853626951472714863848907991632136083195744275322071769673; got Decimal('1.6448536269514722')"
+      ],
+      "passed": true
+    }
+  ]
+}
