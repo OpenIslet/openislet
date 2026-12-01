@@ -46,9 +46,10 @@ SCAN_GLOBS = (
 ESUMMARY_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id="
 
 PMID_RE = re.compile(r"PMID:? ?(\d{6,8})\b")
-# "Lei et al. 2022 PMID:...", "Saunders et al. 2019 Cell Metab PMID:...", "Wu 2024 PMID:...", "Lin et al. 2023 (PMID:...)"
+SENTINEL_PMIDS = frozenset({"99999999"})
+# "Lei et al. 2022 PMID:...", "Saunders et al. 2019 Cell Metab PMID:...", "Reichman et al. NEJM 2025 (PMID:...)", "Wu 2024 PMID:...", "Lin et al. 2023 (PMID:...)"
 LABEL_RE = re.compile(
-    r"([A-Z][A-Za-zÀ-ſ\-' ]{1,40}?)(?: et al\.?| & [A-Z][A-Za-zÀ-ſ\-]+)?,? ?\(?((?:19|20)\d{2})\)?"
+    r"([A-Z][A-Za-zÀ-ſ\-' ]{1,40}?)(?:(?: et al\.?| & [A-Z][A-Za-zÀ-ſ\-]+)(?:,? [A-Z][A-Za-z.\-]{1,20}(?: [A-Z][A-Za-z.\-]{1,20}){0,2})?)?,? ?\(?((?:19|20)\d{2})\)?"
     r"[\s,;:\[\(`]{0,6}(?:[A-Za-z0-9 ./\-]{0,24}?)PMID:? ?(\d{6,8})\b"
 )
 MALFORMED_YEAR_RE = re.compile(
@@ -87,8 +88,11 @@ def harvest() -> tuple[dict[str, list[str]], list[tuple[str, str, str, str]]]:
         rel = path.relative_to(ROOT).as_posix()
         for lineno, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
             for m in PMID_RE.finditer(line):
-                where[m.group(1)].append(f"{rel}:{lineno}")
+                if m.group(1) not in SENTINEL_PMIDS:
+                    where[m.group(1)].append(f"{rel}:{lineno}")
             for m in LABEL_RE.finditer(line):
+                if m.group(3) in SENTINEL_PMIDS:
+                    continue
                 name = m.group(1).strip().split()[-1]
                 labels.append((f"{rel}:{lineno}", name, m.group(2), m.group(3)))
             if path.name != "test_citations_resolve.py":

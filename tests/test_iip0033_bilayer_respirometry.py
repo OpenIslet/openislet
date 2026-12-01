@@ -148,14 +148,14 @@ def test_05_ring1_corpus_6_studies_and_citation_accuracy() -> None:
     docs = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in ext_files}
     for pmid in new_pmids:
         assert pmid in docs, f"Missing new Ring-1 study {pmid}"
-    assert sum(len(d.get("arms", [])) for d in docs.values()) == 787
+    assert sum(len(d.get("arms", [])) for d in docs.values()) == 783
     assert sum(
         1
         for d in docs.values()
         for a in d.get("arms", [])
         if a.get("is_reference_control") is True
     ) == 87
-    assert sum(len(d.get("atomic_effects", [])) for d in docs.values()) == 3233
+    assert sum(len(d.get("atomic_effects", [])) for d in docs.values()) == 3220
 
     # Verify verified primary-source citations on Jin (Day 105 Fig. 6F / Day 182 Fig. 7) & Balboni (Methods 2.11)
     jin_text = json.dumps(docs["41536981"])

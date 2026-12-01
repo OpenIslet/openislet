@@ -17,7 +17,7 @@
       "Pillar2_Immune_Cloaking_Autoantigen_Neoantigen_Stealth",
       "Pillar4_Engraftment_Vascularization_Oxygenation_Devices"
     ],
-    "max_biological_fidelity_tier": "Tier_1_Human_InVivo"
+    "max_biological_fidelity_tier": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
   },
   "screening_decision": {
     "included": true,
@@ -116,7 +116,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
+        "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:26916086 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=066e56748d4bb9d5cbd14e088561d1e4ba8e955f6a3b1fb342c79c83ae77ef92]",
       "focal_arm_id": "pmid26916086_arm1",
@@ -141,7 +141,7 @@
         "comparator_label": null,
         "endpoint_name": "InVivo_Glycemic_Cure_and_Graft_Longevity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_1_Human_InVivo)",
+        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -172,7 +172,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
+        "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
       "verbatim_evidence_quote": "B: Glycemic profile during IVGTT performed in selected animals (n = 3) 2 months after transplant compared with that of naïve animals (n = 3).",
       "focal_arm_id": "pmid26916086_arm1",
@@ -197,7 +197,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": "2 months",
-        "population_or_model": "Primary_Human_Islet (Tier_1_Human_InVivo)",
+        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -228,7 +228,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
+        "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:26916086 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=2c5ceccdfdbc0c734309575a9aa754ead4b046e0e179bb6e3be3c55067618b70]",
       "focal_arm_id": "pmid26916086_arm1",
@@ -253,7 +253,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_1_Human_InVivo)",
+        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -284,7 +284,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
+        "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:26916086 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=836e0d15b2cabfaa757e3f4f4055b2d5f96acc5a6935d639745401563e84a0ee]",
       "focal_arm_id": "pmid26916086_arm1",
@@ -309,7 +309,7 @@
         "comparator_label": null,
         "endpoint_name": "InVivo_Glycemic_Cure_and_Graft_Longevity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_1_Human_InVivo)",
+        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -340,7 +340,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
+        "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:26916086 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=1bf1a07142b6a49ae21a7f1e62438d66a5004819f0f2f07ea6d6c77f8b2cb2e1]",
       "focal_arm_id": "pmid26916086_arm1",
@@ -365,7 +365,7 @@
         "comparator_label": null,
         "endpoint_name": "InVivo_Glycemic_Cure_and_Graft_Longevity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_1_Human_InVivo)",
+        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -396,7 +396,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
+        "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:26916086 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=8f9749b8856d9104877254e4c6f978541d7929c85ae70f931aa1dc25ae228f71]",
       "focal_arm_id": "pmid26916086_arm1",
@@ -421,7 +421,7 @@
         "comparator_label": null,
         "endpoint_name": "Allo_T_Cell_or_DSA_Survival",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_1_Human_InVivo)",
+        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -452,7 +452,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
+        "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:26916086 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=580d573ddff6967371200ca63e8a74f24f3341abce58f98db5298c27881e3603]",
       "focal_arm_id": "pmid26916086_arm1",
@@ -477,7 +477,7 @@
         "comparator_label": null,
         "endpoint_name": "InVivo_Glycemic_Cure_and_Graft_Longevity",
         "timepoint": "2 days",
-        "population_or_model": "Primary_Human_Islet (Tier_1_Human_InVivo)",
+        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "days",
         "contrast_type": "right_censored_followup_observation"
       }
@@ -508,7 +508,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
+        "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:26916086 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=41fabf9cf814a9f933986f60fede6335d712ed01422137a8b537c38bd44dca4b]",
       "focal_arm_id": "pmid26916086_arm1",
@@ -533,7 +533,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": "2 months",
-        "population_or_model": "Primary_Human_Islet (Tier_1_Human_InVivo)",
+        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }

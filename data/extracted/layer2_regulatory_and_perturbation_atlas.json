@@ -7013,15 +7013,15 @@
         "41542419",
         "42430558"
       ],
-      "eligible_effect_records": 3131,
+      "eligible_effect_records": 3118,
       "duplicate_exact_effect_records_skipped": 0
     },
     "input_provenance": {
       "ring1_atomic_effects": {
         "path": "data/extracted/ring1_atomic_effects_v0.5.jsonl",
-        "sha256": "f365a14b104933a8d4a6e21ccbec888036d45d4b6df905c65fa78c5f7cfd2caf",
-        "bytes": 9274613,
-        "unique_effect_records": 3233
+        "sha256": "87a37de6f8e413e42a82f79254d61d8b4eb6aa879cc9776eb3377661dbcfbb0a",
+        "bytes": 9239937,
+        "unique_effect_records": 3220
       },
       "raw_reference_object_sha256": "508f207e2a5c025d0e72963a82c91469f3305dfb4286afd678cfc7e9ad21d173",
       "construct_verification_object_sha256": "462f0560436b2142ce667ece4010cb7f7f1434a739ece69fdf6ad905bd3725f1",
@@ -7038,7 +7038,7 @@
       "jaspar_b2m_irf1_log2_odds": 17.6728,
       "jaspar_b2m_bounded_motif_activation": 0.88364,
       "eta_2a_ribosomal_skipping_downstream_factor": 0.88,
-      "ring1_unique_records_deduplicated_count": 3233,
+      "ring1_unique_records_deduplicated_count": 3220,
       "ring1_directional_study_gene_links_count": 121,
       "ring1_continuous_evidence_weight": 0.817568,
       "ring1_gene_effect_evidence_counts": {
@@ -33382,7 +33382,7 @@
     ]
   },
   "public_effects_provenance_rebinding": {
-    "canonical_original_effects_sha256": "25e94ebf1d2779e9540b8096a3b8980e34b628835b8f302a4e494ebd6cc8cbdc",
+    "canonical_original_effects_sha256": "8984ce227f1d0cd41828fb00f018fd4757524f1645eba82ea4863cfa1ea69b3f",
     "status": "REPLAYED_PUBLIC_BYTES_NUMERICAL_AND_SEMANTIC_OUTPUTS_IDENTICAL",
     "qualification": "Source redaction changes byte identity; only input fingerprints are rebound. No new prediction or assay is claimed."
   }

@@ -159,6 +159,7 @@ def test_off_lattice_pwm_is_rejected_before_inconsistent_probability_calibration
 def test_pfm_rounding_cannot_certify_a_nine_unit_pwm_mismatch(source):
     entry = copy.deepcopy(source[1]["jaspar_pwms"]["MA0079.5"])
     entry["log2_odds_pwm"]["A"][0] = round(entry["log2_odds_pwm"]["A"][0] + .0009, 4)
+    entry.pop("pwm_matrix_sha256", None)
     with pytest.raises(ValueError, match="PFM-to-PWM mismatch"):
         l2.scan_jaspar_pwm("ACGTACGTACGT", entry)
 

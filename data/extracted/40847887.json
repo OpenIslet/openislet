@@ -280,62 +280,6 @@
       "measurement_unit": "qualitative_statement",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Neutral_or_NonInferior",
-      "secretome_or_differentiation_penalty_observed": false,
-      "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Rodent_Primary_Islet",
-        "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
-        "Z4_metabolic_and_glucose_load_state": "Study assay condition",
-        "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
-        "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
-      },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:40847887 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=d383909467a38e85ca5fcb91f78fd951812a5c7debbe36e7608b6b4f81e500db]",
-      "focal_arm_id": "pmid40847887_arm1",
-      "comparator_arm_id": null,
-      "p_value_relation": null,
-      "p_value_bound": null,
-      "direction_adjudication_method": "rule_based_heuristic",
-      "dispersion_type": "Not_Reported_in_Source_Sentence",
-      "n_unit": "unspecified_in_source",
-      "censoring_note": "Not_Time_To_Event_Endpoint",
-      "endpoint_polarity_registry": {
-        "polarity_class": "Lower_Is_Better_Hazard_Endpoint",
-        "orientation_sign": -1,
-        "matched_lexicon_term": "apoptosis"
-      },
-      "dossier_sha256": "0fb24935da31e4a694ad3c0044e3cd64e2311615f2eadb3e24a56ed4709bcafa",
-      "source_span": "fulltext_data_sections.results_paragraphs[0][0:215]|norm=exact",
-      "quote_source_dossier_pmid": "40847887",
-      "statistic_type": "qualitative_statement_only",
-      "contrast_metadata": {
-        "intervention_label": "BetaCell_Survival_and_Glycemic_Cure",
-        "comparator_label": null,
-        "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
-        "timepoint": null,
-        "population_or_model": "Rodent_Primary_Islet (Tier_4_Rodent_or_Xenogeneic_Only)",
-        "units": "qualitative_statement",
-        "contrast_type": "qualitative_statement_only"
-      }
-    },
-    {
-      "effect_id": "pmid40847887_eff5",
-      "source_figure_or_table": "Results para 1",
-      "focal_factor_X": "BetaCell_Survival_and_Glycemic_Cure",
-      "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
-      "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Lower_Is_Better_Hazard_Endpoint | orientation_sign=-1 | unit=qualitative_statement]",
-      "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
-      "treatment_mean": null,
-      "treatment_sd_or_sem": null,
-      "treatment_n": null,
-      "control_mean": null,
-      "control_sd_or_sem": null,
-      "control_n": null,
-      "measurement_unit": "qualitative_statement",
-      "log_response_ratio_or_smd": null,
-      "p_value": null,
       "effect_direction": "Protective_or_Improved",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
@@ -377,7 +321,7 @@
       }
     },
     {
-      "effect_id": "pmid40847887_eff6",
+      "effect_id": "pmid40847887_eff5",
       "source_figure_or_table": "Results para 3",
       "focal_factor_X": "BetaCell_Survival_and_Glycemic_Cure",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
@@ -433,7 +377,7 @@
       }
     },
     {
-      "effect_id": "pmid40847887_eff7",
+      "effect_id": "pmid40847887_eff6",
       "source_figure_or_table": "Results para 3",
       "focal_factor_X": "BetaCell_Survival_and_Glycemic_Cure",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
@@ -489,7 +433,7 @@
       }
     },
     {
-      "effect_id": "pmid40847887_eff8",
+      "effect_id": "pmid40847887_eff7",
       "source_figure_or_table": "Results para 4",
       "focal_factor_X": "BetaCell_Survival_and_Glycemic_Cure",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",

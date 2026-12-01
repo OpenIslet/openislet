@@ -307,7 +307,13 @@ def _publish_generation_artifacts(payloads,lock_path):
 def _build_public_combinatorial_pareto_and_ladder(ranking_payload: dict) -> dict:
     """Build a clean, rights-safe, tag-scrubbed public summary of the 2,160-stack combinatorial search,
     the controlled stepping-stone ladder from Sana UP421 (#246) through minimal HIP + niche + switch (#45) to Design A (#1),
-    the K = 0..7 edit-budget Pareto frontier, and one-way engineering-prior tornado swings."""
+    the 8-row best-design table at each exact edit count K = 0..7 (where K = 0..4 form the 5-point non-dominated
+    Pareto frontier and K = 5..7 are dominated by K = 4), and one-way engineering-prior tornado swings.
+
+    Terminology note (ASTRA-29 / ASTRA-33): The 97.17% / 2.69% / 0.14% variance shares (and 99.8542% structural
+    share of component variance sum) describe 12,960 pooled pediatric gate logits (2,160 designs x 6 pediatric gates),
+    NOT composite-score variance. The emitted JSON keys and caveat string below remain byte-frozen to preserve the
+    v0.8.0 SHA-256 contract pin (591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575)."""
     stacks = ranking_payload.get("all_evaluated_combinatorial_stacks") or []
     by_id = {s["combination_id"]: s for s in stacks}
     test_of = lambda gate: str(gate or "").split("_", 1)[0].replace("Gate", "")
@@ -438,6 +444,12 @@ def _build_public_combinatorial_pareto_and_ladder(ranking_payload: dict) -> dict
                 "design_a_remains_rank1_at_both_bounds": bool(rec["scenario_a_remains_rank1_at_both_bounds"]),
             }
 
+    # Frozen v0.8.0 payload strings (SHA-256 pin 591ddeb9...):
+    # - ASTRA-29: assumptions_pct (97.17%) / overlap_pct (2.69%) / findings_pct (0.14%) (and 99.8542% structural
+    #   share of component variance sum) describe 12,960 pooled pediatric gate logits (2,160 designs x 6 pediatric gates),
+    #   NOT composite-score variance.
+    # - ASTRA-33: pareto_frontier_by_edit_count_K (8 rows) reports the best design at each exact edit count K = 0..7,
+    #   with K = 0..4 forming the 5-point non-dominated Pareto frontier and K = 5..7 dominated by K = 4.
     return {
         "schema_version": "openislet_combinatorial_pareto_and_ladder_v0.8.0",
         "project": "OpenIslet.org (Project Islet-1) — Public Combinatorial Search Summary, Controlled Stepping-Stone Ladder & Edit-Budget Pareto Frontier",
@@ -529,6 +541,7 @@ def _generate_release_manifest() -> None:
         ".github/openislet-mark-dark.svg",
         ".github/ISSUE_TEMPLATE/config.yml",
         ".github/ISSUE_TEMPLATE/files-problem.yml",
+        ".github/workflows/ci.yml",
         "requirements.txt",
         "pyproject.toml",
         ".licenses/alphafold_database_fetch_and_analyze_LICENSE.txt",
@@ -800,6 +813,18 @@ def _generate_release_manifest() -> None:
             "pilot_experiment_gate": "HIP-core 36-run two-stage bridged, replicated & lead-chassis-confirmatory fractional-factorial protocol specified (requires biological replicate blocking and human sign-off before execution)",
             "mcp_mode": "MODE_A_READ_AND_IIP_PROPOSAL_QUEUE_OPEN_V0_8_0",
         },
+        "variance_decomposition_and_pareto_terminology_note": {
+            "pooled_pediatric_gate_logit_variance_scope": (
+                "The 97.17% structural / 2.69% assumption-evidence covariance / 0.14% empirical gene-signal variance shares "
+                "(and 99.8542% structural share of component variance sum) describe 12,960 pooled pediatric gate logits "
+                "(2,160 designs x 6 pediatric gates), NOT composite-score variance."
+            ),
+            "edit_count_table_vs_nondominated_pareto_frontier": (
+                "The 8-row edit-count table (pareto_frontier_by_edit_count_K in islet1_combinatorial_pareto_and_ladder_v0.8.0.json) "
+                "reports the best design at each exact edit count K = 0..7; K = 0..4 form the 5-point non-dominated Pareto frontier, "
+                "while K = 5..7 are dominated by K = 4."
+            ),
+        },
         "preprint_publication_deduplication_registry": {
             "40832357": {
                 "preprint_doi": "10.1101/2025.08.12.669867",
@@ -851,6 +876,7 @@ def _generate_release_manifest() -> None:
                 ".github/openislet-mark-dark.svg",
                 ".github/ISSUE_TEMPLATE/config.yml",
                 ".github/ISSUE_TEMPLATE/files-problem.yml",
+                ".github/workflows/ci.yml",
                 "requirements.txt",
                 "pyproject.toml",
                 ".licenses/*.txt",

@@ -79,25 +79,45 @@
   ],
   "review_records_excluded_from_graph": [
     {
+      "pmid": "16435302",
+      "exclusion_reason": "Bibliographic review/context, not an independent experimental study"
+    },
+    {
       "pmid": "35482056",
+      "exclusion_reason": "Bibliographic review/context, not an independent experimental study"
+    },
+    {
+      "pmid": "38099391",
+      "exclusion_reason": "Bibliographic review/context, not an independent experimental study"
+    },
+    {
+      "pmid": "41574859",
+      "exclusion_reason": "Bibliographic review/context, not an independent experimental study"
+    },
+    {
+      "pmid": "42613697",
       "exclusion_reason": "Bibliographic review/context, not an independent experimental study"
     }
   ],
-  "total_arms_extracted": 787,
-  "total_atomic_effects_extracted": 3233,
+  "total_arms_extracted": 783,
+  "total_atomic_effects_extracted": 3220,
   "total_effect_modifier_interactions_extracted": 1282,
-  "total_causal_mechanism_edges_extracted": 1075,
+  "total_causal_mechanism_edges_extracted": 1074,
   "multi_hop_cross_study_causal_chains_count": 500,
   "corpus_epistemic_and_fidelity_diagnostics": {
     "active_deduplicated_studies_count": 627,
-    "active_empirical_studies_count": 626,
+    "active_empirical_studies_count": 622,
     "non_superseded_studies_count": 628,
     "superseded_preprint_studies_excluded_count": 14,
     "project_summary_studies_excluded_count": 0,
     "citation_only_studies_excluded_count": 1,
-    "review_studies_in_corpus_count": 1,
+    "review_studies_in_corpus_count": 5,
     "review_studies_pmids": [
-      "35482056"
+      "16435302",
+      "35482056",
+      "38099391",
+      "41574859",
+      "42613697"
     ],
     "active_preprints_without_in_corpus_peer_reviewed_twin_pmids": [
       "38645166",
@@ -126,37 +146,37 @@
       "citation_only_records_excluded": 1,
       "non_superseded_studies_total": 628,
       "active_deduplicated_studies_total": 627,
-      "review_records_flagged": 1,
+      "review_records_flagged": 5,
       "active_preprints_without_in_corpus_twin_flagged": 18,
-      "strict_active_peer_reviewed_empirical_studies_total": 608
+      "strict_active_peer_reviewed_empirical_studies_total": 604
     },
-    "active_deduplicated_arms_count": 772,
-    "active_deduplicated_effects_count": 3131,
+    "active_deduplicated_arms_count": 768,
+    "active_deduplicated_effects_count": 3118,
     "active_deduplicated_modifier_interactions_count": 1232,
-    "active_deduplicated_causal_edges_count": 1034,
-    "non_superseded_arms_count": 773,
-    "non_superseded_effects_count": 3132,
+    "active_deduplicated_causal_edges_count": 1033,
+    "non_superseded_arms_count": 769,
+    "non_superseded_effects_count": 3119,
     "non_superseded_modifier_interactions_count": 1232,
-    "non_superseded_causal_edges_count": 1035,
+    "non_superseded_causal_edges_count": 1034,
     "studies_by_biological_fidelity_tier": {
-      "Tier_1_Human_InVivo": 37,
-      "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse": 36,
+      "Tier_1_Human_InVivo": 34,
+      "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse": 37,
       "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture": 82,
       "Tier_2C_NHP_Allogeneic_or_Autologous_NonIslet": 1,
-      "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse": 317,
-      "Tier_4_Rodent_or_Xenogeneic_Only": 154
+      "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse": 318,
+      "Tier_4_Rodent_or_Xenogeneic_Only": 155
     },
     "studies_by_source_text_type": {
-      "Abstract_Only": 335,
+      "Abstract_Only": 331,
       "FullText_Plus_Supplement_or_GEO": 84,
       "FullText_XML_or_PDF": 207,
-      "Review_or_Commentary": 1
+      "Review_or_Commentary": 5
     },
-    "exact_source_span_verified_effects_count": 3131,
+    "exact_source_span_verified_effects_count": 3118,
     "quantitative_lrr_effects_count": 10,
     "heuristic_penalty_effects_count": 43,
     "direction_and_penalty_method_counts": {
-      "rule_based_heuristic": 2965,
+      "rule_based_heuristic": 2952,
       "source_adjudicated_curated_override": 166
     },
     "adjudication_semantics": "Rule-based heuristic extraction; no independent manual accuracy dataset is attached. Classifier agreement is not measured sensitivity or specificity.",
@@ -168,15 +188,15 @@
       }
     },
     "effects_by_direction": {
-      "Deleterious_or_Impaired": 261,
+      "Deleterious_or_Impaired": 260,
       "Descriptive_or_Unoriented": 36,
-      "Neutral_or_NonInferior": 1539,
-      "Protective_or_Improved": 1295
+      "Neutral_or_NonInferior": 1531,
+      "Protective_or_Improved": 1291
     },
     "effects_by_polarity_orientation_sign": {
-      "-1": 219,
-      "0": 2401,
-      "1": 511
+      "-1": 216,
+      "0": 2393,
+      "1": 509
     },
     "matched_context_multi_hop_chains_count": 50,
     "cross_context_hypothesis_chains_count": 450
@@ -829,8 +849,571 @@
     }
   },
   "shared_cross_study_bridge_nodes": {
+    "Biphasic_GSIS_and_Calcium_Coupling": {
+      "studies_count": 141,
+      "studies": [
+        "PMID:10480601 (Giannoukakis N 1999)",
+        "PMID:11872651 (Han D 2002)",
+        "PMID:16984975 (Chimienti F 2006)",
+        "PMID:17426693 (Jiang W 2007)",
+        "PMID:18021279 (Sweet IR 2008)",
+        "PMID:19133931 (Berman DM 2009)",
+        "PMID:19450229 (Pound LD 2009)",
+        "PMID:20086230 (Vendrame F 2010)",
+        "PMID:20424817 (Wijesekara N 2010)",
+        "PMID:20587750 (Matveyenko AV 2010)",
+        "PMID:20699420 (Keenan HA 2010)",
+        "PMID:20942803 (Pound LD 2011)",
+        "PMID:22829903 (Pound LD 2012)",
+        "PMID:23382449 (Cheng-Xue R 2013)",
+        "PMID:23562090 (Moran A 2013)",
+        "PMID:24658304 (Molina J 2014)",
+        "PMID:25969539 (Liu Y 2015)",
+        "PMID:26179209 (Nagaraju S 2015)",
+        "PMID:26565566 (Xiao F 2016)",
+        "PMID:27163171 (Millman JR 2016)",
+        "PMID:27754787 (Syring KE 2016)",
+        "PMID:28655312 (Jiang Y 2017)",
+        "PMID:28883507 (Scavuzzo MA 2017)",
+        "PMID:29679103 (Balke EM 2018)",
+        "PMID:29862647 (Naziruddin B 2018)",
+        "PMID:29992946 (Amin S 2018)",
+        "PMID:30012675 (Haller MJ 2018)",
+        "PMID:30345348 (Kasputis T 2018)",
+        "PMID:30412052 (Balboa D 2018)",
+        "PMID:30503261 (Ma S 2018)",
+        "PMID:30569273 (Perdigoto AL 2019)",
+        "PMID:30710150 (Nair GG 2019)",
+        "PMID:30930126 (Wang X 2019)",
+        "PMID:30967424 (Haller MJ 2019)",
+        "PMID:31581152 (Zammit NW 2019)",
+        "PMID:31676859 (Dwivedi OP 2019)",
+        "PMID:31839542 (Stock AA 2020)",
+        "PMID:31883920 (Zhou X 2020)",
+        "PMID:32046184 (Gomez Y 2020)",
+        "PMID:32094658 (Hogrebe NJ 2020)",
+        "PMID:32432213 (Menegaz D 2019)",
+        "PMID:32719542 (Cai EP 2020)",
+        "PMID:32814902 (Yoshihara E 2020)",
+        "PMID:33198821 (Liu X 2020)",
+        "PMID:33205073 (Ma H 2020)",
+        "PMID:33404684 (Lithovius V 2021)",
+        "PMID:33632742 (Lin A 2021)",
+        "PMID:33658358 (Sims EK 2021)",
+        "PMID:34035238 (Low BSJ 2021)",
+        "PMID:34345868 (Kenty JH 2021)",
+        "PMID:34407395 (Parent AV 2021)",
+        "PMID:34415483 (Dettmer R 2021)",
+        "PMID:34480863 (Aghazadeh Y 2021)",
+        "PMID:34861146 (Ramzy A 2021)",
+        "PMID:34881312 (Liu S 2021)",
+        "PMID:35028608 (Shapiro AMJ 2021)",
+        "PMID:35115708 (Du Y 2022)",
+        "PMID:35196077 (Ma X 2022)",
+        "PMID:35235779 (Cujba AM 2022)",
+        "PMID:35241836 (Balboa D 2022)",
+        "PMID:35250203 (Kieffer TJ 2021)",
+        "PMID:35294547 (Maxwell KG 2022)",
+        "PMID:35414140 (Chmielowiec J 2022)",
+        "PMID:35666870 (Golec E 2022)",
+        "PMID:35842441 (Ma Q 2022)",
+        "PMID:35851388 (Ma X 2022)",
+        "PMID:35897156 (Paul PK 2022)",
+        "PMID:35918471 (González BJ 2022)",
+        "PMID:35955956 (Panova AV 2022)",
+        "PMID:36055241 (Sintov E 2022)",
+        "PMID:36599351 (Gerace D 2023)",
+        "PMID:36624157 (Liang Z 2023)",
+        "PMID:36823211 (Zhang Y 2023)",
+        "PMID:36846594 (Tremmel DM 2023)",
+        "PMID:36863336 (Deng H 2023)",
+        "PMID:36884057 (van Tienhoven R 2023)",
+        "PMID:36929171 (Rojas-Canales D 2023)",
+        "PMID:36980244 (Sui L 2023)",
+        "PMID:36982731 (Perez-Serna AA 2023)",
+        "PMID:36988639 (Roca-Rivada A 2023)",
+        "PMID:37017294 (Bealer E 2023)",
+        "PMID:37043559 (Hu X 2023)",
+        "PMID:37188763 (Augsornworawat P 2023)",
+        "PMID:37435358 (Vanheer L 2023)",
+        "PMID:37644502 (Jeong JH 2023)",
+        "PMID:37777536 (Lau HH 2023)",
+        "PMID:37809993 (Yabe SG 2023)",
+        "PMID:37820008 (Ghimire Kedar 2023)",
+        "PMID:37838950 (Kanojia S 2023)",
+        "PMID:37861217 (Ramos EL 2023)",
+        "PMID:38005341 (Gojani EG 2023)",
+        "PMID:38019082 (Hung YH 2024)",
+        "PMID:38027145 (Liu H 2023)",
+        "PMID:38246588 (Lu J 2024)",
+        "PMID:38321214 (Hu R 2024)",
+        "PMID:38508139 (Xu Lu 2024)",
+        "PMID:38603470 (Thorngren J 2024)",
+        "PMID:38743124 (Ibrahim H 2024)",
+        "PMID:38871836 (Lithovius V 2024)",
+        "PMID:38975343 (Bode K 2024)",
+        "PMID:38985991 (Jaffredo M 2024)",
+        "PMID:39520565 (Chimienti R 2025)",
+        "PMID:39605713 (Kelley AB 2024)",
+        "PMID:39656525 (Verhoeff K 2025)",
+        "PMID:39696686 (Izadifar M 2024)",
+        "PMID:39866963 (Moeun BN 2025)",
+        "PMID:39922198 (Campo F 2025)",
+        "PMID:39988068 (MacDonald TL 2025)",
+        "PMID:40072094 (Honarpisheh M 2025)",
+        "PMID:40160725 (Wang Y 2025)",
+        "PMID:40258441 (Schukarucha Gomes A 2025)",
+        "PMID:40330888 (Liu YN 2025)",
+        "PMID:40404627 (Wang X 2025)",
+        "PMID:40442082 (Dadheech N 2025)",
+        "PMID:40600980 (Vähäkangas E 2025)",
+        "PMID:40644632 (Filatov E 2026)",
+        "PMID:40757665 (Carlsson PO 2025)",
+        "PMID:40789835 (Pham TT 2025)",
+        "PMID:40924476 (Virgilio E 2025)",
+        "PMID:40976248 (Mathieu C 2025)",
+        "PMID:41048051 (Huang LT 2026)",
+        "PMID:41202120 (Brown ME 2025)",
+        "PMID:41264466 (Gudmestad JH 2026)",
+        "PMID:41291239 (Nair AK 2026)",
+        "PMID:41297833 (Korol R 2025)",
+        "PMID:41372150 (Lietzke AC 2025)",
+        "PMID:41385368 (Preza S 2025)",
+        "PMID:41403780 (Siracusano G 2025)",
+        "PMID:41431325 (Kawai K 2025)",
+        "PMID:41438972 (Piemonti L 2025)",
+        "PMID:41539561 (Hu R 2026)",
+        "PMID:41787945 (Campa-Carranza JN 2026)",
+        "PMID:41842939 (Kazmi S 2026)",
+        "PMID:41886504 (Maestas MM 2026)",
+        "PMID:41927580 (Hogrebe NJ 2026)",
+        "PMID:42120510 (Bradley K 2026)",
+        "PMID:42158573 (Lu J 2026)",
+        "PMID:42244553 (Fiancette RB 2026)",
+        "PMID:42284401 (Freitas BFA 2026)",
+        "PMID:42627334 (So M 2026)",
+        "PMID:42787837 (Veronese-Paniagua DA 2026)"
+      ],
+      "linked_mechanisms_and_bottlenecks": [
+        {
+          "study": "PMID:20587750 (Matveyenko AV 2010)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:20587750 field=statement quote_sha256=db680aef76822f69ca533c18519cc9f3b46c837094c98408c1e466b13ffe0a9d]"
+        },
+        {
+          "study": "PMID:20699420 (Keenan HA 2010)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:20699420 field=statement quote_sha256=d8d4e28c3a22d077a0cccb1dd70781f9a4f09c3617099c044dc77e91cbd840dd]"
+        },
+        {
+          "study": "PMID:20699420 (Keenan HA 2010)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:20699420 field=statement quote_sha256=417e456aba932638cea417c1df90bfe4212c4864c94dec6528572cac45e57030]"
+        },
+        {
+          "study": "PMID:22829903 (Pound LD 2012)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:22829903 field=statement quote_sha256=5aeab50a72bc0dc848b9405a9e9b494e2779a9b8bf977c02520faa29a6c768d9]"
+        },
+        {
+          "study": "PMID:23382449 (Cheng-Xue R 2013)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:23382449 field=statement quote_sha256=b74e206a6a4c286925c3ab38cdf85ec98e26aaf60e3997ed8b0dfff1d656ba7e]"
+        },
+        {
+          "study": "PMID:24658304 (Molina J 2014)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:24658304 field=statement quote_sha256=58ce946d6f12ce23311cc5dc3e9e6afdc7b92caf42259cba5649214cbff127ec]"
+        },
+        {
+          "study": "PMID:25969539 (Liu Y 2015)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:25969539 field=statement quote_sha256=b8a564e3cb1aba2669a3c63e254d0e1b1b974cdc38141ce2f69cd974142b103f]"
+        },
+        {
+          "study": "PMID:26179209 (Nagaraju S 2015)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:26179209 field=statement quote_sha256=4a94d4eb03835e036aa3f8f31d28b5d4ba7385f26fd57edb1c1ef0ba243d43c5]"
+        },
+        {
+          "study": "PMID:27163171 (Millman JR 2016)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:27163171 field=statement quote_sha256=0dde907e77bddbd6ca2893cccf9b91a196a1e3a7804bb031a652396b3f53691e]"
+        },
+        {
+          "study": "PMID:27754787 (Syring KE 2016)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:27754787 field=statement quote_sha256=d1b13ff8accf5249e81aad647cc6a04e26447f55a59401fe6ed5619e7f4f1ade]"
+        },
+        {
+          "study": "PMID:28655312 (Jiang Y 2017)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:28655312 field=statement quote_sha256=8482d63ce6f51393e1bb7385e9ea6c1bec50cc8782262611dc3092ef195e0546]"
+        },
+        {
+          "study": "PMID:28655312 (Jiang Y 2017)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:28655312 field=statement quote_sha256=60842add108a73d6a04584834b1d562123112f97e7dca84434cfa40cfc4f82c1]"
+        },
+        {
+          "study": "PMID:30345348 (Kasputis T 2018)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:30345348 field=statement quote_sha256=e113fa2c821b299efbb5f4d780850fa23a3ad76b6349c68620cc68ab51ab044a]"
+        },
+        {
+          "study": "PMID:30345348 (Kasputis T 2018)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:30345348 field=statement quote_sha256=0538716ec93e1b585d1f65d1d4b4b1d52e897f63ad606dc63aa6ab1428d14ed4]"
+        },
+        {
+          "study": "PMID:30503261 (Ma S 2018)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:30503261 field=statement quote_sha256=ef9a3384fc7689d5295057f58207127f029eef81ccc735eda792d330a4a46141]"
+        },
+        {
+          "study": "PMID:30503261 (Ma S 2018)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:30503261 field=statement quote_sha256=0b66d97f948d43c52bf8371d2c70693323bfc166d174ebe0047e9bb2cce2d70b]"
+        },
+        {
+          "study": "PMID:30503261 (Ma S 2018)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:30503261 field=statement quote_sha256=7e03d6739de9f03216700bb27c6f7aed4b39ba2e408e0363b5cfe93db25683b8]"
+        },
+        {
+          "study": "PMID:30930126 (Wang X 2019)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:30930126 field=statement quote_sha256=aba43764da9f45fb8af787aecc0c74c52436c7d9fb3fe9f76f7800cee224e125]"
+        },
+        {
+          "study": "PMID:31676859 (Dwivedi OP 2019)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:31676859 field=statement quote_sha256=e73478619a1501147cd9f7abcff4a73efba94748fa3f83c0f376a06576bbb1b4]"
+        },
+        {
+          "study": "PMID:32046184 (Gomez Y 2020)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:32046184 field=statement quote_sha256=e544cb948a7defecd22762251e044280e79489c7df038661a5d6ef99296846e9]"
+        },
+        {
+          "study": "PMID:32046184 (Gomez Y 2020)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:32046184 field=statement quote_sha256=0b29a9cd6188aaae020a707b158c964e7347057e3a0a85a7552fb73563d9be05]"
+        },
+        {
+          "study": "PMID:32094658 (Hogrebe NJ 2020)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:32094658 field=statement quote_sha256=da3431d66d0dbae555f97274dde0025061e07c58bc40ad0b3d2bcf33e7328698]"
+        },
+        {
+          "study": "PMID:32432213 (Menegaz D 2019)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:32432213 field=statement quote_sha256=ef65367b334e69ec8c139a6949bc7cd4037ffce453cf7c5186ada255aa268e4a]"
+        },
+        {
+          "study": "PMID:32719542 (Cai EP 2020)",
+          "role": "pleiotropy (Beneficial_CrossGate_Bonus)",
+          "statement": "Deleting RNLS in beta cells not only blocks intrinsic thapsigargin/tunicamycin/cytokine/H2O2 apoptosis (via suppressing PERK/IRE1a/ATF6 -> CHOP/TXNIP and upregulating NRF2), but also sharply reduces polyclonal autoreactive CD8+ T-cell activation (Fig. 3g,h, P = 0.0001) without altering surface MHC-I levels or impairing human SC-beta differentiation (NKX6.1+/C-peptide+) or GSIS."
+        },
+        {
+          "study": "PMID:33404684 (Lithovius V 2021)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:33404684 field=statement quote_sha256=83a960cd30e4fe6f3737b8fe4fb6c88daee61bda2dc5225cbc70a051426f64dd]"
+        },
+        {
+          "study": "PMID:34415483 (Dettmer R 2021)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:34415483 field=statement quote_sha256=f1191b089d581f5a6d58e645c4d7d4d47d53a949f3c290a0fcfcf523166d2aca]"
+        },
+        {
+          "study": "PMID:34480863 (Aghazadeh Y 2021)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:34480863 field=statement quote_sha256=7523dc5c2cd596366b29a76ccae4c3e02997cc7dda9c604f04811f53739a98ce]"
+        },
+        {
+          "study": "PMID:34861146 (Ramzy A 2021)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:34861146 field=statement quote_sha256=761b44e2d921a8ea79721fb67d39c5318c17a740f0218610ebc2f0c8172d33d4]"
+        },
+        {
+          "study": "PMID:34881312 (Liu S 2021)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:34881312 field=statement quote_sha256=84eb631b5363825365887b837c0cf32d64da1eba25c8053b3dfa598d7d4b4a82]"
+        },
+        {
+          "study": "PMID:35028608 (Shapiro AMJ 2021)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35028608 field=statement quote_sha256=95cb8a267006cd4d1e395ec7fabcc01566c9c090cac187b8ed8284292728787a]"
+        },
+        {
+          "study": "PMID:35250203 (Kieffer TJ 2021)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35250203 field=statement quote_sha256=8da10d5bc4805a3cbdf6353137b9d276e789e8a1fbad7adffe4bba94539cc996]"
+        },
+        {
+          "study": "PMID:35294547 (Maxwell KG 2022)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35294547 field=statement quote_sha256=f1ecfb75b0f9e9019d66f4ea748adb208f0c22cfda3a2c56983a1ba6cee0c069]"
+        },
+        {
+          "study": "PMID:35414140 (Chmielowiec J 2022)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35414140 field=statement quote_sha256=36129665c6ad9fa73b2353fd217c8b062aa794888cd99adf0a8f1ef7553c41a5]"
+        },
+        {
+          "study": "PMID:35666870 (Golec E 2022)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35666870 field=statement quote_sha256=577bca171a86f530e548292bf4d77d91139a5ef21e13c7a0f7f32affcc0c19e6]"
+        },
+        {
+          "study": "PMID:35918471 (González BJ 2022)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35918471 field=statement quote_sha256=50171c74fd5905f368ce5e2133f752467f59ba874a37179239e5aeb200d6cb16]"
+        },
+        {
+          "study": "PMID:35918471 (González BJ 2022)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35918471 field=statement quote_sha256=0c469a6c94b9097fd624d60c991df61ac7d6df1066b758a87b82ff7bd4d61e70]"
+        },
+        {
+          "study": "PMID:36846594 (Tremmel DM 2023)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:36846594 field=statement quote_sha256=01f761c5e123dba398ccc890865df88dd3d5f735149db7718560a72cc04bbc4d]"
+        },
+        {
+          "study": "PMID:36929171 (Rojas-Canales D 2023)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:36929171 field=statement quote_sha256=4e3497e107098aa33b7e4b514f3a99673747457439f5044c35c3a7fd4d706c03]"
+        },
+        {
+          "study": "PMID:36929171 (Rojas-Canales D 2023)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:36929171 field=statement quote_sha256=4e3497e107098aa33b7e4b514f3a99673747457439f5044c35c3a7fd4d706c03]"
+        },
+        {
+          "study": "PMID:36980244 (Sui L 2023)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:36980244 field=statement quote_sha256=a085b5bb07444dc635675a2c8072dce0be1ead8c0fed1947117a07302324d52e]"
+        },
+        {
+          "study": "PMID:37043559 (Hu X 2023)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:37043559 field=statement quote_sha256=fd8bf5e70177392d36bba8fcdee62c8724b4429f0fbe9a93b2af2afe7bed7e1c]"
+        },
+        {
+          "study": "PMID:37188763 (Augsornworawat P 2023)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:37188763 field=statement quote_sha256=a022c44338bd1c72fe8f65d9e85b25982c2c84a7b65f70b193425d9e714dec0d]"
+        },
+        {
+          "study": "PMID:37435358 (Vanheer L 2023)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:37435358 field=statement quote_sha256=9f620509a76d62bed6c5ca8659c0d2c98b6e4d46e1513bc9feb129ba7f945599]"
+        },
+        {
+          "study": "PMID:37644502 (Jeong JH 2023)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:37644502 field=statement quote_sha256=4fa2c8acfa63442420c236e0f0b1b902b52ff31a9d7eb0ad19482b76d86408eb]"
+        },
+        {
+          "study": "PMID:37809993 (Yabe SG 2023)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:37809993 field=statement quote_sha256=3a67331bb57d984cbef1805f8f30d5b13d09494b6666f82f568d0d9bddebf980]"
+        },
+        {
+          "study": "PMID:37820008 (Ghimire Kedar 2023)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:37820008 field=statement quote_sha256=92ae78a7eb027c04912fb2079eeec9b701e85fdad1d2acfd507f3b3541c4a694]"
+        },
+        {
+          "study": "PMID:37820008 (Ghimire Kedar 2023)",
+          "role": "pleiotropy (Deleterious_CrossGate_Tradeoff)",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:37820008 field=statement quote_sha256=ee724449127c1110faa9d8c60aa1d0ade258bd32f78c14c3057050ec35672aa9]"
+        },
+        {
+          "study": "PMID:37838950 (Kanojia S 2023)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:37838950 field=statement quote_sha256=0813a4eeac75cb4a191b91ce10ab3a39debcf1a1ee784d11dd351db5778c9a54]"
+        },
+        {
+          "study": "PMID:38005341 (Gojani EG 2023)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:38005341 field=statement quote_sha256=78119c0073f904fd1b2cbab20e15d4d9cadc1e8070c8a0a29a171bd493c2445f]"
+        },
+        {
+          "study": "PMID:38005341 (Gojani EG 2023)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:38005341 field=statement quote_sha256=574e585e0b122727c83a9408f93a2fefa4e60be7cb2bd4d590ab73355a02b818]"
+        },
+        {
+          "study": "PMID:38005341 (Gojani EG 2023)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:38005341 field=statement quote_sha256=e3a0a6c7a15d3a26d7f46647f15ed25dacafea56cd1cce4970f92dea361fd20c]"
+        },
+        {
+          "study": "PMID:38246588 (Lu J 2024)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:38246588 field=statement quote_sha256=837ce441b96a5d1215d6c30eee4e2024d322b8d3af6fb3f10e1bd4932390e1a8]"
+        },
+        {
+          "study": "PMID:38508139 (Xu Lu 2024)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:38508139 field=statement quote_sha256=a1f44af2baf86ed5f5e1420cce1f9aed6b373aa62a8858357a843f1436e6b9e4]"
+        },
+        {
+          "study": "PMID:38743124 (Ibrahim H 2024)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:38743124 field=statement quote_sha256=4781e46bc396ef6fe9d48022308aead08de2d60da106acb35bdb556e10fa033e]"
+        },
+        {
+          "study": "PMID:38871836 (Lithovius V 2024)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:38871836 field=statement quote_sha256=b828f95595c62ac0220338c41f0f5023694f8e406208267ae96a404fbd0dd2b0]"
+        },
+        {
+          "study": "PMID:38871836 (Lithovius V 2024)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:38871836 field=statement quote_sha256=f122658cdd91569dfc01b494cf5da9f84f818e3ac58232307c87f1e8bf4ba39e]"
+        },
+        {
+          "study": "PMID:39520565 (Chimienti R 2025)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:39520565 field=statement quote_sha256=f1b85a5285bfb403303db29b423dd792acb08d362620032807f802bf18dd8e9a]"
+        },
+        {
+          "study": "PMID:39605713 (Kelley AB 2024)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:39605713 field=statement quote_sha256=8e43de300ad6d18a2722ad757e770c575f2c125296697954237b230e1886affb]"
+        },
+        {
+          "study": "PMID:39605713 (Kelley AB 2024)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:39605713 field=statement quote_sha256=cccbf3bbc48b503a4bd0789cc9b7ae3590d8f60d564656003e0a75f6b88ae668]"
+        },
+        {
+          "study": "PMID:39605713 (Kelley AB 2024)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:39605713 field=statement quote_sha256=274246e4053b7efd1b6a91844144c474cdeecc93c3bba193ba9bfabf790f4d5f]"
+        },
+        {
+          "study": "PMID:39988068 (MacDonald TL 2025)",
+          "role": "pleiotropy (Deleterious_CrossGate_Tradeoff)",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:39988068 field=statement quote_sha256=5c48342eac53f8dea2a611c7787bc38e85f1d9455ecdcc16b7806120e0d6ea1a]"
+        },
+        {
+          "study": "PMID:39988068 (MacDonald TL 2025)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:39988068 field=statement quote_sha256=30222b643162d6bb2b9eb0b8b60be02cd6fb6c65e6b06ac68c5ee7b03d4565f4]"
+        },
+        {
+          "study": "PMID:40160725 (Wang Y 2025)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:40160725 field=statement quote_sha256=3be1d354ee820ce57964e17e97beaf4cbb41f52445b884f8d37f09493e2cd4e5]"
+        },
+        {
+          "study": "PMID:40160725 (Wang Y 2025)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:40160725 field=statement quote_sha256=458168ca1cb643d149711a41ea13d80a21aa72b76831124d46100def412ddd77]"
+        },
+        {
+          "study": "PMID:40330888 (Liu YN 2025)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:40330888 field=statement quote_sha256=62e1d1be46dce64e3e95dbc9db8ccd6c942a855f38049a3fa08de15986c5a12e]"
+        },
+        {
+          "study": "PMID:40330888 (Liu YN 2025)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:40330888 field=statement quote_sha256=bb0e9e61af467a4f4b278364b8c06899fb057ed4262899ee1a40d099e380c50d]"
+        },
+        {
+          "study": "PMID:40644632 (Filatov E 2026)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:40644632 field=statement quote_sha256=4603992c6c3992e6b636215222073653676c9455b6dea1c4b27c3be43be00d69]"
+        },
+        {
+          "study": "PMID:40924476 (Virgilio E 2025)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:40924476 field=statement quote_sha256=e470c5e66401f066dc32d6469e546543f531274886c1d93d8b967fb051dd4665]"
+        },
+        {
+          "study": "PMID:41048051 (Huang LT 2026)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41048051 field=statement quote_sha256=feae378b7b8194b74fdbc6ffd2b1ccf888ce821a87e06d2567b32322ce589130]"
+        },
+        {
+          "study": "PMID:41291239 (Nair AK 2026)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41291239 field=statement quote_sha256=b6e3c3cfcfdf9f24f675d3129d039984d474b842cbce4e38bfb154eba04f9451]"
+        },
+        {
+          "study": "PMID:41291239 (Nair AK 2026)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41291239 field=statement quote_sha256=56d67b5ef44d99b5b186ff291bf804f08b8eb3c173d8e45bed7d59fd5f71df39]"
+        },
+        {
+          "study": "PMID:41372150 (Lietzke AC 2025)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41372150 field=statement quote_sha256=98844a88cff954f7dd76d313394f9e525c1c24523bdd830f5c4049c780575de8]"
+        },
+        {
+          "study": "PMID:41385368 (Preza S 2025)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41385368 field=statement quote_sha256=c4082d25045920edf4f15db73a5d25feb3f586f224cf5ce1ee5e7c75e9fd928a]"
+        },
+        {
+          "study": "PMID:41385368 (Preza S 2025)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41385368 field=statement quote_sha256=83384135e43d90adbacc93fcbd119608cecef0ad2c80f01f57bf2f9915ac8590]"
+        },
+        {
+          "study": "PMID:41385368 (Preza S 2025)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41385368 field=statement quote_sha256=df30d8bf867e6e02409784dd9f7bd9bf15a00df061c09948e8bdcf95f4953703]"
+        },
+        {
+          "study": "PMID:41385368 (Preza S 2025)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41385368 field=statement quote_sha256=c15783e431b9e344bd4d5c6a1862fe09517354a2a327f08e46acf054a0f85b20]"
+        },
+        {
+          "study": "PMID:41438972 (Piemonti L 2025)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41438972 field=statement quote_sha256=f055bfea8eaf05818db617b2b7edce4c32adcc95a2241b1282a7ae9fe4d0827b]"
+        },
+        {
+          "study": "PMID:41438972 (Piemonti L 2025)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41438972 field=statement quote_sha256=3f3badc50c1377ef736d58427ecdc7bfc4a99b0fdb5b2b211a6de209a9fb1fcf]"
+        },
+        {
+          "study": "PMID:41438972 (Piemonti L 2025)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41438972 field=statement quote_sha256=78cb5b1f020cb3e16e7f9c6ffd4db91c2f6feb5c4c82de980384dd05b3922b42]"
+        },
+        {
+          "study": "PMID:41539561 (Hu R 2026)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41539561 field=statement quote_sha256=f3cbd5f7dcb705380da79e27cfbfc374a47805c1a2e8f50a0f122a573a812887]"
+        },
+        {
+          "study": "PMID:41886504 (Maestas MM 2026)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41886504 field=statement quote_sha256=79fecdcf1842485e04b95b9fb56c8de3dbcdf24d6b825c4c63a92e4fa71bf53e]"
+        },
+        {
+          "study": "PMID:41886504 (Maestas MM 2026)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41886504 field=statement quote_sha256=38cc7b0b29a5779382b623377cdbd27371bb1a7ff4997878122f462c086d75a1]"
+        },
+        {
+          "study": "PMID:42284401 (Freitas BFA 2026)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:42284401 field=statement quote_sha256=b564dd6b674e43e6958ca3aba9b83d897c1bc788232f6360c2c7bd164e6f769e]"
+        }
+      ]
+    },
     "BetaCell_Survival_and_Glycemic_Cure": {
-      "studies_count": 142,
+      "studies_count": 140,
       "studies": [
         "PMID:10480601 (Giannoukakis N 1999)",
         "PMID:10728379 (Huber SA 2000)",
@@ -846,7 +1429,6 @@
         "PMID:14599991 (Cai SR 2003)",
         "PMID:14703462 (Chen CQ 2003)",
         "PMID:16212622 (Johansson U 2005)",
-        "PMID:16435302 (Pearl-Yafe M 2006)",
         "PMID:17164724 (Ferrari-Lacraz S 2006)",
         "PMID:17893608 (Fan K 2007)",
         "PMID:18071001 (Fiorina P 2008)",
@@ -964,7 +1546,6 @@
         "PMID:41993274 (Martin-Vazquez E 2026)",
         "PMID:42078397 (Gasser M 2026)",
         "PMID:42144245 (Pang H 2026)",
-        "PMID:42613697 (Dushyant 2026)",
         "PMID:42778726 (García-Alamán A 2026)",
         "PMID:42787837 (Veronese-Paniagua DA 2026)",
         "PMID:42808960 (Dogan F 2026)",
@@ -1588,569 +2169,6 @@
         }
       ]
     },
-    "Biphasic_GSIS_and_Calcium_Coupling": {
-      "studies_count": 141,
-      "studies": [
-        "PMID:10480601 (Giannoukakis N 1999)",
-        "PMID:11872651 (Han D 2002)",
-        "PMID:16984975 (Chimienti F 2006)",
-        "PMID:17426693 (Jiang W 2007)",
-        "PMID:18021279 (Sweet IR 2008)",
-        "PMID:19133931 (Berman DM 2009)",
-        "PMID:19450229 (Pound LD 2009)",
-        "PMID:20086230 (Vendrame F 2010)",
-        "PMID:20424817 (Wijesekara N 2010)",
-        "PMID:20587750 (Matveyenko AV 2010)",
-        "PMID:20699420 (Keenan HA 2010)",
-        "PMID:20942803 (Pound LD 2011)",
-        "PMID:22829903 (Pound LD 2012)",
-        "PMID:23382449 (Cheng-Xue R 2013)",
-        "PMID:23562090 (Moran A 2013)",
-        "PMID:24658304 (Molina J 2014)",
-        "PMID:25969539 (Liu Y 2015)",
-        "PMID:26179209 (Nagaraju S 2015)",
-        "PMID:26565566 (Xiao F 2016)",
-        "PMID:27163171 (Millman JR 2016)",
-        "PMID:27754787 (Syring KE 2016)",
-        "PMID:28655312 (Jiang Y 2017)",
-        "PMID:28883507 (Scavuzzo MA 2017)",
-        "PMID:29679103 (Balke EM 2018)",
-        "PMID:29862647 (Naziruddin B 2018)",
-        "PMID:29992946 (Amin S 2018)",
-        "PMID:30012675 (Haller MJ 2018)",
-        "PMID:30345348 (Kasputis T 2018)",
-        "PMID:30412052 (Balboa D 2018)",
-        "PMID:30503261 (Ma S 2018)",
-        "PMID:30569273 (Perdigoto AL 2019)",
-        "PMID:30710150 (Nair GG 2019)",
-        "PMID:30930126 (Wang X 2019)",
-        "PMID:30967424 (Haller MJ 2019)",
-        "PMID:31581152 (Zammit NW 2019)",
-        "PMID:31676859 (Dwivedi OP 2019)",
-        "PMID:31839542 (Stock AA 2020)",
-        "PMID:31883920 (Zhou X 2020)",
-        "PMID:32046184 (Gomez Y 2020)",
-        "PMID:32094658 (Hogrebe NJ 2020)",
-        "PMID:32432213 (Menegaz D 2019)",
-        "PMID:32719542 (Cai EP 2020)",
-        "PMID:32814902 (Yoshihara E 2020)",
-        "PMID:33198821 (Liu X 2020)",
-        "PMID:33205073 (Ma H 2020)",
-        "PMID:33404684 (Lithovius V 2021)",
-        "PMID:33632742 (Lin A 2021)",
-        "PMID:33658358 (Sims EK 2021)",
-        "PMID:34035238 (Low BSJ 2021)",
-        "PMID:34345868 (Kenty JH 2021)",
-        "PMID:34407395 (Parent AV 2021)",
-        "PMID:34415483 (Dettmer R 2021)",
-        "PMID:34480863 (Aghazadeh Y 2021)",
-        "PMID:34861146 (Ramzy A 2021)",
-        "PMID:34881312 (Liu S 2021)",
-        "PMID:35028608 (Shapiro AMJ 2021)",
-        "PMID:35115708 (Du Y 2022)",
-        "PMID:35196077 (Ma X 2022)",
-        "PMID:35235779 (Cujba AM 2022)",
-        "PMID:35241836 (Balboa D 2022)",
-        "PMID:35250203 (Kieffer TJ 2021)",
-        "PMID:35294547 (Maxwell KG 2022)",
-        "PMID:35414140 (Chmielowiec J 2022)",
-        "PMID:35666870 (Golec E 2022)",
-        "PMID:35842441 (Ma Q 2022)",
-        "PMID:35851388 (Ma X 2022)",
-        "PMID:35897156 (Paul PK 2022)",
-        "PMID:35918471 (González BJ 2022)",
-        "PMID:35955956 (Panova AV 2022)",
-        "PMID:36055241 (Sintov E 2022)",
-        "PMID:36599351 (Gerace D 2023)",
-        "PMID:36624157 (Liang Z 2023)",
-        "PMID:36823211 (Zhang Y 2023)",
-        "PMID:36846594 (Tremmel DM 2023)",
-        "PMID:36863336 (Deng H 2023)",
-        "PMID:36884057 (van Tienhoven R 2023)",
-        "PMID:36929171 (Rojas-Canales D 2023)",
-        "PMID:36980244 (Sui L 2023)",
-        "PMID:36982731 (Perez-Serna AA 2023)",
-        "PMID:36988639 (Roca-Rivada A 2023)",
-        "PMID:37017294 (Bealer E 2023)",
-        "PMID:37043559 (Hu X 2023)",
-        "PMID:37188763 (Augsornworawat P 2023)",
-        "PMID:37435358 (Vanheer L 2023)",
-        "PMID:37644502 (Jeong JH 2023)",
-        "PMID:37777536 (Lau HH 2023)",
-        "PMID:37809993 (Yabe SG 2023)",
-        "PMID:37820008 (Ghimire Kedar 2023)",
-        "PMID:37838950 (Kanojia S 2023)",
-        "PMID:37861217 (Ramos EL 2023)",
-        "PMID:38005341 (Gojani EG 2023)",
-        "PMID:38019082 (Hung YH 2024)",
-        "PMID:38027145 (Liu H 2023)",
-        "PMID:38246588 (Lu J 2024)",
-        "PMID:38321214 (Hu R 2024)",
-        "PMID:38508139 (Xu Lu 2024)",
-        "PMID:38603470 (Thorngren J 2024)",
-        "PMID:38743124 (Ibrahim H 2024)",
-        "PMID:38871836 (Lithovius V 2024)",
-        "PMID:38975343 (Bode K 2024)",
-        "PMID:38985991 (Jaffredo M 2024)",
-        "PMID:39520565 (Chimienti R 2025)",
-        "PMID:39605713 (Kelley AB 2024)",
-        "PMID:39656525 (Verhoeff K 2025)",
-        "PMID:39696686 (Izadifar M 2024)",
-        "PMID:39866963 (Moeun BN 2025)",
-        "PMID:39922198 (Campo F 2025)",
-        "PMID:39988068 (MacDonald TL 2025)",
-        "PMID:40072094 (Honarpisheh M 2025)",
-        "PMID:40160725 (Wang Y 2025)",
-        "PMID:40258441 (Schukarucha Gomes A 2025)",
-        "PMID:40330888 (Liu YN 2025)",
-        "PMID:40404627 (Wang X 2025)",
-        "PMID:40442082 (Dadheech N 2025)",
-        "PMID:40600980 (Vähäkangas E 2025)",
-        "PMID:40644632 (Filatov E 2026)",
-        "PMID:40757665 (Carlsson PO 2025)",
-        "PMID:40789835 (Pham TT 2025)",
-        "PMID:40924476 (Virgilio E 2025)",
-        "PMID:40976248 (Mathieu C 2025)",
-        "PMID:41048051 (Huang LT 2026)",
-        "PMID:41202120 (Brown ME 2025)",
-        "PMID:41264466 (Gudmestad JH 2026)",
-        "PMID:41291239 (Nair AK 2026)",
-        "PMID:41297833 (Korol R 2025)",
-        "PMID:41372150 (Lietzke AC 2025)",
-        "PMID:41385368 (Preza S 2025)",
-        "PMID:41403780 (Siracusano G 2025)",
-        "PMID:41431325 (Kawai K 2025)",
-        "PMID:41438972 (Piemonti L 2025)",
-        "PMID:41539561 (Hu R 2026)",
-        "PMID:41787945 (Campa-Carranza JN 2026)",
-        "PMID:41842939 (Kazmi S 2026)",
-        "PMID:41886504 (Maestas MM 2026)",
-        "PMID:41927580 (Hogrebe NJ 2026)",
-        "PMID:42120510 (Bradley K 2026)",
-        "PMID:42158573 (Lu J 2026)",
-        "PMID:42244553 (Fiancette RB 2026)",
-        "PMID:42284401 (Freitas BFA 2026)",
-        "PMID:42627334 (So M 2026)",
-        "PMID:42787837 (Veronese-Paniagua DA 2026)"
-      ],
-      "linked_mechanisms_and_bottlenecks": [
-        {
-          "study": "PMID:20587750 (Matveyenko AV 2010)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:20587750 field=statement quote_sha256=db680aef76822f69ca533c18519cc9f3b46c837094c98408c1e466b13ffe0a9d]"
-        },
-        {
-          "study": "PMID:20699420 (Keenan HA 2010)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:20699420 field=statement quote_sha256=d8d4e28c3a22d077a0cccb1dd70781f9a4f09c3617099c044dc77e91cbd840dd]"
-        },
-        {
-          "study": "PMID:20699420 (Keenan HA 2010)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:20699420 field=statement quote_sha256=417e456aba932638cea417c1df90bfe4212c4864c94dec6528572cac45e57030]"
-        },
-        {
-          "study": "PMID:22829903 (Pound LD 2012)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:22829903 field=statement quote_sha256=5aeab50a72bc0dc848b9405a9e9b494e2779a9b8bf977c02520faa29a6c768d9]"
-        },
-        {
-          "study": "PMID:23382449 (Cheng-Xue R 2013)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:23382449 field=statement quote_sha256=b74e206a6a4c286925c3ab38cdf85ec98e26aaf60e3997ed8b0dfff1d656ba7e]"
-        },
-        {
-          "study": "PMID:24658304 (Molina J 2014)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:24658304 field=statement quote_sha256=58ce946d6f12ce23311cc5dc3e9e6afdc7b92caf42259cba5649214cbff127ec]"
-        },
-        {
-          "study": "PMID:25969539 (Liu Y 2015)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:25969539 field=statement quote_sha256=b8a564e3cb1aba2669a3c63e254d0e1b1b974cdc38141ce2f69cd974142b103f]"
-        },
-        {
-          "study": "PMID:26179209 (Nagaraju S 2015)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:26179209 field=statement quote_sha256=4a94d4eb03835e036aa3f8f31d28b5d4ba7385f26fd57edb1c1ef0ba243d43c5]"
-        },
-        {
-          "study": "PMID:27163171 (Millman JR 2016)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:27163171 field=statement quote_sha256=0dde907e77bddbd6ca2893cccf9b91a196a1e3a7804bb031a652396b3f53691e]"
-        },
-        {
-          "study": "PMID:27754787 (Syring KE 2016)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:27754787 field=statement quote_sha256=d1b13ff8accf5249e81aad647cc6a04e26447f55a59401fe6ed5619e7f4f1ade]"
-        },
-        {
-          "study": "PMID:28655312 (Jiang Y 2017)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:28655312 field=statement quote_sha256=8482d63ce6f51393e1bb7385e9ea6c1bec50cc8782262611dc3092ef195e0546]"
-        },
-        {
-          "study": "PMID:28655312 (Jiang Y 2017)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:28655312 field=statement quote_sha256=60842add108a73d6a04584834b1d562123112f97e7dca84434cfa40cfc4f82c1]"
-        },
-        {
-          "study": "PMID:30345348 (Kasputis T 2018)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:30345348 field=statement quote_sha256=e113fa2c821b299efbb5f4d780850fa23a3ad76b6349c68620cc68ab51ab044a]"
-        },
-        {
-          "study": "PMID:30345348 (Kasputis T 2018)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:30345348 field=statement quote_sha256=0538716ec93e1b585d1f65d1d4b4b1d52e897f63ad606dc63aa6ab1428d14ed4]"
-        },
-        {
-          "study": "PMID:30503261 (Ma S 2018)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:30503261 field=statement quote_sha256=ef9a3384fc7689d5295057f58207127f029eef81ccc735eda792d330a4a46141]"
-        },
-        {
-          "study": "PMID:30503261 (Ma S 2018)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:30503261 field=statement quote_sha256=0b66d97f948d43c52bf8371d2c70693323bfc166d174ebe0047e9bb2cce2d70b]"
-        },
-        {
-          "study": "PMID:30503261 (Ma S 2018)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:30503261 field=statement quote_sha256=7e03d6739de9f03216700bb27c6f7aed4b39ba2e408e0363b5cfe93db25683b8]"
-        },
-        {
-          "study": "PMID:30930126 (Wang X 2019)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:30930126 field=statement quote_sha256=aba43764da9f45fb8af787aecc0c74c52436c7d9fb3fe9f76f7800cee224e125]"
-        },
-        {
-          "study": "PMID:31676859 (Dwivedi OP 2019)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:31676859 field=statement quote_sha256=e73478619a1501147cd9f7abcff4a73efba94748fa3f83c0f376a06576bbb1b4]"
-        },
-        {
-          "study": "PMID:32046184 (Gomez Y 2020)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:32046184 field=statement quote_sha256=e544cb948a7defecd22762251e044280e79489c7df038661a5d6ef99296846e9]"
-        },
-        {
-          "study": "PMID:32046184 (Gomez Y 2020)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:32046184 field=statement quote_sha256=0b29a9cd6188aaae020a707b158c964e7347057e3a0a85a7552fb73563d9be05]"
-        },
-        {
-          "study": "PMID:32094658 (Hogrebe NJ 2020)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:32094658 field=statement quote_sha256=da3431d66d0dbae555f97274dde0025061e07c58bc40ad0b3d2bcf33e7328698]"
-        },
-        {
-          "study": "PMID:32432213 (Menegaz D 2019)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:32432213 field=statement quote_sha256=ef65367b334e69ec8c139a6949bc7cd4037ffce453cf7c5186ada255aa268e4a]"
-        },
-        {
-          "study": "PMID:32719542 (Cai EP 2020)",
-          "role": "pleiotropy (Beneficial_CrossGate_Bonus)",
-          "statement": "Deleting RNLS in beta cells not only blocks intrinsic thapsigargin/tunicamycin/cytokine/H2O2 apoptosis (via suppressing PERK/IRE1a/ATF6 -> CHOP/TXNIP and upregulating NRF2), but also sharply reduces polyclonal autoreactive CD8+ T-cell activation (Fig. 3g,h, P = 0.0001) without altering surface MHC-I levels or impairing human SC-beta differentiation (NKX6.1+/C-peptide+) or GSIS."
-        },
-        {
-          "study": "PMID:33404684 (Lithovius V 2021)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:33404684 field=statement quote_sha256=83a960cd30e4fe6f3737b8fe4fb6c88daee61bda2dc5225cbc70a051426f64dd]"
-        },
-        {
-          "study": "PMID:34415483 (Dettmer R 2021)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:34415483 field=statement quote_sha256=f1191b089d581f5a6d58e645c4d7d4d47d53a949f3c290a0fcfcf523166d2aca]"
-        },
-        {
-          "study": "PMID:34480863 (Aghazadeh Y 2021)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:34480863 field=statement quote_sha256=7523dc5c2cd596366b29a76ccae4c3e02997cc7dda9c604f04811f53739a98ce]"
-        },
-        {
-          "study": "PMID:34861146 (Ramzy A 2021)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:34861146 field=statement quote_sha256=761b44e2d921a8ea79721fb67d39c5318c17a740f0218610ebc2f0c8172d33d4]"
-        },
-        {
-          "study": "PMID:34881312 (Liu S 2021)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:34881312 field=statement quote_sha256=84eb631b5363825365887b837c0cf32d64da1eba25c8053b3dfa598d7d4b4a82]"
-        },
-        {
-          "study": "PMID:35028608 (Shapiro AMJ 2021)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35028608 field=statement quote_sha256=95cb8a267006cd4d1e395ec7fabcc01566c9c090cac187b8ed8284292728787a]"
-        },
-        {
-          "study": "PMID:35250203 (Kieffer TJ 2021)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35250203 field=statement quote_sha256=8da10d5bc4805a3cbdf6353137b9d276e789e8a1fbad7adffe4bba94539cc996]"
-        },
-        {
-          "study": "PMID:35294547 (Maxwell KG 2022)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35294547 field=statement quote_sha256=f1ecfb75b0f9e9019d66f4ea748adb208f0c22cfda3a2c56983a1ba6cee0c069]"
-        },
-        {
-          "study": "PMID:35414140 (Chmielowiec J 2022)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35414140 field=statement quote_sha256=36129665c6ad9fa73b2353fd217c8b062aa794888cd99adf0a8f1ef7553c41a5]"
-        },
-        {
-          "study": "PMID:35666870 (Golec E 2022)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35666870 field=statement quote_sha256=577bca171a86f530e548292bf4d77d91139a5ef21e13c7a0f7f32affcc0c19e6]"
-        },
-        {
-          "study": "PMID:35918471 (González BJ 2022)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35918471 field=statement quote_sha256=50171c74fd5905f368ce5e2133f752467f59ba874a37179239e5aeb200d6cb16]"
-        },
-        {
-          "study": "PMID:35918471 (González BJ 2022)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35918471 field=statement quote_sha256=0c469a6c94b9097fd624d60c991df61ac7d6df1066b758a87b82ff7bd4d61e70]"
-        },
-        {
-          "study": "PMID:36846594 (Tremmel DM 2023)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:36846594 field=statement quote_sha256=01f761c5e123dba398ccc890865df88dd3d5f735149db7718560a72cc04bbc4d]"
-        },
-        {
-          "study": "PMID:36929171 (Rojas-Canales D 2023)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:36929171 field=statement quote_sha256=4e3497e107098aa33b7e4b514f3a99673747457439f5044c35c3a7fd4d706c03]"
-        },
-        {
-          "study": "PMID:36929171 (Rojas-Canales D 2023)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:36929171 field=statement quote_sha256=4e3497e107098aa33b7e4b514f3a99673747457439f5044c35c3a7fd4d706c03]"
-        },
-        {
-          "study": "PMID:36980244 (Sui L 2023)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:36980244 field=statement quote_sha256=a085b5bb07444dc635675a2c8072dce0be1ead8c0fed1947117a07302324d52e]"
-        },
-        {
-          "study": "PMID:37043559 (Hu X 2023)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:37043559 field=statement quote_sha256=fd8bf5e70177392d36bba8fcdee62c8724b4429f0fbe9a93b2af2afe7bed7e1c]"
-        },
-        {
-          "study": "PMID:37188763 (Augsornworawat P 2023)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:37188763 field=statement quote_sha256=a022c44338bd1c72fe8f65d9e85b25982c2c84a7b65f70b193425d9e714dec0d]"
-        },
-        {
-          "study": "PMID:37435358 (Vanheer L 2023)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:37435358 field=statement quote_sha256=9f620509a76d62bed6c5ca8659c0d2c98b6e4d46e1513bc9feb129ba7f945599]"
-        },
-        {
-          "study": "PMID:37644502 (Jeong JH 2023)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:37644502 field=statement quote_sha256=4fa2c8acfa63442420c236e0f0b1b902b52ff31a9d7eb0ad19482b76d86408eb]"
-        },
-        {
-          "study": "PMID:37809993 (Yabe SG 2023)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:37809993 field=statement quote_sha256=3a67331bb57d984cbef1805f8f30d5b13d09494b6666f82f568d0d9bddebf980]"
-        },
-        {
-          "study": "PMID:37820008 (Ghimire Kedar 2023)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:37820008 field=statement quote_sha256=92ae78a7eb027c04912fb2079eeec9b701e85fdad1d2acfd507f3b3541c4a694]"
-        },
-        {
-          "study": "PMID:37820008 (Ghimire Kedar 2023)",
-          "role": "pleiotropy (Deleterious_CrossGate_Tradeoff)",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:37820008 field=statement quote_sha256=ee724449127c1110faa9d8c60aa1d0ade258bd32f78c14c3057050ec35672aa9]"
-        },
-        {
-          "study": "PMID:37838950 (Kanojia S 2023)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:37838950 field=statement quote_sha256=0813a4eeac75cb4a191b91ce10ab3a39debcf1a1ee784d11dd351db5778c9a54]"
-        },
-        {
-          "study": "PMID:38005341 (Gojani EG 2023)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:38005341 field=statement quote_sha256=78119c0073f904fd1b2cbab20e15d4d9cadc1e8070c8a0a29a171bd493c2445f]"
-        },
-        {
-          "study": "PMID:38005341 (Gojani EG 2023)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:38005341 field=statement quote_sha256=574e585e0b122727c83a9408f93a2fefa4e60be7cb2bd4d590ab73355a02b818]"
-        },
-        {
-          "study": "PMID:38005341 (Gojani EG 2023)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:38005341 field=statement quote_sha256=e3a0a6c7a15d3a26d7f46647f15ed25dacafea56cd1cce4970f92dea361fd20c]"
-        },
-        {
-          "study": "PMID:38246588 (Lu J 2024)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:38246588 field=statement quote_sha256=837ce441b96a5d1215d6c30eee4e2024d322b8d3af6fb3f10e1bd4932390e1a8]"
-        },
-        {
-          "study": "PMID:38508139 (Xu Lu 2024)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:38508139 field=statement quote_sha256=a1f44af2baf86ed5f5e1420cce1f9aed6b373aa62a8858357a843f1436e6b9e4]"
-        },
-        {
-          "study": "PMID:38743124 (Ibrahim H 2024)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:38743124 field=statement quote_sha256=4781e46bc396ef6fe9d48022308aead08de2d60da106acb35bdb556e10fa033e]"
-        },
-        {
-          "study": "PMID:38871836 (Lithovius V 2024)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:38871836 field=statement quote_sha256=b828f95595c62ac0220338c41f0f5023694f8e406208267ae96a404fbd0dd2b0]"
-        },
-        {
-          "study": "PMID:38871836 (Lithovius V 2024)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:38871836 field=statement quote_sha256=f122658cdd91569dfc01b494cf5da9f84f818e3ac58232307c87f1e8bf4ba39e]"
-        },
-        {
-          "study": "PMID:39520565 (Chimienti R 2025)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:39520565 field=statement quote_sha256=f1b85a5285bfb403303db29b423dd792acb08d362620032807f802bf18dd8e9a]"
-        },
-        {
-          "study": "PMID:39605713 (Kelley AB 2024)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:39605713 field=statement quote_sha256=8e43de300ad6d18a2722ad757e770c575f2c125296697954237b230e1886affb]"
-        },
-        {
-          "study": "PMID:39605713 (Kelley AB 2024)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:39605713 field=statement quote_sha256=cccbf3bbc48b503a4bd0789cc9b7ae3590d8f60d564656003e0a75f6b88ae668]"
-        },
-        {
-          "study": "PMID:39605713 (Kelley AB 2024)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:39605713 field=statement quote_sha256=274246e4053b7efd1b6a91844144c474cdeecc93c3bba193ba9bfabf790f4d5f]"
-        },
-        {
-          "study": "PMID:39988068 (MacDonald TL 2025)",
-          "role": "pleiotropy (Deleterious_CrossGate_Tradeoff)",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:39988068 field=statement quote_sha256=5c48342eac53f8dea2a611c7787bc38e85f1d9455ecdcc16b7806120e0d6ea1a]"
-        },
-        {
-          "study": "PMID:39988068 (MacDonald TL 2025)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:39988068 field=statement quote_sha256=30222b643162d6bb2b9eb0b8b60be02cd6fb6c65e6b06ac68c5ee7b03d4565f4]"
-        },
-        {
-          "study": "PMID:40160725 (Wang Y 2025)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:40160725 field=statement quote_sha256=3be1d354ee820ce57964e17e97beaf4cbb41f52445b884f8d37f09493e2cd4e5]"
-        },
-        {
-          "study": "PMID:40160725 (Wang Y 2025)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:40160725 field=statement quote_sha256=458168ca1cb643d149711a41ea13d80a21aa72b76831124d46100def412ddd77]"
-        },
-        {
-          "study": "PMID:40330888 (Liu YN 2025)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:40330888 field=statement quote_sha256=62e1d1be46dce64e3e95dbc9db8ccd6c942a855f38049a3fa08de15986c5a12e]"
-        },
-        {
-          "study": "PMID:40330888 (Liu YN 2025)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:40330888 field=statement quote_sha256=bb0e9e61af467a4f4b278364b8c06899fb057ed4262899ee1a40d099e380c50d]"
-        },
-        {
-          "study": "PMID:40644632 (Filatov E 2026)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:40644632 field=statement quote_sha256=4603992c6c3992e6b636215222073653676c9455b6dea1c4b27c3be43be00d69]"
-        },
-        {
-          "study": "PMID:40924476 (Virgilio E 2025)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:40924476 field=statement quote_sha256=e470c5e66401f066dc32d6469e546543f531274886c1d93d8b967fb051dd4665]"
-        },
-        {
-          "study": "PMID:41048051 (Huang LT 2026)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41048051 field=statement quote_sha256=feae378b7b8194b74fdbc6ffd2b1ccf888ce821a87e06d2567b32322ce589130]"
-        },
-        {
-          "study": "PMID:41291239 (Nair AK 2026)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41291239 field=statement quote_sha256=b6e3c3cfcfdf9f24f675d3129d039984d474b842cbce4e38bfb154eba04f9451]"
-        },
-        {
-          "study": "PMID:41291239 (Nair AK 2026)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41291239 field=statement quote_sha256=56d67b5ef44d99b5b186ff291bf804f08b8eb3c173d8e45bed7d59fd5f71df39]"
-        },
-        {
-          "study": "PMID:41372150 (Lietzke AC 2025)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41372150 field=statement quote_sha256=98844a88cff954f7dd76d313394f9e525c1c24523bdd830f5c4049c780575de8]"
-        },
-        {
-          "study": "PMID:41385368 (Preza S 2025)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41385368 field=statement quote_sha256=c4082d25045920edf4f15db73a5d25feb3f586f224cf5ce1ee5e7c75e9fd928a]"
-        },
-        {
-          "study": "PMID:41385368 (Preza S 2025)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41385368 field=statement quote_sha256=83384135e43d90adbacc93fcbd119608cecef0ad2c80f01f57bf2f9915ac8590]"
-        },
-        {
-          "study": "PMID:41385368 (Preza S 2025)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41385368 field=statement quote_sha256=df30d8bf867e6e02409784dd9f7bd9bf15a00df061c09948e8bdcf95f4953703]"
-        },
-        {
-          "study": "PMID:41385368 (Preza S 2025)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41385368 field=statement quote_sha256=c15783e431b9e344bd4d5c6a1862fe09517354a2a327f08e46acf054a0f85b20]"
-        },
-        {
-          "study": "PMID:41438972 (Piemonti L 2025)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41438972 field=statement quote_sha256=f055bfea8eaf05818db617b2b7edce4c32adcc95a2241b1282a7ae9fe4d0827b]"
-        },
-        {
-          "study": "PMID:41438972 (Piemonti L 2025)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41438972 field=statement quote_sha256=3f3badc50c1377ef736d58427ecdc7bfc4a99b0fdb5b2b211a6de209a9fb1fcf]"
-        },
-        {
-          "study": "PMID:41438972 (Piemonti L 2025)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41438972 field=statement quote_sha256=78cb5b1f020cb3e16e7f9c6ffd4db91c2f6feb5c4c82de980384dd05b3922b42]"
-        },
-        {
-          "study": "PMID:41539561 (Hu R 2026)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41539561 field=statement quote_sha256=f3cbd5f7dcb705380da79e27cfbfc374a47805c1a2e8f50a0f122a573a812887]"
-        },
-        {
-          "study": "PMID:41886504 (Maestas MM 2026)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41886504 field=statement quote_sha256=79fecdcf1842485e04b95b9fb56c8de3dbcdf24d6b825c4c63a92e4fa71bf53e]"
-        },
-        {
-          "study": "PMID:41886504 (Maestas MM 2026)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:41886504 field=statement quote_sha256=38cc7b0b29a5779382b623377cdbd27371bb1a7ff4997878122f462c086d75a1]"
-        },
-        {
-          "study": "PMID:42284401 (Freitas BFA 2026)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:42284401 field=statement quote_sha256=b564dd6b674e43e6958ca3aba9b83d897c1bc788232f6360c2c7bd164e6f769e]"
-        }
-      ]
-    },
     "MAFA_NKX6_1_PDX1_BetaCell_Identity": {
       "studies_count": 92,
       "studies": [
@@ -2601,7 +2619,7 @@
       ]
     },
     "Alloreactive_CD8_CD4_TCell_or_DSA_Attack": {
-      "studies_count": 87,
+      "studies_count": 86,
       "studies": [
         "PMID:10798768 (O'Rourke RW 2000)",
         "PMID:10861058 (Diamond AS 2000)",
@@ -2613,7 +2631,6 @@
         "PMID:14662900 (Lee I 2003)",
         "PMID:14707046 (Abdi R 2004)",
         "PMID:15023144 (Nanji SA 2004)",
-        "PMID:16435302 (Pearl-Yafe M 2006)",
         "PMID:17164724 (Ferrari-Lacraz S 2006)",
         "PMID:17617855 (Sleater M 2007)",
         "PMID:17893608 (Fan K 2007)",
@@ -6146,7 +6163,7 @@
       ]
     },
     "IL2_TGFb_IL10_FOXP3_Treg_Induction": {
-      "studies_count": 27,
+      "studies_count": 26,
       "studies": [
         "PMID:18622291 (Uppaluri R 2008)",
         "PMID:19217258 (Solari MG 2009)",
@@ -6172,7 +6189,6 @@
         "PMID:41438972 (Piemonti L 2025)",
         "PMID:41842939 (Kazmi S 2026)",
         "PMID:42284401 (Freitas BFA 2026)",
-        "PMID:42613697 (Dushyant 2026)",
         "PMID:42671571 (Luckett AM 2026)",
         "PMID:42808960 (Dogan F 2026)"
       ],
@@ -6296,169 +6312,6 @@
           "study": "PMID:42808960 (Dogan F 2026)",
           "role": "causal_edge",
           "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:42808960 field=statement quote_sha256=fd9cff7b17152466cba0312dd68eedbd877c286d2e1cb016fdd06cc50c640301]"
-        }
-      ]
-    },
-    "FasL_FASLG_Treg_Tolerance_Signal": {
-      "studies_count": 26,
-      "studies": [
-        "PMID:10728379 (Huber SA 2000)",
-        "PMID:10861058 (Diamond AS 2000)",
-        "PMID:11211174 (Wang XY 2001)",
-        "PMID:11677759 (Lan P 2001)",
-        "PMID:11758207 (Cai S 2001)",
-        "PMID:11829820 (Lan P 1999)",
-        "PMID:12150731 (Zhan W 2002)",
-        "PMID:12365794 (Redd S 2002)",
-        "PMID:12941767 (Wu Y 2003)",
-        "PMID:14599991 (Cai SR 2003)",
-        "PMID:14703462 (Chen CQ 2003)",
-        "PMID:16435302 (Pearl-Yafe M 2006)",
-        "PMID:17617855 (Sleater M 2007)",
-        "PMID:18071001 (Fiorina P 2008)",
-        "PMID:22068235 (Yolcu ES 2011)",
-        "PMID:23769064 (Yolcu ES 2013)",
-        "PMID:26824266 (Baas M 2016)",
-        "PMID:27511303 (Ock SA 2016)",
-        "PMID:29867165 (Headen DM 2018)",
-        "PMID:30458362 (Skoumal M 2019)",
-        "PMID:31850658 (Woodward KB 2020)",
-        "PMID:35559682 (Lei J 2022)",
-        "PMID:35841329 (Medina JD 2022)",
-        "PMID:8658177 (Lau HT 1996)",
-        "PMID:9195218 (Muruve DA 1997)",
-        "PMID:9541172 (Takeda Y 1998)"
-      ],
-      "linked_mechanisms_and_bottlenecks": [
-        {
-          "study": "PMID:10861058 (Diamond AS 2000)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:10861058 field=statement quote_sha256=feaafafd2ad0558845ebd90f13223fd6cdb93eb0da270fbb7980a098b172acdb]"
-        },
-        {
-          "study": "PMID:11211174 (Wang XY 2001)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:11211174 field=statement quote_sha256=816f6060b6a7d3586adfc88c7184781ff88a05342264992160d701eea45b28a1]"
-        },
-        {
-          "study": "PMID:11677759 (Lan P 2001)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:11677759 field=statement quote_sha256=444afb6b9da624f888a0ce53c1ef071288c7d0b15db5c56fa4ec8dddcaf73e60]"
-        },
-        {
-          "study": "PMID:11758207 (Cai S 2001)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:11758207 field=statement quote_sha256=a09ee48811ed1eefa126d405d08ae61f6faa7f05d3582efd637150148771df99]"
-        },
-        {
-          "study": "PMID:11758207 (Cai S 2001)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:11758207 field=statement quote_sha256=d11a7f0bad15b391a6f175a2bed3affb6cf7dc7add4a0ee616c79794a9320d48]"
-        },
-        {
-          "study": "PMID:11758207 (Cai S 2001)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:11758207 field=statement quote_sha256=1ebb56a1ccaf2b1623c1e18288f9a172cf95a050299feea8380d48986f5c338c]"
-        },
-        {
-          "study": "PMID:11758207 (Cai S 2001)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:11758207 field=statement quote_sha256=fc47c8b70123ee484e9e1283c5f29c5ebce548666c6365c1be648542baeb9cb0]"
-        },
-        {
-          "study": "PMID:11758207 (Cai S 2001)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:11758207 field=statement quote_sha256=720ce4e0cc1261dadccffd6336fc6ec386389e5c2c824bca15e114d2d1af0f0a]"
-        },
-        {
-          "study": "PMID:11829820 (Lan P 1999)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:11829820 field=statement quote_sha256=8a2a8032663c0a1a9f4547cb37745c644b11a87c060b712d70d3a325e2830cfc]"
-        },
-        {
-          "study": "PMID:12150731 (Zhan W 2002)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:12150731 field=statement quote_sha256=b51f87f13c29bdda5d50ee8807553940b3b1f52d4e7f8bf9937baeca02579859]"
-        },
-        {
-          "study": "PMID:12150731 (Zhan W 2002)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:12150731 field=statement quote_sha256=b1b313a9fe24af2d941e201a80e1b5e5afc71ac77edf64839ac4e996c2cf4be6]"
-        },
-        {
-          "study": "PMID:12150731 (Zhan W 2002)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:12150731 field=statement quote_sha256=596a92ef335613756cd88b0ffc958fd50ac1bf91791fce500380486dc65224ba]"
-        },
-        {
-          "study": "PMID:12365794 (Redd S 2002)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:12365794 field=statement quote_sha256=437d45149f5450b9b493cec96f1c206bbcf603914f7478f5bb843076ac2d74d0]"
-        },
-        {
-          "study": "PMID:14599991 (Cai SR 2003)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:14599991 field=statement quote_sha256=150ff1e6e0d9e13d5bb7cfae84066f7f807ed5f30a0374f5bc7dbe5f30a99620]"
-        },
-        {
-          "study": "PMID:18071001 (Fiorina P 2008)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:18071001 field=statement quote_sha256=c056a6ab2d6fc8ae7b2342149a64e3e0e70b0c533c0fe48b0281375668b17184]"
-        },
-        {
-          "study": "PMID:22068235 (Yolcu ES 2011)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:22068235 field=statement quote_sha256=8f79a271e3d2bb9273215b433c1aaaca7cc6ac946cc0992edf28f754cebee851]"
-        },
-        {
-          "study": "PMID:23769064 (Yolcu ES 2013)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:23769064 field=statement quote_sha256=1a8fee028776e68829bcdf655d956b0a40731274a5d96ebdfc1c612a8c3f92ca]"
-        },
-        {
-          "study": "PMID:26824266 (Baas M 2016)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:26824266 field=statement quote_sha256=86b99e9f4334768a6896d7c33976ae5dc8f34213dd95c095e8899215e5f02ff0]"
-        },
-        {
-          "study": "PMID:26824266 (Baas M 2016)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:26824266 field=statement quote_sha256=3299280b1c2f05a681461d4b0ba99ce850e6b60a3b75180b92b75f0e9554089a]"
-        },
-        {
-          "study": "PMID:26824266 (Baas M 2016)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:26824266 field=statement quote_sha256=c3e9ae7fc68edcf2a22fb73b8df75373fb2ac3738088ae1325747214b5857b97]"
-        },
-        {
-          "study": "PMID:26824266 (Baas M 2016)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:26824266 field=statement quote_sha256=e7b2d770355addaa2a84f21cad1692b18db34fb33362680c1e74cd97614da03e]"
-        },
-        {
-          "study": "PMID:30458362 (Skoumal M 2019)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:30458362 field=statement quote_sha256=947132a5d367f9cdaf8b43a3320db641823a68dc4b96d0bb99888a0dab57ff64]"
-        },
-        {
-          "study": "PMID:35559682 (Lei J 2022)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35559682 field=statement quote_sha256=b79f93ca9f56b3efc9998ee02914554b1ff7389a75d2520e1d90dbaa71506c26]"
-        },
-        {
-          "study": "PMID:35559682 (Lei J 2022)",
-          "role": "causal_edge",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35559682 field=statement quote_sha256=9f33df7f08c9244578fdf62b364a1eae1ed4d360e17bed438b829c0062bf7400]"
-        },
-        {
-          "study": "PMID:35559682 (Lei J 2022)",
-          "role": "pleiotropy (Beneficial_CrossGate_Bonus)",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35559682 field=statement quote_sha256=7db575447c44230c1e3a24ff177e4f9396dde72931e55248450f6dda51588d23]"
-        },
-        {
-          "study": "PMID:35559682 (Lei J 2022)",
-          "role": "residual_bottleneck",
-          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35559682 field=statement quote_sha256=8dbc18677c4a646414f2e6bcb261b47aa1119c6c0488cbe4981ef2afea35318b]"
         }
       ]
     },
@@ -6873,13 +6726,174 @@
         }
       ]
     },
-    "SERPINB9_GranzymeB_Perforin_Apoptosis_Axis": {
+    "FasL_FASLG_Treg_Tolerance_Signal": {
       "studies_count": 25,
       "studies": [
         "PMID:10728379 (Huber SA 2000)",
         "PMID:10861058 (Diamond AS 2000)",
+        "PMID:11211174 (Wang XY 2001)",
+        "PMID:11677759 (Lan P 2001)",
+        "PMID:11758207 (Cai S 2001)",
+        "PMID:11829820 (Lan P 1999)",
+        "PMID:12150731 (Zhan W 2002)",
+        "PMID:12365794 (Redd S 2002)",
+        "PMID:12941767 (Wu Y 2003)",
+        "PMID:14599991 (Cai SR 2003)",
+        "PMID:14703462 (Chen CQ 2003)",
+        "PMID:17617855 (Sleater M 2007)",
+        "PMID:18071001 (Fiorina P 2008)",
+        "PMID:22068235 (Yolcu ES 2011)",
+        "PMID:23769064 (Yolcu ES 2013)",
+        "PMID:26824266 (Baas M 2016)",
+        "PMID:27511303 (Ock SA 2016)",
+        "PMID:29867165 (Headen DM 2018)",
+        "PMID:30458362 (Skoumal M 2019)",
+        "PMID:31850658 (Woodward KB 2020)",
+        "PMID:35559682 (Lei J 2022)",
+        "PMID:35841329 (Medina JD 2022)",
+        "PMID:8658177 (Lau HT 1996)",
+        "PMID:9195218 (Muruve DA 1997)",
+        "PMID:9541172 (Takeda Y 1998)"
+      ],
+      "linked_mechanisms_and_bottlenecks": [
+        {
+          "study": "PMID:10861058 (Diamond AS 2000)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:10861058 field=statement quote_sha256=feaafafd2ad0558845ebd90f13223fd6cdb93eb0da270fbb7980a098b172acdb]"
+        },
+        {
+          "study": "PMID:11211174 (Wang XY 2001)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:11211174 field=statement quote_sha256=816f6060b6a7d3586adfc88c7184781ff88a05342264992160d701eea45b28a1]"
+        },
+        {
+          "study": "PMID:11677759 (Lan P 2001)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:11677759 field=statement quote_sha256=444afb6b9da624f888a0ce53c1ef071288c7d0b15db5c56fa4ec8dddcaf73e60]"
+        },
+        {
+          "study": "PMID:11758207 (Cai S 2001)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:11758207 field=statement quote_sha256=a09ee48811ed1eefa126d405d08ae61f6faa7f05d3582efd637150148771df99]"
+        },
+        {
+          "study": "PMID:11758207 (Cai S 2001)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:11758207 field=statement quote_sha256=d11a7f0bad15b391a6f175a2bed3affb6cf7dc7add4a0ee616c79794a9320d48]"
+        },
+        {
+          "study": "PMID:11758207 (Cai S 2001)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:11758207 field=statement quote_sha256=1ebb56a1ccaf2b1623c1e18288f9a172cf95a050299feea8380d48986f5c338c]"
+        },
+        {
+          "study": "PMID:11758207 (Cai S 2001)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:11758207 field=statement quote_sha256=fc47c8b70123ee484e9e1283c5f29c5ebce548666c6365c1be648542baeb9cb0]"
+        },
+        {
+          "study": "PMID:11758207 (Cai S 2001)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:11758207 field=statement quote_sha256=720ce4e0cc1261dadccffd6336fc6ec386389e5c2c824bca15e114d2d1af0f0a]"
+        },
+        {
+          "study": "PMID:11829820 (Lan P 1999)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:11829820 field=statement quote_sha256=8a2a8032663c0a1a9f4547cb37745c644b11a87c060b712d70d3a325e2830cfc]"
+        },
+        {
+          "study": "PMID:12150731 (Zhan W 2002)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:12150731 field=statement quote_sha256=b51f87f13c29bdda5d50ee8807553940b3b1f52d4e7f8bf9937baeca02579859]"
+        },
+        {
+          "study": "PMID:12150731 (Zhan W 2002)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:12150731 field=statement quote_sha256=b1b313a9fe24af2d941e201a80e1b5e5afc71ac77edf64839ac4e996c2cf4be6]"
+        },
+        {
+          "study": "PMID:12150731 (Zhan W 2002)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:12150731 field=statement quote_sha256=596a92ef335613756cd88b0ffc958fd50ac1bf91791fce500380486dc65224ba]"
+        },
+        {
+          "study": "PMID:12365794 (Redd S 2002)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:12365794 field=statement quote_sha256=437d45149f5450b9b493cec96f1c206bbcf603914f7478f5bb843076ac2d74d0]"
+        },
+        {
+          "study": "PMID:14599991 (Cai SR 2003)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:14599991 field=statement quote_sha256=150ff1e6e0d9e13d5bb7cfae84066f7f807ed5f30a0374f5bc7dbe5f30a99620]"
+        },
+        {
+          "study": "PMID:18071001 (Fiorina P 2008)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:18071001 field=statement quote_sha256=c056a6ab2d6fc8ae7b2342149a64e3e0e70b0c533c0fe48b0281375668b17184]"
+        },
+        {
+          "study": "PMID:22068235 (Yolcu ES 2011)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:22068235 field=statement quote_sha256=8f79a271e3d2bb9273215b433c1aaaca7cc6ac946cc0992edf28f754cebee851]"
+        },
+        {
+          "study": "PMID:23769064 (Yolcu ES 2013)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:23769064 field=statement quote_sha256=1a8fee028776e68829bcdf655d956b0a40731274a5d96ebdfc1c612a8c3f92ca]"
+        },
+        {
+          "study": "PMID:26824266 (Baas M 2016)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:26824266 field=statement quote_sha256=86b99e9f4334768a6896d7c33976ae5dc8f34213dd95c095e8899215e5f02ff0]"
+        },
+        {
+          "study": "PMID:26824266 (Baas M 2016)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:26824266 field=statement quote_sha256=3299280b1c2f05a681461d4b0ba99ce850e6b60a3b75180b92b75f0e9554089a]"
+        },
+        {
+          "study": "PMID:26824266 (Baas M 2016)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:26824266 field=statement quote_sha256=c3e9ae7fc68edcf2a22fb73b8df75373fb2ac3738088ae1325747214b5857b97]"
+        },
+        {
+          "study": "PMID:26824266 (Baas M 2016)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:26824266 field=statement quote_sha256=e7b2d770355addaa2a84f21cad1692b18db34fb33362680c1e74cd97614da03e]"
+        },
+        {
+          "study": "PMID:30458362 (Skoumal M 2019)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:30458362 field=statement quote_sha256=947132a5d367f9cdaf8b43a3320db641823a68dc4b96d0bb99888a0dab57ff64]"
+        },
+        {
+          "study": "PMID:35559682 (Lei J 2022)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35559682 field=statement quote_sha256=b79f93ca9f56b3efc9998ee02914554b1ff7389a75d2520e1d90dbaa71506c26]"
+        },
+        {
+          "study": "PMID:35559682 (Lei J 2022)",
+          "role": "causal_edge",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35559682 field=statement quote_sha256=9f33df7f08c9244578fdf62b364a1eae1ed4d360e17bed438b829c0062bf7400]"
+        },
+        {
+          "study": "PMID:35559682 (Lei J 2022)",
+          "role": "pleiotropy (Beneficial_CrossGate_Bonus)",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35559682 field=statement quote_sha256=7db575447c44230c1e3a24ff177e4f9396dde72931e55248450f6dda51588d23]"
+        },
+        {
+          "study": "PMID:35559682 (Lei J 2022)",
+          "role": "residual_bottleneck",
+          "statement": "[REDACTED_NON_OA_EXCERPT: see PMID:35559682 field=statement quote_sha256=8dbc18677c4a646414f2e6bcb261b47aa1119c6c0488cbe4981ef2afea35318b]"
+        }
+      ]
+    },
+    "SERPINB9_GranzymeB_Perforin_Apoptosis_Axis": {
+      "studies_count": 24,
+      "studies": [
+        "PMID:10728379 (Huber SA 2000)",
+        "PMID:10861058 (Diamond AS 2000)",
         "PMID:15855326 (Wang H 2005)",
-        "PMID:16435302 (Pearl-Yafe M 2006)",
         "PMID:17617855 (Sleater M 2007)",
         "PMID:21289206 (Aida K 2011)",
         "PMID:21691070 (Němcová-Fürstová V 2011)",
@@ -15812,51 +15826,48 @@
       "hop2_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:30269996 field=hop2_evidence quote_sha256=c3f3be155088661bdd31777ae9ea418674284d287d56418ca7b15591a1f67680]"
     },
     {
-      "origin_node": "PTPN2_Phosphatase_STAT1_Brake",
-      "hop1_study": "PMID:40966855 (Roca-Rivada A 2025)",
-      "hop1_relation": "Activates_or_Upregulates",
+      "origin_node": "TYK2_JAK1_STAT1_IRF1_Signaling",
+      "hop1_study": "PMID:36289205 (Chandra V 2022)",
+      "hop1_relation": "Inhibits_or_Downregulates",
       "hop1_context": {
         "cell_source_class": "iPSC_healthy_donor",
         "target_cell_species": "Human",
         "host_recipient_species": "InVitro_or_Same_As_Target",
         "immune_effector_species": "Unspecified_or_Abiotic",
         "reagent_species": "Unspecified",
-        "canonical_differentiation_stage_evaluated": "Primary_Mature_Islet",
+        "canonical_differentiation_stage_evaluated": "Stage7_MetabolicallyMature_SC_Islet",
         "study_arm_cell_source_classes": [
           "iPSC_healthy_donor"
         ],
         "study_arm_differentiation_stages": [
-          "Primary_Mature_Islet"
+          "Stage7_MetabolicallyMature_SC_Islet"
         ],
-        "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse",
+        "max_biological_fidelity_tier": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
       "bridge_node": "B2M_HLA_Class_I_Complex",
-      "hop2_study": "PMID:37156915 (Hu X 2024)",
-      "hop2_relation": "Inhibits_or_Downregulates",
+      "hop2_study": "PMID:27787618 (van der Torren CR 2017)",
+      "hop2_relation": "Activates_or_Upregulates",
       "hop2_context": {
-        "cell_source_class": "Multi_Arm_Mixed_Context:NHP_Primary_Islet|Primary_Human_Islet|iPSC_healthy_donor",
+        "cell_source_class": "hESC",
         "target_cell_species": "Human",
         "host_recipient_species": "InVitro_or_Same_As_Target",
         "immune_effector_species": "Unspecified_or_Abiotic",
         "reagent_species": "Unspecified",
-        "canonical_differentiation_stage_evaluated": "Multi_Arm_Mixed_Stage:Primary_Mature_Islet|Stage6_Immature_SC_Islet",
+        "canonical_differentiation_stage_evaluated": "Stage5_EndocrineProgenitor_NEUROG3",
         "study_arm_cell_source_classes": [
-          "NHP_Primary_Islet",
-          "Primary_Human_Islet",
-          "iPSC_healthy_donor"
+          "hESC"
         ],
         "study_arm_differentiation_stages": [
-          "Primary_Mature_Islet",
-          "Stage6_Immature_SC_Islet"
+          "Stage5_EndocrineProgenitor_NEUROG3"
         ],
-        "max_biological_fidelity_tier": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse",
+        "max_biological_fidelity_tier": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
-      "terminal_node": "Alloreactive_CD8_CD4_TCell_or_DSA_Attack",
+      "terminal_node": "IFNg_IFNa_IL1b_TNFa_Cytokine_Challenge",
       "cross_context_compatibility_note": "Cross-context hypothesis path (requires experimental validation across differing cell sources/stages/species)",
-      "hop1_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:40966855 field=hop1_evidence quote_sha256=2d010117d7e5dd6998989b630d05f400734f2498f145151da9975d9341713305]",
-      "hop2_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:37156915 field=hop2_evidence quote_sha256=e17aa035cd288bbcb6e4c76d5a11cff8ed3c8c1716a151f6df4f2075dc48abbf]"
+      "hop1_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:36289205 field=hop1_evidence quote_sha256=390231973af72bd0195c0b6da57787ec95567488b5465dc69e17ffe352645b37]",
+      "hop2_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:27787618 field=hop2_evidence quote_sha256=b079ff4919c470183ed6299af30ebd1cbcc44ef064c13406d2e175f144c0ddbc]"
     },
     {
       "origin_node": "ER_Stress_UPR_IRE1_PERK_CHOP_TXNIP",
@@ -16299,48 +16310,51 @@
       "hop2_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:36289205 field=hop2_evidence quote_sha256=390231973af72bd0195c0b6da57787ec95567488b5465dc69e17ffe352645b37]"
     },
     {
-      "origin_node": "TYK2_JAK1_STAT1_IRF1_Signaling",
-      "hop1_study": "PMID:36289205 (Chandra V 2022)",
-      "hop1_relation": "Inhibits_or_Downregulates",
+      "origin_node": "PTPN2_Phosphatase_STAT1_Brake",
+      "hop1_study": "PMID:40966855 (Roca-Rivada A 2025)",
+      "hop1_relation": "Activates_or_Upregulates",
       "hop1_context": {
         "cell_source_class": "iPSC_healthy_donor",
         "target_cell_species": "Human",
         "host_recipient_species": "InVitro_or_Same_As_Target",
         "immune_effector_species": "Unspecified_or_Abiotic",
         "reagent_species": "Unspecified",
-        "canonical_differentiation_stage_evaluated": "Stage7_MetabolicallyMature_SC_Islet",
+        "canonical_differentiation_stage_evaluated": "Primary_Mature_Islet",
         "study_arm_cell_source_classes": [
           "iPSC_healthy_donor"
         ],
         "study_arm_differentiation_stages": [
-          "Stage7_MetabolicallyMature_SC_Islet"
+          "Primary_Mature_Islet"
         ],
-        "max_biological_fidelity_tier": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture",
+        "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
       "bridge_node": "B2M_HLA_Class_I_Complex",
-      "hop2_study": "PMID:27787618 (van der Torren CR 2017)",
-      "hop2_relation": "Activates_or_Upregulates",
+      "hop2_study": "PMID:37156915 (Hu X 2024)",
+      "hop2_relation": "Inhibits_or_Downregulates",
       "hop2_context": {
-        "cell_source_class": "hESC",
+        "cell_source_class": "Multi_Arm_Mixed_Context:NHP_Primary_Islet|Primary_Human_Islet|iPSC_healthy_donor",
         "target_cell_species": "Human",
         "host_recipient_species": "InVitro_or_Same_As_Target",
         "immune_effector_species": "Unspecified_or_Abiotic",
         "reagent_species": "Unspecified",
-        "canonical_differentiation_stage_evaluated": "Stage5_EndocrineProgenitor_NEUROG3",
+        "canonical_differentiation_stage_evaluated": "Multi_Arm_Mixed_Stage:Primary_Mature_Islet|Stage6_Immature_SC_Islet",
         "study_arm_cell_source_classes": [
-          "hESC"
+          "NHP_Primary_Islet",
+          "Primary_Human_Islet",
+          "iPSC_healthy_donor"
         ],
         "study_arm_differentiation_stages": [
-          "Stage5_EndocrineProgenitor_NEUROG3"
+          "Primary_Mature_Islet",
+          "Stage6_Immature_SC_Islet"
         ],
-        "max_biological_fidelity_tier": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture",
+        "max_biological_fidelity_tier": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
-      "terminal_node": "IFNg_IFNa_IL1b_TNFa_Cytokine_Challenge",
+      "terminal_node": "Alloreactive_CD8_CD4_TCell_or_DSA_Attack",
       "cross_context_compatibility_note": "Cross-context hypothesis path (requires experimental validation across differing cell sources/stages/species)",
-      "hop1_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:36289205 field=hop1_evidence quote_sha256=390231973af72bd0195c0b6da57787ec95567488b5465dc69e17ffe352645b37]",
-      "hop2_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:27787618 field=hop2_evidence quote_sha256=b079ff4919c470183ed6299af30ebd1cbcc44ef064c13406d2e175f144c0ddbc]"
+      "hop1_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:40966855 field=hop1_evidence quote_sha256=2d010117d7e5dd6998989b630d05f400734f2498f145151da9975d9341713305]",
+      "hop2_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:37156915 field=hop2_evidence quote_sha256=e17aa035cd288bbcb6e4c76d5a11cff8ed3c8c1716a151f6df4f2075dc48abbf]"
     },
     {
       "origin_node": "ER_Stress_UPR_IRE1_PERK_CHOP_TXNIP",
@@ -18817,18 +18831,18 @@
       "hop2_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:41927580 field=hop2_evidence quote_sha256=f1f02192119f7d554bed97b4be71207394faa49ba5eed5122d4eabe83074d2e9]"
     },
     {
-      "origin_node": "IAPP_Amyloid_Oligomer_Inflammasome",
-      "hop1_study": "PMID:29230270 (Kong X 2017)",
+      "origin_node": "TYK2_JAK1_STAT1_IRF1_Signaling",
+      "hop1_study": "PMID:32444635 (Colli ML 2020)",
       "hop1_relation": "Activates_or_Upregulates",
       "hop1_context": {
-        "cell_source_class": "Rodent_Primary_Islet",
+        "cell_source_class": "EndoC_betaH1_or_H2_H3",
         "target_cell_species": "Unspecified",
         "host_recipient_species": "InVitro_or_Same_As_Target",
         "immune_effector_species": "Unspecified_or_Abiotic",
         "reagent_species": "Unspecified",
         "canonical_differentiation_stage_evaluated": "Primary_Mature_Islet",
         "study_arm_cell_source_classes": [
-          "Rodent_Primary_Islet"
+          "EndoC_betaH1_or_H2_H3"
         ],
         "study_arm_differentiation_stages": [
           "Primary_Mature_Islet"
@@ -18837,28 +18851,28 @@
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
       "bridge_node": "IFNg_IFNa_IL1b_TNFa_Cytokine_Challenge",
-      "hop2_study": "PMID:19217258 (Solari MG 2009)",
+      "hop2_study": "PMID:30269996 (Colli ML 2018)",
       "hop2_relation": "Activates_or_Upregulates",
       "hop2_context": {
-        "cell_source_class": "Rodent_Primary_Islet",
+        "cell_source_class": "EndoC_betaH1_or_H2_H3",
         "target_cell_species": "Unspecified",
         "host_recipient_species": "InVitro_or_Same_As_Target",
         "immune_effector_species": "Unspecified_or_Abiotic",
         "reagent_species": "Unspecified",
         "canonical_differentiation_stage_evaluated": "Primary_Mature_Islet",
         "study_arm_cell_source_classes": [
-          "Rodent_Primary_Islet"
+          "EndoC_betaH1_or_H2_H3"
         ],
         "study_arm_differentiation_stages": [
           "Primary_Mature_Islet"
         ],
-        "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only",
+        "max_biological_fidelity_tier": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
-      "terminal_node": "IL2_TGFb_IL10_FOXP3_Treg_Induction",
+      "terminal_node": "PD_L1_CD274_Checkpoint",
       "cross_context_compatibility_note": "Matched cell source and differentiation stage across Hop 1 and Hop 2",
-      "hop1_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:29230270 field=hop1_evidence quote_sha256=f9c972dcc3c6b4b0b2914adf89fea82148fe3ce376a2b3b5e2f2a1dd0138b229]",
-      "hop2_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:19217258 field=hop2_evidence quote_sha256=4031120e875c9bd38d2c052710ff85e7392c2efa4e8a550e63563aa39a7bc23a]"
+      "hop1_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:32444635 field=hop1_evidence quote_sha256=29a9b31659c9f30906ad58440108b84196caa66e8d8b0f73e90da9778e7f922b]",
+      "hop2_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:30269996 field=hop2_evidence quote_sha256=ab9fd6a6209927acfdb52c07efb86e049fa8b38deb2c59c8592408f996165dfc]"
     },
     {
       "origin_node": "Hypoxia_72h_Ischemia_and_O2_Scaffolds",
@@ -19215,11 +19229,11 @@
     },
     {
       "origin_node": "TYK2_JAK1_STAT1_IRF1_Signaling",
-      "hop1_study": "PMID:32444635 (Colli ML 2020)",
-      "hop1_relation": "Activates_or_Upregulates",
+      "hop1_study": "PMID:32476252 (Coomans de Brachène A 2020)",
+      "hop1_relation": "Inhibits_or_Downregulates",
       "hop1_context": {
         "cell_source_class": "EndoC_betaH1_or_H2_H3",
-        "target_cell_species": "Unspecified",
+        "target_cell_species": "Human",
         "host_recipient_species": "InVitro_or_Same_As_Target",
         "immune_effector_species": "Unspecified_or_Abiotic",
         "reagent_species": "Unspecified",
@@ -19254,7 +19268,7 @@
       },
       "terminal_node": "PD_L1_CD274_Checkpoint",
       "cross_context_compatibility_note": "Matched cell source and differentiation stage across Hop 1 and Hop 2",
-      "hop1_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:32444635 field=hop1_evidence quote_sha256=29a9b31659c9f30906ad58440108b84196caa66e8d8b0f73e90da9778e7f922b]",
+      "hop1_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:32476252 field=hop1_evidence quote_sha256=451542448774ef000271712d1880efed3196c91a5d9bc9cb48b76d82951e11c9]",
       "hop2_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:30269996 field=hop2_evidence quote_sha256=ab9fd6a6209927acfdb52c07efb86e049fa8b38deb2c59c8592408f996165dfc]"
     },
     {
@@ -19522,18 +19536,18 @@
       "hop2_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:22883233 field=hop2_evidence quote_sha256=8ec9e5545c9a1ea428b2e539348e904fd2a0b897c73b541074d41cf42c79809b]"
     },
     {
-      "origin_node": "TYK2_JAK1_STAT1_IRF1_Signaling",
-      "hop1_study": "PMID:32476252 (Coomans de Brachène A 2020)",
-      "hop1_relation": "Inhibits_or_Downregulates",
+      "origin_node": "IAPP_Amyloid_Oligomer_Inflammasome",
+      "hop1_study": "PMID:29230270 (Kong X 2017)",
+      "hop1_relation": "Activates_or_Upregulates",
       "hop1_context": {
-        "cell_source_class": "EndoC_betaH1_or_H2_H3",
-        "target_cell_species": "Human",
+        "cell_source_class": "Rodent_Primary_Islet",
+        "target_cell_species": "Unspecified",
         "host_recipient_species": "InVitro_or_Same_As_Target",
         "immune_effector_species": "Unspecified_or_Abiotic",
         "reagent_species": "Unspecified",
         "canonical_differentiation_stage_evaluated": "Primary_Mature_Islet",
         "study_arm_cell_source_classes": [
-          "EndoC_betaH1_or_H2_H3"
+          "Rodent_Primary_Islet"
         ],
         "study_arm_differentiation_stages": [
           "Primary_Mature_Islet"
@@ -19542,28 +19556,28 @@
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
       "bridge_node": "IFNg_IFNa_IL1b_TNFa_Cytokine_Challenge",
-      "hop2_study": "PMID:30269996 (Colli ML 2018)",
+      "hop2_study": "PMID:19217258 (Solari MG 2009)",
       "hop2_relation": "Activates_or_Upregulates",
       "hop2_context": {
-        "cell_source_class": "EndoC_betaH1_or_H2_H3",
+        "cell_source_class": "Rodent_Primary_Islet",
         "target_cell_species": "Unspecified",
         "host_recipient_species": "InVitro_or_Same_As_Target",
         "immune_effector_species": "Unspecified_or_Abiotic",
         "reagent_species": "Unspecified",
         "canonical_differentiation_stage_evaluated": "Primary_Mature_Islet",
         "study_arm_cell_source_classes": [
-          "EndoC_betaH1_or_H2_H3"
+          "Rodent_Primary_Islet"
         ],
         "study_arm_differentiation_stages": [
           "Primary_Mature_Islet"
         ],
-        "max_biological_fidelity_tier": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture",
+        "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
-      "terminal_node": "PD_L1_CD274_Checkpoint",
+      "terminal_node": "IL2_TGFb_IL10_FOXP3_Treg_Induction",
       "cross_context_compatibility_note": "Matched cell source and differentiation stage across Hop 1 and Hop 2",
-      "hop1_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:32476252 field=hop1_evidence quote_sha256=451542448774ef000271712d1880efed3196c91a5d9bc9cb48b76d82951e11c9]",
-      "hop2_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:30269996 field=hop2_evidence quote_sha256=ab9fd6a6209927acfdb52c07efb86e049fa8b38deb2c59c8592408f996165dfc]"
+      "hop1_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:29230270 field=hop1_evidence quote_sha256=f9c972dcc3c6b4b0b2914adf89fea82148fe3ce376a2b3b5e2f2a1dd0138b229]",
+      "hop2_evidence": "[REDACTED_NON_OA_EXCERPT: see PMID:19217258 field=hop2_evidence quote_sha256=4031120e875c9bd38d2c052710ff85e7392c2efa4e8a550e63563aa39a7bc23a]"
     },
     {
       "origin_node": "CXADR_IFIH1_Enterovirus_CVB_Infection",
@@ -48483,13 +48497,6 @@
       "complementary_lever_needed": "Empirical head-to-head comparison required"
     },
     {
-      "study": "PMID:42613697 (Dushyant 2026)",
-      "arm_or_intervention": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
-      "residual_loss_or_limitation": "[REDACTED_NON_OA_EXCERPT: see PMID:42613697 field=omitted_text quote_sha256=3866b5e2391916aa9edb6f489dd213ce206d669a965a3685fd9fb236586d148e]",
-      "escape_mechanism_identified": "[REDACTED_NON_OA_EXCERPT: see PMID:42613697 field=omitted_text quote_sha256=819460e038aa59694cdaffc451469eecefe6a1edaf8d4d16fa222e552e9f8a0c]",
-      "complementary_lever_needed": "Empirical head-to-head comparison required"
-    },
-    {
       "study": "PMID:42674453 (Yu D 2026)",
       "arm_or_intervention": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "residual_loss_or_limitation": "[REDACTED_NON_OA_EXCERPT: see PMID:42674453 field=omitted_text quote_sha256=bf4580752bcd7fb1de9bcfe8d38f7e67e8b151686c10cf9e0a5bb399d308af21]",
@@ -53361,7 +53368,7 @@
         "study_arm_differentiation_stages": [
           "Primary_Mature_Islet"
         ],
-        "max_biological_fidelity_tier": "Tier_1_Human_InVivo",
+        "max_biological_fidelity_tier": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
       "upstream_node": "Hypoxia_72h_Ischemia_and_O2_Scaffolds",
@@ -53386,7 +53393,7 @@
         "study_arm_differentiation_stages": [
           "Primary_Mature_Islet"
         ],
-        "max_biological_fidelity_tier": "Tier_1_Human_InVivo",
+        "max_biological_fidelity_tier": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
       "upstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
@@ -53411,7 +53418,7 @@
         "study_arm_differentiation_stages": [
           "Primary_Mature_Islet"
         ],
-        "max_biological_fidelity_tier": "Tier_1_Human_InVivo",
+        "max_biological_fidelity_tier": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
       "upstream_node": "Hypoxia_72h_Ischemia_and_O2_Scaffolds",
@@ -56111,7 +56118,7 @@
         "study_arm_differentiation_stages": [
           "Primary_Mature_Islet"
         ],
-        "max_biological_fidelity_tier": "Tier_1_Human_InVivo",
+        "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
       "upstream_node": "ER_Stress_UPR_IRE1_PERK_CHOP_TXNIP",
@@ -56138,7 +56145,7 @@
         "study_arm_differentiation_stages": [
           "Primary_Mature_Islet"
         ],
-        "max_biological_fidelity_tier": "Tier_1_Human_InVivo",
+        "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
       "upstream_node": "ER_Stress_UPR_IRE1_PERK_CHOP_TXNIP",
@@ -56165,7 +56172,7 @@
         "study_arm_differentiation_stages": [
           "Primary_Mature_Islet"
         ],
-        "max_biological_fidelity_tier": "Tier_1_Human_InVivo",
+        "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
       "upstream_node": "ER_Stress_UPR_IRE1_PERK_CHOP_TXNIP",
@@ -56192,7 +56199,7 @@
         "study_arm_differentiation_stages": [
           "Primary_Mature_Islet"
         ],
-        "max_biological_fidelity_tier": "Tier_1_Human_InVivo",
+        "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
       "upstream_node": "ER_Stress_UPR_IRE1_PERK_CHOP_TXNIP",
@@ -56217,7 +56224,7 @@
         "study_arm_differentiation_stages": [
           "Primary_Mature_Islet"
         ],
-        "max_biological_fidelity_tier": "Tier_1_Human_InVivo",
+        "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
       "upstream_node": "ER_Stress_UPR_IRE1_PERK_CHOP_TXNIP",
@@ -69113,7 +69120,7 @@
         "study_arm_differentiation_stages": [
           "Stage6_Immature_SC_Islet"
         ],
-        "max_biological_fidelity_tier": "Tier_1_Human_InVivo",
+        "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
       "upstream_node": "Biphasic_GSIS_and_Calcium_Coupling",
@@ -69138,7 +69145,7 @@
         "study_arm_differentiation_stages": [
           "Stage6_Immature_SC_Islet"
         ],
-        "max_biological_fidelity_tier": "Tier_1_Human_InVivo",
+        "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
       "upstream_node": "Biphasic_GSIS_and_Calcium_Coupling",
@@ -69165,7 +69172,7 @@
         "study_arm_differentiation_stages": [
           "Stage6_Immature_SC_Islet"
         ],
-        "max_biological_fidelity_tier": "Tier_1_Human_InVivo",
+        "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
       "upstream_node": "Alloreactive_CD8_CD4_TCell_or_DSA_Attack",
@@ -69190,7 +69197,7 @@
         "study_arm_differentiation_stages": [
           "Stage6_Immature_SC_Islet"
         ],
-        "max_biological_fidelity_tier": "Tier_1_Human_InVivo",
+        "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only",
         "epistemic_class": "Sentence_Heuristic_Candidate_Association"
       },
       "upstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
@@ -75213,31 +75220,6 @@
       "downstream_node": "Hypoxia_72h_Ischemia_and_O2_Scaffolds",
       "downstream_concepts": [],
       "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:42523426 field=evidence_source quote_sha256=776de6bf4b41a49268a8145f605d12b81c54f0349d5462782b4bd66f1806a569]"
-    },
-    {
-      "study": "PMID:42613697 (Dushyant 2026)",
-      "study_context": {
-        "cell_source_class": "iPSC_healthy_donor",
-        "target_cell_species": "Human",
-        "host_recipient_species": "InVitro_or_Same_As_Target",
-        "immune_effector_species": "Unspecified_or_Abiotic",
-        "reagent_species": "Unspecified",
-        "canonical_differentiation_stage_evaluated": "Primary_Mature_Islet",
-        "study_arm_cell_source_classes": [
-          "iPSC_healthy_donor"
-        ],
-        "study_arm_differentiation_stages": [
-          "Primary_Mature_Islet"
-        ],
-        "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only",
-        "epistemic_class": "Sentence_Heuristic_Candidate_Association"
-      },
-      "upstream_node": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
-      "upstream_concepts": [],
-      "causal_relation": "Activates_or_Upregulates",
-      "downstream_node": "Hypoxia_72h_Ischemia_and_O2_Scaffolds",
-      "downstream_concepts": [],
-      "evidence_source": "[REDACTED_NON_OA_EXCERPT: see PMID:42613697 field=evidence_source quote_sha256=c0a71dea5885e73b0da1631c6017126863d1c99fdb27a2ce659eaf3afe3c4d6e]"
     },
     {
       "study": "PMID:42671571 (Luckett AM 2026)",

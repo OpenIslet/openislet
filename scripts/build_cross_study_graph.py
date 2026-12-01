@@ -121,6 +121,10 @@ def _validate_graph_references(doc: dict, path: str) -> None:
             raise ValueError(f"{path}: {identifier} values must be nonempty and unique")
     _meta = doc.get("study_metadata") or {}
     _src_type = str(_meta.get("source_text_type") or "")
+    if _src_type == "Review_or_Commentary" and (doc.get("arms") or doc.get("atomic_effects")):
+        raise ValueError(
+            f"{path}: Review_or_Commentary record must have 0 primary arms and 0 primary atomic_effects"
+        )
     _abstract_indexed = _meta.get("abstract_indexed")
     _title_norm = re.sub(r"\s+", " ", str(_meta.get("title") or "").strip()).rstrip(".?!:;").lower()
     _bib_re = re.compile(

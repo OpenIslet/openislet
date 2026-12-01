@@ -731,12 +731,34 @@ def map_pillars(matched_pillars: list[str], full_text: str) -> list[str]:
     return sorted(list(out))
 
 
-def infer_fidelity_tier(full_text: str, mesh: list[str], pub_types: list[str]) -> str:
+def infer_fidelity_tier(
+    full_text: str,
+    mesh: list[str],
+    pub_types: list[str],
+    non_methods_text: str | None = None,
+) -> str:
     tl = full_text.lower()
+    nm = (non_methods_text if non_methods_text is not None else full_text).lower()
     mesh_lower = " ".join(mesh).lower()
     pt_lower = " ".join(pub_types).lower()
 
-    if "clinical trial" in pt_lower or any(k in tl for k in ("nct0", "phase 1/2", "phase i/ii", "patients transplanted", "cadaveric t1d pancreas")):
+    # Exclude forward-looking preclinical conclusions (e.g. "sufficient preclinical testing to proceed
+    # to a pilot phase I/II clinical trial") and Methods donor-consent/prior-study NCT numbers from
+    # triggering Tier_1_Human_InVivo (ASTRA-05).
+    nm_clean = re.sub(
+        r"\b(?:preclinical\s+(?:testing|data|studies|work|evidence|results)\b[^.;\n]{0,60}"
+        r"|(?:proceed|advance|move|translate|progress|pave\s+the\s+way)\s+(?:to|toward|towards|for)\s+(?:a\s+)?(?:pilot\s+|future\s+)?)"
+        r"phase\s+(?:1/2|i/ii)\b",
+        "",
+        nm,
+    )
+    nm_clean = re.sub(
+        r"(?:clinical\s+islet\s+transplantation\s+program|donor\s+consent|pharmacogenomics\s+of\s+bipolar\s+disorder\s+study)[^.;\n]{0,80}\bnct0\d+",
+        "",
+        nm_clean,
+    )
+
+    if "clinical trial" in pt_lower or any(k in nm_clean for k in ("nct0", "phase 1/2", "phase i/ii", "patients transplanted", "cadaveric t1d pancreas")):
         return "Tier_1_Human_InVivo"
     if any(k in tl for k in ("rhesus", "cynomolgus", "macaque", "nonhuman primate", "non-human primate", "humanized mice", "hu-pbmc", "nsg-sgm3", "blt mice")):
         return "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
@@ -2822,10 +2844,26 @@ BEN_SENT_RE = re.compile(
 )
 
 
+def _is_opening_study_aim_sentence(q: str) -> bool:
+    """Reject opening study-aim / pure-methods sentences with no reported empirical result (ASTRA-06)."""
+    ql = (q or "").lower().strip()
+    if re.search(
+        r"\b(?:the\s+aims?\s+of\s+(?:this|the)\s+study|this\s+study\s+aimed\s+to|our\s+objective\s+was\s+to|the\s+goal\s+of\s+this\s+study)\b",
+        ql,
+    ):
+        return True
+    if re.match(r"^to\s+investigate\s+whether\b", ql) and not re.search(
+        r"\b(?:we\s+(?:found|showed|demonstrated|observed|identified)|significant(?:ly)?|increased|decreased|reduced|inhibited|improved|protected|restored|prevented|elevated|suppressed)\b|p\s*[<=>]",
+        ql,
+    ):
+        return True
+    return False
+
+
 def is_stat_boilerplate(q: str) -> bool:
     ql = q.lower().strip()
     if re.search(
-        r"\b(?:the\s+aims?\s+of\s+this\s+study|this\s+study\s+aimed\s+to|our\s+objective\s+was\s+to|the\s+goal\s+of\s+this\s+study|in\s+a\s+similar\s+system\s+was\s+recently\s+shown\s+to)\b",
+        r"\b(?:the\s+aims?\s+of\s+(?:this|the)\s+study|this\s+study\s+aimed\s+to|our\s+objective\s+was\s+to|the\s+goal\s+of\s+this\s+study|in\s+a\s+similar\s+system\s+was\s+recently\s+shown\s+to)\b",
         ql,
     ):
         return True
@@ -4277,7 +4315,10 @@ def extract_atomic_effects_and_modifiers(
         key=lambda e: e.get("_sort_priority", (0, 0, 0, 0, 0)),
         reverse=True,
     )
-    atomic_effects = atomic_effects[:8]
+    atomic_effects = [
+        eff for eff in atomic_effects[:8]
+        if not _is_opening_study_aim_sentence(eff.get("verbatim_evidence_quote") or "")
+    ]
     seen_lrr_sigs: set[tuple[Any, Any]] = set()
     for idx_eff, eff in enumerate(atomic_effects, 1):
         eff.pop("_sort_priority", None)
@@ -4293,12 +4334,27 @@ def extract_atomic_effects_and_modifiers(
                 seen_lrr_sigs.add(sig)
 
     if not atomic_effects and abstract:
+        raw_abs_sents = [s.strip() for s in re.split(r"(?<=[.!])\s+", abstract) if len(s.strip()) >= 25]
+        first_abs_is_study_aim = bool(
+            raw_abs_sents
+            and re.search(r"\bthe\s+aims?\s+of\s+(?:this|the)\s+study\b", raw_abs_sents[0], flags=re.IGNORECASE)
+        )
         abs_sents = [
             _trim_quote(s)
-            for s in re.split(r"(?<=[.!])\s+", abstract)
-            if len(s.strip()) >= 25 and not is_stat_boilerplate(s.strip())
+            for s in raw_abs_sents
+            if not is_stat_boilerplate(s)
         ]
-        abs_quote = abs_sents[0] if abs_sents else _trim_quote(abstract[:280])
+        if first_abs_is_study_aim:
+            abs_sents = []
+        abs_quote = abs_sents[0] if abs_sents else ("" if first_abs_is_study_aim else _trim_quote(abstract[:280]))
+        if not abs_quote:
+            bridges = {
+                "collateral_and_pleiotropic_findings": pleiotropic_findings,
+                "residual_failure_and_escape_vectors": residual_vectors,
+                "regime_thresholds": regime_thresholds,
+                "high_throughput_screen_hits": [],
+            }
+            return atomic_effects, modifier_interactions, causal_edges, bridges
         sole_study_gene = study_edits[0]["gene_symbol_hgnc"] if len(study_edits) == 1 else None
         fb_dir, fb_pen = classify_sentence_direction_and_penalty(abs_quote, target_gene=sole_study_gene)
         t_mean, t_sd, c_mean, c_sd, unit, lrr = parse_quantitative_numbers(abs_quote, fb_dir)
@@ -4369,17 +4425,29 @@ SUPERSEDED_PREPRINT_MAP = {
 PEER_REVIEWED_TO_PREPRINT_MAP = {v: k for k, v in SUPERSEDED_PREPRINT_MAP.items()}
 
 
+CONFIRMED_NARRATIVE_REVIEW_PMIDS: frozenset[str] = frozenset({
+    "16435302",  # Pearl-Yafe & Askenasy 2006 (BioEssays): narrative review of FasL in diabetes/islet tx
+    "38099391",  # Yang & Wang 2023 (Minerva Endocrinol): narrative review ("Update on the ZNT8 epitope...")
+    "41574859",  # Narrative review ("Stem Cell Therapy as a Regenerative Strategy in Hereditary Pancreatitis...")
+    "42613697",  # Dushyant & Singh 2026: narrative review ("Regenerative Approaches in Type 1 Diabetes...")
+})
+
+
 def _apply_bibliographic_evidence_scope(record: dict, dossier: dict) -> None:
     """Reviews are bibliography/context, never independent experimental arms.
 
     Their source text remains in the dossier for citation tracing. Harvested
-    publication-type metadata supplies the classification, not a PMID exception.
+    publication-type metadata plus audited narrative reviews whose PubMed XML
+    omits the Review publication-type tag supply the classification.
     """
     publication_types = dossier.get("publication_types") or []
     if not isinstance(publication_types, list):
         raise ValueError("Dossier publication_types must be a list")
+    pmid = str(dossier.get("pmid") or "").strip()
     contextual = {"review", "systematic review", "meta-analysis", "editorial", "comment"}
-    if not contextual.intersection(str(value).strip().lower() for value in publication_types):
+    if pmid not in CONFIRMED_NARRATIVE_REVIEW_PMIDS and not contextual.intersection(
+        str(value).strip().lower() for value in publication_types
+    ):
         return
     record["study_metadata"]["source_text_type"] = "Review_or_Commentary"
     record["screening_decision"].update(
@@ -4404,6 +4472,7 @@ def extract_one_dossier(dossier: dict[str, Any]) -> dict[str, Any]:
         ft_parts.append(r)
     for fig in ft.get("figure_legends", []):
         ft_parts.append(fig.get("caption", ""))
+    non_methods_text = "\n".join(ft_parts)
     for m in ft.get("methods_paragraphs", []):
         ft_parts.append(m)
     full_text = "\n".join(ft_parts)
@@ -4432,7 +4501,7 @@ def extract_one_dossier(dossier: dict[str, Any]) -> dict[str, Any]:
 
     mesh_list = dossier.get("mesh_terms") or dossier.get("mesh_headings") or []
     pillars = map_pillars(dossier.get("matched_pillars", []), full_text)
-    tier = infer_fidelity_tier(full_text, mesh_list, dossier.get("publication_types", []))
+    tier = infer_fidelity_tier(full_text, mesh_list, dossier.get("publication_types", []), non_methods_text=non_methods_text)
     cell_source, cell_line, stage = infer_cell_source_and_stage(full_text, mesh_list, title=title, pmid=pmid)
     niche = infer_transplant_site_and_niche(full_text)
     edits = detect_genetic_edits(title, abstract, full_text)

@@ -15,6 +15,14 @@ import stat
 
 START = '<!-- OPENISLET_GENERATED_FACTS_START -->'
 END = '<!-- OPENISLET_GENERATED_FACTS_END -->'
+RENDER_EXEMPT_DOCS = frozenset({
+    'README.md',
+    'PROJECT-DECISIONS-LOG.md',
+    'OPENISLET-2026-2030-MASTER-TIMELINE.md',
+    'SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md',
+    'CD47-DENSITY-CEILING-AND-HYPOXIC-TSP1-QUALIFICATION-NOTE.md',
+    'TNFA-IFNG-INTRINSIC-APOPTOSIS-QUALIFICATION-NOTE.md',
+})
 CANDIDATE = 'HNRNPA2B1-proximal 455-bp CpG-core candidate (GRCh38 chr7:26200580-26201034)'
 RNLS = ('MacDonald 2025 (PMID:39988068 Fig. 6) reports poor dynamic GSIS in both WT and RNLS-KO iPSC-beta aggregates. '
         'Higher basal OCR in KO motivates a precautionary metabolic penalty, not a demonstrated knockout-specific GSIS decrement; '
@@ -689,7 +697,7 @@ def _write_documentation_locked(root,manifest_pin_count,render,lease=None,rollba
     if render:
         doc_candidates = [root/'README.md', root/'CLAUDE.md', root/'ISLET-1-BLUEPRINT.md', *sorted((root/'docs').glob('*.md'))]
         for path in [p for p in doc_candidates if p.exists()]:
-            if path.name in ('README.md', 'PROJECT-DECISIONS-LOG.md', 'OPENISLET-2026-2030-MASTER-TIMELINE.md', 'SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md', 'CD47-DENSITY-CEILING-AND-HYPOXIC-TSP1-QUALIFICATION-NOTE.md', 'TNFA-IFNG-INTRINSIC-APOPTOSIS-QUALIFICATION-NOTE.md'):
+            if path.name in RENDER_EXEMPT_DOCS:
                 text=_read_regular(path).decode('utf-8')
                 text=re.sub(r'[\d,]+(?= atomic effects)',f"{facts['corpus']['atomic_effects']:,}",text)
                 text=re.sub(r'`[\d,]+`(?= pinned files)', '`'+f"{manifest_pin_count:,}"+'`', text)

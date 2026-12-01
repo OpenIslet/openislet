@@ -255,7 +255,7 @@ def test_indented_literal_separator_blank_lines_survive_repeat_render():
 def test_current_authored_documents_are_idempotent_in_memory():
     current_facts=facts()
     for path in [ROOT/'README.md',ROOT/'CLAUDE.md',ROOT/'ISLET-1-BLUEPRINT.md',*sorted((ROOT/'docs').glob('*.md'))]:
-        if not path.exists() or path.name in {'README.md','PROJECT-DECISIONS-LOG.md','OPENISLET-2026-2030-MASTER-TIMELINE.md'}:continue
+        if not path.exists() or path.name in renderer.RENDER_EXEMPT_DOCS:continue
         first=renderer.render_text(path.read_text(),current_facts,path.name)
         require(renderer.render_text(first,current_facts,path.name)==first,'current document not idempotent: '+path.name)
 

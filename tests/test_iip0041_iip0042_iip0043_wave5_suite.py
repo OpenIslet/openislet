@@ -187,23 +187,23 @@ def test_02_unified_ring1_642_corpus_hip_ledger_and_cand032_exclusion() -> None:
     # Jetley 41201433 remains CEG/dossier-only
     assert "41201433" not in docs
 
-    assert sum(len(d.get("arms", [])) for d in docs.values()) == 787
+    assert sum(len(d.get("arms", [])) for d in docs.values()) == 783
     assert sum(1 for d in docs.values() for a in d.get("arms", []) if a.get("is_reference_control") is True) == 87
     assert sum(len(a.get("gate2_3_4_genetic_and_epitope_edits", [])) for d in docs.values() for a in d.get("arms", [])) == 261
-    assert sum(len(d.get("atomic_effects", [])) for d in docs.values()) == 3233
+    assert sum(len(d.get("atomic_effects", [])) for d in docs.values()) == 3220
 
-    # HIP-Core audit reconciliation ledger synchronized to 642 / 627 / 608
+    # HIP-Core audit reconciliation ledger synchronized to 642 / 627 / 604
     hip = json.loads((ROOT / "data" / "protocols" / "hip_core_fractional_factorial_v0.6.2.json").read_text(encoding="utf-8"))
     l1_led = hip["layer1_ultracode_audit_reconciliation_ledger"]
     assert l1_led["source_counts"]["studies"] == 642
-    assert l1_led["source_counts"]["arms"] == 787
-    assert l1_led["source_counts"]["atomic_effects"] == 3233
+    assert l1_led["source_counts"]["arms"] == 783
+    assert l1_led["source_counts"]["atomic_effects"] == 3220
     assert l1_led["source_counts"]["raw_edit_rows"] == 261
     assert l1_led["source_counts"]["expanded_edit_gene_occurrences"] == 262
     rec = l1_led["corpus_eligibility"]["ring1_corpus_count_reconciliation"]
     assert rec["validated_studies_total"] == 642
     assert rec["active_deduplicated_studies_total"] == 627
-    assert rec["strict_active_peer_reviewed_empirical_studies_total"] == 608
+    assert rec["strict_active_peer_reviewed_empirical_studies_total"] == 604
 
     # Public excerpt policy covers all 38 Wave-5 Ring-1 PMIDs + Beese 40598585
     pep = _load_mod("scripts/public_excerpt_policy.py", "openislet_pep_wave5_test")
@@ -2841,7 +2841,7 @@ def test_37_iip0042_r05_b1_to_b5_and_m1_to_m3_final_closure(tmp_path: Path) -> N
     o39 = ceg["outcomes"]["PMID:39137044:O1"]
     l39 = next(e for e in ceg["edges"] if e.get("edge_id") == "PMID:39137044:L1")
     o41p = ceg["outcomes"]["PMID:41196293:O1"]
-    assert o39["quote_sha256"] is None
+    assert o39.get("quote_sha256") is None
     assert o39["source_pin"]["source_type"] == "fulltext_results_and_fig1"
     assert o39["source_pin"]["pmcid"] == "PMC11405034"
     assert "no diagnosed stage 3 t1d" in json.dumps(o39).lower()

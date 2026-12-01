@@ -599,6 +599,16 @@ def verify_ceg_payload(ceg: dict[str, Any], repo_root: Path = REPO_ROOT, *, requ
         expected_rc = classify_ceg_study_record(s)
         if s.get("record_class") != expected_rc:
             raise ValueError(f"Study {qid} has record_class={s.get('record_class')!r}, expected {expected_rc!r}")
+        if expected_rc == "empirical_primary_study":
+            _fa_chk = str(s.get("first_author") or "").strip()
+            _j_chk = str(s.get("journal") or "").strip()
+            _t_chk = str(s.get("title") or "").strip()
+            if not _fa_chk or (_j_chk and _fa_chk.casefold() == _j_chk.casefold()):
+                raise ValueError(
+                    f"Empirical study {qid} has journal-as-author or empty first_author={_fa_chk!r} (journal={_j_chk!r})"
+                )
+            if not _t_chk or re.match(r"^(?:Preprint DOI\b|ADA 2026 Late-Breaking Abstract\b)", _t_chk, flags=re.IGNORECASE):
+                raise ValueError(f"Empirical study {qid} has placeholder title={_t_chk!r}")
         expected_rc_counts[expected_rc] += 1
         sup_qid = s.get("superseded_by_queue_id")
         sup_pmid = s.get("superseded_by_pmid")
@@ -721,7 +731,12 @@ def verify_ceg_payload(ceg: dict[str, Any], repo_root: Path = REPO_ROOT, *, requ
                 raise ValueError(
                     f"Outcome {oid} describes computational/simulated prediction without non-empirical evidence_provenance ({o.get('evidence_provenance')!r})"
                 )
-    _non_emp_prov = frozenset({"computational_model_or_simulation", "mixed_measured_and_simulated_model", "mixed_empirical_and_computational"})
+    _non_emp_prov = frozenset({
+        "computational_model_or_simulation",
+        "mixed_measured_and_simulated_model",
+        "mixed_empirical_and_computational",
+        "administrative_registry_record",
+    })
     _title_only_pins = frozenset({"title_or_citation_metadata_only", "title"})
     _link_indices_by_study: dict[str, list[int]] = {}
     _fwd_cited_by: dict[str, set[str]] = {}
@@ -1782,6 +1797,8 @@ def import_and_materialize(
             "n_donors_or_animals": clean_text(qid, "n_donors_or_animals", v.get("n_donors_or_animals"), meta),
             "causal_isolation": v.get("causal_isolation"),
         }
+        if v.get("arm_role"):
+            ar["arm_role"] = str(v["arm_role"])
         if v.get("candidate_effector_topics"):
             ar["candidate_effector_topics"] = list(v["candidate_effector_topics"])
         arms[vid] = ar
@@ -1886,7 +1903,12 @@ def import_and_materialize(
                 f"Raw edge {e.get('edge_id')} primary_certification_eligible must be strict bool, got {_raw_pce!r} ({type(_raw_pce).__name__})"
             )
         _edge_prov = e.get("evidence_provenance")
-        _imp_non_emp_prov = frozenset({"computational_model_or_simulation", "mixed_measured_and_simulated_model", "mixed_empirical_and_computational"})
+        _imp_non_emp_prov = frozenset({
+            "computational_model_or_simulation",
+            "mixed_measured_and_simulated_model",
+            "mixed_empirical_and_computational",
+            "administrative_registry_record",
+        })
         _imp_title_pins = frozenset({"title_or_citation_metadata_only", "title"})
         _st_pin_imp_t = (studies[qid].get("source_pin") or {}).get("source_type") if isinstance(studies[qid].get("source_pin"), dict) else None
         _cites_nonemp_or_sim = any(

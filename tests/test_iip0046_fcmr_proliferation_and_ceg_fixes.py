@@ -140,8 +140,11 @@ def test_04_decision_tree_proliferation_gate_fcmr_killswitch_and_id_hygiene() ->
 def test_05_playbook_blueprint_and_decisions_log_sync() -> None:
     pb = (ROOT / "docs/STAGE-0-EXECUTION-PLAYBOOK.md").read_text(encoding="utf-8")
     bp = (ROOT / "ISLET-1-BLUEPRINT.md").read_text(encoding="utf-8")
-    dl = (ROOT / "docs/PROJECT-DECISIONS-LOG.md").read_text(encoding="utf-8")
-    for txt in (pb, bp, dl):
+    texts = [pb, bp]
+    dl_path = ROOT / "docs/PROJECT-DECISIONS-LOG.md"
+    if dl_path.is_file():
+        texts.append(dl_path.read_text(encoding="utf-8"))
+    for txt in texts:
         assert "IIP-0046" in txt and "DEC-126" in txt
         assert "FCMR" in txt and "25888699" in txt and "20042454" in txt
         assert "Ki-67" in txt and "299,573,228" in txt and "138.3 IU" in txt

@@ -4495,20 +4495,24 @@
     "method": "Computed from this evaluation's source studies, graph, registry, exact design and diagnostics; not an audit closure assertion",
     "source_counts": {
       "studies": 642,
-      "arms": 787,
-      "atomic_effects": 3233,
+      "arms": 783,
+      "atomic_effects": 3220,
       "raw_edit_rows": 261,
       "expanded_edit_gene_occurrences": 262
     },
     "corpus_eligibility": {
       "active_deduplicated_studies_count": 627,
-      "active_empirical_studies_count": 626,
+      "active_empirical_studies_count": 622,
       "non_superseded_studies_count": 628,
       "superseded_preprint_studies_excluded_count": 14,
       "project_summary_studies_excluded_count": 0,
-      "review_studies_in_corpus_count": 1,
+      "review_studies_in_corpus_count": 5,
       "review_studies_pmids": [
-        "35482056"
+        "16435302",
+        "35482056",
+        "38099391",
+        "41574859",
+        "42613697"
       ],
       "active_preprints_without_in_corpus_peer_reviewed_twin_pmids": [
         "38645166",
@@ -4537,37 +4541,37 @@
         "citation_only_records_excluded": 1,
         "non_superseded_studies_total": 628,
         "active_deduplicated_studies_total": 627,
-        "review_records_flagged": 1,
+        "review_records_flagged": 5,
         "active_preprints_without_in_corpus_twin_flagged": 18,
-        "strict_active_peer_reviewed_empirical_studies_total": 608
+        "strict_active_peer_reviewed_empirical_studies_total": 604
       },
-      "active_deduplicated_arms_count": 772,
-      "active_deduplicated_effects_count": 3131,
+      "active_deduplicated_arms_count": 768,
+      "active_deduplicated_effects_count": 3118,
       "active_deduplicated_modifier_interactions_count": 1232,
-      "active_deduplicated_causal_edges_count": 1034,
-      "non_superseded_arms_count": 773,
-      "non_superseded_effects_count": 3132,
+      "active_deduplicated_causal_edges_count": 1033,
+      "non_superseded_arms_count": 769,
+      "non_superseded_effects_count": 3119,
       "non_superseded_modifier_interactions_count": 1232,
-      "non_superseded_causal_edges_count": 1035,
+      "non_superseded_causal_edges_count": 1034,
       "studies_by_biological_fidelity_tier": {
-        "Tier_1_Human_InVivo": 37,
-        "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse": 36,
+        "Tier_1_Human_InVivo": 34,
+        "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse": 37,
         "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture": 82,
         "Tier_2C_NHP_Allogeneic_or_Autologous_NonIslet": 1,
-        "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse": 317,
-        "Tier_4_Rodent_or_Xenogeneic_Only": 154
+        "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse": 318,
+        "Tier_4_Rodent_or_Xenogeneic_Only": 155
       },
       "studies_by_source_text_type": {
-        "Abstract_Only": 335,
+        "Abstract_Only": 331,
         "FullText_Plus_Supplement_or_GEO": 84,
         "FullText_XML_or_PDF": 207,
-        "Review_or_Commentary": 1
+        "Review_or_Commentary": 5
       },
-      "exact_source_span_verified_effects_count": 3131,
+      "exact_source_span_verified_effects_count": 3118,
       "quantitative_lrr_effects_count": 10,
       "heuristic_penalty_effects_count": 43,
       "direction_and_penalty_method_counts": {
-        "rule_based_heuristic": 2965,
+        "rule_based_heuristic": 2952,
         "source_adjudicated_curated_override": 166
       },
       "adjudication_semantics": "Rule-based heuristic extraction; no independent manual accuracy dataset is attached. Classifier agreement is not measured sensitivity or specificity.",
@@ -4579,15 +4583,15 @@
         }
       },
       "effects_by_direction": {
-        "Deleterious_or_Impaired": 261,
+        "Deleterious_or_Impaired": 260,
         "Descriptive_or_Unoriented": 36,
-        "Neutral_or_NonInferior": 1539,
-        "Protective_or_Improved": 1295
+        "Neutral_or_NonInferior": 1531,
+        "Protective_or_Improved": 1291
       },
       "effects_by_polarity_orientation_sign": {
-        "-1": 219,
-        "0": 2401,
-        "1": 511
+        "-1": 216,
+        "0": 2393,
+        "1": 509
       },
       "matched_context_multi_hop_chains_count": 50,
       "cross_context_hypothesis_chains_count": 450,

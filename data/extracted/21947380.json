@@ -89,64 +89,7 @@
       }
     }
   ],
-  "atomic_effects": [
-    {
-      "effect_id": "pmid21947380_eff1",
-      "source_figure_or_table": "Abstract",
-      "focal_factor_X": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
-      "comparator_X0": "Qualitative abstract observation (no quantitative Results sentence matched)",
-      "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
-      "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
-      "treatment_mean": null,
-      "treatment_sd_or_sem": null,
-      "treatment_n": null,
-      "control_mean": null,
-      "control_sd_or_sem": null,
-      "control_n": null,
-      "measurement_unit": "qualitative_statement",
-      "log_response_ratio_or_smd": null,
-      "p_value": null,
-      "effect_direction": "Neutral_or_NonInferior",
-      "secretome_or_differentiation_penalty_observed": false,
-      "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Stage5_EndocrineProgenitor_NEUROG3",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
-        "Z3_immune_effector_and_stressor_pathway": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
-        "Z4_metabolic_and_glucose_load_state": "Reported in study",
-        "Z5_cytoarchitecture_and_cluster_diameter": "Islet / beta-cell preparation",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
-        "Z7_promoter_and_epigenetic_context": "Reported in study",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
-      },
-      "verbatim_evidence_quote": "The aim of the study was to identify surface bio-markers and corresponding antibody tools that can be used for the imaging and immunoisolation of the pancreatic beta cell and its progenitors.",
-      "focal_arm_id": "pmid21947380_arm1",
-      "comparator_arm_id": null,
-      "p_value_relation": null,
-      "p_value_bound": null,
-      "direction_adjudication_method": "rule_based_heuristic",
-      "dispersion_type": "Not_Reported_in_Source_Sentence",
-      "n_unit": "unspecified_in_source",
-      "censoring_note": "Not_Time_To_Event_Endpoint",
-      "endpoint_polarity_registry": {
-        "polarity_class": "Qualitative_or_Unoriented_Endpoint",
-        "orientation_sign": 0,
-        "matched_lexicon_term": "none_or_mixed"
-      },
-      "dossier_sha256": "4f6b29dc02d67d686d1fdddb47de9259577071ce18991c3eac2f17a11bc695cc",
-      "source_span": "abstract[0:191]|norm=exact",
-      "quote_source_dossier_pmid": "21947380",
-      "statistic_type": "qualitative_statement_only",
-      "contrast_metadata": {
-        "intervention_label": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
-        "comparator_label": null,
-        "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
-        "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
-        "units": "qualitative_statement",
-        "contrast_type": "qualitative_statement_only"
-      }
-    }
-  ],
+  "atomic_effects": [],
   "effect_modifier_interactions": [
     {
       "interaction_id": "pmid21947380_int1",
@@ -168,7 +111,7 @@
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
       "modifier_variable_Z": "Condition contrast (MAFA_NKX6_1_PDX1_BetaCell_Identity)",
       "modifier_class": "Z1_Developmental_Timing_or_Stage",
-      "level_1_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:21947380 field=level_1_condition_and_effect quote_sha256=f55f21cce927a82038616d67bd2b751bccccaac784845f3d72beae95e76602ee]",
+      "level_1_condition_and_effect": "The expression pattern of DDR1 overlaps with the early pancreatic and duodenal homeobox 1 (PDX1)⁺/NK6 homeobox 1 (NKX6-1)⁺ multipotent progenitor cells from embryonic day 11",
       "level_2_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:21947380 field=level_2_condition_and_effect quote_sha256=4811ad0a2af7fbd2a4d81bec54e29afb6cbc9a098a833257a0784dfb00de592a]",
       "modification_type": "Quantitative_Attenuation",
       "critical_threshold_value_and_unit": null,
@@ -182,7 +125,7 @@
       "modifier_variable_Z": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen vs. Condition_2",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",
       "level_1_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:21947380 field=level_1_condition_and_effect quote_sha256=c29b2b30eba137490e952268ca3f0ac4530e6d22f60eabc8867f00f2259cac25]",
-      "level_2_condition_and_effect": "[REDACTED_NON_OA_EXCERPT: see PMID:21947380 field=level_2_condition_and_effect quote_sha256=4feff7baeeefb27391dc005edb59aa1a5397c9eb3a0b59096040245ddca0f9b5]",
+      "level_2_condition_and_effect": "DDR1 is undetectable.",
       "modification_type": "Quantitative_Attenuation",
       "critical_threshold_value_and_unit": null,
       "mechanistic_explanation": "[REDACTED_NON_OA_EXCERPT: see PMID:21947380 field=mechanistic_explanation quote_sha256=b14b7a83c06561cd835aee4fbf1c2c10d0e6da4bc71b9856e2f28ecb7d0ec322]"

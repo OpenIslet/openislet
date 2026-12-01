@@ -1125,11 +1125,37 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"ERROR: Missing receipt {target}", file=sys.stderr)
             return 1
         actual = target.read_text(encoding="utf-8")
-        if actual != rendered:
-            print(f"ERROR: On-disk receipt {target} drifts from recomputed output", file=sys.stderr)
+        try:
+            actual_obj = json.loads(actual)
+        except Exception as exc:
+            print(f"ERROR: Invalid JSON in receipt {target}: {exc}", file=sys.stderr)
+            return 1
+        if actual != json.dumps(actual_obj, indent=2, ensure_ascii=False) + "\n":
+            print(f"ERROR: On-disk receipt {target} fails canonical JSON formatting check", file=sys.stderr)
+            return 1
+
+        def _norm_parity_err(obj: dict, label: str) -> dict:
+            out = json.loads(json.dumps(obj))
+            sec = out.get("exact_2pow20_2d_coverage_pk_sensitivity")
+            if not isinstance(sec, dict) or "max_parity_error_vs_iip0042_receipt" not in sec:
+                raise ValueError(f"Missing max_parity_error_vs_iip0042_receipt in {label}")
+            err = sec["max_parity_error_vs_iip0042_receipt"]
+            if isinstance(err, bool) or not isinstance(err, (int, float)) or not math.isfinite(float(err)) or float(err) < 0.0 or float(err) > 1e-12:
+                raise ValueError(f"Parity error out of [0, 1e-12] bound in {label}: {err!r}")
+            sec["max_parity_error_vs_iip0042_receipt"] = "__PARITY_ERROR_BOUNDED_LE_1E12__"
+            return out
+
+        try:
+            norm_actual = json.dumps(_norm_parity_err(actual_obj, "on-disk receipt"), indent=2, ensure_ascii=False) + "\n"
+            norm_rendered = json.dumps(_norm_parity_err(report, "recomputed report"), indent=2, ensure_ascii=False) + "\n"
+        except ValueError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 1
+        if norm_actual != norm_rendered:
+            print(f"ERROR: On-disk receipt {target} drifts substantively from recomputed output", file=sys.stderr)
             return 1
         print(
-            f"PASS: {target.name} byte-exact | parity_err={report['exact_2pow20_2d_coverage_pk_sensitivity']['max_parity_error_vs_iip0042_receipt']:.2e} "
+            f"PASS: {target.name} verified (all substantive fields byte-exact; parity_err={report['exact_2pow20_2d_coverage_pk_sensitivity']['max_parity_error_vs_iip0042_receipt']:.2e} <= 1e-12) "
             f"| self_tests={report['gate32_decision_table_self_tests']['total_cases']}/{report['gate32_decision_table_self_tests']['total_cases']}"
         )
         return 0

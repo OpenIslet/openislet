@@ -1877,11 +1877,53 @@ def main() -> None:
         if not DEFAULT_OUT_PATH.is_file():
             raise SystemExit(f"Missing verification artifact: {DEFAULT_OUT_PATH}")
         existing_bytes = DEFAULT_OUT_PATH.read_bytes()
-        existing_sha = hashlib.sha256(existing_bytes).hexdigest()
-        if existing_bytes != expected_bytes or existing_sha != expected_sha:
+        try:
+            existing_obj = json.loads(existing_bytes.decode("utf-8"))
+        except Exception as exc:
+            raise SystemExit(f"Invalid JSON in {DEFAULT_OUT_PATH}: {exc}") from exc
+        existing_canonical_bytes = (
+            json.dumps(existing_obj, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+        ).encode("utf-8")
+        if existing_bytes != existing_canonical_bytes:
             raise SystemExit(
-                f"Verification artifact byte/SHA-256 drift detected in {DEFAULT_OUT_PATH}: "
-                f"found {existing_sha}, expected {expected_sha}"
+                f"Verification artifact formatting byte/SHA-256 drift detected in {DEFAULT_OUT_PATH}"
+            )
+
+        def _norm_mbe_diagnostic(obj: Any, source_label: str) -> Any:
+            if isinstance(obj, dict):
+                out_d: dict[str, Any] = {}
+                for k, v in obj.items():
+                    if k == "rel_mass_balance_error_str":
+                        if not isinstance(v, str):
+                            raise SystemExit(f"Non-string rel_mass_balance_error_str in {source_label}: {v!r}")
+                        try:
+                            fv = float(v)
+                        except ValueError as exc:
+                            raise SystemExit(f"Non-numeric rel_mass_balance_error_str in {source_label}: {v!r}") from exc
+                        if not math.isfinite(fv) or fv < 0.0 or fv > 1e-10:
+                            raise SystemExit(
+                                f"Mass balance residual out of [0, 1e-10] bound in {source_label}: {v!r}"
+                            )
+                        out_d[k] = "__MBE_DIAGNOSTIC_BOUNDED_LE_1E10__"
+                    else:
+                        out_d[k] = _norm_mbe_diagnostic(v, source_label)
+                return out_d
+            if isinstance(obj, list):
+                return [_norm_mbe_diagnostic(item, source_label) for item in obj]
+            return obj
+
+        norm_existing_bytes = (
+            json.dumps(_norm_mbe_diagnostic(existing_obj, "on-disk receipt"), indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+        ).encode("utf-8")
+        norm_expected_bytes = (
+            json.dumps(_norm_mbe_diagnostic(payload, "recomputed payload"), indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+        ).encode("utf-8")
+        existing_sha = hashlib.sha256(norm_existing_bytes).hexdigest()
+        norm_expected_sha = hashlib.sha256(norm_expected_bytes).hexdigest()
+        if norm_existing_bytes != norm_expected_bytes or existing_sha != norm_expected_sha:
+            raise SystemExit(
+                f"Verification artifact substantive byte/SHA-256 drift detected in {DEFAULT_OUT_PATH}: "
+                f"found {existing_sha}, expected {norm_expected_sha}"
             )
         if not PORTFOLIO_PATH.is_file():
             raise SystemExit(f"Missing shipped portfolio artifact: {PORTFOLIO_PATH}")

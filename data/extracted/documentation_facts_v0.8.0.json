@@ -1,7 +1,7 @@
 {
   "schema_version": "0.8.0",
   "epistemic_status": "GENERATED_COMPUTATIONAL_FACTS_PHYSICAL_QUALIFICATION_PENDING",
-  "manifest_pin_count": 1669,
+  "manifest_pin_count": 1670,
   "discovery_manifest": {
     "jsonl_rows": 7731,
     "unique_pubmed_pmids": 7731,
@@ -10,10 +10,10 @@
   },
   "source_sha256": {
     "data/raw/corpus_manifest_all_sources.jsonl": "be33628923076c9c13228667e98ea97e2e7c83ded56d2e13f2dc8a65dddb7753",
-    "data/extracted/cross_study_discovery_graph.json": "f7b5cfe42cc573a74288590f4381dc6c33a46aa26d057852aaa45c2d21e264a8",
+    "data/extracted/cross_study_discovery_graph.json": "0bab649f55fcd21b638b47bbb0c861b35edaefb8aa3dd53e70286765f5023262",
     "data/extracted/islet1_candidate_stack_rankings.json": "9487eb5e8e2b1fdbf13ddcf921923899f430f0efa9a80b31a32c82ce54439073",
-    "data/protocols/hip_core_fractional_factorial_v0.6.2.json": "eba6944963a76215e11588dab6990471b6b1321d84b77e2dca9efb5fa72a138a",
-    "data/extracted/layer2_regulatory_and_perturbation_atlas.json": "4afe3626179410cd7707bc81409090cbd7047ce1eae7c825aeb43d93922d34ee",
+    "data/protocols/hip_core_fractional_factorial_v0.6.2.json": "b459ac5443ff5302568c66530d50e16aef06d08e305d79fec753076c63fd9978",
+    "data/extracted/layer2_regulatory_and_perturbation_atlas.json": "cc1781e812467697aeb286572663f47fc61ba1e4ae799980f5f5d70e44377f27",
     "data/extracted/layer3_structural_verification_atlas.json": "5647f213e48c592bc565321e7612d30288fe12ebe5194a7f2c6147511a8e41e1",
     "data/extracted/layer4_tissue_and_metabolic_twin_atlas.json": "cf88d5bbb1c0e1de9795a1c187fbddec1ce7b27f8af27b21e0e82540b57aeebf",
     "data/extracted/layer5_personalized_patient_and_crispr_atlas.json": "61c571785bbd22d95c24e92cc06f6040cefbfbe2c76a2adfe77f0de2a58677c6",
@@ -59,7 +59,7 @@
     "data/extracted/16177096.json": "5384ea4faede3ed4e7497fd69fffdaf270cb94287c1997eb6b041b57826856be",
     "data/extracted/16212622.json": "69fc5b2e3b82cdab3d8cc40d1f6ef6bca1d0183602f58a6371e523eabaefc899",
     "data/extracted/16236123.json": "04032f60d0c44c0caca50da06bc9b21db11e9bd860d1a759953a34a1ea803933",
-    "data/extracted/16435302.json": "eb51ad687279cfd7a2d1ea093bf35c55dd555b835c8ec3888e5347e14a1fad05",
+    "data/extracted/16435302.json": "fc206b5fd6c9795519a9708774cb5239fed25db05b4382950db7c72a6a76283e",
     "data/extracted/16461897.json": "5b12ef45d3b28494d5f781fc4548d9e3b846ef38e0b8dcee4ff71de0bfb33576",
     "data/extracted/16520917.json": "3c17bb0e5bd9efae7d43a541edb0af2435830e26afc2504d65c58d4610491a92",
     "data/extracted/16984975.json": "806af4329fd50dbb49e6a2e22e6e00f0a0661f44f0e973e8603492a35a824c66",
@@ -120,7 +120,7 @@
     "data/extracted/21458857.json": "64ea8715818120b80b9a56b0d8b99dc795d05f8da28fea4ac47699ddd5c49308",
     "data/extracted/21691070.json": "daa7f9430f7655d703307a199723e012e21f6762d4b6c44f57417b340478fb5c",
     "data/extracted/21813778.json": "354e615aa1cec26173e8f1fc2802ef0ddab1cffce35592fc6002359b0b9844a4",
-    "data/extracted/21947380.json": "f0143d04f441ae65f7308b33a57168888082b487ed10f0f243717924757bc7d9",
+    "data/extracted/21947380.json": "b9d97b421d76dcd13f06765eec6909ecd9f0958a70e3c35eb370f8176cd9fc5d",
     "data/extracted/22068235.json": "6c501b1c1a2dc6c6cb4b00f8df2f0461b04bfa0107ccfd8e987bcb3da299581e",
     "data/extracted/22075915.json": "81b2e2d8f7588237a1db2a7ec0028a6efa4cd943e8c615525ed976cda1613c6c",
     "data/extracted/22338079.json": "03383d2cb14f38d6fa869c1d5b41adc0a806542aef563b3e1a5365da3944b686",
@@ -168,7 +168,7 @@
     "data/extracted/26857703.json": "0cf8266613820d4a1a883d12828a9e48fc484dd567a416ce1cfb71945c25b546",
     "data/extracted/26867900.json": "29de5305e1416ad4144306d97cd09006929b93c048423fb68cea9d4533a79dc0",
     "data/extracted/26912858.json": "0c4075bc87487224715701903392cab20d7dd125cba4e361a3230ef97cb92da3",
-    "data/extracted/26916086.json": "bf213ccee36453cb318f2555584922a8548c1dd1fb76235d1681399f634fdab3",
+    "data/extracted/26916086.json": "9764eac92642c283355e41cb2d561bc403694c217dec5435697a598e28139d2f",
     "data/extracted/26990974.json": "1a0e3a25723e87d5bd156433693ee5a74bb1f605c0d220e189143a8ca1dd0922",
     "data/extracted/27133796.json": "0ea0a9228e3c350128d4e5f37b67df602d7991f783970efac952e31f1657b0b4",
     "data/extracted/27136258.json": "c4ade45b565916645bc30a8e942d6f052ea443cd758e2954150e03f2e5182fb2",
@@ -240,7 +240,7 @@
     "data/extracted/30967424.json": "cedeccdead2e73cbef6223d39fe4907d9ab99eb4b71a59e71d875027663c2cd4",
     "data/extracted/31023625.json": "9ee47db05108ec4fab66415d622a5738475e58f9b3b0856670202e71ebedf1d6",
     "data/extracted/31068696.json": "78d83193b87d0658663e604cd826755d8ffbf83ce35bea93ac44d016c0e7ab6a",
-    "data/extracted/31164864.json": "6e1129c9ef0feee2bec3c56f960b44f3622bbd54a69faa7d6d88b667ceb33311",
+    "data/extracted/31164864.json": "403cd215057995a3313a291633b7c53ff8b2fa9e52813e1842ba6dc627fcb0bb",
     "data/extracted/31180194.json": "f4a314e6f96d8d7c651ce60984657a46cd991738551a1ff710f10c7363938387",
     "data/extracted/31182641.json": "e59d5b11d90bcaf1101fee037e8255e6311e69faf672517f4ad5baebd7d3c930",
     "data/extracted/31427818.json": "a5525733b00f2974e47f63a9872f406e4ec5458b5ade82636c90b8e0dc897a59",
@@ -421,7 +421,7 @@
     "data/extracted/38015847.json": "5172497d8b4af8e419277cb4eab2bb7db30c03d93156e95ab30a8670b4bbfa0c",
     "data/extracted/38019082.json": "07c669714db75898660d86203df5e841fbac0c4292b03fc49f6d3b17306d219c",
     "data/extracted/38027145.json": "f2e988157ee0656e07615bcdca8a1ea745b9ad2bb43b86135742e35555c81bc5",
-    "data/extracted/38099391.json": "4e91dabb97a27fdfaccb91809911d4ed877d3102a0aa26264df7e285c84c44a7",
+    "data/extracted/38099391.json": "3fbb5ec75b11954d543fd2de343ab21cf770b0cd91fbcb68b28b056dedb4a33a",
     "data/extracted/38100042.json": "0a5b35e92badbbacf50517bc18b9ef6fb0054a92d4b4e608f89f86dfb61c8f55",
     "data/extracted/38192025.json": "c04523603599ea65145834bd4700df3bee836192df3def06d55c66fc1286f3c3",
     "data/extracted/38243869.json": "3ece131badd35b6d83793c8b12561843722671f62ece9945797624579b053d59",
@@ -510,7 +510,7 @@
     "data/extracted/40258441.json": "9a97155085a9d6d9c932dbc7cef36c0ee0617658f49e6fcd8ac4791ad8a086b1",
     "data/extracted/40263183.json": "7aebb96987eea1c264d72f687d9c7adc3c20dc2dbf2da698f56f0e9972bbdd60",
     "data/extracted/40320524.json": "9fd4291b6a591377efe2e28cfb297e023427254fbb8b656fd4807124e186f063",
-    "data/extracted/40330888.json": "0058ead43361f3e38205b4b933fd5fbc2e27af6bfb8efcf6105e0268fb593ba8",
+    "data/extracted/40330888.json": "2bf5ef1a9e5673dc716ff022af5efbc77511e87b20b34aca5aa43ab43c818a31",
     "data/extracted/40335415.json": "2f3ff5cf858c20d0a988576d3227f1a92beaf704cc5dddecc636102b50de5871",
     "data/extracted/40404627.json": "80bd867d4c2953ff652361d599695e69b386f676d9ad06ea74ae8fbc894cba31",
     "data/extracted/40412386.json": "d4ea9fba732ead13fe23df4ccc20c03a2a0f2419042070a33734cffc7c3a227c",
@@ -540,7 +540,7 @@
     "data/extracted/40810171.json": "652bb4615a1a75d2af287706a080de8bced3c98a92f67b29196b673bde1caf9b",
     "data/extracted/40812299.json": "29d2190f8cf225475effd3c0f063eb8d15d6a4a453293085a7b4cf7db043f98d",
     "data/extracted/40832357.json": "e2b98b33ba12ee6803717b3138ad0fc4f1c73acf503fc6694814df52ad0f4af7",
-    "data/extracted/40847887.json": "7a9a9f28a6beaa7f4dc4ac516801a7c2549dc40c6c6ebee19d8ad488c96a39e0",
+    "data/extracted/40847887.json": "096cba8d330f8c7acfe68dfd9af3ea506be78ba3141382aed5c1193798aa45c3",
     "data/extracted/40875294.json": "6f082ed2888793c090f6ca92d80f4b408ae97f978dca0cc20664113fd6dac30e",
     "data/extracted/40892543.json": "917e52dfa8489f544b8672516f2d2ae888b0783e1d5880eeb6aac1eebc7fbd5e",
     "data/extracted/40896833.json": "6fde05d6fc378c86467313e9ba310f61bdb1aa5b69f18507e9e74afa87403cea",
@@ -583,7 +583,7 @@
     "data/extracted/41542419.json": "7ff553c5c79388a1b6b3e085f2153a364ebc20a2c08d212d009c8f0afacf1f8e",
     "data/extracted/41543848.json": "d1724f70f0d9ba6e9d02c3613ecc84fb9640583193aff589829fd2fd5cb4b9e4",
     "data/extracted/41563441.json": "a60e98808999c54a8a74d8c9a6cd0cd6d425ee595487680cb544c63bb5f69a6f",
-    "data/extracted/41574859.json": "b36154a1fad7d835e60ca836b8a283060ec86fdfe614faffacc9736a483d6739",
+    "data/extracted/41574859.json": "154cb2fbd01361a8efbfffa4f90130dc9a5754b36b02aa14eee574ec9bbe4327",
     "data/extracted/41595986.json": "72052cbbac55bddb84a36bf2c13ad2dd43c36f11ecf1f1bf7bc7d5ffaf7550cb",
     "data/extracted/41604464.json": "d6f58157f257f00a47bb463e4201cae816c3cb693bfbd52ce3398c4b3c88c656",
     "data/extracted/41607298.json": "6a157e8f5e143676cd807a36bad244a37d97a3b457f2459c7781795119692720",
@@ -630,7 +630,7 @@
     "data/extracted/42449928.json": "b90cdcf8493a43d9a67e911d64ac1cb0d030e36452d093c8cfe781cd1a7b92d4",
     "data/extracted/42523425.json": "42882dd44de84d5738c4d90851567e2ad1cbb30774cc0350f54183a42a591f9c",
     "data/extracted/42523426.json": "dc4c4c29a79daa0b0e054cd1b83c68f08f5371fe785a35dcdb4a8cd80d0e3c64",
-    "data/extracted/42613697.json": "9a82835fc3ee72a6bbe2dccf24fa430fe5fb2c390f6597e8b789c3ca49beb626",
+    "data/extracted/42613697.json": "e4fa002ad6c14ca7c02e050546b01dd55c761ac76ec8074bae7977c31c73f14d",
     "data/extracted/42627334.json": "a9dc69468b50187ef3549bb42d458018027df02942058604c8de09b0ae8a21fc",
     "data/extracted/42671571.json": "37085dcbc5644b675e12a5b055359e6137c24d770c0056e01682263e2f6b0915",
     "data/extracted/42674453.json": "9c21f1a0885423a3f99f91cb74d72c60c4bd0eeb254f4d3c29691aee7c3b9e0f",
@@ -663,22 +663,26 @@
   },
   "corpus": {
     "studies": 642,
-    "arms": 787,
+    "arms": 783,
     "reference_control_arms": 87,
-    "atomic_effects": 3233,
+    "atomic_effects": 3220,
     "raw_edit_entries": 261,
     "total_numeric_lrr_effects": 10,
     "expanded_gene_occurrences": 262,
     "heuristic_penalty_effects": 44,
     "active_deduplicated_studies_count": 627,
-    "active_empirical_studies_count": 626,
+    "active_empirical_studies_count": 622,
     "non_superseded_studies_count": 628,
     "superseded_preprint_studies_excluded_count": 14,
     "project_summary_studies_excluded_count": 0,
     "citation_only_studies_excluded_count": 1,
-    "review_studies_in_corpus_count": 1,
+    "review_studies_in_corpus_count": 5,
     "review_studies_pmids": [
-      "35482056"
+      "16435302",
+      "35482056",
+      "38099391",
+      "41574859",
+      "42613697"
     ],
     "active_preprints_without_in_corpus_peer_reviewed_twin_pmids": [
       "38645166",
@@ -707,37 +711,37 @@
       "citation_only_records_excluded": 1,
       "non_superseded_studies_total": 628,
       "active_deduplicated_studies_total": 627,
-      "review_records_flagged": 1,
+      "review_records_flagged": 5,
       "active_preprints_without_in_corpus_twin_flagged": 18,
-      "strict_active_peer_reviewed_empirical_studies_total": 608
+      "strict_active_peer_reviewed_empirical_studies_total": 604
     },
-    "active_deduplicated_arms_count": 772,
-    "active_deduplicated_effects_count": 3131,
+    "active_deduplicated_arms_count": 768,
+    "active_deduplicated_effects_count": 3118,
     "active_deduplicated_modifier_interactions_count": 1232,
-    "active_deduplicated_causal_edges_count": 1034,
-    "non_superseded_arms_count": 773,
-    "non_superseded_effects_count": 3132,
+    "active_deduplicated_causal_edges_count": 1033,
+    "non_superseded_arms_count": 769,
+    "non_superseded_effects_count": 3119,
     "non_superseded_modifier_interactions_count": 1232,
-    "non_superseded_causal_edges_count": 1035,
+    "non_superseded_causal_edges_count": 1034,
     "studies_by_biological_fidelity_tier": {
-      "Tier_1_Human_InVivo": 37,
-      "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse": 36,
+      "Tier_1_Human_InVivo": 34,
+      "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse": 37,
       "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture": 82,
       "Tier_2C_NHP_Allogeneic_or_Autologous_NonIslet": 1,
-      "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse": 317,
-      "Tier_4_Rodent_or_Xenogeneic_Only": 154
+      "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse": 318,
+      "Tier_4_Rodent_or_Xenogeneic_Only": 155
     },
     "studies_by_source_text_type": {
-      "Abstract_Only": 335,
+      "Abstract_Only": 331,
       "FullText_Plus_Supplement_or_GEO": 84,
       "FullText_XML_or_PDF": 207,
-      "Review_or_Commentary": 1
+      "Review_or_Commentary": 5
     },
-    "exact_source_span_verified_effects_count": 3131,
+    "exact_source_span_verified_effects_count": 3118,
     "quantitative_lrr_effects_count": 10,
     "heuristic_penalty_effects_count": 43,
     "direction_and_penalty_method_counts": {
-      "rule_based_heuristic": 2965,
+      "rule_based_heuristic": 2952,
       "source_adjudicated_curated_override": 166
     },
     "adjudication_semantics": "Rule-based heuristic extraction; no independent manual accuracy dataset is attached. Classifier agreement is not measured sensitivity or specificity.",
@@ -749,15 +753,15 @@
       }
     },
     "effects_by_direction": {
-      "Deleterious_or_Impaired": 261,
+      "Deleterious_or_Impaired": 260,
       "Descriptive_or_Unoriented": 36,
-      "Neutral_or_NonInferior": 1539,
-      "Protective_or_Improved": 1295
+      "Neutral_or_NonInferior": 1531,
+      "Protective_or_Improved": 1291
     },
     "effects_by_polarity_orientation_sign": {
-      "-1": 219,
-      "0": 2401,
-      "1": 511
+      "-1": 216,
+      "0": 2393,
+      "1": 509
     },
     "matched_context_multi_hop_chains_count": 50,
     "cross_context_hypothesis_chains_count": 450
@@ -6842,20 +6846,24 @@
         "method": "Computed from this evaluation's source studies, graph, registry, exact design and diagnostics; not an audit closure assertion",
         "source_counts": {
           "studies": 642,
-          "arms": 787,
-          "atomic_effects": 3233,
+          "arms": 783,
+          "atomic_effects": 3220,
           "raw_edit_rows": 261,
           "expanded_edit_gene_occurrences": 262
         },
         "corpus_eligibility": {
           "active_deduplicated_studies_count": 627,
-          "active_empirical_studies_count": 626,
+          "active_empirical_studies_count": 622,
           "non_superseded_studies_count": 628,
           "superseded_preprint_studies_excluded_count": 14,
           "project_summary_studies_excluded_count": 0,
-          "review_studies_in_corpus_count": 1,
+          "review_studies_in_corpus_count": 5,
           "review_studies_pmids": [
-            "35482056"
+            "16435302",
+            "35482056",
+            "38099391",
+            "41574859",
+            "42613697"
           ],
           "active_preprints_without_in_corpus_peer_reviewed_twin_pmids": [
             "38645166",
@@ -6884,37 +6892,37 @@
             "citation_only_records_excluded": 1,
             "non_superseded_studies_total": 628,
             "active_deduplicated_studies_total": 627,
-            "review_records_flagged": 1,
+            "review_records_flagged": 5,
             "active_preprints_without_in_corpus_twin_flagged": 18,
-            "strict_active_peer_reviewed_empirical_studies_total": 608
+            "strict_active_peer_reviewed_empirical_studies_total": 604
           },
-          "active_deduplicated_arms_count": 772,
-          "active_deduplicated_effects_count": 3131,
+          "active_deduplicated_arms_count": 768,
+          "active_deduplicated_effects_count": 3118,
           "active_deduplicated_modifier_interactions_count": 1232,
-          "active_deduplicated_causal_edges_count": 1034,
-          "non_superseded_arms_count": 773,
-          "non_superseded_effects_count": 3132,
+          "active_deduplicated_causal_edges_count": 1033,
+          "non_superseded_arms_count": 769,
+          "non_superseded_effects_count": 3119,
           "non_superseded_modifier_interactions_count": 1232,
-          "non_superseded_causal_edges_count": 1035,
+          "non_superseded_causal_edges_count": 1034,
           "studies_by_biological_fidelity_tier": {
-            "Tier_1_Human_InVivo": 37,
-            "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse": 36,
+            "Tier_1_Human_InVivo": 34,
+            "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse": 37,
             "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture": 82,
             "Tier_2C_NHP_Allogeneic_or_Autologous_NonIslet": 1,
-            "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse": 317,
-            "Tier_4_Rodent_or_Xenogeneic_Only": 154
+            "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse": 318,
+            "Tier_4_Rodent_or_Xenogeneic_Only": 155
           },
           "studies_by_source_text_type": {
-            "Abstract_Only": 335,
+            "Abstract_Only": 331,
             "FullText_Plus_Supplement_or_GEO": 84,
             "FullText_XML_or_PDF": 207,
-            "Review_or_Commentary": 1
+            "Review_or_Commentary": 5
           },
-          "exact_source_span_verified_effects_count": 3131,
+          "exact_source_span_verified_effects_count": 3118,
           "quantitative_lrr_effects_count": 10,
           "heuristic_penalty_effects_count": 43,
           "direction_and_penalty_method_counts": {
-            "rule_based_heuristic": 2965,
+            "rule_based_heuristic": 2952,
             "source_adjudicated_curated_override": 166
           },
           "adjudication_semantics": "Rule-based heuristic extraction; no independent manual accuracy dataset is attached. Classifier agreement is not measured sensitivity or specificity.",
@@ -6926,15 +6934,15 @@
             }
           },
           "effects_by_direction": {
-            "Deleterious_or_Impaired": 261,
+            "Deleterious_or_Impaired": 260,
             "Descriptive_or_Unoriented": 36,
-            "Neutral_or_NonInferior": 1539,
-            "Protective_or_Improved": 1295
+            "Neutral_or_NonInferior": 1531,
+            "Protective_or_Improved": 1291
           },
           "effects_by_polarity_orientation_sign": {
-            "-1": 219,
-            "0": 2401,
-            "1": 511
+            "-1": 216,
+            "0": 2393,
+            "1": 509
           },
           "matched_context_multi_hop_chains_count": 50,
           "cross_context_hypothesis_chains_count": 450,

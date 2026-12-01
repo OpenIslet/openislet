@@ -568,7 +568,7 @@ def test_context_evidence_graph_integrity_and_replay() -> None:
         mf = json.loads(manifest_path.read_text(encoding="utf-8"))
         mf_counts = mf["counts"]
         assert mf_counts["extracted_studies_total"] == 642
-        assert mf_counts["extracted_atomic_effects_total"] == 3233
+        assert mf_counts["extracted_atomic_effects_total"] == 3220
         assert mf_counts["ceg_studies_total"] == 1234
         assert mf_counts["ceg_empirical_primary_studies_total"] == 1207
         assert mf_counts["ceg_trial_registry_protocols_total"] == 11
@@ -644,8 +644,26 @@ def test_ceg_v1_tier_split_backfill_and_quality_repairs() -> None:
     assert ceg["studies"]["DOI:10.1016/j.celbio.2026.100455"]["title"] == (
         "Multi-compartment bioartificial organs engineered via iterative sacrificial 3D printing and vascular integration"
     )
+    assert ceg["studies"]["DOI:10.1016/j.celbio.2026.100455"]["first_author"] == "Brassard JA"
+    assert ceg["studies"]["M0147"]["first_author"] == "Achón Buil B"
+    assert ceg["studies"]["M0148"]["first_author"] == "Jin J"
+    assert ceg["studies"]["M0333"]["first_author"] == "Weizman OE"
+    assert ceg["studies"]["M0334"]["first_author"] == "Honoré C"
+    assert ceg["studies"]["M0349"]["first_author"] == "Karbalaei-Heidari HR"
+    # ASTRA-01: Murine arms inside T1_Human_Clinical studies carry verified outcome_context_override
+    for _t1_rod_oid in ("M0428:O4", "M0428:O5", "R1_0330:O1", "R1_0330:O2", "R1_0330:O3", "M0385:O1", "M0298:O2"):
+        _ov_r = ceg["outcomes"][_t1_rod_oid]["outcome_context_override"]
+        assert _ov_r["outcome_effective_assay_tier"] == "T5_Rodent_or_Xenogeneic_Only"
+        assert _ov_r["override_provenance"] == "CEG_V1_SOURCE_ADJUDICATED"
+    # ASTRA-03: Explicit arm_role annotations
+    assert ceg["arms"]["VAR:PMID:41196293:A1_PETITE_Under8"]["arm_role"] == "single_arm_intervention"
+    assert ceg["arms"]["VAR:R1_0054:A4_groupD_Sertoli_antiTGFb1"]["arm_role"] == "active_intervention"
+    # ASTRA-27: Explicit evidence_provenance on M0263 (modeled vs Fig. 7 experimental sizing) & registry protocols
+    assert ceg["outcomes"]["M0263:O1"]["evidence_provenance"] == "computational_model_or_simulation"
+    assert ceg["outcomes"]["M0263:O14"]["evidence_provenance"] == "measured_empirical"
+    assert ceg["outcomes"]["M0510:O1"]["evidence_provenance"] == "administrative_registry_record"
 
-    # 4. Negative controls: legacy T5_Rodent_or_CellLine or null pub_year MUST fail verify_ceg_payload
+    # 4. Negative controls: legacy T5_Rodent_or_CellLine, null pub_year, or journal-as-author / placeholder title MUST fail
     bad_tier = _copy.deepcopy(ceg)
     bad_tier["studies"]["M0002"]["fidelity_tier"] = "T5_Rodent_or_CellLine"
     with _pytest.raises(ValueError, match="non-canonical fidelity_tier"):
@@ -655,3 +673,13 @@ def test_ceg_v1_tier_split_backfill_and_quality_repairs() -> None:
     bad_year["studies"]["M0002"]["pub_year"] = None
     with _pytest.raises(ValueError, match="pub_year"):
         ceg_mod.verify_ceg_payload(bad_year, repo_root=REPO_ROOT)
+
+    bad_author = _copy.deepcopy(ceg)
+    bad_author["studies"]["M0147"]["first_author"] = "bioRxiv"
+    with _pytest.raises(ValueError, match="journal-as-author"):
+        ceg_mod.verify_ceg_payload(bad_author, repo_root=REPO_ROOT)
+
+    bad_title = _copy.deepcopy(ceg)
+    bad_title["studies"]["M0147"]["title"] = "Preprint DOI 10.64898/2026.05.29.728814"
+    with _pytest.raises(ValueError, match="placeholder title"):
+        ceg_mod.verify_ceg_payload(bad_title, repo_root=REPO_ROOT)

@@ -2067,10 +2067,10 @@ def test_06_ring1_604_studies_celltype_grounding_and_frozen_studies() -> None:
     for pm in new10:
         assert pm in docs, f"Missing new Ring-1 study {pm}"
     assert "41201433" not in docs, "Jetley 41201433 stays in CEG M0051 + dossier cache only so Layer-1 Pareto remains 0-byte identical"
-    assert sum(len(d.get("arms", [])) for d in docs.values()) == 787
+    assert sum(len(d.get("arms", [])) for d in docs.values()) == 783
     assert sum(1 for d in docs.values() for a in d.get("arms", []) if a.get("is_reference_control") is True) == 87
     assert sum(len(a.get("gate2_3_4_genetic_and_epitope_edits", [])) for d in docs.values() for a in d.get("arms", [])) == 261
-    assert sum(len(d.get("atomic_effects", [])) for d in docs.values()) == 3233
+    assert sum(len(d.get("atomic_effects", [])) for d in docs.values()) == 3220
 
     # Grounding & structured challenge/edit checks (Amdare non-islet T-cell line peptide assay,
     # Deuse 2-arm mouse autologous neoantigen in-vivo vs human in-vitro split, Uenaka non-Stage0_PSC + unredacted curator description,
@@ -2479,14 +2479,14 @@ def test_08_schema_2160_stack_invariance_lims_0byte_and_public_reexport(tmp_path
         assert u in props["arms"]["items"]["properties"]["sample_size_unit"]["enum"]
         assert u in props["atomic_effects"]["items"]["properties"]["n_unit"]["enum"]
 
-    # HIP-Core audit ledger corpus_eligibility synchronized to 642 / 627 / 608
+    # HIP-Core audit ledger corpus_eligibility synchronized to 642 / 627 / 604
     hip_doc = json.loads((ROOT / "data" / "protocols" / "hip_core_fractional_factorial_v0.6.2.json").read_text(encoding="utf-8"))
     l1_led = hip_doc["layer1_ultracode_audit_reconciliation_ledger"]
     assert l1_led["source_counts"]["studies"] == 642
     elig_rec = l1_led["corpus_eligibility"]["ring1_corpus_count_reconciliation"]
     assert elig_rec["validated_studies_total"] == 642
     assert elig_rec["active_deduplicated_studies_total"] == 627
-    assert elig_rec["strict_active_peer_reviewed_empirical_studies_total"] == 608
+    assert elig_rec["strict_active_peer_reviewed_empirical_studies_total"] == 604
 
     # Protected LIMS 0-byte invariance & untouched 366 / 77 / 122 counts
     for rel, exp_sha in EXPECTED_LIMS_SHA256.items():
