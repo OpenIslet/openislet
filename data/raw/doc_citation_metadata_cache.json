@@ -3870,6 +3870,48 @@
       "journal": "Cell Death Dis",
       "pubdate_year": "2012",
       "title": "USP18 is a key regulator of the interferon-driven gene network modulating pancreatic beta cell inflammation and apoptosis."
+    },
+    "33151102": {
+      "first_author": "Cepeda JR",
+      "journal": "MAbs",
+      "pubdate_year": "2020",
+      "title": "A monoclonal antibody with broad specificity for the ligands of insulin B:9-23 reactive T cells prevents spontaneous type 1 diabetes in mice."
+    },
+    "33841327": {
+      "first_author": "Landry LG",
+      "journal": "Front Endocrinol (Lausanne)",
+      "pubdate_year": "2021",
+      "title": "Proinsulin-Reactive CD4 T Cells in the Islets of Type 1 Diabetes Organ Donors."
+    },
+    "27798614": {
+      "first_author": "Babon JA",
+      "journal": "Nat Med",
+      "pubdate_year": "2016",
+      "title": "Analysis of self-antigen specificity of islet-infiltrating T cells from human donors with type 1 diabetes."
+    },
+    "32291282": {
+      "first_author": "Arribas-Layton D",
+      "journal": "Diabetes",
+      "pubdate_year": "2020",
+      "title": "Hybrid Insulin Peptides Are Recognized by Human T Cells in the Context of DRB1*04:01."
+    },
+    "27920090": {
+      "first_author": "Michels AW",
+      "journal": "Diabetes",
+      "pubdate_year": "2017",
+      "title": "Islet-Derived CD4 T Cells Targeting Proinsulin in Human Autoimmune Diabetes."
+    },
+    "26168013": {
+      "first_author": "Hu X",
+      "journal": "Nat Genet",
+      "pubdate_year": "2015",
+      "title": "Additive and interaction effects at three amino acid positions in HLA-DQ and HLA-DR molecules drive type 1 diabetes risk."
+    },
+    "24550292": {
+      "first_author": "Zhang L",
+      "journal": "Proc Natl Acad Sci U S A",
+      "pubdate_year": "2014",
+      "title": "Monoclonal antibody blocking the recognition of an insulin peptide-MHC complex modulates type 1 diabetes."
     }
   }
 }

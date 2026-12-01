@@ -4174,5 +4174,39 @@
         "repair": "Symmetrically linked M0032:O3 onto M0032:L3 (cited_outcome_ids, cited_outcome_tuples, cited_by_edge_ids, target_gate_or_module) preserving exact total edge count 2,570."
       }
     }
+  },
+  "islet_shield_epitope_coverage_and_debris_gate32_iip_0050": {
+    "contribution_id": "IIP-0050",
+    "decision_id": "DEC-130",
+    "gate_id": "GATE-32",
+    "gate_alias": "Gate 30-SHIELD-DEBRIS",
+    "graveyard_card_amended": "GY-010",
+    "live_headline_delta_pp": 0.0,
+    "zero_lims_touch": true,
+    "side_contract_path": "data/protocols/iip0050_islet_shield_coverage_and_debris_gate_side_contract_v0.8.0.json",
+    "protocol_doc_path": "docs/GATE-32-ISLET-SHIELD-EPITOPE-COVERAGE-AND-DEBRIS-RECALL-PROTOCOL.md",
+    "verifier_script_path": "scripts/verify_iip0050_islet_shield_coverage_and_debris_gate.py",
+    "verification_receipt_path": "data/extracted/iip0050_islet_shield_coverage_verification_v0.8.0.json",
+    "named_estimand": "f = empirical share of autologous islet-debris-driven HLA class-II CD4+ recall suppressed by Islet-SHIELD relative to pan-HLA-class-II ceiling",
+    "joint_2d_sensitivity_formula": "m = f * pk (f in [0, 1], pk in {0.50, 1.00}); full Wave-5 strict zero-drug stack spans 63.2332%-66.0079% locked / 63.8213%-66.5731% modular (phi=0.25)",
+    "policy_firewall_never_triggers_trackb_atg": true,
+    "verdicts": [
+      "PASS_DEBRIS_RECALL_FULL_CREDIT",
+      "HOLD_PARTIAL_EPITOPE_COVERAGE_GRADED_CAP",
+      "HOLD_ZERO_WHOLE_DEBRIS_BLOCKADE_NO_CREDIT",
+      "HOLD_INSUFFICIENT_BASELINE_RECALL",
+      "HOLD_ONTARGET_WHOLE_DEBRIS_PROCESSING_INCOMPLETE",
+      "HOLD_INVALID_OR_MISSING_INPUT"
+    ],
+    "pmids": [
+      "33151102",
+      "33841327",
+      "27798614",
+      "32291282",
+      "20086230",
+      "27920090",
+      "26168013",
+      "24550292"
+    ]
   }
 }

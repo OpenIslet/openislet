@@ -1,0 +1,148 @@
+{
+  "schema_version": "iip0050_islet_shield_coverage_and_debris_gate_side_contract_v0.8.0",
+  "proposal_id": "IIP-0050",
+  "contribution_id": "IIP-0050",
+  "decision_id": "DEC-130",
+  "gate_id": "GATE-32",
+  "gate_alias": "Gate 30-SHIELD-DEBRIS",
+  "graveyard_existing_card_amended": "GY-010",
+  "graveyard_existing_rule_id": "GRAVEYARD_010_MHC_NULL_INDIRECT_APC_BYSTANDER_BLINDSPOT",
+  "graveyard_new_ids_allocated": 0,
+  "github_issue_url": "https://github.com/openislet/openislet/issues/50",
+  "contributor_handle": "hsmosshs",
+  "contributor_name": "Hayley",
+  "generated_date": "2026-12-01",
+  "live_odds_credit_pp": 0.0,
+  "live_headline_delta_pp_today": 0.0,
+  "unvalidated_computational_hypotheses_only": true,
+  "zero_lims_touch_and_wave5_pin_compliance": {
+    "implementation_architecture": "ZERO_LIMS_TOUCH_ADDITIVE_GATE32_SIDE_CONTRACT",
+    "frozen_lims_files_modified": [],
+    "frozen_wave5_files_modified": [],
+    "frozen_lims_files_sha256_pins": {
+      "scripts/wetlab_contract.py": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+      "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
+      "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f"
+    },
+    "frozen_iip0044_side_contract_sha256": "be8c7ca449623252bc36b9851c2ed65ecd9f59db06157d459059f6cc39e01525",
+    "frozen_pareto_sha256": "591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575",
+    "playbook_sec4120_sha256": "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8",
+    "layer1_2160_stack_canonical_digest": "b312c63a4bbd8026e62fcd08cbda4cb09614a8d802a82198b49f8ce366b57254",
+    "companion_protocol_doc": "docs/GATE-32-ISLET-SHIELD-EPITOPE-COVERAGE-AND-DEBRIS-RECALL-PROTOCOL.md",
+    "standalone_verifier": "scripts/verify_iip0050_islet_shield_coverage_and_debris_gate.py",
+    "verification_artifact": "data/extracted/iip0050_islet_shield_coverage_verification_v0.8.0.json",
+    "decision_tree_append_only_key": "islet_shield_epitope_coverage_and_debris_gate32_iip_0050"
+  },
+  "scope_and_policy_firewall": {
+    "affected_hurdle": "Hurdle 3 (Channel A: autoimmune memory T-cell recurrence via host-APC indirect presentation)",
+    "affected_tests": [
+      "Test 2B (primary: host-APC indirect presentation of shed graft debris)",
+      "Test 2A (secondary: shared host-APC indirect presentation tracked under GY-010)"
+    ],
+    "channel_a_credit_designs": [
+      "A",
+      "B",
+      "X",
+      "Y",
+      "D"
+    ],
+    "trackb_retirement_designs": [
+      "B",
+      "X",
+      "Y",
+      "D"
+    ],
+    "design_a_drug_free_firewall": "Design A remains unconditionally excluded from Track-B ATG/lymphodepleting induction under POLICY_OPTION_1.",
+    "never_triggers_trackb_atg_policy": "CRITICAL: Under POLICY_OPTION_1, only a complete zero-hold Gate 30-SHIELD-SPR FAIL can enter Track-B ATG eligibility (after Gate 30-ATG-XREACT pass and owner re-authorization). Gate 32 (Gate 30-SHIELD-DEBRIS) therefore NEVER emits a Track-B-triggering FAIL verdict; all non-passing states emit structured HOLD_* outcomes with trackb_atg_triggered = false and trackb_retirement_authorized = false, preventing scarce human donor material or partial epitope coverage from automatically routing Designs B, X, Y, or D toward ATG induction.",
+    "gate30_shield_spr_prerequisite_clarification": "Gate 30-SHIELD-SPR retains all 104 existing decision-table cases (which cover synthetic DQ-restricted HIP11 / WT15 / 6DFX SPR & cellular potency, optional 1JK8 register QC, donor-HLA DQ allowlist qualification, SEC-MALS/DLS co-formulation, and reagent-lot linkage). Because every cellular and SPR analyte in Gate 30-SHIELD-SPR is synthetic and HLA-DQ-restricted (with HIP11- or InsB:9-23-preselected CD4+ T cells), Gate 32 adds an orthogonal whole-debris polyclonal recall gate before synthetic-peptide PASS can claim full L3B Channel A credit or authorize Track-B retirement."
+  },
+  "named_estimand_and_two_sided_sensitivity_framework": {
+    "estimand_symbol": "f",
+    "estimand_definition": "Blockable share of total autologous islet-debris-driven HLA class-II CD4+ T-cell recall suppressed by the Islet-SHIELD cocktail (IsletSHIELD_QF09_pI2 + IsletSHIELD_Comp2_T006) relative to the pan-HLA-class-II ceiling across HLA-DQ2.5/DQ8/DR3/DR4 T1D donors with verified untreated vehicle whole-debris recall.",
+    "joint_2d_multiplier_formula": "m = f * pk, where f in [0.0, 1.0] is the empirical whole-debris class-II suppression share and pk in {0.50, 1.00} is the draining-lymph-node miniprotein target-occupancy / renal-clearance multiplier from IIP-0042 (6.77 kDa / 6.49 kDa miniproteins).",
+    "channel_a_budget_pp": 6.5,
+    "nominal_l3a_dc3_pp": 1.5,
+    "nominal_l3b_dc3_pp": 3.5,
+    "coverage_grid_f_values": [
+      0.0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "pk_grid_values": [
+      0.5,
+      1.0
+    ],
+    "phi_regimes": [
+      0.25,
+      0.5
+    ],
+    "two_sided_biological_and_safety_edges": {
+      "narrowness_and_escape_edge": "Wave-5 files (iip0042, iip0044, GATE-30) contain zero references to HLA-DR (DR3, DR4, DRB1, DRB4) or HLA-DP, and iip0044 scores DQ8_Cpep_native (0.138) and DQ8_InsA_native (0.1855) as negative off-targets under a <= 0.25 selectivity cap. Human islet-infiltrate studies show only 14/187 (7.5%) tested islet CD4+ TCRs recognized preproinsulin across B-chain, C-peptide, and A-chain alongside potent HLA-DP and DRB4 clones (Landry et al. 2021 PMID:33841327), broad native and post-translationally modified islet autoantigen reactivity across 50/236 lines from 9 T1D donors (Babon et al. 2016 PMID:27798614), 6 novel HLA-DRB1*04:01-restricted HIPs stimulating Th1 human islet responses (Arribas-Layton et al. 2020 PMID:32291282), islet-derived B:9-23 (2/85) and C-peptide 19-35 (1/85) clones where PBMC B:9-23 clones fail to respond to whole proinsulin/islets (Michels et al. 2017 PMID:27920090), persistent recurrent memory CD4+ beta-cell destruction across HLA-mismatched human islets (Vendrame et al. 2010 PMID:20086230), and independent HLA-DRB1 P4 susceptibility variance (26.9% combined vs 15.2% DQ-beta1 pos 57 alone; Hu et al. 2015 PMID:26168013, supporting susceptibility context rather than direct effector share). Within InsB:9-23 itself, Comp2_T006 binds modeled Register-2 WT15 (0.8865) but is weak on Register-3 6DFX mimotope (0.2816), echoing the 2-3x protection gap between narrow mAb287 (25-50%) and broader mAb757 (~70%) in single-MHC-II mice (Cepeda et al. 2020 PMID:33151102).",
+      "apical_driver_upside_edge": "Single-pMHC blockade with mAb287 delayed T1D and suppressed islet infiltration by non-insulin CD4+ and CD8+ T cells in NOD mice despite zero direct binding to other peptide-MHC complexes (Zhang et al. 2014 PMID:24550292, caveated by single murine MHC-II I-Ag7), and human proinsulin-reactive islet CD4+ TCRs showed a dominant HLA-DQ trend (Landry et al. 2021 PMID:33841327). Thus effective whole-debris blockade f_eff is NOT assumed equal to clonal frequency (7.5%) and may exceed it if HIP11 + InsB:9-23 act as apical drivers; only direct empirical deconvolution settles where f falls in [0, 1].",
+      "broadening_offtarget_safety_edge": "Coverage breadth trades off directly against off-target gluten and self-peptide cross-reactivity: in iip0044, QF09_pI2 already fails 5/10 registered computational gates (including celiac 6/6) and Comp2_T006 fails 4/11 gates (including DQ8_glia_gamma1a = 0.5289 > 0.25). Non-specific broadening is also constrained by GY-029 (permanent ban on ectopic ST6GAL1 glycan cloaking) and GY-026 (off-target/seam immunogenicity discipline). Gate 32 therefore demands honest bookkeeping and empirical calibration rather than blind construct broadening."
+    }
+  },
+  "executable_stage0_gate32_protocol": {
+    "part_a_deterministic_tcr_panel_whole_debris_escape_test": {
+      "purpose": "Immune to peripheral-blood frequency floors (Michels et al. 2017 PMID:27920090); tests whole Stage-7 B2M-/- CIITA-/- SC-islet lysate/debris presented by HLA-DQ2.5/DQ8 + DR3/DR4 APCs across defined human islet-derived or TCR-transduced CD4+ reporter lines.",
+      "required_control_groups": [
+        "on_target_dq25_hip11",
+        "on_target_dq8_insb923_r2",
+        "on_target_dq8_insb923_r3",
+        "nontarget_dq_cpep_or_insa",
+        "hla_dr_islet_hip_or_drb4",
+        "hla_dp_islet_proinsulin"
+      ],
+      "on_target_whole_debris_suppression_min_pct": 70.0,
+      "gy030_style_clopper_pearson_unblocked_bound": "Report exact one-sided 95% Clopper-Pearson upper bound on the fraction of tested islet TCR panel lines remaining unblocked (k_unblocked / n_panel_total); zero masking by averaging on-target synthetic controls over unblocked DR/DP/non-target-DQ clones."
+    },
+    "part_b_six_arm_deconvolution_plate_on_enrolled_donors": {
+      "purpose": "Uses donor material already required by Gate 30-SHIELD-SPR (>= 9 confirmatory HLA-DQ2.5/DQ8/DQ8-trans/DQ2.2 T1D donors, carrying linked DR3/DR4 haplotypes) stimulated with autologous APCs loaded with whole dispersed Stage-7 B2M-/- CIITA-/- SC-islet debris (OQ-003 protocol; never synthetic peptide-only or unverified PBMC surrogates).",
+      "required_six_arms": [
+        "no_block_vehicle",
+        "islet_shield_cocktail",
+        "cocktail_plus_pan_dq_spv_l3",
+        "cocktail_plus_pan_dr_l243",
+        "cocktail_plus_pan_dp_b7_21",
+        "pan_class_ii_ceiling"
+      ],
+      "mandatory_haplotype_typing": "Confirm both HLA-DQ (DQ2.5/DQ8/DQ8-trans/DQ2.2) AND linked HLA-DR/DP typing (DR3/DR4/DRB4/DP) on every rostered confirmatory donor.",
+      "baseline_recall_validity_floor": {
+        "min_rostered_donors": 9,
+        "min_valid_baseline_recall_donors": 6,
+        "min_vehicle_stimulation_index": 2.0,
+        "min_vehicle_net_ifng_pg_ml": 50.0,
+        "min_pan_class_ii_ceiling_suppression_pct": 70.0,
+        "violation_verdict": "HOLD_INSUFFICIENT_BASELINE_RECALL"
+      },
+      "full_credit_thresholds": {
+        "min_l95_f_blockable_share": 0.7,
+        "max_u95_residual_dr_dp_nontarget_dq_share": 0.3,
+        "pass_verdict": "PASS_DEBRIS_RECALL_FULL_CREDIT",
+        "partial_coverage_verdict": "HOLD_PARTIAL_EPITOPE_COVERAGE_GRADED_CAP",
+        "zero_blockade_verdict": "HOLD_ZERO_WHOLE_DEBRIS_BLOCKADE_NO_CREDIT"
+      }
+    },
+    "exit_codes": {
+      "PASS_DEBRIS_RECALL_FULL_CREDIT": 0,
+      "HOLD_PARTIAL_EPITOPE_COVERAGE_GRADED_CAP": 2,
+      "HOLD_ZERO_WHOLE_DEBRIS_BLOCKADE_NO_CREDIT": 2,
+      "HOLD_INSUFFICIENT_BASELINE_RECALL": 2,
+      "HOLD_ONTARGET_WHOLE_DEBRIS_PROCESSING_INCOMPLETE": 2,
+      "HOLD_INVALID_OR_MISSING_INPUT": 2
+    }
+  },
+  "verified_pmids": [
+    "33151102",
+    "33841327",
+    "27798614",
+    "32291282",
+    "20086230",
+    "27920090",
+    "26168013",
+    "24550292"
+  ]
+}
