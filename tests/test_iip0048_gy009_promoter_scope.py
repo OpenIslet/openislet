@@ -104,7 +104,7 @@ def test_iip0048_gy009_rescoped_while_preserving_immutable_machine_pins():
 def test_iip0048_python_evaluator_and_blueprint_sync_with_frozen_pareto_invariant():
     assert (
         hashlib.sha256(PARETO_PATH.read_bytes()).hexdigest()
-        == "591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575"
+        == "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40"
     )
 
     sys.path.insert(0, str(ROOT / "scripts"))

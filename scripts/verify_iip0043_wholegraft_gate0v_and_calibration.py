@@ -591,9 +591,9 @@ IIP0035_17_PROTECTED_FILES_SHA256: Dict[str, str] = {
     "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
     "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f",
     "data/extracted/islet1_multiparadigm_portfolio_v0.8.0.json": "3ed4d53f1756b8b8615fbbc4e9a15755b9ab4968d206da61160eeb04d833cd45",
-    "data/extracted/iip0034_planar_and_portfolio_verification_v0.8.0.json": "d95970fb9423ff5307e9f481ed7027688fdff7bd558e6c439f91f63c734bd08e",
+    "data/extracted/iip0034_planar_and_portfolio_verification_v0.8.0.json": "e54c7ee4759267befd8f77fc6dd47a72452e2e1c39c1a103bf00281db39f97f1",
     "data/extracted/iip0033_bilayer_and_respirometry_verification_v0.8.0.json": "bf581a628a69efa41acfc4d5e01de08d36b1c52fc913a0a9c309a27b6b97807e",
-    "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": "591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575",
+    "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
     "data/extracted/17375075.json": "b8decbb5b7ef6807b9ed53eddee4159c98d524200dbbfb8601d0dcf02f5ea3b5",
     "data/extracted/39571901.json": "73d155458b30d631326a5362403e8fa30d03a92a93dbcf44da960e686a3998f1",
     "data/constructs/islet1_design_b_complete_constructs_v0.8.0.fasta": "4bb20389773c76b2705031ba675487825dfbd94d920a692cde75b7d56af22aa4",
@@ -613,7 +613,7 @@ PUBLIC_BUNDLE_REDACTED_FILES_SHA256: Dict[str, str] = {
 
 IIP0035_OWN_FROZEN_OUTPUTS_SHA256: Dict[str, str] = {
     "data/constructs/islet1_d1b_auto_v2_v0.8.0.fasta": "36b5c38181fd6d9409e82d53edee16130f4309e08c481a59055d705de4f01974",
-    "data/extracted/iip0035_d1b_auto_and_portfolio_verification_v0.8.0.json": "9361b7ba0c4fa4f8b043a333587b057f3404effc7c3f11d6dc9cbd768c77a554",
+    "data/extracted/iip0035_d1b_auto_and_portfolio_verification_v0.8.0.json": "9d3252b780f14781154a7b969c5ada4907e037c19da1a8559e4977ce1ebe81d5",
     "data/extracted/islet1_5arm_autologous_portfolio_v0.8.0.json": "31320c0e6ac039773c2ca58160f064e8655d1a58b97050a713dfbf00d283ff99",
 }
 

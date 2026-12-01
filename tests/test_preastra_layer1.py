@@ -164,9 +164,9 @@ def test_a09_artifact_ledger_facts_are_computed():
     ledger=artifact['layer1_ultracode_audit_reconciliation_ledger']
     studies=[json.loads(p.read_text()) for p in (ROOT/'data/extracted').glob('*.json') if p.stem.isdigit()]
     assert ledger['source_counts']['studies']==len(studies)
-    # Precomputed v0.8.0 ranking cache stays frozen at 3174 per DEC-118 / IIP-0039 no-score-change scope while live Ring-1 is 3173 after removing PMID:37043559 abstract[0:205] background slice.
+    # DEC-132 refreshed the precomputed v0.8.0 ranking cache against the live post-IIP-0039 / Wave-5 Ring-1 corpus (642 studies, 3,220 atomic effects).
     live_effects=sum(len(study['atomic_effects']) for study in studies)
-    assert live_effects==3173 and ledger['source_counts']['atomic_effects'] in (3173, 3174)
+    assert ledger['source_counts']['atomic_effects']==live_effects==3220
     assert ledger['search']['all_stacks']==len(artifact['all_evaluated_combinatorial_stacks'])
     assert ledger['profile_counts']['independently_adjudicated_direction_effects']==0
     assert ledger['registry']['auxiliary_scalar_leaves']==len(ledger['registry']['auxiliary_scalar_paths'])

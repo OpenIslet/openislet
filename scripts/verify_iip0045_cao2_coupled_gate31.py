@@ -8,7 +8,7 @@ IIP-0045 / DEC-125 / GATE-31 / GY-031:
 Capabilities:
   1. Verifies strict Zero-LIMS-Touch SHA-256 invariance (scripts/wetlab_contract.py,
      scripts/ingest_wetlab_results.py, data/protocols/wetlab_endpoint_contract_v0.8.0.json,
-     Playbook §4.1.20 canonical body, frozen Pareto pin 591ddeb9...) without importing
+     Playbook §4.1.20 canonical body, DEC-132 refreshed Pareto pin 460ebc19...) without importing
      wetlab_contract.py.
   2. Executes live exact Layer-4 3D finite-volume reaction-diffusion replays
      (PureNumpy3DFVOperator, _solve_3d_h2o2_strict_iip_0019, _solve_3d_oxygen_strict_iip_0019)
@@ -61,7 +61,7 @@ FROZEN_LIMS_SHA256: Dict[str, str] = {
     "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
     "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f",
 }
-EXPECTED_PARETO_SHA256 = "591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575"
+EXPECTED_PARETO_SHA256 = "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40"
 EXPECTED_PLAYBOOK_SEC4120_SHA256 = "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8"
 
 ALLOWED_CAO2_ROUTES = frozenset({

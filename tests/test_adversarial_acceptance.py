@@ -815,7 +815,7 @@ def run_acceptance_suite(out_path: Path) -> int:
         and len(pareto_doc.get("evaluated_stacks", [])) == len(combos)
         and len(pareto_doc.get("pareto_frontier_by_edit_count_K", [])) == 8
         and step45.get("rank") == 45
-        and step45.get("child_score") == 0.0526
+        and step45.get("child_score") == 0.0531
         and "[DEC-" not in pareto_raw
         and re.search(r"_[a-z]+\d*_r\d+\b", pareto_raw) is None
     )

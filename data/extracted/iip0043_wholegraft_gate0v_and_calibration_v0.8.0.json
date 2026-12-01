@@ -4,7 +4,7 @@
   "candidate_id": "CAND-034",
   "target_iip": "IIP-0043",
   "decision_id": "DEC-122",
-  "python_version": "3.12.12",
+  "python_version": "3.9.6",
   "graveyard_guardrail_id": "OFFGRID_GUARD_020_BETA_ONLY_VIRAL_GATE_AND_UNVERIFIED_STRESSED_AP1903_ERASURE",
   "graveyard_card_id": "GY-030",
   "design_pattern": "Option-2 Zero-LIMS-Touch (R17-B1 mandatory typed sampling-unit reconciliation extended to ALL release-critical control & recovery counts entering exact Clopper-Pearson or joint directional bounds [BOTH stressed-arm recovery calibrants spike_calibrant & fragile_infected_spike_calibrant, Day-28 uninfected negative controls uninfected_ctrl_per_unit_counts, AND BOTH Day-28 recovery calibrants spike_calibrant_per_unit_counts & fragile_infected_spike_per_unit_counts; 209/209 reconciled partitions on shipping multi-well bank fixture; missing/mismatched calibrant or neg-ctrl basis routes to HOLD with exact_directional_confidence_certified=False and all_sampling_units_reconciled=False while strictly preserving FAIL_HARD_STOP precedence] + R17-B2 provably upper-enclosed 60-digit standard-normal 95th percentile z_{0.95} = 1.64485362695147271486... [upward IEEE-754 float64 1.6448536269514729; 1 - Phi(z) < 0.05 strictly, rejecting old under-covering 1.6448536269514722] AND guaranteed upward-rounded IEEE-754 float64 live 3D FVM vascular OCR multiplier derived directly from exact rational Fraction(ocr_u95_dec) / Fraction(baseline_ocr_dec) via math.nextafter(..., +inf) with per-voxel upward guarantee [strictly > 1.0 even on sub-ULP positive SE such as 1.097 + t_{0.95, 5}*1e-20] + R17-M1 direct qualification_scope and physical_qualification_complete=False emitted on dispatch_and_solve_nw08_measured_ocr return dicts + R17-M2 3-grid ladder docstrings explicitly qualified with recorded 2-grid direct-crossing early-stop exception + R16-B1 strict uncertainty_se > 0 enforcement for BOTH inferential NW-08 OCR models [STUDENT_T_ESTIMATED_SE and KNOWN_SIGMA_NORMAL] before solving -> HOLD_NW08_INFERENTIAL_MODEL_REQUIRES_POSITIVE_SE [solver_executed=False, release_authorizing=False, exit 2; ValueError on direct API] while retaining ZERO_UNCERTAINTY_DETERMINISTIC_POINT for SE == 0 + R16-M1 provably outward-conservative upper-enclosed Student-t critical values t_{0.95, df} >= exact across all df >= 1 [including df=1 Cauchy cot(pi/20) and exact 7-dp t_{0.95, 5}=2.0150484] + R16-M2 exact arbitrary-precision rational integer floor n_eff = floor(n / deff) via Fraction(n) // Fraction(deff) eliminating finite-precision Decimal truncation for huge counts [10**80 + 1] + R16-M3 explicit mesh_uncertainty_status distinguishing single-grid far-from-floor policy skip [order_qualified=False, interval_valid=False, SINGLE_GRID_FAR_FROM_FLOOR_POLICY_PASS_ORDER_NOT_EVALUATED], 3-grid monotone non-asymptotic fallback [order_qualified=False, THREE_GRID_MONOTONE_NON_ASYMPTOTIC_FALLBACK_ORDER_NOT_QUALIFIED], and 3-grid asymptotic GCI qualified [order_qualified=True, interval_valid=True, THREE_GRID_ASYMPTOTIC_GCI_QUALIFIED] + R14-B1 + R15-B2 predeclared 3-grid numerical convergence verification policy inside route-family near-floor bands [R1: 14.88-15.25, R2: 14.75-15.25, R3P: 14.70-15.30 mmHg] using NASA/Roache GCI [admissible p_obs in [0.5, 2.5], formal cap 2.0, ZERO upward clamping of slow p_obs < 0.5] and ASME V&V-20 oscillatory half-range bounds [Fs=1.25] routing threshold-straddling cases to HOLD_NW08_MESH_CONVERGENCE_STRADDLES_15MMHG_FLOOR and sub-asymptotic/unqualified order cases to HOLD_NW08_MESH_CONVERGENCE_UNQUALIFIED_SLOW_OR_NON_ASYMPTOTIC_ORDER [interval_valid=False, exit 2] before any coupled authorization + R15-M2 verbatim 8-edge CEG-DELTA field parity check on relation, target_gate_or_module, applicability, and cited_outcome_tuples + R14-B2 exact Student-t small-sample OCR inference [t_{0.95, df}, e.g. t_{0.95, 5}=2.0150484 for n=6 replicates] and required inferential model provenance rejecting bare undeclared positive SE fail-closed while scoping normal z=1.6448536 strictly to declared KNOWN_SIGMA_NORMAL models with external calibration provenance + R18-B1/B2 isolated child Python subprocess native 3D FVM execution strictly bound to openislet_root/scripts [verifying Path(mod.__file__).resolve().is_relative_to(resolved_root), reporting resolved_solver_module_origins on live dispatch responses, zero parent sys.path/sys.modules/layer4 callback mutation for concurrent raw native Layer-4 callers, and sequential cross-root copy_A -> copy_B module-origin isolation] + R14-B3 process-wide _FVM_SOLVER_LOCK cache serialization across direct and composite-wrapper interfaces + single canonical strict RFC-8259 JSON decoder enforcing exact-Decimal preservation on adjudication-boundary keys + nonzero float64 underflow rejection (-1e-400, 1e-400) + full signed negative-zero rejection (-0, -0.0, '-0', '-0.0') on non-negative parameters + bounded nesting depth MAX_JSON_NESTING_DEPTH=64 + RecursionError capture + duplicate-key, NaN/Infinity, overflowing-float, & out-of-float64-range integer rejection across all direct, store, archive, and CLI intake boundaries + unconditional pre-schema adverse per_unit_counts scanner across all required/supplemental arms and both single-cell/multi-well classes with zero early returns on malformed rows + single-cell per_unit_counts rejection + cross-estimand same-unit ID set and within-unit subset inequality reconciliation (direct_infected_veh_72h <= veh_72h and SAME_72H_ALIQUOT infected_viral_pos_72h <= ap1903_72h) + reconciled per-estimand sampling-unit basis enforcing independent_biological_units_n >= 6, canonical independent_sampling_unit_class enum, and ZERO unvalidated numeric deff retention when spec or partitions fail validation + subtractive prohibition of require_trusted_nw08_ocr_record=True on BANK_QUALIFICATION enforced identically at direct admission and archive replay + machine-readable qualification_scope and physical_qualification_complete=False attached directly onto every live PASS response across all tiers + safe type-checked intake guaranteeing structured HOLD exit 2 + mandatory fail-closed enforcement of require_trusted_nw08_ocr_record=True on clinical release lots -> HOLD_NW08_REQUIRED_OCR_RECORD_MISSING when OCR is omitted + standalone unbound --dispatch-nw08-ocr strictly non-authorizing release_authorizing=False recursively + external --trusted-qualification-store with canonical composite envelope parity & live dual/composite bank replay across both store layouts + cryptographic & structural coupled --nw08-ocr-json binding + strict SAME_72H_ALIQUOT count reconciliation + direct infected-vehicle conditional escape requirement + unclamped [0, +infinity) exact component-probability Bonferroni ratio bounds strictly certified ONLY at deff == 1.0 under a valid reconciled sampling-unit basis [matching GY-018/IIP-0044], routing deff > 1.0 to non-authorizing HOLD_CLUSTERED_DEFF_GT_1_REQUIRES_CLUSTER_LEVEL_INFERENCE + explicit 0/0 [point=None, flag=None] vs k>0/0 [point=+Infinity] zero-denominator boundary conventions + 0..n 3-state control-HOLD adjudication + canonical product_variant_id reconciliation + true U95 <= 0.15% negative controls + exact zero-deadband IEEE-754 canonical live 3D FVM dispatch solver + public-bundle portable verification)",
@@ -3298,8 +3298,8 @@
       },
       "data/extracted/iip0034_planar_and_portfolio_verification_v0.8.0.json": {
         "category": "iip0035_17_protected",
-        "expected_sha256": "d95970fb9423ff5307e9f481ed7027688fdff7bd558e6c439f91f63c734bd08e",
-        "actual_sha256": "d95970fb9423ff5307e9f481ed7027688fdff7bd558e6c439f91f63c734bd08e",
+        "expected_sha256": "e54c7ee4759267befd8f77fc6dd47a72452e2e1c39c1a103bf00281db39f97f1",
+        "actual_sha256": "e54c7ee4759267befd8f77fc6dd47a72452e2e1c39c1a103bf00281db39f97f1",
         "matches": true
       },
       "data/extracted/iip0033_bilayer_and_respirometry_verification_v0.8.0.json": {
@@ -3310,8 +3310,8 @@
       },
       "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": {
         "category": "iip0035_17_protected",
-        "expected_sha256": "591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575",
-        "actual_sha256": "591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575",
+        "expected_sha256": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
+        "actual_sha256": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
         "matches": true
       },
       "data/extracted/17375075.json": {
@@ -3382,8 +3382,8 @@
       },
       "data/extracted/iip0035_d1b_auto_and_portfolio_verification_v0.8.0.json": {
         "category": "iip0035_own_frozen",
-        "expected_sha256": "9361b7ba0c4fa4f8b043a333587b057f3404effc7c3f11d6dc9cbd768c77a554",
-        "actual_sha256": "9361b7ba0c4fa4f8b043a333587b057f3404effc7c3f11d6dc9cbd768c77a554",
+        "expected_sha256": "9d3252b780f14781154a7b969c5ada4907e037c19da1a8559e4977ce1ebe81d5",
+        "actual_sha256": "9d3252b780f14781154a7b969c5ada4907e037c19da1a8559e4977ce1ebe81d5",
         "matches": true
       },
       "data/extracted/islet1_5arm_autologous_portfolio_v0.8.0.json": {
@@ -3403,7 +3403,7 @@
       "render_documentation_protocol_doc_replay": {
         "tested": true,
         "facts_source": "derived_from_repo_artifacts",
-        "manifest_pin_count": 1648,
+        "manifest_pin_count": 1670,
         "authored_bytes": 357,
         "post_render_bytes": 8654,
         "generated_facts_block_inserted": true,

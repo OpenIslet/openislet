@@ -13493,7 +13493,7 @@ _IIP0031_OI_15_PROXY_LENGTHS: Dict[str, int] = {
     "L2_V3_CCL22_CDS": 282,
 }
 _IIP0031_PARETO_REL = "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json"
-_IIP0031_PARETO_SHA256 = "591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575"
+_IIP0031_PARETO_SHA256 = "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40"
 _IIP0031_HUMAN_22_REFSEQ_PINS: Dict[str, Tuple[str, int, int, str]] = {
     "CD46": ("NM_002389.4", 176, 1354, "5aaa0dc3b47b8378f2ee4b4c8a922314bb3d37bb8d2accfa4e6da3d31bc8ada7"),
     "CD47": ("NM_001777.4", 124, 1095, "4d0d4e7bb124fdc6a86d7cc09af5c601b3e59421a93bec2ebc026d8c4e857b58"),

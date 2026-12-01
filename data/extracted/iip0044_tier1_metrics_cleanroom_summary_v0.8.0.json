@@ -21,7 +21,7 @@
     "release_version": "v1.3",
     "public_portal_url": "https://openislet.org/therapeutics",
     "public_assets_base_url": "https://openislet.org/therapeutics/v1.3/",
-    "sha256sums_sha256": "b63474247137db5c635946b964101e9003f1a3bc3c11ce8c808a113b62da1452",
+    "sha256sums_sha256": "aa3b25f43a04c975944b9c087e9034faa9e0da8528e0a393d6f3d83221875932",
     "bundle_files_verified": 76,
     "tier1_open_weights_files_in_bundle": 71,
     "tier2_carved_out_files_excluded_from_openislet": 5,
@@ -749,8 +749,8 @@
       },
       {
         "relpath": "viewer/openislet_foundry_3d_viewer.html",
-        "sha256": "85c2ededd51357d107bda195d7e0bc3d6bec1ae04d1d98ac3e237992bd7e3270",
-        "bytes": 2332532,
+        "sha256": "b41661c802bbcbe28fc13674f7a1f76467ac8ab32be4d761d15beaed6dc47898",
+        "bytes": 2332602,
         "spdx_license": "MIT",
         "file_category": "interactive_3d_viewer",
         "deposited_in_openislet": false,
@@ -809,7 +809,7 @@
         "carveout_rationale": "Excluded from OpenIslet CC-BY-4.0 public redistribution under Gate 30-TOS-QUARANTINE; zero coordinates and zero numeric outputs copied."
       }
     ],
-    "sha256sums_reconstructed_from_71_plus_5_manifest_sha256": "b63474247137db5c635946b964101e9003f1a3bc3c11ce8c808a113b62da1452",
+    "sha256sums_reconstructed_from_71_plus_5_manifest_sha256": "aa3b25f43a04c975944b9c087e9034faa9e0da8528e0a393d6f3d83221875932",
     "metric_to_source_tier1_provenance_map": {
       "Islet_SHIELD_Comp1_QF09_pI2_gates_and_4seed": {
         "source_relpaths": [
@@ -2460,7 +2460,7 @@
     "locally_verified_in_openislet_snapshot": [
       "Both deposited CC-BY-4.0 FASTAs on disk (12 sequences, exact byte sizes, exact SHA-256 digests, motif/developability recomputation, and UniProt P07204[363..480] M406L diff)",
       "Local JSON, side contract, companion protocol, DEC-123 canonical JSON, test suite, and aligned IIP-0042 file digests, plus 0-byte frozen LIMS & Playbook §4.1.20 invariance",
-      "Internal consistency of the embedded 71-file Tier-1 + 5-file excluded Tier-2 manifest (typed positive byte sizes, valid SPDX labels, and deterministic 76-line SHA256SUMS.txt reconstruction matching b6347424...)",
+      "Internal consistency of the embedded 71-file Tier-1 + 5-file excluded Tier-2 manifest (typed positive byte sizes, valid SPDX labels, and deterministic 76-line SHA256SUMS.txt reconstruction matching aa3b25f4...)",
       "Derived gate verdict recomputation directly from structured numerical rows + pinned thresholds for every locally computable gate (Comp1 6/10 locally recomputed [celiac FAIL locally derived from disclosed cel_glutenin_L1=0.823 > 0.25 while 5/6 full-panel pass count is upstream-reported] + 4/10 explicitly tagged UPSTREAM_REPORTED_PROVENANCE_ONLY; Comp2 11/11 locally recomputed including OpenFold3 <= 0.25 vs Boltz-2 <= 0.20 heterodimer thresholds; GUARD 10 ns MD 5.487 A > 3.0 A locally recomputed while 0.94-1.02 A 1DX5 EGF5 geometry and 0 Ca2+ setup are upstream-reported details outside the MD replay), unique 14-peptide off-target panel accounting (exact decimal <= 0.25 comparisons), derived OpenFold3 min/max range consistency, authoritative typed reference and rule bindings (18 active PMIDs, 4 typed role-enum PMID bindings, 6 PDB-to-primary-PMID bindings, 3 UniProt-to-gene/slice bindings, 3-way 1JK8/WT15/6DFX peptide-role records, and min_expression_batches=3), bounded deterministic prose regression checks across all 4 authored surfaces (DEC-123, side contract, Tier-1 summary JSON, and protocol) for documented citation-role, bidirectional 1JK8 conflation, and <3 batch contradiction families (complementing, rather than replacing, human/blind text review), typed full-evidence fail-first Gate 30-SHIELD-SPR decision logic (two-pass order-independent canonical key uniqueness across all evidence lists, row-level SPR validity/registration gating excluding conflicted/invalid/unregistered rows from bio FAIL, exact tabulated Student-t df=1..30 parity, mandatory Comp1+Comp2 off-targets, construct-bound batch provenance rejecting empty construct_ids with >=3 Comp1 & >=3 Comp2 passing batches, mandatory non-empty shared comparator expression-batch intersection across BOTH WT15 and 6DFX on every required comparator before granting complete-comparator credit or Track-B candidacy, per-mixture quantitative SEC-MALS >=95.0% / DLS PDI <=0.15 co-formulation qualification [qualified_coformulation_mixtures binding each unique mixture_id to its exact (comp1_expression_batch_id, comp2_expression_batch_id) pair] requiring every donor cocktail_mixture_id and component lot pair to match a passing physical mixture [rejecting crossed lot combinations fail-closed], optional physical 14-aa 1JK8 reagent [omitted or JSON null both PASS, while any non-null peptide_reagent_lot_id is validated strictly whenever present], mandatory typed T1D donor eligibility [t1d_diagnosis_confirmed=True, donor_clinical_cohort='T1D', non-empty unpadded t1d_prequalification_ref, rejecting contradictory non-T1D donor tokens] & qualifying HLA allowlist, GY-018 exact DEFF==1.0 [zero tolerance preserved as exact Decimal from JSON] denominator verification gating invalid/ineligible donors out of confidence bounds, fixed-roster fixed-N single-look Bonferroni FWER <= 0.05 cytotoxicity FAIL rule under H0_all: max_{i=1..N_roster} p_i <= 5.0% at fixed alpha_donor = 0.05 / N_roster where N_roster = len(roster_donor_ids) NEVER shrinks under exclusions and roster_sha256 cryptographically commits donor membership, fixed per-donor sample size N [predeclared_per_donor_unit_count_n or exact per-donor map predeclared_per_donor_unit_counts], and single-look fixed horizon [planned_analysis_looks == 1, single_look_fixed_horizon_plan_locked == True] conditional on external outcome-blind pre-readout custody of the full analysis plan [cohort Student-t lower bound non-authorizing diagnostic only], raw JSON decimal |d|>10^300 & Python binary64 float>1e300/int>10**300 pre-adjudication rejection, two-sided cytotoxicity CI validation), callable-boundary Islet-GUARD policy enforcement (frozen in-code on None, raw+canonical SHA on Path, canonical SHA on dict), raw-byte --check receipt verification rejecting LF-to-CRLF conversion, and Gate 30-TOS-QUARANTINE scan (including decoded JSON strings and strict pre-masking carve-out schema validation)"
     ],
     "declared_external_upstream_foundry_v1_3_provenance_not_reexecuted_in_public_snapshot": "The 69 non-deposited Tier-1 upstream bundle files (raw .cif/.pdb structures, MD trajectory JSONs, and upstream LICENSE.txt/THIRD_PARTY_NOTICES.txt), their raw file bytes, declared byte counts, declared per-file licensing, model execution parameters, metric derivation from upstream structures, and upstream absence of hosted inputs reside in the external Foundry v1.3 release (openislet.org/therapeutics/v1.3/) outside the public OpenIslet snapshot and are declared provenance metadata rather than independently re-executed or hashed from raw upstream files during public snapshot replay."

@@ -594,7 +594,7 @@ def test_muse_wonder_convergence_round1_remediations_and_upgrades() -> None:
         bx = l1["champion_challenger_portfolio"]["blueprint_x_stage0_molecular_challenger_spec"]
         assert bx["candidate_arithmetic_donor_length_derivation_bp"] == 4056
         assert bx["fully_loaded_arm1x_donor_length_with_spa_maz4_and_20aa_l1_bp"] == 4225
-        assert bx["off_grid_molecular_design_x_locus1_and_lamina_counterfactual_projection_muse_r1"]["off_grid_design_x_constitutive_hlae_composite_utility_projection"] == 0.1160
+        assert bx["off_grid_molecular_design_x_locus1_and_lamina_counterfactual_projection_muse_r1"]["off_grid_design_x_constitutive_hlae_composite_utility_projection"] == 0.1170
         assert bx["stage0_arm1x_2cubed_deconfounding_subdesign_astra_r1"]["two_batch_hip_core_matched_sigma_run_pp"] == 5.4314
 
     hip_p = json.loads((ROOT / "data/protocols/hip_core_fractional_factorial_v0.6.2.json").read_text(encoding="utf-8"))
@@ -851,7 +851,7 @@ def test_sonnet55_r2_convergence_round2_step5_remediations() -> None:
         l1 = json.loads((ROOT / "data/extracted/islet1_candidate_stack_rankings.json").read_text(encoding="utf-8"))
         bx = l1["champion_challenger_portfolio"]["blueprint_x_stage0_molecular_challenger_spec"]
         proj = bx["off_grid_molecular_design_x_locus1_and_lamina_counterfactual_projection_muse_r1"]
-        assert proj["unconditional_composite_utility_if_graveyard_009_retained"] == 0.1084
+        assert proj["unconditional_composite_utility_if_graveyard_009_retained"] == 0.1093
         sub = bx["stage0_arm1x_2cubed_deconfounding_subdesign_astra_r1"]
         assert "arm1x_tier_endpoint_role_distinction_sonnet55_r2" in sub
         assert sub["mandatory_satellite_status"] == "MANDATORY_STAGE0_LINKER_DECONFOUNDING_CONTROL"
@@ -1004,8 +1004,8 @@ def test_argon_r3_convergence_round3_step1_remediations() -> None:
         assert "DEC-029" in reg["decision_ids"]
         triad = reg["tier1_stage0_execution_triad_80pct_focus"]
         cf = triad["B_Stratified_KIR_SubBank_PlanB_and_Bprime"]["graveyard_005_and_010_counterfactual_sensitivity_sonnet55_r2"]
-        assert cf["exact_composite_trajectory_50_50_ped_lada"] == [0.0673, 0.0623, 0.0589]
-        assert cf["exact_pediatric_trajectory"] == [0.0664, 0.0612, 0.0579]
+        assert cf["exact_composite_trajectory_50_50_ped_lada"] == [0.0674, 0.0624, 0.0589]
+        assert cf["exact_pediatric_trajectory"] == [0.0665, 0.0613, 0.0579]
 
     # 2. Layer 2: Unconditional 3-locus PAM+seed shield bundle HA_R coordinate precision (nt 17 CXCL10, nt 14 AAVS1)
     l2 = json.loads((ROOT / "data/extracted/layer2_regulatory_and_perturbation_atlas.json").read_text(encoding="utf-8"))
@@ -1061,7 +1061,7 @@ def test_sol61_convergence_round3_step2_dec030_remediations() -> None:
     if (ROOT / "data/extracted/islet1_candidate_stack_rankings.json").exists():
         l1 = json.loads((ROOT / "data/extracted/islet1_candidate_stack_rankings.json").read_text(encoding="utf-8"))
         bx = l1["champion_challenger_portfolio"]["blueprint_x_stage0_molecular_challenger_spec"]
-        assert bx["off_grid_molecular_design_x_locus1_and_lamina_counterfactual_projection_muse_r1"]["off_grid_design_x_constitutive_hlae_composite_utility_projection_exact_unrounded_inputs"] == 0.1161
+        assert bx["off_grid_molecular_design_x_locus1_and_lamina_counterfactual_projection_muse_r1"]["off_grid_design_x_constitutive_hlae_composite_utility_projection_exact_unrounded_inputs"] == 0.1170
         sub8 = bx["stage0_arm1x_2cubed_deconfounding_subdesign_astra_r1"]["standalone_two_sided_power_approximation_note_muse_r2"]
         assert sub8["normal_approx_power_rounded_sigma_run_5p43_exact"] == 0.2559
         assert sub8["clone_only_sigma_eps_zero_sigma_run_sqrt_64_over_3_pp"] == 4.6188
@@ -1295,8 +1295,8 @@ def test_sonnet55_and_astra_specialists_dec034_remediations() -> None:
     if (ROOT / "data/extracted/islet1_candidate_stack_rankings.json").exists():
         l1 = json.loads((ROOT / "data/extracted/islet1_candidate_stack_rankings.json").read_text(encoding="utf-8"))
         b_proj = l1["champion_challenger_portfolio"]["abxyz_champion_contender_wildcard_tournament_registry_dec020"]["tier1_stage0_execution_triad_80pct_focus"]["B_Stratified_KIR_SubBank_PlanB_and_Bprime"]["graveyard_005_and_010_counterfactual_sensitivity_sonnet55_r2"]
-        assert b_proj["design_b_prime_k5_b1_counterfactual_projection_sonnet55_r3"]["projected_composite_utility_at_k5_b1"] == 0.0782
-        assert b_proj["design_b_prime_k5_b1_counterfactual_projection_sonnet55_r3"]["projected_pediatric_utility_at_k5_b1"] == 0.0771
+        assert b_proj["design_b_prime_k5_b1_counterfactual_projection_sonnet55_r3"]["projected_composite_utility_at_k5_b1"] == 0.0783
+        assert b_proj["design_b_prime_k5_b1_counterfactual_projection_sonnet55_r3"]["projected_pediatric_utility_at_k5_b1"] == 0.0772
     hip_p = json.loads((ROOT / "data/protocols/hip_core_fractional_factorial_v0.6.2.json").read_text(encoding="utf-8"))
     assert "mode_b_genotype_and_clone_sharing_note_astra_s1" in hip_p["hip_core_40run_full_rank_2fi_plus_quadratic_q3_bridge_option_astra_r1"]
     from scripts import rank_islet1_stacks as ranker
@@ -9528,13 +9528,13 @@ def test_55_iip0031_locus2_modeb_comparators_rule_s11_and_tier6b_per_fraction_th
 
     # --- LAYER 1 2,160/2,160 & OQ-016 INVARIANCE ---
     pareto_path = ROOT / "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json"
-    assert hashlib.sha256(pareto_path.read_bytes()).hexdigest() == "591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575"
+    assert hashlib.sha256(pareto_path.read_bytes()).hexdigest() == "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40"
     l1_pareto = json.loads(pareto_path.read_text(encoding="utf-8"))
     assert len(l1_pareto["evaluated_stacks"]) == 2160
     rk_mod = _load_mod("rk_iip0031_55", ROOT / "scripts/rank_islet1_stacks.py")
     oq16 = rk_mod._build_odds_composition_and_profile_scope_audit_iip_0003()
     assert oq16["open_question_id"] == "OQ-016"
-    assert hashlib.sha256(json.dumps(oq16, sort_keys=True).encode("utf-8")).hexdigest() == "9ea7e8be4ee7e6a368d4fa3c3cc6385c2bbeadb88c4e9f37e4407a4a77c906a7"
+    assert hashlib.sha256(json.dumps(oq16, sort_keys=True).encode("utf-8")).hexdigest() == "643be72f0a76699ddb97266f584c226f752bb50c658d2835ea5ef136461af6f6"
 
 
 S9_TEST_ENDPOINTS = {

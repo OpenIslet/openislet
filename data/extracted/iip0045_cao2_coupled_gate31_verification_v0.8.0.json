@@ -7,7 +7,7 @@
   "generated_date": "2026-12-01",
   "live_odds_delta_pp": 0.0,
   "side_contract_path": "data/protocols/iip0045_cao2_coupled_gate31_side_contract_v0.8.0.json",
-  "side_contract_sha256": "02a5bc68a5a74694f02204bd8d38e270fd9db49bd75d2417913dce6edbf0932e",
+  "side_contract_sha256": "36461d9b90fdb718be36e9e94724ae45f8a651870f47f31f2acfe82a2cca0df5",
   "zero_lims_touch_invariance": {
     "wetlab_contract_not_imported": true,
     "frozen_lims_files": {
@@ -24,7 +24,7 @@
         "matches_pin": true
       }
     },
-    "frozen_pareto_sha256": "591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575",
+    "frozen_pareto_sha256": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
     "playbook_sec4120_sha256": "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8",
     "all_invariants_passed": true
   },

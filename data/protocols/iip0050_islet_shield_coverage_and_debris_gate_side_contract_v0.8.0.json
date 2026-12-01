@@ -24,8 +24,8 @@
       "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
       "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f"
     },
-    "frozen_iip0044_side_contract_sha256": "be8c7ca449623252bc36b9851c2ed65ecd9f59db06157d459059f6cc39e01525",
-    "frozen_pareto_sha256": "591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575",
+    "frozen_iip0044_side_contract_sha256": "458a67aee973579d1091e50e97c31bbb356072ff9f4b21ab6184bc403d19f51e",
+    "frozen_pareto_sha256": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
     "playbook_sec4120_sha256": "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8",
     "layer1_2160_stack_canonical_digest": "b312c63a4bbd8026e62fcd08cbda4cb09614a8d802a82198b49f8ce366b57254",
     "companion_protocol_doc": "docs/GATE-32-ISLET-SHIELD-EPITOPE-COVERAGE-AND-DEBRIS-RECALL-PROTOCOL.md",

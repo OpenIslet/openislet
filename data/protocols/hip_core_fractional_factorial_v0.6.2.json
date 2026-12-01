@@ -4506,6 +4506,7 @@
       "non_superseded_studies_count": 628,
       "superseded_preprint_studies_excluded_count": 14,
       "project_summary_studies_excluded_count": 0,
+      "citation_only_studies_excluded_count": 1,
       "review_studies_in_corpus_count": 5,
       "review_studies_pmids": [
         "16435302",
@@ -4594,8 +4595,7 @@
         "1": 509
       },
       "matched_context_multi_hop_chains_count": 50,
-      "cross_context_hypothesis_chains_count": 450,
-      "citation_only_studies_excluded_count": 1
+      "cross_context_hypothesis_chains_count": 450
     },
     "profile_counts": {
       "genes": 51,
@@ -4751,18 +4751,18 @@
     "variance_diagnostics": {
       "design": "Uniform 2,160-stack grid, 6 pooled pediatric gate logits (12,960 gate-logit evaluations), all gene-signal channels zeroed vs loaded",
       "var_structural_priors": 0.476233,
-      "var_empirical_gene_signal_delta": 0.000695,
-      "var_empirical_gene_signal_delta_corpus_only": 0.000155,
+      "var_empirical_gene_signal_delta": 0.000721,
+      "var_empirical_gene_signal_delta_corpus_only": 0.000174,
       "var_empirical_gene_signal_delta_omics_only": 0.000307,
-      "twice_covariance": 0.013156,
-      "var_total": 0.490084,
-      "structural_share_of_component_variance_sum": 0.998542,
-      "empirical_gene_signal_share_of_component_variance_sum": 0.001458,
-      "empirical_corpus_only_share_of_component_variance_sum": 0.000326,
+      "twice_covariance": 0.015052,
+      "var_total": 0.492006,
+      "structural_share_of_component_variance_sum": 0.998488,
+      "empirical_gene_signal_share_of_component_variance_sum": 0.001512,
+      "empirical_corpus_only_share_of_component_variance_sum": 0.000365,
       "empirical_omics_only_share_of_component_variance_sum": 0.000644,
-      "structural_share_of_total_variance": 0.971738,
-      "empirical_gene_signal_share_of_total_variance": 0.001419,
-      "twice_covariance_share_of_total_variance": 0.026844,
+      "structural_share_of_total_variance": 0.967941,
+      "empirical_gene_signal_share_of_total_variance": 0.001465,
+      "twice_covariance_share_of_total_variance": 0.030594,
       "top10_membership_overlap_loaded_vs_zero_gene_signal": "9 / 10",
       "top10_exact_rank_matches_loaded_vs_zero_gene_signal": "8 / 10"
     }

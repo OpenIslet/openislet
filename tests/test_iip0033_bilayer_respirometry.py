@@ -177,7 +177,7 @@ def test_06_live_oq016_and_2160_stack_invariance() -> None:
     pareto_sha = hashlib.sha256(
         (ROOT / "data" / "extracted" / "islet1_combinatorial_pareto_and_ladder_v0.8.0.json").read_bytes()
     ).hexdigest()
-    assert pareto_sha == "591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575"
+    assert pareto_sha == "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40"
 
 
 def test_07_ceg_expansion_and_ineligible_edges() -> None:

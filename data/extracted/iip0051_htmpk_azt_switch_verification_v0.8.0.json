@@ -26,13 +26,13 @@
         "matched": true
       },
       "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json": {
-        "expected_sha256": "be8c7ca449623252bc36b9851c2ed65ecd9f59db06157d459059f6cc39e01525",
-        "actual_sha256": "be8c7ca449623252bc36b9851c2ed65ecd9f59db06157d459059f6cc39e01525",
+        "expected_sha256": "458a67aee973579d1091e50e97c31bbb356072ff9f4b21ab6184bc403d19f51e",
+        "actual_sha256": "458a67aee973579d1091e50e97c31bbb356072ff9f4b21ab6184bc403d19f51e",
         "matched": true
       },
       "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": {
-        "expected_sha256": "591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575",
-        "actual_sha256": "591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575",
+        "expected_sha256": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
+        "actual_sha256": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
         "matched": true
       }
     }

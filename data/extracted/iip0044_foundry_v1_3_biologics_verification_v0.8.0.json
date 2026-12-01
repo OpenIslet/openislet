@@ -15,7 +15,7 @@
     "locally_verified_in_public_snapshot": [
       "Deposited CC-BY-4.0 FASTAs on disk (12 sequences, exact byte sizes, exact SHA-256, motif/developability recomputation, sequence-derived IUPAC elemental average molecular weights [IsletSHIELD_QF09_pI2 6.76672 / 6.77 kDa; IsletSHIELD_Comp2_T006 6.49247 / 6.49 kDa] reconciled directly against side contract, UniProt P07204[363..480] M406L diff)",
       "Pinned IIP-0044 side-contract enforcement across all three validate_islet_guard_eligibility call modes (None -> frozen in-code policy; Path -> raw file SHA-256 + canonical JSON SHA-256 + policy parity; dict -> canonical JSON SHA-256 + policy parity), plus local JSON, companion protocol, DEC-123 canonical JSON, test suite, aligned IIP-0042 file digests, and 0-byte frozen LIMS & Playbook §4.1.20 invariance",
-      "Internal consistency of embedded 71+5 manifest (strict positive integer byte sizes, valid SPDX labels, and deterministic 76-line SHA256SUMS.txt reconstruction b6347424...)",
+      "Internal consistency of embedded 71+5 manifest (strict positive integer byte sizes, valid SPDX labels, and deterministic 76-line SHA256SUMS.txt reconstruction aa3b25f4...)",
       "Locally recomputed verdicts from structured deposited measurements for 6/10 Comp1 gates (Protenix iPTM, peptide share, DQ2.5/DQ8-trans seed convergence, off-target ceiling, celiac threshold FAIL derived from disclosed cel_glutenin_L1=0.823 > 0.25 [5/6 full-panel pass count upstream-reported], 10 ns MD), 11/11 Comp2 gates (including 14 unique off-target peptides, OpenFold3 min/max shifts, model-specific heterodimer thresholds OpenFold3 <= 0.25 & Boltz-2 MIT <= 0.20, and 10 ns MD), and GUARD 10 ns MD RMSD verdict (5.487 A > 3.0 A; 0.94-1.02 A 1DX5 geometry and 0 Ca2+ setup upstream-reported), explicitly distinguishing the 4/10 Comp1 gates and GUARD bimodal audit tagged UPSTREAM_REPORTED_PROVENANCE_ONLY",
       "Authoritative typed JSON bindings (18 active PMIDs, 4 typed role-enum PMID bindings [PMID:18252895, PMID:21912932, PMID:22315720, PMID:31556206], 6 wwPDB-to-primary-PMID bindings, 3 UniProtKB-to-gene/slice bindings, typed 3-way 1JK8/WT15/6DFX peptide-record bindings, and min_expression_batches=3) complemented by bounded deterministic prose regression checks across all 4 authored surfaces (DEC-123, IIP-0044 side contract, Tier-1 summary JSON, and FOUNDRY-V1-3 protocol) and aligned IIP-0042 surfaces for documented citation-role, bidirectional 1JK8 conflation, and <3 batch contradiction families (complementing, not replacing, human/blind text review); typed fail-first Gate 30-SHIELD-SPR adjudicator (104 self-tests synchronized identically across 77/77 shared AST symbols with verify_iip0042 on pre-adjudication WT15/HIP11/6DFX register-QC enforcing pairwise-distinct peptide reagent lot IDs across ALL mandatory peptide reagents [HIP11, WT15, 6DFX, plus optional 1JK8 whenever supplied] before dependent biological or batch credit and excluding register_qc_records from Comp1/Comp2 SPR assay batch counts [counting Comp1 SPR batches strictly from validated Comp1 on/off-target SPR rows], strict validation of optional non-null 1JK8 peptide_reagent_lot_id whenever supplied [keeping 1JK8 omitted or JSON null optional], hip11_peptide_reagent_lot_id & Comp1/Comp2 parent-batch coverage, cross-allele WT15 off-target reagent-lot reconciliation, mandatory per-comparator WT15 + 6DFX register-control screens requiring a non-empty shared comparator expression-batch intersection evaluated across BOTH WT15 and 6DFX with construct-bound batches and unique evidence IDs before granting complete-comparator credit or Track-B candidacy [optional physical 14-aa 1JK8 omitted or JSON null], and pre-adjudication physicochemical SEC-MALS/DLS material qualification [component-level SEC-MALS/DLS lot qualification for single-component Comp1/Comp2 SPR rows plus per-mixture physical co-formulation qualification via qualified_coformulation_mixtures binding each unique mixture_id to its exact (comp1_expression_batch_id, comp2_expression_batch_id) pair, per-mixture monomer_pct >= 95.0% / dls_pdi <= 0.15 / no_aggregates_or_precipitation=True, and laboratory-attested 1:1 molar ratio metadata — donor material is matched to physical lot pair while 1:1 molar ratio remains a laboratory attestation when optional ratio fields are omitted] requiring single-component SPR rows to use qualified component expression lots AND every rostered donor cocktail row's exact cocktail_mixture_id and component lot pair to match a passing physical mixture before fail-first arbitration [excluding crossed, unlisted, omitted, disjoint, or off-spec rows from biological FAIL, batch-linkage credit, and Track-B candidacy while preserving donor dependency topology, fixed N_roster, and independent qualified SPR FAIL], mandatory closed-schema cryptographically SHA-256-pinned outcome-blind preregistered_donor_family_roster committing donor membership, fixed per-donor cytotoxicity sample size N [predeclared_per_donor_unit_count_n or exact per-donor map predeclared_per_donor_unit_counts], and single-look fixed horizon [planned_analysis_looks == 1, single_look_fixed_horizon_plan_locked == True] inside roster_sha256 and reconciled 100% on ALL raw submitted + excluded donor IDs AND fixed-N unit counts across ALL raw submitted rostered donor rows BEFORE duplicate-donor exclusion [unified fail-first precedence with explicit failure_domain='INDEPENDENT_NON_DONOR_SPR' preserving independent valid qualified-material non-donor SPR FAIL while out-of-spec/missing physicochemical SEC-MALS/DLS measurements hold as unqualified material inputs with failure_domain=None and invalid, multi-look, or sample-size-mismatched rosters block overall PASS and donor-based FAIL; confirmatory cytotoxicity PASS and Track-B candidate eligibility requiring 100% measured rostered donors with 0 pre-assay exclusions; exact Boole FWER <= 0.05 scoped strictly to the fixed-roster, fixed-N, single-look donor cytotoxicity family conditional on external outcome-blind custody of the full analysis plan before readouts], machine-checked trackb_shield_trigger_state distinguishing complete zero-hold full-roster SHIELD-1-only Comp2 failure vs overall SHIELD failure while excluding all non-FAIL/held/incomplete/pre-assay-excluded/partial-FAIL states, retained donor batch/run Union-Find dependency topology independent of unrelated per-donor CI/summary errors, cluster-conservative distribution-free exact Clopper-Pearson responder-proportion suppression inference across donor/expression-batch/assay-run/joint connected-component clusters [narrowed strictly to sampling_design_class=='SIMPLE_RANDOM_OR_CONSECUTIVE_INDEPENDENT_T1D_COHORT' paired 1:1 with class-specific between_donor_independence_justification tokens, rejecting contradictory class-vs-justification declarations as invalid HOLD in both directions and routing matching STRATIFIED_INDEPENDENT_T1D_HLA_DQ_COHORT to non-authorizing HOLD with STRATIFIED_COHORT_REQUIRES_TARGET_WEIGHTED_SUPPRESSION_ESTIMATOR while preserving independent SPR FAIL and fixed-roster Bonferroni cytotoxicity FAIL; >= 9 disjoint batch/run clusters for confirmatory PASS, mandatory closed-schema donor_sampling_and_independence_design + per-donor assay_run_id, suppression assay acceptance range [-1000.0, 100.0]%, anti-enhancement min >= 0.0%, L95_CP(k_lt_40) > 60.0% FAIL, descriptive-only responder U95 without marginal upper-coverage guarantee, signed non-inverted overflow-immune Student-t non-authorizing diagnostic], mandatory closed-schema 1:1 canonical allowlisted gy018_independence_justification rejecting free-text prose and extra keys, two-pass order-independent canonical key uniqueness across all evidence lists, WT15 peptide_sequence + peptide_reagent_lot_id linkage across both on-target and cross-allele off-target rows, row-level SPR validity/registration gating excluding invalid/unregistered/conflicted rows from bio FAIL, Comp1+Comp2 off-targets, construct-bound expression_batch_ids provenance rejecting empty construct_ids and requiring >=3 distinct Comp1 & >=3 distinct Comp2 linked batches, quantitative SEC-MALS >= 95.0% / PDI <= 0.15, optional physical 14-aa 1JK8 omitted or JSON null, mandatory typed T1D donor eligibility [t1d_diagnosis_confirmed=True, donor_clinical_cohort='T1D', non-empty unpadded t1d_prequalification_ref, rejecting contradictory non-T1D donor tokens], qualifying donor HLA allowlist, exact GY-018 design_effect_deff == 1.0 [zero tolerance preserved as exact Decimal through load_strict_json_text] with invalid/ineligible donors gated out of confidence bounds, fixed-roster Bonferroni FWER <= 0.05 cytotoxicity FAIL rule under H0_all: max_i p_i <= 5.0% at alpha_donor = 0.05 / N_roster [cohort Student-t lower bound non-authorizing diagnostic only], two-sided CI validation, and exact raw JSON decimal |d| > 10^300 / Python binary64 >1e300 ValueError), independent full-clause IIP-0042 JSON/Markdown alignment checker (23 self-tests), raw-byte --check receipt verification rejecting LF-to-CRLF mutation, and targeted 10-surface Foundry/aligned-IIP-0042 Gate 30-TOS-QUARANTINE hygiene scan (complete public manifest.json SHA-256, exact public disk membership, 17/17 pre-Wave-5 structure pins, and 23-file/4-DEC Wave-5 inventory authentication are assigned to scripts/verify_iip0042_master_multilayer_portfolio_crosswalk.py per GATE-30 Protocol §2.4)"
     ],
@@ -24,32 +24,32 @@
   "checked_inputs_sha256": {
     "verifier_script": {
       "filename": "verify_iip0044_foundry_v1_3_biologics.py",
-      "sha256": "bccb1bc3cb9857c182543480fc5634d2518476ca8b3752c4979e69b315b5d8a4",
+      "sha256": "1d6c53a0817f6254fa336bc5fe185edc229f0fc474c82fa0bb87487773a640e9",
       "bytes": 633806
     },
     "side_contract": {
       "filename": "iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json",
-      "sha256": "be8c7ca449623252bc36b9851c2ed65ecd9f59db06157d459059f6cc39e01525",
+      "sha256": "458a67aee973579d1091e50e97c31bbb356072ff9f4b21ab6184bc403d19f51e",
       "bytes": 59163
     },
     "tier1_summary": {
       "filename": "iip0044_tier1_metrics_cleanroom_summary_v0.8.0.json",
-      "sha256": "0064276e42328ad42a1bf46f4eb9ad73754b6daee3a2735b978f2c7b8048102f",
+      "sha256": "40033a098a0500083077d13791ba1a838a28ffadf4a65bc7d8c7fd0c9ed6f29f",
       "bytes": 106414
     },
     "protocol_doc": {
       "filename": "FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md",
-      "sha256": "76d2cb85e3faea072057a43e3a9c3bbc1732320268fd609b27e04c849326825f",
+      "sha256": "8ec562a677cda9ed0192ec100f0c123d5f4adde084c5acbfde27520005790342",
       "bytes": 61892
     },
     "dec123_canonical_json": {
       "key": "foundry_v1_3_cleanroom_biologics_registration_iip_0044",
-      "sha256": "0652bb1936cd498eea9412b34997bff15a796d251044e1182d61ee237bf529dd",
+      "sha256": "bbb4ced0d994335fff19e354afbfa6a89c6db435b0fcc8d3653526fa16bd2294",
       "bytes": 20447
     },
     "iip0044_test_suite": {
       "filename": "test_iip0044_foundry_v1_3_biologics.py",
-      "sha256": "d2f68c1a47136d1aca26844992dce2808b8e3371885886dafdc95ae1caed3d22",
+      "sha256": "35567ffb7b11159d67c9b21edb3b689c50964824a70456ae446ecd2d9aff5645",
       "bytes": 248520
     },
     "iip0042_side_contract": {
@@ -59,7 +59,7 @@
     },
     "iip0042_protocol_doc": {
       "filename": "GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md",
-      "sha256": "3de102a32851ecabe283f41ee78393333be206fae32b046f78104f9456870e8b",
+      "sha256": "55447c4e327a82cff127a7463388bcb68d83c0865e1799eb8f26a5faf8a3a586",
       "bytes": 91179
     }
   },
@@ -295,7 +295,7 @@
   },
   "islet_guard_route1_arm_restriction_tests": {
     "policy_binding": "CALLABLE_BOUNDARY_FROZEN_POLICY_AND_PINNED_SIDE_CONTRACT_SHA256",
-    "pinned_side_contract_canonical_sha256": "b72e405f4a2c4c7b55ea892afdb2f437210af399f7aa18b75372537483eaa69b",
+    "pinned_side_contract_canonical_sha256": "6ceea3ac618269ecff3116e42e41668937c5c31100908e2f8e8e24f48feb8b2d",
     "enforcement_scope": "STAGE0_REGISTRATION_AND_STANDALONE_GATE_POLICY_0_00_PP_LIVE_CREDIT",
     "allowed_arms": [
       "A",

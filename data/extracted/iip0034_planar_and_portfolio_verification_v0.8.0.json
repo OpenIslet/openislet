@@ -5,7 +5,7 @@
   "license": "CC-BY-4.0",
   "epistemic_status": "DETERMINISTIC_CONTINUUM_AND_PORTFOLIO_REPLAY_STAGE0_PENDING",
   "live_headline_odds_delta_pp": 0.0,
-  "pareto_sha256_verified": "591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575",
+  "pareto_sha256_verified": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
   "design_y_v2_product_registry_audit": {
     "registry_loaded_via_product_contract": true,
     "dec113_decision_tree_sha256_verified": "46609af00da04f998d26b8ffe47f43350587989ef40e9be843ba6849198c5952",

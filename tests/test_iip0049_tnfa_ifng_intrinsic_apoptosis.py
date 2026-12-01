@@ -81,7 +81,7 @@ def test_iip0049_gy032_offgrid_guardrail_and_exact_counts():
 def test_iip0049_zero_lims_touch_pareto_invariance_and_manifest_pins():
     assert (
         hashlib.sha256(PARETO_PATH.read_bytes()).hexdigest()
-        == "591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575"
+        == "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40"
     )
     assert (
         hashlib.sha256(LIMS_CONTRACT_PATH.read_bytes()).hexdigest()
