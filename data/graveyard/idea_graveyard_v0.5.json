@@ -287,8 +287,8 @@
   "off_grid_molecular_dead_end_guardrails": {
     "schema_role": "Non-grid Stage-0 molecular, bioconjugation, oxygen-transport, and statistical/epigenetic provenance guardrails (preserving exact 10 grid-firing graveyard_entries for CHK-05 while indexing all shipped IIP-0017..IIP-0033 Stage-0 dead ends and context-dependent traps)",
     "decision_id": "DEC-101",
-    "latest_update_decision_id": "DEC-125",
-    "contribution_id": "IIP-0017..IIP-0033 + IIP-0041 + IIP-0043 + IIP-0045",
+    "latest_update_decision_id": "DEC-129",
+    "contribution_id": "IIP-0017..IIP-0033 + IIP-0041 + IIP-0043 + IIP-0045 + IIP-0049",
     "consumed_by_validators": [
       "scripts/wetlab_contract.py (evaluate_stage0_decision_tree & evaluate_stage0_research_and_molecular_guardrails)",
       "tests/test_round3_supporting_boundaries.py (sections 47, 49, 50, and 51)",
@@ -747,6 +747,30 @@
           "17804164",
           "8720919",
           "27729543"
+        ]
+      },
+      {
+        "guardrail_id": "OFFGRID_GUARD_022_UNATTRIBUTED_TNFA_IFNG_STAT1_BIM_INTRINSIC_APOPTOSIS",
+        "graveyard_card_id": "GY-032",
+        "severity_level": "WARN",
+        "curation_status": "precautionary_mechanistic_hazard",
+        "evidence_basis_class": "mechanistic_precaution_or_non_islet_extrapolation",
+        "contribution_id": "IIP-0049",
+        "status": "PROSPECTIVE_STAGE0_ATTRIBUTION_GUARDRAIL_REQUIRES_DECOMPOSED_TNFA_IFNG_TESTING",
+        "summary": "Crediting IL1R1/IL1RN and FAS blockade with full bystander-cytokine protection while STAT1 (GY-001) and TNFRSF1A (GY-016) remain intact, or testing TNF-alpha only inside pooled triple-cytokine (IL-1beta + TNF-alpha + IFN-gamma; Playbook Readout 4; Dettmer et al. 2022 PMID:35122482) or TRAIL-pooled bypass mixes (stage0_decision_tree_v1.json:521), leaves an unattributed, IL-1-independent TNF-alpha + IFN-gamma -> STAT1 -> Bim (BCL2L11) / DP5 (HRK) / PUMA (BBC3) -> cleaved caspase-9 mitochondrial intrinsic-apoptosis pathway (IIP-0049 / DEC-129; docs/TNFA-IFNG-INTRINSIC-APOPTOSIS-QUALIFICATION-NOTE.md; +0.00 pp live odds). While TNF-alpha is partially checked by intact TNFAIP3/A20 (GY-007), SERPINB9 inhibition of extrinsic apical caspase-8/-10 (Kummer et al. 2007 PMID:17479112; but not intrinsic mitochondrial apoptosis per Cunningham et al. 2007 PMID:17490628), and design-stratified upstream dampers (PD-L1 in Core A/B/X; CD200/VTCN1/CD64t in Design Y; CD64t/CD46/VTCN1 in Design D; Wave-5 Islet-SHIELD), Barthson et al. 2011 (PMID:21937453; dispersed human islets for caspase-3, DP5/PUMA/Bim and Bim-silencing rescue; rat INS-1E for caspase-9 cleavage and IL-1ra non-protection), Kim et al. 2012 (PMID:22916047; dispersed human islets), Moore et al. 2011 (PMID:20980260), and Santin et al. 2012 (PMID:23152055) establish STAT1-driven mitochondrial apoptosis without requiring IL-1beta, Demine et al. 2020 (PMID:31900242) tested only IL-1beta+IFN-gamma and IFN-alpha in hiPSC-beta cells, selective TYK2 targeting preserves IFN-gamma signaling (Dos Santos et al. 2023 PMID:37854597), downstream anti-apoptotic counters (XIAP in GY-026, BCL2L1 in GY-018/GY-019) are fenced, and etanercept carries a narrow human-islet window (5 ug/mL protective under normoxia/2% O2 vs >= 10 ug/mL toxic; Brandhorst et al. 2021 PMID:33679137) while breaking Design A's drug-free policy and risking CXCL10 blunting. Requires decomposed Stage-0 testing separating cleaved caspase-8 from Bim/cleaved caspase-9 across normoxia, ~15 mmHg worst-face hypoxia (Wang et al. 2025 PMID:40404627), and all five graft lineages (beta, alpha, delta, PLVAP+ iEC, pericyte; GY-016, GY-030).",
+        "cheapest_falsification_assay": "Two-stage Stage-0 screen (docs/TNFA-IFNG-INTRINSIC-APOPTOSIS-QUALIFICATION-NOTE.md): Stage 1 gatekeeper (1 plate, 1 batch, 24-48 h) on ALK5i-free Stage-7 SC-islets (ISLET1_A4_ARM1B +/- IL1RN or Multi-miR(IL1R1+FAS)) comparing vehicle, IL-1beta + IFN-gamma, and isolated TNF-alpha + IFN-gamma (zero IL-1beta, zero TRAIL) on INS+ viability and caspase-3/7; if IL-1 blockade protects only under IL-1beta + IFN-gamma while isolated TNF-alpha + IFN-gamma still kills INS+ cells, escalate to Stage 2 (n >= 3 blocks, 5 cytokine arms [vehicle, IFN-gamma, isolated TNF-alpha+IFN-gamma, IL-1beta+IFN-gamma +/- IL-1ra, triple mix] x 2 O2 levels [normoxia vs ~15 mmHg / 2% O2 hypoxia] x 5 lineages [beta, alpha, delta, PLVAP+ iEC, pericyte]) reading separated cleaved caspase-8 vs Bim (BCL2L11)/cleaved caspase-9, 0 h/24 h CXCL10 SERPINB9/PD-L1 kinetics, and post-washout dynamic GSIS.",
+        "pmids": [
+          "21937453",
+          "22916047",
+          "35122482",
+          "31900242",
+          "17479112",
+          "17490628",
+          "20980260",
+          "23152055",
+          "37854597",
+          "33679137",
+          "40404627"
         ]
       }
     ]

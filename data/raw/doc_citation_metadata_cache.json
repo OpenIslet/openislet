@@ -3816,6 +3816,60 @@
       "journal": "bioRxiv",
       "pubdate_year": "2026",
       "title": "Islet size, cellular composition, and spatial location are interconnected in the human pancreas."
+    },
+    "21937453": {
+      "first_author": "Barthson J",
+      "journal": "J Biol Chem",
+      "pubdate_year": "2011",
+      "title": "Cytokines tumor necrosis factor-α and interferon-γ induce pancreatic β-cell apoptosis through STAT1-mediated Bim protein activation."
+    },
+    "22916047": {
+      "first_author": "Kim S",
+      "journal": "Immune Netw",
+      "pubdate_year": "2012",
+      "title": "Apoptosis of human islet cells by cytokines."
+    },
+    "35122482": {
+      "first_author": "Dettmer R",
+      "journal": "Diabetologia",
+      "pubdate_year": "2022",
+      "title": "Proinflammatory cytokines induce rapid, NO-independent apoptosis, expression of chemotactic mediators and interleukin-32 secretion in human pluripotent stem cell-derived beta cells."
+    },
+    "17479112": {
+      "first_author": "Kummer JA",
+      "journal": "Cell Death Differ",
+      "pubdate_year": "2007",
+      "title": "Ectopic expression of the serine protease inhibitor PI9 modulates death receptor-mediated apoptosis."
+    },
+    "37854597": {
+      "first_author": "Dos Santos RS",
+      "journal": "Front Immunol",
+      "pubdate_year": "2023",
+      "title": "Deucravacitinib, a tyrosine kinase 2 pseudokinase inhibitor, protects human EndoC-βH1 β-cells against proinflammatory insults."
+    },
+    "33679137": {
+      "first_author": "Brandhorst D",
+      "journal": "J Inflamm Res",
+      "pubdate_year": "2021",
+      "title": "High Concentrations of Etanercept Reduce Human Islet Function and Integrity."
+    },
+    "17490628": {
+      "first_author": "Cunningham TD",
+      "journal": "Cell Immunol",
+      "pubdate_year": "2007",
+      "title": "Expression of high levels of human proteinase inhibitor 9 blocks both perforin/granzyme and Fas/Fas ligand-mediated cytotoxicity."
+    },
+    "20980260": {
+      "first_author": "Moore F",
+      "journal": "J Biol Chem",
+      "pubdate_year": "2011",
+      "title": "STAT1 is a master regulator of pancreatic {beta}-cell apoptosis and islet inflammation."
+    },
+    "23152055": {
+      "first_author": "Santin I",
+      "journal": "Cell Death Dis",
+      "pubdate_year": "2012",
+      "title": "USP18 is a key regulator of the interferon-driven gene network modulating pancreatic beta cell inflammation and apoptosis."
     }
   }
 }

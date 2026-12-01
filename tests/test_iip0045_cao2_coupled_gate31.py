@@ -227,8 +227,8 @@ def test_07_graveyard_gy031_gy013_and_decision_tree_sync() -> None:
     og = gy["off_grid_molecular_dead_end_guardrails"]
     guards = og["guardrails"]
     assert len(gy["graveyard_entries"]) == 10
-    assert len(guards) == 21
-    assert og["latest_update_decision_id"] == "DEC-125"
+    assert len(guards) == 22
+    assert og["latest_update_decision_id"] == "DEC-129"
 
     gy13 = [g for g in guards if g.get("graveyard_card_id") == "GY-013"]
     assert len(gy13) == 1

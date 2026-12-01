@@ -270,10 +270,10 @@ def test_04_graveyard_30_rules_decision_tree_and_companion_docs() -> None:
     og = gy["off_grid_molecular_dead_end_guardrails"]
     guards = og["guardrails"]
     assert len(gy["graveyard_entries"]) == 10
-    assert len(guards) == 21
-    assert og["latest_update_decision_id"] == "DEC-125"
+    assert len(guards) == 22
+    assert og["latest_update_decision_id"] == "DEC-129"
     card_ids = [g["graveyard_card_id"] for g in guards]
-    assert len(card_ids) == len(set(card_ids)) == 21
+    assert len(card_ids) == len(set(card_ids)) == 22
     by_card = {g["graveyard_card_id"]: g for g in guards}
 
     gy29 = by_card["GY-029"]

@@ -39,7 +39,7 @@
     },
     "protocol_doc": {
       "filename": "FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md",
-      "sha256": "b1a45cc6ad97fc60c5ebf61785db84f19ed684c19447c6daec86709ce6e16509",
+      "sha256": "049d6afc9d745febee0f41496e58efcedd656cc383482e09013233ddec114b2b",
       "bytes": 61892
     },
     "dec123_canonical_json": {
@@ -49,7 +49,7 @@
     },
     "iip0044_test_suite": {
       "filename": "test_iip0044_foundry_v1_3_biologics.py",
-      "sha256": "9730070a359a04f1f42504083165b449e5377a063ce51942b02ebe8c063f0125",
+      "sha256": "d2f68c1a47136d1aca26844992dce2808b8e3371885886dafdc95ae1caed3d22",
       "bytes": 248520
     },
     "iip0042_side_contract": {
@@ -59,7 +59,7 @@
     },
     "iip0042_protocol_doc": {
       "filename": "GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md",
-      "sha256": "74b88a442514f3fdbc84b81b8f944177c07bd524167a57154c1397cd7a5f315c",
+      "sha256": "d8da803474702c010be2cbde814be6582a2c5f9f9ff42dd9923d6d25166bb670",
       "bytes": 91179
     }
   },

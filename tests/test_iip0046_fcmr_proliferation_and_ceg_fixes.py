@@ -134,7 +134,7 @@ def test_04_decision_tree_proliferation_gate_fcmr_killswitch_and_id_hygiene() ->
     # Idea Graveyard stays at 31 total (GY-032 left unused for Wave 6)
     gy = json.loads((ROOT / "data/graveyard/idea_graveyard_v0.5.json").read_text(encoding="utf-8"))
     assert len(gy["graveyard_entries"]) == 10
-    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) == 21
+    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) == 22
 
 
 def test_05_playbook_blueprint_and_decisions_log_sync() -> None:

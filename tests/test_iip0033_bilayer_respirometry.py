@@ -203,8 +203,8 @@ def test_08_graveyard_gy028_structure_and_qualifiers() -> None:
     gy = json.loads((ROOT / "data" / "graveyard" / "idea_graveyard_v0.5.json").read_text(encoding="utf-8"))
     og_block = gy["off_grid_molecular_dead_end_guardrails"]
     og_list = og_block["guardrails"]
-    assert len(gy["graveyard_entries"]) == 10 and len(og_list) == 21
-    assert og_block["latest_update_decision_id"] == "DEC-125"
+    assert len(gy["graveyard_entries"]) == 10 and len(og_list) == 22
+    assert og_block["latest_update_decision_id"] == "DEC-129"
     gy28 = [g for g in og_list if g.get("graveyard_card_id") == "GY-028"]
     assert len(gy28) == 1
     card = gy28[0]
