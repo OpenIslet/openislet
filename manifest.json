@@ -263,67 +263,71 @@
       "bytes": 1157
     },
     "ISLET-1-BLUEPRINT.md": {
-      "sha256": "b1075d8573930a70993f4657769f6efaffd9341252236d79ca9addd9c3b1a709",
+      "sha256": "c1725c03f782a2ad91d5d36a79a2cc6fe9291a215f09a42d66fab25ae604628d",
       "bytes": 243082
     },
     "README.md": {
-      "sha256": "f95065740511da993f8ec0bf665654af225318c706ccb387f2cadc9237df16f4",
+      "sha256": "71e60cd03ba9d61f8a7a21313398fbc326fcc4692ceeabb56c80bfa634694e52",
       "bytes": 8222
     },
     "docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md": {
-      "sha256": "db16b4f22273c6a6f9a824b1c4026b92c25e57926e850ca86252163febf27305",
+      "sha256": "9e8b0caa7a4666083354e5cc9f9f49701adff4a893e9ac0bba32a91e5a4b760b",
       "bytes": 66682
     },
     "docs/ISLET-1-MASTER-SPEC-v0.1.md": {
-      "sha256": "41ee77236b2129407112390a5a3f34a96814b56f7dbfe42519acafe228dc6d71",
+      "sha256": "665a2ccaf53f6b85ec82fb64995a7073f22437095474d4a8e7bdc55758548ba7",
       "bytes": 108545
     },
     "docs/ISLET-1-SYNTHESIS-REPORT-v0.4.md": {
-      "sha256": "77ad0e36556df0b65bed20d93faca8a4e26272f842c3d5ce98c827d9d692579a",
+      "sha256": "a042995e0f4fda8f854657355e7742896abff445f4f0ab0492c0509057c81c28",
       "bytes": 16487
     },
     "docs/ISLET-1-CANDIDATE-BLUEPRINTS-AND-OPTIMIZER-v0.2.md": {
-      "sha256": "27aa61c0f10611a85d78f5c28cb12476b274f962e242b48c56e070786674b998",
+      "sha256": "528c4a31d216bccf00d73bdded2743ffde2fc3fdb5d73667b13976872a0e6343",
       "bytes": 47177
     },
     "docs/PROJECT-ISLET-1-RING1-DISCOVERY-ATLAS-AND-STRATEGY.md": {
-      "sha256": "4121806674d4962b44e070bae9c92afa1e1c62b3f1afb94cf73c40b98b883707",
+      "sha256": "abcf4ada498b199001f1b2b7cfede2c74a2a7f4acc8725dcffea5ae24007bd42",
       "bytes": 20411
     },
     "docs/PROJECT-DECISIONS-LOG.md": {
-      "sha256": "aa2dd040777553fdb870537ab4413eaa6890400d29eb2d6cb1190e14a542afce",
-      "bytes": 667524
+      "sha256": "2a1ee281f8ffc33cb6516b3f0eaba444862225201c57c7cc83ed8b5bb70e3f3e",
+      "bytes": 672260
     },
     "docs/OPENISLET-2026-2030-MASTER-TIMELINE.md": {
       "sha256": "9c42a296f5aab5cf8d75361505cf8cfc42ebd3e5ac1fc83816a9d5a4ca395305",
       "bytes": 32751
     },
     "docs/STAGE-0-EXECUTION-PLAYBOOK.md": {
-      "sha256": "c7d84f88104d426aa0c0db0bf8391974adb2c0848d98cc43f1dfdb42355cf3a5",
+      "sha256": "6312f94831c39f4675696a357b24f346cf4a12b5365f3bef3c7fb2903c00897f",
       "bytes": 240572
     },
     "docs/SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md": {
       "sha256": "bb13686ae2d494bfd999c19b6150914f49d72e58373a6669d706f2d35911a5bb",
       "bytes": 10792
     },
+    "docs/CD47-DENSITY-CEILING-AND-HYPOXIC-TSP1-QUALIFICATION-NOTE.md": {
+      "sha256": "f7373857b009d615b6e2c8598e8618366515eb9e535be2bffa59b33e69e1b074",
+      "bytes": 18969
+    },
     "docs/GATE-28-ABX-CD64T-IL1RN-AND-H1-PROTOCOL.md": {
-      "sha256": "4c71d86f23c0d3a88dbbd01dd6e94d4f160d2ac9c10a152dc2dcdab379b26fb2",
+      "sha256": "6d06980dbd639b6b2c3ded16de7c3ab7b68b462b892124ec3b4ee55daeff7b09",
       "bytes": 65888
     },
     "docs/GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md": {
-      "sha256": "85200c43ba1a7e62ab4155ecf06beee0cca4b6e360509ddb7154735c41a1ad73",
+      "sha256": "ac5a4caca57e5db6291408b88a7038383a61c087f056b74b1f3e608cf17aa314",
       "bytes": 91179
     },
     "docs/GATE-0V-WHOLEGRAFT-PROTOCOL.md": {
-      "sha256": "671210880a6f1b05ed8ff257cf040715101dab4e3ba4a148641742dcf06069a8",
+      "sha256": "9984655f2df54dbfc00d05cca12e8dc44738f8d9cc0dab5b9ebfdf121fba6b47",
       "bytes": 84441
     },
     "docs/FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md": {
-      "sha256": "7f7cd4d6f5db073c7cd13752c8767030004a50ff02a4fd7f6b1ff1c239469bab",
+      "sha256": "2bcbffdf2df1c24c97f3a213ff1a12cdeee0b750a9a00f4a973587459be83c45",
       "bytes": 61892
     },
     "docs/GATE-31-CAO2-BEAD-HALFLIFE-BARRIER-COUPLED-PROTOCOL.md": {
-      "sha256": "69936579d55c8adb65316d8fcb2f1038067128c2f3c3029f690de8af4861aa71",
+      "sha256": "404098f0f41e2b6585c2c53ecb73d9a6eb4216e0f933e58ccf1f5ab404841179",
       "bytes": 17144
     },
     "data/raw/corpus_manifest_all_sources.jsonl": {
@@ -339,8 +343,8 @@
       "bytes": 12054
     },
     "data/raw/doc_citation_metadata_cache.json": {
-      "sha256": "1c84655be0545ab03abbf86191d52f44a5ed9320af03874b459613abd0a39a88",
-      "bytes": 156227
+      "sha256": "5d806f4e199b52ef299d0288d73770311593727116b3fdfac78789dfc165feb2",
+      "bytes": 156505
     },
     "data/raw/layer2_genomic_and_jaspar_reference.json": {
       "sha256": "224409b79e6d37676b35f59e6061e6882b255a1afbd9d7ca8adfee2f33492756",
@@ -627,8 +631,8 @@
       "bytes": 935309
     },
     "scripts/render_documentation.py": {
-      "sha256": "7ffe97b87f11c9cc4daf3706785d0ce3f5f9c8eef01d88561f190ad0bade6d2c",
-      "bytes": 62864
+      "sha256": "f79c26656f953a38ff32b382da0c6ec85c7133970174e5f48b10143a544e01ba",
+      "bytes": 62927
     },
     "data/protocols/islet1_product_definitions_v0.8.0.json": {
       "sha256": "f9344058826ca761a5ebec57db970611e2a684c332850ee37f79e94117779deb",
@@ -659,7 +663,7 @@
       "bytes": 13108
     },
     "data/extracted/documentation_facts_v0.8.0.json": {
-      "sha256": "c0c60940bade3d116e41c42e6d0b6b84c4f0297f31a0fc6154d5ba1f93af6c79",
+      "sha256": "617defa6788b6973307a8947bad6113bd56adda5ba0cab1d0c81181854d852ca",
       "bytes": 1612403
     },
     "data/extracted/iip0033_bilayer_and_respirometry_verification_v0.8.0.json": {
@@ -695,7 +699,7 @@
       "bytes": 106414
     },
     "data/extracted/iip0044_foundry_v1_3_biologics_verification_v0.8.0.json": {
-      "sha256": "fa41fb5e57e9c91728033e47b1e304194dd650a4240c4f2b96c08b47ee9bfa64",
+      "sha256": "c01a3d7817dbff009dc79e0b6eb4f6b14f710faa16b0a18c7f2001d57f5f6737",
       "bytes": 40436
     },
     "data/extracted/iip0045_cao2_coupled_gate31_verification_v0.8.0.json": {
@@ -775,8 +779,8 @@
       "bytes": 299388
     },
     "scripts/generate_release_manifest.py": {
-      "sha256": "f47e31bb438d93858a659b59e558a568e796c4be887b1d5ab4dff4dbb56d65f6",
-      "bytes": 144343
+      "sha256": "d43084b1fd8d77d4f8f8b466e5fc8d18de04125f6ffe4da07a288aa51324887a",
+      "bytes": 144476
     },
     "scripts/harvest_corpus.py": {
       "sha256": "c61503b386f1f4860b56cc805ae139bf1a7b4f4ff7239a4b9dfa3a8740b14c1e",
@@ -901,6 +905,10 @@
     "tests/test_iip0046_fcmr_proliferation_and_ceg_fixes.py": {
       "sha256": "088734c1a9f40801574c96d20494f79f8fce6ca2c69630399e82426f9038bd57",
       "bytes": 7888
+    },
+    "tests/test_iip0047_cd47_qualification_note.py": {
+      "sha256": "2f24ad428a3f45f2d4ab0693a287edbc036d97ed26b0b1cf2340a9b1b58e1f84",
+      "bytes": 4199
     },
     "data/extracted/10202046.json": {
       "sha256": "9a017146495eff8f937b68c887f31480467ac33932f338e98c743032b493abbd",
@@ -8189,6 +8197,7 @@
     "data/structures/pymol/layer3_hlae_cd94_nkg2a_3cdg.png",
     "data/structures/pymol/openislet_layer3_all_complexes_v0.7.0.pse",
     "data/structures/serpinb9_foldseek_results.md",
+    "docs/CD47-DENSITY-CEILING-AND-HYPOXIC-TSP1-QUALIFICATION-NOTE.md",
     "docs/FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md",
     "docs/GATE-0V-WHOLEGRAFT-PROTOCOL.md",
     "docs/GATE-28-ABX-CD64T-IL1RN-AND-H1-PROTOCOL.md",
@@ -8244,6 +8253,7 @@
     "tests/test_iip0044_foundry_v1_3_biologics.py",
     "tests/test_iip0045_cao2_coupled_gate31.py",
     "tests/test_iip0046_fcmr_proliferation_and_ceg_fixes.py",
+    "tests/test_iip0047_cd47_qualification_note.py",
     "tests/test_layer2_and_layer3_planes.py",
     "tests/test_layer4_and_layer5_planes.py",
     "tests/test_master_molecular_validation.py",

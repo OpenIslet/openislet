@@ -561,6 +561,7 @@ def _generate_release_manifest() -> None:
         "docs/OPENISLET-2026-2030-MASTER-TIMELINE.md",
         "docs/STAGE-0-EXECUTION-PLAYBOOK.md",
         "docs/SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md",
+        "docs/CD47-DENSITY-CEILING-AND-HYPOXIC-TSP1-QUALIFICATION-NOTE.md",
         "docs/GATE-28-ABX-CD64T-IL1RN-AND-H1-PROTOCOL.md",
         "docs/GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md",
         "docs/GATE-0V-WHOLEGRAFT-PROTOCOL.md",
@@ -709,6 +710,7 @@ def _generate_release_manifest() -> None:
         "tests/test_iip0044_foundry_v1_3_biologics.py",
         "tests/test_iip0045_cao2_coupled_gate31.py",
         "tests/test_iip0046_fcmr_proliferation_and_ceg_fixes.py",
+        "tests/test_iip0047_cd47_qualification_note.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:
