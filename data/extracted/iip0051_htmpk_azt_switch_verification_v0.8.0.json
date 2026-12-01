@@ -1,0 +1,86 @@
+{
+  "schema_version": "iip0051_htmpk_azt_switch_verification_v0.8.0",
+  "contribution_id": "IIP-0051",
+  "decision_id": "DEC-131",
+  "gate_id": "GATE-33",
+  "gate_alias": "Gate 33-HTMPK-AZT-PK",
+  "generated_date": "2026-12-01",
+  "live_headline_delta_pp_today": 0.0,
+  "zero_lims_touch_and_frozen_pins": {
+    "all_pins_matched": true,
+    "playbook_sec4120_sha256_matched": true,
+    "pins": {
+      "scripts/wetlab_contract.py": {
+        "expected_sha256": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+        "actual_sha256": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+        "matched": true
+      },
+      "scripts/ingest_wetlab_results.py": {
+        "expected_sha256": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
+        "actual_sha256": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
+        "matched": true
+      },
+      "data/protocols/wetlab_endpoint_contract_v0.8.0.json": {
+        "expected_sha256": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f",
+        "actual_sha256": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f",
+        "matched": true
+      },
+      "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json": {
+        "expected_sha256": "be8c7ca449623252bc36b9851c2ed65ecd9f59db06157d459059f6cc39e01525",
+        "actual_sha256": "be8c7ca449623252bc36b9851c2ed65ecd9f59db06157d459059f6cc39e01525",
+        "matched": true
+      },
+      "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": {
+        "expected_sha256": "591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575",
+        "actual_sha256": "591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575",
+        "matched": true
+      }
+    }
+  },
+  "clinical_azt_pk_and_clonogenic_anchors": {
+    "azt_mw_g_mol": 267.24,
+    "human_300mg_cmax_alone_uM": 5.6129,
+    "human_300mg_cmax_with_abacavir_uM": 4.4903,
+    "static_100uM_vs_cmax_fold_range": [
+      17.82,
+      22.27
+    ],
+    "static_200uM_vs_cmax_fold_range": [
+      35.63,
+      44.54
+    ],
+    "rat_mitochondrial_tk2_ic50_uM": 7.0,
+    "marin_2012_70pct_flow_death_nominal_log10": 0.5229,
+    "exact_zero_survivor_clonogenic_trials_for_u95_le_1e_4": 29956,
+    "min_required_clonogenic_cells_plated_per_arm": 1000000
+  },
+  "gate33_decision_table_self_tests": {
+    "total_cases": 10,
+    "all_passed": true,
+    "universal_never_postmitotic_substitute_invariant": true,
+    "universal_primary_icasp9_unaffected_invariant": true,
+    "cases": {
+      "01_design_y_cdk1p_clinical_pk_clonogenic_pass": true,
+      "02_design_d_cdk1_300_separate_promoter_pass": true,
+      "03_postmitotic_substitute_claim_hard_blocks_gy002": true,
+      "04_supraphysiologic_100uM_azt_only_emits_hold": true,
+      "05_flow_cytometry_only_rejected_insufficient_dynamic_range": true,
+      "06_underpowered_50k_clonogenic_arm_rejected": true,
+      "07_sub_4log_kill_holds_chr13_preserving_primary_aavs1_icasp9": true,
+      "08_mature_beta_bystander_or_mito_toxicity_emits_hold": true,
+      "09_conflated_generic_promoter_id_rejected": true,
+      "10_strict_json_and_universal_scope_and_primary_switch_invariants": true
+    }
+  },
+  "cross_document_and_graveyard_audit": {
+    "playbook_has_tyms_postmitotic_caveat": true,
+    "gate0v_is_ap1903_panlineage_only_confirmed": true,
+    "gy002_severity_preserved": true,
+    "gy002_grid_entry_count": 10,
+    "offgrid_guardrail_count": 22,
+    "gy002_iip0051_addendum_synced": true,
+    "blueprint_design_y_d_and_htmpk_synced": true,
+    "decision_tree_gate33_block_synced": true
+  },
+  "all_checks_passed": true
+}

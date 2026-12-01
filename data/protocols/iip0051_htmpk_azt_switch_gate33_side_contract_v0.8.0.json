@@ -1,0 +1,109 @@
+{
+  "schema_version": "iip0051_htmpk_azt_switch_gate33_side_contract_v0.8.0",
+  "proposal_id": "IIP-0051",
+  "contribution_id": "IIP-0051",
+  "decision_id": "DEC-131",
+  "gate_id": "GATE-33",
+  "gate_alias": "Gate 33-HTMPK-AZT-PK",
+  "graveyard_existing_card_amended": "GY-002",
+  "graveyard_existing_rule_id": "GRAVEYARD_002_LINEAGE_RESTRICTED_G6PC2_OR_INS_ICASP9_SUICIDE_SWITCH",
+  "graveyard_new_ids_allocated": 0,
+  "github_issue_url": "https://github.com/openislet/openislet/issues/51",
+  "contributor_handle": "hsmosshs",
+  "contributor_name": "Hayley",
+  "generated_date": "2026-12-01",
+  "live_odds_credit_pp": 0.0,
+  "live_headline_delta_pp_today": 0.0,
+  "unvalidated_computational_hypotheses_only": true,
+  "zero_lims_touch_and_frozen_pin_compliance": {
+    "implementation_architecture": "ZERO_LIMS_TOUCH_ADDITIVE_GATE33_SIDE_CONTRACT",
+    "frozen_lims_files_modified": [],
+    "frozen_playbook_sec4119_sec4120_modified": false,
+    "frozen_sha256_pins": {
+      "scripts/wetlab_contract.py": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+      "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
+      "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f",
+      "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json": "be8c7ca449623252bc36b9851c2ed65ecd9f59db06157d459059f6cc39e01525",
+      "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": "591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575"
+    },
+    "playbook_sec4120_sha256": "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8",
+    "companion_protocol_doc": "docs/GATE-33-HTMPK-AZT-CLINICAL-PK-AND-CLONOGENIC-PROTOCOL.md",
+    "standalone_verifier": "scripts/verify_iip0051_htmpk_azt_switch_gate.py",
+    "verification_artifact": "data/extracted/iip0051_htmpk_azt_switch_verification_v0.8.0.json",
+    "decision_tree_append_only_key": "htmpk_f105y_azt_clinical_pk_and_clonogenic_gate33_iip_0051"
+  },
+  "applicable_designs_and_namespace_disambiguation": {
+    "applicable_staged_designs": [
+      "Design Y-FullStack v2 (IIP-0034 / DEC-113; Playbook §4.1.19 Y-09 & R3P-05; chr13 CLYBL::CDK1p::hTMPK-F105Y; execution_supported = false)",
+      "Autologous D1b-Auto-C v2 / Design D (IIP-0035 / DEC-114; Playbook §4.1.20 D1-04; chr13 CLYBL tandem 404-bp insulated CDK1_300::hTMPK-F105Y; execution_supported = false)"
+    ],
+    "excluded_core_designs": [
+      "Design A (AAVS1 iCasp9/AP1903 only; no chr13 AZT switch)",
+      "Design B (AAVS1 iCasp9/AP1903 only; no chr13 AZT switch)",
+      "Design X (AAVS1 iCasp9/AP1903 only; no chr13 AZT switch)"
+    ],
+    "design_y_namespace_disambiguation": "IIP-0023 (DEC-102) introduced the unscored Stage-0 Design Y landing-pad wildcard (11,066-bp B2M eePASSIGE minicircle, gates Y-01..Y-04, AAVS1/B2M iCasp9 only). IIP-0034 (DEC-113) separately introduced staged Design Y-FullStack v2 (Playbook §4.1.19, gates Y-01..Y-09 + R3P-01..R3P-06, adding chr13 CLYBL::CDK1p::hTMPK-F105Y at Y-09). Gate 33 and ISLET-1-BLUEPRINT.md disambiguate both namespaces explicitly so Y-01..Y-04 coupon gates are never conflated with Y-FullStack v2's Y-09 AZT switch.",
+    "separate_promoter_qualification_rule": "Y-09 (CDK1p::hTMPK-F105Y) and D1-04 (404-bp insulated CDK1_300::hTMPK-F105Y) use distinct promoter architectures with potentially distinct leak and epigenetic silencing behavior; passing one construct does NOT transfer clearance to the other.",
+    "postmitotic_scope_boundary": "Dividing-escape containment only — NEVER a post-mitotic whole-graft erasability substitute for pan-lineage AAVS1 iCasp9/AP1903 (matching TYMS §2.3 item 8a and enforced by GY-002). Both CDK1p/CDK1_300 cell-cycle restriction and post-mitotic absence of cytosolic TK1 / mitochondrial AZT-MP trapping (McKee et al. 2004 PMID:15371631) prevent mature non-dividing beta/vascular erasure. Gate 0V-Kill (docs/GATE-0V-WHOLEGRAFT-PROTOCOL.md) governs pan-lineage AP1903/iCasp9 whole-graft erasure across all 5 lineages, whereas R3P-05 adds AZT strictly for dividing-escape containment on Designs Y-FullStack v2 and D.",
+    "primary_switch_firewall": "Failing Gate 33 on the chr13 hTMPK-F105Y backup switch emits HOLD_HTMPK_SWITCH_UNQUALIFIED (indicating no qualified second switch) while explicitly leaving primary AAVS1 iCasp9/AP1903 qualification unaffected (primary_aavs1_icasp9_gate_unaffected = true)."
+  },
+  "clinical_azt_pk_and_counter_evidence_anchors": {
+    "azt_molecular_weight_g_mol": 267.24,
+    "human_300mg_oral_cmax_alone_ug_ml": 1.5,
+    "human_300mg_oral_cmax_alone_uM": 5.6129,
+    "human_300mg_oral_cmax_with_abacavir_ug_ml": 1.2,
+    "human_300mg_oral_cmax_with_abacavir_uM": 4.4903,
+    "static_100uM_fold_over_human_cmax_range": [17.82, 22.27],
+    "static_200uM_fold_over_human_cmax_range": [35.63, 44.54],
+    "rat_mitochondrial_tk2_ic50_uM": 7.0,
+    "pk_refinement_rationale": "Because hTMPK-F105Y acts on intracellular AZT-MP -> AZT-DP -> AZT-TP (where endogenous TMPK is rate-limiting and intracellular AZT-MP/TP persists across multi-day emergency rescue courses, unlike chronic lifelong HIV myelosuppression framing in Hurwitz et al. 2008 PMID:18838591), Gate 33 binds certification to a clinically anchored multi-day AZT exposure regimen (<= 10.0 uM peak clinical rescue arm across >= 5 days, with mandatory intracellular AZT-MP/AZT-TP LC-MS verification) rather than either uncalibrated static 50-200 uM AZT alone or a false-failing 1-2 h single-pulse ceiling.",
+    "marin_2012_counter_anchor": "Marin et al. 2012 (PMID:23186165 / PMC4015080) evaluated mTMPK carrying the exact F105Y mutation head-to-head against iCasp9, HSV-TK, and CD20 in constitutively retrovirally transduced human EBV-CTLs, observing lower and slower killing (<= 70% flow-cytometric cell-death induction across all time points). Logged accurately as a mandatory counter-anchor alongside Sato et al. 2007 (PMID:17375075), Felizardo et al. 2013 (PMID:23633667; 50-200 uM in vitro, 25 mg/kg b.i.d. x 7 d in vivo), Sato et al. 2013 (PMID:24194950; bystander killing), and Uenaka et al. 2026 (PMID:41690310; transgene silencing), without extrapolating a 70% flow-cytometry readout into an incommensurable ~3.5-log10 gap against a 4-log10 clonogenic assay."
+  },
+  "dck_bvdu_non_executable_reference_disposition": {
+    "candidate_reference": "dCK.R104M.D133A.S74E / brivudine (BVdU) (Neschadim et al. 2012 PMID:22273576 / PMC3345984)",
+    "status": "LITERATURE_LOGGED_NON_EXECUTABLE_ZERO_ACTIVE_WEIGHT_NO_FASTA",
+    "active_weight_pct": 0.0,
+    "fasta_staged": false,
+    "three_unmet_preregistration_blockers": [
+      "Brivudine (BVdU) irreversibly inactivates dihydropyrimidine dehydrogenase (DPD), creating a potentially fatal interaction with 5-fluorouracil / capecitabine chemotherapy with a multi-week washout, and is unlicensed in the United States and Australia.",
+      "Three coding substitutions (R104M, D133A, S74E) require a full human-Swiss-Prot-subtracted 8-to-11-mer and 15-mer neoepitope census (GY-011 precedent) before any construct registration.",
+      "Cell-cycle-independent killing contradicts CDK1p dividing-only containment intent, whereas constitutive expression risks perturbing endogenous deoxynucleoside/dNTP salvage in beta cells (GY-026) and requires full pan-lineage GY-002 / OQ-012 qualification."
+    ]
+  },
+  "executable_gate33_thresholds": {
+    "allowed_promoter_construct_ids": [
+      "DESIGN_Y_CLYBL_CDK1P_HTMPK_F105Y",
+      "DESIGN_D_CLYBL_404BP_CDK1_300_HTMPK_F105Y"
+    ],
+    "max_certifying_clinical_azt_peak_uM": 10.0,
+    "min_clinical_azt_exposure_days": 5.0,
+    "min_clonogenic_cells_plated_per_arm": 1000000,
+    "min_clonogenic_l95_log10_kill": 4.0,
+    "require_zero_post_washout_colony_rebound": true,
+    "require_intracellular_azt_mp_tp_lcms_verified": true,
+    "require_matched_10nM_ap1903_icasp9_comparator": true,
+    "min_bystander_mature_beta_viability_l95_pct": 85.0,
+    "min_bystander_mature_beta_gsis_retention_l95_pct": 85.0,
+    "require_mitochondrial_dttp_safety_check_passed": true,
+    "exit_codes": {
+      "PASS_GATE33_HTMPK_DIVIDING_SWITCH_QUALIFIED": 0,
+      "HOLD_HTMPK_SWITCH_UNQUALIFIED": 2,
+      "HOLD_SUPRAPHYSIOLOGIC_AZT_ONLY_NOT_CLINICAL_PK": 2,
+      "HOLD_INSUFFICIENT_CLONOGENIC_DYNAMIC_RANGE": 2,
+      "HOLD_BYSTANDER_OR_MITOCHONDRIAL_BETA_TOXICITY": 2,
+      "HOLD_INVALID_OR_MISSING_INPUT": 2,
+      "FAIL_GY002_POSTMITOTIC_SCOPE_VIOLATION": 3
+    }
+  },
+  "verified_pmids": [
+    "17375075",
+    "23186165",
+    "22273576",
+    "10390227",
+    "18838591",
+    "15371631",
+    "23633667",
+    "24194950",
+    "41690310"
+  ]
+}

@@ -47,15 +47,24 @@
         "condition": "iCasp9 driven by mature beta-cell restricted promoter (G6PC2 or INS) rather than pan-lineage safe-harbor promoter"
       },
       "proposed_idea": "Place the inducible Caspase-9 (iCasp9) prodrug suicide switch under the endogenous G6PC2 or INS promoter so that a single edit simultaneously deletes an autoantigen and installs a safety switch.",
-      "why_it_fails": "G6PC2 and INS promoters are active only in mature differentiated beta-cells. Any residual undifferentiated iPSC, proliferating neural/mesodermal teratoma cell, off-target SLC18A1+ enterochromaffin cell, or cytokine-dedifferentiated beta-cell shuts off G6PC2/INS transcription and becomes 100% resistant to AP1903/rimiducid ablation. Furthermore, monoallelic safe-harbor iCasp9 insertion suffers epigenetic silencing or LOH at 10^-6 to 10^-5 frequency.",
+      "why_it_fails": "G6PC2 and INS promoters are active only in mature differentiated beta-cells. Any residual undifferentiated iPSC, proliferating neural/mesodermal teratoma cell, off-target SLC18A1+ enterochromaffin cell, or cytokine-dedifferentiated beta-cell shuts off G6PC2/INS transcription and becomes 100% resistant to AP1903/rimiducid ablation. Furthermore, monoallelic safe-harbor iCasp9 insertion suffers epigenetic silencing or LOH at 10^-6 to 10^-5 frequency. Dividing-cell backup switch scope parity & clinical AZT PK addendum (IIP-0051; DEC-131; GATE-33 / Gate 33-HTMPK-AZT-PK): the symmetric restriction applies to cell-cycle-restricted dividing-cell switches on chr13 in staged Design Y-FullStack v2 (Y-09, CLYBL::CDK1p::hTMPK-F105Y) and staged Design D (D1-04, 404-bp insulated CDK1_300::hTMPK-F105Y): both CDK1p/CDK1_300 silencing in quiescent cells and post-mitotic absence of cytosolic TK1 / mitochondrial AZT-MP trapping (McKee et al. 2004 PMID:15371631, rat mitochondrial TK2 IC50 = 7.0 uM) mean hTMPK-F105Y is dividing-escape containment only and is 'never a post-mitotic whole-graft erasability substitute' for pan-lineage AAVS1 iCasp9/AP1903 (matching TYMS Playbook sec 2.3 item 8a; Gate 0V-Kill remains AP1903 pan-lineage whereas R3P-05 adds AZT strictly for dividing escapes). Moreover, Marin et al. 2012 (PMID:23186165) reported lower/slower killing (<= 70% flow-cytometric death) for mTMPK(F105Y) vs iCasp9 in human EBV-CTLs, and bench studies used 50-200 uM static AZT (Felizardo et al. 2013 PMID:23633667; cf. Sato et al. 2007 PMID:17375075, Sato et al. 2013 PMID:24194950, Uenaka et al. 2026 PMID:41690310), ~9x-44x above human 300 mg oral Cmax (1.2-1.5 ug/mL = 4.49-5.61 uM, Wang et al. 1999 PMID:10390227; chronic AZT-MP myelosuppression in Hurwitz et al. 2008 PMID:18838591). Non-TK1-dependent dCK.R104M.D133A.S74E/BVdU (Neschadim et al. 2012 PMID:22273576) stays strictly a 0%-weight non-executable literature reference (irreversible brivudine DPD inactivation / 5-FU fatal contraindication, unscreened 3-mutation neoepitopes, CDK1p/dNTP conflict).",
       "supporting_pmids": [
         "27626039",
-        "35795779"
+        "35795779",
+        "17375075",
+        "23186165",
+        "22273576",
+        "10390227",
+        "18838591",
+        "15371631",
+        "23633667",
+        "24194950",
+        "41690310"
       ],
-      "cheapest_falsification_assay": "Clonogenic escape assay spiking 10% undifferentiated iPSCs + Stage 7 SC-islets under 10 nM AP1903 dimerizer for 72h (target upper confidence bound <10^-8 surviving proliferating cells).",
+      "cheapest_falsification_assay": "Primary AAVS1 iCasp9: clonogenic escape assay spiking 10% undifferentiated iPSCs + Stage 7 SC-islets under 10 nM AP1903 dimerizer for 72h (target upper confidence bound <10^-8 surviving proliferating cells). Staged chr13 hTMPK-F105Y backup (Gate 33, IIP-0051, separately for Y-09 CDK1p and D1-04 404-bp CDK1_300): multi-day clinically anchored AZT ladder (<= 10 uM peak across >= 5 days + intracellular AZT-MP/AZT-TP LC-MS; 50-100 uM non-certifying positive control only) on >= 10^6 plated clonogenic dividing cells/arm with matched 10 nM AP1903 iCasp9 comparator and 1:100 mature Stage-7 beta-cell viability/GSIS (>= 85% L95) and mitochondrial safety check.",
       "evaluator_logit_delta": null,
       "evaluator_target_gate": "Gate5_hard_BLOCK",
-      "replacement_solution": "Use biallelic housekeeping/safe-harbor knock-in (biallelic AAVS1-CAG-iCasp9 or GAPDH-P2A-iCasp9; Wunderlich et al. 2022 PMID:35795779; Gerace et al. 2023 PMID:36599351) and verify <10^-8 escape frequency across undifferentiated and endocrine lineages."
+      "replacement_solution": "Use biallelic housekeeping/safe-harbor knock-in (biallelic AAVS1-CAG-iCasp9 or GAPDH-P2A-iCasp9; Wunderlich et al. 2022 PMID:35795779; Gerace et al. 2023 PMID:36599351) and verify <10^-8 escape frequency across undifferentiated and endocrine lineages. Keep chr13 CDK1p/CDK1_300::hTMPK-F105Y strictly as a secondary dividing-escape containment backup gated by Gate 33 (emitting HOLD_HTMPK_SWITCH_UNQUALIFIED without affecting primary AAVS1 iCasp9 if clinical-PK clonogenic 4-log10 fails)."
     },
     {
       "graveyard_id": "GRAVEYARD_003_G6PC2_NULL_FASTING_HYPOGLYCEMIA_RISK",

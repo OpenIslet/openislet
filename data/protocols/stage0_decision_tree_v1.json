@@ -4208,5 +4208,37 @@
       "26168013",
       "24550292"
     ]
+  },
+  "htmpk_f105y_azt_clinical_pk_and_clonogenic_gate33_iip_0051": {
+    "contribution_id": "IIP-0051",
+    "decision_id": "DEC-131",
+    "gate_id": "GATE-33",
+    "gate_alias": "Gate 33-HTMPK-AZT-PK",
+    "graveyard_card_amended": "GY-002",
+    "live_headline_delta_pp": 0.0,
+    "zero_lims_touch": true,
+    "side_contract_path": "data/protocols/iip0051_htmpk_azt_switch_gate33_side_contract_v0.8.0.json",
+    "protocol_doc_path": "docs/GATE-33-HTMPK-AZT-CLINICAL-PK-AND-CLONOGENIC-PROTOCOL.md",
+    "verifier_script_path": "scripts/verify_iip0051_htmpk_azt_switch_gate.py",
+    "verification_receipt_path": "data/extracted/iip0051_htmpk_azt_switch_verification_v0.8.0.json",
+    "applicable_staged_gates": [
+      "Y-09 (Design Y-FullStack v2 CDK1p::hTMPK-F105Y)",
+      "D1-04 (Design D 404-bp CDK1_300::hTMPK-F105Y)",
+      "R3P-05 (AP1903 + AZT dividing-escape addendum distinct from Gate 0V-Kill pan-lineage AP1903)"
+    ],
+    "postmitotic_whole_graft_substitute_authorized": false,
+    "primary_aavs1_icasp9_gate_unaffected_on_chr13_hold": true,
+    "dck_bvdu_disposition": "LITERATURE_LOGGED_NON_EXECUTABLE_ZERO_ACTIVE_WEIGHT_NO_FASTA",
+    "pmids": [
+      "17375075",
+      "23186165",
+      "22273576",
+      "10390227",
+      "18838591",
+      "15371631",
+      "23633667",
+      "24194950",
+      "41690310"
+    ]
   }
 }

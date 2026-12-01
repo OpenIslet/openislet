@@ -3912,6 +3912,48 @@
       "journal": "Proc Natl Acad Sci U S A",
       "pubdate_year": "2014",
       "title": "Monoclonal antibody blocking the recognition of an insulin peptide-MHC complex modulates type 1 diabetes."
+    },
+    "23186165": {
+      "first_author": "Marin V",
+      "journal": "Hum Gene Ther Methods",
+      "pubdate_year": "2012",
+      "title": "Comparison of different suicide-gene strategies for the safety improvement of genetically manipulated T cells."
+    },
+    "22273576": {
+      "first_author": "Neschadim A",
+      "journal": "Mol Ther",
+      "pubdate_year": "2012",
+      "title": "Cell fate control gene therapy based on engineered variants of human deoxycytidine kinase."
+    },
+    "10390227": {
+      "first_author": "Wang LH",
+      "journal": "Antimicrob Agents Chemother",
+      "pubdate_year": "1999",
+      "title": "Single-dose pharmacokinetics and safety of abacavir (1592U89), zidovudine, and lamivudine administered alone and in combination in adults with human immunodeficiency virus infection."
+    },
+    "18838591": {
+      "first_author": "Hurwitz SJ",
+      "journal": "Antimicrob Agents Chemother",
+      "pubdate_year": "2008",
+      "title": "Development of an optimized dose for coformulation of zidovudine with drugs that select for the K65R mutation using a population pharmacokinetic and enzyme kinetic simulation model."
+    },
+    "15371631": {
+      "first_author": "McKee EE",
+      "journal": "Cardiovasc Toxicol",
+      "pubdate_year": "2004",
+      "title": "Phosphorylation of thymidine and AZT in heart mitochondria: elucidation of a novel mechanism of AZT cardiotoxicity."
+    },
+    "23633667": {
+      "first_author": "Felizardo TC",
+      "journal": "Autophagy",
+      "pubdate_year": "2013",
+      "title": "Harnessing autophagy for cell fate control gene therapy."
+    },
+    "24194950": {
+      "first_author": "Sato T",
+      "journal": "PLoS One",
+      "pubdate_year": "2013",
+      "title": "The engineered thymidylate kinase (TMPK)/AZT enzyme-prodrug axis offers efficient bystander cell killing for suicide gene therapy of cancer."
     }
   }
 }
