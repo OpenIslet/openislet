@@ -711,6 +711,7 @@ def _generate_release_manifest() -> None:
         "tests/test_iip0045_cao2_coupled_gate31.py",
         "tests/test_iip0046_fcmr_proliferation_and_ceg_fixes.py",
         "tests/test_iip0047_cd47_qualification_note.py",
+        "tests/test_iip0048_gy009_promoter_scope.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:

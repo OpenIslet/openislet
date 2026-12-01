@@ -1392,7 +1392,7 @@ def evaluate_graveyard_rules_for_stack(
             "evaluator_logit_delta": float(gy009.get("evaluator_logit_delta", -0.20)),
             "evaluator_target_gate": str(gy009.get("evaluator_target_gate", "Gate3_Innate_NK_Macrophage_and_IBMIR_Shield")),
             "evaluator_disposition_rule": str(gy009.get("evaluator_disposition_rule", "Applies -0.20 logit discount in Gate 3 + requires Decision Experiment #1 QuantiBRITE gate")),
-            "reason": "Requires QuantiBRITE Hour-0 verification that resting endogenous B2M promoter achieves inhibitory HLA-E and CD47 surface density on Stage 7 beta-cells and iECs (Han 2019 PMID:31040209; Hu 2023 PMID:37156915; Lin 2023 PMID:37264229).",
+            "reason": "Requires resting (pre-IFN) Hour-0 QuantiBRITE verification of inhibitory HLA-E (>=15,000) and CD47 (>=200,000) surface density on Stage 7 beta-cells and iECs across the materialized B2M-locus internal promoters (Arm 1B / Embodiment A* / S10 panel: Syn_5xISRE_minP_148bp_sense -> HLA-E [11,772 Layer-2 resting prior, legacy 10,890 < 15,000 gate] and EEF1A1_core_promoter_230bp_antisense -> CD47-IgV-GPI; Arm 1A: EEF1A1_core_promoter_230bp -> HLA-E-GSG-P2A-CD47; endogenous B2M promoter applies only to unmaterialized comparators X2=-1 and 3,459-bp promoter-trapped Arm 1C, with uncredited upstream B2M read-through classified by 0 h/24 h 5'-RACE per OQ-019; Han 2019 PMID:31040209; Hu 2024 [epub May 2023] PMID:37156915; Lin 2023 PMID:37264229).",
         })
     if _matches_gy("GRAVEYARD_010_MHC_NULL_INDIRECT_APC_BYSTANDER_BLINDSPOT", {"ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO", "ALLO_B2M_CIITA_KO_CD47_LENTI"}):
         gy010 = gy_map.get("GRAVEYARD_010_MHC_NULL_INDIRECT_APC_BYSTANDER_BLINDSPOT") or {}
@@ -3815,7 +3815,7 @@ CANDIDATE_ARCHITECTURES = [
         "genomic_locus_edit_count_K": 4,
         "base_edit_count_B": 0,
         "graveyard_warn_reconciliation_note": (
-            "Triggers GRAVEYARD_009 (WARN: resting B2M-promoter Hour-0 surface density deficit) and GRAVEYARD_010 "
+            "Triggers GRAVEYARD_009 (WARN: resting Hour-0 B2M-locus surface density deficit across materialized internal promoters [Arm 1B/A* Syn_5xISRE_minP HLA-E resting prior < 15,000 + EEF1A1-core CD47 silencing risk; Arm 1A EEF1A1-core 2A] and unmaterialized endogenous-B2M comparators; IIP-0048) and GRAVEYARD_010 "
             "(WARN: MHC-null indirect APC bystander blindspot). In the evaluator, WARN rules apply pre-registered "
             "quantitative logit discounts (-0.20 in Gate 3 for GRAVEYARD_009; -0.25 in Gate 2B for GRAVEYARD_010) "
             "and attach mandatory Stage-0/Stage-1 Go/No-Go decision gates (Decision Experiment #1 QuantiBRITE flow + "

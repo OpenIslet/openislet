@@ -1,7 +1,7 @@
 {
   "schema_version": "0.8.0",
   "epistemic_status": "GENERATED_COMPUTATIONAL_FACTS_PHYSICAL_QUALIFICATION_PENDING",
-  "manifest_pin_count": 1656,
+  "manifest_pin_count": 1657,
   "discovery_manifest": {
     "jsonl_rows": 7731,
     "unique_pubmed_pmids": 7731,
@@ -11,7 +11,7 @@
   "source_sha256": {
     "data/raw/corpus_manifest_all_sources.jsonl": "be33628923076c9c13228667e98ea97e2e7c83ded56d2e13f2dc8a65dddb7753",
     "data/extracted/cross_study_discovery_graph.json": "f7b5cfe42cc573a74288590f4381dc6c33a46aa26d057852aaa45c2d21e264a8",
-    "data/extracted/islet1_candidate_stack_rankings.json": "6658689f050fceb74b17ce1c19a52a32e5208ef7c5546203aafc383188ec8b56",
+    "data/extracted/islet1_candidate_stack_rankings.json": "9487eb5e8e2b1fdbf13ddcf921923899f430f0efa9a80b31a32c82ce54439073",
     "data/protocols/hip_core_fractional_factorial_v0.6.2.json": "eba6944963a76215e11588dab6990471b6b1321d84b77e2dca9efb5fa72a138a",
     "data/extracted/layer2_regulatory_and_perturbation_atlas.json": "4afe3626179410cd7707bc81409090cbd7047ce1eae7c825aeb43d93922d34ee",
     "data/extracted/layer3_structural_verification_atlas.json": "5647f213e48c592bc565321e7612d30288fe12ebe5194a7f2c6147511a8e41e1",
@@ -1040,7 +1040,7 @@
         "matched_combinatorial_search_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_NONE__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
         "genomic_locus_edit_count_K": 4,
         "base_edit_count_B": 0,
-        "graveyard_warn_reconciliation_note": "Triggers GRAVEYARD_009 (WARN: resting B2M-promoter Hour-0 surface density deficit) and GRAVEYARD_010 (WARN: MHC-null indirect APC bystander blindspot). In the evaluator, WARN rules apply pre-registered quantitative logit discounts (-0.20 in Gate 3 for GRAVEYARD_009; -0.25 in Gate 2B for GRAVEYARD_010) and attach mandatory Stage-0/Stage-1 Go/No-Go decision gates (Decision Experiment #1 QuantiBRITE flow + Arm 1B 2A-free bidirectional comparison; Decision Experiment #2 HLA-DQ2/DQ8 DC indirect presentation & incremental SA-FasL Delta_TUNEL+ <= +5.0 pp screen) without hard-zeroing the stack (Finding 040).",
+        "graveyard_warn_reconciliation_note": "Triggers GRAVEYARD_009 (WARN: resting Hour-0 B2M-locus surface density deficit across materialized internal promoters [Arm 1B/A* Syn_5xISRE_minP HLA-E resting prior < 15,000 + EEF1A1-core CD47 silencing risk; Arm 1A EEF1A1-core 2A] and unmaterialized endogenous-B2M comparators; IIP-0048) and GRAVEYARD_010 (WARN: MHC-null indirect APC bystander blindspot). In the evaluator, WARN rules apply pre-registered quantitative logit discounts (-0.20 in Gate 3 for GRAVEYARD_009; -0.25 in Gate 2B for GRAVEYARD_010) and attach mandatory Stage-0/Stage-1 Go/No-Go decision gates (Decision Experiment #1 QuantiBRITE flow + Arm 1B 2A-free bidirectional comparison; Decision Experiment #2 HLA-DQ2/DQ8 DC indirect presentation & incremental SA-FasL Delta_TUNEL+ <= +5.0 pp screen) without hard-zeroing the stack (Finding 040).",
         "locus1_and_locus4_engineering_audit_notes": {
           "locus1_arm1a_vs_arm1b_donor_size_and_delivery": "Arm 1A bicistronic donor (4,880 bp donor / 5,170 bp with ITRs) exceeds the 4,700 bp single-AAV6 packaging limit and requires non-viral linear dsDNA/ceDNA HDR or Bridge-RNA recombinase (PMID:36008610, PMID:38926615, PMID:41642947) while leaving a 21-aa cytosolic -GSG-P2A tail on HLA-E*01:03; Arm 1B scarless 2A-free bidirectional cassette [SV40pA-CD47-IgV-GPI(antisense) <- EEF1A1-core | Syn_5xISRE_minP -> HLA-E*01:03(VMAPRTLVL)-bGHpA] is 3,974 bp donor / 4,264 bp with ITRs (+436 bp headroom below the 4,700 bp single-AAV6 limit) and eliminates all 2A peptide tails (Findings 075, 076, 077).",
           "hla_e_vmaprtlvl_hcmv_ul40_and_kw_motif_note": "VMAPRTLVL matches the HLA-A*02:01 leader and has ~12% sequence overlap with clinical HCMV UL40 isolates (vs ~43% for VMAPRTLIL; Lin et al. 2023 PMID:37264229), reducing but not eliminating NKG2C+ adaptive NK recognition in HCMV-seropositive recipients; Stage-0 Decision Experiment #1 compares WT HLA-E*01:03(VMAPRTLVL) against cytoplasmic tail KW-motif retention-signal removal (He et al. 2025 PMC12582296) across HCMV+ NKG2C+ and NKG2A- KIR2DL1/2/3+ primary NK donors (Finding 078).",
@@ -1267,7 +1267,7 @@
             "evaluator_logit_delta": -0.2,
             "evaluator_target_gate": "Gate3_Innate_NK_Macrophage_and_IBMIR_Shield",
             "evaluator_disposition_rule": "Applies -0.20 logit discount in Gate 3 + requires Decision Experiment #1 QuantiBRITE gate",
-            "reason": "Requires QuantiBRITE Hour-0 verification that resting endogenous B2M promoter achieves inhibitory HLA-E and CD47 surface density on Stage 7 beta-cells and iECs (Han 2019 PMID:31040209; Hu 2023 PMID:37156915; Lin 2023 PMID:37264229)."
+            "reason": "Requires resting (pre-IFN) Hour-0 QuantiBRITE verification of inhibitory HLA-E (>=15,000) and CD47 (>=200,000) surface density on Stage 7 beta-cells and iECs across the materialized B2M-locus internal promoters (Arm 1B / Embodiment A* / S10 panel: Syn_5xISRE_minP_148bp_sense -> HLA-E [11,772 Layer-2 resting prior, legacy 10,890 < 15,000 gate] and EEF1A1_core_promoter_230bp_antisense -> CD47-IgV-GPI; Arm 1A: EEF1A1_core_promoter_230bp -> HLA-E-GSG-P2A-CD47; endogenous B2M promoter applies only to unmaterialized comparators X2=-1 and 3,459-bp promoter-trapped Arm 1C, with uncredited upstream B2M read-through classified by 0 h/24 h 5'-RACE per OQ-019; Han 2019 PMID:31040209; Hu 2024 [epub May 2023] PMID:37156915; Lin 2023 PMID:37264229)."
           },
           {
             "graveyard_id": "GRAVEYARD_010_MHC_NULL_INDIRECT_APC_BYSTANDER_BLINDSPOT",
@@ -1835,7 +1835,7 @@
             "evaluator_logit_delta": -0.2,
             "evaluator_target_gate": "Gate3_Innate_NK_Macrophage_and_IBMIR_Shield",
             "evaluator_disposition_rule": "Applies -0.20 logit discount in Gate 3 + requires Decision Experiment #1 QuantiBRITE gate",
-            "reason": "Requires QuantiBRITE Hour-0 verification that resting endogenous B2M promoter achieves inhibitory HLA-E and CD47 surface density on Stage 7 beta-cells and iECs (Han 2019 PMID:31040209; Hu 2023 PMID:37156915; Lin 2023 PMID:37264229)."
+            "reason": "Requires resting (pre-IFN) Hour-0 QuantiBRITE verification of inhibitory HLA-E (>=15,000) and CD47 (>=200,000) surface density on Stage 7 beta-cells and iECs across the materialized B2M-locus internal promoters (Arm 1B / Embodiment A* / S10 panel: Syn_5xISRE_minP_148bp_sense -> HLA-E [11,772 Layer-2 resting prior, legacy 10,890 < 15,000 gate] and EEF1A1_core_promoter_230bp_antisense -> CD47-IgV-GPI; Arm 1A: EEF1A1_core_promoter_230bp -> HLA-E-GSG-P2A-CD47; endogenous B2M promoter applies only to unmaterialized comparators X2=-1 and 3,459-bp promoter-trapped Arm 1C, with uncredited upstream B2M read-through classified by 0 h/24 h 5'-RACE per OQ-019; Han 2019 PMID:31040209; Hu 2024 [epub May 2023] PMID:37156915; Lin 2023 PMID:37264229)."
           },
           {
             "graveyard_id": "GRAVEYARD_010_MHC_NULL_INDIRECT_APC_BYSTANDER_BLINDSPOT",
