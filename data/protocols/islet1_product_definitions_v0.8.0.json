@@ -2724,6 +2724,320 @@
       "pending_assay_gates": [
         "COMPONENT_ONLY_EXCLUDED_FROM_FULLSTACK_CLEARANCE: standalone chr13q32.3 CLYBL tandem 404-bp insulated component donor supporting D1-04 (Stage-7 G0-beta hTMPK-F105Y leak <= 0.1%, HLA-C*07:01/02 RYAFSGVAY ELISpot <= 0.1% above background, >= 4.0-log10 AZT dividing kill after forced chr19 loss) and D1-05 (L4 Stage-7 Day-28 retention >= 80.0% and RSL3 ferroptosis survival >= 80.0%); cannot independently clear full-product D1-01..D1-09"
       ]
+    },
+    {
+      "product_variant_id": "ISLET1_DESIGN_A_V080_REF",
+      "family": "A",
+      "wave6_arm_id": "A",
+      "aliases": [
+        "WAVE6_ARM_A"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "Wave-6 Arm A staged edit at B2M",
+        "CIITA": "Wave-6 Arm A staged edit at CIITA",
+        "CXCL10": "Wave-6 Arm A staged edit at CXCL10",
+        "AAVS1": "Wave-6 Arm A staged edit at AAVS1"
+      },
+      "cassette_topology": {
+        "B2M": "CXCL10::SERPINB9 + PD-L1 (governed v0.8.0 ARM1B reference; ARM5_v0.9.0 repair separately versioned under ISLET1_DESIGN_A_V090_TBP_CANDIDATE) / Single-layer AAVS1::iCasp9 (governed v0.8.0 ref; chr6 TBP::iCasp9 separately versioned under ISLET1_DESIGN_A_V090_TBP_CANDIDATE); GY-030 5-lineage whole-graft",
+        "CIITA": "CXCL10::SERPINB9 + PD-L1 (governed v0.8.0 ARM1B reference; ARM5_v0.9.0 repair separately versioned under ISLET1_DESIGN_A_V090_TBP_CANDIDATE) / Single-layer AAVS1::iCasp9 (governed v0.8.0 ref; chr6 TBP::iCasp9 separately versioned under ISLET1_DESIGN_A_V090_TBP_CANDIDATE); GY-030 5-lineage whole-graft"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "product_tier_family": "ALLOGENEIC_MCB_BANKED",
+      "bank_origin": "allogeneic_hiPSC",
+      "execution_supported": false,
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "allogeneic_hiPSC",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ]
+      },
+      "hla_retention": {
+        "hla_state": "B2M-/- CIITA-/- + HLA-E + CD47",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "Gate 0V 5-lineage viral & stressed AP1903 qualification",
+        "Gate 5 OQ-012 pan-lineage clonogenic eradication",
+        "Gate 34 hygiene, SafeCell, and orthogonality qualification"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_DESIGN_B_V090",
+      "family": "B",
+      "wave6_arm_id": "B",
+      "aliases": [
+        "WAVE6_ARM_B"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CLYBL",
+        "TBP"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "Wave-6 Arm B staged edit at B2M",
+        "CIITA": "Wave-6 Arm B staged edit at CIITA",
+        "CLYBL": "Wave-6 Arm B staged edit at CLYBL",
+        "TBP": "Wave-6 Arm B staged edit at TBP"
+      },
+      "cassette_topology": {
+        "B2M": "Mode-B CD64t + IL1RN / Single-layer TBP::iCasp9; GY-030 5-lineage whole-graft",
+        "CIITA": "Mode-B CD64t + IL1RN / Single-layer TBP::iCasp9; GY-030 5-lineage whole-graft"
+      },
+      "sequence_materialization_status": "NOT_MATERIALIZED_SEPARATE_DONOR_LEDGER_REQUIRED",
+      "product_tier_family": "ALLOGENEIC_MCB_BANKED",
+      "bank_origin": "allogeneic_hiPSC",
+      "execution_supported": false,
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "allogeneic_hiPSC",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ]
+      },
+      "hla_retention": {
+        "hla_state": "B2M-/- CIITA-/- + CD47 + PD-L1",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "Gate 0V 5-lineage viral & stressed AP1903 qualification",
+        "Gate 5 OQ-012 pan-lineage clonogenic eradication",
+        "Gate 34 hygiene, SafeCell, and orthogonality qualification"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_DESIGN_X_V090",
+      "family": "A",
+      "wave6_arm_id": "X",
+      "aliases": [
+        "WAVE6_ARM_X"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CLYBL",
+        "CXCL10",
+        "TBP"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 5,
+      "B": 0,
+      "alleles": {
+        "B2M": "Wave-6 Arm X staged edit at B2M",
+        "CIITA": "Wave-6 Arm X staged edit at CIITA",
+        "CLYBL": "Wave-6 Arm X staged edit at CLYBL",
+        "CXCL10": "Wave-6 Arm X staged edit at CXCL10",
+        "TBP": "Wave-6 Arm X staged edit at TBP"
+      },
+      "cassette_topology": {
+        "B2M": "CD64t + IL1RN + CXCL10::SERPINB9 + PD-L1[SYN6+] (ARM5_v0.9.0) / Single-layer TBP::iCasp9; GY-030 5-lineage whole-graft",
+        "CIITA": "CD64t + IL1RN + CXCL10::SERPINB9 + PD-L1[SYN6+] (ARM5_v0.9.0) / Single-layer TBP::iCasp9; GY-030 5-lineage whole-graft"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "product_tier_family": "ALLOGENEIC_MCB_BANKED",
+      "bank_origin": "allogeneic_hiPSC",
+      "execution_supported": false,
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "allogeneic_hiPSC",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ]
+      },
+      "hla_retention": {
+        "hla_state": "HLA-C-retained B2M-edited + CIITA-/-",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "Gate 0V 5-lineage viral & stressed AP1903 qualification",
+        "Gate 5 OQ-012 pan-lineage clonogenic eradication",
+        "Gate 34 hygiene, SafeCell, and orthogonality qualification"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_DESIGN_Y_V3",
+      "family": "A",
+      "wave6_arm_id": "Y",
+      "aliases": [
+        "WAVE6_ARM_Y"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CLYBL",
+        "TBP",
+        "CDK1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 5,
+      "B": 0,
+      "alleles": {
+        "B2M": "Wave-6 Arm Y staged edit at B2M",
+        "CIITA": "Wave-6 Arm Y staged edit at CIITA",
+        "CLYBL": "Wave-6 Arm Y staged edit at CLYBL",
+        "TBP": "Wave-6 Arm Y staged edit at TBP",
+        "CDK1": "Wave-6 Arm Y staged edit at CDK1"
+      },
+      "cassette_topology": {
+        "B2M": "CXCL10::SERPINB9 + PD-L1[SYN6+] / Dual-FailSafe (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) required; GY-030 5-lineage whole-graft",
+        "CIITA": "CXCL10::SERPINB9 + PD-L1[SYN6+] / Dual-FailSafe (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) required; GY-030 5-lineage whole-graft"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "product_tier_family": "ALLOGENEIC_MCB_BANKED",
+      "bank_origin": "allogeneic_hiPSC",
+      "execution_supported": false,
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "allogeneic_hiPSC",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ]
+      },
+      "hla_retention": {
+        "hla_state": "B2M-/- CIITA-/- + HLA-E + CD47",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "Gate 0V 5-lineage viral & stressed AP1903 qualification",
+        "Gate 5 OQ-012 pan-lineage clonogenic eradication",
+        "Gate 34 hygiene, SafeCell, and orthogonality qualification"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_DESIGN_D1B_LEAN_K2",
+      "family": "A",
+      "wave6_arm_id": "D",
+      "aliases": [
+        "WAVE6_ARM_D"
+      ],
+      "dsb_or_indel_loci": [
+        "ACTB",
+        "CXCL10"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 2,
+      "B": 0,
+      "alleles": {
+        "ACTB": "Wave-6 Arm D staged edit at ACTB",
+        "CXCL10": "Wave-6 Arm D staged edit at CXCL10"
+      },
+      "cassette_topology": {
+        "ACTB": "CXCL10::SERPINB9 + PD-L1[SYN6+] / Single-layer ACTB::iCasp8 (NOT dual-switch); GY-030 5-lineage whole-graft",
+        "CXCL10": "CXCL10::SERPINB9 + PD-L1[SYN6+] / Single-layer ACTB::iCasp8 (NOT dual-switch); GY-030 5-lineage whole-graft"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "product_tier_family": "AUTOLOGOUS_D1B_AUTO_C",
+      "bank_origin": "autologous_hiPSC",
+      "execution_supported": false,
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "autologous_hiPSC",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ]
+      },
+      "hla_retention": {
+        "hla_state": "Native autologous self-HLA preserved (K=2, B=0)",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "Gate 0V 5-lineage viral & stressed AP1903 qualification",
+        "Gate 5 OQ-012 pan-lineage clonogenic eradication",
+        "Gate 34 hygiene, SafeCell, and orthogonality qualification"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_ARM_Z_ENSC_V090",
+      "family": "A",
+      "wave6_arm_id": "Z",
+      "aliases": [
+        "WAVE6_ARM_Z"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CLYBL",
+        "TBP",
+        "CDK1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 5,
+      "B": 0,
+      "alleles": {
+        "B2M": "Wave-6 Arm Z staged edit at B2M",
+        "CIITA": "Wave-6 Arm Z staged edit at CIITA",
+        "CLYBL": "Wave-6 Arm Z staged edit at CLYBL",
+        "TBP": "Wave-6 Arm Z staged edit at TBP",
+        "CDK1": "Wave-6 Arm Z staged edit at CDK1"
+      },
+      "cassette_topology": {
+        "B2M": "CXCL10::SERPINB9 + PD-L1[SYN6+] / Dual-FailSafe (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) required; GY-030 5-lineage whole-graft",
+        "CIITA": "CXCL10::SERPINB9 + PD-L1[SYN6+] / Dual-FailSafe (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) required; GY-030 5-lineage whole-graft"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "product_tier_family": "ALLOGENEIC_MCB_BANKED",
+      "bank_origin": "allogeneic_EnSC",
+      "execution_supported": false,
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "allogeneic_EnSC",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ]
+      },
+      "hla_retention": {
+        "hla_state": "B2M-/- CIITA-/- + HLA-E + CD47",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "Gate 0V 5-lineage viral & stressed AP1903 qualification",
+        "Gate 5 OQ-012 pan-lineage clonogenic eradication",
+        "Gate 34 hygiene, SafeCell, and orthogonality qualification"
+      ]
     }
   ]
 }

@@ -56,10 +56,10 @@ def test_02_ceg_v1_item3_m2831_polarity_and_fcmr_reclassification() -> None:
     ceg = json.loads(ceg_path.read_text(encoding="utf-8"))
 
     # Exact entity counts stay invariant
-    assert len(ceg["studies"]) == 1234
-    assert len(ceg["arms"]) == 7914
-    assert len(ceg["outcomes"]) == 14351
-    assert len(ceg["edges"]) == 2570
+    assert len(ceg["studies"]) == 1259
+    assert len(ceg["arms"]) == 7975
+    assert len(ceg["outcomes"]) == 14397
+    assert len(ceg["edges"]) == 2602
 
     # Item 3: M2831:O4 (TOSO downregulation induced beta-cell apoptosis) flipped from inverted favorable -> unfavorable_or_toxic
     o4 = ceg["outcomes"]["M2831:O4"]
@@ -134,7 +134,7 @@ def test_04_decision_tree_proliferation_gate_fcmr_killswitch_and_id_hygiene() ->
     # Idea Graveyard stays at 31 total (GY-032 left unused for Wave 6)
     gy = json.loads((ROOT / "data/graveyard/idea_graveyard_v0.5.json").read_text(encoding="utf-8"))
     assert len(gy["graveyard_entries"]) == 10
-    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) == 22
+    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) == 26
 
 
 def test_05_playbook_blueprint_and_decisions_log_sync() -> None:

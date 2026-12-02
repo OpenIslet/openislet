@@ -631,6 +631,7 @@ def validate_product_definition(product: dict) -> dict:
         or (fam == "A" and pvid.startswith("ISLET1_Z_") and product["execution_supported"] is False)
         or (fam == "A" and pvid.startswith("ISLET1_Y_") and product["execution_supported"] is False)
         or (fam == "A" and pvid in STAGED_D1B_AUTO_V2_PRODUCT_IDS and product["execution_supported"] is False)
+        or (pvid in {"ISLET1_DESIGN_A_V080_REF", "ISLET1_DESIGN_B_V090", "ISLET1_DESIGN_X_V090", "ISLET1_DESIGN_Y_V3", "ISLET1_DESIGN_D1B_LEAN_K2", "ISLET1_ARM_Z_ENSC_V090"} and product["execution_supported"] is False)
     ):
         raise ValueError("Product identifier conflicts with its family")
     if product["physical_manufacturing_yield"] is not None:
@@ -662,7 +663,7 @@ def validate_product_definition(product: dict) -> dict:
     gates = product["pending_assay_gates"]
     if not isinstance(gates, list) or not gates or any(not isinstance(g, str) or not g.strip() for g in gates):
         raise ValueError("Explicit pending assay gates are required")
-    known_loci = {"B2M", "CIITA", "CXCL10", "AAVS1", "HLA-A", "HLA-B", "TYK2", "INS", "CLYBL"}
+    known_loci = {"B2M", "CIITA", "CXCL10", "AAVS1", "HLA-A", "HLA-B", "TYK2", "INS", "CLYBL", "TBP", "CDK1", "ACTB"}
     for loci_key, count_key in [("dsb_or_indel_loci", "K"), ("base_or_prime_edit_loci", "B")]:
         loci = product[loci_key]
         if not isinstance(loci, list) or any(not isinstance(x, str) or x not in known_loci for x in loci) or len(loci) != len(set(loci)):

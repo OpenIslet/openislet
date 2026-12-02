@@ -4902,6 +4902,1944 @@ def run_differential_self_test(openislet_root: Path) -> Dict[str, Any]:
     }
 
 
+# ---------------------------------------------------------------------------
+# Wave-6 Governed Gate 0V Producer Receipt Adapters (v2_round8_governed; Audit R7-06 / R7-07 / R7-12)
+# ---------------------------------------------------------------------------
+
+from collections.abc import Mapping as _AbcMapping, Sequence as _AbcSequence
+import math as _math_g0v
+import os as _os_g0v
+import re as _re_g0v
+
+_GY030_REQUIRED_5_LINEAGES = frozenset({"alpha", "beta", "delta", "pericyte", "plvap_iec"})
+_FORBIDDEN_CALLER_PHYSICAL_ASSAY_KEYS = frozenset({
+    "dossier_type",
+    "evidence_tier",
+    "physical_qualification_complete",
+    "whole_graft_stressed_tested",
+    "lineages_verified",
+    "estimand1_u_esc",
+    "estimand2_u_cond",
+    "caspase_fold_activity",
+    "five_virus_max_fold_vs_wt",
+    "nhs20_cdc_c5b9_u95_pct",
+    "qa_decision",
+    "gate0v_assay_payload",
+})
+_PHYSICAL_ASSAY_NUMERIC_FIELDS = (
+    "estimand1_u_esc",
+    "estimand2_u_cond",
+    "caspase_fold_activity",
+    "five_virus_max_fold_vs_wt",
+    "nhs20_cdc_c5b9_u95_pct",
+)
+_MAX_SAFE_INT_ABS_V2_ROUND8 = 10**300
+_SAFE_STORE_ID_RE_V2_ROUND8 = _re_g0v.compile(r"^[A-Za-z0-9._:-]{1,128}$")
+_QA_ISSUER_REGISTRY_SCHEMA_V2_ROUND8 = "openislet_gate0v_qa_issuer_registry_v1"
+_GATE0V_TRUST_CONFIG_SCHEMA_V2_ROUND9 = "openislet_gate0v_governed_trust_config_v1"
+_GATE0V_TRUST_CONFIG_AUTHORITY_ID_V2_ROUND9 = "OPENISLET_GATE0V_OWNER_TRUST_ANCHOR_V1"
+_GATE0V_TRUST_CONFIG_REL_PATH_V2_ROUND9 = Path("data") / "protocols" / "gate0v_governed_trust_config.json"
+_PINNED_GATE0V_TRUST_CONFIG_SHA256 = "72efc0c671bd505b98f562c97e20f8048ddf749f674959b12f8745893d5b1a2d"
+_GATE0V_INSTALLATION_IDENTITY_SCHEMA_V2_ROUND10 = "openislet_gate0v_installation_identity_v1"
+_GATE0V_INSTALLATION_IDENTITY_AUTHORITY_ID_V2_ROUND10 = "OPENISLET_GOVERNED_GATE0V_OWNER_V1"
+_GATE0V_INSTALLATION_IDENTITY_REL_PATH_V2_ROUND10 = Path("data") / "protocols" / "gate0v_installation_identity.json"
+_PINNED_GATE0V_INSTALLATION_IDENTITY_SHA256 = "bccd641aaa535470fea13fb04e9dba40f4ca09c3be8594112bd6fe16eff89751"
+_SYNTHETIC_ISSUER_FORBIDDEN_MARKERS_V2_ROUND10 = ("SYNTHETIC", "FIXTURE", "MOCK", "PLUMBING")
+_FORBIDDEN_MODELED_SCOPES_V2_ROUND8 = frozenset({
+    "MODELED_COMPUTATIONAL_ONLY",
+    QUALIFICATION_SCOPE_MODELED_PENDING_PHYSICAL,
+})
+
+
+def _safe_str_v2_round8(val: Any) -> str:
+    return val if isinstance(val, str) else ""
+
+
+def _is_safe_store_id_v2_round8(val: Any) -> bool:
+    return (
+        isinstance(val, str)
+        and val == val.strip()
+        and bool(_SAFE_STORE_ID_RE_V2_ROUND8.match(val))
+        and ".." not in val
+    )
+
+
+def _is_safe_sha256_v2_round8(val: Any) -> bool:
+    return isinstance(val, str) and len(val) == 64 and all(ch in "0123456789abcdef" for ch in val)
+
+
+def _safe_finite_number_v2_round8(val: Any) -> Tuple[bool, float | None, str | None]:
+    """Audit R7-12: Typed value check + guarded finite float conversion (never raises TypeError or OverflowError)."""
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        return False, None, f"NON_NUMERIC_VALUE:{type(val).__name__}"
+    if isinstance(val, int) and abs(val) > _MAX_SAFE_INT_ABS_V2_ROUND8:
+        return False, None, "INTEGER_OVERFLOW"
+    try:
+        fv = float(val)
+    except (OverflowError, ValueError, TypeError):
+        return False, None, "INTEGER_OVERFLOW"
+    if not _math_g0v.isfinite(fv):
+        return False, None, "NON_FINITE_NUMBER"
+    return True, fv, None
+
+
+def _check_json_structure_v2_round8(obj: Any, depth: int = 0) -> Tuple[bool, str | None]:
+    if depth > MAX_JSON_NESTING_DEPTH:
+        return False, "JSON_MAX_DEPTH_EXCEEDED"
+    if obj is None or isinstance(obj, (bool, str, int)):
+        return True, None
+    if isinstance(obj, float):
+        return (_math_g0v.isfinite(obj), None if _math_g0v.isfinite(obj) else "NON_FINITE_FLOAT")
+    if isinstance(obj, _AbcMapping):
+        for k, v in obj.items():
+            if not isinstance(k, str):
+                return False, f"NON_STRING_DICT_KEY:{type(k).__name__}"
+            ok, err = _check_json_structure_v2_round8(v, depth + 1)
+            if not ok:
+                return False, err
+        return True, None
+    if isinstance(obj, (list, tuple)):
+        for item in obj:
+            ok, err = _check_json_structure_v2_round8(item, depth + 1)
+            if not ok:
+                return False, err
+        return True, None
+    return False, f"UNSUPPORTED_JSON_TYPE:{type(obj).__name__}"
+
+
+def _safe_canonical_sha256_v2_round8(obj: Any) -> str | None:
+    ok, _err = _check_json_structure_v2_round8(obj, 0)
+    if not ok:
+        return None
+    try:
+        canon = json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+        return hashlib.sha256(canon.encode("utf-8")).hexdigest()
+    except (TypeError, ValueError, OverflowError, RecursionError):
+        return None
+
+
+def _canonical_sha256_v2_round5(obj: Any) -> str:
+    digest = _safe_canonical_sha256_v2_round8(obj)
+    if digest is None:
+        raise ValueError("Cannot compute canonical SHA-256 for malformed/non-finite/non-JSON object")
+    return digest
+
+
+def _unfreeze_owner_obj_v2_round7(obj: Any) -> Any:
+    if isinstance(obj, _AbcMapping):
+        return {k: _unfreeze_owner_obj_v2_round7(v) for k, v in obj.items()}
+    if isinstance(obj, (tuple, list)):
+        return [_unfreeze_owner_obj_v2_round7(v) for v in obj]
+    return obj
+
+
+def _strict_no_dup_pairs_v2_round8(pairs: List[Tuple[str, Any]]) -> Dict[str, Any]:
+    out: Dict[str, Any] = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"Duplicate JSON key: {k!r}")
+        out[k] = v
+    return out
+
+
+def _reject_json_constant_v2_round8(tok: str) -> Any:
+    raise ValueError(f"Non-finite JSON constant forbidden: {tok!r}")
+
+
+def _safe_load_governed_json_v2_round8(path: Path) -> Tuple[Any, str | None]:
+    """Load an immutable on-disk governed JSON file cleanly without symlinks, duplicate keys, or uncaught exceptions."""
+    try:
+        if path.is_symlink():
+            return None, "SYMLINK_FORBIDDEN"
+        if not path.is_file():
+            return None, "FILE_NOT_FOUND"
+        raw_text = path.read_text(encoding="utf-8")
+        obj = json.loads(
+            raw_text,
+            object_pairs_hook=_strict_no_dup_pairs_v2_round8,
+            parse_constant=_reject_json_constant_v2_round8,
+        )
+        ok, err = _check_json_structure_v2_round8(obj, 0)
+        if not ok:
+            return None, err or "MALFORMED_JSON_STRUCTURE"
+        return obj, None
+    except (OSError, UnicodeDecodeError, ValueError, TypeError, OverflowError, RecursionError) as exc:
+        return None, f"MALFORMED_JSON:{type(exc).__name__}"
+
+
+def _safe_validate_5_lineages_v2_round8(lineages: Any) -> Tuple[bool, str | None, bool]:
+    """Return (ok, error_code, is_malformed_type). Never calls set() on unhashable nested dicts/lists."""
+    if not isinstance(lineages, list):
+        return False, f"LINEAGES_NOT_LIST:{type(lineages).__name__}", True
+    for item in lineages:
+        if not isinstance(item, str):
+            return False, f"LINEAGES_NON_STRING_ENTRY:{type(item).__name__}", True
+    if len(lineages) != len(set(lineages)) or set(lineages) != _GY030_REQUIRED_5_LINEAGES:
+        return False, "DOSSIER_5_LINEAGES_INCOMPLETE", False
+    return True, None, False
+
+
+def _seal_gate0v_receipt_v2_round5(body: Dict[str, Any]) -> Dict[str, Any]:
+    rec = copy.deepcopy({k: v for k, v in body.items() if k not in ("archive_sha256", "record_sha256")})
+    rec["archive_sha256"] = _canonical_sha256_v2_round5(rec)
+    return rec
+
+
+def seal_owner_physical_dossier_record_v2_round7(body: _AbcMapping[str, Any]) -> Dict[str, Any]:
+    """Seal an owner-governed physical Gate 0V wet-lab dossier with its immutable archive_sha256."""
+    rec = _unfreeze_owner_obj_v2_round7({k: v for k, v in body.items() if k not in ("archive_sha256", "record_sha256")})
+    rec["archive_sha256"] = _canonical_sha256_v2_round5(rec)
+    return rec
+
+
+def seal_owner_qa_signoff_record_v2_round7(body: _AbcMapping[str, Any]) -> Dict[str, Any]:
+    """Seal an independent QA sign-off record bound to an archived physical Gate 0V dossier."""
+    rec = _unfreeze_owner_obj_v2_round7({k: v for k, v in body.items() if k not in ("archive_sha256", "record_sha256")})
+    rec["archive_sha256"] = _canonical_sha256_v2_round5(rec)
+    return rec
+
+
+def seal_owner_qa_issuer_registry_v2_round8(body: _AbcMapping[str, Any]) -> Dict[str, Any]:
+    """Seal an independent QA issuer authority registry with its immutable registry_sha256."""
+    rec = _unfreeze_owner_obj_v2_round7({k: v for k, v in body.items() if k != "registry_sha256"})
+    rec["registry_sha256"] = _canonical_sha256_v2_round5(rec)
+    return rec
+
+
+def write_governed_gate0v_store_v2_round8(
+    store_root: Path | str,
+    *,
+    qa_issuer_registry: _AbcMapping[str, Any] | None = None,
+    dossiers: _AbcSequence[_AbcMapping[str, Any]] = (),
+    qa_signoffs: _AbcSequence[_AbcMapping[str, Any]] = (),
+) -> Path:
+    """Populate a separately governed on-disk Gate 0V evidence store layout:
+      <root>/qa_issuer_registry.json
+      <root>/physical_dossiers/<dossier_id>.json
+      <root>/qa_signoffs/<qa_signoff_id>.json
+      <root>/issued_receipts/   (single canonical key <archive_sha256>.json written ONLY on PASS)"""
+    root = Path(store_root)
+    d_dir = root / "physical_dossiers"
+    q_dir = root / "qa_signoffs"
+    i_dir = root / "issued_receipts"
+    d_dir.mkdir(parents=True, exist_ok=True)
+    q_dir.mkdir(parents=True, exist_ok=True)
+    i_dir.mkdir(parents=True, exist_ok=True)
+
+    if qa_issuer_registry is not None:
+        reg_plain = _unfreeze_owner_obj_v2_round7(qa_issuer_registry)
+        (root / "qa_issuer_registry.json").write_text(
+            json.dumps(reg_plain, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n",
+            encoding="utf-8",
+        )
+    for raw_d in dossiers:
+        d_plain = _unfreeze_owner_obj_v2_round7(raw_d)
+        did = d_plain.get("dossier_id")
+        if not _is_safe_store_id_v2_round8(did):
+            raise ValueError(f"Unsafe dossier_id for governed store write: {did!r}")
+        (d_dir / f"{did}.json").write_text(
+            json.dumps(d_plain, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n",
+            encoding="utf-8",
+        )
+    for raw_q in qa_signoffs:
+        q_plain = _unfreeze_owner_obj_v2_round7(raw_q)
+        qid = q_plain.get("qa_signoff_id")
+        if not _is_safe_store_id_v2_round8(qid):
+            raise ValueError(f"Unsafe qa_signoff_id for governed store write: {qid!r}")
+        (q_dir / f"{qid}.json").write_text(
+            json.dumps(q_plain, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n",
+            encoding="utf-8",
+        )
+    return root
+
+
+def build_gate0v_installation_identity_v2_round10(
+    *,
+    installation_id: str,
+    authorized_qa_issuer_registry_sha256: str,
+    provenance_mode: str = "OWNER_PROVISIONED_PRODUCTION_INSTALLATION",
+    owner_authority_id: str = _GATE0V_INSTALLATION_IDENTITY_AUTHORITY_ID_V2_ROUND10,
+) -> Dict[str, Any]:
+    """Audit R9-03: Build separate installation identity record binding an authorized OpenIslet
+    checkout independently of artifact relative paths."""
+    body: Dict[str, Any] = {
+        "schema_version": _GATE0V_INSTALLATION_IDENTITY_SCHEMA_V2_ROUND10,
+        "installation_id": str(installation_id),
+        "owner_authority_id": str(owner_authority_id),
+        "provenance_mode": str(provenance_mode),
+        "authorized_qa_issuer_registry_sha256": str(authorized_qa_issuer_registry_sha256),
+    }
+    body["installation_identity_sha256"] = _canonical_sha256_v2_round5(body)
+    return body
+
+
+def build_gate0v_governed_trust_config_v2_round9(
+    *,
+    qa_issuer_registry_sha256: str,
+    canonical_arm_manifest_sha256: str,
+    installation_id: str,
+    installation_identity_sha256: str,
+    installation_identity_path: str = "data/protocols/gate0v_installation_identity.json",
+    provenance_mode: str = "OWNER_PROVISIONED_PRODUCTION",
+    authorized_store_root: str = "data/governed_gate0v_store",
+    canonical_arm_manifest_path: str = "data/protocols/wave6_canonical_arm_manifest.json",
+) -> Dict[str, Any]:
+    """Audit R8-03 & Audit R9-03: Build owner-configured Gate 0V trust anchor using strictly repo-relative
+    paths and pinning qa_issuer_registry.json, wave6_canonical_arm_manifest.json, AND separate
+    gate0v_installation_identity.json raw SHA-256 + installation_id."""
+    body: Dict[str, Any] = {
+        "schema_version": _GATE0V_TRUST_CONFIG_SCHEMA_V2_ROUND9,
+        "owner_authority_id": _GATE0V_TRUST_CONFIG_AUTHORITY_ID_V2_ROUND9,
+        "provenance_mode": str(provenance_mode),
+        "installation_id": str(installation_id),
+        "installation_identity_path": str(installation_identity_path),
+        "installation_identity_sha256": str(installation_identity_sha256),
+        "authorized_store_root": str(authorized_store_root),
+        "canonical_arm_manifest_path": str(canonical_arm_manifest_path),
+        "qa_issuer_registry_sha256": str(qa_issuer_registry_sha256),
+        "canonical_arm_manifest_sha256": str(canonical_arm_manifest_sha256),
+    }
+    body["trust_config_sha256"] = _canonical_sha256_v2_round5(body)
+    return body
+
+
+def _is_safe_repo_rel_path_v2_round9(rel_str: Any) -> bool:
+    if not isinstance(rel_str, str) or not rel_str.strip() or rel_str != rel_str.strip():
+        return False
+    p = Path(rel_str)
+    if p.is_absolute() or ".." in p.parts:
+        return False
+    return True
+
+
+def _load_and_verify_owner_trust_config_v2_round9(
+    resolved_root: Path,
+) -> Tuple[Dict[str, Any] | None, str | None]:
+    """Audit R8-03 & Audit R9-03: Verify BOTH owner-configured `<repo_root>/data/protocols/gate0v_governed_trust_config.json`
+    against `_PINNED_GATE0V_TRUST_CONFIG_SHA256` AND separate `<repo_root>/data/protocols/gate0v_installation_identity.json`
+    against `_PINNED_GATE0V_INSTALLATION_IDENTITY_SHA256`, binding installation_id and authorized QA issuer registry."""
+    if not _is_safe_sha256_v2_round8(_PINNED_GATE0V_TRUST_CONFIG_SHA256):
+        return None, "TRUST_CONFIG_OWNER_PIN_NOT_CONFIGURED"
+    if not _is_safe_sha256_v2_round8(_PINNED_GATE0V_INSTALLATION_IDENTITY_SHA256):
+        return None, "INSTALLATION_IDENTITY::INSTALLATION_IDENTITY_OWNER_PIN_NOT_CONFIGURED"
+    cfg_path = resolved_root / _GATE0V_TRUST_CONFIG_REL_PATH_V2_ROUND9
+    if cfg_path.is_symlink():
+        return None, "TRUST_CONFIG_SYMLINK_FORBIDDEN"
+    if not cfg_path.is_file():
+        return None, "MISSING_OWNER_TRUST_CONFIG"
+    try:
+        raw_bytes = cfg_path.read_bytes()
+    except OSError as exc:
+        return None, f"TRUST_CONFIG_READ_ERROR:{type(exc).__name__}"
+    raw_sha = hashlib.sha256(raw_bytes).hexdigest()
+    if raw_sha != _PINNED_GATE0V_TRUST_CONFIG_SHA256:
+        return None, f"TRUST_CONFIG_OWNER_PIN_MISMATCH:{raw_sha}!={_PINNED_GATE0V_TRUST_CONFIG_SHA256}"
+    try:
+        cfg_obj = json.loads(
+            raw_bytes.decode("utf-8"),
+            object_pairs_hook=_strict_no_dup_pairs_v2_round8,
+            parse_constant=_reject_json_constant_v2_round8,
+        )
+    except (UnicodeDecodeError, ValueError, TypeError) as exc:
+        return None, f"TRUST_CONFIG_MALFORMED_JSON:{type(exc).__name__}"
+    if not isinstance(cfg_obj, dict):
+        return None, "TRUST_CONFIG_NOT_MAPPING"
+    if cfg_obj.get("schema_version") != _GATE0V_TRUST_CONFIG_SCHEMA_V2_ROUND9:
+        return None, "TRUST_CONFIG_SCHEMA_INVALID"
+    if cfg_obj.get("owner_authority_id") != _GATE0V_TRUST_CONFIG_AUTHORITY_ID_V2_ROUND9:
+        return None, "TRUST_CONFIG_AUTHORITY_INVALID"
+    embedded_sha = cfg_obj.get("trust_config_sha256")
+    recomp_sha = _safe_canonical_sha256_v2_round8({k: v for k, v in cfg_obj.items() if k != "trust_config_sha256"})
+    if not _is_safe_sha256_v2_round8(embedded_sha) or recomp_sha != embedded_sha:
+        return None, "TRUST_CONFIG_EMBEDDED_SHA256_MISMATCH"
+    rel_store = cfg_obj.get("authorized_store_root")
+    rel_manifest = cfg_obj.get("canonical_arm_manifest_path")
+    rel_inst_id = cfg_obj.get("installation_identity_path")
+    if (
+        not _is_safe_repo_rel_path_v2_round9(rel_store)
+        or not _is_safe_repo_rel_path_v2_round9(rel_manifest)
+        or not _is_safe_repo_rel_path_v2_round9(rel_inst_id)
+    ):
+        return None, "TRUST_CONFIG_UNSAFE_RELATIVE_PATHS"
+    reg_pin = cfg_obj.get("qa_issuer_registry_sha256")
+    man_pin = cfg_obj.get("canonical_arm_manifest_sha256")
+    inst_pin = cfg_obj.get("installation_identity_sha256")
+    expected_inst_id = cfg_obj.get("installation_id")
+    if (
+        not _is_safe_sha256_v2_round8(reg_pin)
+        or not _is_safe_sha256_v2_round8(man_pin)
+        or not _is_safe_sha256_v2_round8(inst_pin)
+        or not _is_safe_store_id_v2_round8(expected_inst_id)
+    ):
+        return None, "TRUST_CONFIG_INVALID_PIN_DIGESTS"
+    root_res = resolved_root.resolve()
+    store_raw = resolved_root / rel_store
+    manifest_raw = resolved_root / rel_manifest
+    inst_raw = resolved_root / rel_inst_id
+    store_res = store_raw.resolve()
+    manifest_res = manifest_raw.resolve()
+    try:
+        store_res.relative_to(root_res)
+        manifest_res.relative_to(root_res)
+    except ValueError:
+        return None, "TRUST_CONFIG_PATH_ESCAPES_REPO_ROOT"
+
+    # Audit R9-03: Separate installation identity file verification (check symlink BEFORE resolve!)
+    if inst_raw.is_symlink():
+        return None, "INSTALLATION_IDENTITY::INSTALLATION_IDENTITY_SYMLINK_FORBIDDEN"
+    inst_res = inst_raw.resolve()
+    try:
+        inst_res.relative_to(root_res)
+    except ValueError:
+        return None, "INSTALLATION_IDENTITY::PATH_ESCAPES_REPO_ROOT"
+    expected_inst_default = (resolved_root / _GATE0V_INSTALLATION_IDENTITY_REL_PATH_V2_ROUND10).resolve()
+    if inst_res != expected_inst_default:
+        return None, "INSTALLATION_IDENTITY::INSTALLATION_IDENTITY_PATH_MISMATCH"
+    if not inst_raw.is_file():
+        return None, "INSTALLATION_IDENTITY::MISSING_INSTALLATION_IDENTITY"
+    try:
+        inst_raw_bytes = inst_raw.read_bytes()
+    except OSError as exc:
+        return None, f"INSTALLATION_IDENTITY::READ_ERROR:{type(exc).__name__}"
+    inst_raw_sha = hashlib.sha256(inst_raw_bytes).hexdigest()
+    if inst_raw_sha != _PINNED_GATE0V_INSTALLATION_IDENTITY_SHA256:
+        return None, f"INSTALLATION_IDENTITY::COMPILED_PIN_MISMATCH:{inst_raw_sha}!={_PINNED_GATE0V_INSTALLATION_IDENTITY_SHA256}"
+    if inst_raw_sha != inst_pin:
+        return None, f"INSTALLATION_IDENTITY::TRUST_CONFIG_PIN_MISMATCH:{inst_raw_sha}!={inst_pin}"
+    try:
+        inst_obj = json.loads(
+            inst_raw_bytes.decode("utf-8"),
+            object_pairs_hook=_strict_no_dup_pairs_v2_round8,
+            parse_constant=_reject_json_constant_v2_round8,
+        )
+    except (UnicodeDecodeError, ValueError, TypeError) as exc:
+        return None, f"INSTALLATION_IDENTITY::MALFORMED_JSON:{type(exc).__name__}"
+    if not isinstance(inst_obj, dict):
+        return None, "INSTALLATION_IDENTITY::NOT_MAPPING"
+    if inst_obj.get("schema_version") != _GATE0V_INSTALLATION_IDENTITY_SCHEMA_V2_ROUND10:
+        return None, "INSTALLATION_IDENTITY::SCHEMA_INVALID"
+    if inst_obj.get("owner_authority_id") != _GATE0V_INSTALLATION_IDENTITY_AUTHORITY_ID_V2_ROUND10:
+        return None, "INSTALLATION_IDENTITY::OWNER_AUTHORITY_INVALID"
+    inst_embedded_sha = inst_obj.get("installation_identity_sha256")
+    inst_recomp_sha = _safe_canonical_sha256_v2_round8(
+        {k: v for k, v in inst_obj.items() if k != "installation_identity_sha256"}
+    )
+    if not _is_safe_sha256_v2_round8(inst_embedded_sha) or inst_recomp_sha != inst_embedded_sha:
+        return None, "INSTALLATION_IDENTITY::EMBEDDED_SHA256_MISMATCH"
+    if inst_obj.get("installation_id") != expected_inst_id:
+        return None, f"INSTALLATION_IDENTITY::INSTALLATION_ID_MISMATCH:{inst_obj.get('installation_id')!r}!={expected_inst_id!r}"
+    if inst_obj.get("authorized_qa_issuer_registry_sha256") != reg_pin:
+        return None, (
+            f"INSTALLATION_IDENTITY::AUTHORIZED_REGISTRY_SHA_DISAGREEMENT:"
+            f"{inst_obj.get('authorized_qa_issuer_registry_sha256')!r}!={reg_pin!r}"
+        )
+
+    return {
+        "config": cfg_obj,
+        "config_sha256": raw_sha,
+        "installation_identity": inst_obj,
+        "installation_id": str(expected_inst_id),
+        "installation_identity_sha256": inst_raw_sha,
+        "provenance_mode": str(cfg_obj.get("provenance_mode") or ""),
+        "installation_provenance_mode": str(inst_obj.get("provenance_mode") or ""),
+        "authorized_store_raw_path": store_raw,
+        "authorized_store_resolved": store_res,
+        "canonical_manifest_raw_path": manifest_raw,
+        "canonical_manifest_resolved": manifest_res,
+        "qa_issuer_registry_sha256": str(reg_pin),
+        "canonical_arm_manifest_sha256": str(man_pin),
+    }, None
+
+
+def _resolve_governed_manifest_and_arm_v2_round8(
+    *,
+    arm_id: Any,
+    canonical_manifest_path: Path | str | None,
+    openislet_root: Path | None,
+) -> Tuple[Dict[str, Any] | None, str | None]:
+    """Derive canonical_arm_manifest_sha256 STRICTLY from governed on-disk manifest bytes (Audit R7-07)."""
+    resolved_root = _resolve_openislet_root(openislet_root)
+    if canonical_manifest_path is not None:
+        if not isinstance(canonical_manifest_path, (Path, str)):
+            return None, "MALFORMED_CANONICAL_MANIFEST_PATH"
+        mpath = Path(canonical_manifest_path)
+    else:
+        mpath = resolved_root / "data" / "protocols" / "wave6_canonical_arm_manifest.json"
+    if mpath.is_symlink():
+        return None, "CANONICAL_MANIFEST_SYMLINK_FORBIDDEN"
+    if not mpath.is_file():
+        return None, "CANONICAL_MANIFEST_UNAVAILABLE"
+    try:
+        raw_bytes = mpath.read_bytes()
+        manifest_sha = hashlib.sha256(raw_bytes).hexdigest()
+        manifest_obj = json.loads(
+            raw_bytes.decode("utf-8"),
+            object_pairs_hook=_strict_no_dup_pairs_v2_round8,
+            parse_constant=_reject_json_constant_v2_round8,
+        )
+    except (OSError, UnicodeDecodeError, ValueError, TypeError):
+        return None, "CANONICAL_MANIFEST_MALFORMED_JSON"
+    if not isinstance(manifest_obj, dict) or not isinstance(manifest_obj.get("arms"), dict):
+        return None, "CANONICAL_MANIFEST_INVALID_SCHEMA"
+    if not isinstance(arm_id, str) or arm_id not in manifest_obj["arms"]:
+        return None, "UNKNOWN_WAVE6_ARM_ID"
+    arm_cfg = manifest_obj["arms"][arm_id]
+    if not isinstance(arm_cfg, dict) or not isinstance(arm_cfg.get("product_id"), str) or not isinstance(arm_cfg.get("cell_origin"), str):
+        return None, "CANONICAL_MANIFEST_MALFORMED_ARM_ROW"
+    product_id = str(arm_cfg["product_id"])
+    bank_origin = str(arm_cfg["cell_origin"])
+    v38 = _get_v38_module()
+    reg_rec = v38.resolve_canonical_product_variant(product_id, openislet_root=resolved_root)
+    if reg_rec is None:
+        return None, f"OWNER_REGISTRY_UNRESOLVED_PRODUCT:{product_id}"
+    tier_family = str(reg_rec["product_tier_family"])
+    expected_tier_family = "AUTOLOGOUS_D1B_AUTO_C" if bank_origin == "autologous_hiPSC" else "ALLOGENEIC_MCB_BANKED"
+    if tier_family != expected_tier_family:
+        return None, f"OWNER_REGISTRY_TIER_FAMILY_DISAGREEMENT:{tier_family}!={expected_tier_family}"
+    return {
+        "manifest": manifest_obj,
+        "manifest_sha256": manifest_sha,
+        "manifest_path": str(mpath),
+        "product_id": product_id,
+        "bank_origin": bank_origin,
+        "tier_family": tier_family,
+        "canonical_product_def": reg_rec,
+        "resolved_root": resolved_root,
+    }, None
+
+
+def _make_canonical_gate0v_record_id_v2_round9(prefix: str, product_id: str, lot_id: str) -> str:
+    """Build a strict <=64-char canonical ASCII record_id matching ^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$."""
+    p_clean = product_id or "UNKNOWN_PRODUCT"
+    l_clean = lot_id or "UNKNOWN_LOT"
+    cand = f"{prefix}:{p_clean}:{l_clean}"
+    if len(cand) <= 64 and _re_g0v.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,63}", cand):
+        return cand
+    short_h = hashlib.sha256(f"{prefix}:{p_clean}:{l_clean}".encode("utf-8")).hexdigest()[:16]
+    pref_clean = _re_g0v.sub(r"[^A-Za-z0-9._:-]+", "-", prefix).strip("-._:") or "G0V"
+    return f"{pref_clean[:24]}:{short_h}"
+
+
+def _make_fail_closed_gate0v_custody_receipt_v2_round7(
+    *,
+    decision: str,
+    authority_scope: str,
+    evidence_tier: str,
+    record_prefix: str,
+    product_id: str,
+    lot_id: str,
+    bank_id: str,
+    bank_origin: str,
+    manifest_sha: str,
+    construct_manifest_sha256: str,
+    dossier_id: str | None,
+    qa_signoff_id: str | None,
+    custody_failure_reasons: List[str],
+    extra_fields: Dict[str, Any] | None = None,
+) -> Dict[str, Any]:
+    body: Dict[str, Any] = {
+        "schema_revision": "v2_round5_unified",
+        "record_id": _make_canonical_gate0v_record_id_v2_round9(record_prefix, product_id, lot_id),
+        "gate_source": "GATE-0V",
+        "product_id": product_id or "",
+        "lot_id": lot_id or "",
+        "bank_id": bank_id or "",
+        "bank_origin": bank_origin or "",
+        "canonical_arm_manifest_sha256": manifest_sha or "",
+        "construct_manifest_sha256": construct_manifest_sha256 or "",
+        "evidence_tier": evidence_tier,
+        "evidence_class": "UNAUTHENTICATED_FAIL_OR_HOLD",
+        "operational_wetlab_authority": False,
+        "plumbing_control_only": False,
+        "decision": decision,
+        "authority_scope": authority_scope,
+        "bank_qualified": False,
+        "promotion_authorized": False,
+        "physical_qualification_complete": False,
+        "release_authorizing": False,
+        "modeled_qualification_only": False,
+        "custody_verification_mode": "GOVERNED_ON_DISK_OWNER_STORE_AUTHENTICATED",
+        "custody_authenticated": False,
+        "physical_dossier_id": dossier_id,
+        "qa_signoff_id": qa_signoff_id,
+        "custody_failure_reasons": [str(x) for x in custody_failure_reasons],
+        "lineages_verified": [],
+        "whole_graft_stressed_tested": False,
+    }
+    if extra_fields:
+        for k, v in extra_fields.items():
+            if k not in ("archive_sha256", "record_sha256"):
+                body[k] = v
+    return _seal_gate0v_receipt_v2_round5(body)
+
+
+def emit_gate0v_modeled_receipt_v2_round5(
+    composite_result: Dict[str, Any],
+    *,
+    arm_id: str,
+    lot_id: str,
+    bank_id: str,
+    construct_manifest_sha256: str,
+    canonical_manifest_path: Path | str | None = None,
+    canonical_arm_manifest: Dict[str, Any] | None = None,
+    canonical_arm_manifest_sha256: str | None = None,
+    openislet_root: Path | None = None,
+) -> Dict[str, Any]:
+    """Wrap an actual owning evaluate_composite_clinical_release() solver result into a sealed
+    v2_round5_unified GATE-0V receipt strictly scoped to MODELED_COMPUTATIONAL_ONLY.
+    Derives canonical_arm_manifest_sha256 strictly from governed manifest bytes when available and
+    rejects authenticated physical wet-lab dossiers (non-substitution invariant)."""
+    if not isinstance(composite_result, dict):
+        raise ValueError("composite_result must be a dict emitted by evaluate_composite_clinical_release")
+    if composite_result.get("dossier_type") == "AUTHENTICATED_PHYSICAL_WETLAB_GATE0V_DOSSIER":
+        raise ValueError("NON_SUBSTITUTION_ERROR: physical wet-lab dossier cannot be wrapped as a modeled composite result")
+    if composite_result.get("physical_qualification_complete") is True:
+        raise ValueError("NON_SUBSTITUTION_ERROR: modeled receipt adapter requires physical_qualification_complete=False")
+    if "composite_verdict" not in composite_result or "qualification_scope" not in composite_result:
+        raise ValueError("composite_result missing required evaluate_composite_clinical_release keys (composite_verdict, qualification_scope)")
+    if not _is_clean_nonempty_str(lot_id) or not _is_clean_nonempty_str(bank_id):
+        raise ValueError("lot_id and bank_id must be non-empty trimmed strings")
+    if not _is_valid_sha256_hex(construct_manifest_sha256):
+        raise ValueError(f"Invalid construct_manifest_sha256={construct_manifest_sha256!r}")
+
+    ctx, ctx_err = _resolve_governed_manifest_and_arm_v2_round8(
+        arm_id=arm_id,
+        canonical_manifest_path=canonical_manifest_path,
+        openislet_root=openislet_root,
+    )
+    if ctx is None:
+        raise ValueError(f"Governed canonical manifest resolution failed for modeled receipt: {ctx_err}")
+    manifest_sha = str(ctx["manifest_sha256"])
+    if canonical_arm_manifest_sha256 is not None and str(canonical_arm_manifest_sha256) != manifest_sha:
+        raise ValueError(
+            f"FAIL_CANONICAL_MANIFEST_SHA256_MISMATCH: caller supplied {canonical_arm_manifest_sha256!r} != governed bytes {manifest_sha!r}"
+        )
+    product_id = str(ctx["product_id"])
+    bank_origin = str(ctx["bank_origin"])
+    solver_digest = _canonical_sha256_v2_round5(composite_result)
+    return _seal_gate0v_receipt_v2_round5({
+        "schema_revision": "v2_round5_unified",
+        "record_id": _make_canonical_gate0v_record_id_v2_round9("G0V-MOD", product_id, lot_id),
+        "gate_source": "GATE-0V",
+        "product_id": product_id,
+        "lot_id": lot_id,
+        "bank_id": bank_id,
+        "bank_origin": bank_origin,
+        "canonical_arm_manifest_sha256": manifest_sha,
+        "construct_manifest_sha256": construct_manifest_sha256,
+        "evidence_tier": "MODELED_COMPUTATIONAL_ONLY",
+        "evidence_class": "MODELED_COMPUTATIONAL_ONLY",
+        "operational_wetlab_authority": False,
+        "plumbing_control_only": False,
+        "decision": str(composite_result["composite_verdict"]),
+        "authority_scope": "MODELED_COMPUTATIONAL_ONLY",
+        "bank_qualified": False,
+        "promotion_authorized": False,
+        "physical_qualification_complete": False,
+        "release_authorizing": False,
+        "modeled_qualification_only": True,
+        "qualification_scope": str(composite_result.get("qualification_scope") or QUALIFICATION_SCOPE_MODELED_PENDING_PHYSICAL),
+        "producer_composite_verdict": str(composite_result["composite_verdict"]),
+        "producer_composite_result_sha256": solver_digest,
+        "lineages_verified": sorted(_GY030_REQUIRED_5_LINEAGES),
+        "whole_graft_stressed_tested": False,
+    })
+
+
+_SYNTHETIC_FORBIDDEN_TOP_LEVEL_SIMULATION_KEYS_V2_ROUND13 = (
+    "owner_gate0v_qualification_tier",
+    "owner_gate0v_verdict",
+    "lineages_verified",
+    "whole_graft_stressed_tested",
+    "estimand1_u_esc",
+    "estimand2_u_cond",
+    "caspase_fold_activity",
+    "five_virus_max_fold_vs_wt",
+    "nhs20_cdc_c5b9_u95_pct",
+)
+
+
+def _is_synthetic_plumbing_installation_v2_round13(trust_ctx: Dict[str, Any] | None) -> bool:
+    """Audit R12-06: Determine whether a verified trust_ctx belongs to a synthetic/plumbing control
+    installation (as opposed to an OWNER_PROVISIONED_PRODUCTION installation)."""
+    if not isinstance(trust_ctx, dict):
+        return False
+    t_mode = str(trust_ctx.get("provenance_mode") or "")
+    i_mode = str(trust_ctx.get("installation_provenance_mode") or "")
+    inst_id = str(trust_ctx.get("installation_id") or "")
+    is_prod = (
+        t_mode == "OWNER_PROVISIONED_PRODUCTION"
+        and i_mode == "OWNER_PROVISIONED_PRODUCTION_INSTALLATION"
+        and not any(
+            tok in s.upper()
+            for s in (t_mode, i_mode, inst_id)
+            for tok in _SYNTHETIC_ISSUER_FORBIDDEN_MARKERS_V2_ROUND10
+        )
+    )
+    return not is_prod
+
+
+def _finalize_gate0v_cli_receipt(
+    raw_receipt: Dict[str, Any],
+    *,
+    is_synthetic_plumbing: bool,
+) -> Dict[str, Any]:
+    """Audit R12-06: Single unified receipt finalizer routed across EVERY return path (PASS,
+    FAIL/adverse, AND HOLD) of `issue_gate0v_physical_receipt_from_governed_root`.
+    Whenever `is_synthetic_plumbing` is True, strips ALL production-named simulation/evaluation
+    fields from top level into `synthetic_plumbing_simulation`, enforces all 5 authority flags
+    strictly False, sets uniform SYNTHETIC_FIXTURE / SYNTHETIC_PLUMBING_CONTROL_FIXTURE /
+    plumbing_control_only=True typing, assigns a safe non-authorizing decision
+    (`SYNTHETIC_SELF_TEST_PASS` / `SYNTHETIC_SELF_TEST_FAIL` / `SYNTHETIC_SELF_TEST_HOLD`),
+    and seals `archive_sha256`."""
+    body = copy.deepcopy({k: v for k, v in raw_receipt.items() if k not in ("archive_sha256", "record_sha256")})
+    if not is_synthetic_plumbing:
+        return _seal_gate0v_receipt_v2_round5(body)
+
+    orig_decision = str(body.get("decision") or "")
+    orig_scope = str(body.get("authority_scope") or "")
+    orig_ev_tier = str(body.get("evidence_tier") or "")
+    orig_bank_qual = bool(body.get("bank_qualified", False))
+    orig_promo = bool(body.get("promotion_authorized", False))
+    orig_phys = bool(body.get("physical_qualification_complete", False))
+    orig_rel_auth = bool(body.get("release_authorizing", False))
+
+    if orig_decision.startswith("PASS_") or orig_decision == "SYNTHETIC_SELF_TEST_PASS" or orig_phys is True:
+        sim_outcome = "PASS"
+        safe_decision = "SYNTHETIC_SELF_TEST_PASS"
+        synth_prefix = "G0V-SYNTH"
+    elif orig_decision.startswith("HOLD_") or orig_decision == "SYNTHETIC_SELF_TEST_HOLD" or orig_ev_tier == "UNAUTHENTICATED_HOLD":
+        sim_outcome = "HOLD"
+        safe_decision = "SYNTHETIC_SELF_TEST_HOLD"
+        synth_prefix = "G0V-SYNTH-HOLD"
+    else:
+        sim_outcome = "FAIL"
+        safe_decision = "SYNTHETIC_SELF_TEST_FAIL"
+        synth_prefix = "G0V-SYNTH-FAIL"
+
+    qual_tier_val = body.pop("owner_gate0v_qualification_tier", None)
+    eval_verdict_val = body.pop("owner_gate0v_verdict", None)
+    lineages_val = body.pop("lineages_verified", None)
+    whole_graft_val = body.pop("whole_graft_stressed_tested", None)
+    sim_metrics: Dict[str, Any] = {}
+    for mk in (
+        "estimand1_u_esc",
+        "estimand2_u_cond",
+        "caspase_fold_activity",
+        "five_virus_max_fold_vs_wt",
+        "nhs20_cdc_c5b9_u95_pct",
+    ):
+        if mk in body:
+            sim_metrics[mk] = body.pop(mk)
+
+    existing_sim = body.get("synthetic_plumbing_simulation")
+    sim_block: Dict[str, Any] = copy.deepcopy(existing_sim) if isinstance(existing_sim, dict) else {}
+    sim_block["simulated_outcome"] = sim_outcome
+    sim_block["all_criteria_satisfied"] = (sim_outcome == "PASS")
+    if qual_tier_val is not None or "simulated_qualification_tier" not in sim_block:
+        sim_block["simulated_qualification_tier"] = qual_tier_val
+    if eval_verdict_val is not None or "simulated_evaluator_verdict" not in sim_block:
+        sim_block["simulated_evaluator_verdict"] = eval_verdict_val
+    if lineages_val is not None or "simulated_five_lineage_verified" not in sim_block:
+        sim_block["simulated_five_lineage_verified"] = list(lineages_val) if isinstance(lineages_val, list) else []
+    if whole_graft_val is not None or "simulated_whole_graft_passed" not in sim_block:
+        sim_block["simulated_whole_graft_passed"] = bool(whole_graft_val) if whole_graft_val is not None else False
+    if "simulated_decision" not in sim_block:
+        sim_block["simulated_decision"] = orig_decision
+    if "simulated_authority_scope" not in sim_block:
+        sim_block["simulated_authority_scope"] = orig_scope
+    if "simulated_bank_qualified" not in sim_block:
+        sim_block["simulated_bank_qualified"] = orig_bank_qual
+    if "simulated_physical_pass" not in sim_block:
+        sim_block["simulated_physical_pass"] = (sim_outcome == "PASS")
+    if "simulated_promotion_pass" not in sim_block:
+        sim_block["simulated_promotion_pass"] = orig_promo
+    if "simulated_release_authorizing" not in sim_block:
+        sim_block["simulated_release_authorizing"] = orig_rel_auth
+    if sim_metrics:
+        sim_block["simulated_metrics"] = sim_metrics
+
+    body["record_id"] = _make_canonical_gate0v_record_id_v2_round9(
+        synth_prefix,
+        str(body.get("product_id") or ""),
+        str(body.get("lot_id") or ""),
+    )
+    body["evidence_tier"] = "SYNTHETIC_FIXTURE"
+    body["evidence_class"] = "SYNTHETIC_PLUMBING_CONTROL_FIXTURE"
+    body["plumbing_control_only"] = True
+    body["operational_wetlab_authority"] = False
+    body["bank_qualified"] = False
+    body["promotion_authorized"] = False
+    body["physical_qualification_complete"] = False
+    body["release_authorizing"] = False
+    body["decision"] = safe_decision
+    body["authority_scope"] = "SYNTHETIC_SELF_TEST"
+    body["custody_verification_mode"] = "SYNTHETIC_PLUMBING_CONTROL_FIXTURE_ONLY"
+    body["synthetic_plumbing_simulation"] = sim_block
+    for _fk in _SYNTHETIC_FORBIDDEN_TOP_LEVEL_SIMULATION_KEYS_V2_ROUND13:
+        body.pop(_fk, None)
+    return _seal_gate0v_receipt_v2_round5(body)
+
+
+def issue_gate0v_physical_receipt_from_governed_root(
+    lookup_request: _AbcMapping[str, Any] | None = None,
+    *,
+    arm_id: Any = None,
+    lot_id: Any = None,
+    bank_id: Any = None,
+    product_id: Any = None,
+    construct_manifest_sha256: Any = None,
+    dossier_id: Any = None,
+    qa_signoff_id: Any = None,
+    expected_dossier_sha256: Any = None,
+    expected_qa_signoff_sha256: Any = None,
+    expected_canonical_manifest_sha256: Any = None,
+    release_scope: Any = None,
+    governed_store_root: Path | str | None = None,
+    canonical_manifest_path: Path | str | None = None,
+    openislet_root: Path | None = None,
+) -> Tuple[Dict[str, Any], int]:
+    """Audit R7-06 + R7-07 + R7-12 + R12-06 governed Gate 0V physical receipt producer entry point.
+    Reads ONLY separately governed on-disk stores (`physical_dossiers/`, `qa_signoffs/`,
+    `qa_issuer_registry.json`, `trusted_qualification_store.json`), derives
+    `canonical_arm_manifest_sha256` strictly from governed manifest bytes, validates independent
+    QA issuer authority, enforces owner product-family qualification tier rules via
+    `v38.is_qualification_tier_allowed_for_product`, validates all 5 quantitative Gate 0V domains
+    with typed safe finite conversions, executes the real owner `v38.evaluate_wholegraft_gate0v_and_stress_ap1903`
+    before issuing or registering authority, routes EVERY return path (PASS, FAIL/adverse, AND HOLD)
+    through `_finalize_gate0v_cli_receipt`, and registers passing receipts strictly ONCE under
+    `<governed_store_root>/issued_receipts/<archive_sha256>.json`.
+
+    Returns `(receipt_dict, exit_code)` where exit_code is 0 (PASS), 2 (HOLD), or 3 (FAIL)."""
+    # Audit R8-03, R9-03 & R12-06: Load & verify owner-configured trust anchor + installation identity
+    # upfront so EVERY return path knows whether this installation is synthetic plumbing vs production!
+    resolved_root_pre = _resolve_openislet_root(openislet_root)
+    trust_ctx, trust_err = _load_and_verify_owner_trust_config_v2_round9(resolved_root_pre)
+    is_synthetic_installation = _is_synthetic_plumbing_installation_v2_round13(trust_ctx)
+
+    def _return_finalized(raw_rec: Dict[str, Any], rc: int, *, force_synthetic: bool = False) -> Tuple[Dict[str, Any], int]:
+        return (
+            _finalize_gate0v_cli_receipt(
+                raw_rec,
+                is_synthetic_plumbing=(is_synthetic_installation or force_synthetic),
+            ),
+            rc,
+        )
+
+    req_map: Dict[str, Any] = {}
+    if lookup_request is not None:
+        if not isinstance(lookup_request, _AbcMapping):
+            return _return_finalized(
+                _make_fail_closed_gate0v_custody_receipt_v2_round7(
+                    decision="FAIL_MALFORMED_ARCHIVED_MEASUREMENT",
+                    authority_scope="REJECTED_MALFORMED_ARCHIVED_MEASUREMENT",
+                    evidence_tier="UNAUTHENTICATED_FAIL",
+                    record_prefix="G0V-MALFORMED-FAIL",
+                    product_id="",
+                    lot_id="",
+                    bank_id="",
+                    bank_origin="",
+                    manifest_sha="",
+                    construct_manifest_sha256="",
+                    dossier_id=None,
+                    qa_signoff_id=None,
+                    custody_failure_reasons=[f"LOOKUP_REQUEST_NOT_MAPPING:{type(lookup_request).__name__}"],
+                ),
+                3,
+            )
+        req_map = dict(lookup_request)
+
+    def _pick_anchor(field_name: str, kw_val: Any) -> Any:
+        rv = req_map.get(field_name)
+        if rv is not None and kw_val is not None and rv != kw_val:
+            return ("__CONFLICT__", rv, kw_val)
+        return kw_val if kw_val is not None else rv
+
+    eff_arm_id = _pick_anchor("arm_id", arm_id)
+    eff_lot_id = _pick_anchor("lot_id", lot_id)
+    eff_bank_id = _pick_anchor("bank_id", bank_id)
+    eff_product_id = _pick_anchor("product_id", product_id)
+    eff_construct_sha = _pick_anchor("construct_manifest_sha256", construct_manifest_sha256)
+    eff_dossier_id = _pick_anchor("dossier_id", dossier_id)
+    eff_qa_signoff_id = _pick_anchor("qa_signoff_id", qa_signoff_id)
+    eff_exp_dossier_sha = _pick_anchor("expected_dossier_sha256", expected_dossier_sha256)
+    eff_exp_qa_sha = _pick_anchor("expected_qa_signoff_sha256", expected_qa_signoff_sha256)
+    eff_exp_manifest_sha = _pick_anchor("expected_canonical_manifest_sha256", expected_canonical_manifest_sha256)
+    if eff_exp_manifest_sha is None and "canonical_arm_manifest_sha256" in req_map:
+        eff_exp_manifest_sha = req_map.get("canonical_arm_manifest_sha256")
+    eff_req_scope = _pick_anchor("release_scope", release_scope)
+
+    # Check modeled non-substitution BEFORE anything else!
+    is_modeled_attempt = (
+        "composite_verdict" in req_map
+        or req_map.get("modeled_qualification_only") is True
+        or (isinstance(req_map.get("authority_scope"), str) and req_map.get("authority_scope") in _FORBIDDEN_MODELED_SCOPES_V2_ROUND8)
+        or (isinstance(req_map.get("evidence_tier"), str) and req_map.get("evidence_tier") in _FORBIDDEN_MODELED_SCOPES_V2_ROUND8)
+        or (isinstance(req_map.get("qualification_scope"), str) and req_map.get("qualification_scope") in _FORBIDDEN_MODELED_SCOPES_V2_ROUND8)
+    )
+
+    # Resolve governed manifest bytes FIRST (Audit R7-07: hash strictly derived from disk bytes!)
+    if isinstance(eff_arm_id, tuple) and eff_arm_id and eff_arm_id[0] == "__CONFLICT__":
+        return _return_finalized(
+            _make_fail_closed_gate0v_custody_receipt_v2_round7(
+                decision="FAIL_PHYSICAL_EVIDENCE_CUSTODY_MISMATCH",
+                authority_scope="REJECTED_CUSTODY_MISMATCH",
+                evidence_tier="UNAUTHENTICATED_FAIL",
+                record_prefix="G0V-CUSTODY-FAIL",
+                product_id=_safe_str_v2_round8(eff_product_id),
+                lot_id=_safe_str_v2_round8(eff_lot_id),
+                bank_id=_safe_str_v2_round8(eff_bank_id),
+                bank_origin="",
+                manifest_sha="",
+                construct_manifest_sha256=_safe_str_v2_round8(eff_construct_sha),
+                dossier_id=_safe_str_v2_round8(eff_dossier_id) or None,
+                qa_signoff_id=_safe_str_v2_round8(eff_qa_signoff_id) or None,
+                custody_failure_reasons=["CONFLICTING_LOOKUP_ANCHOR:arm_id"],
+            ),
+            3,
+        )
+    if eff_arm_id is not None and not isinstance(eff_arm_id, str):
+        return _return_finalized(
+            _make_fail_closed_gate0v_custody_receipt_v2_round7(
+                decision="FAIL_MALFORMED_ARCHIVED_MEASUREMENT",
+                authority_scope="REJECTED_MALFORMED_ARCHIVED_MEASUREMENT",
+                evidence_tier="UNAUTHENTICATED_FAIL",
+                record_prefix="G0V-MALFORMED-FAIL",
+                product_id=_safe_str_v2_round8(eff_product_id),
+                lot_id=_safe_str_v2_round8(eff_lot_id),
+                bank_id=_safe_str_v2_round8(eff_bank_id),
+                bank_origin="",
+                manifest_sha="",
+                construct_manifest_sha256=_safe_str_v2_round8(eff_construct_sha),
+                dossier_id=_safe_str_v2_round8(eff_dossier_id) or None,
+                qa_signoff_id=_safe_str_v2_round8(eff_qa_signoff_id) or None,
+                custody_failure_reasons=[f"MALFORMED_ARM_ID_TYPE:{type(eff_arm_id).__name__}"],
+            ),
+            3,
+        )
+
+    if trust_ctx is None:
+        is_inst_id_err = isinstance(trust_err, str) and trust_err.startswith("INSTALLATION_IDENTITY::")
+        return _return_finalized(
+            _make_fail_closed_gate0v_custody_receipt_v2_round7(
+                decision="FAIL_UNTRUSTED_INSTALLATION_IDENTITY" if is_inst_id_err else "FAIL_UNTRUSTED_STORE_OR_MANIFEST_PATH",
+                authority_scope="REJECTED_UNTRUSTED_INSTALLATION_IDENTITY" if is_inst_id_err else "REJECTED_UNTRUSTED_TRUST_ANCHOR",
+                evidence_tier="UNAUTHENTICATED_FAIL",
+                record_prefix="G0V-INSTID-FAIL" if is_inst_id_err else "G0V-TRUST-FAIL",
+                product_id=_safe_str_v2_round8(eff_product_id),
+                lot_id=_safe_str_v2_round8(eff_lot_id),
+                bank_id=_safe_str_v2_round8(eff_bank_id),
+                bank_origin="",
+                manifest_sha="",
+                construct_manifest_sha256=_safe_str_v2_round8(eff_construct_sha),
+                dossier_id=_safe_str_v2_round8(eff_dossier_id) or None,
+                qa_signoff_id=_safe_str_v2_round8(eff_qa_signoff_id) or None,
+                custody_failure_reasons=[f"OWNER_TRUST_CONFIG_REJECTED:{trust_err}"],
+            ),
+            3,
+        )
+
+    # Reject any caller-supplied canonical_manifest_path that is a symlink or diverges from configured owner anchor!
+    if canonical_manifest_path is not None:
+        if not isinstance(canonical_manifest_path, (Path, str)):
+            return _return_finalized(
+                _make_fail_closed_gate0v_custody_receipt_v2_round7(
+                    decision="FAIL_UNTRUSTED_STORE_OR_MANIFEST_PATH",
+                    authority_scope="REJECTED_UNTRUSTED_TRUST_ANCHOR",
+                    evidence_tier="UNAUTHENTICATED_FAIL",
+                    record_prefix="G0V-TRUST-FAIL",
+                    product_id=_safe_str_v2_round8(eff_product_id),
+                    lot_id=_safe_str_v2_round8(eff_lot_id),
+                    bank_id=_safe_str_v2_round8(eff_bank_id),
+                    bank_origin="",
+                    manifest_sha="",
+                    construct_manifest_sha256=_safe_str_v2_round8(eff_construct_sha),
+                    dossier_id=_safe_str_v2_round8(eff_dossier_id) or None,
+                    qa_signoff_id=_safe_str_v2_round8(eff_qa_signoff_id) or None,
+                    custody_failure_reasons=[f"UNTRUSTED_MANIFEST_PATH_TYPE:{type(canonical_manifest_path).__name__}"],
+                ),
+                3,
+            )
+        caller_mpath = Path(canonical_manifest_path)
+        if caller_mpath.is_symlink() or caller_mpath.resolve() != trust_ctx["canonical_manifest_resolved"]:
+            return _return_finalized(
+                _make_fail_closed_gate0v_custody_receipt_v2_round7(
+                    decision="FAIL_UNTRUSTED_STORE_OR_MANIFEST_PATH",
+                    authority_scope="REJECTED_UNTRUSTED_TRUST_ANCHOR",
+                    evidence_tier="UNAUTHENTICATED_FAIL",
+                    record_prefix="G0V-TRUST-FAIL",
+                    product_id=_safe_str_v2_round8(eff_product_id),
+                    lot_id=_safe_str_v2_round8(eff_lot_id),
+                    bank_id=_safe_str_v2_round8(eff_bank_id),
+                    bank_origin="",
+                    manifest_sha="",
+                    construct_manifest_sha256=_safe_str_v2_round8(eff_construct_sha),
+                    dossier_id=_safe_str_v2_round8(eff_dossier_id) or None,
+                    qa_signoff_id=_safe_str_v2_round8(eff_qa_signoff_id) or None,
+                    custody_failure_reasons=["CALLER_CANONICAL_MANIFEST_PATH_OUTSIDE_OWNER_TRUST_ANCHOR"],
+                ),
+                3,
+            )
+
+    ctx, ctx_err = _resolve_governed_manifest_and_arm_v2_round8(
+        arm_id=eff_arm_id,
+        canonical_manifest_path=trust_ctx["canonical_manifest_raw_path"],
+        openislet_root=resolved_root_pre,
+    )
+    if ctx is None:
+        is_hold_manifest = ctx_err in ("CANONICAL_MANIFEST_UNAVAILABLE",)
+        return _return_finalized(
+            _make_fail_closed_gate0v_custody_receipt_v2_round7(
+                decision="HOLD_PHYSICAL_EVIDENCE_UNAVAILABLE" if is_hold_manifest else "FAIL_PHYSICAL_EVIDENCE_CUSTODY_MISMATCH",
+                authority_scope="UNQUALIFIED_PENDING_PHYSICAL_EVIDENCE" if is_hold_manifest else "REJECTED_CUSTODY_MISMATCH",
+                evidence_tier="UNAUTHENTICATED_HOLD" if is_hold_manifest else "UNAUTHENTICATED_FAIL",
+                record_prefix="G0V-CUSTODY-HOLD" if is_hold_manifest else "G0V-CUSTODY-FAIL",
+                product_id=_safe_str_v2_round8(eff_product_id),
+                lot_id=_safe_str_v2_round8(eff_lot_id),
+                bank_id=_safe_str_v2_round8(eff_bank_id),
+                bank_origin="",
+                manifest_sha="",
+                construct_manifest_sha256=_safe_str_v2_round8(eff_construct_sha),
+                dossier_id=_safe_str_v2_round8(eff_dossier_id) or None,
+                qa_signoff_id=_safe_str_v2_round8(eff_qa_signoff_id) or None,
+                custody_failure_reasons=[ctx_err or "CANONICAL_MANIFEST_RESOLUTION_FAILED"],
+            ),
+            2 if is_hold_manifest else 3,
+        )
+
+    canonical_product_id = str(ctx["product_id"])
+    bank_origin = str(ctx["bank_origin"])
+    tier_family = str(ctx["tier_family"])
+    canonical_product_def = ctx["canonical_product_def"]
+    manifest_sha = str(ctx["manifest_sha256"])
+    resolved_root: Path = ctx["resolved_root"]
+    v38 = _get_v38_module()
+
+    def _emit_fail(decision: str, scope: str, prefix: str, reasons: List[str], extra: Dict[str, Any] | None = None) -> Tuple[Dict[str, Any], int]:
+        return _return_finalized(
+            _make_fail_closed_gate0v_custody_receipt_v2_round7(
+                decision=decision,
+                authority_scope=scope,
+                evidence_tier="UNAUTHENTICATED_FAIL",
+                record_prefix=prefix,
+                product_id=canonical_product_id,
+                lot_id=_safe_str_v2_round8(eff_lot_id),
+                bank_id=_safe_str_v2_round8(eff_bank_id),
+                bank_origin=bank_origin,
+                manifest_sha=manifest_sha,
+                construct_manifest_sha256=_safe_str_v2_round8(eff_construct_sha),
+                dossier_id=_safe_str_v2_round8(eff_dossier_id) or None,
+                qa_signoff_id=_safe_str_v2_round8(eff_qa_signoff_id) or None,
+                custody_failure_reasons=reasons,
+                extra_fields=extra,
+            ),
+            3,
+        )
+
+    # Audit R8-03: Configured canonical manifest bytes MUST match owner trust-config SHA-256 pin!
+    if manifest_sha != trust_ctx["canonical_arm_manifest_sha256"]:
+        return _emit_fail(
+            "FAIL_CANONICAL_MANIFEST_SHA256_MISMATCH",
+            "REJECTED_MANIFEST_HASH_MISMATCH",
+            "G0V-MANIFEST-FAIL",
+            [f"GOVERNED_MANIFEST_BYTES_MISMATCH_OWNER_TRUST_PIN:{manifest_sha}!={trust_ctx['canonical_arm_manifest_sha256']}"],
+        )
+
+    if is_modeled_attempt:
+        return _emit_fail(
+            "FAIL_PHYSICAL_EVIDENCE_CUSTODY_MISMATCH",
+            "REJECTED_CUSTODY_MISMATCH",
+            "G0V-CUSTODY-FAIL",
+            ["NON_SUBSTITUTION_ERROR:MODELED_OUTPUT_REJECTED_AS_PHYSICAL_EVIDENCE"],
+        )
+
+    # Reject caller-supplied raw physical assay dicts (NEVER self-hash caller bodies!)
+    forbidden_present = sorted(_FORBIDDEN_CALLER_PHYSICAL_ASSAY_KEYS.intersection(req_map.keys()))
+    if forbidden_present:
+        return _emit_fail(
+            "FAIL_PHYSICAL_EVIDENCE_CUSTODY_MISMATCH",
+            "REJECTED_CUSTODY_MISMATCH",
+            "G0V-CUSTODY-FAIL",
+            [f"FORBIDDEN_CALLER_SUPPLIED_ASSAY_BODY_KEYS:{','.join(forbidden_present)}"],
+        )
+
+    # Check conflicting anchor arguments
+    conflict_reasons: List[str] = []
+    for fname, fval in (
+        ("lot_id", eff_lot_id),
+        ("bank_id", eff_bank_id),
+        ("product_id", eff_product_id),
+        ("construct_manifest_sha256", eff_construct_sha),
+        ("dossier_id", eff_dossier_id),
+        ("qa_signoff_id", eff_qa_signoff_id),
+        ("expected_dossier_sha256", eff_exp_dossier_sha),
+        ("expected_qa_signoff_sha256", eff_exp_qa_sha),
+        ("expected_canonical_manifest_sha256", eff_exp_manifest_sha),
+        ("release_scope", eff_req_scope),
+    ):
+        if isinstance(fval, tuple) and fval and fval[0] == "__CONFLICT__":
+            conflict_reasons.append(f"CONFLICTING_LOOKUP_ANCHOR:{fname}")
+    if conflict_reasons:
+        return _emit_fail(
+            "FAIL_PHYSICAL_EVIDENCE_CUSTODY_MISMATCH",
+            "REJECTED_CUSTODY_MISMATCH",
+            "G0V-CUSTODY-FAIL",
+            conflict_reasons,
+        )
+
+    # Audit R7-12: Typed check on lookup anchor types BEFORE any dict/path lookup (no TypeError on nested JSON!)
+    malformed_anchor_reasons: List[str] = []
+    for fname, fval in (
+        ("lot_id", eff_lot_id),
+        ("bank_id", eff_bank_id),
+        ("product_id", eff_product_id),
+        ("construct_manifest_sha256", eff_construct_sha),
+        ("dossier_id", eff_dossier_id),
+        ("qa_signoff_id", eff_qa_signoff_id),
+        ("expected_dossier_sha256", eff_exp_dossier_sha),
+        ("expected_qa_signoff_sha256", eff_exp_qa_sha),
+        ("expected_canonical_manifest_sha256", eff_exp_manifest_sha),
+        ("release_scope", eff_req_scope),
+    ):
+        if fval is not None and not isinstance(fval, str):
+            malformed_anchor_reasons.append(f"MALFORMED_LOOKUP_ANCHOR_TYPE:{fname}:{type(fval).__name__}")
+    if malformed_anchor_reasons:
+        return _emit_fail(
+            "FAIL_MALFORMED_ARCHIVED_MEASUREMENT",
+            "REJECTED_MALFORMED_ARCHIVED_MEASUREMENT",
+            "G0V-MALFORMED-FAIL",
+            malformed_anchor_reasons,
+        )
+
+    # Audit R7-07: If caller supplied expected_canonical_manifest_sha256, it MUST match governed manifest bytes!
+    if eff_exp_manifest_sha is not None and eff_exp_manifest_sha != manifest_sha:
+        return _emit_fail(
+            "FAIL_CANONICAL_MANIFEST_SHA256_MISMATCH",
+            "REJECTED_MANIFEST_HASH_MISMATCH",
+            "G0V-MANIFEST-FAIL",
+            [f"CALLER_CANONICAL_MANIFEST_SHA256_MISMATCH:{eff_exp_manifest_sha}!={manifest_sha}"],
+        )
+
+    # Resolve separately governed on-disk store root STRICTLY against owner trust anchor (Audit R7-06 & Audit R8-03)!
+    if governed_store_root is None:
+        store_root = trust_ctx["authorized_store_raw_path"]
+    elif isinstance(governed_store_root, (Path, str)):
+        caller_sroot = Path(governed_store_root)
+        if caller_sroot.is_symlink() or caller_sroot.resolve() != trust_ctx["authorized_store_resolved"]:
+            return _emit_fail(
+                "FAIL_UNTRUSTED_STORE_OR_MANIFEST_PATH",
+                "REJECTED_UNTRUSTED_TRUST_ANCHOR",
+                "G0V-TRUST-FAIL",
+                ["CALLER_GOVERNED_STORE_ROOT_OUTSIDE_OWNER_TRUST_ANCHOR"],
+            )
+        store_root = trust_ctx["authorized_store_raw_path"]
+    else:
+        return _emit_fail(
+            "FAIL_MUTABLE_CALLER_STORE_FORBIDDEN",
+            "REJECTED_MUTABLE_CALLER_STORE",
+            "G0V-STORE-FAIL",
+            [f"GOVERNED_STORE_ROOT_MUST_BE_PATH:{type(governed_store_root).__name__}"],
+        )
+
+    hold_reasons: List[str] = []
+    if not _is_clean_nonempty_str(eff_dossier_id):
+        hold_reasons.append("MISSING_LOOKUP_DOSSIER_ID")
+    elif not _is_safe_store_id_v2_round8(eff_dossier_id):
+        return _emit_fail(
+            "FAIL_PHYSICAL_EVIDENCE_CUSTODY_MISMATCH",
+            "REJECTED_CUSTODY_MISMATCH",
+            "G0V-CUSTODY-FAIL",
+            ["UNSAFE_LOOKUP_DOSSIER_ID"],
+        )
+    if not _is_clean_nonempty_str(eff_qa_signoff_id):
+        hold_reasons.append("MISSING_LOOKUP_QA_SIGNOFF_ID")
+    elif not _is_safe_store_id_v2_round8(eff_qa_signoff_id):
+        return _emit_fail(
+            "FAIL_PHYSICAL_EVIDENCE_CUSTODY_MISMATCH",
+            "REJECTED_CUSTODY_MISMATCH",
+            "G0V-CUSTODY-FAIL",
+            ["UNSAFE_LOOKUP_QA_SIGNOFF_ID"],
+        )
+    if store_root.is_symlink() or not store_root.is_dir():
+        hold_reasons.append("GOVERNED_OWNER_STORE_ROOT_UNAVAILABLE")
+
+    dossier_path = store_root / "physical_dossiers" / f"{eff_dossier_id}.json" if _is_safe_store_id_v2_round8(eff_dossier_id) else None
+    qa_path = store_root / "qa_signoffs" / f"{eff_qa_signoff_id}.json" if _is_safe_store_id_v2_round8(eff_qa_signoff_id) else None
+    issuer_reg_path = store_root / "qa_issuer_registry.json"
+
+    # Audit R8-03: If the governed store directory exists, an absent qa_issuer_registry.json is a hard FAIL (never HOLD/PASS)!
+    if not hold_reasons and not issuer_reg_path.is_file() and not issuer_reg_path.is_symlink():
+        return _emit_fail(
+            "FAIL_EMPTY_OR_MISSING_QA_ISSUER_REGISTRY",
+            "REJECTED_EMPTY_OR_MISSING_QA_ISSUER_REGISTRY",
+            "G0V-REGISTRY-FAIL",
+            ["ABSENT_QA_ISSUER_REGISTRY_IN_GOVERNED_STORE"],
+        )
+
+    if not hold_reasons:
+        if dossier_path is None or (not dossier_path.is_file() and not dossier_path.is_symlink()):
+            hold_reasons.append("ABSENT_PHYSICAL_DOSSIER_IN_GOVERNED_STORE")
+        if qa_path is None or (not qa_path.is_file() and not qa_path.is_symlink()):
+            hold_reasons.append("ABSENT_QA_SIGNOFF_IN_GOVERNED_STORE")
+
+    if hold_reasons:
+        return _return_finalized(
+            _make_fail_closed_gate0v_custody_receipt_v2_round7(
+                decision="HOLD_PHYSICAL_EVIDENCE_UNAVAILABLE",
+                authority_scope="UNQUALIFIED_PENDING_PHYSICAL_EVIDENCE",
+                evidence_tier="UNAUTHENTICATED_HOLD",
+                record_prefix="G0V-CUSTODY-HOLD",
+                product_id=canonical_product_id,
+                lot_id=_safe_str_v2_round8(eff_lot_id),
+                bank_id=_safe_str_v2_round8(eff_bank_id),
+                bank_origin=bank_origin,
+                manifest_sha=manifest_sha,
+                construct_manifest_sha256=_safe_str_v2_round8(eff_construct_sha),
+                dossier_id=_safe_str_v2_round8(eff_dossier_id) or None,
+                qa_signoff_id=_safe_str_v2_round8(eff_qa_signoff_id) or None,
+                custody_failure_reasons=hold_reasons,
+            ),
+            2,
+        )
+
+    # Load immutable on-disk governed files cleanly (no uncaught JSON/symlink/type errors!)
+    dossier_obj, d_load_err = _safe_load_governed_json_v2_round8(dossier_path)  # type: ignore[arg-type]
+    qa_obj, q_load_err = _safe_load_governed_json_v2_round8(qa_path)  # type: ignore[arg-type]
+    issuer_reg_raw_sha: str | None = None
+    if issuer_reg_path.is_file() and not issuer_reg_path.is_symlink():
+        try:
+            issuer_reg_raw_sha = hashlib.sha256(issuer_reg_path.read_bytes()).hexdigest()
+        except OSError:
+            issuer_reg_raw_sha = None
+    issuer_reg_obj, reg_load_err = _safe_load_governed_json_v2_round8(issuer_reg_path)
+
+    empty_registry_reasons: List[str] = []
+    registry_pin_reasons: List[str] = []
+    malformed_reasons: List[str] = []
+    missing_dossier_manifest_reasons: List[str] = []
+    missing_qa_manifest_reasons: List[str] = []
+    manifest_mismatch_reasons: List[str] = []
+    issuer_auth_reasons: List[str] = []
+    tier_rule_reasons: List[str] = []
+    adverse_qual_reasons: List[str] = []
+    custody_reasons: List[str] = []
+
+    if d_load_err is not None:
+        malformed_reasons.append(f"DOSSIER_LOAD_ERROR:{d_load_err}")
+    elif not isinstance(dossier_obj, dict):
+        malformed_reasons.append(f"OWNER_DOSSIER_NOT_MAPPING:{type(dossier_obj).__name__}")
+    if q_load_err is not None:
+        malformed_reasons.append(f"QA_SIGNOFF_LOAD_ERROR:{q_load_err}")
+    elif not isinstance(qa_obj, dict):
+        malformed_reasons.append(f"OWNER_QA_SIGNOFF_NOT_MAPPING:{type(qa_obj).__name__}")
+    if reg_load_err is not None:
+        if reg_load_err == "FILE_NOT_FOUND":
+            empty_registry_reasons.append(f"QA_ISSUER_REGISTRY_LOAD_ERROR:{reg_load_err}")
+        elif reg_load_err == "SYMLINK_FORBIDDEN":
+            registry_pin_reasons.append(f"QA_ISSUER_REGISTRY_LOAD_ERROR:{reg_load_err}")
+        else:
+            issuer_auth_reasons.append(f"QA_ISSUER_REGISTRY_LOAD_ERROR:{reg_load_err}")
+    elif not isinstance(issuer_reg_obj, dict):
+        empty_registry_reasons.append("QA_ISSUER_REGISTRY_NOT_MAPPING")
+
+    # Validate caller identity anchors
+    if not _is_clean_nonempty_str(eff_lot_id):
+        custody_reasons.append("INVALID_LOT_ID")
+    if not _is_clean_nonempty_str(eff_bank_id):
+        custody_reasons.append("INVALID_BANK_ID")
+    if not _is_clean_nonempty_str(eff_product_id):
+        custody_reasons.append("MISSING_LOOKUP_PRODUCT_ID")
+    elif eff_product_id != canonical_product_id:
+        custody_reasons.append(f"PRODUCT_ID_MISMATCH:{eff_product_id}!={canonical_product_id}")
+    if not _is_safe_sha256_v2_round8(eff_construct_sha):
+        custody_reasons.append("INVALID_CONSTRUCT_MANIFEST_SHA256")
+
+    # Validate QA issuer registry non-emptiness, owner trust pin, and self-digest (Audit R7-06 & Audit R8-03)!
+    verified_issuers: Dict[str, Any] = {}
+    if isinstance(issuer_reg_obj, dict):
+        issuers_raw = issuer_reg_obj.get("issuers")
+        if not isinstance(issuers_raw, dict) or len(issuers_raw) == 0:
+            empty_registry_reasons.append(
+                f"QA_ISSUER_REGISTRY_EMPTY_OR_INVALID_ISSUERS:{type(issuers_raw).__name__}:len={len(issuers_raw) if isinstance(issuers_raw, (dict, list)) else -1}"
+            )
+        else:
+            verified_issuers = issuers_raw
+        if issuer_reg_raw_sha != trust_ctx["qa_issuer_registry_sha256"]:
+            registry_pin_reasons.append(
+                f"QA_ISSUER_REGISTRY_OWNER_TRUST_PIN_MISMATCH:{issuer_reg_raw_sha}!={trust_ctx['qa_issuer_registry_sha256']}"
+            )
+        if issuer_reg_obj.get("schema_version") != _QA_ISSUER_REGISTRY_SCHEMA_V2_ROUND8:
+            issuer_auth_reasons.append("QA_ISSUER_REGISTRY_SCHEMA_INVALID")
+        reg_sha = issuer_reg_obj.get("registry_sha256")
+        if not _is_safe_sha256_v2_round8(reg_sha):
+            issuer_auth_reasons.append("QA_ISSUER_REGISTRY_SHA256_INVALID")
+        else:
+            recomp_reg_sha = _safe_canonical_sha256_v2_round8(
+                {k: v for k, v in issuer_reg_obj.items() if k != "registry_sha256"}
+            )
+            if recomp_reg_sha != reg_sha:
+                issuer_auth_reasons.append("QA_ISSUER_REGISTRY_DIGEST_TAMPER_MISMATCH")
+
+    # Validate archived physical dossier integrity, typed fields, quantitative thresholds & anchors
+    dossier_sha = ""
+    parsed_metrics: Dict[str, float] = {}
+    release_scope_val: str | None = None
+    if isinstance(dossier_obj, dict):
+        d_sha_raw = dossier_obj.get("archive_sha256")
+        if not _is_safe_sha256_v2_round8(d_sha_raw):
+            custody_reasons.append("DOSSIER_ARCHIVE_SHA256_INVALID")
+        else:
+            dossier_sha = str(d_sha_raw)
+            recomp_d = _safe_canonical_sha256_v2_round8(
+                {k: v for k, v in dossier_obj.items() if k not in ("archive_sha256", "record_sha256")}
+            )
+            if recomp_d is None:
+                malformed_reasons.append("DOSSIER_NON_CANONICALIZABLE_ARCHIVE")
+            elif recomp_d != dossier_sha:
+                custody_reasons.append("DOSSIER_DIGEST_TAMPER_MISMATCH")
+            if eff_exp_dossier_sha is not None and eff_exp_dossier_sha != dossier_sha:
+                custody_reasons.append("DOSSIER_EXPECTED_SHA256_MISMATCH")
+
+        if (
+            "composite_verdict" in dossier_obj
+            or dossier_obj.get("modeled_qualification_only") is True
+            or (isinstance(dossier_obj.get("authority_scope"), str) and dossier_obj.get("authority_scope") in _FORBIDDEN_MODELED_SCOPES_V2_ROUND8)
+            or (isinstance(dossier_obj.get("evidence_tier"), str) and dossier_obj.get("evidence_tier") in _FORBIDDEN_MODELED_SCOPES_V2_ROUND8)
+            or (isinstance(dossier_obj.get("qualification_scope"), str) and dossier_obj.get("qualification_scope") in _FORBIDDEN_MODELED_SCOPES_V2_ROUND8)
+        ):
+            custody_reasons.append("MODELED_DOSSIER_REJECTED_BY_PHYSICAL_CUSTODY")
+        if dossier_obj.get("dossier_type") != "AUTHENTICATED_PHYSICAL_WETLAB_GATE0V_DOSSIER":
+            custody_reasons.append("INVALID_PHYSICAL_DOSSIER_TYPE")
+        if dossier_obj.get("evidence_tier") != "AUTHENTICATED_ARCHIVED_WETLAB":
+            custody_reasons.append("INVALID_PHYSICAL_DOSSIER_EVIDENCE_TIER")
+        if dossier_obj.get("physical_qualification_complete") is not True:
+            if not isinstance(dossier_obj.get("physical_qualification_complete"), bool):
+                malformed_reasons.append("MALFORMED_PHYSICAL_QUALIFICATION_COMPLETE_TYPE")
+            else:
+                custody_reasons.append("DOSSIER_PHYSICAL_QUALIFICATION_INCOMPLETE")
+        if dossier_obj.get("whole_graft_stressed_tested") is not True:
+            if not isinstance(dossier_obj.get("whole_graft_stressed_tested"), bool):
+                malformed_reasons.append("MALFORMED_WHOLEGRAFT_STRESSED_TYPE")
+            else:
+                adverse_qual_reasons.append("FAIL_GATE0V_WHOLEGRAFT_STRESSED_NOT_TESTED")
+
+        lin_ok, lin_err, lin_malformed = _safe_validate_5_lineages_v2_round8(dossier_obj.get("lineages_verified"))
+        if not lin_ok:
+            if lin_malformed:
+                malformed_reasons.append(f"MALFORMED_LINEAGES:{lin_err}")
+            else:
+                adverse_qual_reasons.append(lin_err or "DOSSIER_5_LINEAGES_INCOMPLETE")
+
+        raw_rscope = dossier_obj.get("release_scope")
+        if not isinstance(raw_rscope, str):
+            malformed_reasons.append(f"MALFORMED_RELEASE_SCOPE_TYPE:{type(raw_rscope).__name__}")
+        elif raw_rscope not in ("CLINICAL_LOT_RELEASE", "BANK_QUALIFICATION_ONLY"):
+            custody_reasons.append("DOSSIER_INVALID_RELEASE_SCOPE")
+        else:
+            release_scope_val = raw_rscope
+            if eff_req_scope is not None and eff_req_scope != release_scope_val:
+                custody_reasons.append(f"CALLER_RELEASE_SCOPE_MISMATCH:{eff_req_scope}!={release_scope_val}")
+
+        # Audit R8-09: Mandatory canonical_arm_manifest_sha256 attestation on archived physical dossier!
+        d_msha = dossier_obj.get("canonical_arm_manifest_sha256")
+        if d_msha is None:
+            missing_dossier_manifest_reasons.append("MISSING_DOSSIER_CANONICAL_ARM_MANIFEST_SHA256")
+        elif not isinstance(d_msha, str):
+            malformed_reasons.append("MALFORMED_DOSSIER_MANIFEST_SHA_TYPE")
+        elif not _is_safe_sha256_v2_round8(d_msha):
+            missing_dossier_manifest_reasons.append("INVALID_OR_EMPTY_DOSSIER_CANONICAL_ARM_MANIFEST_SHA256")
+        elif d_msha != manifest_sha:
+            manifest_mismatch_reasons.append(f"DOSSIER_CANONICAL_MANIFEST_SHA256_MISMATCH:{d_msha}!={manifest_sha}")
+
+        # Audit R7-12 + R7-07: Guarded finite numeric check + ALL 5 quantitative Gate 0V thresholds!
+        for num_f in _PHYSICAL_ASSAY_NUMERIC_FIELDS:
+            ok_n, fv_n, err_n = _safe_finite_number_v2_round8(dossier_obj.get(num_f))
+            if not ok_n or fv_n is None:
+                malformed_reasons.append(f"MALFORMED_NUMERIC_MEASUREMENT:{num_f}:{err_n}")
+            else:
+                parsed_metrics[num_f] = fv_n
+
+        if "estimand1_u_esc" in parsed_metrics:
+            v = parsed_metrics["estimand1_u_esc"]
+            if v < 0.0 or v > 1.0e-4:
+                adverse_qual_reasons.append(f"FAIL_GATE0V_ESTIMAND1_U_ESC_GT_1E_MINUS_4:{v}")
+        if "estimand2_u_cond" in parsed_metrics:
+            v = parsed_metrics["estimand2_u_cond"]
+            if v < 0.0 or v > 1.0e-3:
+                adverse_qual_reasons.append(f"FAIL_GATE0V_ESTIMAND2_U_COND_GT_1E_MINUS_3:{v}")
+        if "caspase_fold_activity" in parsed_metrics:
+            v = parsed_metrics["caspase_fold_activity"]
+            if v < 5.0:
+                adverse_qual_reasons.append(f"FAIL_GATE0V_CASPASE_FOLD_ACTIVITY_LT_5X:{v}")
+        if "five_virus_max_fold_vs_wt" in parsed_metrics:
+            v = parsed_metrics["five_virus_max_fold_vs_wt"]
+            if v <= 0.0 or v > 1.20:
+                adverse_qual_reasons.append(f"FAIL_GATE0V_FIVE_VIRUS_INFECTIVITY_EXCEEDED:{v}")
+        if "nhs20_cdc_c5b9_u95_pct" in parsed_metrics:
+            v = parsed_metrics["nhs20_cdc_c5b9_u95_pct"]
+            if v < 0.0 or v > 5.0:
+                adverse_qual_reasons.append(f"FAIL_GATE0V_NHS20_CDC_LYSIS_GT_5PCT:{v}")
+
+        # 6-anchor identity binding on physical dossier
+        if dossier_obj.get("dossier_id") != eff_dossier_id:
+            custody_reasons.append("DOSSIER_ID_MISMATCH")
+        if dossier_obj.get("arm_id") != eff_arm_id:
+            custody_reasons.append("DOSSIER_ARM_ID_MISMATCH")
+        if dossier_obj.get("product_id") != canonical_product_id:
+            custody_reasons.append("DOSSIER_PRODUCT_ID_MISMATCH")
+        if dossier_obj.get("lot_id") != eff_lot_id:
+            custody_reasons.append("DOSSIER_LOT_ID_MISMATCH")
+        if dossier_obj.get("bank_id") != eff_bank_id:
+            custody_reasons.append("DOSSIER_BANK_ID_MISMATCH")
+        if dossier_obj.get("construct_manifest_sha256") != eff_construct_sha:
+            custody_reasons.append("DOSSIER_CONSTRUCT_MANIFEST_SHA256_MISMATCH")
+        if dossier_obj.get("qa_signoff_id") != eff_qa_signoff_id:
+            custody_reasons.append("DOSSIER_QA_SIGNOFF_ID_MISMATCH")
+
+    # Validate independent QA sign-off record + positive non-empty QA issuer authority (Audit R7-06, R8-03, R8-09)!
+    qa_sha = ""
+    qa_issuer_id_val = ""
+    qa_reviewer_id_val = ""
+    qa_issuer_class_val = ""
+    positive_issuer_authorized = False
+    positive_reviewer_authorized = False
+    if isinstance(qa_obj, dict):
+        q_sha_raw = qa_obj.get("archive_sha256")
+        if not _is_safe_sha256_v2_round8(q_sha_raw):
+            custody_reasons.append("QA_SIGNOFF_ARCHIVE_SHA256_INVALID")
+        else:
+            qa_sha = str(q_sha_raw)
+            recomp_q = _safe_canonical_sha256_v2_round8(
+                {k: v for k, v in qa_obj.items() if k not in ("archive_sha256", "record_sha256")}
+            )
+            if recomp_q is None:
+                malformed_reasons.append("QA_SIGNOFF_NON_CANONICALIZABLE_ARCHIVE")
+            elif recomp_q != qa_sha:
+                custody_reasons.append("QA_SIGNOFF_DIGEST_TAMPER_MISMATCH")
+            if eff_exp_qa_sha is not None and eff_exp_qa_sha != qa_sha:
+                custody_reasons.append("QA_EXPECTED_SHA256_MISMATCH")
+
+        if qa_obj.get("record_type") != "INDEPENDENT_QA_SIGNOFF_GATE0V":
+            custody_reasons.append("INVALID_QA_SIGNOFF_RECORD_TYPE")
+        if qa_obj.get("qa_decision") != "APPROVED":
+            custody_reasons.append(f"QA_SIGNOFF_NOT_APPROVED:{qa_obj.get('qa_decision')!r}")
+        if qa_obj.get("revoked") is not False:
+            custody_reasons.append("QA_SIGNOFF_REVOKED_OR_INVALID_FLAG")
+
+        raw_issuer_id = qa_obj.get("qa_issuer_id")
+        raw_reviewer_id = qa_obj.get("qa_reviewer_id")
+        raw_qa_scope = qa_obj.get("approved_release_scope")
+        if not _is_safe_store_id_v2_round8(raw_issuer_id):
+            issuer_auth_reasons.append("FAIL_UNAUTHORIZED_QA_ISSUER:MISSING_OR_INVALID_QA_ISSUER_ID")
+        if not _is_safe_store_id_v2_round8(raw_reviewer_id):
+            issuer_auth_reasons.append("FAIL_UNAUTHORIZED_QA_ISSUER:MISSING_OR_INVALID_QA_REVIEWER_ID")
+        if not verified_issuers:
+            empty_registry_reasons.append("QA_ISSUER_REGISTRY_EMPTY_FOR_AUTHORIZATION")
+        elif isinstance(raw_issuer_id, str) and isinstance(raw_reviewer_id, str):
+            prod_reg_strict = bool(
+                isinstance(issuer_reg_obj, dict)
+                and (
+                    issuer_reg_obj.get("provenance_mode") == "OWNER_PROVISIONED_PRODUCTION_REGISTRY"
+                    or issuer_reg_obj.get("synthetic_fixture_issuers_forbidden") is True
+                )
+            )
+            issuer_upper = raw_issuer_id.upper()
+            if prod_reg_strict and any(tok in issuer_upper for tok in _SYNTHETIC_ISSUER_FORBIDDEN_MARKERS_V2_ROUND10):
+                issuer_auth_reasons.append(f"FAIL_SYNTHETIC_ISSUER_FORBIDDEN_IN_PRODUCTION:{raw_issuer_id}")
+            issuer_entry = verified_issuers.get(raw_issuer_id)
+            if not isinstance(issuer_entry, dict):
+                issuer_auth_reasons.append(f"FAIL_UNAUTHORIZED_QA_ISSUER:UNKNOWN_ISSUER:{raw_issuer_id}")
+            else:
+                issuer_entry_ok = True
+                if prod_reg_strict:
+                    icls = str(issuer_entry.get("issuer_class") or "")
+                    if icls != "OWNER_PROVISIONED_PRODUCTION" or any(
+                        tok in icls.upper() for tok in _SYNTHETIC_ISSUER_FORBIDDEN_MARKERS_V2_ROUND10
+                    ):
+                        issuer_auth_reasons.append(
+                            f"FAIL_SYNTHETIC_ISSUER_FORBIDDEN_IN_PRODUCTION:ISSUER_CLASS:{icls!r}"
+                        )
+                        issuer_entry_ok = False
+                if issuer_entry.get("issuer_id") != raw_issuer_id:
+                    issuer_auth_reasons.append("FAIL_UNAUTHORIZED_QA_ISSUER:ISSUER_ID_KEY_MISMATCH")
+                    issuer_entry_ok = False
+                if issuer_entry.get("active") is not True or issuer_entry.get("revoked") is not False:
+                    issuer_auth_reasons.append(f"FAIL_UNAUTHORIZED_QA_ISSUER:ISSUER_INACTIVE_OR_REVOKED:{raw_issuer_id}")
+                    issuer_entry_ok = False
+                auth_reviewers = issuer_entry.get("authorized_reviewer_ids")
+                if not isinstance(auth_reviewers, list) or not all(isinstance(r, str) for r in auth_reviewers) or raw_reviewer_id not in auth_reviewers:
+                    issuer_auth_reasons.append(f"FAIL_UNAUTHORIZED_QA_ISSUER:UNAUTHORIZED_REVIEWER:{raw_reviewer_id}")
+                    issuer_entry_ok = False
+                auth_scopes = issuer_entry.get("authorized_release_scopes")
+                if not isinstance(auth_scopes, list) or not all(isinstance(s, str) for s in auth_scopes) or not isinstance(raw_qa_scope, str) or raw_qa_scope not in auth_scopes:
+                    issuer_auth_reasons.append(f"FAIL_UNAUTHORIZED_QA_ISSUER:UNAUTHORIZED_SCOPE:{raw_qa_scope!r}")
+                    issuer_entry_ok = False
+                if prod_reg_strict and any(tok in issuer_upper for tok in _SYNTHETIC_ISSUER_FORBIDDEN_MARKERS_V2_ROUND10):
+                    issuer_entry_ok = False
+                if issuer_entry_ok:
+                    positive_issuer_authorized = True
+                    positive_reviewer_authorized = True
+                    qa_issuer_id_val = raw_issuer_id
+                    qa_reviewer_id_val = raw_reviewer_id
+                    qa_issuer_class_val = str(issuer_entry.get("issuer_class") or "")
+
+        # Audit R8-09: Mandatory canonical_arm_manifest_sha256 attestation on archived QA sign-off!
+        q_msha = qa_obj.get("canonical_arm_manifest_sha256")
+        if q_msha is None:
+            missing_qa_manifest_reasons.append("MISSING_QA_CANONICAL_ARM_MANIFEST_SHA256")
+        elif not isinstance(q_msha, str):
+            malformed_reasons.append("MALFORMED_QA_MANIFEST_SHA_TYPE")
+        elif not _is_safe_sha256_v2_round8(q_msha):
+            missing_qa_manifest_reasons.append("INVALID_OR_EMPTY_QA_CANONICAL_ARM_MANIFEST_SHA256")
+        elif q_msha != manifest_sha:
+            manifest_mismatch_reasons.append(f"QA_CANONICAL_MANIFEST_SHA256_MISMATCH:{q_msha}!={manifest_sha}")
+
+        if qa_obj.get("qa_signoff_id") != eff_qa_signoff_id:
+            custody_reasons.append("QA_SIGNOFF_ID_MISMATCH")
+        if qa_obj.get("dossier_id") != eff_dossier_id:
+            custody_reasons.append("QA_DOSSIER_ID_MISMATCH")
+        if not dossier_sha or qa_obj.get("dossier_archive_sha256") != dossier_sha:
+            custody_reasons.append("QA_DOSSIER_ARCHIVE_SHA256_MISMATCH")
+        if qa_obj.get("arm_id") != eff_arm_id:
+            custody_reasons.append("QA_ARM_ID_MISMATCH")
+        if qa_obj.get("product_id") != canonical_product_id:
+            custody_reasons.append("QA_PRODUCT_ID_MISMATCH")
+        if qa_obj.get("lot_id") != eff_lot_id:
+            custody_reasons.append("QA_LOT_ID_MISMATCH")
+        if qa_obj.get("bank_id") != eff_bank_id:
+            custody_reasons.append("QA_BANK_ID_MISMATCH")
+        if qa_obj.get("construct_manifest_sha256") != eff_construct_sha:
+            custody_reasons.append("QA_CONSTRUCT_MANIFEST_SHA256_MISMATCH")
+        if release_scope_val is not None and raw_qa_scope != release_scope_val:
+            custody_reasons.append("QA_APPROVED_RELEASE_SCOPE_MISMATCH")
+
+    # Audit R7-07: Reuse REAL owner qualification tier rule BEFORE issuing or registering authority!
+    qual_tier: str | None = None
+    if release_scope_val is not None:
+        if release_scope_val == "BANK_QUALIFICATION_ONLY":
+            qual_tier = "BANK_QUALIFICATION"
+        else:
+            qual_tier = "AUTOLOGOUS_D1B_PROCESS_QUAL" if tier_family == "AUTOLOGOUS_D1B_AUTO_C" else "LOT_RELEASE_SURROGATE"
+        tier_allowed, owner_tier_reasons = v38.is_qualification_tier_allowed_for_product(canonical_product_def, qual_tier)
+        if not tier_allowed:
+            tier_rule_reasons.extend(
+                owner_tier_reasons or [f"FAIL_INAPPLICABLE_QUALIFICATION_TIER:{qual_tier}:{tier_family}"]
+            )
+
+    # Audit R7-07: Reuse REAL owner Gate 0V qualification evaluator BEFORE issuing or registering authority!
+    owner_eval_verdict: str | None = None
+    if isinstance(dossier_obj, dict) and qual_tier is not None and not tier_rule_reasons and not malformed_reasons:
+        assay_payload = dossier_obj.get("gate0v_assay_payload")
+        if assay_payload is None:
+            custody_reasons.append("MISSING_ARCHIVED_GATE0V_ASSAY_PAYLOAD")
+        elif not isinstance(assay_payload, dict):
+            malformed_reasons.append(f"MALFORMED_GATE0V_ASSAY_PAYLOAD_TYPE:{type(assay_payload).__name__}")
+        else:
+            if assay_payload.get("lot_id") != eff_lot_id:
+                custody_reasons.append("ASSAY_PAYLOAD_LOT_ID_MISMATCH")
+            if assay_payload.get("mcb_id") != eff_bank_id:
+                custody_reasons.append("ASSAY_PAYLOAD_MCB_ID_MISMATCH")
+            if assay_payload.get("product_variant_id") != canonical_product_id:
+                custody_reasons.append("ASSAY_PAYLOAD_PRODUCT_ID_MISMATCH")
+            if assay_payload.get("qualification_tier") != qual_tier:
+                custody_reasons.append(f"ASSAY_PAYLOAD_QUALIFICATION_TIER_MISMATCH:{assay_payload.get('qualification_tier')!r}!={qual_tier!r}")
+            tstore_path = store_root / "trusted_qualification_store.json"
+            tstore_arg: Path | None = tstore_path if (tstore_path.is_file() and not tstore_path.is_symlink()) else None
+            try:
+                owner_eval = v38.evaluate_wholegraft_gate0v_and_stress_ap1903(
+                    copy.deepcopy(assay_payload),
+                    trusted_qualification_store=tstore_arg,
+                    openislet_root=resolved_root,
+                )
+            except (TypeError, ValueError, OverflowError, RecursionError, KeyError) as exc:
+                malformed_reasons.append(f"OWNER_GATE0V_EVAL_MALFORMED:{type(exc).__name__}")
+                owner_eval = None
+            if isinstance(owner_eval, dict):
+                owner_eval_verdict = str(owner_eval.get("verdict") or "")
+                expected_v = GATE0V_PASS_VERDICTS_BY_TIER.get(qual_tier)
+                hard_stops = list(owner_eval.get("hard_stops") or [])
+                holds = list(owner_eval.get("holds") or [])
+                if (
+                    owner_eval.get("gate0v_component_passed") is not True
+                    or owner_eval_verdict != expected_v
+                    or hard_stops
+                    or holds
+                ):
+                    adverse_qual_reasons.append(f"OWNER_GATE0V_EVALUATOR_REJECTED:{owner_eval_verdict}")
+                    for hs in hard_stops[:5]:
+                        adverse_qual_reasons.append(f"OWNER_GATE0V_HARD_STOP:{hs}")
+                    for hl in holds[:5]:
+                        adverse_qual_reasons.append(f"OWNER_GATE0V_HOLD:{hl}")
+
+    # Emit structured fail-closed receipt if ANY failure category triggered (ZERO registration!)
+    if empty_registry_reasons:
+        return _emit_fail(
+            "FAIL_EMPTY_OR_MISSING_QA_ISSUER_REGISTRY",
+            "REJECTED_EMPTY_OR_MISSING_QA_ISSUER_REGISTRY",
+            "G0V-REGISTRY-FAIL",
+            empty_registry_reasons + registry_pin_reasons + issuer_auth_reasons,
+        )
+    if registry_pin_reasons:
+        return _emit_fail(
+            "FAIL_QA_ISSUER_REGISTRY_TRUST_PIN_MISMATCH",
+            "REJECTED_UNTRUSTED_QA_ISSUER_REGISTRY",
+            "G0V-REGISTRY-FAIL",
+            registry_pin_reasons + issuer_auth_reasons,
+        )
+    if malformed_reasons:
+        return _emit_fail(
+            "FAIL_MALFORMED_ARCHIVED_MEASUREMENT",
+            "REJECTED_MALFORMED_ARCHIVED_MEASUREMENT",
+            "G0V-MALFORMED-FAIL",
+            malformed_reasons + custody_reasons + adverse_qual_reasons,
+        )
+    if missing_dossier_manifest_reasons:
+        return _emit_fail(
+            "FAIL_MISSING_DOSSIER_MANIFEST_ATTESTATION",
+            "REJECTED_MISSING_MANIFEST_ATTESTATION",
+            "G0V-MANIFEST-FAIL",
+            missing_dossier_manifest_reasons + custody_reasons,
+        )
+    if missing_qa_manifest_reasons:
+        return _emit_fail(
+            "FAIL_MISSING_QA_MANIFEST_ATTESTATION",
+            "REJECTED_MISSING_MANIFEST_ATTESTATION",
+            "G0V-MANIFEST-FAIL",
+            missing_qa_manifest_reasons + custody_reasons,
+        )
+    if manifest_mismatch_reasons:
+        return _emit_fail(
+            "FAIL_CANONICAL_MANIFEST_SHA256_MISMATCH",
+            "REJECTED_MANIFEST_HASH_MISMATCH",
+            "G0V-MANIFEST-FAIL",
+            manifest_mismatch_reasons + custody_reasons,
+        )
+    if issuer_auth_reasons:
+        return _emit_fail(
+            "FAIL_UNAUTHORIZED_QA_ISSUER",
+            "REJECTED_UNAUTHORIZED_QA_ISSUER",
+            "G0V-ISSUER-FAIL",
+            issuer_auth_reasons + custody_reasons,
+        )
+    if tier_rule_reasons:
+        return _emit_fail(
+            "FAIL_INAPPLICABLE_QUALIFICATION_TIER_FOR_PRODUCT_FAMILY",
+            "REJECTED_INAPPLICABLE_QUALIFICATION_TIER",
+            "G0V-TIER-FAIL",
+            tier_rule_reasons + custody_reasons,
+        )
+    if custody_reasons:
+        return _emit_fail(
+            "FAIL_PHYSICAL_EVIDENCE_CUSTODY_MISMATCH",
+            "REJECTED_CUSTODY_MISMATCH",
+            "G0V-CUSTODY-FAIL",
+            custody_reasons + adverse_qual_reasons,
+        )
+    if adverse_qual_reasons:
+        return _emit_fail(
+            "FAIL_GATE0V_QUALIFICATION_CRITERIA_FAILED",
+            "REJECTED_ADVERSE_GATE0V_MEASUREMENT",
+            "G0V-QUAL-FAIL",
+            adverse_qual_reasons,
+            extra={"owner_gate0v_verdict": owner_eval_verdict, "owner_gate0v_qualification_tier": qual_tier},
+        )
+
+    # Audit R8-03: Explicit positive authorization invariant BEFORE emitting any authorizing receipt!
+    if not (positive_issuer_authorized and positive_reviewer_authorized and bool(qa_issuer_id_val) and bool(qa_reviewer_id_val)):
+        return _emit_fail(
+            "FAIL_UNAUTHORIZED_QA_ISSUER",
+            "REJECTED_UNAUTHORIZED_QA_ISSUER",
+            "G0V-ISSUER-FAIL",
+            ["FAIL_MISSING_POSITIVE_ISSUER_OR_REVIEWER_AUTHORIZATION"],
+        )
+
+    if release_scope_val is None or qual_tier is None:
+        return _emit_fail(
+            "FAIL_PHYSICAL_EVIDENCE_CUSTODY_MISMATCH",
+            "REJECTED_CUSTODY_MISMATCH",
+            "G0V-CUSTODY-FAIL",
+            ["UNRESOLVED_RELEASE_SCOPE_OR_TIER"],
+        )
+
+    if release_scope_val == "BANK_QUALIFICATION_ONLY":
+        decision = "PASS_WHOLEGRAFT_BANK_QUALIFICATION"
+        authority_scope = "BANK_QUALIFICATION_ONLY"
+        bank_qualified = True
+        promotion_authorized = False
+    else:
+        decision = (
+            "PASS_WHOLEGRAFT_AUTOLOGOUS_PROCESS_QUAL"
+            if tier_family == "AUTOLOGOUS_D1B_AUTO_C"
+            else "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE"
+        )
+        authority_scope = "CLINICAL_LOT_RELEASE"
+        bank_qualified = True
+        promotion_authorized = True
+
+    reg_prov_mode = str(issuer_reg_obj.get("provenance_mode") or "") if isinstance(issuer_reg_obj, dict) else ""
+    trust_prov_mode = str(trust_ctx.get("provenance_mode") or "")
+    inst_prov_mode = str(trust_ctx.get("installation_provenance_mode") or "")
+    # Audit R10-04: ONLY a genuine owner-provisioned production chain may emit operational wet-lab
+    # physical_qualification_complete=True / promotion_authorized=True! Synthetic/plumbing control
+    # registries ALWAYS emit strictly typed non-authorizing SYNTHETIC_FIXTURE receipts!
+    is_owner_provisioned_production = (
+        trust_prov_mode == "OWNER_PROVISIONED_PRODUCTION"
+        and inst_prov_mode == "OWNER_PROVISIONED_PRODUCTION_INSTALLATION"
+        and reg_prov_mode == "OWNER_PROVISIONED_PRODUCTION_REGISTRY"
+        and isinstance(issuer_reg_obj, dict)
+        and issuer_reg_obj.get("synthetic_fixture_issuers_forbidden") is True
+        and qa_issuer_class_val == "OWNER_PROVISIONED_PRODUCTION"
+        and not any(
+            tok in s.upper()
+            for s in (trust_prov_mode, inst_prov_mode, reg_prov_mode, qa_issuer_class_val, qa_issuer_id_val)
+            for tok in _SYNTHETIC_ISSUER_FORBIDDEN_MARKERS_V2_ROUND10
+        )
+    )
+
+    scope_short_tag = "BANK" if release_scope_val == "BANK_QUALIFICATION_ONLY" else "CLIN"
+    rec_body: Dict[str, Any] = {
+        "schema_revision": "v2_round5_unified",
+        "record_id": _make_canonical_gate0v_record_id_v2_round9(f"G0V:{scope_short_tag}", canonical_product_id, str(eff_lot_id)),
+        "gate_source": "GATE-0V",
+        "product_id": canonical_product_id,
+        "lot_id": str(eff_lot_id),
+        "bank_id": str(eff_bank_id),
+        "bank_origin": bank_origin,
+        "canonical_arm_manifest_sha256": manifest_sha,
+        "construct_manifest_sha256": str(eff_construct_sha),
+        "evidence_tier": "AUTHENTICATED_ARCHIVED_WETLAB",
+        "evidence_class": "OWNER_PROVISIONED_PRODUCTION",
+        "operational_wetlab_authority": True,
+        "plumbing_control_only": False,
+        "decision": decision,
+        "authority_scope": authority_scope,
+        "bank_qualified": bank_qualified,
+        "promotion_authorized": promotion_authorized,
+        "physical_qualification_complete": True,
+        "modeled_qualification_only": False,
+        "custody_verification_mode": "GOVERNED_ON_DISK_OWNER_STORE_AUTHENTICATED",
+        "custody_authenticated": True,
+        "owner_trust_config_sha256": trust_ctx["config_sha256"],
+        "installation_id": trust_ctx["installation_id"],
+        "installation_identity_sha256": trust_ctx["installation_identity_sha256"],
+        "trust_provenance_mode": trust_prov_mode,
+        "qa_issuer_registry_sha256": trust_ctx["qa_issuer_registry_sha256"],
+        "qa_issuer_registry_provenance_mode": reg_prov_mode,
+        "physical_dossier_id": str(eff_dossier_id),
+        "physical_dossier_sha256": dossier_sha,
+        "qa_signoff_id": str(eff_qa_signoff_id),
+        "qa_signoff_sha256": qa_sha,
+        "qa_issuer_id": qa_issuer_id_val,
+        "qa_reviewer_id": qa_reviewer_id_val,
+        "owner_gate0v_qualification_tier": qual_tier,
+        "owner_gate0v_verdict": owner_eval_verdict,
+        "lineages_verified": sorted(_GY030_REQUIRED_5_LINEAGES),
+        "whole_graft_stressed_tested": True,
+        "estimand1_u_esc": parsed_metrics["estimand1_u_esc"],
+        "estimand2_u_cond": parsed_metrics["estimand2_u_cond"],
+        "caspase_fold_activity": parsed_metrics["caspase_fold_activity"],
+        "five_virus_max_fold_vs_wt": parsed_metrics["five_virus_max_fold_vs_wt"],
+        "nhs20_cdc_c5b9_u95_pct": parsed_metrics["nhs20_cdc_c5b9_u95_pct"],
+    }
+    if release_scope_val == "CLINICAL_LOT_RELEASE":
+        rec_body["release_authorizing"] = True
+    # Audit R10-04, R11-05 & R12-06: Route PASS through the SAME single unified finalizer!
+    sealed = _finalize_gate0v_cli_receipt(
+        rec_body,
+        is_synthetic_plumbing=(not is_owner_provisioned_production),
+    )
+
+    # Audit R7-06: Register positive receipt strictly ONCE under a single canonical key (<archive_sha256>.json)!
+    issued_dir = store_root / "issued_receipts"
+    if issued_dir.is_symlink():
+        return _emit_fail(
+            "FAIL_PHYSICAL_EVIDENCE_CUSTODY_MISMATCH",
+            "REJECTED_CUSTODY_MISMATCH",
+            "G0V-CUSTODY-FAIL",
+            ["ISSUED_RECEIPTS_DIR_SYMLINK_FORBIDDEN"],
+        )
+    issued_dir.mkdir(parents=True, exist_ok=True)
+    reg_file = issued_dir / f"{sealed['archive_sha256']}.json"
+    if reg_file.is_symlink():
+        return _emit_fail(
+            "FAIL_PHYSICAL_EVIDENCE_CUSTODY_MISMATCH",
+            "REJECTED_CUSTODY_MISMATCH",
+            "G0V-CUSTODY-FAIL",
+            ["ISSUED_RECEIPT_FILE_SYMLINK_FORBIDDEN"],
+        )
+    serialized = json.dumps(sealed, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n"
+    if reg_file.is_file():
+        existing_txt = reg_file.read_text(encoding="utf-8")
+        if existing_txt != serialized:
+            return _emit_fail(
+                "FAIL_PHYSICAL_EVIDENCE_CUSTODY_MISMATCH",
+                "REJECTED_CUSTODY_MISMATCH",
+                "G0V-CUSTODY-FAIL",
+                ["ISSUED_RECEIPT_CONFLICTING_OVERWRITE_FORBIDDEN"],
+            )
+    else:
+        tmp_file = issued_dir / f".tmp_{sealed['archive_sha256']}_{_os_g0v.getpid()}.json"
+        tmp_file.write_text(serialized, encoding="utf-8")
+        _os_g0v.replace(tmp_file, reg_file)
+    return sealed, 0
+
+
+def emit_gate0v_physical_evidence_receipt_v2_round5(
+    lookup_request: _AbcMapping[str, Any] | None = None,
+    *,
+    arm_id: Any = None,
+    lot_id: Any = None,
+    bank_id: Any = None,
+    product_id: Any = None,
+    construct_manifest_sha256: Any = None,
+    dossier_id: Any = None,
+    qa_signoff_id: Any = None,
+    expected_dossier_sha256: Any = None,
+    expected_qa_signoff_sha256: Any = None,
+    expected_canonical_manifest_sha256: Any = None,
+    release_scope: Any = None,
+    governed_store_root: Path | str | None = None,
+    canonical_manifest_path: Path | str | None = None,
+    owner_physical_dossier_store: Any = None,
+    owner_qa_signoff_store: Any = None,
+    owner_qa_issuer_registry: Any = None,
+    issued_receipt_store: Any = None,
+    canonical_arm_manifest: Any = None,
+    canonical_arm_manifest_sha256: Any = None,
+    openislet_root: Path | None = None,
+) -> Dict[str, Any]:
+    """Governed Python wrapper for Gate 0V physical receipt issuance (Audit R7-06 / R7-07 / R7-12 / R12-06).
+    STRICTLY REJECTS mutable caller-supplied dict/mapping stores with FAIL_MUTABLE_CALLER_STORE_FORBIDDEN
+    and delegates exclusively to on-disk governed store resolution."""
+    if any(
+        x is not None
+        for x in (
+            owner_physical_dossier_store,
+            owner_qa_signoff_store,
+            owner_qa_issuer_registry,
+            issued_receipt_store,
+        )
+    ):
+        _tctx_m, _ = _load_and_verify_owner_trust_config_v2_round9(_resolve_openislet_root(openislet_root))
+        return _finalize_gate0v_cli_receipt(
+            _make_fail_closed_gate0v_custody_receipt_v2_round7(
+                decision="FAIL_MUTABLE_CALLER_STORE_FORBIDDEN",
+                authority_scope="REJECTED_MUTABLE_CALLER_STORE",
+                evidence_tier="UNAUTHENTICATED_FAIL",
+                record_prefix="G0V-STORE-FAIL",
+                product_id=_safe_str_v2_round8(product_id),
+                lot_id=_safe_str_v2_round8(lot_id),
+                bank_id=_safe_str_v2_round8(bank_id),
+                bank_origin="",
+                manifest_sha="",
+                construct_manifest_sha256=_safe_str_v2_round8(construct_manifest_sha256),
+                dossier_id=_safe_str_v2_round8(dossier_id) or None,
+                qa_signoff_id=_safe_str_v2_round8(qa_signoff_id) or None,
+                custody_failure_reasons=["CALLER_SUPPLIED_IN_MEMORY_STORE_FORBIDDEN_USE_GOVERNED_STORE_ROOT"],
+            ),
+            is_synthetic_plumbing=_is_synthetic_plumbing_installation_v2_round13(_tctx_m),
+        )
+    eff_exp_msha = expected_canonical_manifest_sha256 if expected_canonical_manifest_sha256 is not None else canonical_arm_manifest_sha256
+    rec, _rc = issue_gate0v_physical_receipt_from_governed_root(
+        lookup_request,
+        arm_id=arm_id,
+        lot_id=lot_id,
+        bank_id=bank_id,
+        product_id=product_id,
+        construct_manifest_sha256=construct_manifest_sha256,
+        dossier_id=dossier_id,
+        qa_signoff_id=qa_signoff_id,
+        expected_dossier_sha256=expected_dossier_sha256,
+        expected_qa_signoff_sha256=expected_qa_signoff_sha256,
+        expected_canonical_manifest_sha256=eff_exp_msha,
+        release_scope=release_scope,
+        governed_store_root=governed_store_root,
+        canonical_manifest_path=canonical_manifest_path,
+        openislet_root=openislet_root,
+    )
+    return rec
+
+
+def _add_wave6_physical_receipt_cli_args_v2_round8(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--issue-physical-receipt",
+        action="store_true",
+        help="Resolve separately governed Gate 0V physical dossier, QA sign-off, and QA issuer registry stores on disk and issue a single-key receipt on PASS.",
+    )
+    parser.add_argument("--governed-store-root", type=Path, default=None, help="Separately governed on-disk Gate 0V store directory")
+    parser.add_argument("--canonical-manifest", type=Path, default=None, help="Governed wave6_canonical_arm_manifest.json path on disk (hashed strictly from bytes)")
+    parser.add_argument("--lookup-request-json", type=Path, default=None, help="Optional JSON file containing caller lookup anchors only")
+    parser.add_argument("--arm-id", type=str, default=None, help="Wave-6 arm ID lookup anchor")
+    parser.add_argument("--lot-id", type=str, default=None, help="Lot ID lookup anchor")
+    parser.add_argument("--bank-id", type=str, default=None, help="Bank / MCB ID lookup anchor")
+    parser.add_argument("--product-id", type=str, default=None, help="Canonical product_variant_id lookup anchor")
+    parser.add_argument("--construct-manifest-sha256", type=str, default=None, help="Construct manifest SHA-256 lookup anchor")
+    parser.add_argument("--dossier-id", type=str, default=None, help="Governed physical dossier ID lookup anchor")
+    parser.add_argument("--qa-signoff-id", type=str, default=None, help="Governed independent QA sign-off ID lookup anchor")
+    parser.add_argument("--expected-dossier-sha256", type=str, default=None, help="Optional expected physical dossier archive SHA-256")
+    parser.add_argument("--expected-qa-signoff-sha256", type=str, default=None, help="Optional expected QA sign-off archive SHA-256")
+    parser.add_argument("--expected-canonical-manifest-sha256", type=str, default=None, help="Optional caller assertion anchor checked against governed manifest bytes")
+    parser.add_argument("--release-scope", type=str, default=None, help="Optional caller requested release scope (CLINICAL_LOT_RELEASE or BANK_QUALIFICATION_ONLY)")
+    parser.add_argument("--issued-receipt-out", type=Path, default=None, help="Optional path to also write the emitted receipt JSON")
+
+
+def _run_wave6_physical_receipt_cli_v2_round8(args: argparse.Namespace, *, openislet_root: Path) -> int:
+    lookup_req: Any = None
+    if args.lookup_request_json is not None:
+        loaded_req, req_err = _safe_load_governed_json_v2_round8(args.lookup_request_json)
+        if req_err is not None:
+            _tctx_cli, _ = _load_and_verify_owner_trust_config_v2_round9(_resolve_openislet_root(openislet_root))
+            rec = _finalize_gate0v_cli_receipt(
+                _make_fail_closed_gate0v_custody_receipt_v2_round7(
+                    decision="FAIL_MALFORMED_ARCHIVED_MEASUREMENT",
+                    authority_scope="REJECTED_MALFORMED_ARCHIVED_MEASUREMENT",
+                    evidence_tier="UNAUTHENTICATED_FAIL",
+                    record_prefix="G0V-MALFORMED-FAIL",
+                    product_id=_safe_str_v2_round8(args.product_id),
+                    lot_id=_safe_str_v2_round8(args.lot_id),
+                    bank_id=_safe_str_v2_round8(args.bank_id),
+                    bank_origin="",
+                    manifest_sha="",
+                    construct_manifest_sha256=_safe_str_v2_round8(args.construct_manifest_sha256),
+                    dossier_id=_safe_str_v2_round8(args.dossier_id) or None,
+                    qa_signoff_id=_safe_str_v2_round8(args.qa_signoff_id) or None,
+                    custody_failure_reasons=[f"LOOKUP_REQUEST_JSON_LOAD_ERROR:{req_err}"],
+                ),
+                is_synthetic_plumbing=_is_synthetic_plumbing_installation_v2_round13(_tctx_cli),
+            )
+            serialized = json.dumps(rec, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False)
+            if args.issued_receipt_out is not None:
+                args.issued_receipt_out.parent.mkdir(parents=True, exist_ok=True)
+                args.issued_receipt_out.write_text(serialized + "\n", encoding="utf-8")
+            print(serialized)
+            return 3
+        lookup_req = loaded_req
+
+    rec, rc = issue_gate0v_physical_receipt_from_governed_root(
+        lookup_req,
+        arm_id=args.arm_id,
+        lot_id=args.lot_id,
+        bank_id=args.bank_id,
+        product_id=args.product_id,
+        construct_manifest_sha256=args.construct_manifest_sha256,
+        dossier_id=args.dossier_id,
+        qa_signoff_id=args.qa_signoff_id,
+        expected_dossier_sha256=args.expected_dossier_sha256,
+        expected_qa_signoff_sha256=args.expected_qa_signoff_sha256,
+        expected_canonical_manifest_sha256=args.expected_canonical_manifest_sha256,
+        release_scope=args.release_scope,
+        governed_store_root=args.governed_store_root,
+        canonical_manifest_path=args.canonical_manifest,
+        openislet_root=openislet_root,
+    )
+    serialized = json.dumps(rec, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False)
+    if args.issued_receipt_out is not None:
+        args.issued_receipt_out.parent.mkdir(parents=True, exist_ok=True)
+        args.issued_receipt_out.write_text(serialized + "\n", encoding="utf-8")
+    print(serialized)
+    return rc
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="EXP-031 Round-02 Executable Dual-Evaluator Composite Release Wrapper (legacy wetlab_contract.py AND whole-graft Gate 0V)"
@@ -4936,9 +6874,13 @@ def main() -> int:
     )
     parser.add_argument("--self-test", action="store_true", help="Run differential unit test suite against live read-only wetlab_contract.py")
     parser.add_argument("--out", type=Path, default=DEFAULT_RECEIPT_PATH, help="Output receipt JSON path for --self-test")
+    _add_wave6_physical_receipt_cli_args_v2_round8(parser)
     args = parser.parse_args()
 
     openislet_root = _resolve_openislet_root(args.repo_root)
+
+    if getattr(args, "issue_physical_receipt", False):
+        return _run_wave6_physical_receipt_cli_v2_round8(args, openislet_root=openislet_root)
 
     if args.lot_json is not None:
         wc_path = openislet_root / "scripts" / "wetlab_contract.py"

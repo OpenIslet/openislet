@@ -2982,8 +2982,17 @@ def _load_canonical_product_registry_cached(openislet_root_str: str) -> Dict[str
                 else ("TYK2_KO_PROPOSED" if "TYK2" in dsb_or_indel else "TYK2_UNEDITED_DONOR_DECLARED")
             )
             cell_source_raw = str(((entry.get("donor_lineage") or {}).get("cell_source")) or "").strip().lower()
-            is_autologous_d1b = bool(cid.startswith("ISLET1_D1_AUTO_") and "autologous" in cell_source_raw)
-            tier_family = "AUTOLOGOUS_D1B_AUTO_C" if is_autologous_d1b else "ALLOGENEIC_MCB_BANKED"
+            explicit_bank_origin = str(entry.get("bank_origin") or "").strip().lower()
+            explicit_tier_family = entry.get("product_tier_family")
+            if isinstance(explicit_tier_family, str) and explicit_tier_family in PRODUCT_TIER_FAMILY_ALLOWED_TIERS:
+                tier_family = explicit_tier_family
+            else:
+                is_autologous_d1b = bool(
+                    explicit_bank_origin == "autologous_hipsc"
+                    or cell_source_raw == "autologous_hipsc"
+                    or (cid.startswith("ISLET1_D1_AUTO_") and "autologous" in cell_source_raw)
+                )
+                tier_family = "AUTOLOGOUS_D1B_AUTO_C" if is_autologous_d1b else "ALLOGENEIC_MCB_BANKED"
             rec = {
                 "product_variant_id": cid,
                 "registry_source": "islet1_product_definitions_v0.8.0.json",

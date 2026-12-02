@@ -1,0 +1,569 @@
+{
+  "schema_version": "iip0056_route4_omentum_exvivo_side_contract_v0.9.0_r14",
+  "staged_slot_id": "IIP-0047",
+  "contribution_id": "IIP-0056",
+  "decision_id": "DEC-137",
+  "gate_id": "GATE-35",
+  "graveyard_card_id": "GY-034",
+  "target_version": "v0.9.0",
+  "generated_date": "2026-12-02",
+  "live_role_disambiguation": {
+    "live_iip0047_dec127": "Occupied on live main; W6-C2 uses staged slot IIP-0047 and provisional next-free IIP-0056 / DEC-137 pending atomic fold-in allocation.",
+    "live_gate32_dec130": "Occupied on live main (Islet-SHIELD debris recall); upstream W6-C1 Dual-FailSafe uses collision-free GATE-34.",
+    "live_gate33_dec131": "Occupied on live main (hTMPK/AZT PK); W6-C2 R4-Omentum & H4-6-ExVivo uses collision-free GATE-35 and GY-034 (live GY-032 occupied)."
+  },
+  "canonical_wave6_contract_pins": {
+    "canonical_arm_manifest_sha256": "0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235",
+    "canonical_arm_manifest_canonical_json_sha256": "9e84e0b64925f9fdeb9450b364728a4076fa43cf8b46085ba2215722541f0d50",
+    "wave6_master_contract_sha256": "53f90447f1f32213adff883f26d30aa1268f4848e6d3d1d946c03d9c7c8a8b42",
+    "wave6_master_contract_file_sha256": "2108aa272bfe657c2767ba0f10961443fa280d5f074a84d5578d42c204fff35a"
+  },
+  "zero_lims_touch_implementation_compliance": {
+    "implementation_architecture": "ZERO_LIMS_TOUCH_ADDITIVE_SIDE_CONTRACT",
+    "frozen_lims_files_modified": [],
+    "companion_protocol_doc": "docs/GATE-35-ROUTE4-OMENTUM-AND-EXVIVO-REST-PROTOCOL.md",
+    "standalone_verifier": "scripts/verify_iip0056_route4_omentum_and_exvivo_rest.py",
+    "verification_receipt": "data/extracted/iip0056_route4_omentum_and_exvivo_rest_v0.9.0.json",
+    "test_suite": "tests/test_iip0056_route4_omentum_and_exvivo_rest.py",
+    "release_relative_contract_discovery": [
+      "../shared/<filename>",
+      "data/protocols/<filename>",
+      "shared/<filename>"
+    ],
+    "graveyard_rule_allocated": {
+      "guardrail_id": "OFFGRID_GUARD_024_INVIVO_DIAZOXIDE_SUBARS_HIGHLOAD_PORTAL_FASL_AND_PPCN_PREMATURE_LOCK",
+      "graveyard_card_id": "GY-034",
+      "severity_level": "BLOCK"
+    }
+  },
+  "computational_odds_policy": {
+    "live_odds_credit_today_pp": 0.0,
+    "rounding_policy": "Both unrounded IEEE-754 float64 (*_exact, verified < 1e-12 against external master contract) and 4-decimal display (*_pct, verified == 0.0) values are stored and verified.",
+    "c4_r4_route_cap_epistemic_note": "c4_r4 = 0.87 (with c4_univ = 0.95 and phi_r4 = 0.30) is an explicit supplied prospective scenario assumption, NOT a statistically identified parameter from small heterogeneous clinical omental cohorts; live Blueprint odds credit today is +0.00 pp.",
+    "h1_allo_locked_pct": 88.0,
+    "design_a_zero_post_transplant_drugs_and_exvivo_rest": true,
+    "design_a_zero_additional_biologics_beyond_v080_catalase_hydrogel": true,
+    "design_a_contains_preexisting_p04040_catalase_hydrogel": true,
+    "design_a_strictly_zero_protein_biologics": false,
+    "design_a_preexisting_catalase_hydrogel_exception": "Governed v0.8.0 Design A (ISLET1_DESIGN_A_V080_REF) retains its pre-existing passive CaO2-PDMS + >=20 um planar recombinant human P04040 catalase barrier hydrogel (GY-013 / live GATE-31), with zero additional immobilized cuff proteins, zero soluble biologics, zero ex-vivo rest, and zero drugs.",
+    "design_a_invariant_tuple": [0.88, 0.78, 0.57, 0.69],
+    "zero_chronic_systemic_immunosuppression": true,
+    "exvivo_rest_primary_h4_credit_pp": 0.0,
+    "reachable_scenarios": {
+      "core_3arm_baseline_invariant": {
+        "locked_exact": 50.778198035232116,
+        "modular_exact": 54.116275172928866,
+        "ceiling_exact": 57.91763999999999,
+        "locked_pct": 50.7782,
+        "modular_pct": 54.1163,
+        "ceiling_pct": 57.9176
+      },
+      "shipped_l1_iip0035_phi0": {
+        "locked_exact": 60.64389039505886,
+        "modular_exact": 61.592086541953336,
+        "ceiling_exact": 66.4116540257437,
+        "locked_pct": 60.6439,
+        "modular_pct": 61.5921,
+        "ceiling_pct": 66.4117
+      },
+      "honest_monoculture_l1_phi_inc_0p50": {
+        "locked_exact": 58.65924512465153,
+        "modular_exact": 59.29437937314949,
+        "ceiling_exact": 66.4116540257437,
+        "locked_pct": 58.6592,
+        "modular_pct": 59.2944,
+        "ceiling_pct": 66.4117
+      },
+      "W6_C1_standalone_over_honest_L1": {
+        "locked_exact": 60.54182952632944,
+        "modular_exact": 61.29338703649355,
+        "ceiling_exact": 66.4116540257437,
+        "locked_pct": 60.5418,
+        "modular_pct": 61.2934,
+        "ceiling_pct": 66.4117,
+        "delta_vs_honest_l1_exact_pp": 1.9990076633440594,
+        "delta_vs_honest_l1_pct_pp": 1.999,
+        "strassen_h123_h4_pct": [49.3262, 70.8869]
+      },
+      "W6_C2_plus_C1_R4Omentum_zeroRest": {
+        "locked_exact": 63.97055489305322,
+        "modular_exact": 65.77158023270616,
+        "ceiling_exact": 69.34506424478786,
+        "locked_pct": 63.9706,
+        "modular_pct": 65.7716,
+        "ceiling_pct": 69.3451,
+        "delta_vs_honest_l1_exact_pp": 6.4772008595566675,
+        "delta_vs_honest_l1_pct_pp": 6.4772,
+        "conditional_c2_given_c1_exact_pp": 4.478193196212608,
+        "conditional_c2_given_c1_pct_pp": 4.4782,
+        "strassen_h123_h4_pct": [59.6313, 70.8869],
+        "c4_univ_assumption": 0.95,
+        "c4_r4_assumption": 0.87,
+        "phi_r4_assumption": 0.30,
+        "prerequisite": "W6-C1_GATE34_HARDENING_AND_GY030_5LINEAGE_AND_LIVE_GATE5_OQ012_1E8_PASS",
+        "epistemic_status": "STAGED_COMPUTATIONAL_SCENARIO_PENDING_STAGE0_AND_STAGE1_GATE35_CLEARANCE_ZERO_LIVE_ODDS_CREDIT_TODAY"
+      }
+    },
+    "diagnostic_prerequisite_waived_counterfactuals": {
+      "scope_warning": "Explicitly disables W6-C1 prerequisites for marginal isolation; carries 0.0% released-state weight and is excluded from reachable qualification comparisons.",
+      "released_state_weight_pct": 0.0,
+      "Diag_PrereqWaived_C2_isolated_zeroRest": {
+        "locked_exact": 61.740676681986315,
+        "modular_exact": 63.90048401830782,
+        "ceiling_exact": 69.34506424478786,
+        "locked_pct": 61.7407,
+        "modular_pct": 63.9005,
+        "ceiling_pct": 69.3451,
+        "delta_vs_honest_l1_exact_pp": 4.606104645158332,
+        "delta_vs_honest_l1_pct_pp": 4.6061,
+        "strassen_h123_h4_pct": [57.5054, 68.9550]
+      },
+      "Diag_PrereqWaived_C2_c4univ_held_0.92_site_only": {
+        "locked_exact": 60.57846156122773,
+        "modular_exact": 62.35416788885464,
+        "ceiling_exact": 67.46332943339355,
+        "locked_pct": 60.5785,
+        "modular_pct": 62.3542,
+        "ceiling_pct": 67.4633,
+        "delta_vs_honest_l1_exact_pp": 3.0597885157051508,
+        "delta_vs_honest_l1_pct_pp": 3.0598,
+        "strassen_h123_h4_pct": [55.7314, 68.9550]
+      },
+      "Diag_PrereqWaived_C2_prospective_rest_1p5pp_all_eligible_BXYD": {
+        "locked_exact": 62.01654401687588,
+        "modular_exact": 64.02184491875119,
+        "ceiling_exact": 69.34506424478786,
+        "locked_pct": 62.0165,
+        "modular_pct": 64.0218,
+        "ceiling_pct": 69.3451,
+        "delta_vs_honest_l1_exact_pp": 4.727465545601696,
+        "delta_vs_honest_l1_pct_pp": 4.7275,
+        "strassen_h123_h4_pct": [58.0557, 68.9550],
+        "epistemic_status": "DIAGNOSTIC_PREREQ_WAIVED_PROSPECTIVE_SENSITIVITY_ALL_ELIGIBLE_NON_A_ARMS_BXYD_ZERO_PRIMARY_CREDIT_DESIGN_A_FROZEN"
+      }
+    }
+  },
+  "site_hierarchy_and_compatibility_contract": {
+    "lead_route4_site": {
+      "site_id": "R4_OMENTUM_LEAD",
+      "anatomical_compartment": "VISCERAL_PERITONEUM_GREATER_OMENTUM_PORTAL_VENOUS_DRAINAGE",
+      "clinical_matrix_baseline": ["GMP_AUTOLOGOUS_PLASMA_THROMBIN", "GMP_RESORBABLE_FIBRIN"],
+      "stage0_research_comparator_only": {
+        "matrix_id": "PPCN_CITRATE_PNIPAAM",
+        "primary_pmid": "38848367",
+        "quarantine_rationale": "Burke et al. 2024 evaluated two separate NHP cohorts: a 4-animal PPCN-only biocompatibility cohort showing ~20% visually residual non-hydrolyzable pNIPAAm at 3 months, and a distinct 2-animal autologous graft cohort subjected to partial pancreatectomy plus chemical beta-cell ablation (NOT total pancreatectomy) that averaged 2.8 and 3.0 U/day supplemental insulin after month 1 (0/2 complete insulin independence). Combined with 28 C LCST catheter-clogging risk and zero human GMP/DMF or IND trials, post-omentectomy C-peptide extinction in PPCN establishes assay-level functional localization only, not quantitative viable-cell mass retrieval in GMP fibrin."
+      },
+      "enbloc_retrievability_prospective_stage1_target_pct": 99.9,
+      "enbloc_retrievability_status": "PROSPECTIVE_STAGE1_ENDPOINT_NOT_YET_ACHIEVED",
+      "enbloc_retrieval_mechanism": "LAPAROSCOPIC_PARTIAL_OMENTECTOMY",
+      "decoupled_safety_endpoints_non_commensurate": [
+        "surgical_mass_recovery_pct (prospective Stage-1 R4O-04 endpoint >= 99.9%)",
+        "residual_viable_cell_localization_and_burden (99.9% recovery still leaves 500 IEQ / 933,500 living cells / 93.35 putative clonogens at 1e-4)",
+        "post_switch_clonogenic_regrowth_oq012 (<= 1e-8 long-horizon pan-lineage clonogenic eradication owned by Blueprint Gate 5, strictly distinct from acute 24-h/72-h stressed 5-lineage Gate 0V-Kill under GY-030 — never divided by surgical mass fraction)"
+      ],
+      "verified_joint_clinical_operating_envelope": {
+        "tier_predicate": "MONOTONE_UNION_OF_TIER1_OR_TIER2",
+        "mandatory_physical_placement_and_packing_bounds": {
+          "construct_layout": "STAGGERED_BILAYER",
+          "construct_thickness_um_range": [100.0, 120.0],
+          "cluster_diam_um_range": [40.0, 65.0],
+          "cluster_quantile_order": "40.0 <= d_min <= d_rms3 <= d_p95 <= d_max <= 65.0",
+          "staggered_bilayer_plane_offset_um_min": 20.0,
+          "wall_clearance_um_min": 7.5,
+          "wall_clearance_formula": "wall_clearance = H/2 - |z_c| - d_max/2 >= 7.5 um minimum (live GY-028 confocal outer-cluster-to-slab-wall spacing; at H=120 um, d_max=65 um, |z_c|=20.0 um gives exact 7.50 um clearance)",
+          "slab_containment_rule": "z_c + 0.5 * d_max <= 0.5 * construct_thickness_um",
+          "steric_packing_rules": "Run AFTER per-leaf reconciliation on EVERY leaf's measured loading (loaded_ieq / measured_area_cm2) AND effective_max_load = max(reported, implied_total, max_leaf_load): pitch_um > d_max AND min_cross_plane_center_dist_um > d_max",
+          "bilateral_bed_pressure_rule": "min(bed_face_bot_po2_mmhg, bed_face_top_po2_mmhg) >= tier_bed_floor (NEVER mean)",
+          "measured_lot_ocr_mult_max": 1.097,
+          "measured_worst_face_o2_mmhg_min": 15.0,
+          "measured_worst_core_o2_mmhg_min": 5.0,
+          "per_leaf_reconciliation_rule": "per_leaf_records (len >= 2 for CLINICAL_HUMAN_SCALE AND unconditionally required for ANY total_implanted_ieq > 100,000 regardless of scale_mode; ANIMAL_PRECLINICAL_SCALE returns STAGE_LIMITED_PRECLINICAL_ONLY with promotion_authorized=false and can never authorize CLINICAL_LOT_RELEASE) reconciling sum(loaded_ieq) within 1% of total_implanted_ieq, sum(measured_area_cm2) within 1% of total_loaded_area_cm2, implied total & per-leaf loading within 2% of reported loading and <= active tier cap, actual max-leaf steric packing > d_max, measured_d_o2_matrix_m2_s >= 9.40254e-10 m^2/s (D_O2_LOW_MODELED_M2_S), and direct_o2_sensor_coverage_verified == True"
+        },
+        "tier1_primary_unconditional": {
+          "max_loading_ieq_cm2": 1200.0,
+          "min_bilateral_face_bed_po2_mmhg": 35.0,
+          "max_fibrin_capsule_um": 10.0,
+          "worst_corner_lowD_krbh_face_core_mmhg": [16.5345, 14.7321],
+          "gy028_zc20_7p5um_face_core_mmhg": [16.1228, 14.1638],
+          "max_admitted_t50_min": 2.7105,
+          "gy028_zc20_7p5um_t50_min": 2.729,
+          "total_bilateral_omental_area_500k_ieq_cm2_nominal_floor_before_wastage": 416.7,
+          "total_bilateral_omental_area_500k_ieq_cm2": 416.7,
+          "two_separated_vascularized_leaves_each_cm2": 208.3,
+          "total_bilateral_area_200k_ieq_cm2": 166.7
+        },
+        "tier2_high_perfusion_gated": {
+          "max_loading_ieq_cm2": 1500.0,
+          "min_bilateral_face_bed_po2_mmhg": 40.0,
+          "max_fibrin_capsule_um": 12.0,
+          "worst_corner_lowD_krbh_face_core_mmhg": [16.5820, 15.0349],
+          "gy028_zc20_7p5um_face_core_mmhg": [16.1438, 14.4943],
+          "max_admitted_t50_min": 2.7935,
+          "gy028_zc20_7p5um_t50_min": 2.8125,
+          "total_bilateral_omental_area_500k_ieq_cm2_nominal_floor_before_wastage": 333.3,
+          "total_bilateral_omental_area_500k_ieq_cm2": 333.3,
+          "two_separated_vascularized_leaves_each_cm2": 166.7,
+          "total_bilateral_area_200k_ieq_cm2": 133.3
+        },
+        "round3_sensitivity_fail_proofs_enforced": {
+          "midplane_shift_zc10_um_FAIL_mmhg": [14.6028, 13.9908],
+          "lot_ocr_plus10pct_FAIL_mmhg": [14.6341, 14.3183],
+          "asymmetric_bed_25_45_mean35_tier1_FAIL_mmhg": 14.9212,
+          "same_load_depth_65um_monolayer_H120_FAIL_mmhg": [14.0490, 13.1827],
+          "d_20um_cluster_steric_pitch_overlap_um": [19.88, 17.78]
+        },
+        "adult_human_greater_omentum_area_range_cm2": [300.0, 1500.0],
+        "back_to_back_unperfused_folded_stacking_prohibited": true,
+        "retired_out_of_envelope_limits": [
+          "1,800 IEQ/cm^2 ceiling RETIRED (fails 35/low-D/10 um and 40/low-D/KRBH/10 um)",
+          "1,500 IEQ/cm^2 at 35 mmHg RETIRED (fails low-D/10 um at 14.00/12.90 mmHg)",
+          "19 um fibrin RETIRED (fails insulin shutoff t50 = 3.0793-3.0806 > 3.0 min)",
+          "Two-plane overload surrogates for unperfused back-to-back stacking (2,400 IEQ/cm^2: 0 um face/core = 12.0622/11.3664 mmHg, 10 um face/core = 4.4184/3.7651 mmHg; 3,000 IEQ/cm^2: 0 um 7.6154/7.1684, 10 um 1.1368/0.8304; retired 3,600: 0 um 4.0060/3.7942, 10 um 0.3295/0.2574 mmHg)",
+          "Midplane-shifted |z_c| = 10 um, +10% lot OCR, asymmetric 25/45 mmHg bed, H=120 um monolayer, implied 500k/300 cm^2 = 1,666.67 IEQ/cm^2 overload, and degraded 0.75x low-D matrix all FAIL face floor"
+        ]
+      },
+      "ductal_cytokeratin_impurity_pct_max_exclusive": 2.0,
+      "polyglactin_sutures_prohibited": true,
+      "r4o_02_portal_fasl_ban_and_cuff_allowlist": {
+        "strict_cuff_component_allowlist": ["sCR1_v2", "THBD-M406L", "CD200-ECD", "CCL22", "IL1RN", "IL18BP"],
+        "unregistered_cuff_components_rejected": true,
+        "fasl_unconditionally_banned": true,
+        "rationale": "Omental venous drainage enters the hepatic portal vein directly; allowlist-only cuff governance prevents unregistered portal ligands and bans all FasL/CD95 agonists (PMID:19276268, PMID:21183510, PMID:25194818)."
+      },
+      "gy027_1_eligible_canonical_products": [
+        {
+          "arm_key": "Y",
+          "product_id": "ISLET1_DESIGN_Y_V3",
+          "cell_origin": "allogeneic_hiPSC",
+          "safety_switch": "Dual-FailSafe (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) required; GY-030 5-lineage whole-graft",
+          "dual_switch_required_for_release": true,
+          "dual_switch_wetlab_qualified": false
+        },
+        {
+          "arm_key": "D",
+          "product_id": "ISLET1_DESIGN_D1B_LEAN_K2",
+          "cell_origin": "autologous_hiPSC",
+          "safety_switch": "Single-layer ACTB::iCasp8 (NOT dual-switch); GY-030 5-lineage whole-graft",
+          "dual_switch_required_for_release": false,
+          "dual_switch_wetlab_qualified": false
+        },
+        {
+          "arm_key": "Z",
+          "product_id": "ISLET1_ARM_Z_ENSC_V090",
+          "cell_origin": "allogeneic_EnSC",
+          "passage_ceiling_policy": "single_pass_le_P20_and_le_55_PD",
+          "safety_switch": "Dual-FailSafe (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) required; GY-030 5-lineage whole-graft",
+          "dual_switch_required_for_release": true,
+          "dual_switch_wetlab_qualified": false
+        }
+      ],
+      "gy027_1_prohibited_unhardened_products": [
+        "ISLET1_DESIGN_A_V080_REF",
+        "ISLET1_DESIGN_B_V090",
+        "ISLET1_DESIGN_X_V090"
+      ]
+    },
+    "secondary_backup_site": {
+      "site_id": "R4_SARS_FREE_BACKUP",
+      "anatomical_compartment": "SUB_ANTERIOR_RECTUS_SHEATH_SHARED_WITH_ROUTE_3P",
+      "indication_scope": "OMENTAL_INACCESSIBLE_OR_PARTIAL_DOSE_PEDIATRIC_BACKUP_ONLY",
+      "nested_correlation_with_route3p_phi_subars": 0.75,
+      "clinical_matrix_requirement": "BIODEGRADABLE_THIN_PLANAR_CARRIER_SHEET",
+      "needle_microtrack_bolus_prohibited_gy028_3": true,
+      "safe_clinical_areal_loading_ieq_cm2_max": 1200.0,
+      "min_bilateral_face_bed_po2_mmhg": 35.0,
+      "max_fibrin_capsule_um": 10.0,
+      "max_ieq_in_250cm2_bilateral_adult_rectus": 300000,
+      "dual_failsafe_mandatory": true,
+      "eligible_canonical_products": ["ISLET1_DESIGN_Y_V3", "ISLET1_ARM_Z_ENSC_V090"],
+      "barred_canonical_products": [
+        "ISLET1_DESIGN_A_V080_REF",
+        "ISLET1_DESIGN_B_V090",
+        "ISLET1_DESIGN_X_V090",
+        "ISLET1_DESIGN_D1B_LEAN_K2"
+      ],
+      "demotion_biophysical_proof": {
+        "unilateral_avascular_fascia_2000_ieq_face_mmhg": 0.1198,
+        "unilateral_avascular_fascia_2500_ieq_face_mmhg": 0.0182,
+        "bilateral_10um_fibrin_2000_ieq_face_mmhg": 13.9089,
+        "bilateral_10um_fibrin_2500_ieq_face_mmhg": 9.1491,
+        "bilateral_30mmHg_krbh_clean_2500_ieq_face_mmhg": 12.1393,
+        "bilateral_1500_35mmHg_lowD_krbh_10um_face_mmhg": 12.8957,
+        "retrieval_85pct_residual_living_cells": 140025000,
+        "retrieval_85pct_residual_putative_clonogens_at_1e4": 14002.5
+      }
+    }
+  },
+  "h46_exvivo_metabolic_rest_contract": {
+    "invivo_72h_diazoxide_disposition": "KILLED_BLOCK_UNDER_GY014",
+    "crank_washout_falsification": {
+      "diazoxide_mw_da": 230.68,
+      "bare_65um_cluster_free_t50_s": 0.06453,
+      "bare_65um_cluster_free_t90_s": 0.38656,
+      "bare_65um_cluster_free_t99_s": 0.87917,
+      "slab_120um_free_to_hydrogel_t50_s": [1.4165, 3.5412],
+      "slab_350um_route1_t50_s_matches_gy014": [12.0498, 30.1244],
+      "oral_proglycem_albumin_binding_pct": [90.0, 94.0],
+      "oral_proglycem_safe_free_uM": [2.6, 8.67],
+      "oral_proglycem_required_total_ug_ml_for_100uM_free_at_fu0p08": 288.4,
+      "alpha_cell_glucagon_suppression_threshold_uM": 30.0
+    },
+    "clinical_lead_protocol": {
+      "protocol_id": "H4-6-ExVivo",
+      "design_a_strictly_excluded": true,
+      "eligible_arms": ["B", "X", "Y", "D", "Z"],
+      "preconditioning_duration_h": 22.0,
+      "preconditioning_window_h": [18.0, 24.0],
+      "agents_allowed_clinical_lead": ["DIAZOXIDE_GMP", "TUDCA_GMP"],
+      "agents_dropped_from_clinical_lead": ["FERROSTATIN_1", "ISRIB"],
+      "diazoxide_uM_range": [100.0, 150.0],
+      "tudca_uM_nominal": 250.0,
+      "tudca_uM_range": [100.0, 500.0],
+      "washout_cycles_min": 3,
+      "lcms_distinct_supernatant_and_pellet_loq_cap_uM": 0.05,
+      "day0_invivo_fvm_ocr_credit_pct": 0.0,
+      "primary_h4_credit_pp": 0.0,
+      "prospective_sensitivity_h4_credit_pp": 1.5,
+      "paired_glycemic_clamp": "R3P-06 (5-day exogenous insulin normoglycemic clamp 100-180 mg/dL)"
+    }
+  },
+  "executable_stage0_and_stage1_gates": {
+    "gate33_policy_threshold_arithmetic_precision": "EXACT_DECIMAL_ZERO_FLOAT_BEFORE_POLICY_DECISION",
+    "gate33_policy_threshold_precision_rule": "ALL Gate-35 policy threshold and reconciliation comparisons — not just dates, including every strict limit (<2% ductal, <0.5 EU/mL endotoxin, <2.60/<3.00 min shut-off t50), exact-zero limit (analytical_fasl_ug == 0, responder residual_exogenous_insulin_u_kg_d == 0 where tiny positive 1e-350 MUST fail without float64 underflow, Gate 5 OQ-012 survivor_count_k == 0), inclusive ceiling (<=1.15x hepatocyte U95, <=1.097x OCR, <=0.05 uM LC-MS, <=10/12 um fibrin/capsule, <=1,200/1,500 loading, <=0.2 baseline C-peptide, <=10,000 dose, <=1e-8 live Blueprint Section 7 Gate-5 OQ-012 U95), lower threshold (>=7.5 um live GY-028 confocal wall clearance H/2 - |z_c| - d_max/2, >=15/5 mmHg face/core O2, >=35/40 mmHg bed pO2, >=3.0 GSIS, >=1.5x portal gradient, >=0.30 Gate 5 spike-in detection efficiency eta, >=299,573,228 Gate 5 effective clonogenic trials n_eff, >=85/90/35% rest assays, >=1.20x endpoint fold), per-row threshold (per_leaf_records face/core O2 & D_O2 >= 9.40254e-10 m^2/s, porcine/NHP >=99.9% retrieval & >=0.01 sampling, NHP >=0.5 baseline insulin & paired pre>LLOQ / post<=LLOQ C-peptide extinction), and exact polynomial steric packing — execute in context-independent exact decimal.Decimal through the policy decision (ZERO float() conversion before any policy decision), converting to float ONLY for metadata display or NumPy model calculations after adjudication.",
+    "upstream_receipt_schema": "v2_round5_unified 14-field producer-owned schema across collision-free GATE-34 (W6-C1 Dual-FailSafe; live GATE-32 collision rejected), GATE-0V, live Blueprint Section 7 GATE-5 OQ-012, and mandatory collision-free GATE-35 current_assay_evidence_record (live GATE-33 collision rejected): record_id, gate_source, product_id, lot_id, bank_id, bank_origin in {allogeneic_hiPSC,autologous_hiPSC,allogeneic_EnSC}, canonical_arm_manifest_sha256, mandatory parent & archive construct_manifest_sha256 distinct from arm manifest & identical across all 4 archives, evidence_tier, decision, authority_scope=='CLINICAL_LOT_RELEASE', bank_qualified==true, promotion_authorized==true, archive_sha256 recomputed in trusted_evidence_store with alias-consistency across record_id & archive_sha256; prerequisite_archive_sha256s binding GATE-0V & GATE-5 digests inside GATE-34; exact live Blueprint Section 7 Gate 5 OQ-012 validation requiring oq012_clonogenic_regrowth_pass==true, survivor_count_k==0 (ANY k>=1 including 1/100,000 FAILS), tested_cells_n>=1, clonogenic_fraction_f in (0, 1], spike_in_detection_efficiency_eta in [0.30, 1.0] (<0.30 FAILS), effective_clonogenic_trials_n_eff <= floor(n*f*eta) (>floor FAILS; omitted f/eta/n_eff HOLDS with HOLD_GATE5_OQ012_INCOMPLETE_RECOVERY_DENOMINATOR), n_eff >= 299,573,228 (k==0 with n_eff < 299,573,228 including 299,573,227 or 0/100,000 HOLDS with HOLD_GATE5_OQ012_UNDERPOWERED_BELOW_299573228_EFFECTIVE_TRIALS), and recomputed 75-digit Decimal Clopper-Pearson U95(0, n_eff) <= 1e-8; contradictory physical_qualification_complete=false / release_authorizing=false / modeled_qualification_only=true flags rejected; GATE-35 current_assay_evidence_record body governs all safety/physical/Stage-1/rest cutoffs",
+    "synthetic_fixture_isolation_rule": "ANY SYNTHETIC_FIXTURE record MUST return promotion_authorized=false (decision='SYNTHETIC_SELF_TEST_PASS'). Only AUTHENTICATED_ARCHIVED_WETLAB CLINICAL_HUMAN_SCALE records verified in trusted_evidence_store with authority_scope=='CLINICAL_LOT_RELEASE' and promotion_authorized==true across all 4 archives can return promotion_authorized=true.",
+    "dec009_large_animal_pathway_policy": {
+      "primary_pathway": "DEC009_0_NHP_PRIMATE_FREE_PRIMARY (dec009_primate_free_pathway==true): porcine surgical safety (R4O-04, n>=6, 0/6 one-sided U95=39.3%) + DEC-009 Pillar 1 humanized mouse efficacy + Pillar 2 50-donor Chandler loop + Pillar 1 Cohort-3 GLP biodistribution/erasure (with DEC-009 Pillar 3 reserved strictly for the separate post-launch companion-dog cIslet-1 track) + porcine portal-peripheral insulin gradient >=1.5x + verified post-explant C-peptide extinction.",
+      "conditional_nhp_exception_pathway": "DEC009_FDA_CBER_EXCEPTION_NHP_COHORT (optional/conditional ONLY when FDA CBER INTERACT/Pre-IND explicitly mandates NHP data; requires dec009_fda_cber_nhp_exception_authorized==true [false -> FAIL, None -> HOLD] plus full fail-closed R4O-05 NHP cohort audit [n>=4, >=3/4 exact one-sided L95=24.9%])."
+    },
+    "gate33_decision_states": [
+      "PASS_GATE35_CLINICAL_PROMOTION_AUTHORIZED (CLINICAL_PROMOTION + CLINICAL_HUMAN_SCALE + AUTHENTICATED_ARCHIVED_WETLAB verified across all 4 archives in trusted_evidence_store -> promotion_authorized=true)",
+      "STAGE_LIMITED_PRECLINICAL_ONLY (ANIMAL_PRECLINICAL_SCALE with total_implanted_ieq<=100,000 -> promotion_authorized=false; can NEVER authorize CLINICAL_LOT_RELEASE)",
+      "PASS_STAGE0_CANDIDATE_EXPERIMENT_BOOKING_ONLY (STAGE0_EXPERIMENT_BOOKING + AUTHENTICATED_ARCHIVED_WETLAB -> promotion_authorized=false)",
+      "SYNTHETIC_SELF_TEST_PASS / SYNTHETIC_SELF_TEST_BOOKING_PASS (SYNTHETIC_FIXTURE -> promotion_authorized=false ALWAYS)",
+      "HOLD_GATE35_MISSING_MANDATORY_EVIDENCE (missing mandatory field/cohort/trusted store, omitted Gate 5 recovery denominator f/eta/n_eff [HOLD_GATE5_OQ012_INCOMPLETE_RECOVERY_DENOMINATOR], underpowered k==0 Gate 5 n_eff < 299,573,228 [HOLD_GATE5_OQ012_UNDERPOWERED_BELOW_299573228_EFFECTIVE_TRIALS], missing DEC-009 Pillar 1-3 or FDA CBER NHP exception authorization, missing subject-level measurement date, typed monitored complication field, responder omentectomy procedure/subject binding field, missing paired pre/post-explant stimulated C-peptide or LLOQ [MISSING_NHP_PAIRED_STIMULATED_CPEPTIDE_OR_LLOQ], missing explicit boolean post_omentectomy_cpeptide_extinguished on ANY claimed NHP procedure row [MISSING_NHP_POST_OMENTECTOMY_EXTINCTION_OUTCOME + NHP_INCOMPLETE_PROCEDURE_OR_EXTINCTION_TUPLE], or incomplete partial-responder/nonresponder procedure/extinction tuple, or right-censored NHP nonresponder follow-up <90 d with unsampled capsule; zero adverse violations -> promotion_authorized=false)",
+      "FAIL_GATE35_ADVERSE_SAFETY_OR_SPEC_VIOLATION (any adverse safety, sterility/mycoplasma/endotoxin, live GATE-32 or GATE-33 role collision, missing/mismatched GATE-35 current_assay_evidence_record, manifest/prerequisite/alias mutation, Gate 5 OQ-012 survivor k>=1 or eta<0.30 or n_eff>floor(n*f*eta) or U95>1e-8/forged U95 violation, live GY-028 wall clearance < 7.5 um violation, contradictory authority flag, per-leaf/actual-leaf packing/matrix/geometry/OCR/O2, >100k single-leaf, unauthorized NHP cohort lacking DEC-009 FDA exception, non-ASCII/Unicode-formatting/whitespace or casefold duplicate subject_id / omentectomy_procedure_id, porcine follow-up/capsule/retrieval <60 d or >follow-up, NHP follow-up/capsule/omentectomy/responder-endpoint <90 d or >follow-up, reversed NHP omentectomy/extinction chronology [exact Decimal cpeptide_extinction_assessment_day - omentectomy_day < 0 with zero ungoverned tolerance], delayed post-omentectomy extinction assessment exceeding governed exact Decimal 14.0-day prompt window [NHP_CPEP_EXTINCTION_EXCEEDS_14D_PROMPT_WINDOW], failed paired pre<=LLOQ or post>LLOQ C-peptide extinction, post-omentectomy portal gradient [portal_gradient_assessment_day > omentectomy_day], cross-subject or cross-procedure extinction binding mismatch, pairwise disagreement within ANY date/ID/performed/outcome/complication alias group even when canonical key is absent [NHP_CONFLICTING_DATE_ALIAS_GROUP / PORCINE_CONFLICTING_DATE_ALIAS_GROUP], subject-level typed complication or alias contradiction with aggregate no-event attestation, nonresponder event contradiction, sampling<1%, CI consistency, or rest underflow -> promotion_authorized=false)"
+    ],
+    "stage1_subject_roster_schema": {
+      "porcine_subjects_r4o04": {
+        "min_n": 6,
+        "archive_binding": "Archived inside current_assay_evidence_record and strictly reconciled against caller payload.",
+        "canonical_subject_id_deduplication": "Strict ASCII canonical identifier matching ^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$ (isascii(), NFKC==raw, zero C*/Z*/M* Unicode categories), deduplicated case-insensitively after NFKC and C*/Z*/M* stripping (malformed, non-ASCII, whitespace, or canonical duplicate -> FAIL).",
+        "required_measurement_date_fields": {
+          "followup_duration_days": "finite non-bool number >= 60.0 (missing/None -> HOLD; < 60.0 -> FAIL)",
+          "capsule_sampling_day": "finite non-bool number in [60.0, followup_duration_days] (missing/None -> HOLD; < 60.0 or > followup_duration_days -> FAIL)",
+          "retrieval_assessment_day": "finite non-bool number in [60.0, followup_duration_days] (missing/None -> HOLD; < 60.0 or > followup_duration_days -> FAIL)"
+        },
+        "required_typed_monitored_complication_fields": {
+          "bowel_obstruction_event": "strict bool == false (missing/None -> HOLD; non-bool or true -> FAIL)",
+          "omental_torsion_event": "strict bool == false (missing/None -> HOLD; non-bool or true -> FAIL)",
+          "grade3_adhesion_event": "strict bool == false (missing/None -> HOLD; non-bool or true -> FAIL)",
+          "monitored_complications": "list[str] == [] (missing/None -> HOLD; non-list/malformed or non-empty -> FAIL)"
+        },
+        "alias_group_conflict_rule": "All non-None values present across canonical key and every alias in the same date or complication group MUST agree pairwise (even when canonical key is absent); any intra-group disagreement emits FAIL (PORCINE_CONFLICTING_DATE_ALIAS_GROUP / PORCINE_CONFLICTING_COMPLICATION_ALIAS_GROUP).",
+        "derived_group_reconciliation": "derived_porcine_zero_complications and derived_porcine_eligible_visit_n are computed directly from the verified archived roster; porcine_r4o04_zero_bowel_obstruction_torsion_grade3_adhesions==true with derived_porcine_zero_complications==false emits FAIL (PORCINE_COMPLICATION_CONTRADICTS_AGGREGATE_ATTESTATION).",
+        "defensive_alias_keys_checked": [
+          "followup_days",
+          "capsule_histology_day",
+          "capsule_day",
+          "retrieval_day",
+          "bowel_obstruction",
+          "omental_torsion",
+          "torsion",
+          "grade3_adhesion",
+          "grade3_adhesions",
+          "adverse_events",
+          "complications"
+        ]
+      },
+      "nhp_subjects_r4o05": {
+        "min_n": 4,
+        "max_post_omentectomy_cpeptide_extinction_window_days": 14.0,
+        "date_boundary_arithmetic_precision": "EXACT_DECIMAL_ZERO_TOLERANCE",
+        "json_input_precision_contract": "EXACT_LEXICAL_DECIMAL_PARSE_FLOAT_DECIMAL",
+        "authoritative_input_precision_rule": "load_strict_json_text parses every JSON floating-point lexical token directly with parse_float=Decimal (rejecting duplicate keys and non-finite NaN/Infinity constants) without casting through IEEE-754 float64; _is_finite_number, _to_exact_decimal, _dec_diff_exceeds, canonical_json_dumps, and _strict_json_equal enforce 100% context-independent Decimal bounds (is_finite, is_zero, adjusted in [-10000, 100], copy_abs <= 1e100) BEFORE any context-dependent arithmetic or float() cast so hostile extreme finite JSON exponents (e.g. 1e1000, 1e99999999, -1e99999999, 1e-99999999, 9.999999999999999e+99999999) NEVER raise decimal.Overflow in either record_id or archive_sha256 store modes and ALWAYS return structured FAIL (promotion_authorized=false), while preserving every exact Decimal digit across hashing, trusted-store lookups, alias consistency, and validation (maintaining bit-for-bit SHA-256 parity for IEEE-754 float64 tokens while distinguishing sub-ULP lexical values such as 104.000000000000001 vs 104.0). In-memory Python Decimal and int values are preserved verbatim; in-memory Python float values are converted via shortest round-trip Decimal(str(val)), so callers requiring sub-ULP (<1e-14) precision MUST pass Decimal or parse raw JSON via load_strict_json_text.",
+        "prompt_post_omentectomy_assessment_rule": "Exact arbitrary-precision decimal.Decimal closed interval Decimal('0') <= (cpeptide_extinction_assessment_day - omentectomy_day) <= Decimal('14') days (and <= followup_duration_days) preserved end-to-end from raw JSON lexical parsing (parse_float=Decimal) through canonical hashing, trusted-store resolution (both record_id and archive_sha256 modes), normalization, and validation with ZERO ungoverned epsilon/tolerance across all canonical and alias chronological bounds; any delta < 0 (even -1e-15 d = -86.4 ps or -5e-10 d = -43.2 us) FAILS with NHP_CPEP_EXTINCTION_PRECEDES_OMENTECTOMY_PROCEDURE, and any delta > 14 (even 14 + 1e-15 d = +86.4 ps, e.g. lexical JSON 104.000000000000001 vs 90, or 14 + 5e-10 d = +43.2 us) FAILS with NHP_CPEP_EXTINCTION_EXCEEDS_14D_PROMPT_WINDOW.",
+        "archive_binding": "Archived inside current_assay_evidence_record and strictly reconciled against caller payload.",
+        "canonical_subject_id_deduplication": "Strict ASCII canonical identifier matching ^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$ (isascii(), NFKC==raw, zero C*/Z*/M* Unicode categories), deduplicated case-insensitively after NFKC and C*/Z*/M* stripping (malformed, non-ASCII, whitespace, or canonical duplicate -> FAIL); omentectomy_procedure_id likewise strict ASCII canonical and unique per cohort.",
+        "required_procedure_and_extinction_tuple_rule": "Post-explant C-peptide extinction (graft localization) is scored INDEPENDENTLY from full insulin independence (efficacy): whenever achieved_insulin_independence==true OR ANY procedure/extinction field or alias is non-None on ANY subject (including partial responders who remain on residual exogenous insulin), require ONE complete internally consistent canonical tuple in the verified archived row (omentectomy_performed==true, unique canonical omentectomy_procedure_id, exact Decimal 90<=omentectomy_day<=followup_duration_days, cpeptide_extinction_subject_id==subject_id, cpeptide_extinction_procedure_id==omentectomy_procedure_id, exact Decimal 0<=cpeptide_extinction_assessment_day-omentectomy_day<=14 with zero ungoverned tolerance and <=followup_duration_days, explicit non-None strict boolean post_omentectomy_cpeptide_extinguished reconciled with caller and all outcome aliases, AND when extinguished==true, mandatory paired assay fields lloq_c_peptide_ng_ml > 0, pre_explant_stimulated_c_peptide_ng_ml > lloq_c_peptide_ng_ml, and post_explant_stimulated_c_peptide_ng_ml <= lloq_c_peptide_ng_ml). A partial responder with verified paired C-peptide extinction passes localization cleanly (incrementing derived_nhp_cpeptide_extinction_verified_count) WITHOUT inflating derived_nhp_qualified_ii_count. Missing/None post_omentectomy_cpeptide_extinguished, missing paired C-peptide/LLOQ fields, or any incomplete tuple field -> HOLD (MISSING_NHP_POST_OMENTECTOMY_EXTINCTION_OUTCOME / MISSING_NHP_PAIRED_STIMULATED_CPEPTIDE_OR_LLOQ + NHP_INCOMPLETE_PROCEDURE_OR_EXTINCTION_TUPLE); pre<=LLOQ or post>LLOQ -> FAIL; clean documented Day-90 nonresponder without procedure allows omitted/None extinction fields ONLY when omentectomy_performed in (None, False) AND ALL procedure/extinction dates, IDs, and outcome aliases are None.",
+        "alias_group_conflict_rule": "All non-None values present across canonical key and every alias in the same date, performed-flag, extinction-outcome, procedure-ID, extinction-subject-ID, or complication group MUST agree pairwise (exact Decimal equality for dates, exact value for bools/IDs, even when canonical key is absent); any intra-group disagreement emits FAIL (NHP_CONFLICTING_DATE_ALIAS_GROUP, NHP_CONFLICTING_OMENTECTOMY_PERFORMED_ALIAS_GROUP, NHP_CONFLICTING_EXTINCTION_OUTCOME_ALIAS_GROUP, NHP_CONFLICTING_PROCEDURE_ID_ALIAS_GROUP, NHP_CONFLICTING_EXTINCTION_SUBJECT_ID_ALIAS_GROUP, NHP_CONFLICTING_EXTINCTION_PROCEDURE_ID_ALIAS_GROUP, NHP_CONFLICTING_COMPLICATION_ALIAS_GROUP).",
+        "required_responder_omentectomy_procedure_and_binding_fields": {
+          "omentectomy_performed": "strict bool == true whenever responder or any procedure/extinction evidence is supplied (missing/None -> HOLD; non-bool or false alongside responder or procedure/extinction data -> FAIL); None or false (with zero procedure/extinction dates, IDs, or positive outcomes) allowed on clean documented Day-90 nonresponders",
+          "omentectomy_procedure_id": "strict ASCII canonical string ^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$ unique per cohort whenever responder or any procedure/extinction evidence is supplied (missing/None -> HOLD; malformed or duplicate -> FAIL)",
+          "omentectomy_day": "finite non-bool number in exact Decimal [90, followup_duration_days] whenever responder or any procedure/extinction evidence is supplied (missing/None -> HOLD; < 90 or > followup_duration_days -> FAIL)",
+          "cpeptide_extinction_subject_id": "strict ASCII canonical string matching that exact row's subject_id whenever responder or any procedure/extinction evidence is supplied (missing/None -> HOLD; malformed or mismatch -> FAIL NHP_EXTINCTION_SUBJECT_ID_MISMATCH)",
+          "cpeptide_extinction_procedure_id": "strict ASCII canonical string matching that exact row's omentectomy_procedure_id whenever responder or any procedure/extinction evidence is supplied (missing/None -> HOLD; malformed or mismatch -> FAIL NHP_EXTINCTION_PROCEDURE_ID_MISMATCH)",
+          "post_omentectomy_cpeptide_extinguished": "required explicit non-None strict boolean in the verified archived row whenever achieved_insulin_independence==true OR any procedure/extinction claim or outcome alias is present (true on responders; true or false allowed on partial responders/nonresponders with complete tuple, scored independently of full insulin independence; when true, requires paired lloq_c_peptide_ng_ml > 0, pre_explant_stimulated_c_peptide_ng_ml > lloq, and post_explant_stimulated_c_peptide_ng_ml <= lloq; omitted/None -> HOLD MISSING_NHP_POST_OMENTECTOMY_EXTINCTION_OUTCOME + NHP_INCOMPLETE_PROCEDURE_OR_EXTINCTION_TUPLE); None allowed ONLY on clean documented Day-90 nonresponders with omentectomy_performed in (None, False) and ALL procedure/extinction dates, IDs, and outcome aliases None"
+        },
+        "required_measurement_date_fields": {
+          "followup_duration_days": "exact Decimal finite non-bool number >= 90 on responders and documented Day-90 nonresponders (missing/None -> HOLD; < 90 responder -> FAIL; < 90 right-censored nonresponder with unsampled capsule -> HOLD)",
+          "capsule_sampling_day": "exact Decimal finite non-bool number in [90, followup_duration_days] with zero ungoverned tolerance on every NHP subject (missing/None -> HOLD; < 90 or > followup_duration_days -> FAIL)",
+          "cpeptide_extinction_assessment_day": "required finite non-bool number with exact Decimal omentectomy_day <= cpeptide_extinction_assessment_day <= min(followup_duration_days, omentectomy_day + Decimal('14')) (and >= 90, ZERO ungoverned epsilon/tolerance) whenever achieved_insulin_independence==true OR any procedure/extinction evidence is supplied (missing/None -> HOLD; < 90, > followup_duration_days, delta < 0 -> FAIL NHP_CPEP_EXTINCTION_PRECEDES_OMENTECTOMY_PROCEDURE; delta > 14 -> FAIL NHP_CPEP_EXTINCTION_EXCEEDS_14D_PROMPT_WINDOW); None allowed ONLY on clean documented Day-90 nonresponders with zero procedure/extinction fields or aliases supplied",
+          "portal_gradient_assessment_day": "required finite non-bool number with exact Decimal 90 <= portal_gradient_assessment_day <= omentectomy_day (and <= followup_duration_days, zero ungoverned tolerance) when achieved_insulin_independence==true (missing/None -> HOLD; < 90, > followup_duration_days, or > omentectomy_day -> FAIL NHP_PORTAL_GRADIENT_POST_OMENTECTOMY_INVALID); None allowed for documented Day-90 nonresponders (validated if non-None)"
+        },
+        "required_typed_monitored_complication_fields": {
+          "bowel_obstruction_event": "strict bool == false (missing/None -> HOLD; non-bool or true -> FAIL)",
+          "omental_torsion_event": "strict bool == false (missing/None -> HOLD; non-bool or true -> FAIL)",
+          "grade3_adhesion_event": "strict bool == false (missing/None -> HOLD; non-bool or true -> FAIL)",
+          "monitored_complications": "list[str] == [] (missing/None -> HOLD; non-list/malformed or non-empty -> FAIL)"
+        },
+        "defensive_alias_keys_checked": [
+          "followup_days",
+          "capsule_histology_day",
+          "capsule_day",
+          "procedure_day",
+          "explant_day",
+          "omentectomy_procedure_day",
+          "explant_omentectomy_day",
+          "graft_explant_day",
+          "partial_omentectomy_day",
+          "retrieval_day",
+          "retrieval_assessment_day",
+          "cpeptide_extinction_day",
+          "post_omentectomy_cpeptide_assessment_day",
+          "post_omentectomy_cpeptide_extinction_day",
+          "portal_gradient_day",
+          "procedure_id",
+          "extinction_subject_id",
+          "extinction_procedure_id",
+          "bowel_obstruction",
+          "omental_torsion",
+          "torsion",
+          "grade3_adhesion",
+          "grade3_adhesions",
+          "adverse_events",
+          "complications"
+        ]
+      }
+    },
+    "lead_r4_omentum_gates": [
+      {
+        "gate_id": "R4O-01",
+        "stage": "Stage-0",
+        "title": "Cluster Sieving (40-65 um), Ductal Purity, GMP Fibrin CMC (Endotoxin/Sterility/Mycoplasma), & Trusted v2_round5_unified Collision-Free Archives (GATE-34 / GATE-35 / Live OQ-012)",
+        "pass_criteria": "40.0 <= d_min <= d_rms3 <= d_p95 <= d_max <= 65.0 um; ductal cytokeratin+ impurity < 2.0%; GMP autologous plasma-thrombin / resorbable fibrin endotoxin < 0.5 EU/mL, sterility_pass==true, mycoplasma_negative==true; zero polyglactin sutures; mandatory parent construct_manifest_sha256 & candidate bank_id bound identically across all 4 v2_round5_unified 14-field records (collision-free GATE-34 with prerequisite_archive_sha256s matching GATE-0V & GATE-5 [live GATE-32 collision rejected], exact GY-030 {alpha,beta,delta,pericyte,plvap_iec} origin-scoped GATE-0V, live Blueprint Section 7 GATE-5 OQ-012 requiring survivor_count_k==0, f in (0,1], eta in [0.30,1.0], n_eff<=floor(n*f*eta), n_eff>=299,573,228, and exact 75-digit Decimal Clopper-Pearson U95(0, n_eff) <= 1e-8 [k>=1 FAIL, k==0 & n_eff<299,573,228 HOLD, omitted f/eta/n_eff HOLD], and mandatory collision-free GATE-35 current_assay_evidence_record [live GATE-33 collision rejected] controlling every current cutoff) resolved in trusted_evidence_store with alias-consistency and zero contradictory authority flags; PPCN restricted strictly to separate Stage-0 research comparator arm.",
+        "fail_action": "FAIL_OR_HOLD_LOT_RELEASE"
+      },
+      {
+        "gate_id": "R4O-02",
+        "stage": "Stage-0",
+        "title": "Strict Cuff Allowlist & Portal-Drainage Hepatotoxicity Ban (GY-013 / GY-034)",
+        "pass_criteria": "Co-formulated cuff components restricted strictly to canonical allowlist {sCR1_v2, THBD-M406L, CD200-ECD, CCL22, IL1RN, IL18BP}; unconditional veto on any FasL/CD95 agonist (analytical FasL = 0.00 ug); passing cuff leachate assay; 72-h primary human hepatocyte Caspase-3/7 and ALT/LDH U95 <= 1.15x vehicle.",
+        "fail_action": "UNCONDITIONAL_HARD_FAIL"
+      },
+      {
+        "gate_id": "R4O-03",
+        "stage": "Stage-0",
+        "title": "Per-Leaf Reconciliation, Live GY-028 Wall Clearance (>=7.5 um), Actual Max-Leaf Steric Packing, Scope-Bound scale_mode, Matrix D_O2, Placement, OCR, Bilateral Face Floor, Tier Union, & Shut-Off",
+        "pass_criteria": "STAGGERED_BILAYER layout; 100.0 <= construct_thickness_um <= 120.0; 40.0 <= d_min <= d_rms3 <= d_p95 <= d_max <= 65.0 and 1.0 <= areal_loading <= 1e6 validated before packing arithmetic; |z_c| >= 20.0 um with z_c + 0.5*d_max <= 0.5*H AND live GY-028 confocal wall clearance wall_clearance = H/2 - |z_c| - d_max/2 >= 7.5 um minimum (exact 7.50 um at H=120 um, |z_c|=20.0 um, d_max=65 um); per_leaf_records (len>=2 clinical AND mandatory for ANY total_implanted_ieq>100,000 regardless of scale_mode; ANIMAL_PRECLINICAL_SCALE strictly stage-limited to STAGE_LIMITED_PRECLINICAL_ONLY with promotion_authorized=false) reconciling sum(loaded_ieq) <=1% of total_implanted_ieq, sum(measured_area_cm2) <=1% of total_loaded_area_cm2, implied total & per-leaf loading <=2% of reported loading & <= active tier ceiling; steric packing evaluated AFTER per-leaf reconciliation on EVERY leaf's measured loading and effective_max_load requiring finite pitch_um > d_max and min_dist_um > d_max; leaf measured_d_o2_matrix_m2_s >= 9.40254e-10 m^2/s, direct_o2_sensor_coverage_verified==True; bilateral vascular perfusion verified; zero back-to-back stacking; measured_lot_ocr_mult <= 1.097; measured_worst_face_o2_mmhg >= 15.0 and core >= 5.0; monotone UNION of Tier-1 (load<=1,200, min(bed_bot,bed_top)>=35.0, fibrin<=10.0) OR Tier-2 (load<=1,500, min(bed_bot,bed_top)>=40.0, fibrin<=12.0); clean t50 < 2.60 min, fibrin t50 < 3.00 min, GSIS SI >= 3.0.",
+        "fail_action": "FAIL_CONSTRUCT_ENVELOPE"
+      },
+      {
+        "gate_id": "R4O-04",
+        "stage": "Stage-1",
+        "title": "Primary DEC-009 0-NHP Pathway: Subject-Level Porcine (n>=6; 0/6 U95=39.3%) Visit Dates (>=60d), Canonical IDs, Typed Monitored Complications, Surgical Safety, Month-3 Capsule, Localization & >=99.9% Mass/Residual Reconciliation (>=1% Sampling) + DEC-009 Pillars 1-3",
+        "pass_criteria": "Primary OpenIslet-aligned pathway under DEC-009 (0-NHP primate-free strategy): archived subject-level porcine_subjects array inside current_assay_evidence_record (n>=6 [pilot 0/6 one-sided binomial U95 = 39.3%], canonical non-whitespace casefold-unique subject_id, species=='PORCINE', matching lot_id, followup_duration_days>=60.0, 60.0<=capsule_sampling_day<=followup_duration_days, 60.0<=retrieval_assessment_day<=followup_duration_days, survival_to_endpoint==True, major_hemorrhage_or_dehiscence==False, typed monitored complications bowel_obstruction_event==False, omental_torsion_event==False, grade3_adhesion_event==False, monitored_complications==[], zero adverse date/complication alias contradictions, surgical_safety_pass==True, month3_capsule_um<=tier_fibrin_max, retrieval_mass_pct>=99.9, localization_verified==True, and retrieval vs residual-cell denominator reconciliation over total_implanted_cells, residual_viable_cells_measured, 0.01<=residual_sampling_fraction<=1.0 [>=1% validated sampling] — NO day-45 insulin-independence requirement on porcine surgical-safety arm) paired with DEC-009 Pillars 1-3 (humanized mouse efficacy, 50-donor Chandler loop, GLP biodistribution/erasure), porcine portal-peripheral insulin gradient >=1.5x, and verified post-explant C-peptide extinction; missing subject-level date, complication, or DEC-009 pillar fields return HOLD; derived_porcine_zero_complications is computed directly from the archived roster and reconciled against porcine_r4o04_zero_bowel_obstruction_torsion_grade3_adhesions (contradiction FAILS with PORCINE_COMPLICATION_CONTRADICTS_AGGREGATE_ATTESTATION); tracked separately from live Blueprint Gate 5 OQ-012 post-switch clonogenic eradication.",
+        "fail_action": "HOLD_OR_FAIL_CLINICAL_PROMOTION"
+      },
+      {
+        "gate_id": "R4O-05",
+        "stage": "Stage-1",
+        "title": "Optional/Conditional DEC-009 FDA CBER Exception NHP Cohort (n>=4; >=3/4 L95=24.9%) With Decoupled Partial-Responder Paired C-Peptide/LLOQ Extinction, Exact Decimal [0, 14]d Window, Alias-Group Consistency, Visit Dates (>=90d) & Residual Reconciliation",
+        "max_post_omentectomy_cpeptide_extinction_window_days": 14.0,
+        "date_boundary_arithmetic_precision": "EXACT_DECIMAL_ZERO_TOLERANCE",
+        "json_input_precision_contract": "EXACT_LEXICAL_DECIMAL_PARSE_FLOAT_DECIMAL",
+        "pass_criteria": "Optional/conditional regulatory-exception cohort ONLY when FDA CBER INTERACT/Pre-IND explicitly requires primate data under DEC-009 (dec009_fda_cber_nhp_exception_authorized==True; False -> FAIL, None -> HOLD); when invoked, enforces fail-closed archived subject-level nhp_subjects array inside current_assay_evidence_record (n>=4 [pilot 3/4 exact one-sided binomial L95 = 24.9%] strict ASCII canonical ^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$ casefold-unique subject_ids, >=4 eligible diabetic subjects with preimplant_diabetic_verified==True, baseline_exogenous_insulin_u_kg_d>=0.5, baseline_fasting_c_peptide_ng_ml<=0.2; every subject requires exact Decimal 90<=capsule_sampling_day<=followup_duration_days, typed monitored complications bowel_obstruction_event==False, omental_torsion_event==False, grade3_adhesion_event==False, monitored_complications==[], and zero pairwise intra-group conflicts across ALL alias groups) with >=3/4 (>=75%) efficacy numerator (derived_nhp_qualified_ii_count) DERIVED strictly from eligible diabetic full insulin-independent responders (residual_exogenous_insulin_u_kg_d==0.0, 0<insulin_indep_day<=min(45, followup_duration_days), dose_ieq_per_kg<=10,000, month3_capsule_um<=tier_fibrin_max, paired_dynamic_gsis_pass==True, localization_verified==True, retrieval_mass_pct>=99.9 on R4-Omentum, retrieval/residual denominator reconciliation with 0.01<=residual_sampling_fraction<=1.0, and verified complete procedure/extinction tuple) AND independently scored graft-localization post-explant C-peptide extinction (derived_nhp_cpeptide_extinction_verified_count): any full responder OR partial responder on residual exogenous insulin claiming post-omentectomy C-peptide extinction requires ONE complete canonical procedure/extinction tuple (omentectomy_performed==True, unique strict-ASCII canonical omentectomy_procedure_id, 90.0<=omentectomy_day<=followup_duration_days, cpeptide_extinction_subject_id==subject_id, cpeptide_extinction_procedure_id==omentectomy_procedure_id, exact arbitrary-precision decimal.Decimal closed 14.0-day post-omentectomy assessment window Decimal('0') <= (cpeptide_extinction_assessment_day - omentectomy_day) <= Decimal('14') with ZERO ungoverned tolerance, explicit archived post_omentectomy_cpeptide_extinguished==True, AND paired stimulated C-peptide/LLOQ assay evidence lloq_c_peptide_ng_ml > 0, pre_explant_stimulated_c_peptide_ng_ml > lloq, post_explant_stimulated_c_peptide_ng_ml <= lloq) so partial responders can validate graft localization without being rejected for prior exogenous insulin OR miscounted as full insulin-independent responders; missing paired C-peptide/LLOQ or incomplete tuple -> HOLD; pre<=LLOQ or post>LLOQ -> FAIL; portal-to-peripheral insulin gradient >=1.5x (90<=portal_gradient_assessment_day<=omentectomy_day on responders).",
+        "fail_action": "FAIL_NO_CLINICAL_PROMOTION"
+      }
+    ],
+    "demoted_r4_sars_backup_gates": [
+      {
+        "gate_id": "R4S-01",
+        "stage": "Stage-0",
+        "title": "Backup Sub-ARS Planar Carrier Tightened <=1,200 IEQ/cm^2 Envelope",
+        "pass_criteria": "STAGGERED_BILAYER layout; 100.0 <= H <= 120.0 um; 40.0 <= d_min <= d_rms3 <= d_p95 <= d_max <= 65.0 um; |z_c| >= 20.0 um and live GY-028 wall_clearance = H/2 - |z_c| - d_max/2 >= 7.5 um minimum; steric pitch/min_dist > d_max; areal loading <= 1,200 IEQ/cm^2 on biodegradable thin planar carrier sheet (min bilateral bed >= 35.0 mmHg, fibrin <= 10.0 um, lot OCR <= 1.097x, zero needle tracks per GY-028(3); adult 250 cm^2 rectus caps single-plane load at <= 300,000 IEQ).",
+        "fail_action": "HARD_FAIL"
+      },
+      {
+        "gate_id": "R4S-02",
+        "stage": "Stage-0",
+        "title": "Canonical Dual-FailSafe Mandatory (Y-v3 & Z-EnSC ONLY; D1b-Lean-K2 & A/B/X Barred)",
+        "pass_criteria": "ONLY ISLET1_DESIGN_Y_V3 or ISLET1_ARM_Z_ENSC_V090 with canonical Dual-FailSafe (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) lot-qualified via authenticated trusted-store collision-free GATE-34, GY-030 5-lineage GATE-0V, and live Blueprint Section 7 GATE-5 OQ-012 (k=0, n_eff>=299,573,228, U95<=1e-8) receipts; single-switch D1b-Lean-K2 (ACTB::iCasp8) and unhardened A/B/X strictly barred.",
+        "fail_action": "HARD_FAIL"
+      }
+    ],
+    "h46_exvivo_gates": [
+      {
+        "gate_id": "H46E-01",
+        "stage": "Stage-0",
+        "title": "Ex-Vivo Preconditioning Metabolic Safety (Non-A Arms Only; 100-150 uM DZ + 250 uM GMP TUDCA)",
+        "pass_criteria": "Design A strictly excluded; 22 h ex-vivo conditioning (18-24 h) in exact manifest {DIAZOXIDE_GMP, TUDCA_GMP} ONLY (zero Fer-1/ISRIB/unrecognized agents); FCCP maximal respiratory reserve retained >= 85% of vehicle.",
+        "fail_action": "FAIL_EXVIVO_PRECONDITIONING"
+      },
+      {
+        "gate_id": "H46E-02",
+        "stage": "Stage-0",
+        "title": "GY-014 Mandatory >=3x Washout & Distinct Supernatant + Pellet LC-MS <= LOQ",
+        "pass_criteria": ">=3 wash cycles yielding validated LC-MS/MS residual diazoxide <= 0.05 uM in BOTH supernatant AND washed cluster pellet distinctly; 0.00% Day-0 in-vivo FVM OCR reduction credit.",
+        "fail_action": "HARD_FAIL_GY014_BLOCK"
+      },
+      {
+        "gate_id": "H46E-03",
+        "stage": "Stage-0",
+        "title": "Paired Post-Rest OQ-018 Functional Recovery, Gate 0S Insulin Inventory & Glucagon Tail, 2.0% O2 Challenge, Two-Pulse GSIS & Hypoxic Cytoprotection",
+        "pass_criteria": "Matched rest_assay_lot_id==lot_id, explicit rest_challenge_o2_pct==2.0 (21% O2 rejected), rest_two_pulse_gsis_verified==True with explicit rest_pulse1/2_si_rested & control (both rested SI>=3.0, derived rested/control ratio>=0.85, claimed GSIS consistent with two-pulse measurements), 1st-phase AUC >= 90% of normoxic control with L95 >= 85% AND L95 <= point estimate, insulin shut-off t50 < 3.00 min (<= 1.10x control), 2.8 mM glucagon >= 85% of control paired with Gate 0S total insulin-inventory reconciliation and complete post-washout glucagon-tail dynamics, hypoxic necrosis reduced >= 35% vs paired hypoxic vehicle.",
+        "fail_action": "FAIL_H46_EXVIVO"
+      },
+      {
+        "gate_id": "H46E-04",
+        "stage": "Stage-1",
+        "title": "Paired In-Vivo Cytoprotection Under R3P-06 5-Day Glycemic Clamp With Collection-Day & Derived Ratio Verification",
+        "pass_criteria": "Combined with mandatory R3P-06 5-day perioperative euglycemic clamp (100-180 mg/dL), explicit rest_endpoint_type in {day7_beta_mass, day14_stimulated_c_peptide}, rest_collection_day >= 7 (day7_beta_mass) or >= 14 (day14_stimulated_c_peptide), derived rest_endpoint_rested_value / rest_endpoint_control_value >= 1.20x reconciled within 1% of claimed fold, and h46e04_zero_secretory_delay_verified == True (primary portfolio credit remains 0.000 until passed).",
+        "fail_action": "RETAIN_ZERO_H46_CREDIT"
+      }
+    ]
+  },
+  "primary_citations": {
+    "pmids": [
+      "9535004",
+      "17130499",
+      "17503968",
+      "19276268",
+      "20541525",
+      "21054943",
+      "21183510",
+      "23935835",
+      "24225943",
+      "25194818",
+      "28489987",
+      "29789532",
+      "32433410",
+      "34735732",
+      "35227510",
+      "35241836",
+      "35559682",
+      "35676866",
+      "36624157",
+      "36863336",
+      "38321214",
+      "38848367",
+      "39326417",
+      "40544428"
+    ],
+    "clinical_trials": [
+      {
+        "nct_id": "NCT02213003",
+        "title": "Allogeneic Islet Cells Transplanted Onto the Omentum (University of Miami)",
+        "results_posted": "2025-08-12",
+        "enrollment_n": 3,
+        "summary": "10-year calendar study duration trial (N=3, primary endpoints Days 28-365): 2/3 (66.7%) met the HbA1c <= 6.5% / no severe hypoglycemia composite; 3/3 (100%) had procedural complications; 0/3 serious adverse events (SAEs)."
+      },
+      {
+        "nct_id": "NCT07503028",
+        "title": "Allogeneic iPSC-Islets (CRG-002) Intraportal vs Sub-Anterior Rectus Sheath",
+        "status": "ENROLLING_BY_INVITATION",
+        "summary": "Early Phase 1 (N=10, started Oct 2025, primary completion Jan 2028); no clinical efficacy readout yet."
+      }
+    ]
+  }
+}

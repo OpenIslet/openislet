@@ -137,7 +137,7 @@ def test_iip0051_gate33_cli_and_invariants(tmp_path: Path):
 def test_iip0051_gy002_decision_tree_manifest_and_private_guards():
     gy = v51.load_strict_json_file(GRAVEYARD_PATH)
     assert len(gy["graveyard_entries"]) == 10
-    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) == 22
+    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) == 26
     gy2 = next(e for e in gy["graveyard_entries"] if e["graveyard_id"] == "GRAVEYARD_002_LINEAGE_RESTRICTED_G6PC2_OR_INS_ICASP9_SUICIDE_SWITCH")
     assert gy2["severity_level"] == "BLOCK"
     assert gy2["evaluator_logit_delta"] is None

@@ -2,50 +2,50 @@
   "schema_version": "openislet_layer1_context_evidence_graph_atlas_v1.0",
   "status": "COMPLETE_LAYER1_CONTEXT_EVIDENCE_GRAPH_ATLAS_V1",
   "evidence_class": "STRUCTURED_LITERATURE_CONTEXT_EVIDENCE_GRAPH",
-  "scope_and_scoring_separation_note": "Maps 1,234 total CEG records (1,207 empirical primary studies, 11 trial registry protocols, 7 regulatory/guidance documents, 4 computational/modeling-primary records, 2 correspondence/secondary summary, and 3 superseded preprint duplicates), 7,914 experimental/control arms, 14,351 structured outcomes, and 2,570 blueprint links across all five Islet-1 biological gates and 20 effector pathways, screened from 3,990 deduplicated candidate records. The Layer-1 2,160-stack prior-anchored scenario evaluator retains its 642-study Ring-1 scoring baseline unchanged (+0.00 pp under the CEG v1 quality sweep and tier-split cutover) unless an explicit Islet Improvement Proposal updates a module parameter or Idea Graveyard rule.",
+  "scope_and_scoring_separation_note": "Maps 1,259 total CEG records (1,230 empirical primary studies, 11 trial registry protocols, 7 regulatory/guidance documents, 4 computational/modeling-primary records, 4 correspondence/secondary summary, and 3 superseded preprint duplicates), 7,975 experimental/control arms, 14,397 structured outcomes, and 2,602 blueprint links across all five Islet-1 biological gates and 20 effector pathways, screened from 4,015 deduplicated candidate records. The Layer-1 2,160-stack prior-anchored scenario evaluator retains its 642-study Ring-1 scoring baseline unchanged (+0.00 pp under the CEG v1 quality sweep and tier-split cutover) unless an explicit Islet Improvement Proposal updates a module parameter or Idea Graveyard rule.",
   "summary": {
-    "screened_candidate_records_total": 3990,
-    "candidates_advanced_total": 3314,
-    "ceg_records_total": 1234,
-    "primary_empirical_studies_extracted": 1207,
+    "screened_candidate_records_total": 4015,
+    "candidates_advanced_total": 3339,
+    "ceg_records_total": 1259,
+    "primary_empirical_studies_extracted": 1230,
     "trial_registry_protocols_in_ceg": 11,
     "regulatory_or_guidance_records_in_ceg": 7,
     "computational_models_in_ceg": 4,
-    "correspondence_or_secondary_records_in_ceg": 2,
+    "correspondence_or_secondary_records_in_ceg": 4,
     "superseded_preprint_duplicates_in_ceg": 3,
     "ring1_core_records_in_ceg_total": 404,
     "ring1_empirical_core_studies_in_ceg": 400,
-    "new_expansion_empirical_studies_in_ceg": 807,
-    "non_r1_ceg_records_total": 830,
+    "new_expansion_empirical_studies_in_ceg": 830,
+    "non_r1_ceg_records_total": 855,
     "ring1_scoring_baseline_studies_unchanged": 642,
-    "experimental_and_control_arms_total": 7914,
-    "structured_outcomes_total": 14351,
-    "outcomes_cited_by_blueprint_links": 9168,
+    "experimental_and_control_arms_total": 7975,
+    "structured_outcomes_total": 14397,
+    "outcomes_cited_by_blueprint_links": 9214,
     "background_arm_outcomes_retained": 5183,
-    "blueprint_links_total": 2570,
+    "blueprint_links_total": 2602,
     "biological_effector_nodes_total": 20,
     "graveyard_rules_indexed_total": 10,
     "unresolved_outcome_citations": 0,
     "inline_verbatim_quotes_shipped": 0
   },
   "screening_funnel": {
-    "screened_records_total": 3990,
+    "screened_records_total": 4015,
     "ring1_existing_records_screened": 642,
-    "new_candidate_records_screened": 3348,
-    "candidates_advanced_total": 3314,
+    "new_candidate_records_screened": 3373,
+    "candidates_advanced_total": 3339,
     "contextual_reviews_parked_total": 523,
     "off_topic_records_excluded_total": 153,
-    "wave1_ceg_records_extracted_total": 1234,
-    "wave1_primary_empirical_extracted_total": 1207,
+    "wave1_ceg_records_extracted_total": 1259,
+    "wave1_primary_empirical_extracted_total": 1230,
     "wave1_trial_registry_protocols_extracted": 11,
     "wave1_regulatory_or_guidance_records_extracted": 7,
     "wave1_computational_models_extracted": 4,
-    "wave1_correspondence_or_secondary_extracted": 2,
+    "wave1_correspondence_or_secondary_extracted": 4,
     "wave1_superseded_preprint_duplicates_extracted": 3,
     "wave1_ring1_core_records_extracted_total": 404,
     "wave1_ring1_empirical_core_extracted": 400,
-    "wave1_new_empirical_studies_extracted": 807,
-    "wave1_non_r1_records_extracted_total": 830,
+    "wave1_new_empirical_studies_extracted": 830,
+    "wave1_non_r1_records_extracted_total": 855,
     "remaining_supporting_catalog_queued_for_later_waves": 2080,
     "iip0035_record_level_screening_ledger": [
       {
@@ -1104,12 +1104,409 @@
         "d_wave1_extracted": 1,
         "d_remaining_catalog": 0
       }
+    ],
+    "historical_baseline_pre_wave6_milestone": {
+      "screened_records_total": 3990,
+      "ring1_existing_records_screened": 642,
+      "new_candidate_records_screened": 3348,
+      "candidates_advanced_total": 3314,
+      "contextual_reviews_parked_total": 523,
+      "off_topic_records_excluded_total": 153,
+      "wave1_ceg_records_extracted_total": 1234,
+      "remaining_supporting_catalog_queued_for_later_waves": 2080
+    },
+    "historical_ceg_v1_1234_milestone": {
+      "screened_records_total": 3990,
+      "ring1_existing_records_screened": 642,
+      "new_candidate_records_screened": 3348,
+      "candidates_advanced_total": 3314,
+      "contextual_reviews_parked_total": 523,
+      "off_topic_records_excluded_total": 153,
+      "wave1_ceg_records_extracted_total": 1234,
+      "remaining_supporting_catalog_queued_for_later_waves": 2080
+    },
+    "wave6_delta_record_level_screening_ledger": [
+      {
+        "queue_id": "PMID:23572523",
+        "pmid": "23572523",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:35046043",
+        "pmid": "35046043",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:36560629",
+        "pmid": "36560629",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:23616575",
+        "pmid": "23616575",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:37306457",
+        "pmid": "37306457",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:38848367",
+        "pmid": "38848367",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:17130499",
+        "pmid": "17130499",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:23935835",
+        "pmid": "23935835",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:32433410",
+        "pmid": "32433410",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:17503968",
+        "pmid": "17503968",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:38135691",
+        "pmid": "38135691",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:38768856",
+        "pmid": "38768856",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:37679570",
+        "pmid": "37679570",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:33722583",
+        "pmid": "33722583",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:35725270",
+        "pmid": "35725270",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:40066448",
+        "pmid": "40066448",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:41118637",
+        "pmid": "41118637",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:39647511",
+        "pmid": "39647511",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:37106062",
+        "pmid": "37106062",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:30449685",
+        "pmid": "30449685",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:1334978",
+        "pmid": "1334978",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:8384206",
+        "pmid": "8384206",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:21912932",
+        "pmid": "21912932",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:22315720",
+        "pmid": "22315720",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      },
+      {
+        "queue_id": "PMID:34033222",
+        "pmid": "34033222",
+        "batch": "Wave6_25_Typed_Delta",
+        "transition": "new_literature_screened_advanced_to_wave1_ceg",
+        "discovery_provenance": "wave6_targeted_proposal_screening_staged_typed_delta",
+        "d_screened_total": 1,
+        "d_ring1_screened": 0,
+        "d_new_screened": 1,
+        "d_advanced": 1,
+        "d_parked": 0,
+        "d_excluded": 0,
+        "d_wave1_extracted": 1,
+        "d_remaining_catalog": 0
+      }
     ]
   },
   "record_class_distribution": {
     "computational_model_or_simulation": 4,
-    "correspondence_or_secondary_summary": 2,
-    "empirical_primary_study": 1207,
+    "correspondence_or_secondary_summary": 4,
+    "empirical_primary_study": 1230,
     "regulatory_or_guidance_document": 7,
     "superseded_preprint_duplicate": 3,
     "trial_registry_protocol": 11
@@ -1117,7 +1514,7 @@
   "study_identifier_types": {
     "DOI": 3,
     "NCT": 11,
-    "PMID": 1041,
+    "PMID": 1066,
     "SPL set id": 1,
     "URL": 5,
     "doi": 3,
@@ -1126,70 +1523,71 @@
   },
   "fidelity_tier_distribution": {
     "studies_by_manuscript_tier": {
-      "T1_Human_Clinical": 180,
-      "T2_NHP": 63,
-      "T3_Humanized_Mouse": 149,
-      "T4B_Human_CellLine_InVitro": 195,
-      "T4_Human_Islet_or_SC_Islet_InVitro": 333,
+      "T1_Human_Clinical": 184,
+      "T2_NHP": 67,
+      "T3_Humanized_Mouse": 151,
+      "T4B_Human_CellLine_InVitro": 202,
+      "T4_Human_Islet_or_SC_Islet_InVitro": 335,
       "T5U_Unresolved_Species_or_Model": 2,
-      "T5_Rodent_or_Xenogeneic_Only": 297,
-      "T6_Biophysical_Model_or_Regulatory": 15
+      "T5_Rodent_or_Xenogeneic_Only": 302,
+      "T6_Biophysical_Model_or_Regulatory": 16
     },
     "outcomes_by_manuscript_tier": {
-      "T1_Human_Clinical": 1478,
-      "T2_NHP": 715,
-      "T3_Humanized_Mouse": 1928,
-      "T4B_Human_CellLine_InVitro": 2316,
-      "T4_Human_Islet_or_SC_Islet_InVitro": 4785,
+      "T1_Human_Clinical": 1485,
+      "T2_NHP": 721,
+      "T3_Humanized_Mouse": 1931,
+      "T4B_Human_CellLine_InVitro": 2320,
+      "T4_Human_Islet_or_SC_Islet_InVitro": 4790,
       "T5U_Unresolved_Species_or_Model": 3,
-      "T5_Rodent_or_Xenogeneic_Only": 3007,
-      "T6_Biophysical_Model_or_Regulatory": 119
+      "T5_Rodent_or_Xenogeneic_Only": 3020,
+      "T6_Biophysical_Model_or_Regulatory": 127
     }
   },
   "outcome_distributions": {
     "by_direction": {
-      "context_dependent_or_mixed": 3273,
-      "descriptive_or_neutral": 65,
-      "favorable_to_intervention": 5418,
-      "null_or_no_difference": 1844,
-      "unfavorable_or_toxic": 3211,
+      "context_dependent_or_mixed": 3275,
+      "descriptive_or_neutral": 68,
+      "favorable_to_intervention": 5449,
+      "null_or_no_difference": 1847,
+      "unfavorable_or_toxic": 3218,
       "unknown_or_unresolvable": 540
     },
     "by_stat_type": {
       "adjusted_difference_95ci": 5,
-      "descriptive_scalar": 1046,
-      "fold_change": 760,
-      "hazard_or_odds_ratio": 74,
+      "change_from_baseline_mean_sem_and_wilcoxon_p": 1,
+      "descriptive_scalar": 1048,
+      "fold_change": 762,
+      "hazard_or_odds_ratio": 75,
       "mean_sd": 407,
-      "mean_sem": 523,
-      "mean_unspecified_spread": 312,
-      "median_iqr": 54,
+      "mean_sem": 524,
+      "mean_unspecified_spread": 314,
+      "median_iqr": 55,
       "median_no_iqr": 67,
-      "proportion_or_rate": 2080,
-      "qualitative_no_pvalue": 102,
-      "qualitative_statement_only": 50,
-      "qualitative_with_pvalue": 8559,
-      "threshold_or_limit": 312
+      "proportion_or_rate": 2089,
+      "qualitative_no_pvalue": 117,
+      "qualitative_statement_only": 52,
+      "qualitative_with_pvalue": 8562,
+      "threshold_or_limit": 319
     }
   },
   "blueprint_link_distributions": {
     "by_relation": {
       "contradicts": 4,
       "noninformative": 21,
-      "novel_upgrade_hypothesis": 626,
-      "scoping_qualification": 864,
-      "supports": 1055
+      "novel_upgrade_hypothesis": 638,
+      "scoping_qualification": 883,
+      "supports": 1056
     },
     "by_incorporation": {
       "already_accounted_for": 335,
-      "not_yet_accounted_for": 1006,
+      "not_yet_accounted_for": 1038,
       "unknown": 1229
     },
     "by_applicability": {
-      "domain_mismatch": 64,
-      "justified_bridge": 1437,
-      "matched_domain": 308,
-      "unvalidated_transfer": 761
+      "domain_mismatch": 67,
+      "justified_bridge": 1441,
+      "matched_domain": 310,
+      "unvalidated_transfer": 784
     }
   },
   "gate_and_design_claim_balance": {
@@ -1197,10 +1595,10 @@
       "1": {
         "contradicts": 1,
         "noninformative": 4,
-        "novel_upgrade_hypothesis": 174,
-        "scoping_qualification": 192,
-        "supports": 264,
-        "total_links": 635
+        "novel_upgrade_hypothesis": 175,
+        "scoping_qualification": 195,
+        "supports": 265,
+        "total_links": 640
       },
       "2A": {
         "contradicts": 1,
@@ -1213,18 +1611,18 @@
       "2B": {
         "contradicts": 1,
         "noninformative": 2,
-        "novel_upgrade_hypothesis": 76,
-        "scoping_qualification": 140,
+        "novel_upgrade_hypothesis": 82,
+        "scoping_qualification": 143,
         "supports": 175,
-        "total_links": 394
+        "total_links": 403
       },
       "3": {
         "contradicts": 1,
         "noninformative": 3,
-        "novel_upgrade_hypothesis": 84,
-        "scoping_qualification": 127,
+        "novel_upgrade_hypothesis": 85,
+        "scoping_qualification": 134,
         "supports": 116,
-        "total_links": 331
+        "total_links": 339
       },
       "4": {
         "noninformative": 3,
@@ -1236,10 +1634,10 @@
       "5": {
         "contradicts": 1,
         "noninformative": 4,
-        "novel_upgrade_hypothesis": 204,
-        "scoping_qualification": 252,
+        "novel_upgrade_hypothesis": 209,
+        "scoping_qualification": 261,
         "supports": 322,
-        "total_links": 783
+        "total_links": 797
       },
       "cross_cutting": {
         "contradicts": 1,
@@ -1254,18 +1652,18 @@
       "A": {
         "contradicts": 4,
         "noninformative": 20,
-        "novel_upgrade_hypothesis": 613,
-        "scoping_qualification": 838,
-        "supports": 1036,
-        "total_links": 2511
+        "novel_upgrade_hypothesis": 625,
+        "scoping_qualification": 857,
+        "supports": 1037,
+        "total_links": 2543
       },
       "B": {
         "contradicts": 3,
         "noninformative": 19,
-        "novel_upgrade_hypothesis": 574,
-        "scoping_qualification": 736,
-        "supports": 895,
-        "total_links": 2227
+        "novel_upgrade_hypothesis": 586,
+        "scoping_qualification": 755,
+        "supports": 896,
+        "total_links": 2259
       },
       "D1b": {
         "scoping_qualification": 6,
@@ -1275,10 +1673,10 @@
       "X": {
         "contradicts": 3,
         "noninformative": 19,
-        "novel_upgrade_hypothesis": 567,
-        "scoping_qualification": 725,
-        "supports": 889,
-        "total_links": 2203
+        "novel_upgrade_hypothesis": 579,
+        "scoping_qualification": 744,
+        "supports": 890,
+        "total_links": 2235
       },
       "Y": {
         "noninformative": 1,
@@ -1297,9 +1695,9 @@
       "category": "cell_survival_effector",
       "causal_isolation": "unverified_lexical_candidate_until_role_asserted",
       "mediation_status": "requires_paired_arm_and_override_review",
-      "linked_studies_count": 324,
-      "linked_arms_count": 192,
-      "linked_outcomes_count": 668
+      "linked_studies_count": 327,
+      "linked_arms_count": 196,
+      "linked_outcomes_count": 672
     },
     {
       "effector_id": "EFF:BetaCell_Maturation_Identity_TF_Network",
@@ -1308,9 +1706,9 @@
       "category": "lineage_identity_effector",
       "causal_isolation": "unverified_lexical_candidate_until_role_asserted",
       "mediation_status": "requires_paired_arm_and_override_review",
-      "linked_studies_count": 261,
-      "linked_arms_count": 86,
-      "linked_outcomes_count": 697
+      "linked_studies_count": 263,
+      "linked_arms_count": 90,
+      "linked_outcomes_count": 701
     },
     {
       "effector_id": "EFF:CD4_Th_Treg_Axis",
@@ -1319,9 +1717,9 @@
       "category": "immune_cellular_effector",
       "causal_isolation": "unverified_lexical_candidate_until_role_asserted",
       "mediation_status": "requires_paired_arm_and_override_review",
-      "linked_studies_count": 195,
-      "linked_arms_count": 147,
-      "linked_outcomes_count": 440
+      "linked_studies_count": 204,
+      "linked_arms_count": 163,
+      "linked_outcomes_count": 453
     },
     {
       "effector_id": "EFF:CD8_CTL_AlloAuto",
@@ -1330,9 +1728,9 @@
       "category": "immune_cellular_effector",
       "causal_isolation": "unverified_lexical_candidate_until_role_asserted",
       "mediation_status": "requires_paired_arm_and_override_review",
-      "linked_studies_count": 207,
-      "linked_arms_count": 162,
-      "linked_outcomes_count": 501
+      "linked_studies_count": 211,
+      "linked_arms_count": 166,
+      "linked_outcomes_count": 505
     },
     {
       "effector_id": "EFF:Calcineurin_NFAT_MAPK_p38_JNK_ERK",
@@ -1352,9 +1750,9 @@
       "category": "secretory_inflammatory_effector",
       "causal_isolation": "unverified_lexical_candidate_until_role_asserted",
       "mediation_status": "requires_paired_arm_and_override_review",
-      "linked_studies_count": 100,
-      "linked_arms_count": 36,
-      "linked_outcomes_count": 161
+      "linked_studies_count": 101,
+      "linked_arms_count": 37,
+      "linked_outcomes_count": 163
     },
     {
       "effector_id": "EFF:Epigenetic_CpG_Methylation_Promoter_Silencing",
@@ -1374,9 +1772,9 @@
       "category": "metabolic_secretory_effector",
       "causal_isolation": "unverified_lexical_candidate_until_role_asserted",
       "mediation_status": "requires_paired_arm_and_override_review",
-      "linked_studies_count": 487,
-      "linked_arms_count": 164,
-      "linked_outcomes_count": 1572
+      "linked_studies_count": 490,
+      "linked_arms_count": 169,
+      "linked_outcomes_count": 1577
     },
     {
       "effector_id": "EFF:Humoral_DSA_FcR_ADCC_Complement_CDC",
@@ -1385,9 +1783,9 @@
       "category": "immune_humoral_effector",
       "causal_isolation": "unverified_lexical_candidate_until_role_asserted",
       "mediation_status": "requires_paired_arm_and_override_review",
-      "linked_studies_count": 127,
-      "linked_arms_count": 139,
-      "linked_outcomes_count": 261
+      "linked_studies_count": 132,
+      "linked_arms_count": 149,
+      "linked_outcomes_count": 269
     },
     {
       "effector_id": "EFF:JAK_STAT_IFN_IRF1_MHC_Upregulation",
@@ -1418,9 +1816,9 @@
       "category": "immune_cellular_effector",
       "causal_isolation": "unverified_lexical_candidate_until_role_asserted",
       "mediation_status": "requires_paired_arm_and_override_review",
-      "linked_studies_count": 193,
-      "linked_arms_count": 261,
-      "linked_outcomes_count": 452
+      "linked_studies_count": 194,
+      "linked_arms_count": 263,
+      "linked_outcomes_count": 453
     },
     {
       "effector_id": "EFF:Microvascular_Inosculation_Angiogenesis_IBMIR",
@@ -1429,9 +1827,9 @@
       "category": "vascular_engraftment_effector",
       "causal_isolation": "unverified_lexical_candidate_until_role_asserted",
       "mediation_status": "requires_paired_arm_and_override_review",
-      "linked_studies_count": 185,
-      "linked_arms_count": 105,
-      "linked_outcomes_count": 249
+      "linked_studies_count": 189,
+      "linked_arms_count": 113,
+      "linked_outcomes_count": 256
     },
     {
       "effector_id": "EFF:Mutagenicity_Genotoxicity_Ames_DNA_Damage",
@@ -1473,9 +1871,9 @@
       "category": "transcriptomic_splicing_effector",
       "causal_isolation": "unverified_lexical_candidate_until_role_asserted",
       "mediation_status": "requires_paired_arm_and_override_review",
-      "linked_studies_count": 7,
-      "linked_arms_count": 9,
-      "linked_outcomes_count": 30
+      "linked_studies_count": 8,
+      "linked_arms_count": 11,
+      "linked_outcomes_count": 32
     },
     {
       "effector_id": "EFF:OffTarget_Enterochromaffin_Hepatic_Ductal_Contamination",
@@ -1484,9 +1882,9 @@
       "category": "lineage_contamination_effector",
       "causal_isolation": "unverified_lexical_candidate_until_role_asserted",
       "mediation_status": "requires_paired_arm_and_override_review",
-      "linked_studies_count": 74,
-      "linked_arms_count": 13,
-      "linked_outcomes_count": 163
+      "linked_studies_count": 75,
+      "linked_arms_count": 14,
+      "linked_outcomes_count": 164
     },
     {
       "effector_id": "EFF:Oxygen_ReactionDiffusion_Hypoxia_HIF1a_Necrosis",
@@ -1495,9 +1893,9 @@
       "category": "biophysical_transport_effector",
       "causal_isolation": "unverified_lexical_candidate_until_role_asserted",
       "mediation_status": "requires_paired_arm_and_override_review",
-      "linked_studies_count": 270,
-      "linked_arms_count": 208,
-      "linked_outcomes_count": 556
+      "linked_studies_count": 274,
+      "linked_arms_count": 223,
+      "linked_outcomes_count": 563
     },
     {
       "effector_id": "EFF:Teratoma_Residual_Pluripotency_Clonogenic_Escape",
@@ -1506,51 +1904,51 @@
       "category": "oncology_safety_effector",
       "causal_isolation": "unverified_lexical_candidate_until_role_asserted",
       "mediation_status": "requires_paired_arm_and_override_review",
-      "linked_studies_count": 139,
-      "linked_arms_count": 126,
-      "linked_outcomes_count": 375
+      "linked_studies_count": 141,
+      "linked_arms_count": 127,
+      "linked_outcomes_count": 377
     }
   ],
   "graveyard_evidence_index": [
     {
       "graveyard_id": "GRAVEYARD_001_STAT1_JAK1_KO_WITH_GAS_IND_PROMOTER",
-      "category": "Epistatic_Promoter_Pathway_Deadlock"
+      "category": "Fatal_Gate2_and_Gate4_Failure"
     },
     {
       "graveyard_id": "GRAVEYARD_002_LINEAGE_RESTRICTED_G6PC2_OR_INS_ICASP9_SUICIDE_SWITCH",
-      "category": "Teratoma_and_Dedifferentiation_Safety_Escape"
+      "category": "Fatal_Gate5_80yr_Pediatric_Safety_Failure"
     },
     {
       "graveyard_id": "GRAVEYARD_003_G6PC2_NULL_FASTING_HYPOGLYCEMIA_RISK",
-      "category": "Physiological_Counter_Regulation_Hazard"
+      "category": "Precautionary_Fasting_Glucose_SetPoint_Downshift_Hazard"
     },
     {
       "graveyard_id": "GRAVEYARD_004_RNLS_KO_HUMAN_IPSC_BETA_GSIS_AND_OCR_TRADEOFF",
-      "category": "Species_Translation_and_Metabolic_Tradeoff"
+      "category": "Moderate_Gate1_Maturation_and_Gate5_Oxygen_Penalty"
     },
     {
       "graveyard_id": "GRAVEYARD_005_HLA_C_MINUS21T_LEADER_PEPTIDE_NKG2A_BLINDSPOT",
-      "category": "Innate_NK_Missing_Self_Trap"
+      "category": "High_Gate3_NK_Lysis_Risk"
     },
     {
       "graveyard_id": "GRAVEYARD_006_MULTIPLEX_BASE_PRIME_EDIT_NICKASE_TRANSLOCATIONS",
-      "category": "Genomic_Instability_and_Manufacturing_Attrition"
+      "category": "High_Clonal_QC_Attrition_Risk"
     },
     {
       "graveyard_id": "GRAVEYARD_007_HIGH_PLI_KNOCKOUTS_PTPN2_TNFAIP3_GAD2",
-      "category": "Human_Genetic_Constraint_Violation"
+      "category": "Fatal_Gate1_and_Gate4_Failure"
     },
     {
       "graveyard_id": "GRAVEYARD_008_CONSTITUTIVE_IL10_VIRAL_OVEREXPRESSION",
-      "category": "Paradoxical_Cytokine_Pleiotropy"
+      "category": "High_Gate2B_and_Gate4_Failure"
     },
     {
       "graveyard_id": "GRAVEYARD_009_RESTING_B2M_PROMOTER_HOUR0_INNATE_DENSITY_DEFICIT",
-      "category": "Quantitative_Promoter_Stoichiometry_and_Hour0_Innate_Clearance"
+      "category": "High_Gate3_Hour0_NK_and_Macrophage_Clearance_Risk"
     },
     {
       "graveyard_id": "GRAVEYARD_010_MHC_NULL_INDIRECT_APC_BYSTANDER_BLINDSPOT",
-      "category": "Indirect_Allorecognition_and_Host_APC_Bystander_Attrition"
+      "category": "High_Gate2B_LongTerm_Indirect_CD4_and_Macrophage_Bystander_Risk"
     }
   ],
   "study_index": [
@@ -18436,6 +18834,30 @@
       ]
     },
     {
+      "queue_id": "PMID:1334978",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "1334978",
+      "fidelity_tier": "T4B_Human_CellLine_InVitro",
+      "arms_count": 2,
+      "outcomes_count": 1,
+      "links_count": 1,
+      "gates_touched": [
+        "3",
+        "5"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "pub_year": 1992,
+      "pmid": "1334978",
+      "pmcid": "PMC443416",
+      "doi": "10.1172/JCI116151",
+      "effector_topics": [
+        "EFF:Microvascular_Inosculation_Angiogenesis_IBMIR"
+      ]
+    },
+    {
       "queue_id": "PMID:14566337",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -18526,6 +18948,29 @@
       ]
     },
     {
+      "queue_id": "PMID:17130499",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "17130499",
+      "fidelity_tier": "T5_Rodent_or_Xenogeneic_Only",
+      "arms_count": 2,
+      "outcomes_count": 1,
+      "links_count": 1,
+      "gates_touched": [
+        "5"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "pub_year": 2006,
+      "pmid": "17130499",
+      "doi": "10.2337/db06-0400",
+      "effector_topics": [
+        "EFF:Oxygen_ReactionDiffusion_Hypoxia_HIF1a_Necrosis",
+        "EFF:Glycolysis_Mitochondria_KATP_Ca2_Exocytosis"
+      ]
+    },
+    {
       "queue_id": "PMID:17375075",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -18593,6 +19038,30 @@
       "effector_topics": [
         "EFF:Leukocyte_Endothelial_Adhesion_ICAM1_LFA1",
         "EFF:Microvascular_Inosculation_Angiogenesis_IBMIR"
+      ]
+    },
+    {
+      "queue_id": "PMID:17503968",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "17503968",
+      "fidelity_tier": "T4_Human_Islet_or_SC_Islet_InVitro",
+      "arms_count": 4,
+      "outcomes_count": 3,
+      "links_count": 2,
+      "gates_touched": [
+        "1",
+        "5"
+      ],
+      "link_relations": {
+        "scoping_qualification": 2
+      },
+      "pub_year": 2007,
+      "pmid": "17503968",
+      "pmcid": "PMC1868042",
+      "doi": "10.1371/journal.pbio.0050143",
+      "effector_topics": [
+        "EFF:Glycolysis_Mitochondria_KATP_Ca2_Exocytosis"
       ]
     },
     {
@@ -18841,6 +19310,53 @@
       "doi": "10.1097/TP.0b013e318224c14e"
     },
     {
+      "queue_id": "PMID:21912932",
+      "record_class": "correspondence_or_secondary_summary",
+      "id_type": "PMID",
+      "id_value": "21912932",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 1,
+      "outcomes_count": 1,
+      "links_count": 1,
+      "gates_touched": [
+        "2B"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "pub_year": 2011,
+      "pmid": "21912932",
+      "pmcid": "PMC3233362",
+      "doi": "10.1007/s11892-011-0223-x",
+      "effector_topics": [
+        "EFF:CD4_Th_Treg_Axis",
+        "EFF:CD8_CTL_AlloAuto"
+      ]
+    },
+    {
+      "queue_id": "PMID:22315720",
+      "record_class": "correspondence_or_secondary_summary",
+      "id_type": "PMID",
+      "id_value": "22315720",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 1,
+      "outcomes_count": 1,
+      "links_count": 1,
+      "gates_touched": [
+        "2B"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "pub_year": 2012,
+      "pmid": "22315720",
+      "pmcid": "PMC3253030",
+      "doi": "10.1101/cshperspect.a007732",
+      "effector_topics": [
+        "EFF:CD4_Th_Treg_Axis"
+      ]
+    },
+    {
       "queue_id": "PMID:23417675",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -18916,6 +19432,53 @@
       ]
     },
     {
+      "queue_id": "PMID:23572523",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "23572523",
+      "fidelity_tier": "T6_Biophysical_Model_or_Regulatory",
+      "arms_count": 2,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "5"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "pub_year": 2013,
+      "pmid": "23572523",
+      "pmcid": "PMC3663534",
+      "doi": "10.1074/jbc.M112.441568",
+      "effector_topics": [
+        "EFF:Apoptosis_Caspase_ERStress_UPR",
+        "EFF:Teratoma_Residual_Pluripotency_Clonogenic_Escape"
+      ]
+    },
+    {
+      "queue_id": "PMID:23616575",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "23616575",
+      "fidelity_tier": "T4B_Human_CellLine_InVitro",
+      "arms_count": 3,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "3"
+      ],
+      "link_relations": {
+        "novel_upgrade_hypothesis": 1
+      },
+      "pub_year": 2013,
+      "pmid": "23616575",
+      "pmcid": "PMC3825029",
+      "doi": "10.4049/jimmunol.1203548",
+      "effector_topics": [
+        "EFF:Humoral_DSA_FcR_ADCC_Complement_CDC"
+      ]
+    },
+    {
       "queue_id": "PMID:23722425",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -18938,6 +19501,32 @@
       "effector_topics": [
         "EFF:Humoral_DSA_FcR_ADCC_Complement_CDC",
         "EFF:Macrophage_Myeloid_SIRPa_Phagocytosis"
+      ]
+    },
+    {
+      "queue_id": "PMID:23935835",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "23935835",
+      "fidelity_tier": "T3_Humanized_Mouse",
+      "arms_count": 6,
+      "outcomes_count": 4,
+      "links_count": 3,
+      "gates_touched": [
+        "5"
+      ],
+      "link_relations": {
+        "novel_upgrade_hypothesis": 2,
+        "scoping_qualification": 1
+      },
+      "pub_year": 2013,
+      "pmid": "23935835",
+      "pmcid": "PMC3723782",
+      "doi": "10.1371/journal.pone.0067498",
+      "effector_topics": [
+        "EFF:Oxygen_ReactionDiffusion_Hypoxia_HIF1a_Necrosis",
+        "EFF:Glycolysis_Mitochondria_KATP_Ca2_Exocytosis",
+        "EFF:Apoptosis_Caspase_ERStress_UPR"
       ]
     },
     {
@@ -19397,6 +19986,31 @@
       ]
     },
     {
+      "queue_id": "PMID:30449685",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "30449685",
+      "fidelity_tier": "T4_Human_Islet_or_SC_Islet_InVitro",
+      "arms_count": 2,
+      "outcomes_count": 2,
+      "links_count": 2,
+      "gates_touched": [
+        "1"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1,
+        "supports": 1
+      },
+      "pub_year": 2019,
+      "pmid": "30449685",
+      "pmcid": "PMC6402969",
+      "doi": "10.1016/j.cmet.2018.10.007",
+      "effector_topics": [
+        "EFF:BetaCell_Maturation_Identity_TF_Network",
+        "EFF:OffTarget_Enterochromaffin_Hepatic_Ductal_Contamination"
+      ]
+    },
+    {
       "queue_id": "PMID:30569273",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -19564,6 +20178,30 @@
       ]
     },
     {
+      "queue_id": "PMID:32433410",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "32433410",
+      "fidelity_tier": "T2_NHP",
+      "arms_count": 4,
+      "outcomes_count": 2,
+      "links_count": 2,
+      "gates_touched": [
+        "5"
+      ],
+      "link_relations": {
+        "novel_upgrade_hypothesis": 1,
+        "scoping_qualification": 1
+      },
+      "pub_year": 2020,
+      "pmid": "32433410",
+      "doi": "10.1097/MPA.0000000000001557",
+      "effector_topics": [
+        "EFF:Oxygen_ReactionDiffusion_Hypoxia_HIF1a_Necrosis",
+        "EFF:Apoptosis_Caspase_ERStress_UPR"
+      ]
+    },
+    {
       "queue_id": "PMID:32768386",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -19661,6 +20299,30 @@
       ]
     },
     {
+      "queue_id": "PMID:33722583",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "33722583",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 2,
+      "outcomes_count": 3,
+      "links_count": 1,
+      "gates_touched": [
+        "2B"
+      ],
+      "link_relations": {
+        "novel_upgrade_hypothesis": 1
+      },
+      "pub_year": 2021,
+      "pmid": "33722583",
+      "pmcid": "PMC9053078",
+      "doi": "10.1053/j.gastro.2021.03.014",
+      "effector_topics": [
+        "EFF:CD4_Th_Treg_Axis",
+        "EFF:CD8_CTL_AlloAuto"
+      ]
+    },
+    {
       "queue_id": "PMID:33846289",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -19684,6 +20346,30 @@
       "effector_topics": [
         "EFF:CD4_Th_Treg_Axis",
         "EFF:NK_Receptor_Balance_NKG2A_DNAM1_TIGIT_NKG2D"
+      ]
+    },
+    {
+      "queue_id": "PMID:34033222",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "34033222",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 2,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "3",
+        "5"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "pub_year": 2021,
+      "pmid": "34033222",
+      "doi": "10.1111/ajt.16695",
+      "effector_topics": [
+        "EFF:Chemokine_SASP_Recruitment_CXCL10_CCL2",
+        "EFF:Microvascular_Inosculation_Angiogenesis_IBMIR"
       ]
     },
     {
@@ -19734,6 +20420,53 @@
       ]
     },
     {
+      "queue_id": "PMID:35046043",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "35046043",
+      "fidelity_tier": "T4B_Human_CellLine_InVitro",
+      "arms_count": 2,
+      "outcomes_count": 1,
+      "links_count": 1,
+      "gates_touched": [
+        "3"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "pub_year": 2022,
+      "pmid": "35046043",
+      "pmcid": "PMC8794823",
+      "doi": "10.1073/pnas.2118590119",
+      "effector_topics": [
+        "EFF:Humoral_DSA_FcR_ADCC_Complement_CDC"
+      ]
+    },
+    {
+      "queue_id": "PMID:35725270",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "35725270",
+      "fidelity_tier": "T5_Rodent_or_Xenogeneic_Only",
+      "arms_count": 2,
+      "outcomes_count": 1,
+      "links_count": 1,
+      "gates_touched": [
+        "2B"
+      ],
+      "link_relations": {
+        "novel_upgrade_hypothesis": 1
+      },
+      "pub_year": 2022,
+      "pmid": "35725270",
+      "pmcid": "PMC9339508",
+      "doi": "10.4049/jimmunol.2200208",
+      "effector_topics": [
+        "EFF:CD4_Th_Treg_Axis",
+        "EFF:CD8_CTL_AlloAuto"
+      ]
+    },
+    {
       "queue_id": "PMID:35883656",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -19755,6 +20488,29 @@
       "effector_topics": [
         "EFF:Oxygen_ReactionDiffusion_Hypoxia_HIF1a_Necrosis",
         "EFF:Glycolysis_Mitochondria_KATP_Ca2_Exocytosis"
+      ]
+    },
+    {
+      "queue_id": "PMID:36560629",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "36560629",
+      "fidelity_tier": "T4B_Human_CellLine_InVitro",
+      "arms_count": 2,
+      "outcomes_count": 1,
+      "links_count": 1,
+      "gates_touched": [
+        "3"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "pub_year": 2022,
+      "pmid": "36560629",
+      "pmcid": "PMC9781616",
+      "doi": "10.3390/v14122625",
+      "effector_topics": [
+        "EFF:Humoral_DSA_FcR_ADCC_Complement_CDC"
       ]
     },
     {
@@ -19780,6 +20536,31 @@
       ]
     },
     {
+      "queue_id": "PMID:37106062",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "37106062",
+      "fidelity_tier": "T3_Humanized_Mouse",
+      "arms_count": 2,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "1",
+        "5"
+      ],
+      "link_relations": {
+        "novel_upgrade_hypothesis": 1
+      },
+      "pub_year": 2023,
+      "pmid": "37106062",
+      "pmcid": "PMC10859913",
+      "doi": "10.1038/s41556-023-01130-y",
+      "effector_topics": [
+        "EFF:BetaCell_Maturation_Identity_TF_Network",
+        "EFF:Teratoma_Residual_Pluripotency_Clonogenic_Escape"
+      ]
+    },
+    {
       "queue_id": "PMID:37127662",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -19799,6 +20580,30 @@
       "pub_year": 2024,
       "pmid": "37127662",
       "doi": "10.1038/s41587-023-01779-8"
+    },
+    {
+      "queue_id": "PMID:37306457",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "37306457",
+      "fidelity_tier": "T5_Rodent_or_Xenogeneic_Only",
+      "arms_count": 2,
+      "outcomes_count": 1,
+      "links_count": 1,
+      "gates_touched": [
+        "3"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "pub_year": 2023,
+      "pmid": "37306457",
+      "pmcid": "PMC10524879",
+      "doi": "10.4049/jimmunol.2300242",
+      "effector_topics": [
+        "EFF:Humoral_DSA_FcR_ADCC_Complement_CDC",
+        "EFF:Macrophage_Myeloid_SIRPa_Phagocytosis"
+      ]
     },
     {
       "queue_id": "PMID:37531253",
@@ -19849,6 +20654,29 @@
       ]
     },
     {
+      "queue_id": "PMID:37679570",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "37679570",
+      "fidelity_tier": "T2_NHP",
+      "arms_count": 2,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "2B"
+      ],
+      "link_relations": {
+        "novel_upgrade_hypothesis": 1
+      },
+      "pub_year": 2023,
+      "pmid": "37679570",
+      "doi": "10.1038/s41551-023-01086-2",
+      "effector_topics": [
+        "EFF:CD4_Th_Treg_Axis",
+        "EFF:CD8_CTL_AlloAuto"
+      ]
+    },
+    {
       "queue_id": "PMID:37861217",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -19868,6 +20696,29 @@
       "doi": "10.1056/NEJMoa2308743",
       "effector_topics": [
         "EFF:CD8_CTL_AlloAuto",
+        "EFF:CD4_Th_Treg_Axis"
+      ]
+    },
+    {
+      "queue_id": "PMID:38135691",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "38135691",
+      "fidelity_tier": "T4B_Human_CellLine_InVitro",
+      "arms_count": 2,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "2B"
+      ],
+      "link_relations": {
+        "novel_upgrade_hypothesis": 1
+      },
+      "pub_year": 2023,
+      "pmid": "38135691",
+      "pmcid": "PMC10746718",
+      "doi": "10.1038/s41467-023-44083-4",
+      "effector_topics": [
         "EFF:CD4_Th_Treg_Axis"
       ]
     },
@@ -19939,6 +20790,28 @@
       ]
     },
     {
+      "queue_id": "PMID:38768856",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "38768856",
+      "fidelity_tier": "T4B_Human_CellLine_InVitro",
+      "arms_count": 2,
+      "outcomes_count": 1,
+      "links_count": 1,
+      "gates_touched": [
+        "2B"
+      ],
+      "link_relations": {
+        "novel_upgrade_hypothesis": 1
+      },
+      "pub_year": 2024,
+      "pmid": "38768856",
+      "doi": "10.1016/j.clim.2024.110259",
+      "effector_topics": [
+        "EFF:CD4_Th_Treg_Axis"
+      ]
+    },
+    {
       "queue_id": "PMID:38844131",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -19959,6 +20832,31 @@
       "doi": "10.1016/j.jbc.2024.107451",
       "effector_topics": [
         "EFF:Humoral_DSA_FcR_ADCC_Complement_CDC"
+      ]
+    },
+    {
+      "queue_id": "PMID:38848367",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "38848367",
+      "fidelity_tier": "T2_NHP",
+      "arms_count": 4,
+      "outcomes_count": 4,
+      "links_count": 3,
+      "gates_touched": [
+        "5"
+      ],
+      "link_relations": {
+        "novel_upgrade_hypothesis": 1,
+        "scoping_qualification": 2
+      },
+      "pub_year": 2024,
+      "pmid": "38848367",
+      "pmcid": "PMC11160476",
+      "doi": "10.1126/sciadv.adk3081",
+      "effector_topics": [
+        "EFF:Oxygen_ReactionDiffusion_Hypoxia_HIF1a_Necrosis",
+        "EFF:Microvascular_Inosculation_Angiogenesis_IBMIR"
       ]
     },
     {
@@ -20105,6 +21003,28 @@
       ]
     },
     {
+      "queue_id": "PMID:39647511",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "39647511",
+      "fidelity_tier": "T2_NHP",
+      "arms_count": 3,
+      "outcomes_count": 3,
+      "links_count": 1,
+      "gates_touched": [
+        "3"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "pub_year": 2025,
+      "pmid": "39647511",
+      "doi": "10.1016/j.taap.2024.117191",
+      "effector_topics": [
+        "EFF:Humoral_DSA_FcR_ADCC_Complement_CDC"
+      ]
+    },
+    {
       "queue_id": "PMID:39715591",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -20171,6 +21091,29 @@
       "doi": "10.1038/s41467-024-55415-3",
       "effector_topics": [
         "EFF:Microvascular_Inosculation_Angiogenesis_IBMIR"
+      ]
+    },
+    {
+      "queue_id": "PMID:40066448",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "40066448",
+      "fidelity_tier": "T5_Rodent_or_Xenogeneic_Only",
+      "arms_count": 2,
+      "outcomes_count": 1,
+      "links_count": 1,
+      "gates_touched": [
+        "2B"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "pub_year": 2025,
+      "pmid": "40066448",
+      "pmcid": "PMC11891242",
+      "doi": "10.3389/fimmu.2025.1519780",
+      "effector_topics": [
+        "EFF:CD4_Th_Treg_Axis"
       ]
     },
     {
@@ -20314,6 +21257,30 @@
       "effector_topics": [
         "EFF:Macrophage_Myeloid_SIRPa_Phagocytosis",
         "EFF:CD8_CTL_AlloAuto"
+      ]
+    },
+    {
+      "queue_id": "PMID:41118637",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "41118637",
+      "fidelity_tier": "T5_Rodent_or_Xenogeneic_Only",
+      "arms_count": 3,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "2B"
+      ],
+      "link_relations": {
+        "novel_upgrade_hypothesis": 1
+      },
+      "pub_year": 2026,
+      "pmid": "41118637",
+      "pmcid": "PMC12707259",
+      "doi": "10.2337/db25-0324",
+      "effector_topics": [
+        "EFF:CD4_Th_Treg_Axis",
+        "EFF:Neoantigen_Alternative_Splicing_CrypticExon"
       ]
     },
     {
@@ -20690,6 +21657,27 @@
       },
       "pub_year": 1994,
       "pmid": "8120026"
+    },
+    {
+      "queue_id": "PMID:8384206",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "8384206",
+      "fidelity_tier": "T4B_Human_CellLine_InVitro",
+      "arms_count": 2,
+      "outcomes_count": 1,
+      "links_count": 1,
+      "gates_touched": [
+        "3"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "pub_year": 1993,
+      "pmid": "8384206",
+      "effector_topics": [
+        "EFF:Microvascular_Inosculation_Angiogenesis_IBMIR"
+      ]
     },
     {
       "queue_id": "PMID:8663147",

@@ -13,7 +13,7 @@ import math
 from pathlib import Path
 import re
 
-CONTRACT_RELATIVE_PATH = Path('data/protocols/wetlab_endpoint_contract_v0.8.0.json')
+CONTRACT_RELATIVE_PATH = Path('data/protocols/wetlab_endpoint_contract_v0.9.0.json')
 IIP0031_MIN_UNTREATED_CFU_PLATED_CELLS = 2
 STAGE0_DECISION_TREE_RELATIVE_PATH = Path('data/protocols/stage0_decision_tree_v1.json')
 DECIMAL = re.compile(r'^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?$')
@@ -1847,7 +1847,7 @@ def derive_contract(root: Path | str | None = None) -> dict:
         default_se = _scale_aware_stage0_default_se(mean, lo, hi)
         min_se = STAGE0_CUSTOM_MINIMUM_SE.get(mean, constants['MIN_BIOLOGICAL_SE_FLOOR'])
         stage0_tree_endpoints.append(dict(endpoint_id=eid, meanKey=mean, seKey=se, min=lo, max=hi, se_required=False, default_se=default_se, minimum_se=min_se, unit=unit))
-    return {'schema_version': '0.8.0', 'source': 'scripts/ingest_wetlab_results.py constant endpoint specifications',
+    return {'schema_version': '0.9.0', 'txnip_ko_prohibited': True, 'gy026_txnip_ko_prohibited': True, 'source': 'scripts/ingest_wetlab_results.py constant endpoint specifications',
             'minimum_se': constants['MIN_BIOLOGICAL_SE_FLOOR'], 'missing_mean': 'UNAVAILABLE',
             'unknown_keys': 'REJECT',
             'tier6b_sorted_lot': {
@@ -7847,7 +7847,7 @@ def evaluate_stage0_decision_tree(
                 else 'INACTIVE'
             )
         ),
-        'S4_Metabolic_Demand_and_Autoreactive_Shield_Gate_0D': 'LOCK_RNLS_WT_AND_TXNIP_KO' if s4_promoted else 'RETAIN_BASELINE_METABOLIC_CHASSIS',
+        'S4_Metabolic_Demand_and_Autoreactive_Shield_Gate_0D': 'LOCK_RNLS_WT_TXNIP_WT_GY026_COMPLIANT' if s4_promoted else 'RETAIN_BASELINE_METABOLIC_CHASSIS',
         'S5_Microgel_Boundary_Cuff_Gate_0G': 'DROP_SA_FASL_RETAIN_SA_THBD_PLUS_SA_FHL1' if s5_promoted else 'RETAIN_PERIMETER_SA_FASL_CUFF',
         'S6_B2M_Orphan_Heavy_Chain_ERAD_Gate_0E': 'ACTIVATE_TYK2_P1104A_OR_RNLS_KO_OR_NLRC5_CRISPROFF' if s6_promoted else 'PASS_NO_ERAD_UPR_PENALTY',
         'S7_Design_B_Prime_4Digit_Allo_vs_B_SCT_Gate_0B': (

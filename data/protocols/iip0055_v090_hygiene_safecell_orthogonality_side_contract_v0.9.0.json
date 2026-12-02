@@ -1,0 +1,374 @@
+{
+  "schema_version": "iip0055_v090_hygiene_safecell_orthogonality_side_contract_v0.9.0_r5",
+  "contribution_id": "IIP-0055",
+  "decision_id": "DEC-136",
+  "gate_id": "GATE-34",
+  "gate_role": "W6_HYGIENE_DUAL_FAILSAFE",
+  "graveyard_card_id": "GY-033",
+  "target_version": "v0.9.0",
+  "generated_date": "2026-12-02",
+  "live_identifier_collision_avoidance": {
+    "allocation_status": "PROVISIONAL_NEXT_FREE_PENDING_ATOMIC_LIVE_FOLDIN",
+    "staged_package_slot": "iip0055",
+    "preserved_live_openislet_assignments": {
+      "IIP-0046": "DEC-126 (FCMR / Ki-67 proliferation work; untouched)",
+      "GATE-32": "DEC-130 (Islet-SHIELD whole-islet-debris recall; untouched)",
+      "GATE-33": "DEC-131 (hTMPK / AZT clinical PK and clonogenic protocol; untouched)",
+      "GY-032": "DEC-129 (TNF-alpha + IFN-gamma decomposed intrinsic apoptosis guardrail; independently required alongside TM-mini-FH)"
+    }
+  },
+  "external_canonical_contracts": {
+    "canonical_arm_manifest_file": "wave6_canonical_arm_manifest.json",
+    "canonical_arm_manifest_sha256": "0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235",
+    "canonical_arm_manifest_canonical_sha256": "9e84e0b64925f9fdeb9450b364728a4076fa43cf8b46085ba2215722541f0d50",
+    "wave6_master_contract_file": "wave6_master_contract.json",
+    "wave6_master_contract_file_sha256": "2108aa272bfe657c2767ba0f10961443fa280d5f074a84d5578d42c204fff35a",
+    "wave6_master_contract_sha256": "53f90447f1f32213adff883f26d30aa1268f4848e6d3d1d946c03d9c7c8a8b42",
+    "manifest_discovery_policy": "Release-relative search across [pkg_root.parent/shared, pkg_root/data/protocols, pkg_root/shared] with strict paired sibling resolution in master_contract.parent when --arm-manifest/--manifest is omitted; zero hardcoded temporary-directory fallback."
+  },
+  "zero_lims_touch_implementation_compliance": {
+    "implementation_architecture": "ZERO_LIMS_TOUCH_ADDITIVE_SIDE_CONTRACT",
+    "frozen_lims_files_modified": [],
+    "companion_protocol_doc": "docs/GATE-34-V090-HYGIENE-SAFECELL-MINIFH-ORTHOGONALITY-PROTOCOL.md",
+    "standalone_verifier": "scripts/verify_iip0055_hygiene_safecell_minifh_orthogonality.py",
+    "verification_receipt": "data/extracted/iip0055_hygiene_safecell_minifh_orthogonality_v0.9.0.json",
+    "constructs_fasta": "data/constructs/islet1_v090_repaired_safecell_minifh_d1bk2_v0.9.0.fasta",
+    "constructs_fasta_sha256": "9b3afd7a822d773a3652bcb6318d1e9489a3b0624212113dfb9d38dafc6e3568",
+    "test_suite": "tests/test_iip0055_hygiene_safecell_minifh_orthogonality.py",
+    "graveyard_rule_allocated": {
+      "guardrail_id": "OFFGRID_GUARD_023_V090_RNG_DNA_UNHARDENED_SAFECELL_VIRAL_COMPLEMENT_D1B_K1_AND_SILENT_ORTHO",
+      "graveyard_card_id": "GY-033",
+      "severity_level": "BLOCK"
+    }
+  },
+  "computational_odds_policy": {
+    "live_odds_change_today_pp": 0.0,
+    "h1_allo_locked_pct": 88.0,
+    "design_a_zero_post_transplant_drugs_and_exvivo_rest": true,
+    "design_a_zero_additional_biologics_beyond_v080_catalase_hydrogel": true,
+    "design_a_contains_preexisting_p04040_catalase_hydrogel": true,
+    "design_a_strictly_zero_protein_biologics": false,
+    "design_a_preexisting_catalase_hydrogel_exception": "Governed v0.8.0 Design A (ISLET1_DESIGN_A_V080_REF, AAVS1 switch + v0.8.0 ARM1B bystander) retains its pre-existing passive CaO2-PDMS + >=20 um planar recombinant human P04040 catalase barrier hydrogel (GY-013 / live GATE-31); zero additional immobilized cuff proteins or soluble biologics. Separately versioned ISLET1_DESIGN_A_V090_TBP_CANDIDATE requires independent Gate 34 + Gate 0V + Gate 5 (live Blueprint Section 7 OQ-012) qualification before replacing reference A.",
+    "design_a_invariant_tuple": [0.88, 0.78, 0.57, 0.69],
+    "zero_chronic_systemic_immunosuppression": true,
+    "gy_026_txnip_ko_removal_status": "PENDING_ATOMIC_FOLDIN_MIGRATION",
+    "gy_030_5_lineage_whole_graft_required_all_arms": true,
+    "synthetic_fixtures_cannot_authorize_clinical_promotion": true,
+    "core_3arm_baseline_invariant": {
+      "locked_pct": 50.7782,
+      "modular_pct": 54.1163,
+      "ceiling_pct": 57.9176
+    },
+    "shipped_l1_iip0035_phi0": {
+      "locked_pct": 60.6439,
+      "modular_pct": 61.5921,
+      "ceiling_pct": 66.4117,
+      "strassen_bounds_pct": [50.7493, 70.7383]
+    },
+    "honest_monoculture_l1_phi_inc_0p50": {
+      "locked_pct": 58.6592,
+      "modular_pct": 59.2944,
+      "ceiling_pct": 66.4117,
+      "strassen_bounds_pct": [45.5304, 68.9550]
+    },
+    "w6_c1_standalone_over_honest_l1": {
+      "locked_pct": 60.5418,
+      "modular_pct": 61.2934,
+      "ceiling_pct": 66.4117,
+      "phi_inc": 0.25,
+      "delta_vs_honest_l1_exact_pp": 1.9990,
+      "strassen_bounds_pct": [49.3262, 70.8869],
+      "attribution_decomposition": "Prospective sensitivity output ONLY (+0.00 pp live odds): +1.0056 pp from assumed C1 arm marginals (incl. autologous D H1 0.62->0.78) at fixed phi_inc=0.50 (60.3000%) plus +0.9934 pp from modeled phi_inc=0.50->0.25 dependence assumption; even 61.2934% remains below shipped 61.5921% L1.",
+      "epistemic_status": "PROSPECTIVE_SENSITIVITY_SCENARIO_PENDING_STAGE0_GATE34_AND_OQ012_CLEARANCE"
+    },
+    "phi_inc_sensitivity_summary": {
+      "ceiling_pct_label_note": "ceiling_pct (e.g. 6-Arm 74.9586%) is the independent-block product of hurdle caps, distinct from the 77.4094% feasible H2/H3 transport LP maximum.",
+      "C1_marginals_only_at_phi_inc_0.50": {"locked_pct": 59.6796, "modular_pct": 60.3000, "delta_vs_honest_l1_exact_pp": 1.0056},
+      "C1_at_phi_inc_0.75": {"locked_pct": 58.8268, "modular_pct": 59.3226, "delta_vs_honest_l1_exact_pp": 0.0282},
+      "L1_baseline_at_phi_inc_0.25": {"locked_pct": 59.6448, "modular_pct": 60.4318, "delta_vs_honest_l1_exact_pp": 1.1374},
+      "Wave6_6Arm_Central_phi_inc_0.25": {"locked_pct": 70.5959, "modular_pct": 71.7864, "ceiling_pct": 74.9586},
+      "SixArm_Central_at_phi_inc_0.50": {"locked_pct": 70.0096, "modular_pct": 71.2377, "ceiling_pct": 74.9521},
+      "SixArm_Central_at_phi_inc_0.75": {"locked_pct": 69.4290, "modular_pct": 70.6952, "ceiling_pct": 74.9456}
+    }
+  },
+  "authentic_genomic_and_dna_hygiene_contract": {
+    "zero_fabricated_or_rng_dna": true,
+    "aav6_max_packaged_bp_itr_to_itr": 4700,
+    "aav6_itr_overhead_bp": 290,
+    "aav6_packaging_scope_note": "Single-AAV6 totals (donor + 290 bp ITR allowance <= 4,700 bp) are arithmetic headroom checks ONLY, NOT wet-lab packaging or full-genome homogeneity assays.",
+    "synthetic_payload_limits": {
+      "scope": "Engineered/synthetic payload intervals ONLY (native genomic homology arms TBP RHA T13, ACTB RHA T16, CXCL10 LHA T7, B2M RHA GC50 82%, and native CpG-island regulatory elements cHS4/CBX3 are explicitly excluded from synthetic-window GC/homopolymer caps; 0 T20 and 0 disjoint DR/IR >=20 bp hold across all 17 full-length DNA records).",
+      "t20_count_max": 0,
+      "max_homopolymer_nt": 6,
+      "disjoint_dr_ge20_max": 0,
+      "disjoint_ir_ge20_max": 0,
+      "max_gc100_pct": 72.0,
+      "max_gc50_pct": 78.0,
+      "peptide_2a_scar_count_max": 0
+    },
+    "authentic_regulatory_provenance": {
+      "cHS4_0C9_U78775_2": {
+        "accession": "ENA:U78775.2:1-250(+) [246/250 contiguous native bases; 0 unresolved flanking bases]",
+        "targeted_edits": "U78775.2 C20T/C21A (breaks C9 pos 17..25 inside Footprint I VEZF1 binding site) + IIP-0026/0031 C79T/C80A",
+        "footprint_i_vezf1_warning": "C20T/C21A alters Footprint I (VEZF1 binding site; Dickson et al. 2010 PLoS Genet Figs. 4 & 6, PMID:20062523) mediating DNA-methylation anti-silencing.",
+        "functional_qualification_status": "FUNCTIONALLY_UNQUALIFIED_PENDING_VARIANT_BARRIER_ASSAY",
+        "inherited_anti_silencing_credit_withdrawn": true,
+        "gate_source": "G34-01-CHS4-BARRIER",
+        "preserved_sequence_motifs": ["CTCF_FII (CGCTAGGGGGC, PMID:10458613)", "USF1_2_FIV (GGGACAGCCCGGGCACGGGGAAGGTGGCACGGG)"],
+        "sha256": "1a6f52f92bf4101303dfba36bcca93fd5ba656c4eb9a2fca54497891888a180c"
+      },
+      "EEF1A1_core_GRCh38_230bp": {
+        "coordinates": "GRCh38 chr6:73521000-73521229 (-)",
+        "transcript": "ENST00000309268",
+        "tata_motif_observed": "TATATAA (pos 168..174, GTATATAAG; literal TATAAA hexamer absent)",
+        "gc_global_pct": 60.0,
+        "max_homopolymer_nt": 6
+      },
+      "CBX3_A2UCOE_GRCh38_700bp": {
+        "coordinates": "GRCh38 chr7:26201745-26202444 (+)",
+        "transcript": "ENST00000396386",
+        "primary_pmid": "25605798",
+        "functional_qualification_status": "FUNCTIONALLY_UNQUALIFIED_PENDING_ARCHIVED_BARRIER_AND_SPLICING_ASSAY",
+        "inherited_anti_silencing_credit_withdrawn": true,
+        "gate_source": "G34-01-CBX3-BARRIER",
+        "interval_vs_literature_note": "700-bp TSS-starting interval differs from the exact 674-bp fragment tested in Muller-Kuller et al. 2015 (PMID:25605798), which also reported promoter-originating transcription and aberrant splicing in some vector contexts; Gate 34 enforces construct-hash-bound archived long-term expression stability (>=80% >=28d) plus absence of promoter-originating aberrant splicing (aberrant_splicing_detected=false, junction <=1.0%, promoter_leakage_readthrough_clear=true), else HOLD.",
+        "replaces_shipped_hnrnpa2b1_455": "GRCh38 chr7:26200580-26201034",
+        "max_homopolymer_nt": 6,
+        "sha256": "12f1c8877ea61a39083f9d77bb6b43b238b1c94a56e8188bbcebfaad3d118d6a"
+      },
+      "CXCL10_NFkB_ISRE_GRCh38_260bp": {
+        "coordinates": "GRCh38 chr4:76023478-76023737 (-) A50C outside TFBS",
+        "transcript": "ENST00000306602",
+        "preserved_motifs": ["ISRE (GGAAAGTGAAACC)", "NF-kB2 (GGGAAATTCC)", "NF-kB1 (GGGACTTCC)", "TATA"]
+      },
+      "EMCV_IRES_M81861_1_567bp": {
+        "accession": "GenBank M81861.1:282-848 (0 poly-C tract)",
+        "max_homopolymer_nt": 6
+      },
+      "bGH_polyA_M57764_1_225bp": {
+        "accession": "GenBank M57764.1:2326-2550 (0 T20, intact AATAAA)",
+        "max_homopolymer_nt": 6
+      }
+    },
+    "essential_locus_homology_arms_grch38": {
+      "TBP": {"lha": "GRCh38 chr6:170571563-170572262 (+) 700 bp", "stop": "TAA", "rha": "GRCh38 chr6:170572266-170572965 (+) 700 bp (native T13)"},
+      "ACTB": {"lha": "GRCh38 chr7:5527751-5528450 (-) 700 bp", "stop": "TAG", "rha": "GRCh38 chr7:5527048-5527747 (-) 700 bp (native T16)"},
+      "CDK1": {"lha": "GRCh38 chr10:60793273-60793972 (+) 700 bp", "stop": "TAG", "rha": "GRCh38 chr10:60793976-60794675 (+) 700 bp"}
+    },
+    "phase1a_repaired_donors": {
+      "ARM1B_v090_Locus1_B2M": {"donor_bp": 3974, "packaged_aav6_arithmetic_bp": 4264, "arithmetic_headroom_bp": 436, "arm1a_5170bp_retired": true},
+      "UBC_PA_0T20_v090": {"segment_digests_verified": 9, "representative_segments_in_fasta": 1, "full_9_post_patch_donors": "PENDING_FOLD_IN", "gu_dse_20bp": "TTGTGTTTGTTGTTGTGTTG", "aataaa_preserved": true},
+      "ARM5_v090_Locus3_CXCL10": {"donor_bp": 4248, "packaged_aav6_arithmetic_bp": 4538, "arithmetic_headroom_bp": 162, "mire_ir_count": 0, "full_donor_antisense_orf_aa_before_after": [400, 134], "pdl1_cds_antisense_orf_aa_before_after": [286, 19], "serpinb9_p50453_100pct_intact": true}
+    }
+  },
+  "dual_safecell_and_pk_contract": {
+    "pan_lineage_loci_allowed": ["TBP_CHR6_3UTR_IRES", "ACTB_CHR7_3UTR_IRES"],
+    "pan_lineage_loci_prohibited": ["AAVS1_UCOE455", "GAPDH_CHR12_3UTR_IRES"],
+    "yi_2000_scope_correction": "Yi et al. 2000 (PMID:10864658) tested GAPDH suppression on the hepatitis A virus (HAV) IRES, NOT the EMCV IRES; retained strictly as a mechanistic analog caution.",
+    "pmid_11242052_integrity_requirement": {
+      "pmid_11242052_status": "NOT_RETRACTED_WITH_NATURE_2001_ERRATUM_AND_ORI_FIG2B_NOTICES",
+      "linked_ori_pmids": ["12449965", "12449950"],
+      "paired_caution_pmid": "23572523",
+      "shared_author_and_construct_note": "Yigong Shi is a shared senior author between PMID:11242052 and Hu & Shi 2013 (PMID:23572523), and Hu & Shi 2013 tested apoptosome activation of the unprocessed procaspase-9 triple mutant (E306A/D315A/D330A) rather than FKBP-dimerized iCasp9(D315A).",
+      "pdb_1nw9_contacts_le_4A": {"ibm_4residue_motif_pairs": 64, "full_cross_chain_heavy_atom_pairs": 159, "full_cross_chain_residue_pairs": 52},
+      "stage0_head_to_head_requirement": "Benchmark WT iCasp9 vs iCasp9(D315A) vs iCasp8 head-to-head under 1% O2 hypoxia + cytokines."
+    },
+    "canonical_arm_switch_routing": {
+      "Design_A_reference_vs_candidate": "Governed reference ISLET1_DESIGN_A_V080_REF retains AAVS1::iCasp9; separately versioned ISLET1_DESIGN_A_V090_TBP_CANDIDATE moves to single-layer TBP::iCasp9 (ACTB::iCasp8 comparator); dual_switch_required_for_release=false, dual_switch_wetlab_qualified=false",
+      "Single_layer_B_X": "Single-layer TBP::iCasp9; GY-030 5-lineage whole-graft; dual_switch_required_for_release=false, dual_switch_wetlab_qualified=false",
+      "Dual_FailSafe_Y_Z_only": "Dual-FailSafe (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) required for release; GY-030 5-lineage whole-graft; dual_switch_required_for_release=true, dual_switch_wetlab_qualified=false (pending Stage-0 wet-lab receipts)",
+      "Single_layer_autologous_D": "Single-layer ACTB::iCasp8 (NOT dual-switch! zero inherited dual-escape scalar!); bank_origin='autologous_hiPSC'; GY-030 5-lineage whole-graft; MS immunopeptidomics GMLEDGKKV/GSSESQTL + cFLIP/GSDMD pyroptosis clearance; hTMPK(F105Y) RYAFSGVAY banned on AH8.1+ HLA-C*07:01/02 arms"
+    },
+    "live_blueprint_s7_gate5_oq012_policy": {
+      "required_observed_survivors_k": 0,
+      "min_effective_clonogenic_trials_n_eff": 299573228,
+      "min_spike_in_detection_efficiency_eta": 0.30,
+      "max_u95_exact": "1e-8",
+      "effective_trials_formula": "effective_clonogenic_trials_n_eff <= floor(tested_cells_n * clonogenic_fraction_f * spike_in_detection_efficiency_eta)",
+      "underpowered_or_acute_screen_disposition": "HOLD_GATE5_OQ012_UNDERPOWERED_BELOW_299573228_EFFECTIVE_TRIALS",
+      "incomplete_recovery_denominator_disposition": "HOLD_GATE5_OQ012_INCOMPLETE_RECOVERY_DENOMINATOR",
+      "nonzero_survivor_or_u95_gt_1e8_disposition": "FAIL_GATE5_OQ012_NONZERO_SURVIVOR_OR_U95_GT_1E8"
+    },
+    "mutation_escape_dependence_bounds": {
+      "release_level_1e12_bound_withdrawn": true,
+      "empirical_1e16_claim_removed": true,
+      "stipulated_single_layer_marginals": [1.0e-6, 1.0e-6],
+      "frechet_dependence_interval": [0.0, 1.0e-6],
+      "independence_sensitivity_only": 1.0e-12,
+      "expected_escapes_at_1e9_cells_frechet_full_interval": [0.0, 1000.0],
+      "expected_escapes_at_1e9_cells_independence_reference_point_only": 0.001,
+      "wunderlich_2022_pmid35795779_exact_binomial_clopper_pearson_u95": 3.74466533493123e-9,
+      "wunderlich_2022_pmid35795779_poisson_approx_u95": 3.744665341942489e-9,
+      "wunderlich_scope_caveat": "0 / 0.8e9 undifferentiated AAVS1-iCasp9 hiPSCs (exact Clopper-Pearson 1 - 0.05^(1/0.8e9) = 3.744665335e-9; Poisson -ln(0.05)/0.8e9 agrees to 3 sig figs); different locus/switch and undifferentiated cell state.",
+      "clopper_pearson_u95_gate_enforcement": "Live Blueprint Section 7 Gate 5 / OQ-012 rare-escape qualification enforces strict survivor_count_k == 0, explicit recovery parameters f in (0, 1] and eta >= 0.30, n_eff <= floor(n*f*eta) with n_eff >= 299,573,228, and exact 75-digit Decimal Clopper-Pearson U95(0, n_eff) <= 1e-8 (returning governed HOLD with promotion_authorized=False on any underpowered screen including 299,573,227 or 0/100,000 or omitted recovery fields, and FAIL on any k >= 1, eta < 0.30, or n_eff > floor). Separately, Stage-0 acute 1.0% O2 hypoxic kill, matched normoxic comparator, and active-switch 3-way benchmark assays compute exact 75-digit Decimal Clopper-Pearson U95 <= 1e-4 across [100,000, 10^12] with upward float rounding (never substituting for OQ-012 Gate 5 clinical release!).",
+      "quiescent_g0_caveat": "CDK1::HSV-TK ablates dividing cells only; quiescent G0 cells depend solely on pan-lineage TBP/ACTB::iCasp9/iCasp8; release relies on live GY-030 5-lineage stressed kill + live Blueprint Section 7 OQ-012 Gate 5 same-product assays with explicit recovery denominators."
+    },
+    "clinical_pk_clearance": {
+      "rimiducid_AP1903_pmids_11504275_22047558": {
+        "dose": "0.4 mg/kg 2-h IV",
+        "cmax_nM": 300.0,
+        "ec90_nM": 10.0,
+        "iuliucci_2001_multiphasic_pct_of_peak": {"0.5h": 18.0, "2h": 7.0, "10h": 1.0},
+        "assumed_monoexponential_extrapolation_only": {"t_half_h": 5.0, "t99_clear_h": 33.22}
+      },
+      "ganciclovir_GCV_pmid30429614": {
+        "dose": "5 mg/kg IV q12h x 7-14 d",
+        "cmax_uM": 34.0,
+        "ctrough_uM": 3.0,
+        "ic90_uM_range": [1.0, 5.0],
+        "ctrough_pct_of_5uM_upper_ic90": 60.0,
+        "trough_below_5uM_upper_ic90": true,
+        "t_half_h": 3.5,
+        "t99_clear_h": 23.25
+      }
+    }
+  },
+  "complement_split_design_yv3_and_d1bk2_contract": {
+    "tm_minifh_mono_v2_design_y_v3_and_z_ensc": {
+      "lead_short_stalk_pdgfrb": {"mature_aa": 438, "mw_kda": 47.8622, "ecd_cys": 24, "expected_ecd_disulfides": 12, "disulfide_status": "EXPECTED_TOPOLOGY_PENDING_EXPRESSION_LCMS", "tm_cyto_cys": 0, "pigk_load": 0},
+      "comparator_cd8a_c164s_c181s": {"mature_aa": 461, "mw_kda": 50.5441, "ecd_cys": 24, "expected_ecd_disulfides": 12, "disulfide_status": "EXPECTED_TOPOLOGY_PENDING_EXPRESSION_LCMS", "pigk_load": 0},
+      "pdb_5o32_restoration": "Retained Lys265 (annotated as linker residue in PDB:5O32 chain C) + extended (G4S)4 linker (20 aa) across 35.94 A span.",
+      "terminal_mac_partner": "CD59 (UniProt P13987, 77 aa mature, 10 Cys = 5 expected PDB:2J8B disulfides pending expression, total Y-v3 PIGK = 1).",
+      "banned_viral_receptors_on_y_z": ["CD46_WT", "CD55 overexpression (CVB3 PMID:35046043, Echovirus-6/11 PMID:36560629)"],
+      "harboe_2004_correction_pmid15544620": "Harboe 2004 showed >80% inhibition of classical C5a/TCC via FACTOR D blockade (mAb 166-32) in human serum, NOT Factor H on grafts; Factor H has zero direct C4b2a cleavage (PMID:23616575), Gou 2026 (PMID:41543848) tested pig endothelial IgG binding with no human IgM binding, and Li 2023 (PMID:37306457) is mouse periodontitis — all are component/analogue precedents requiring exact-product G34-03 testing alongside live GY-023 paired IgG-ADCC and live GY-032 (DEC-129) decomposed TNF-alpha+IFN-gamma intrinsic apoptosis."
+    },
+    "design_y_v3_and_z_5locus_inventory": {
+      "gapdh_7p2kb_3utr_nmd_option_killed": true,
+      "knockin_locus_count": 4,
+      "rnp_knockout_locus_count": 1,
+      "total_edited_locus_count": 5,
+      "loci": ["chr15:B2M_KO_KI(HLA-E+CD47)", "chr16:CIITA_RNP_KO", "chr13:CLYBL_KI(TM-mini-FH-mono-v2+CD59+CXCL10::SERPINB9+PD-L1)", "chr6:TBP_iCasp9", "chr10:CDK1_HSV-TK"],
+      "multi_locus_non_single_aav6_assemblies": {"chr15_b2m_bp": 7550, "chr13_clybl_bp": 5860, "deposition_status": "PENDING_FULL_ASSEMBLY_DEPOSITION"},
+      "single_aav6_arithmetic_headroom_donors": {"chr6_tbp_pkg_bp": 3670, "chr10_cdk1_pkg_bp": 3613}
+    },
+    "d1b_lean_k2_autologous_chassis": {
+      "unpatched_k1_disposition": "KILLED (Sutherland 1989 PMID:2642862: 3 identical-twin recurrence cases alongside 2 functioning twin grafts; Vendrame 2010 PMID:20086230: pathogenic CD4+ responses; -3.03 pp standalone loss at H3=0.15)",
+      "truthful_registry": {"product_id": "ISLET1_DESIGN_D1B_LEAN_K2", "family": "D", "bank_origin": "autologous_hiPSC", "K": 2, "B": 0, "dual_switch_required_for_release": false, "dual_switch_wetlab_qualified": false, "safety_switch": "Single-layer ACTB::iCasp8 (NOT dual-switch); GY-030 5-lineage whole-graft", "dsb_loci": ["chr7:ACTB_iCasp8", "chr4:CXCL10_KI(SERPINB9+PD-L1[SYN6+])"], "base_edit_loci": [], "gy030_required_release_lineages": ["alpha", "beta", "delta", "pericyte", "plvap_iec"]},
+      "edit_2_cxcl10_sb9_pdl1_aav6_arithmetic_pkg_bp": 4218,
+      "turnaround_weeks": [18, 20],
+      "donor_variability_caveat": "Even 0/10 failures across independently sampled T1D donors leaves an exact one-sided 95% upper failure bound of ~25.9% (1 - 0.05^(1/10))."
+    }
+  },
+  "repo_hygiene_and_orthogonality_contract": {
+    "gy026_txnip_ko_removal_status": "PENDING_ATOMIC_FOLDIN_MIGRATION",
+    "gy026_txnip_ko_remediation": "PENDING_ATOMIC_FOLDIN_MIGRATION: patch scripts/wetlab_contract.py:7850 ('LOCK_RNLS_WT_AND_TXNIP_KO' -> 'LOCK_RNLS_WT_TXNIP_WT_GY026_COMPLIANT') and add txnip_ko_prohibited=true in wetlab_endpoint_contract_v0.9.0.json at atomic fold-in (0-byte untouched now under Zero-LIMS-Touch; never claimed enforced on live read-only repo).",
+    "quarantined_legacy_error_pmids": {
+      "22229122": {"replacements": ["21912932", "22315720"], "locations": ["OpenIslet-Website/src/data/therapeutics.ts:560", "OpenIslet-Website/public/therapeutics/v1.3/CLEANROOM_RELEASE_V1_3.md:10"]},
+      "1317371": {"replacements": ["1334978", "8384206"], "locations": ["Legacy Foundry notes for Glaser 1992 thrombomodulin Met388 oxidation"]}
+    },
+    "orthogonality_matrix_canonical_manifest_derived": {
+      "derived_strictly_from": "wave6_canonical_arm_manifest.json (SHA-256 0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235)",
+      "zero_biologic_fake_token_excluded": true,
+      "token_equality_semantics": "Explicitly reports BOTH physical-identity token equality (ISLET1_DESIGN_A_V080_REF carries distinct v0.8.0 ARM1B bystander token H3:CXCL10_SERPINB9_P2A_PDL1_v080_ARM1B_ref + AAVS1 switch) AND functional-family token equality (grouping CXCL10::SERPINB9+PD-L1 cassettes by shared biological effector family).",
+      "epistemic_scope": "Token Jaccard is strictly a structural descriptor, NOT an empirical estimator of failure correlation phi_inc; portfolio impact is evaluated across phi_inc in {0.25, 0.50, 0.75}. All means are computed on unrounded exact pair fractions before 4-decimal display.",
+      "incumbent_abx_h2_comp_h3_wave5": 0.7185,
+      "incumbent_abx_h2_comp_h3_wave6_intrinsic": 0.3152,
+      "incumbent_abx_h2_comp_h3_wave6_intrinsic_exact": 0.3151515151515151,
+      "incumbent_abx_h2_comp_h3_plus_opt_exogenous": 0.3181,
+      "incumbent_abx_h2_comp_h3_wave6_intrinsic_physical_identity": 0.2727,
+      "incumbent_abx_full_8axis_a_v090_tbp_candidate": 0.4754,
+      "incumbent_abx_full_8axis_a_v090_tbp_candidate_with_shared_gp2": 0.4935,
+      "incumbent_abx_full_8axis_a_v080_ref_physical_identity": 0.3950,
+      "incumbent_abx_full_8axis_a_v080_ref_physical_identity_with_shared_gp2": 0.4147,
+      "incumbent_abx_full_8axis_a_v080_ref_functional_family": 0.4103,
+      "incumbent_abx_full_8axis_a_v080_ref_functional_family_with_shared_gp2": 0.4297,
+      "relative_reduction_intrinsic_pct": 56.14
+    }
+  },
+  "executable_stage0_and_stage1_gates": [
+    {
+      "gate_id": "G34-01",
+      "stage": "Stage-0",
+      "title": "v0.9.0 Authentic Genomic Provenance, Arithmetic AAV6 Headroom (<=4,700 bp), >=95% AAV Homogeneity, Construct-Digest-Bound cHS4 FI & CBX3 700-bp UCOE Barrier/Splicing Holds, & Paired Drop-In Assays",
+      "pass_criteria": "0% RNG DNA; 0 T20 and 0 disjoint DR/IR >=20 bp across all full DNA records; synthetic payloads max_h <=6 nt, GC100 <=72%, GC50 <=78%, 0 2A scars; single-AAV6 donors <=4,700 bp arithmetic headroom + >=95.0% intact ITR-to-ITR AAV packaging homogeneity when AAV-delivered (bound to archived construct manifest); cHS4_0C9_v090 detected via archived construct sequence SHA-256 and HELD unless archived G34-01-CHS4-BARRIER assay resolves tested_construct_id against construct_manifest_record with exact equality of registered digest, tested_construct_sha256, tested_sequence_sha256, and target lot construct_manifest_sha256 (>=80% methylation protection); CBX3 700-bp UCOE detected via archived construct sequence SHA-256 (12f1c887...) and HELD unless archived G34-01-CBX3-BARRIER assay verifies construct-hash-bound long-term expression stability (>=80% for >=28 days) AND absence of promoter-originating aberrant splicing (aberrant_splicing_detected=false, junction <=1.0%, promoter_leakage_readthrough_clear=true; Muller-Kuller et al. 2015 PMID:25605798); miR-E 5p-bulge >=85% knockdown; UBC GU-DSE >=90% cleavage; SERPINB9 RCL >=80% Granzyme B inhibition under 100 uM H2O2.",
+      "fail_action": "HARD_HOLD_OR_FAIL_CONSTRUCT_RELEASE"
+    },
+    {
+      "gate_id": "G34-02",
+      "stage": "Stage-0",
+      "title": "Switch 3-Way Governed Benchmark at 1.0% O2 Hypoxia + Cytokines + Matched Normoxia, Live Blueprint Section 7 OQ-012 Gate 5 (k=0, n_eff>=299,573,228, U95<=1e-8), Pyroptosis/cFLIP/MS, & Scoped Archived GY-030 5-Lineage Release",
+      "pass_criteria": "3-way governed head-to-head benchmark (G34-02-H2H-BENCHMARK) requiring ALL 3 arms (TBP_iCasp9_WT, TBP_iCasp9_D315A, ACTB_iCasp8) strictly at hypoxia_o2_pct==1.0 (rejecting 2.0% O2) + cytokine stress panel + matched normoxic comparator with archived per-arm observations, strict list-element string type guards, and active comparator selection strictly from verified construct_manifest_record.switch_registry_by_id (locus & product-bound; dual-switch arms Y/Z require BOTH primary TBP::iCasp9 and secondary B2M-/-_CDK1::HSV-TK registry entries plus passing archived GCV ablation assays); exact 75-digit Decimal Clopper-Pearson U95 <=1e-4 on acute hypoxic/normoxic screens; LIVE BLUEPRINT SECTION 7 GATE 5 / OQ-012 enforced on gate5_panlineage_clonogenic_record (strict survivor_count_k==0, tested_cells_n>=1, clonogenic_fraction_f in (0,1], spike_in_detection_efficiency_eta>=0.30, effective_clonogenic_trials_n_eff<=floor(n*f*eta) and >=299,573,228, recomputed exact 75-digit Decimal U95(0, n_eff)<=1e-8; any k>=1 or eta<0.30 or n_eff>floor -> FAIL; any n_eff<299,573,228 [incl. 299,573,227 or acute 0/100,000 screen] or omitted recovery denominator -> governed HOLD with promotion_authorized=False and bank_qualified=False); caspase cleavage >=5.0x, TBP/ACTB 90% TOST within [0.85, 1.15], basal leak <=2.0%, IL-1beta/GSDMD <=2.0x, cFLIP-intact kill >=99.0%, MS immunopeptidomics clean for GMLEDGKKV & GSSESQTL on self-MHC iCasp8 arms; unified 14-field v2_round5_unified alias-consistent trusted_evidence_store archived GY-030 5-lineage Gate 0V, Gate 5, and GATE-34-FUNCTIONAL current_functional_assays_record; HARD SYNTHETIC FIXTURE ISOLATION.",
+      "fail_action": "KILL_FAILED_SWITCH_PIVOT_TO_QUALIFIED_BACKUP"
+    },
+    {
+      "gate_id": "G34-03",
+      "stage": "Stage-0",
+      "title": "Prospective Viral-Receptor-Avoidance TM-mini-FH-mono-v2 + CD59 Expression, LC-MS Disulfide Topology, Gate 0V 5-Virus, 20% NHS IgM/IgG CDC, & Co-Required Live GY-023 / Live GY-032 Graft Testing",
+      "pass_criteria": "Exact-product head-to-head PDGFRB short-stalk vs CD8A(C164S,C181S) on B2M-/- Y-v3/Z SC-islets: 0 unpaired ECD Cys confirmed by non-reducing LC-MS, >=90% monomer fraction, >=15,000 copies/cell, 5-virus Gate 0V infectivity <=1.20x WT, 20% NHS IgM/IgG CDC C5b-9 U95 <=5.0%, CR3/CD11b macrophage check clean; independently paired with live GY-023 IgG-ADCC and live GY-032 (DEC-129) decomposed TNF-alpha+IFN-gamma intrinsic apoptosis assays.",
+      "fail_action": "RETIRE_FAILING_STALK_ADD_CUFF_SCR1_OR_C4BPA"
+    },
+    {
+      "gate_id": "G34-04",
+      "stage": "Stage-0/1",
+      "title": "D1b-Lean-K2 (K=2, B=0, Single-Layer ACTB::iCasp8, Autologous Bank) 16-d Adipose CiPSC Cohort & GY-030 5-Lineage Release",
+      "pass_criteria": "Enforced directly in Gate 34 before D1b clinical promotion (returning HOLD in FULL_CLINICAL_PROMOTION or STAGE_LIMITED_PASS with promotion_authorized=false when STAGE0_ONLY): bank_origin=='autologous_hiPSC' (allogeneic bank rejected), d1b_t1d_donor_count>=10 (>=3 AH8.1 HLA-C*07:01+, acknowledging 0/10 still carries ~26% one-sided 95% upper failure bound), >=80% differentiation release yield, 0% AH8.1 edit-exclusion, <=20 wk manufacturing duration, 0% BCOR/TP53/chr6p21 SVs, 0 RYAFSGVAY, autologous T1D CD8+ co-culture beta-cell lysis <=15% standalone, truthful K=2, B=0, single-layer ACTB::iCasp8, archived GY-030 5-lineage clinical-release Gate 0V & live Blueprint Section 7 OQ-012 Gate 5 release.",
+      "fail_action": "HOLD_D1B_PORTFOLIO_H1_LIFT"
+    },
+    {
+      "gate_id": "G34-05",
+      "stage": "Stage-0",
+      "title": "Blueprint/Repo Hygiene CI, Canonical Manifest Cryptographic Binding, Collision-Free GATE-34 / W6_HYGIENE_DUAL_FAILSAFE Receipt, & Honest Orthogonality Sensitivity",
+      "pass_criteria": "Explicit txnip_ko_present==false (live repo migration PENDING_ATOMIC_FOLDIN_MIGRATION); 0 quarantined PMIDs (22229122, 1317371); PMID:11242052 paired with 23572523; explicit design_a_strict_zero_drug==true with zero_additional_biologics_beyond_v080_catalase_hydrogel==true, contains_preexisting_p04040_catalase_hydrogel==true, strictly_zero_protein_biologics==false & ISLET1_DESIGN_A_V080_REF vs ISLET1_DESIGN_A_V090_TBP_CANDIDATE separation; caller-supplied arm_manifest SHA-256 verified against 2ba6c14b...; emits collision-free interoperable 14-field v2_round5_unified receipt (gate_source='GATE-34', gate_role='W6_HYGIENE_DUAL_FAILSAFE', preserving live GATE-32/DEC-130 and live GATE-33/DEC-131) separating canonical_arm_manifest_sha256 from construct_manifest_sha256 and embedding prerequisite_archive_sha256s ({GATE-0V, GATE-5}); phi_inc >=0.25 with full 0.25/0.50/0.75 sensitivity and unrounded <1e-12 external contract parity.",
+      "fail_action": "BLOCK_IIP_FOLD_IN"
+    }
+  ],
+  "primary_citations": {
+    "primary_12_pmids": [
+      "30429614",
+      "11242052",
+      "41543848",
+      "23572523",
+      "35046043",
+      "36560629",
+      "23616575",
+      "37306457",
+      "1334978",
+      "8384206",
+      "21912932",
+      "22315720"
+    ],
+    "pmids": [
+      "30429614",
+      "11242052",
+      "41543848",
+      "23572523",
+      "35046043",
+      "36560629",
+      "23616575",
+      "37306457",
+      "1334978",
+      "8384206",
+      "21912932",
+      "22315720",
+      "2642862",
+      "20086230",
+      "36944335",
+      "39083654",
+      "15728125",
+      "22047558",
+      "11504275",
+      "32483127",
+      "26455413",
+      "35013114",
+      "36189285",
+      "40320524",
+      "28462820",
+      "10864658",
+      "12031968",
+      "15544620",
+      "10458613",
+      "20062523",
+      "25605798",
+      "12449965",
+      "12449950",
+      "35795779",
+      "35953586",
+      "40757665",
+      "17437405"
+    ],
+    "quarantined_error_pmids_excluded": [
+      "22229122",
+      "1317371"
+    ]
+  }
+}

@@ -1,0 +1,2566 @@
+{
+  "schema_version": "iip0057_foundry_v2_shield_invvax_insl82i_cuffv2_v0.9.0",
+  "staging_slot": "W6-C3 (iip0057)",
+  "proposal_id": "IIP-0057",
+  "decision_id": "DEC-138",
+  "gate_id": "GATE-36",
+  "graveyard_card_id": "GY-035",
+  "upstream_lot_release_gate_source": "GATE-34",
+  "live_gate32_debris_recall_co_prerequisite": "GATE-32",
+  "module_current_assay_gate_sources": {
+    "shield": "GATE-36-SHIELD",
+    "ins": "GATE-36-INS",
+    "cuff": "GATE-36-CUFF",
+    "invvax": "GATE-36-INVVAX"
+  },
+  "generated_date": "2026-12-01",
+  "mode": "STANDALONE",
+  "live_frozen_lims_files_checked": false,
+  "computational_replay_status": "REPRODUCED_COMPUTATIONAL_SENSITIVITY_PENDING_WETLAB",
+  "certifies_manufactured_lot_or_clinical_efficacy": false,
+  "runtime_environment": {
+    "python_version": "3.12.12",
+    "optimize_flag_verified_byte_identical": true,
+    "portable_comparison_ignored_fields": [
+      "runtime_environment.python_version",
+      "portable_payload_sha256"
+    ],
+    "portable_check_cli_flag": "--check-portable"
+  },
+  "zero_lims_touch_invariants": {
+    "frozen_lims_sha256_pins": {
+      "scripts/wetlab_contract.py": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+      "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
+      "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f"
+    },
+    "core_3arm_and_layer1_delta_pp": 0.0,
+    "h1_allo_locked_pct": 88.0,
+    "design_a_zero_additional_biologics_beyond_v080_catalase_hydrogel": true,
+    "design_a_contains_preexisting_p04040_catalase_hydrogel": true,
+    "design_a_strictly_zero_protein_biologics": false,
+    "design_a_preexisting_catalase_hydrogel_exception_disclosed": true,
+    "design_a_invariant_tuple": [
+      0.88,
+      0.78,
+      0.57,
+      0.69
+    ]
+  },
+  "checked_inputs_sha256": {
+    "fasta_sha256": "e64235d3e510715a11a4793acaf99723e4e791bb934fb7d94abaaaa603c285ba",
+    "rcsb_coords_sha256": "fa33b321eb9fd5b3abaa427769c4086716919c712bf288e1966b86a760bb8627",
+    "side_contract_sha256": "c19e77c82c95b135a0375daba078bf66f7e34f9b7bc7247a7822521b38ba452e",
+    "protocol_doc_sha256": "86fa76678b74a27b4be49b68e303815d91feb995e5e09cfe8667bba016f86e7c",
+    "gy035_entry_sha256": "fb65f412c2bbc57a4adc894f3f5abc33687a7a61ec95561181690b16ca5bfda9",
+    "canonical_arm_manifest_sha256": "0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235",
+    "wave6_master_contract_canonical_sha256": "53f90447f1f32213adff883f26d30aa1268f4848e6d3d1d946c03d9c7c8a8b42",
+    "wave6_master_contract_file_sha256": "2108aa272bfe657c2767ba0f10961443fa280d5f074a84d5578d42c204fff35a"
+  },
+  "part_a_foundry_v2_islet_shield": {
+    "clinical_lead_policy": {
+      "lead_format": "Fully human bispecific Fab-KiH common-LC hIgG1-LALAPG-LS (150 kDa; Fc scaffold deposited, target VH/VL & common-LC pending Foundry wet-lab)",
+      "patient_facing_label": "Zero chronic systemic immunosuppression; chronic targeted biologic on staged arms {B, X, Y, D, Z}",
+      "occupancy_convention": "FREE_LIGAND_LANGMUIR_C_FREE_OVER_C_FREE_PLUS_KD",
+      "unambiguous_selectivity_policy": "off_target_kd_l95_um >= 15.0 uM (15,000 nM) AND selectivity_ratio_l95 >= 15,000x ((off_target_kd_l95_um * 1000) / on_target_kd_u95_nm >= 15,000); worst-case peak off-target RO computed with L95 <= 5.6%",
+      "q84d_gating_policy": "Q84D permitted ONLY if on_target_kd_u95_nm <= 1.0 nM AND measured_human_pk_verified == True AND timed_pk_day == 84 bound in current_assay_evidence_record (dosing_regimen='Q84D', human_pk_qualified=True, matching compartment troughs) AND recomputed dLN trough on-target RO >= 90.0%",
+      "design_a_zero_additional_biologics_beyond_v080_catalase_hydrogel": true,
+      "design_a_contains_preexisting_p04040_catalase_hydrogel": true,
+      "design_a_strictly_zero_protein_biologics": false,
+      "design_a_preexisting_catalase_hydrogel_exception": "Governed v0.8.0 Design A retains pre-existing passive CaO2-PDMS + >=20 um recombinant human P04040 catalase hydrogel (GY-013 / GATE-31); zero SHIELD/InvVax/Cuff v2.0/INS L82I permitted.",
+      "camelid_vhh_fc_dropped_from_clinical_lead": true,
+      "distal_ln_dp2_albumin_hitchhiking_claim_dropped": true,
+      "fcrn_45p66d_half_life_status": "MODELED_PARAMETER_PENDING_NHP_AND_HUMAN_PK",
+      "honest_solo_c3_lift_pp_range": [
+        1.5,
+        2.2
+      ],
+      "honest_solo_c3_lift_pp_central": 1.8
+    },
+    "linear_periodic_pk_simulations": [
+      {
+        "modality": "v1.3_Miniprotein_6.5kDa_IV_150mg_Q28D_CL195",
+        "parameter_basis": "modeled_v13_total_clearance_195_L_per_day",
+        "occupancy_convention": "FREE_LIGAND_LANGMUIR_C_FREE_OVER_C_FREE_PLUS_KD",
+        "mw_kda": 6.5,
+        "rh_eff_nm": 1.24,
+        "renkin_sieving_coeff": 0.305,
+        "predicted_renal_CL_L_per_day": 52.701,
+        "simulated_CL_L_per_day": 195.0,
+        "kp_dln": 0.8,
+        "dose_mg": 150.0,
+        "route": "IV",
+        "tau_days": 28.0,
+        "t_half_alpha_h": 0.093,
+        "t_half_beta_days": 0.019,
+        "t_half_beta_min": 27.43,
+        "periodic_convergence_cycles_le_1e10": 1,
+        "periodic_fixed_point_rel_err": 1.25e-306,
+        "periodic_ss_Cmax_plasma_nM": 7692.3077,
+        "periodic_ss_Cmax_dLN_nM": 1591.2788,
+        "periodic_ss_trough_plasma_nM": 0.0,
+        "periodic_ss_trough_dLN_nM": 0.0,
+        "cycle1_trough_dLN_RO_pct": {
+          "Kd_0.1nM": 0.0,
+          "Kd_1nM": 0.0,
+          "Kd_5nM": 0.0,
+          "Kd_10nM": 0.0
+        },
+        "periodic_ss_trough_dLN_RO_pct": {
+          "Kd_0.1nM": 0.0,
+          "Kd_1nM": 0.0,
+          "Kd_5nM": 0.0,
+          "Kd_10nM": 0.0
+        }
+      },
+      {
+        "modality": "v1.3_Miniprotein_6.5kDa_SC_150mg_Q28D_CL195",
+        "parameter_basis": "modeled_v13_total_clearance_195_L_per_day",
+        "occupancy_convention": "FREE_LIGAND_LANGMUIR_C_FREE_OVER_C_FREE_PLUS_KD",
+        "mw_kda": 6.5,
+        "rh_eff_nm": 1.24,
+        "renkin_sieving_coeff": 0.305,
+        "predicted_renal_CL_L_per_day": 52.701,
+        "simulated_CL_L_per_day": 195.0,
+        "kp_dln": 0.8,
+        "dose_mg": 150.0,
+        "route": "SC",
+        "tau_days": 28.0,
+        "t_half_alpha_h": 0.093,
+        "t_half_beta_days": 0.019,
+        "t_half_beta_min": 27.43,
+        "periodic_convergence_cycles_le_1e10": 1,
+        "periodic_fixed_point_rel_err": 1.27e-100,
+        "periodic_ss_Cmax_plasma_nM": 422.8199,
+        "periodic_ss_Cmax_dLN_nM": 310.3299,
+        "periodic_ss_trough_plasma_nM": 0.0,
+        "periodic_ss_trough_dLN_nM": 0.0,
+        "cycle1_trough_dLN_RO_pct": {
+          "Kd_0.1nM": 0.0,
+          "Kd_1nM": 0.0,
+          "Kd_5nM": 0.0,
+          "Kd_10nM": 0.0
+        },
+        "periodic_ss_trough_dLN_RO_pct": {
+          "Kd_0.1nM": 0.0,
+          "Kd_1nM": 0.0,
+          "Kd_5nM": 0.0,
+          "Kd_10nM": 0.0
+        }
+      },
+      {
+        "modality": "v1.3_Miniprotein_6.5kDa_SC_10mg_DAILY_Q1D_CL195",
+        "parameter_basis": "modeled_v13_total_clearance_195_L_per_day",
+        "occupancy_convention": "FREE_LIGAND_LANGMUIR_C_FREE_OVER_C_FREE_PLUS_KD",
+        "mw_kda": 6.5,
+        "rh_eff_nm": 1.24,
+        "renkin_sieving_coeff": 0.305,
+        "predicted_renal_CL_L_per_day": 52.701,
+        "simulated_CL_L_per_day": 195.0,
+        "kp_dln": 0.8,
+        "dose_mg": 10.0,
+        "route": "SC",
+        "tau_days": 1.0,
+        "t_half_alpha_h": 0.093,
+        "t_half_beta_days": 0.019,
+        "t_half_beta_min": 27.43,
+        "periodic_convergence_cycles_le_1e10": 4,
+        "periodic_fixed_point_rel_err": 1.92e-15,
+        "periodic_ss_Cmax_plasma_nM": 28.1962,
+        "periodic_ss_Cmax_dLN_nM": 20.6957,
+        "periodic_ss_trough_plasma_nM": 0.0121,
+        "periodic_ss_trough_dLN_nM": 0.0117,
+        "cycle1_trough_dLN_RO_pct": {
+          "Kd_0.1nM": 10.5049,
+          "Kd_1nM": 1.1602,
+          "Kd_5nM": 0.2342,
+          "Kd_10nM": 0.1172
+        },
+        "periodic_ss_trough_dLN_RO_pct": {
+          "Kd_0.1nM": 10.507,
+          "Kd_1nM": 1.1604,
+          "Kd_5nM": 0.2343,
+          "Kd_10nM": 0.1173
+        }
+      },
+      {
+        "modality": "v1.3_Miniprotein_6.5kDa_SC_10mg_DAILY_Q1D_PureRenal_CL52p7",
+        "parameter_basis": "sensitivity_pure_renal_filtration_52p7_L_per_day_no_catabolism",
+        "occupancy_convention": "FREE_LIGAND_LANGMUIR_C_FREE_OVER_C_FREE_PLUS_KD",
+        "mw_kda": 6.5,
+        "rh_eff_nm": 1.24,
+        "renkin_sieving_coeff": 0.305,
+        "predicted_renal_CL_L_per_day": 52.701,
+        "simulated_CL_L_per_day": 52.704,
+        "kp_dln": 0.8,
+        "dose_mg": 10.0,
+        "route": "SC",
+        "tau_days": 1.0,
+        "t_half_alpha_h": 0.106,
+        "t_half_beta_days": 0.0617,
+        "t_half_beta_min": 88.82,
+        "periodic_convergence_cycles_le_1e10": 4,
+        "periodic_fixed_point_rel_err": 3.22e-15,
+        "periodic_ss_Cmax_plasma_nM": 67.6215,
+        "periodic_ss_Cmax_dLN_nM": 52.71,
+        "periodic_ss_trough_plasma_nM": 0.1295,
+        "periodic_ss_trough_dLN_nM": 0.125,
+        "cycle1_trough_dLN_RO_pct": {
+          "Kd_0.1nM": 55.5402,
+          "Kd_1nM": 11.105,
+          "Kd_5nM": 2.4375,
+          "Kd_10nM": 1.2338
+        },
+        "periodic_ss_trough_dLN_RO_pct": {
+          "Kd_0.1nM": 55.5461,
+          "Kd_1nM": 11.1073,
+          "Kd_5nM": 2.4381,
+          "Kd_10nM": 1.2341
+        }
+      },
+      {
+        "modality": "v1.3_Miniprotein_6.5kDa_SC_150mg_Q28D_PureRenal_CL52p7",
+        "parameter_basis": "sensitivity_pure_renal_filtration_52p7_L_per_day_no_catabolism",
+        "occupancy_convention": "FREE_LIGAND_LANGMUIR_C_FREE_OVER_C_FREE_PLUS_KD",
+        "mw_kda": 6.5,
+        "rh_eff_nm": 1.24,
+        "renkin_sieving_coeff": 0.305,
+        "predicted_renal_CL_L_per_day": 52.701,
+        "simulated_CL_L_per_day": 52.704,
+        "kp_dln": 0.8,
+        "dose_mg": 150.0,
+        "route": "SC",
+        "tau_days": 28.0,
+        "t_half_alpha_h": 0.106,
+        "t_half_beta_days": 0.0617,
+        "t_half_beta_min": 88.82,
+        "periodic_convergence_cycles_le_1e10": 1,
+        "periodic_fixed_point_rel_err": 2.31e-100,
+        "periodic_ss_Cmax_plasma_nM": 1013.4593,
+        "periodic_ss_Cmax_dLN_nM": 789.974,
+        "periodic_ss_trough_plasma_nM": 0.0,
+        "periodic_ss_trough_dLN_nM": 0.0,
+        "cycle1_trough_dLN_RO_pct": {
+          "Kd_0.1nM": 0.0,
+          "Kd_1nM": 0.0,
+          "Kd_5nM": 0.0,
+          "Kd_10nM": 0.0
+        },
+        "periodic_ss_trough_dLN_RO_pct": {
+          "Kd_0.1nM": 0.0,
+          "Kd_1nM": 0.0,
+          "Kd_5nM": 0.0,
+          "Kd_10nM": 0.0
+        }
+      },
+      {
+        "modality": "v2.0_Fab_KiH_LALAPG_LS_150kDa_SC_150mg_Q28D",
+        "parameter_basis": "modeled_FcRn_LS_45p66d_parameter_pending_NHP_human_PK",
+        "occupancy_convention": "FREE_LIGAND_LANGMUIR_C_FREE_OVER_C_FREE_PLUS_KD",
+        "mw_kda": 150.0,
+        "rh_eff_nm": 5.2,
+        "renkin_sieving_coeff": 0.0,
+        "predicted_renal_CL_L_per_day": 0.0,
+        "simulated_CL_L_per_day": 0.092,
+        "kp_dln": 0.25,
+        "dose_mg": 150.0,
+        "route": "SC",
+        "tau_days": 28.0,
+        "t_half_alpha_h": 46.117,
+        "t_half_beta_days": 45.6585,
+        "t_half_beta_min": 65748.22,
+        "periodic_convergence_cycles_le_1e10": 53,
+        "periodic_fixed_point_rel_err": 3.4e-15,
+        "periodic_ss_Cmax_plasma_nM": 305.6594,
+        "periodic_ss_Cmax_dLN_nM": 75.9482,
+        "periodic_ss_trough_plasma_nM": 215.5528,
+        "periodic_ss_trough_dLN_nM": 54.7287,
+        "cycle1_trough_dLN_RO_pct": {
+          "Kd_0.1nM": 99.4759,
+          "Kd_1nM": 94.9948,
+          "Kd_5nM": 79.1487,
+          "Kd_10nM": 65.4927
+        },
+        "periodic_ss_trough_dLN_RO_pct": {
+          "Kd_0.1nM": 99.8176,
+          "Kd_1nM": 98.2056,
+          "Kd_5nM": 91.6288,
+          "Kd_10nM": 84.5509
+        }
+      },
+      {
+        "modality": "v2.0_Fab_KiH_LALAPG_LS_150kDa_SC_300mg_Q28D",
+        "parameter_basis": "modeled_FcRn_LS_45p66d_parameter_pending_NHP_human_PK",
+        "occupancy_convention": "FREE_LIGAND_LANGMUIR_C_FREE_OVER_C_FREE_PLUS_KD",
+        "mw_kda": 150.0,
+        "rh_eff_nm": 5.2,
+        "renkin_sieving_coeff": 0.0,
+        "predicted_renal_CL_L_per_day": 0.0,
+        "simulated_CL_L_per_day": 0.092,
+        "kp_dln": 0.25,
+        "dose_mg": 300.0,
+        "route": "SC",
+        "tau_days": 28.0,
+        "t_half_alpha_h": 46.117,
+        "t_half_beta_days": 45.6585,
+        "t_half_beta_min": 65748.22,
+        "periodic_convergence_cycles_le_1e10": 53,
+        "periodic_fixed_point_rel_err": 3.4e-15,
+        "periodic_ss_Cmax_plasma_nM": 611.3188,
+        "periodic_ss_Cmax_dLN_nM": 151.8963,
+        "periodic_ss_trough_plasma_nM": 431.1056,
+        "periodic_ss_trough_dLN_nM": 109.4573,
+        "cycle1_trough_dLN_RO_pct": {
+          "Kd_0.1nM": 99.7372,
+          "Kd_1nM": 97.4332,
+          "Kd_5nM": 88.3609,
+          "Kd_10nM": 79.1487
+        },
+        "periodic_ss_trough_dLN_RO_pct": {
+          "Kd_0.1nM": 99.9087,
+          "Kd_1nM": 99.0947,
+          "Kd_5nM": 95.6316,
+          "Kd_10nM": 91.6288
+        }
+      },
+      {
+        "modality": "v2.0_Fab_KiH_LALAPG_LS_150kDa_SC_300mg_Q84D_Quarterly",
+        "parameter_basis": "modeled_FcRn_LS_45p66d_parameter_pending_NHP_human_PK",
+        "occupancy_convention": "FREE_LIGAND_LANGMUIR_C_FREE_OVER_C_FREE_PLUS_KD",
+        "mw_kda": 150.0,
+        "rh_eff_nm": 5.2,
+        "renkin_sieving_coeff": 0.0,
+        "predicted_renal_CL_L_per_day": 0.0,
+        "simulated_CL_L_per_day": 0.092,
+        "kp_dln": 0.25,
+        "dose_mg": 300.0,
+        "route": "SC",
+        "tau_days": 84.0,
+        "t_half_alpha_h": 46.117,
+        "t_half_beta_days": 45.6585,
+        "t_half_beta_min": 65748.22,
+        "periodic_convergence_cycles_le_1e10": 19,
+        "periodic_fixed_point_rel_err": 9.45e-15,
+        "periodic_ss_Cmax_plasma_nM": 296.6861,
+        "periodic_ss_Cmax_dLN_nM": 73.581,
+        "periodic_ss_trough_plasma_nM": 88.4747,
+        "periodic_ss_trough_dLN_nM": 22.4596,
+        "cycle1_trough_dLN_RO_pct": {
+          "Kd_0.1nM": 99.3859,
+          "Kd_1nM": 94.181,
+          "Kd_5nM": 76.3985,
+          "Kd_10nM": 61.8103
+        },
+        "periodic_ss_trough_dLN_RO_pct": {
+          "Kd_0.1nM": 99.5567,
+          "Kd_1nM": 95.7374,
+          "Kd_5nM": 81.7915,
+          "Kd_10nM": 69.1925
+        }
+      },
+      {
+        "modality": "v2.0_Fab_KiH_LALAPG_LS_150kDa_SC_300mg_Q84D_Stress_2xCL_Kp0p15",
+        "parameter_basis": "stress_sensitivity_2x_CL_and_low_Kp_dLN_0p15",
+        "occupancy_convention": "FREE_LIGAND_LANGMUIR_C_FREE_OVER_C_FREE_PLUS_KD",
+        "mw_kda": 150.0,
+        "rh_eff_nm": 5.2,
+        "renkin_sieving_coeff": 0.0,
+        "predicted_renal_CL_L_per_day": 0.0,
+        "simulated_CL_L_per_day": 0.184,
+        "kp_dln": 0.15,
+        "dose_mg": 300.0,
+        "route": "SC",
+        "tau_days": 84.0,
+        "t_half_alpha_h": 44.06,
+        "t_half_beta_days": 23.895,
+        "t_half_beta_min": 34408.78,
+        "periodic_convergence_cycles_le_1e10": 11,
+        "periodic_fixed_point_rel_err": 9.45e-15,
+        "periodic_ss_Cmax_plasma_nM": 214.6078,
+        "periodic_ss_Cmax_dLN_nM": 31.7305,
+        "periodic_ss_trough_plasma_nM": 21.0884,
+        "periodic_ss_trough_dLN_nM": 3.2578,
+        "cycle1_trough_dLN_RO_pct": {
+          "Kd_0.1nM": 96.7457,
+          "Kd_1nM": 74.8292,
+          "Kd_5nM": 37.2873,
+          "Kd_10nM": 22.916
+        },
+        "periodic_ss_trough_dLN_RO_pct": {
+          "Kd_0.1nM": 97.0218,
+          "Kd_1nM": 76.5135,
+          "Kd_5nM": 39.4509,
+          "Kd_10nM": 24.5725
+        }
+      }
+    ],
+    "coupled_nonlinear_tmdd_ode_simulations": [
+      {
+        "scenario": "300mg_Q28D_100x_KdOff100nM_1xSink",
+        "occupancy_convention": "FREE_LIGAND_LANGMUIR_C_FREE_OVER_C_FREE_PLUS_KD",
+        "dose_mg": 300.0,
+        "tau_days": 28.0,
+        "kd_on_nM": 1.0,
+        "kd_off_uM": 0.1,
+        "r_off_nmol": 16.605,
+        "b_max_dln_nM": 0.083,
+        "v_dln_L": 0.05,
+        "k_int_per_day": 0.5,
+        "converged_cycles": 52,
+        "periodic_Cmax_plasma_nM": 537.2609,
+        "periodic_trough_plasma_nM": 357.7889,
+        "periodic_trough_dLN_nM": 91.0712,
+        "on_target_dLN_trough_RO_pct": 98.9139,
+        "off_target_plasma_peak_RO_pct": 84.3078,
+        "off_target_plasma_trough_RO_pct": 78.1559,
+        "off_target_dLN_trough_RO_pct": 47.6635,
+        "passes_5p6_peak_gate": false,
+        "mass_ledger_nmol": {
+          "A_sc_nmol": 1.241291,
+          "A_central_nmol": 1073.366564,
+          "A_periph_nmol": 1110.46393,
+          "A_dln_nmol": 4.553561,
+          "A_eliminated_lin_nmol": 58742.606844,
+          "A_eliminated_tmdd_nmol": 9787.767809,
+          "dose_cumulative_nmol": 70720.0,
+          "max_rel_mass_conservation_err": 7.808e-15,
+          "final_rel_mass_conservation_err": 4.115e-16,
+          "mass_conserved_lt_1e10": true
+        }
+      },
+      {
+        "scenario": "300mg_Q28D_1000x_KdOff1uM_1xSink",
+        "occupancy_convention": "FREE_LIGAND_LANGMUIR_C_FREE_OVER_C_FREE_PLUS_KD",
+        "dose_mg": 300.0,
+        "tau_days": 28.0,
+        "kd_on_nM": 1.0,
+        "kd_off_uM": 1.0,
+        "r_off_nmol": 16.605,
+        "b_max_dln_nM": 0.083,
+        "v_dln_L": 0.05,
+        "k_int_per_day": 0.5,
+        "converged_cycles": 51,
+        "periodic_Cmax_plasma_nM": 581.1364,
+        "periodic_trough_plasma_nM": 401.7469,
+        "periodic_trough_dLN_nM": 102.0576,
+        "on_target_dLN_trough_RO_pct": 99.0297,
+        "off_target_plasma_peak_RO_pct": 36.7544,
+        "off_target_plasma_trough_RO_pct": 28.6604,
+        "off_target_dLN_trough_RO_pct": 9.2606,
+        "passes_5p6_peak_gate": false,
+        "mass_ledger_nmol": {
+          "A_sc_nmol": 1.241291,
+          "A_central_nmol": 1205.240823,
+          "A_periph_nmol": 1233.386672,
+          "A_dln_nmol": 5.102882,
+          "A_eliminated_lin_nmol": 63090.672377,
+          "A_eliminated_tmdd_nmol": 3824.355954,
+          "dose_cumulative_nmol": 69360.0,
+          "max_rel_mass_conservation_err": 5.001e-15,
+          "final_rel_mass_conservation_err": 4.196e-15,
+          "mass_conserved_lt_1e10": true
+        }
+      },
+      {
+        "scenario": "300mg_Q28D_10000x_KdOff10uM_1xSink",
+        "occupancy_convention": "FREE_LIGAND_LANGMUIR_C_FREE_OVER_C_FREE_PLUS_KD",
+        "dose_mg": 300.0,
+        "tau_days": 28.0,
+        "kd_on_nM": 1.0,
+        "kd_off_uM": 10.0,
+        "r_off_nmol": 16.605,
+        "b_max_dln_nM": 0.083,
+        "v_dln_L": 0.05,
+        "k_int_per_day": 0.5,
+        "converged_cycles": 53,
+        "periodic_Cmax_plasma_nM": 606.5307,
+        "periodic_trough_plasma_nM": 426.8818,
+        "periodic_trough_dLN_nM": 108.3545,
+        "on_target_dLN_trough_RO_pct": 99.0855,
+        "off_target_plasma_peak_RO_pct": 5.7185,
+        "off_target_plasma_trough_RO_pct": 4.0941,
+        "off_target_dLN_trough_RO_pct": 1.0719,
+        "passes_5p6_peak_gate": false,
+        "mass_ledger_nmol": {
+          "A_sc_nmol": 1.241291,
+          "A_central_nmol": 1280.64541,
+          "A_periph_nmol": 1304.353211,
+          "A_dln_nmol": 5.417726,
+          "A_eliminated_lin_nmol": 68894.128443,
+          "A_eliminated_tmdd_nmol": 594.213919,
+          "dose_cumulative_nmol": 72080.0,
+          "max_rel_mass_conservation_err": 6.864e-15,
+          "final_rel_mass_conservation_err": 6.864e-15,
+          "mass_conserved_lt_1e10": true
+        }
+      },
+      {
+        "scenario": "300mg_Q28D_15000x_KdOff15uM_1xSink",
+        "occupancy_convention": "FREE_LIGAND_LANGMUIR_C_FREE_OVER_C_FREE_PLUS_KD",
+        "dose_mg": 300.0,
+        "tau_days": 28.0,
+        "kd_on_nM": 1.0,
+        "kd_off_uM": 15.0,
+        "r_off_nmol": 16.605,
+        "b_max_dln_nM": 0.083,
+        "v_dln_L": 0.05,
+        "k_int_per_day": 0.5,
+        "converged_cycles": 53,
+        "periodic_Cmax_plasma_nM": 607.9646,
+        "periodic_trough_plasma_nM": 428.2954,
+        "periodic_trough_dLN_nM": 108.7089,
+        "on_target_dLN_trough_RO_pct": 99.0885,
+        "off_target_plasma_peak_RO_pct": 3.8952,
+        "off_target_plasma_trough_RO_pct": 2.776,
+        "off_target_dLN_trough_RO_pct": 0.7195,
+        "passes_5p6_peak_gate": true,
+        "mass_ledger_nmol": {
+          "A_sc_nmol": 1.241291,
+          "A_central_nmol": 1284.88612,
+          "A_periph_nmol": 1308.3564,
+          "A_dln_nmol": 5.435445,
+          "A_eliminated_lin_nmol": 69075.335222,
+          "A_eliminated_tmdd_nmol": 404.745522,
+          "dose_cumulative_nmol": 72080.0,
+          "max_rel_mass_conservation_err": 6.609e-15,
+          "final_rel_mass_conservation_err": 4.038e-16,
+          "mass_conserved_lt_1e10": true
+        }
+      },
+      {
+        "scenario": "300mg_Q28D_15000x_KdOff15uM_10xDLNSink",
+        "occupancy_convention": "FREE_LIGAND_LANGMUIR_C_FREE_OVER_C_FREE_PLUS_KD",
+        "dose_mg": 300.0,
+        "tau_days": 28.0,
+        "kd_on_nM": 1.0,
+        "kd_off_uM": 15.0,
+        "r_off_nmol": 16.605,
+        "b_max_dln_nM": 0.83,
+        "v_dln_L": 0.05,
+        "k_int_per_day": 0.5,
+        "converged_cycles": 53,
+        "periodic_Cmax_plasma_nM": 607.7643,
+        "periodic_trough_plasma_nM": 428.0951,
+        "periodic_trough_dLN_nM": 108.2887,
+        "on_target_dLN_trough_RO_pct": 99.085,
+        "off_target_plasma_peak_RO_pct": 3.894,
+        "off_target_plasma_trough_RO_pct": 2.7748,
+        "off_target_dLN_trough_RO_pct": 0.7168,
+        "passes_5p6_peak_gate": true,
+        "mass_ledger_nmol": {
+          "A_sc_nmol": 1.241291,
+          "A_central_nmol": 1284.285259,
+          "A_periph_nmol": 1307.795547,
+          "A_dln_nmol": 5.414435,
+          "A_eliminated_lin_nmol": 69049.186523,
+          "A_eliminated_tmdd_nmol": 432.076944,
+          "dose_cumulative_nmol": 72080.0,
+          "max_rel_mass_conservation_err": 1.05e-14,
+          "final_rel_mass_conservation_err": 1.05e-14,
+          "mass_conserved_lt_1e10": true
+        }
+      },
+      {
+        "scenario": "300mg_Q28D_15000x_KdOff15uM_10xDLN_3xOffTargetSink",
+        "occupancy_convention": "FREE_LIGAND_LANGMUIR_C_FREE_OVER_C_FREE_PLUS_KD",
+        "dose_mg": 300.0,
+        "tau_days": 28.0,
+        "kd_on_nM": 1.0,
+        "kd_off_uM": 15.0,
+        "r_off_nmol": 49.816,
+        "b_max_dln_nM": 0.83,
+        "v_dln_L": 0.05,
+        "k_int_per_day": 0.5,
+        "converged_cycles": 52,
+        "periodic_Cmax_plasma_nM": 601.7787,
+        "periodic_trough_plasma_nM": 422.1999,
+        "periodic_trough_dLN_nM": 106.8106,
+        "on_target_dLN_trough_RO_pct": 99.0724,
+        "off_target_plasma_peak_RO_pct": 3.8571,
+        "off_target_plasma_trough_RO_pct": 2.7376,
+        "off_target_dLN_trough_RO_pct": 0.707,
+        "passes_5p6_peak_gate": true,
+        "mass_ledger_nmol": {
+          "A_sc_nmol": 1.241291,
+          "A_central_nmol": 1266.599573,
+          "A_periph_nmol": 1291.089233,
+          "A_dln_nmol": 5.340528,
+          "A_eliminated_lin_nmol": 66957.194864,
+          "A_eliminated_tmdd_nmol": 1198.53451,
+          "dose_cumulative_nmol": 70720.0,
+          "max_rel_mass_conservation_err": 3.63e-15,
+          "final_rel_mass_conservation_err": 2.058e-15,
+          "mass_conserved_lt_1e10": true
+        }
+      }
+    ],
+    "kp_dln_sensitivity_LALAPG_LS_150mg_Q28D": {
+      "Kp_dLN_0.15": {
+        "periodic_ss_trough_dLN_nM": 32.8372,
+        "periodic_ss_trough_RO_Kd1nM_pct": 97.0447,
+        "periodic_ss_trough_RO_Kd5nM_pct": 86.7855
+      },
+      "Kp_dLN_0.25": {
+        "periodic_ss_trough_dLN_nM": 54.7287,
+        "periodic_ss_trough_RO_Kd1nM_pct": 98.2056,
+        "periodic_ss_trough_RO_Kd5nM_pct": 91.6288
+      },
+      "Kp_dLN_0.35": {
+        "periodic_ss_trough_dLN_nM": 76.6201,
+        "periodic_ss_trough_RO_Kd1nM_pct": 98.7117,
+        "periodic_ss_trough_RO_Kd5nM_pct": 93.8741
+      }
+    },
+    "converged_pan_dq_selectivity_proof": {
+      "occupancy_convention": "FREE_LIGAND_LANGMUIR_C_FREE_OVER_C_FREE_PLUS_KD",
+      "systemic_healthy_apc_HLA_DQ_pool_nmol": 16.61,
+      "systemic_HLA_DQ_conc_in_3L_plasma_nM": 5.54,
+      "periodic_converged_300mg_Q28D_plasma_Cmax_nM": 611.3188,
+      "periodic_converged_300mg_Q28D_plasma_trough_nM": 431.1056,
+      "periodic_converged_300mg_Q28D_dLN_trough_nM": 109.4573,
+      "legacy_100x_gate_fails_with_modeled_pan_dq_ro_pct": [
+        75.3488,
+        85.9416
+      ],
+      "withdrawn_10uM_300mg_Q28D_converged_peak_RO_pct": 5.761,
+      "withdrawn_10uM_300mg_Q28D_verdict": "FAIL_WITHDRAWN_EXCEEDS_5P6_PCT_AT_PERIODIC_STEADY_STATE",
+      "withdrawn_5uM_150mg_Q28D_verdict": "FAIL_WITHDRAWN_EXCEEDS_5P6_PCT_AT_PERIODIC_STEADY_STATE",
+      "exact_razor_Kd_off_uM_at_300mg_for_5p6_pct": 10.3051,
+      "unambiguous_selectivity_policy": "off_target_kd_l95_um >= 15.0 uM (15,000 nM) AND selectivity_ratio_l95 >= 15,000x ((off_target_kd_l95_um * 1000) / on_target_kd_u95_nm >= 15,000); worst-case peak off-target RO computed with lower 95% bound off_target_kd_l95_um <= 5.6%",
+      "elevated_gate34_shield_sel_min_Kd_off_l95_nM": 15000.0,
+      "elevated_gate34_shield_sel_min_Kd_off_l95_uM": 15.0,
+      "elevated_gate34_shield_sel_min_selectivity_fold": 15000.0,
+      "elevated_15uM_300mg_Q28D_peak_plasma_RO_pct": 3.9159,
+      "elevated_15uM_300mg_Q28D_safety_margin_below_5p6_pp": 1.6841,
+      "elevated_15uM_300mg_Q28D_plasma_trough_RO_pct": 2.7937,
+      "elevated_15uM_300mg_Q28D_dLN_trough_RO_pct": 0.7244,
+      "compartment_separation_note": "Plasma peak, plasma trough, and dLN trough modeled healthy-APC off-target receptor occupancies are strictly separated with strict physical ordering peak_free_nm >= plasma_trough_free_nm >= dln_trough_free_nm > 0: at 300 mg Q28D and off_target_kd_l95_um = 10 uM, plasma peak = 5.7610% (FAIL), plasma trough = 4.1329%, dLN trough = 1.0827%; under the unambiguous off_target_kd_l95_um >= 15.0 uM (15,000 nM) AND >= 15,000x conservative selectivity floor, plasma peak = 3.9159% (PASS, +1.6841 pp margin), plasma trough = 2.7937%, dLN trough = 0.7244%.",
+      "selectivity_occupancy_tables": {
+        "Fab_KiH_LALAPG_LS_150mg_Q28D": [
+          {
+            "selectivity_fold_at_Kd_on_1nM": 100,
+            "Kd_off_nM": 100.0,
+            "Kd_off_uM": 0.1,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 75.3488,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 68.3096,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 35.3707,
+            "gate34_shield_sel_verdict": "FAIL"
+          },
+          {
+            "selectivity_fold_at_Kd_on_1nM": 500,
+            "Kd_off_nM": 500.0,
+            "Kd_off_uM": 0.5,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 37.939,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 30.124,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 9.8658,
+            "gate34_shield_sel_verdict": "FAIL"
+          },
+          {
+            "selectivity_fold_at_Kd_on_1nM": 1000,
+            "Kd_off_nM": 1000.0,
+            "Kd_off_uM": 1.0,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 23.4103,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 17.7329,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 5.1889,
+            "gate34_shield_sel_verdict": "FAIL"
+          },
+          {
+            "selectivity_fold_at_Kd_on_1nM": 5000,
+            "Kd_off_nM": 5000.0,
+            "Kd_off_uM": 5.0,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 5.761,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 4.1329,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 1.0827,
+            "gate34_shield_sel_verdict": "FAIL"
+          },
+          {
+            "selectivity_fold_at_Kd_on_1nM": 10000,
+            "Kd_off_nM": 10000.0,
+            "Kd_off_uM": 10.0,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 2.9659,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 2.11,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 0.5443,
+            "gate34_shield_sel_verdict": "FAIL"
+          },
+          {
+            "selectivity_fold_at_Kd_on_1nM": 15000,
+            "Kd_off_nM": 15000.0,
+            "Kd_off_uM": 15.0,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 1.997,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 1.4167,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 0.3635,
+            "gate34_shield_sel_verdict": "PASS"
+          },
+          {
+            "selectivity_fold_at_Kd_on_1nM": 20000,
+            "Kd_off_nM": 20000.0,
+            "Kd_off_uM": 20.0,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 1.5053,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 1.0663,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 0.2729,
+            "gate34_shield_sel_verdict": "PASS"
+          }
+        ],
+        "Fab_KiH_LALAPG_LS_300mg_Q28D": [
+          {
+            "selectivity_fold_at_Kd_on_1nM": 100,
+            "Kd_off_nM": 100.0,
+            "Kd_off_uM": 0.1,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 85.9416,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 81.1714,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 52.2576,
+            "gate34_shield_sel_verdict": "FAIL"
+          },
+          {
+            "selectivity_fold_at_Kd_on_1nM": 500,
+            "Kd_off_nM": 500.0,
+            "Kd_off_uM": 0.5,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 55.0084,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 46.3004,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 17.9598,
+            "gate34_shield_sel_verdict": "FAIL"
+          },
+          {
+            "selectivity_fold_at_Kd_on_1nM": 1000,
+            "Kd_off_nM": 1000.0,
+            "Kd_off_uM": 1.0,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 37.939,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 30.124,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 9.8658,
+            "gate34_shield_sel_verdict": "FAIL"
+          },
+          {
+            "selectivity_fold_at_Kd_on_1nM": 5000,
+            "Kd_off_nM": 5000.0,
+            "Kd_off_uM": 5.0,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 10.8944,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 7.9377,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 2.1422,
+            "gate34_shield_sel_verdict": "FAIL"
+          },
+          {
+            "selectivity_fold_at_Kd_on_1nM": 10000,
+            "Kd_off_nM": 10000.0,
+            "Kd_off_uM": 10.0,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 5.761,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 4.1329,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 1.0827,
+            "gate34_shield_sel_verdict": "FAIL"
+          },
+          {
+            "selectivity_fold_at_Kd_on_1nM": 15000,
+            "Kd_off_nM": 15000.0,
+            "Kd_off_uM": 15.0,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 3.9159,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 2.7937,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 0.7244,
+            "gate34_shield_sel_verdict": "PASS"
+          },
+          {
+            "selectivity_fold_at_Kd_on_1nM": 20000,
+            "Kd_off_nM": 20000.0,
+            "Kd_off_uM": 20.0,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 2.9659,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 2.11,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 0.5443,
+            "gate34_shield_sel_verdict": "PASS"
+          }
+        ],
+        "Fab_KiH_LALAPG_LS_300mg_Q84D": [
+          {
+            "selectivity_fold_at_Kd_on_1nM": 100,
+            "Kd_off_nM": 100.0,
+            "Kd_off_uM": 0.1,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 74.7912,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 46.9425,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 18.3404,
+            "gate34_shield_sel_verdict": "FAIL"
+          },
+          {
+            "selectivity_fold_at_Kd_on_1nM": 500,
+            "Kd_off_nM": 500.0,
+            "Kd_off_uM": 0.5,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 37.24,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 15.0346,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 4.2988,
+            "gate34_shield_sel_verdict": "FAIL"
+          },
+          {
+            "selectivity_fold_at_Kd_on_1nM": 1000,
+            "Kd_off_nM": 1000.0,
+            "Kd_off_uM": 1.0,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 22.8803,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 8.1283,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 2.1966,
+            "gate34_shield_sel_verdict": "FAIL"
+          },
+          {
+            "selectivity_fold_at_Kd_on_1nM": 5000,
+            "Kd_off_nM": 5000.0,
+            "Kd_off_uM": 5.0,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 5.6014,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 1.7387,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 0.4472,
+            "gate34_shield_sel_verdict": "FAIL"
+          },
+          {
+            "selectivity_fold_at_Kd_on_1nM": 10000,
+            "Kd_off_nM": 10000.0,
+            "Kd_off_uM": 10.0,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 2.8814,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 0.877,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 0.2241,
+            "gate34_shield_sel_verdict": "FAIL"
+          },
+          {
+            "selectivity_fold_at_Kd_on_1nM": 15000,
+            "Kd_off_nM": 15000.0,
+            "Kd_off_uM": 15.0,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 1.9395,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 0.5864,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 0.1495,
+            "gate34_shield_sel_verdict": "PASS"
+          },
+          {
+            "selectivity_fold_at_Kd_on_1nM": 20000,
+            "Kd_off_nM": 20000.0,
+            "Kd_off_uM": 20.0,
+            "modeled_pan_DQ_offtarget_RO_plasma_Cmax_pct": 1.4617,
+            "modeled_pan_DQ_offtarget_RO_plasma_trough_pct": 0.4404,
+            "modeled_pan_DQ_offtarget_RO_dLN_trough_pct": 0.1122,
+            "gate34_shield_sel_verdict": "PASS"
+          }
+        ]
+      }
+    },
+    "ighg1_P01857_1_secreted_LALAPG_LS_KiH_fc_scaffold": {
+      "scope_disclosure": "FASTA supplies Fc heterodimer scaffolds ONLY; target anti-DQ2.5+HIP11 and anti-DQ8+InsB-R3 VH/VL domains and common light chain are pending Foundry wet-lab discovery.",
+      "uniprot_isoform": "P01857-1 (secreted VSP_061818 G446, EU 221..446, K447 clipped)",
+      "fc_knob_length_aa": 226,
+      "fc_hole_length_aa": 226,
+      "fc_knob_sha256": "1bd10ccc7b4ce3eaeb4a634afcb467536b1113af9bb64400b4df2fa2bfb8fa8b",
+      "fc_hole_sha256": "d3c44bd9e9098182efaa4274aadd27b8262632a6fc65c8f39ea1497ca82a4973",
+      "fc_heterodimer_total_cys": 14,
+      "fc_heterodimer_expected_disulfides": 7,
+      "fc_heterodimer_expected_unpaired_cys": 0,
+      "disulfide_status": "EXPECTED_TOPOLOGY_PENDING_EXPRESSED_LCMS_QC",
+      "fc_heterodimer_mw_kda": 50.4073,
+      "n297_glycan_preserved": true,
+      "adcc_cdc_status": "EXPECTED_SILENCED_LALAPG_PENDING_EXPRESSED_CELLULAR_ASSAY"
+    },
+    "deterministic_rcsb_pdb_contact_audits": {
+      "coordinate_subset_relpath": "data/structures/rcsb_shield_interface_coords_v0.9.0.json",
+      "coordinate_subset_sha256": "fa33b321eb9fd5b3abaa427769c4086716919c712bf288e1966b86a760bb8627",
+      "computation_mode": "DETERMINISTIC_3D_HEAVY_ATOM_COORDINATE_COUNTER_ZERO_HARDCODED_COUNTS",
+      "comparator_scope_note": "All five structures are deposited RCSB CC0-1.0 experimental comparator complexes (celiac Fabs or TCRs). They define structural design benchmarks and do NOT establish mass, specificity, Fc silencing, or binding affinity of the yet-to-be-expressed Foundry v2.0 bispecific Fab.",
+      "complexes": {
+        "8W84_DONQ52_parent_DQ25_glia_a2": {
+          "pdb_id": "8W84",
+          "source_cif_sha256": "060bcf6bce0addb90c8e87b7f46b01ed3ec323866928de0264c1d46241d27ba9",
+          "license": "CC0-1.0 (RCSB PDB deposited experimental coordinates)",
+          "primary_pmid": "PMID:38135691",
+          "format": "Chugai DONQ52 parent Fab (DQN0344AE02) + HLA-DQ2.5-glia-alpha2 (deposited comparator complex)",
+          "comparator_disclosure": "Deposited celiac DONQ52 parent Fab comparator (tethered glia-alpha2 peptide D:-2..10; DQ2.5 beta D:1003..1192). Does NOT prove Foundry v2.0 T1D Fab specificity or affinity.",
+          "peptide_sequence_resolved": "LPYPQPELPYPQP",
+          "peptide_range": [
+            "D",
+            -2,
+            10
+          ],
+          "mhc_alpha_range": [
+            "C",
+            1,
+            188
+          ],
+          "mhc_beta_range": [
+            "D",
+            1003,
+            1192
+          ],
+          "contacts_le_4p5A": {
+            "cutoff_A": 4.5,
+            "total_contact_pairs": 341,
+            "dq_alpha_pairs": 129,
+            "dq_beta_pairs": 71,
+            "peptide_pairs": 141,
+            "peptide_share_pct": 41.35,
+            "dq_alpha_share_pct": 37.83,
+            "dq_beta_share_pct": 20.82,
+            "distinct_peptide_residues_contacted": 9,
+            "max_single_pep_residue": "Y7",
+            "max_single_pep_residue_pairs": 36,
+            "max_single_pep_residue_share_pct": 25.53,
+            "cdr_peptide_contact_pairs": {
+              "CDR_H1": 43,
+              "CDR_H2": 6,
+              "CDR_H3": 73,
+              "CDR_L1": 8,
+              "CDR_L2": 11,
+              "CDR_L3": 0
+            },
+            "cdr_h3_share_of_peptide_contacts_pct": 51.77
+          },
+          "contacts_le_4p0A": {
+            "cutoff_A": 4.0,
+            "total_contact_pairs": 166,
+            "dq_alpha_pairs": 65,
+            "dq_beta_pairs": 32,
+            "peptide_pairs": 69,
+            "peptide_share_pct": 41.57,
+            "dq_alpha_share_pct": 39.16,
+            "dq_beta_share_pct": 19.28,
+            "distinct_peptide_residues_contacted": 9,
+            "max_single_pep_residue": "Y7",
+            "max_single_pep_residue_pairs": 16,
+            "max_single_pep_residue_share_pct": 23.19,
+            "cdr_peptide_contact_pairs": {
+              "CDR_H1": 21,
+              "CDR_H2": 1,
+              "CDR_H3": 37,
+              "CDR_L1": 3,
+              "CDR_L2": 7,
+              "CDR_L3": 0
+            },
+            "cdr_h3_share_of_peptide_contacts_pct": 53.62
+          }
+        },
+        "6XP6_3C11_Fab_DQ25_glia_a2_copy1": {
+          "pdb_id": "6XP6",
+          "source_cif_sha256": "3de563ba058438affeecaab83ae5d8a54a0f2c2bd785c061ac7c60dffd93821f",
+          "license": "CC0-1.0 (RCSB PDB deposited experimental coordinates)",
+          "primary_pmid": "PMID:34417258",
+          "format": "Sollid 3.C11 Fab + HLA-DQ2.5-glia-alpha2 copy 1 (deposited comparator complex)",
+          "comparator_disclosure": "Deposited celiac 3.C11 Fab comparator (copy 1: H/G Fab, A/B DQ2.5, C glia-alpha2). Comparator benchmark only.",
+          "peptide_sequence_resolved": "AAPQPELPYPQPG",
+          "peptide_range": [
+            "C",
+            1,
+            13
+          ],
+          "mhc_alpha_range": [
+            "A",
+            1,
+            181
+          ],
+          "mhc_beta_range": [
+            "B",
+            2,
+            190
+          ],
+          "contacts_le_4p5A": {
+            "cutoff_A": 4.5,
+            "total_contact_pairs": 298,
+            "dq_alpha_pairs": 159,
+            "dq_beta_pairs": 73,
+            "peptide_pairs": 66,
+            "peptide_share_pct": 22.15,
+            "dq_alpha_share_pct": 53.36,
+            "dq_beta_share_pct": 24.5,
+            "distinct_peptide_residues_contacted": 8,
+            "max_single_pep_residue": "L7",
+            "max_single_pep_residue_pairs": 16,
+            "max_single_pep_residue_share_pct": 24.24,
+            "cdr_peptide_contact_pairs": {
+              "CDR_H1": 18,
+              "CDR_H2": 0,
+              "CDR_H3": 32,
+              "CDR_L1": 0,
+              "CDR_L2": 0,
+              "CDR_L3": 0
+            },
+            "cdr_h3_share_of_peptide_contacts_pct": 48.48
+          },
+          "contacts_le_4p0A": {
+            "cutoff_A": 4.0,
+            "total_contact_pairs": 139,
+            "dq_alpha_pairs": 64,
+            "dq_beta_pairs": 47,
+            "peptide_pairs": 28,
+            "peptide_share_pct": 20.14,
+            "dq_alpha_share_pct": 46.04,
+            "dq_beta_share_pct": 33.81,
+            "distinct_peptide_residues_contacted": 8,
+            "max_single_pep_residue": "P8",
+            "max_single_pep_residue_pairs": 7,
+            "max_single_pep_residue_share_pct": 25.0,
+            "cdr_peptide_contact_pairs": {
+              "CDR_H1": 7,
+              "CDR_H2": 0,
+              "CDR_H3": 13,
+              "CDR_L1": 0,
+              "CDR_L2": 0,
+              "CDR_L3": 0
+            },
+            "cdr_h3_share_of_peptide_contacts_pct": 46.43
+          }
+        },
+        "6DFX_T1D3_TCR_DQ8_InsB_R3_copy1": {
+          "pdb_id": "6DFX",
+          "source_cif_sha256": "32104260d05c5e7b1b5fbd29d6689ccaf21ba681981611213acee325973c4b22",
+          "license": "CC0-1.0 (RCSB PDB deposited experimental coordinates)",
+          "primary_pmid": "PMID:30952805",
+          "format": "Human T1D3 TCR + HLA-DQ8 + tethered Register-3 InsB:9-23 mimotope VEELYLVAGEEG (copy 1 comparator)",
+          "comparator_disclosure": "IMPORTANT DISCLOSURE: Peptide B:-27..-16 (VEELYLVAGEEG) is an engineered p8E/p9E Register-3 mimotope covalently tethered to HLA-DQ8 beta (B:2..190) via synthetic fusion linker B:-15..-9 (CGGGGSL), which is explicitly excluded from peptide and DQ8-beta contact counts. Comparator TCR complex only; native WT InsB:9-23 binding requires direct wet-lab SPR.",
+          "peptide_sequence_resolved": "VEELYLVAGEEG",
+          "peptide_range": [
+            "B",
+            -27,
+            -16
+          ],
+          "mhc_alpha_range": [
+            "A",
+            1,
+            179
+          ],
+          "mhc_beta_range": [
+            "B",
+            2,
+            190
+          ],
+          "contacts_le_4p5A": {
+            "cutoff_A": 4.5,
+            "total_contact_pairs": 340,
+            "dq_alpha_pairs": 107,
+            "dq_beta_pairs": 131,
+            "peptide_pairs": 102,
+            "peptide_share_pct": 30.0,
+            "dq_alpha_share_pct": 31.47,
+            "dq_beta_share_pct": 38.53,
+            "distinct_peptide_residues_contacted": 9,
+            "max_single_pep_residue": "E-26",
+            "max_single_pep_residue_pairs": 25,
+            "max_single_pep_residue_share_pct": 24.51
+          },
+          "contacts_le_4p0A": {
+            "cutoff_A": 4.0,
+            "total_contact_pairs": 158,
+            "dq_alpha_pairs": 51,
+            "dq_beta_pairs": 62,
+            "peptide_pairs": 45,
+            "peptide_share_pct": 28.48,
+            "dq_alpha_share_pct": 32.28,
+            "dq_beta_share_pct": 39.24,
+            "distinct_peptide_residues_contacted": 8,
+            "max_single_pep_residue": "Y-23",
+            "max_single_pep_residue_pairs": 12,
+            "max_single_pep_residue_share_pct": 26.67
+          }
+        },
+        "8VD2_ET650_4_TCR_DQ8_HIP": {
+          "pdb_id": "8VD2",
+          "source_cif_sha256": "da62ed2906f0b9a1d1b279f92e0c18c9d6730b4891c287729c2f358835daf031",
+          "license": "CC0-1.0 (RCSB PDB deposited experimental coordinates)",
+          "primary_pmid": "PMID:39074636",
+          "format": "Human ET650-4 TCR + HLA-DQ8 + HIP GQVELGGGTPIESC (deposited comparator complex)",
+          "comparator_disclosure": "Deposited human TCR + HLA-DQ8 + HIP comparator complex (not a Foundry v2.0 Fab).",
+          "peptide_sequence_resolved": "GQVELGGGTPIESC",
+          "peptide_range": [
+            "C",
+            -2,
+            11
+          ],
+          "mhc_alpha_range": [
+            "A",
+            1,
+            180
+          ],
+          "mhc_beta_range": [
+            "B",
+            3,
+            189
+          ],
+          "contacts_le_4p5A": {
+            "cutoff_A": 4.5,
+            "total_contact_pairs": 398,
+            "dq_alpha_pairs": 138,
+            "dq_beta_pairs": 137,
+            "peptide_pairs": 123,
+            "peptide_share_pct": 30.9,
+            "dq_alpha_share_pct": 34.67,
+            "dq_beta_share_pct": 34.42,
+            "distinct_peptide_residues_contacted": 12,
+            "max_single_pep_residue": "V0",
+            "max_single_pep_residue_pairs": 31,
+            "max_single_pep_residue_share_pct": 25.2
+          },
+          "contacts_le_4p0A": {
+            "cutoff_A": 4.0,
+            "total_contact_pairs": 172,
+            "dq_alpha_pairs": 67,
+            "dq_beta_pairs": 51,
+            "peptide_pairs": 54,
+            "peptide_share_pct": 31.4,
+            "dq_alpha_share_pct": 38.95,
+            "dq_beta_share_pct": 29.65,
+            "distinct_peptide_residues_contacted": 9,
+            "max_single_pep_residue": "Q-1",
+            "max_single_pep_residue_pairs": 16,
+            "max_single_pep_residue_share_pct": 29.63
+          }
+        }
+      },
+      "unbound_comparators": {
+        "8VDU_DQ8_HIP6_unbound_crest_copy1": {
+          "pdb_id": "8VDU",
+          "source_cif_sha256": "99965dfa44daeda7e9d3995e4c56efc32dccfe29d4ef0b7b51bb5295bace386f",
+          "license": "CC0-1.0 (RCSB PDB deposited experimental coordinates)",
+          "primary_pmid": "PMID:39074636",
+          "format": "Unbound HLA-DQ8 + HIP6 (QVELGGGNAVEVCK) crystal comparator",
+          "comparator_disclosure": "Deposited unbound HLA-DQ8+HIP6 crystal comparator (not a Foundry v2.0 Fab complex).",
+          "peptide_sequence_resolved": "QVELGGGNAVEVCK",
+          "n_residues": 14,
+          "tcr_facing_crest_residues": [
+            "Q1",
+            "V2",
+            "L4",
+            "V10",
+            "V12",
+            "C13",
+            "K14"
+          ],
+          "mhc_buried_anchor_residues": [
+            "E3",
+            "G5",
+            "G6",
+            "G7",
+            "N8",
+            "A9",
+            "E11"
+          ]
+        }
+      }
+    }
+  },
+  "part_b_ins_pLeu82Ile_pe2max_elisa_dr4_a1101": {
+    "grch38_locus": "chr11:2159939-2159941 (-1 strand, ENSG00000254647 / ENST00000381330.5 / NM_000207.3)",
+    "wt_codon_82": "CTG",
+    "edited_codon_82": "ATC",
+    "single_nt_ile_outcomes": 0,
+    "base_editors_disqualified": true,
+    "gy021_mandatory_editor": "PE2max + epegRNA (100% MLH1dn-FREE; un-gated PE4max BANNED)",
+    "epegRNA_1": {
+      "spacer": "CAGCCTGCAGCCCTTGGCCC",
+      "wt_pam": "TGG",
+      "edited_pam": "TCG",
+      "pbs": "CCAAGGGCTGC",
+      "rtt": "GGACCCCTCGATGG",
+      "polyT": false
+    },
+    "epegRNA_2": {
+      "spacer": "GCTTCTGCAGGGACCCCTCC",
+      "wt_pam": "AGG",
+      "edited_pam": "ATG",
+      "pbs": "GGGGTCCCTGCA",
+      "rtt": "CCCTTGGCCATCGA",
+      "polyT": false
+    },
+    "ideal_product_mature_B_A_PC1_3_PC2_100pct_wt": true,
+    "ideal_product_bystander_aa_changes": 0,
+    "ideal_vs_measured_scope_note": "Sequence enumeration verifies ideal CTG->ATC translation only; clonal bystander sequencing, RNA splicing (Delta PSI), proinsulin processing, and dynamic GSIS remain mandatory wet-lab measurements.",
+    "in_silico_cryptic_gt_donors_created": 0,
+    "in_silico_cryptic_ag_acceptors_created": 0,
+    "external_variant_db_provenance": {
+      "query_date_utc": "2026-12-01",
+      "locus_queried": "GRCh38 chr11:2159939-2159941 (-1 strand; +strand CAG->GAT; INS NM_000207.3:c.244_246delinsATC / p.Leu82Ile)",
+      "clinvar_query": {
+        "api_source": "NCBI ClinVar E-utilities",
+        "query_date_utc": "2026-12-01",
+        "gene_query": "INS[gene]",
+        "gene_total_variation_ids": 255,
+        "exact_codon82_query": "11[chr] AND 2159939:2159941[chrpos]",
+        "exact_codon82_variation_count": 0,
+        "flanking_control_query": "11[chr] AND 2159930:2159950[chrpos]",
+        "flanking_control_variation_count": 6,
+        "flanking_retrievable_variation_ids": [
+          {
+            "variation_id": "5022809",
+            "hgvs": "NM_000207.3(INS):c.243C>T (p.Ala81=)",
+            "classification": "Likely benign"
+          },
+          {
+            "variation_id": "4714280",
+            "hgvs": "NM_000207.3(INS):c.241dup (p.Ala81fs)",
+            "classification": "Uncertain significance"
+          },
+          {
+            "variation_id": "3346944",
+            "hgvs": "NM_000207.3(INS):c.242C>T (p.Ala81Val)",
+            "classification": "Uncertain significance"
+          },
+          {
+            "variation_id": "2822542",
+            "hgvs": "NM_000207.3(INS):c.249G>A (p.Glu83=)",
+            "classification": "Likely benign"
+          },
+          {
+            "variation_id": "68729",
+            "hgvs": "NM_000207.3(INS):c.250G>A (p.Gly84Arg)",
+            "classification": "Uncertain significance"
+          },
+          {
+            "variation_id": "4537654",
+            "hgvs": "NM_000207.3(INS):c.254C>G (p.Ser85Cys)",
+            "classification": "Uncertain significance"
+          }
+        ]
+      },
+      "gnomad_v4p1_query": {
+        "dataset": "gnomad_r4 (gnomAD v4.1 GraphQL API)",
+        "query_date_utc": "2026-12-01",
+        "region_queried": "GRCh38 chr11:2159930-2159950",
+        "region_total_variants": 32,
+        "codon82_exome_an_denominator_range": [
+          1445176,
+          1446030
+        ],
+        "flanking_genome_an_denominator_range": [
+          152164,
+          152282
+        ],
+        "target_mnv_variant_id": "11-2159939-CAG-GAT",
+        "target_mnv_observed_records": 0,
+        "codon82_covered_alleles": [
+          {
+            "variant_id": "11-2159939-C-G",
+            "rsids": [],
+            "coding_change": "c.246G>C (p.Leu82=)",
+            "consequence": "synonymous_variant",
+            "exome_ac": 1,
+            "exome_an": 1446030
+          },
+          {
+            "variant_id": "11-2159939-C-T",
+            "rsids": [
+              "rs934790989"
+            ],
+            "coding_change": "c.246G>A (p.Leu82=)",
+            "consequence": "synonymous_variant",
+            "exome_ac": 1,
+            "exome_an": 1446030
+          },
+          {
+            "variant_id": "11-2159940-A-G",
+            "rsids": [],
+            "coding_change": "c.245T>C (p.Leu82Pro)",
+            "consequence": "missense_variant",
+            "exome_ac": 0,
+            "exome_an": 1445176
+          },
+          {
+            "variant_id": "11-2159941-G-T",
+            "rsids": [],
+            "coding_change": "c.244C>A (p.Leu82Met)",
+            "consequence": "missense_variant",
+            "exome_ac": 0,
+            "exome_an": 1445358
+          }
+        ]
+      },
+      "ensembl_vep_prediction": "SIFT = 0.38 (tolerated), PolyPhen = 0.502 (possibly_damaging — mandates human beta-cell processing & GSIS QC)",
+      "note": "Absence of p.Leu82Ile in ClinVar (0 at chr11:2159939-2159941) and gnomAD v4.1 (0 MNV records across ~1.445M exome alleles) does NOT prove clinical benignity; functional beta-cell qualification is mandatory."
+    },
+    "mhci_alleles_scanned_count": 9,
+    "mhci_alleles_scanned": [
+      "HLA-A*01:01",
+      "HLA-A*02:01",
+      "HLA-A*03:01",
+      "HLA-A*11:01",
+      "HLA-A*24:02",
+      "HLA-B*07:02",
+      "HLA-B*08:01",
+      "HLA-B*44:02",
+      "HLA-C*07:01"
+    ],
+    "de_novo_mhci_anchor_gains": 0,
+    "a0201_watch_peptides": [
+      "PLAIEGSL",
+      "LQPLAIEGSL",
+      "SLQPLAIEGSL",
+      "AIEGSLQKRGI"
+    ],
+    "hla_a1101_surrogate_ppi80_88_audit": {
+      "primary_pmid": "PMID:29343547",
+      "citation": "Kronenberg-Versteeg et al. 2018 Diabetes (p. 10 & Supp. Fig. 2A: eluted from transfected K562 surrogate cells expressing HLA-A*11:01 — NOT endogenous primary human beta-cell elution)",
+      "biological_system": "TRANSFECTED_K562_SURROGATE_CELLS",
+      "endogenous_product_cell_elution_status": "PROSPECTIVE_STAGE0_GATE_PENDING_EDITED_PRODUCT_PEPTIDOMICS",
+      "p01308_1based_span": "80..88",
+      "peptide_wt": "LALEGSLQK",
+      "peptide_mut": "LAIEGSLQK",
+      "l82i_position_in_9mer": 3,
+      "a1101_watch_peptides": [
+        "AIEGSLQK",
+        "LAIEGSLQK",
+        "AIEGSLQKR",
+        "PLAIEGSLQK",
+        "LAIEGSLQKR",
+        "PLAIEGSLQKR"
+      ],
+      "mandatory_in_pre_edit_hla_panel": true
+    },
+    "de_novo_dq25_dq8_acidic_anchor_gains": 0,
+    "mandatory_hla_dr4_c19_a3_audit": {
+      "epitope_wt": "GSLQPLALEGSLQKRGIV",
+      "epitope_mut": "GSLQPLAIEGSLQKRGIV",
+      "p01308_1based_span": "75..92",
+      "l82i_position_in_c19_a3_1based": 8,
+      "drb1_0401_core_wt": "LALEGSLQK",
+      "drb1_0401_core_mut": "LAIEGSLQK",
+      "l82i_core_pocket": "P3",
+      "pre_edit_binding_and_elispot_required": true
+    },
+    "donor_panel_statistical_bound": {
+      "min_donors_per_mandatory_allele": 2,
+      "min_unique_donors_deduplicated": 12,
+      "exact_one_sided_95pct_U95_for_0_of_12_pct": 22.0922,
+      "exact_one_sided_95pct_U95_for_0_of_4_duplicate_panel_pct": 52.7129,
+      "interpretation": "Deduplicated unique donors across mandatory panels must be >= 12: 0/12 unique reactive donors gives exact one-sided 95% U95 = 22.0922% (whereas reusing 4 donors across 3 allele panels yields 0/4 U95 = 52.7129% -> FAIL)."
+    },
+    "preprint_disclosure": {
+      "pmid": "PMID:42523473",
+      "citation": "Elyanow et al. 2026 (PREPRINT — not yet peer-reviewed)",
+      "status": "PREPRINT"
+    },
+    "day1_pre_edit_cpeptide_elisa_gate": {
+      "platforms": [
+        "Roche Elecsys",
+        "Mercodia",
+        "Siemens"
+      ],
+      "recovery_pct_bounds": [
+        85.0,
+        115.0
+      ],
+      "target_clinical_span_nmol_L": [
+        0.05,
+        5.0
+      ],
+      "mercodia_10_1136_01_published_operating_range_nmol_L": [
+        0.1,
+        4.0
+      ],
+      "mercodia_spec_note": "Mercodia C-peptide ELISA (10-1136-01) has a published operating range of 0.10-4.00 nmol/L (100-4,000 pmol/L). Covering both ends of the 0.05-5.00 nmol/L candidate interval requires demonstrated low-end coverage at 0.05 nmol/L (below 0.10 nmol/L) AND validated sample-dilution linearity at 5.00 nmol/L (above 4.00 nmol/L), with pinned kit_catalog_id and kit_lot_id.",
+      "must_pass_before_ipsc_editing": true
+    },
+    "honest_solo_c3_lift_pp_range": [
+      0.5,
+      0.8
+    ],
+    "honest_solo_c3_lift_pp_central": 0.6
+  },
+  "part_c_pruned_viral_receptor_avoidance_cuff_v2": {
+    "fasta_relpath": "data/constructs/openislet_foundry_v2_cuff_v2_and_shield_fc_v0.9.0.fasta",
+    "fasta_sha256": "e64235d3e510715a11a4793acaf99723e4e791bb934fb7d94abaaaa603c285ba",
+    "record_count": 13,
+    "cmc_pruned_core_covalent_cuff_proteins": 3,
+    "core_3_proteins": [
+      "sCR1_v2 (3.4 kDa PEG)",
+      "THBD-M406L (3.4 kDa PEG; CS-null lead + CS+ comparator)",
+      "CD200-ECD (20 kDa PEG spacer; steric reach vs ~70 nm sCR1 rod pending functional co-immobilization assay)"
+    ],
+    "peg_20kda_steric_reach_disclosure": "A 20 kDa PEG chain contour length (~126 nm fully extended) does NOT establish a 70 nm functional reach in solution (Flory/random-coil radius ~7-10 nm); co-immobilized CD200R accessibility alongside sCR1_v2 is a mandatory Gate-34 functional requirement.",
+    "cfh_19_445_permanently_retired_from_primary_cuff": true,
+    "adipoq_hexa_fasl_permanently_retired": true,
+    "zero_expected_unpaired_ecd_cys_scope": "STRICTLY SCOPED to the 2 Fc heterodimer chains (14 Cys = 7 expected SS in dimer) + 3 core immobilized Cuff v2.0 proteins (sCR1_v2: 84 Cys = 42 SS; THBD-M406L: 18 Cys = 9 SS; CD200-ECD: 6 Cys = 3 SS; plus archived CFH[19-445] & optional CCL22) as reference-domain topology expectations pending expressed non-reducing LC-MS / Ellman free-thiol QC. Explicitly EXCLUDES non-core soluble companions IL1RN (4 Cys monomeric free thiols) and IL18BP (6 Cys: PDB:7AL7 starts at residue 63 omitting Cys51, shows 2 intramolecular SS, and forms a 2.21 A intermolecular disulfide between Cys131 and IL-18 Cys74 — full-length monomeric free-thiol count awaits intact-protein LC-MS).",
+    "split_intein_0aa_co_lead_vs_esrta_kmer_audit": {
+      "sCR1_v2": {
+        "esrta_LPET_GGG_foreign_8_11mers": 40,
+        "split_intein_0aa_foreign_8_11mers": 0,
+        "scope_note": "Sequence-level specification only; conjugation yield, residual unreacted species, and orientation require wet-lab CMC."
+      },
+      "THBD_M406L_CSnull": {
+        "esrta_LPET_GGG_foreign_8_11mers": 40,
+        "split_intein_0aa_foreign_8_11mers": 0,
+        "scope_note": "Sequence-level specification only; conjugation yield, residual unreacted species, and orientation require wet-lab CMC."
+      },
+      "CD200_ECD": {
+        "esrta_LPET_GGG_foreign_8_11mers": 40,
+        "split_intein_0aa_foreign_8_11mers": 0,
+        "scope_note": "Sequence-level specification only; conjugation yield, residual unreacted species, and orientation require wet-lab CMC."
+      }
+    },
+    "construct_profiles": {
+      "sCR1_v2_CSL040_LHR_ABC_Intein0aa": {
+        "group": "CORE_IMMOBILIZED_CUFF_V2",
+        "role": "CORE_PRUNED_CUFF_CO_LEAD_0AA_INTEIN",
+        "sha256": "9129ce894a4ba900239b843c02cd32f487a653dde6f95ecf2cdd997ea278fa08",
+        "biophysics": {
+          "length_aa": 1351,
+          "mw_kda": 148.1971,
+          "rh_nm_spherical": 3.493,
+          "pI_emboss": 7.628,
+          "charge_pH74": 1.482,
+          "gravy": -0.3567,
+          "cys_total": 84,
+          "expected_intramolecular_disulfides": 42,
+          "expected_unpaired_cys": 0,
+          "disulfide_status": "EXPECTED_TOPOLOGY_PENDING_EXPRESSED_LCMS_ELLMAN_QC",
+          "met_count": 14,
+          "trp_count": 22,
+          "nglyc_sequon_count": 17,
+          "deamidation_NG_NS_count": 21,
+          "dp_cleavage_count": 9,
+          "dibasic_count": 9
+        }
+      },
+      "sCR1_v2_CSL040_LHR_ABC_GGS_LPETG": {
+        "group": "CORE_IMMOBILIZED_CUFF_V2",
+        "role": "CORE_PRUNED_CUFF_CO_LEAD_ESRTA",
+        "sha256": "51f5c4b175d6d166014264cd7269434ee7e5695cf0640ea6b58b1eaba71fcc1c",
+        "biophysics": {
+          "length_aa": 1359,
+          "mw_kda": 148.8958,
+          "rh_nm_spherical": 3.498,
+          "pI_emboss": 7.465,
+          "charge_pH74": 0.482,
+          "gravy": -0.3575,
+          "cys_total": 84,
+          "expected_intramolecular_disulfides": 42,
+          "expected_unpaired_cys": 0,
+          "disulfide_status": "EXPECTED_TOPOLOGY_PENDING_EXPRESSED_LCMS_ELLMAN_QC",
+          "met_count": 14,
+          "trp_count": 22,
+          "nglyc_sequon_count": 17,
+          "deamidation_NG_NS_count": 21,
+          "dp_cleavage_count": 9,
+          "dibasic_count": 9
+        }
+      },
+      "THBD_363_497_M406L_S490A_S492A_Intein0aa": {
+        "group": "CORE_IMMOBILIZED_CUFF_V2",
+        "role": "CORE_PRUNED_CUFF_CO_LEAD_0AA_INTEIN",
+        "sha256": "40f7dc59a9d19caf370e499856bb77d2263e19bd40e55891f6e1019553fc6789",
+        "biophysics": {
+          "length_aa": 135,
+          "mw_kda": 14.2645,
+          "rh_nm_spherical": 1.601,
+          "pI_emboss": 3.778,
+          "charge_pH74": -17.61,
+          "gravy": -0.2867,
+          "cys_total": 18,
+          "expected_intramolecular_disulfides": 9,
+          "expected_unpaired_cys": 0,
+          "disulfide_status": "EXPECTED_TOPOLOGY_PENDING_EXPRESSED_LCMS_ELLMAN_QC",
+          "met_count": 0,
+          "trp_count": 0,
+          "nglyc_sequon_count": 2,
+          "deamidation_NG_NS_count": 1,
+          "dp_cleavage_count": 2,
+          "dibasic_count": 0
+        }
+      },
+      "THBD_363_497_M406L_S490A_S492A_GGS_LPETG_CSnull": {
+        "group": "CORE_IMMOBILIZED_CUFF_V2",
+        "role": "CORE_PRUNED_CUFF_CO_LEAD_ESRTA",
+        "sha256": "557938200ac07dd78d9f89f4df4dbfd519b0a72b2523fe4e56c606c743d8963a",
+        "biophysics": {
+          "length_aa": 143,
+          "mw_kda": 14.9633,
+          "rh_nm_spherical": 1.626,
+          "pI_emboss": 3.753,
+          "charge_pH74": -18.609,
+          "gravy": -0.2986,
+          "cys_total": 18,
+          "expected_intramolecular_disulfides": 9,
+          "expected_unpaired_cys": 0,
+          "disulfide_status": "EXPECTED_TOPOLOGY_PENDING_EXPRESSED_LCMS_ELLMAN_QC",
+          "met_count": 0,
+          "trp_count": 0,
+          "nglyc_sequon_count": 2,
+          "deamidation_NG_NS_count": 1,
+          "dp_cleavage_count": 2,
+          "dibasic_count": 0
+        }
+      },
+      "THBD_363_497_M406L_GGS_LPETG_CSplus_comparator": {
+        "group": "CORE_IMMOBILIZED_CUFF_V2_COMPARATOR",
+        "role": "COMPARATOR_CS_PLUS",
+        "sha256": "068f2e7283ff59148b278b0c2386e3249dfcbc5966dfa506d7ef21e71b69dbea",
+        "biophysics": {
+          "length_aa": 143,
+          "mw_kda": 14.9953,
+          "rh_nm_spherical": 1.628,
+          "pI_emboss": 3.753,
+          "charge_pH74": -18.609,
+          "gravy": -0.335,
+          "cys_total": 18,
+          "expected_intramolecular_disulfides": 9,
+          "expected_unpaired_cys": 0,
+          "disulfide_status": "EXPECTED_TOPOLOGY_PENDING_EXPRESSED_LCMS_ELLMAN_QC",
+          "met_count": 0,
+          "trp_count": 0,
+          "nglyc_sequon_count": 2,
+          "deamidation_NG_NS_count": 1,
+          "dp_cleavage_count": 2,
+          "dibasic_count": 0
+        }
+      },
+      "CD200_ECD_Intein0aa": {
+        "group": "CORE_IMMOBILIZED_CUFF_V2",
+        "role": "CORE_PRUNED_CUFF_CO_LEAD_0AA_INTEIN",
+        "sha256": "d0b8277597db4f2521f3e66daafc6c15ece2c66a1ed3cb0fc6ca67873e02b753",
+        "biophysics": {
+          "length_aa": 202,
+          "mw_kda": 22.4414,
+          "rh_nm_spherical": 1.862,
+          "pI_emboss": 8.827,
+          "charge_pH74": 1.603,
+          "gravy": -0.1455,
+          "cys_total": 6,
+          "expected_intramolecular_disulfides": 3,
+          "expected_unpaired_cys": 0,
+          "disulfide_status": "EXPECTED_TOPOLOGY_PENDING_EXPRESSED_LCMS_ELLMAN_QC",
+          "met_count": 3,
+          "trp_count": 3,
+          "nglyc_sequon_count": 6,
+          "deamidation_NG_NS_count": 3,
+          "dp_cleavage_count": 1,
+          "dibasic_count": 1
+        }
+      },
+      "CD200_ECD_GGS_LPETG": {
+        "group": "CORE_IMMOBILIZED_CUFF_V2",
+        "role": "CORE_PRUNED_CUFF_CO_LEAD_ESRTA",
+        "sha256": "835aabdd4c68b6f0ae6577972b73bda86a5c43fd2f216a07e6c6142387274cc5",
+        "biophysics": {
+          "length_aa": 210,
+          "mw_kda": 23.1401,
+          "rh_nm_spherical": 1.881,
+          "pI_emboss": 7.918,
+          "charge_pH74": 0.604,
+          "gravy": -0.159,
+          "cys_total": 6,
+          "expected_intramolecular_disulfides": 3,
+          "expected_unpaired_cys": 0,
+          "disulfide_status": "EXPECTED_TOPOLOGY_PENDING_EXPRESSED_LCMS_ELLMAN_QC",
+          "met_count": 3,
+          "trp_count": 3,
+          "nglyc_sequon_count": 6,
+          "deamidation_NG_NS_count": 3,
+          "dp_cleavage_count": 1,
+          "dibasic_count": 1
+        }
+      },
+      "CFH_19_445_GGS_LPETG_Archived_Backup": {
+        "group": "RETIRED_ARCHIVED_BACKUP",
+        "role": "PERMANENTLY_RETIRED_FROM_PRIMARY_CUFF",
+        "sha256": "a34f7d9815656c60152f9f2cfe28338a6f56ad2b2174a3e8036e07a41bb0adfb",
+        "biophysics": {
+          "length_aa": 435,
+          "mw_kda": 49.2116,
+          "rh_nm_spherical": 2.419,
+          "pI_emboss": 6.692,
+          "charge_pH74": -2.988,
+          "gravy": -0.7092,
+          "cys_total": 28,
+          "expected_intramolecular_disulfides": 14,
+          "expected_unpaired_cys": 0,
+          "disulfide_status": "EXPECTED_TOPOLOGY_PENDING_EXPRESSED_LCMS_ELLMAN_QC",
+          "met_count": 6,
+          "trp_count": 9,
+          "nglyc_sequon_count": 1,
+          "deamidation_NG_NS_count": 7,
+          "dp_cleavage_count": 0,
+          "dibasic_count": 7
+        }
+      },
+      "CCL22_Mature_O00626": {
+        "group": "NONCORE_OPTIONAL_COMPARATOR",
+        "role": "GRAFT_INTRINSIC_TREG_CHEMOKINE",
+        "sha256": "33d5e4a09ddc131b9a99d534264c34bca3cbcd4b8c6840ff2feaf96b23523859",
+        "biophysics": {
+          "length_aa": 69,
+          "mw_kda": 8.0864,
+          "rh_nm_spherical": 1.325,
+          "pI_emboss": 10.189,
+          "charge_pH74": 4.046,
+          "gravy": -0.2797,
+          "cys_total": 4,
+          "expected_intramolecular_disulfides": 2,
+          "expected_unpaired_cys": 0,
+          "disulfide_status": "EXPECTED_TOPOLOGY_PENDING_EXPRESSED_LCMS_ELLMAN_QC",
+          "met_count": 2,
+          "trp_count": 2,
+          "nglyc_sequon_count": 0,
+          "deamidation_NG_NS_count": 0,
+          "dp_cleavage_count": 1,
+          "dibasic_count": 0
+        }
+      },
+      "IL1RN_Mature_P18510": {
+        "group": "NONCORE_SOLUBLE_COMPANION_WITH_FREE_THIOLS",
+        "role": "SOLUBLE_IL1RA_COMPANION_EXCLUDED_FROM_ZERO_UNPAIRED_CLAIM",
+        "sha256": "323bc544d9f200ec888f3caaf57d5747e0244408c903f7867b8a0e6516a8ff3a",
+        "biophysics": {
+          "length_aa": 152,
+          "mw_kda": 17.1262,
+          "rh_nm_spherical": 1.701,
+          "pI_emboss": 5.259,
+          "charge_pH74": -3.131,
+          "gravy": -0.427,
+          "cys_total": 4,
+          "expected_intramolecular_disulfides": 0,
+          "expected_unpaired_cys": 4,
+          "disulfide_status": "EXPECTED_TOPOLOGY_PENDING_EXPRESSED_LCMS_ELLMAN_QC",
+          "met_count": 5,
+          "trp_count": 2,
+          "nglyc_sequon_count": 1,
+          "deamidation_NG_NS_count": 0,
+          "dp_cleavage_count": 0,
+          "dibasic_count": 3
+        },
+        "cys_bookkeeping_note": "4 Cys monomeric free thiols per UniProt P18510 / PDB 1ILR (optional C91-C141 disulfide noted in UniProt -> 2-4 free thiols); EXCLUDED from covalent zero-unpaired Cuff v2.0."
+      },
+      "IL18BP_Mature_O95998": {
+        "group": "NONCORE_SOLUBLE_COMPANION_PENDING_MONOMER_LCMS",
+        "role": "SOLUBLE_IL18BP_COMPANION_0MET_EXCLUDED_FROM_ZERO_UNPAIRED_CLAIM",
+        "sha256": "49e1ce44dcc1e89cc3a1d70bb2b158a00f2d2410d21206c19fc8308d6675f79e",
+        "biophysics": {
+          "length_aa": 164,
+          "mw_kda": 17.6258,
+          "rh_nm_spherical": 1.718,
+          "pI_emboss": 6.942,
+          "charge_pH74": -0.757,
+          "gravy": -0.114,
+          "cys_total": 6,
+          "expected_intramolecular_disulfides": 2,
+          "expected_unpaired_cys": 2,
+          "disulfide_status": "PARTIAL_CRYSTAL_7AL7_START_RES63_OMITS_CYS51_CYS131_INTERMOLECULAR_2P21A_FULL_LENGTH_MONOMER_PENDING_INTACT_LCMS",
+          "met_count": 0,
+          "trp_count": 4,
+          "nglyc_sequon_count": 4,
+          "deamidation_NG_NS_count": 2,
+          "dp_cleavage_count": 2,
+          "dibasic_count": 0
+        },
+        "cys_bookkeeping_note": "6 Cys in mature O95998[31..194] (Cys51, Cys64, Cys86, Cys89, Cys131, Cys150). Crystal structure PDB:7AL7 (PMC9111989) confirms 2 intramolecular disulfides, starts at residue 63 (omitting Cys51), and shows Cys131 forming a 2.21 A intermolecular disulfide with IL-18 Cys74; therefore PDB:7AL7 does NOT establish two free thiols in full-length isolated monomeric IL-18BP, and full-length monomeric free-thiol count awaits intact-protein LC-MS. Explicitly EXCLUDED from covalent zero-unpaired Cuff v2.0."
+      }
+    }
+  },
+  "part_d_invvax_h3_sensitivity_and_master_parity": {
+    "invvax_evidence_fidelity": {
+      "schedule_days": [
+        -28,
+        -21,
+        -7
+      ],
+      "prospective_clearance_requirement": "Measured pre-transplant Day -4 plasma (< plasma_llod <= 1.0 ng/mL) and tissue (< tissue_llod <= 1.0 ng/g) clearance is a PROSPECTIVE Gate-34 requirement (not yet observed).",
+      "unsourced_cnp103_1p5h_claim_removed": true,
+      "cnp103_sponsor_antigen_panel": [
+        "preproinsulin",
+        "GAD65",
+        "IGRP",
+        "ZnT8"
+      ],
+      "tak101_sister_nanoparticle_free_gliadin_t_half_h_range": [
+        2.0,
+        4.9
+      ],
+      "tak101_7day_half_lives_range": [
+        34.3,
+        84.0
+      ],
+      "tak101_provenance": "Kelly et al. 2021 Gastroenterology (PMID:33722583 / PMC9053078): celiac sister-study nanoparticle-free gliadin plasma measurement; does NOT certify CNP-103 plasma or tissue clearance.",
+      "kan101_celiac_geomean_t_half_min": 31.72,
+      "kan101_7day_geomean_half_lives": 317.8,
+      "kan101_caveats": "Murray et al. 2023 (PMID:37329900) geometric mean with high inter-individual variability (not worst-case T1D bound); Phase 2 NCT06001177 primary histological outcome was NOT statistically significant.",
+      "cnp103_trial_scope": "NCT06783309 enrolls newly diagnosed T1D patients (NOT islet transplant recipients), has NO posted results, and provides zero human C-peptide graft efficacy readouts.",
+      "pvt201_and_blimp1_scope_corrections": {
+        "PVT201_NCT06798454": "PBC/PSC clinical program (NOT T1D).",
+        "Garnica_2025_PMID_40066448": "Mouse CNS (EAE) BLIMP-1 TR1 study (NOT human T1D)."
+      },
+      "hla_enrollment_vs_efficacy_note": "HLA-unrestricted trial enrollment does NOT guarantee 100% clinical efficacy across all HLA genotypes; zero-AE guarantee removed.",
+      "human_t1d_cpeptide_readouts_count": 0,
+      "honest_solo_c3_lift_pp_range": [
+        2.5,
+        3.0
+      ],
+      "honest_solo_c3_lift_pp_central": 2.8,
+      "stage0_prior_strictly_bounded_pct": [
+        10.0,
+        17.0
+      ],
+      "master_contract_invvax_priors_pct": {
+        "Conservative": 10.0,
+        "Central": 13.5,
+        "Upper": 17.0
+      }
+    },
+    "clinical_trials_verified_snapshot": {
+      "NCT06783309": {
+        "platform": "CNP-103 (COUR PLGA multi-Ag: preproinsulin, GAD65, IGRP, ZnT8)",
+        "indication": "Newly diagnosed Type 1 Diabetes (NOT islet transplant recipients)",
+        "status": "RECRUITING",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "enrollment": 72,
+        "posted_results": false,
+        "whyStopped": null
+      },
+      "NCT06001177": {
+        "platform": "KAN-101 (Anokion pGal Ph2 SYNNERGY)",
+        "indication": "Celiac disease (gluten challenge; NOT T1D)",
+        "status": "COMPLETED",
+        "phases": [
+          "PHASE2"
+        ],
+        "enrollment": 55,
+        "posted_results": true,
+        "primary_outcome_note": "Primary histological outcome did NOT show statistically significant benefit.",
+        "whyStopped": null
+      },
+      "NCT04248855": {
+        "platform": "KAN-101 (Anokion pGal Ph1 ACeD)",
+        "indication": "Celiac disease (gluten challenge; NOT T1D)",
+        "status": "COMPLETED",
+        "phases": [
+          "PHASE1"
+        ],
+        "enrollment": 41,
+        "posted_results": true,
+        "pk_note": "Celiac cohort plasma t1/2 geometric mean 31.72 min with high variability (PMID:37329900).",
+        "whyStopped": null
+      },
+      "NCT05574010": {
+        "platform": "KAN-101 (ACeD-it)",
+        "indication": "Celiac disease",
+        "status": "TERMINATED",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "enrollment": 128,
+        "posted_results": false,
+        "whyStopped": "Sponsor decision"
+      },
+      "NCT06798454": {
+        "platform": "PVT201 (Parvus Navacim Ph1)",
+        "indication": "Primary Biliary Cholangitis / Primary Sclerosing Cholangitis (PBC/PSC — NOT T1D)",
+        "status": "COMPLETED",
+        "phases": [
+          "PHASE1"
+        ],
+        "enrollment": 24,
+        "posted_results": false,
+        "whyStopped": null
+      },
+      "NCT05018585": {
+        "platform": "DIAGNODE-3 (rhGAD65-alum)",
+        "indication": "Type 1 Diabetes (HLA-DR3-DQ2)",
+        "status": "TERMINATED",
+        "phases": [
+          "PHASE3"
+        ],
+        "enrollment": 321,
+        "posted_results": false,
+        "whyStopped": "Stopped for futility."
+      },
+      "NCT04524949": {
+        "platform": "IMCY-0098 (IMPACT proinsulin)",
+        "indication": "Type 1 Diabetes",
+        "status": "TERMINATED",
+        "phases": [
+          "PHASE2"
+        ],
+        "enrollment": 110,
+        "posted_results": true,
+        "whyStopped": "No efficacy at primary analysis after 1 year. Long term follow-up stopped."
+      },
+      "NCT05425446": {
+        "platform": "DONQ52 (Chugai anti-HLA-DQ2.5/gluten Fab Ph1)",
+        "indication": "Celiac disease (domain-transfer comparator)",
+        "status": "COMPLETED",
+        "phases": [
+          "PHASE1"
+        ],
+        "enrollment": 56,
+        "posted_results": false,
+        "whyStopped": null
+      },
+      "NCT07239336": {
+        "platform": "DONQ52 (Chugai anti-HLA-DQ2.5/gluten Fab Ph2)",
+        "indication": "Celiac disease (domain-transfer comparator)",
+        "status": "RECRUITING",
+        "phases": [
+          "PHASE2"
+        ],
+        "enrollment": 92,
+        "posted_results": false,
+        "whyStopped": null
+      },
+      "NCT05937581": {
+        "platform": "CSL040 (CSL Behring sCR1 Ph1)",
+        "indication": "Healthy volunteers (complement inhibition)",
+        "status": "COMPLETED",
+        "phases": [
+          "PHASE1"
+        ],
+        "enrollment": 62,
+        "posted_results": false,
+        "whyStopped": null
+      }
+    },
+    "h3_channel_sensitivity_disclosure": "Illustrative channel-budget sensitivity ONLY: arm-specific H3 marginals and the shared H3 common cap (c3: 89.0% -> 93.0% No-InvVax / 94.2% Full) are explicit scenario assumptions preceding the illustrative omega sweep. Holding the shared common H3 cap fixed at 89.0% shifts standalone full modular success from 63.2079% to 60.9698% (a 2.2381 pp common-cap scenario effect). Phantom ABT-199 (+0.25 pp) and CCL22 double-counting are removed.",
+    "h3_scenario_input_ledger": {
+      "shared_common_h3_cap_baseline_pct": 89.0,
+      "shared_common_h3_cap_noinv_pct": 93.0,
+      "shared_common_h3_cap_full_pct": 94.2,
+      "common_cap_scenario_effect_exact_pp": 2.238119246292854,
+      "common_cap_scenario_effect_pct_pp": 2.2381,
+      "arm_level_inputs_and_gates": [
+        {
+          "arm": "A",
+          "h3_base": 0.57,
+          "h3_noinv": 0.57,
+          "h3_full": 0.57,
+          "adjunct_exposure": "NONE (frozen; pre-existing catalase hydrogel only)",
+          "qualifying_gates": [
+            "FROZEN_INVARIANT"
+          ]
+        },
+        {
+          "arm": "B",
+          "h3_base": 0.64,
+          "h3_noinv": 0.7,
+          "h3_full": 0.73,
+          "adjunct_exposure": "SHIELD + INS L82I + Cuff v2.0 (+ prospective InvVax in Full)",
+          "qualifying_gates": [
+            "Gate 34-SHIELD-SEL",
+            "Gate 34-INS-L82I-ELISA-PE2MAX",
+            "Gate 34-CUFF-V2-DISULFIDE-C5B9",
+            "Gate 34-INVVAX-RECALL"
+          ]
+        },
+        {
+          "arm": "X",
+          "h3_base": 0.73,
+          "h3_noinv": 0.78,
+          "h3_full": 0.8,
+          "adjunct_exposure": "SHIELD + INS L82I + Cuff v2.0 (+ prospective InvVax in Full)",
+          "qualifying_gates": [
+            "Gate 34-SHIELD-SEL",
+            "Gate 34-INS-L82I-ELISA-PE2MAX",
+            "Gate 34-CUFF-V2-DISULFIDE-C5B9",
+            "Gate 34-INVVAX-RECALL"
+          ]
+        },
+        {
+          "arm": "Y",
+          "h3_base": 0.8,
+          "h3_noinv": 0.83,
+          "h3_full": 0.85,
+          "adjunct_exposure": "SHIELD + INS L82I + Cuff v2.0 (+ prospective InvVax in Full)",
+          "qualifying_gates": [
+            "Gate 34-SHIELD-SEL",
+            "Gate 34-INS-L82I-ELISA-PE2MAX",
+            "Gate 34-CUFF-V2-DISULFIDE-C5B9",
+            "Gate 34-INVVAX-RECALL"
+          ]
+        },
+        {
+          "arm": "D",
+          "h3_base": 0.7,
+          "h3_noinv": 0.75,
+          "h3_full": 0.77,
+          "adjunct_exposure": "SHIELD + INS L82I + Cuff v2.0 (+ prospective InvVax in Full)",
+          "qualifying_gates": [
+            "Gate 34-SHIELD-SEL",
+            "Gate 34-INS-L82I-ELISA-PE2MAX",
+            "Gate 34-CUFF-V2-DISULFIDE-C5B9",
+            "Gate 34-INVVAX-RECALL"
+          ]
+        }
+      ]
+    },
+    "clean_subadditive_omega_sweep_no_invvax": [
+      {
+        "omega": 0.0,
+        "ch_a_pp": 2.825,
+        "ch_b_pp": 1.15,
+        "ch_c_pp": 0.85,
+        "raw_c3_pct": 93.825,
+        "capped_c3_pct": 93.0
+      },
+      {
+        "omega": 0.1,
+        "ch_a_pp": 2.722,
+        "ch_b_pp": 1.15,
+        "ch_c_pp": 0.85,
+        "raw_c3_pct": 93.722,
+        "capped_c3_pct": 93.0
+      },
+      {
+        "omega": 0.25,
+        "ch_a_pp": 2.568,
+        "ch_b_pp": 1.15,
+        "ch_c_pp": 0.85,
+        "raw_c3_pct": 93.568,
+        "capped_c3_pct": 93.0
+      },
+      {
+        "omega": 0.5,
+        "ch_a_pp": 2.312,
+        "ch_b_pp": 1.15,
+        "ch_c_pp": 0.85,
+        "raw_c3_pct": 93.312,
+        "capped_c3_pct": 93.0
+      },
+      {
+        "omega": 0.75,
+        "ch_a_pp": 2.056,
+        "ch_b_pp": 1.15,
+        "ch_c_pp": 0.85,
+        "raw_c3_pct": 93.056,
+        "capped_c3_pct": 93.0
+      },
+      {
+        "omega": 0.9,
+        "ch_a_pp": 1.902,
+        "ch_b_pp": 1.15,
+        "ch_c_pp": 0.85,
+        "raw_c3_pct": 92.902,
+        "capped_c3_pct": 92.902
+      },
+      {
+        "omega": 1.0,
+        "ch_a_pp": 1.8,
+        "ch_b_pp": 1.15,
+        "ch_c_pp": 0.85,
+        "raw_c3_pct": 92.8,
+        "capped_c3_pct": 92.8
+      }
+    ],
+    "clean_subadditive_omega_sweep_with_invvax": [
+      {
+        "omega": 0.0,
+        "ch_a_pp": 4.408,
+        "ch_b_pp": 1.15,
+        "ch_c_pp": 0.85,
+        "raw_c3_pct": 95.408,
+        "capped_c3_pct": 94.2
+      },
+      {
+        "omega": 0.1,
+        "ch_a_pp": 4.247,
+        "ch_b_pp": 1.15,
+        "ch_c_pp": 0.85,
+        "raw_c3_pct": 95.247,
+        "capped_c3_pct": 94.2
+      },
+      {
+        "omega": 0.25,
+        "ch_a_pp": 4.006,
+        "ch_b_pp": 1.15,
+        "ch_c_pp": 0.85,
+        "raw_c3_pct": 95.006,
+        "capped_c3_pct": 94.2
+      },
+      {
+        "omega": 0.5,
+        "ch_a_pp": 3.604,
+        "ch_b_pp": 1.15,
+        "ch_c_pp": 0.85,
+        "raw_c3_pct": 94.604,
+        "capped_c3_pct": 94.2
+      },
+      {
+        "omega": 0.75,
+        "ch_a_pp": 3.202,
+        "ch_b_pp": 1.15,
+        "ch_c_pp": 0.85,
+        "raw_c3_pct": 94.202,
+        "capped_c3_pct": 94.2
+      },
+      {
+        "omega": 0.9,
+        "ch_a_pp": 2.961,
+        "ch_b_pp": 1.15,
+        "ch_c_pp": 0.85,
+        "raw_c3_pct": 93.961,
+        "capped_c3_pct": 93.961
+      },
+      {
+        "omega": 1.0,
+        "ch_a_pp": 2.8,
+        "ch_b_pp": 1.15,
+        "ch_c_pp": 0.85,
+        "raw_c3_pct": 93.8,
+        "capped_c3_pct": 93.8
+      }
+    ],
+    "exact_2pow20_parity_wave6_master_contract": {
+      "external_master_contract_verified": true,
+      "external_master_contract_sha256": "53f90447f1f32213adff883f26d30aa1268f4848e6d3d1d946c03d9c7c8a8b42",
+      "external_arm_manifest_sha256": "0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235",
+      "unrounded_parity_tolerance": 1e-12,
+      "max_unrounded_parity_error_all_c3_scenarios": 4.263256414560601e-14,
+      "design_a_strictly_frozen_tuple": [
+        0.88,
+        0.78,
+        0.57,
+        0.69
+      ],
+      "L1_shipped_IIP0035_phi0": {
+        "c3_pct": 89.0,
+        "locked_exact": 60.64389039505886,
+        "modular_exact": 61.592086541953336,
+        "ceiling_exact": 66.4116540257437,
+        "locked_pct": 60.6439,
+        "modular_pct": 61.5921,
+        "ceiling_pct": 66.4117,
+        "hurdle_caps_exact_pct": [
+          88.0,
+          94.37368421052629,
+          89.0,
+          89.85054347826087
+        ],
+        "hurdle_caps_pct": [
+          88.0,
+          94.3737,
+          89.0,
+          89.8505
+        ],
+        "hurdle_any_success_exact_pct": [
+          88.0,
+          94.29382201978434,
+          88.70365897513925,
+          88.54037911839927
+        ],
+        "hurdle_any_success_pct": [
+          88.0,
+          94.2938,
+          88.7037,
+          88.5404
+        ],
+        "strassen_h123_h4_exact": [
+          50.74928564908944,
+          70.7383092489861
+        ],
+        "strassen_h123_h4_pct": [
+          50.7493,
+          70.7383
+        ]
+      },
+      "L1_honest_monoculture_phi_inc_0.50": {
+        "c3_pct": 89.0,
+        "locked_exact": 58.65924512465153,
+        "modular_exact": 59.29437937314949,
+        "ceiling_exact": 66.4116540257437,
+        "locked_pct": 58.6592,
+        "modular_pct": 59.2944,
+        "ceiling_pct": 66.4117,
+        "hurdle_caps_exact_pct": [
+          88.0,
+          94.37368421052629,
+          89.0,
+          89.85054347826087
+        ],
+        "hurdle_caps_pct": [
+          88.0,
+          94.3737,
+          89.0,
+          89.8505
+        ],
+        "hurdle_any_success_exact_pct": [
+          88.0,
+          94.26387235095338,
+          87.38475620136839,
+          88.54037911839927
+        ],
+        "hurdle_any_success_pct": [
+          88.0,
+          94.2639,
+          87.3848,
+          88.5404
+        ],
+        "strassen_h123_h4_exact": [
+          45.53038198298482,
+          68.95504885954237
+        ],
+        "strassen_h123_h4_pct": [
+          45.5304,
+          68.955
+        ]
+      },
+      "W6_C3_noinv_standalone_A_frozen": {
+        "c3_pct": 93.0,
+        "locked_exact": 61.482145941905806,
+        "modular_exact": 62.11596524957535,
+        "ceiling_exact": 69.39644746510297,
+        "locked_pct": 61.4821,
+        "modular_pct": 62.116,
+        "ceiling_pct": 69.3964,
+        "hurdle_caps_exact_pct": [
+          88.0,
+          94.37368421052629,
+          93.0,
+          89.85054347826087
+        ],
+        "hurdle_caps_pct": [
+          88.0,
+          94.3737,
+          93.0,
+          89.8505
+        ],
+        "hurdle_any_success_exact_pct": [
+          88.0,
+          94.26387235095338,
+          91.28898517196686,
+          88.54037911839927
+        ],
+        "hurdle_any_success_pct": [
+          88.0,
+          94.2639,
+          91.289,
+          88.5404
+        ],
+        "strassen_h123_h4_exact": [
+          48.80459131003668,
+          72.09975548921798
+        ],
+        "strassen_h123_h4_pct": [
+          48.8046,
+          72.0998
+        ],
+        "delta_vs_honest_l1_exact_pp": 2.821585876425864,
+        "delta_vs_honest_l1_pct_pp": 2.8216
+      },
+      "W6_C3_full_standalone_A_frozen": {
+        "c3_pct": 94.2,
+        "locked_exact": 62.603361329334795,
+        "modular_exact": 63.207914366339466,
+        "ceiling_exact": 70.29188549691074,
+        "locked_pct": 62.6034,
+        "modular_pct": 63.2079,
+        "ceiling_pct": 70.2919,
+        "hurdle_caps_exact_pct": [
+          88.0,
+          94.37368421052629,
+          94.19999999999999,
+          89.85054347826087
+        ],
+        "hurdle_caps_pct": [
+          88.0,
+          94.3737,
+          94.2,
+          89.8505
+        ],
+        "hurdle_any_success_exact_pct": [
+          88.0,
+          94.26387235095338,
+          92.67336478152201,
+          88.54037911839927
+        ],
+        "hurdle_any_success_pct": [
+          88.0,
+          94.2639,
+          92.6734,
+          88.5404
+        ],
+        "strassen_h123_h4_exact": [
+          50.23107340277851,
+          73.30963759983618
+        ],
+        "strassen_h123_h4_pct": [
+          50.2311,
+          73.3096
+        ],
+        "delta_vs_honest_l1_exact_pp": 3.9135349931899768,
+        "delta_vs_honest_l1_pct_pp": 3.9135
+      },
+      "Sens_C3_full_c3cap_held_0.89": {
+        "c3_pct": 89.0,
+        "locked_exact": 60.484956756120646,
+        "modular_exact": 60.96979512004661,
+        "ceiling_exact": 66.4116540257437,
+        "locked_pct": 60.485,
+        "modular_pct": 60.9698,
+        "ceiling_pct": 66.4117,
+        "hurdle_caps_exact_pct": [
+          88.0,
+          94.37368421052629,
+          89.0,
+          89.85054347826087
+        ],
+        "hurdle_caps_pct": [
+          88.0,
+          94.3737,
+          89.0,
+          89.8505
+        ],
+        "hurdle_any_success_exact_pct": [
+          88.0,
+          94.26387235095338,
+          88.42036956410276,
+          88.54037911839927
+        ],
+        "hurdle_any_success_pct": [
+          88.0,
+          94.2639,
+          88.4204,
+          88.5404
+        ],
+        "strassen_h123_h4_exact": [
+          49.64151276481491,
+          70.47570391244021
+        ],
+        "strassen_h123_h4_pct": [
+          49.6415,
+          70.4757
+        ],
+        "delta_vs_honest_l1_exact_pp": 1.675415746897123,
+        "delta_vs_honest_l1_pct_pp": 1.6754
+      }
+    }
+  },
+  "part_e_gate34_adjudicator_synthetic_self_tests": {
+    "synthetic_fixture_self_test_only": true,
+    "certifies_wetlab_lot": false,
+    "synthetic_fixtures_never_authorize_promotion": true,
+    "all_passed": true,
+    "total_cases": 85,
+    "cases": {
+      "shield_synthetic_15uM_self_test_no_promo": {
+        "decision": "SYNTHETIC_SELF_TEST_PASS",
+        "promotion_authorized": false
+      },
+      "shield_missing_manifest_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "shield_l95_7p5uM_u95_15uM_review_probe_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "shield_1nM_peak_2000nM_trough_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "shield_plasma_trough_lt_dln_trough_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "shield_kd_on_1e_320_underflow_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "shield_5000x_selectivity_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "shield_q84d_relabeled_q28d_dataset_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "shield_q84d_2nM_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "shield_q84d_unmeasured_human_pk_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "shield_design_a_arm_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "ins_synthetic_self_test_no_promo": {
+        "decision": "SYNTHETIC_SELF_TEST_PASS",
+        "promotion_authorized": false
+      },
+      "ins_4_duplicated_donors_across_3_alleles_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "ins_hla_binding_false_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "ins_design_a_exposed_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "ins_pe4max_mlh1dn_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "cuff_synthetic_3protein_self_test_no_promo": {
+        "decision": "SYNTHETIC_SELF_TEST_PASS",
+        "promotion_authorized": false
+      },
+      "cuff_1protein_manifest_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "cuff_zero_efferocytosis_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "cuff_zero_pericyte_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "cuff_cd200r_accessibility_false_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "cuff_design_a_exposed_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "invvax_synthetic_self_test_no_promo": {
+        "decision": "SYNTHETIC_SELF_TEST_PASS",
+        "promotion_authorized": false
+      },
+      "invvax_single_dose_minus7_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "invvax_duplicate_matrix_assay_id_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "invvax_post_tx_day_plus1_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "invvax_llod_1e6_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "invvax_design_a_exposed_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "auth_without_store_holds_no_promo": {
+        "decision": "HOLD_UNRESOLVED_TRUSTED_EVIDENCE_STORE",
+        "promotion_authorized": false
+      },
+      "auth_with_upstream_only_store_holds_no_promo": {
+        "decision": "HOLD_UNRESOLVED_TRUSTED_EVIDENCE_STORE",
+        "promotion_authorized": false
+      },
+      "auth_store_promotion_false_tamper_fail": {
+        "decision": "FAIL_EVIDENCE_STORE_MISMATCH",
+        "promotion_authorized": false
+      },
+      "auth_with_verified_dual_store_authorizes": {
+        "decision": "PASS",
+        "promotion_authorized": true
+      },
+      "r5_shield_archive_apc_100pct_vs_parent_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r5_shield_archive_14p9999999995uM_zero_tol_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r5_ins_archive_bystander_100pct_vs_parent_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r5_ins_archive_gsis_1p0_vs_parent_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r5_ins_archive_4donors_vs_12_claimed_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r5_cuff_archive_serum_killing_100pct_vs_parent_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r5_cuff_archive_c4b2a_14pct_vs_parent_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r5_cuff_archive_eff_79p9999995_zero_tol_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r5_invvax_archive_ae_grade5_vs_parent_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r5_invvax_archive_conc_at_llod_zero_tol_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r5_store_conflicting_index_aliases_fail": {
+        "decision": "FAIL_EVIDENCE_STORE_MISMATCH",
+        "promotion_authorized": false
+      },
+      "r5_contradictory_physical_qual_false_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r8_ins_12_distinct_canonical_donors_pass": {
+        "decision": "PASS",
+        "promotion_authorized": true
+      },
+      "r8_ins_4donors_whitespace_padded_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r8_ins_4donors_case_variants_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r8_ins_4donors_unicode_nfkc_invisibles_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r8_ins_4donors_separator_variants_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r8_ins_reactive_noncanonical_donor_id_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r9_ins_4donors_digit_separator_0_1_both_rosters_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r9_ins_4donors_digit_separator_d101_both_rosters_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r9_ins_roster_issuer_identity_mismatch_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r9_ins_12_distinct_donors_both_rosters_same_issuer_pass": {
+        "decision": "PASS",
+        "promotion_authorized": true
+      },
+      "r10_ins_both_rosters_omitted_issuer_hold": {
+        "decision": "HOLD",
+        "promotion_authorized": false
+      },
+      "r10_ins_single_form_archived_omitted_issuer_hold": {
+        "decision": "HOLD",
+        "promotion_authorized": false
+      },
+      "r10_ins_archive_one_form_omitted_issuer_hold": {
+        "decision": "HOLD",
+        "promotion_authorized": false
+      },
+      "r10_ins_current_omitted_issuer_vs_archived_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r10_ins_both_rosters_positive_hla_registry_issuer_pass": {
+        "decision": "PASS",
+        "promotion_authorized": true
+      },
+      "r11_ins_caller_only_reactive_preserves_archive_u95_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r11_ins_missing_archive_null_verified_stats_hold": {
+        "decision": "HOLD",
+        "promotion_authorized": false
+      },
+      "r11_ins_missing_trusted_store_null_verified_stats_hold": {
+        "decision": "HOLD_UNRESOLVED_TRUSTED_EVIDENCE_STORE",
+        "promotion_authorized": false
+      },
+      "r11_ins_internal_archive_conflict_null_verified_stats_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r11_ins_archive_1of12_reactive_matched_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r11_shield_caller_only_adverse_preserves_archive_ro_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r11_shield_missing_store_null_verified_stats_hold": {
+        "decision": "HOLD_UNRESOLVED_TRUSTED_EVIDENCE_STORE",
+        "promotion_authorized": false
+      },
+      "r12_shield_omitted_archived_study_id_null_stats_hold": {
+        "decision": "HOLD",
+        "promotion_authorized": false
+      },
+      "r12_shield_omitted_archived_study_id_independent_fail_withheld": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r12_shield_archived_trough_gt_peak_null_stats_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r12_shield_archived_regimen_interval_conflict_null_stats_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r12_shield_archived_7p5uM_metric_conflict_null_stats_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r12_ins_omitted_archived_study_id_null_stats_hold": {
+        "decision": "HOLD",
+        "promotion_authorized": false
+      },
+      "r13_shield_omitted_archived_peak_null_stats_hold": {
+        "decision": "HOLD",
+        "promotion_authorized": false
+      },
+      "r13_ins_missing_archive_independent_fail_withheld": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r13_ins_missing_store_independent_fail_withheld": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r13_ins_tampered_store_fail_withheld": {
+        "decision": "FAIL_EVIDENCE_STORE_MISMATCH",
+        "promotion_authorized": false
+      },
+      "r13_ins_missing_archived_issuer_independent_fail_withheld": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r14_shield_live_gate32_debris_recall_full_credit_pass": {
+        "decision": "PASS",
+        "promotion_authorized": true
+      },
+      "r14_shield_missing_live_gate32_debris_recall_hold": {
+        "decision": "HOLD",
+        "promotion_authorized": false
+      },
+      "r14_shield_missing_live_gate32_plus_independent_fail_withheld": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r14_shield_live_gate32_partial_coverage_graded_cap_hold": {
+        "decision": "HOLD",
+        "promotion_authorized": false
+      },
+      "r14_shield_live_gate32_l95_below_0p70_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r14_shield_live_gate32_residual_gt_0p30_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r14_shield_live_gate32_unrelated_recall_false_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      },
+      "r14_upstream_live_gate32_role_collision_rejected_fail": {
+        "decision": "FAIL",
+        "promotion_authorized": false
+      }
+    }
+  },
+  "portable_payload_sha256": "0377994b52a954e2f7c39152b021a95fb57c4f90b59db648ea8a6af8b6e26bef"
+}

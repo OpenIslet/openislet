@@ -1,0 +1,350 @@
+{
+  "schema_version": "wave6_canonical_arm_manifest_v0.9.0_r5",
+  "governance_note": "Single authoritative product/locus/switch/route/exposure manifest shared by W6-C1..W6-C4. All product-level safety switches, locus counts, GY-030 5-lineage release requirements, and Design A zero-post-transplant-drug / zero-additional-biologic boundaries MUST match this file verbatim. Static manifest fields declare prospective design requirements only; wet-lab qualification flags remain False until authenticated archived lot receipts pass all gates.",
+  "design_a_strict_policy": {
+    "post_transplant_drugs": "ZERO",
+    "pre_transplant_drugs_or_vaccines": "ZERO (no InvVax, no ex-vivo diazoxide/TUDCA rest)",
+    "additional_systemic_or_cuff_biologics": "ZERO (no SHIELD, no Cuff v2.0)",
+    "zero_additional_biologics_beyond_v080_catalase_hydrogel": true,
+    "contains_preexisting_p04040_catalase_hydrogel": true,
+    "strictly_zero_protein_biologics": false,
+    "preexisting_hydrogel_enzyme_exception": "Governed v0.8.0 Design A retains its pre-existing passive CaO2-PDMS + >=20 um planar recombinant human P04040 catalase barrier hydrogel (GY-013 / live GATE-31). No additional immobilized cuff proteins or soluble biologics are permitted.",
+    "reference_vs_hygiene_candidate": "Governed reference ISLET1_DESIGN_A_V080_REF uses v0.8.0 ARM1B bystander cassette and chr19 AAVS1::iCasp9 safety switch (islet1_product_definitions_v0.8.0.json); optional v0.9.0 hygiene repair (ARM5_v0.9.0 bystander + chr6 TBP::iCasp9) is versioned separately as ISLET1_DESIGN_A_V090_TBP_CANDIDATE and requires independent Gate 34 + Gate 0V + Gate 5 (live OQ-012 k=0, n_eff>=299,573,228, U95<=1e-8) qualification before replacing reference A.",
+    "wave6_governed_probability_tuple": [
+      0.88,
+      0.78,
+      0.57,
+      0.69
+    ]
+  },
+  "arms": {
+    "A": {
+      "product_id": "ISLET1_DESIGN_A_V080_REF",
+      "v090_hygiene_candidate_id": "ISLET1_DESIGN_A_V090_TBP_CANDIDATE",
+      "cell_origin": "allogeneic_hiPSC",
+      "cell_class": "INC",
+      "loci": [
+        "chr15:B2M_KO_KI",
+        "chr16:CIITA_KO",
+        "chr4:CXCL10_KI(v0.8.0_ARM1B_ref)",
+        "chr19:AAVS1_iCasp9(v0.8.0_ref)"
+      ],
+      "v090_candidate_loci": [
+        "chr15:B2M_KO_KI",
+        "chr16:CIITA_KO",
+        "chr4:CXCL10_KI(ARM5_v0.9.0_repair)",
+        "chr6:TBP_iCasp9(v0.9.0_candidate)"
+      ],
+      "hla_state": "B2M-/- CIITA-/- + HLA-E + CD47",
+      "complement_module": "CD55 + CD59 (cell-intrinsic) + pre-existing P04040 catalase hydrogel (v0.8.0 ref)",
+      "bystander_module": "CXCL10::SERPINB9 + PD-L1 (governed v0.8.0 ARM1B reference; ARM5_v0.9.0 repair separately versioned under ISLET1_DESIGN_A_V090_TBP_CANDIDATE)",
+      "v090_candidate_bystander_module": "CXCL10::SERPINB9 + PD-L1[SYN6+] (ARM5_v0.9.0 hygiene repair)",
+      "safety_switch": "Single-layer AAVS1::iCasp9 (governed v0.8.0 ref; chr6 TBP::iCasp9 separately versioned under ISLET1_DESIGN_A_V090_TBP_CANDIDATE); GY-030 5-lineage whole-graft",
+      "dual_switch_required_for_release": false,
+      "dual_switch_wetlab_qualified": false,
+      "home_route": "R1",
+      "allowed_routes": [
+        "R1",
+        "R2"
+      ],
+      "r4_eligible": false,
+      "shield_eligible": false,
+      "invvax_eligible": false,
+      "cuff_v2_eligible": false,
+      "exvivo_rest_eligible": false,
+      "ins_l82i_eligible": false
+    },
+    "B": {
+      "product_id": "ISLET1_DESIGN_B_V090",
+      "cell_origin": "allogeneic_hiPSC",
+      "cell_class": "INC",
+      "loci": [
+        "chr15:B2M_KO_KI",
+        "chr16:CIITA_KO",
+        "chr13:CLYBL_ModeB",
+        "chr6:TBP_iCasp9"
+      ],
+      "hla_state": "B2M-/- CIITA-/- + CD47 + PD-L1",
+      "complement_module": "Encapsulation barrier (no CaO2) + optional Cuff v2.0 (sCR1_v2+THBD-M406L+CD200-ECD)",
+      "bystander_module": "Mode-B CD64t + IL1RN",
+      "safety_switch": "Single-layer TBP::iCasp9; GY-030 5-lineage whole-graft",
+      "dual_switch_required_for_release": false,
+      "dual_switch_wetlab_qualified": false,
+      "home_route": "R2",
+      "allowed_routes": [
+        "R1",
+        "R2"
+      ],
+      "r4_eligible": false,
+      "shield_eligible": true,
+      "invvax_eligible": true,
+      "cuff_v2_eligible": true,
+      "exvivo_rest_eligible": true,
+      "ins_l82i_eligible": true
+    },
+    "X": {
+      "product_id": "ISLET1_DESIGN_X_V090",
+      "cell_origin": "allogeneic_hiPSC",
+      "cell_class": "INC",
+      "loci": [
+        "chr15:B2M_partial_HLA-C_retained",
+        "chr16:CIITA_KO",
+        "chr13:CLYBL_ModeB",
+        "chr4:CXCL10_KI",
+        "chr6:TBP_iCasp9"
+      ],
+      "hla_state": "HLA-C-retained B2M-edited + CIITA-/-",
+      "complement_module": "CD55 + CD59 (cell-intrinsic) + optional Cuff v2.0",
+      "bystander_module": "CD64t + IL1RN + CXCL10::SERPINB9 + PD-L1[SYN6+] (ARM5_v0.9.0)",
+      "safety_switch": "Single-layer TBP::iCasp9; GY-030 5-lineage whole-graft",
+      "dual_switch_required_for_release": false,
+      "dual_switch_wetlab_qualified": false,
+      "home_route": "R1",
+      "allowed_routes": [
+        "R1",
+        "R2"
+      ],
+      "r4_eligible": false,
+      "shield_eligible": true,
+      "invvax_eligible": true,
+      "cuff_v2_eligible": true,
+      "exvivo_rest_eligible": true,
+      "ins_l82i_eligible": true
+    },
+    "Y": {
+      "product_id": "ISLET1_DESIGN_Y_V3",
+      "cell_origin": "allogeneic_hiPSC",
+      "cell_class": "STAGED_HARDENED",
+      "loci": [
+        "chr15:B2M_KO_KI(HLA-E+CD47)",
+        "chr16:CIITA_RNP_KO",
+        "chr13:CLYBL_KI(TM-mini-FH-mono-v2+CD59+CXCL10::SERPINB9+PD-L1)",
+        "chr6:TBP_iCasp9",
+        "chr10:CDK1_HSV-TK"
+      ],
+      "knockin_locus_count": 4,
+      "total_edited_locus_count": 5,
+      "hla_state": "B2M-/- CIITA-/- + HLA-E + CD47",
+      "complement_module": "Prospective viral-entry-sparing TM-mini-FH-mono-v2 + CD59 hypothesis (zero CD46_WT/CD55 overexpression; unqualified pending Gate 0V viral & functional assays)",
+      "bystander_module": "CXCL10::SERPINB9 + PD-L1[SYN6+]",
+      "safety_switch": "Dual-FailSafe (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) required; GY-030 5-lineage whole-graft",
+      "dual_switch_required_for_release": true,
+      "dual_switch_wetlab_qualified": false,
+      "home_route": "R3P",
+      "allowed_routes": [
+        "R3P",
+        "R4"
+      ],
+      "r4_eligible": true,
+      "r4_sars_backup_eligible": true,
+      "r4_prerequisite": "W6-C1_HARDENING_AND_DUAL_FAILSAFE_PASS",
+      "shield_eligible": true,
+      "invvax_eligible": true,
+      "cuff_v2_eligible": true,
+      "exvivo_rest_eligible": true,
+      "ins_l82i_eligible": true
+    },
+    "D": {
+      "product_id": "ISLET1_DESIGN_D1B_LEAN_K2",
+      "cell_origin": "autologous_hiPSC",
+      "cell_class": "STAGED_HARDENED",
+      "loci": [
+        "chr7:ACTB_iCasp8",
+        "chr4:CXCL10_KI(SERPINB9+PD-L1[SYN6+])"
+      ],
+      "knockin_locus_count": 2,
+      "total_edited_locus_count": 2,
+      "hla_state": "Native autologous self-HLA preserved (K=2, B=0)",
+      "complement_module": "Native self-HLA / autologous complement homeostasis",
+      "bystander_module": "CXCL10::SERPINB9 + PD-L1[SYN6+]",
+      "safety_switch": "Single-layer ACTB::iCasp8 (NOT dual-switch); GY-030 5-lineage whole-graft",
+      "dual_switch_required_for_release": false,
+      "dual_switch_wetlab_qualified": false,
+      "home_route": "R4",
+      "allowed_routes": [
+        "R3P",
+        "R4"
+      ],
+      "r4_eligible": true,
+      "r4_sars_backup_eligible": false,
+      "r4_prerequisite": "W6-C1_HARDENING_AND_GY030_5LINEAGE_PASS",
+      "shield_eligible": true,
+      "invvax_eligible": true,
+      "cuff_v2_eligible": true,
+      "exvivo_rest_eligible": true,
+      "ins_l82i_eligible": true
+    },
+    "Z": {
+      "product_id": "ISLET1_ARM_Z_ENSC_V090",
+      "cell_origin": "allogeneic_EnSC",
+      "passage_ceiling_policy": "single_pass_le_P20_and_le_55_PD",
+      "cell_class": "Z_HARDENED",
+      "loci": [
+        "chr15:B2M_KO_KI(HLA-E+CD47)",
+        "chr16:CIITA_RNP_KO",
+        "chr13:CLYBL_KI(TM-mini-FH-mono-v2+CD59+CXCL10::SERPINB9+PD-L1)",
+        "chr6:TBP_iCasp9",
+        "chr10:CDK1_HSV-TK"
+      ],
+      "knockin_locus_count": 4,
+      "total_edited_locus_count": 5,
+      "hla_state": "B2M-/- CIITA-/- + HLA-E + CD47",
+      "complement_module": "Prospective viral-entry-sparing TM-mini-FH-mono-v2 + CD59 hypothesis (zero CD46_WT/CD55 overexpression; unqualified pending Gate 0V viral & functional assays)",
+      "bystander_module": "CXCL10::SERPINB9 + PD-L1[SYN6+]",
+      "safety_switch": "Dual-FailSafe (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) required; GY-030 5-lineage whole-graft",
+      "dual_switch_required_for_release": true,
+      "dual_switch_wetlab_qualified": false,
+      "home_route": "R4",
+      "allowed_routes": [
+        "R3P",
+        "R4"
+      ],
+      "r4_eligible": true,
+      "r4_sars_backup_eligible": true,
+      "r4_prerequisite": "W6-C1_HARDENING_AND_DUAL_FAILSAFE_PASS",
+      "shield_eligible": true,
+      "invvax_eligible": true,
+      "cuff_v2_eligible": true,
+      "exvivo_rest_eligible": true,
+      "ins_l82i_eligible": true
+    }
+  },
+  "cuff_v2_canonical_inventory": {
+    "core_immobilized_proteins_count": 3,
+    "core_immobilized_proteins": [
+      "sCR1_v2 (3.4 kDa PEG)",
+      "THBD-M406L (CS-null/CS+)",
+      "CD200-ECD (20 kDa PEG)"
+    ],
+    "noncore_optional_comparators": [
+      "CCL22 (chemokine comparator; NOT counted in two additive H3 channels)",
+      "IL1RN",
+      "IL18BP"
+    ],
+    "permanently_retired": [
+      "ADIPOQ-Hexa-FasL (GY-013 / R4O-02)",
+      "CFH[19-445]"
+    ]
+  },
+  "upstream_lot_evidence_record_schema_v1": {
+    "schema_revision": "v2_round5_unified",
+    "description": "Unified producer-owned interoperable evidence record schema shared across collision-free Wave-6 Gates 34, 35, 36, and 37 (preserving live GATE-32 for DEC-130 Islet-SHIELD debris recall and live GATE-33 for DEC-131 hTMPK/AZT PK). Separates canonical_arm_manifest_sha256 (manifest file digest) from construct_manifest_sha256 (lot-specific construct FASTA/manifest digest), separates bank_qualified vs component sort vs clinical promotion_authorized via authority_scope (per live GY-024, both GP2 and ITGA1 sorting return promotion_authorized=False), binds prerequisite_archive_sha256s inside Gate 34 receipts, enforces live Blueprint Section 7 OQ-012 Gate 5 rare-escape qualification (k=0, n_eff>=299,573,228, eta>=0.30, exact 75-digit Decimal Clopper-Pearson U95<=1e-8), requires live GATE-32 whole-islet-debris recall (PASS_DEBRIS_RECALL_FULL_CREDIT) as a SHIELD co-prerequisite, enforces alias-consistency when trusted_evidence_store indexes both record_id and archive_sha256, requires current-assay archived records whose verified body governs every decision threshold, and rejects contradictory physical_qualification_complete=False / release_authorizing=False / modeled_qualification_only=True flags.",
+    "required_fields": [
+      "record_id",
+      "gate_source",
+      "product_id",
+      "lot_id",
+      "bank_id",
+      "bank_origin",
+      "canonical_arm_manifest_sha256",
+      "construct_manifest_sha256",
+      "evidence_tier",
+      "decision",
+      "authority_scope",
+      "bank_qualified",
+      "promotion_authorized",
+      "archive_sha256"
+    ],
+    "allowed_bank_origins": [
+      "allogeneic_hiPSC",
+      "autologous_hiPSC",
+      "allogeneic_EnSC"
+    ],
+    "allowed_evidence_tiers": [
+      "AUTHENTICATED_ARCHIVED_WETLAB",
+      "SYNTHETIC_FIXTURE"
+    ],
+    "allowed_authority_scopes": [
+      "CLINICAL_LOT_RELEASE",
+      "BANK_QUALIFICATION_ONLY",
+      "STAGE_LIMITED_SORT_ONLY",
+      "COMPONENT_SORT_QUALIFICATION_ONLY",
+      "WAVE7_RESERVE_ONLY",
+      "SYNTHETIC_SELF_TEST",
+      "REJECTED_OR_HELD"
+    ],
+    "canonical_gate_sources": {
+      "live_gate32_shield_debris_recall": "GATE-32",
+      "live_gate33_htmpk_azt_pk": "GATE-33",
+      "gate0v": "GATE-0V",
+      "gate5": "GATE-5",
+      "genomic_qc": "GENOMIC-QC-GY006",
+      "gate34": "GATE-34",
+      "gate35": "GATE-35",
+      "gate36_shield": "GATE-36-SHIELD",
+      "gate36_ins": "GATE-36-INS",
+      "gate36_cuff": "GATE-36-CUFF",
+      "gate36_invvax": "GATE-36-INVVAX",
+      "gate37_gp2": "GATE-37-GP2",
+      "gate37_itga1": "GATE-37-ITGA1",
+      "gate37_ensc": "GATE-37-ENSC",
+      "gate37_gins": "GATE-37-GINS"
+    },
+    "canonical_gate_roles": {
+      "GATE-32": "LIVE_GATE32_SHIELD_DEBRIS_RECALL",
+      "GATE-33": "LIVE_GATE33_HTMPK_AZT_PK",
+      "GATE-0V": "LIVE_GATE0V_5LINEAGE",
+      "GATE-5": "LIVE_BLUEPRINT_GATE5_OQ012",
+      "GENOMIC-QC-GY006": "LIVE_GENOMIC_QC_GY006",
+      "GATE-34": "W6_HYGIENE_DUAL_FAILSAFE",
+      "GATE-35": "W6_ROUTE4_OMENTUM_EXVIVO",
+      "GATE-36-SHIELD": "W6_FOUNDRY_V2_SHIELD",
+      "GATE-36-INS": "W6_FOUNDRY_V2_INS_L82I",
+      "GATE-36-CUFF": "W6_FOUNDRY_V2_CUFF_V2",
+      "GATE-36-INVVAX": "W6_FOUNDRY_V2_INVVAX",
+      "GATE-37-GP2": "W6_ISLETSORT_V2_GP2",
+      "GATE-37-ITGA1": "W6_ISLETSORT_V2_ITGA1",
+      "GATE-37-ENSC": "W6_ARMZ_ENSC",
+      "GATE-37-GINS": "W6_WAVE7_GINS_RESERVE"
+    },
+    "gate0v_decision_scopes": {
+      "bank_qualification_only": [
+        "PASS_WHOLEGRAFT_BANK_QUALIFICATION",
+        "PASS_COMPOSITE_BANK_QUALIFICATION"
+      ],
+      "allogeneic_clinical_lot_release": [
+        "PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE",
+        "PASS_COMPOSITE_CLINICAL_RELEASE"
+      ],
+      "autologous_clinical_lot_release": [
+        "PASS_WHOLEGRAFT_AUTOLOGOUS_PROCESS_QUAL",
+        "PASS_COMPOSITE_AUTOLOGOUS_CLINICAL_RELEASE"
+      ]
+    },
+    "gate5_required_fields": [
+      "oq012_clonogenic_regrowth_pass",
+      "survivor_count_k",
+      "tested_cells_n",
+      "clonogenic_fraction_f",
+      "spike_in_detection_efficiency_eta",
+      "effective_clonogenic_trials_n_eff",
+      "u95_exact"
+    ],
+    "gate5_oq012_live_blueprint_policy": {
+      "required_observed_survivors_k": 0,
+      "min_effective_clonogenic_trials_n_eff": 299573228,
+      "min_spike_in_detection_efficiency_eta": 0.3,
+      "max_u95_exact": "1e-8",
+      "effective_trials_formula": "effective_clonogenic_trials_n_eff <= floor(tested_cells_n * clonogenic_fraction_f * spike_in_detection_efficiency_eta)",
+      "underpowered_acute_screen_disposition": "HOLD_GATE5_OQ012_UNDERPOWERED_BELOW_299573228_EFFECTIVE_TRIALS",
+      "nonzero_survivor_disposition": "FAIL_GATE5_OQ012_NONZERO_SURVIVOR_OR_U95_GT_1E8"
+    },
+    "live_gate32_debris_recall_policy": {
+      "gate_source": "GATE-32",
+      "decision_id": "DEC-130",
+      "graveyard_card": "GY-010",
+      "required_verdict": "PASS_DEBRIS_RECALL_FULL_CREDIT",
+      "min_l95_suppressed_frac": 0.7,
+      "max_residual_class2_u95_frac": 0.3,
+      "unrelated_recall_preserved_required": true
+    },
+    "gate0v_required_fields": [
+      "lineages_verified",
+      "whole_graft_stressed_tested"
+    ],
+    "clinical_promotion_rule": "Clinical promotion_authorized=True requires evidence_tier == 'AUTHENTICATED_ARCHIVED_WETLAB', authority_scope == 'CLINICAL_LOT_RELEASE', live Blueprint Section 7 Gate 5 OQ-012 (k=0, n_eff>=299,573,228, eta>=0.30, exact 75-digit Decimal Clopper-Pearson U95<=1e-8), and full canonical-body SHA-256 verification in trusted_evidence_store across ALL required upstream records (including live GATE-32 PASS_DEBRIS_RECALL_FULL_CREDIT for SHIELD) AND current-assay evidence matching exact product_id, lot_id, bank_id, bank_origin, canonical_arm_manifest_sha256, and construct_manifest_sha256. Bank-qualification-only records (e.g. PASS_COMPOSITE_BANK_QUALIFICATION or GP2 sorting) AND standalone component-sort records (ITGA1 per live GY-024) MUST set promotion_authorized=False. SYNTHETIC_FIXTURE records MUST always return promotion_authorized=False (decision='SYNTHETIC_SELF_TEST_PASS')."
+  },
+  "manifest_installation_schema_version": "wave6_terminal_installed_v2",
+  "installation_state": "TERMINAL_INSTALLED_FLATTENED_REPO",
+  "staged_source_manifest_sha256": "2ba6c14b0a0c2a6e3647c99ece522275dad6ef40761b7f01ca8807c29eb33bbe"
+}

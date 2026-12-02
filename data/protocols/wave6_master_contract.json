@@ -1,0 +1,1628 @@
+{
+  "schema_version": "wave6_master_contract_v0.9.0_r5",
+  "wave": "Wave-6",
+  "target_version": "v0.9.0",
+  "source_baseline_release": "v0.8.0 (OpenIslet commit 239f346bf09ccb30ce1988410a062c9494be3b9a, Website commit 4e2a6c3138d8d361ee525ebb08b094d513871ef3)",
+  "canonical_arm_manifest_relpath": "wave6_canonical_arm_manifest.json",
+  "canonical_arm_manifest_sha256": "0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235",
+  "rounding_policy": "All contract fields store BOTH full IEEE-754 float64 unrounded values (*_exact) for <1e-12 parity checks AND 4-decimal display values (*_pct). Deltas and 24-state scenario averages are accumulated on unrounded float64.",
+  "public_odds_scope_note": "All Wave-6 figures are staged computational scenario outputs; none reflect completed wet-lab lot qualification. Fixed all-pass payoffs (e.g. 71.7864% 6-Arm Central) assume all stated prospective Stage-0/1 gates pass, whereas the 24-state factorized scenario average (63.4731% Central) integrates over all 24 qualification states including the 59.2944% all-fail Honest L1 fallback (the all-pass state carries 1.35% factorized weight, an 8.3134 pp gap from 71.7864%). Sharp H2/H3 LP bounds hold H2/H3 marginals fixed with H1/H4 independent; 24-state weight LP bounds hold the four package qualification marginals fixed over arbitrary joint dependence. 'ceiling_pct' (74.9586% in 6-Arm Central) denotes the independent-block product of hurdle caps, distinct from the feasible 77.4094% H2/H3 transport LP maximum. Both FORWARD H1=90% sensitivities (72.7709% 1-param, 73.1296% 2-param) move reference Arm A's H1 from 88% to 90% via its allogeneic class while leaving A's H2-H4 unchanged. Governed v0.8.0 live baselines (54.12% Core 3-Arm modular / 61.59% Shipped L1 / 59.29% Honest Monoculture) remain explicitly reported alongside.",
+  "ceiling_definition": "independent_block_product_of_hurdle_caps",
+  "forward_h1_90_scope_note": "Both Sens_6Arm_TrueSingleParam_c1_allo_90_c1univ_925_incl_A_H1 (72.7709%) and Sens_6Arm_TwoParam_c1_allo_90_and_c1univ_940_incl_A_H1 (73.1296%) update c1_allo from 0.88 to 0.90 across all allogeneic hiPSC arms INCLUDING reference Arm A (A H1: 88%->90%; A H2=78%, H3=57%, H4=69% unchanged).",
+  "strict_invariants": {
+    "h1_allo_locked_pct": 88.0,
+    "design_a_zero_post_transplant_drugs_and_exvivo_rest": true,
+    "design_a_zero_additional_biologics_beyond_v080_catalase_hydrogel": true,
+    "design_a_contains_preexisting_p04040_catalase_hydrogel": true,
+    "design_a_strictly_zero_protein_biologics": false,
+    "design_a_preexisting_catalase_hydrogel_exception_disclosed": true,
+    "design_a_invariant_tuple": [
+      0.88,
+      0.78,
+      0.57,
+      0.69
+    ],
+    "zero_chronic_systemic_immunosuppression": true,
+    "zero_fabricated_or_rng_dna": true,
+    "zero_live_repo_edits_during_draft_build": true,
+    "gy_027_1_enforced_unhardened_abx_not_on_r4": true,
+    "gy_027_1_home_route_locked_and_modular_enforced": true,
+    "gy_014_enforced_no_invivo_72h_diazoxide_credit": true,
+    "exvivo_rest_primary_h4_credit_pp": 0.0,
+    "gy_021_enforced_pe2max_only_no_pe4max_mlh1dn": true,
+    "gy_024_enforced_ensc_terminal_pan_alk5i_free": true,
+    "gy_026_txnip_ko_removal_status": "PENDING_ATOMIC_FOLDIN_MIGRATION",
+    "gy_030_5_lineage_whole_graft_required_all_arms": true,
+    "c1_prerequisite_enforced_for_r4_and_z_in_24state_ev": true,
+    "invvax_stage0_prior_bounded_10_to_17_pct": true,
+    "synthetic_fixtures_cannot_authorize_clinical_promotion": true
+  },
+  "reachable_scenarios": {
+    "L0_core_3arm": {
+      "locked_exact": 50.778198035232116,
+      "modular_exact": 54.116275172928866,
+      "ceiling_exact": 57.91763999999999,
+      "locked_pct": 50.7782,
+      "modular_pct": 54.1163,
+      "ceiling_pct": 57.9176,
+      "hurdle_caps_exact_pct": [
+        88.0,
+        87.0,
+        89.0,
+        85.0
+      ],
+      "hurdle_caps_pct": [
+        88.0,
+        87.0,
+        89.0,
+        85.0
+      ],
+      "hurdle_any_success_exact_pct": [
+        88.0,
+        86.95243757431629,
+        87.38404241888651,
+        82.17647058823529
+      ],
+      "hurdle_any_success_pct": [
+        88.0,
+        86.9524,
+        87.384,
+        82.1765
+      ]
+    },
+    "L1_shipped_IIP0035_phi0": {
+      "locked_exact": 60.64389039505886,
+      "modular_exact": 61.592086541953336,
+      "ceiling_exact": 66.4116540257437,
+      "locked_pct": 60.6439,
+      "modular_pct": 61.5921,
+      "ceiling_pct": 66.4117,
+      "hurdle_caps_exact_pct": [
+        88.0,
+        94.37368421052629,
+        89.0,
+        89.85054347826087
+      ],
+      "hurdle_caps_pct": [
+        88.0,
+        94.3737,
+        89.0,
+        89.8505
+      ],
+      "hurdle_any_success_exact_pct": [
+        88.0,
+        94.29382201978434,
+        88.70365897513925,
+        88.54037911839927
+      ],
+      "hurdle_any_success_pct": [
+        88.0,
+        94.2938,
+        88.7037,
+        88.5404
+      ],
+      "strassen_h123_h4_exact": [
+        50.74928564908944,
+        70.73830924898611
+      ],
+      "strassen_h123_h4_pct": [
+        50.7493,
+        70.7383
+      ]
+    },
+    "Wave5_L3B_audited_caveated": {
+      "locked_exact": 66.00787450699171,
+      "modular_exact": 66.57313735189612,
+      "ceiling_exact": 70.59206074620995,
+      "locked_pct": 66.0079,
+      "modular_pct": 66.5731,
+      "ceiling_pct": 70.5921,
+      "hurdle_caps_exact_pct": [
+        90.0,
+        94.37368421052629,
+        92.5,
+        89.85054347826087
+      ],
+      "hurdle_caps_pct": [
+        90.0,
+        94.3737,
+        92.5,
+        89.8505
+      ],
+      "hurdle_any_success_exact_pct": [
+        90.0,
+        94.29382201978434,
+        92.35722028667762,
+        89.0232311098992
+      ],
+      "hurdle_any_success_pct": [
+        90.0,
+        94.2938,
+        92.3572,
+        89.0232
+      ],
+      "strassen_h123_h4_exact": [
+        56.93512703269299,
+        75.73835914973823
+      ],
+      "strassen_h123_h4_pct": [
+        56.9351,
+        75.7384
+      ]
+    },
+    "L1_honest_monoculture_phi_inc_0.50": {
+      "locked_exact": 58.65924512465153,
+      "modular_exact": 59.29437937314949,
+      "ceiling_exact": 66.4116540257437,
+      "locked_pct": 58.6592,
+      "modular_pct": 59.2944,
+      "ceiling_pct": 66.4117,
+      "hurdle_caps_exact_pct": [
+        88.0,
+        94.37368421052629,
+        89.0,
+        89.85054347826087
+      ],
+      "hurdle_caps_pct": [
+        88.0,
+        94.3737,
+        89.0,
+        89.8505
+      ],
+      "hurdle_any_success_exact_pct": [
+        88.0,
+        94.26387235095338,
+        87.38475620136839,
+        88.54037911839927
+      ],
+      "hurdle_any_success_pct": [
+        88.0,
+        94.2639,
+        87.3848,
+        88.5404
+      ],
+      "strassen_h123_h4_exact": [
+        45.53038198298478,
+        68.95504885954242
+      ],
+      "strassen_h123_h4_pct": [
+        45.5304,
+        68.955
+      ]
+    },
+    "W6_C1_standalone_over_honest_L1": {
+      "locked_exact": 60.54182952632944,
+      "modular_exact": 61.29338703649355,
+      "ceiling_exact": 66.4116540257437,
+      "locked_pct": 60.5418,
+      "modular_pct": 61.2934,
+      "ceiling_pct": 66.4117,
+      "hurdle_caps_exact_pct": [
+        88.0,
+        94.37368421052629,
+        89.0,
+        89.85054347826087
+      ],
+      "hurdle_caps_pct": [
+        88.0,
+        94.3737,
+        89.0,
+        89.8505
+      ],
+      "hurdle_any_success_exact_pct": [
+        88.0,
+        94.28410534291898,
+        88.00492844804508,
+        88.54037911839927
+      ],
+      "hurdle_any_success_pct": [
+        88.0,
+        94.2841,
+        88.0049,
+        88.5404
+      ],
+      "delta_vs_honest_l1_exact_pp": 1.9990076633440594,
+      "delta_vs_honest_l1_pct_pp": 1.999,
+      "strassen_h123_h4_exact": [
+        49.32620918458698,
+        70.88687318127793
+      ],
+      "strassen_h123_h4_pct": [
+        49.3262,
+        70.8869
+      ]
+    },
+    "W6_C2_plus_C1_R4Omentum_zeroRest": {
+      "locked_exact": 63.97055489305322,
+      "modular_exact": 65.77158023270616,
+      "ceiling_exact": 69.34506424478786,
+      "locked_pct": 63.9706,
+      "modular_pct": 65.7716,
+      "ceiling_pct": 69.3451,
+      "hurdle_caps_exact_pct": [
+        88.0,
+        94.37368421052629,
+        89.0,
+        93.81925207756233
+      ],
+      "hurdle_caps_pct": [
+        88.0,
+        94.3737,
+        89.0,
+        93.8193
+      ],
+      "hurdle_any_success_exact_pct": [
+        88.0,
+        94.28410534291898,
+        88.00492844804508,
+        93.40446076438495
+      ],
+      "hurdle_any_success_pct": [
+        88.0,
+        94.2841,
+        88.0049,
+        93.4045
+      ],
+      "delta_vs_honest_l1_exact_pp": 6.4772008595566675,
+      "delta_vs_honest_l1_pct_pp": 6.4772,
+      "strassen_h123_h4_exact": [
+        59.63134966723133,
+        70.88687318127793
+      ],
+      "strassen_h123_h4_pct": [
+        59.6313,
+        70.8869
+      ]
+    },
+    "W6_C3_noinv_standalone_A_frozen": {
+      "locked_exact": 61.482145941905806,
+      "modular_exact": 62.11596524957535,
+      "ceiling_exact": 69.39644746510297,
+      "locked_pct": 61.4821,
+      "modular_pct": 62.116,
+      "ceiling_pct": 69.3964,
+      "hurdle_caps_exact_pct": [
+        88.0,
+        94.37368421052629,
+        93.0,
+        89.85054347826087
+      ],
+      "hurdle_caps_pct": [
+        88.0,
+        94.3737,
+        93.0,
+        89.8505
+      ],
+      "hurdle_any_success_exact_pct": [
+        88.0,
+        94.26387235095338,
+        91.28898517196686,
+        88.54037911839927
+      ],
+      "hurdle_any_success_pct": [
+        88.0,
+        94.2639,
+        91.289,
+        88.5404
+      ],
+      "delta_vs_honest_l1_exact_pp": 2.821585876425864,
+      "delta_vs_honest_l1_pct_pp": 2.8216,
+      "strassen_h123_h4_exact": [
+        48.80459131003665,
+        72.09975548921803
+      ],
+      "strassen_h123_h4_pct": [
+        48.8046,
+        72.0998
+      ]
+    },
+    "W6_C3_full_standalone_A_frozen": {
+      "locked_exact": 62.603361329334795,
+      "modular_exact": 63.207914366339466,
+      "ceiling_exact": 70.29188549691074,
+      "locked_pct": 62.6034,
+      "modular_pct": 63.2079,
+      "ceiling_pct": 70.2919,
+      "hurdle_caps_exact_pct": [
+        88.0,
+        94.37368421052629,
+        94.19999999999999,
+        89.85054347826087
+      ],
+      "hurdle_caps_pct": [
+        88.0,
+        94.3737,
+        94.2,
+        89.8505
+      ],
+      "hurdle_any_success_exact_pct": [
+        88.0,
+        94.26387235095338,
+        92.67336478152201,
+        88.54037911839927
+      ],
+      "hurdle_any_success_pct": [
+        88.0,
+        94.2639,
+        92.6734,
+        88.5404
+      ],
+      "delta_vs_honest_l1_exact_pp": 3.9135349931899768,
+      "delta_vs_honest_l1_pct_pp": 3.9135,
+      "strassen_h123_h4_exact": [
+        50.23107340277853,
+        73.30963759983618
+      ],
+      "strassen_h123_h4_pct": [
+        50.2311,
+        73.3096
+      ]
+    },
+    "W6_C4_plus_C1_ArmZ_EnSC_R3P": {
+      "locked_exact": 61.83402031259102,
+      "modular_exact": 62.54279332364858,
+      "ceiling_exact": 67.82495946859025,
+      "locked_pct": 61.834,
+      "modular_pct": 62.5428,
+      "ceiling_pct": 67.825,
+      "hurdle_caps_exact_pct": [
+        89.83891891891892,
+        94.40919851457734,
+        89.0,
+        89.85054347826087
+      ],
+      "hurdle_caps_pct": [
+        89.8389,
+        94.4092,
+        89.0,
+        89.8505
+      ],
+      "hurdle_any_success_exact_pct": [
+        89.83891891891892,
+        94.40919851457734,
+        88.1748732524239,
+        88.54037911839927
+      ],
+      "hurdle_any_success_pct": [
+        89.8389,
+        94.4092,
+        88.1749,
+        88.5404
+      ],
+      "delta_vs_honest_l1_exact_pp": 3.248413950499092,
+      "delta_vs_honest_l1_pct_pp": 3.2484,
+      "strassen_h123_h4_exact": [
+        49.84513866146463,
+        72.57629275059809
+      ],
+      "strassen_h123_h4_pct": [
+        49.8451,
+        72.5763
+      ]
+    },
+    "Wave6_5Arm_Conservative_NoInvVax": {
+      "locked_exact": 66.77080703973749,
+      "modular_exact": 68.50614659835036,
+      "ceiling_exact": 72.01224063834505,
+      "locked_pct": 66.7708,
+      "modular_pct": 68.5061,
+      "ceiling_pct": 72.0122,
+      "hurdle_caps_exact_pct": [
+        88.0,
+        94.37368421052629,
+        93.0,
+        93.23732258335433
+      ],
+      "hurdle_caps_pct": [
+        88.0,
+        94.3737,
+        93.0,
+        93.2373
+      ],
+      "hurdle_any_success_exact_pct": [
+        88.0,
+        94.28410534291898,
+        91.97449205269832,
+        92.84306554571845
+      ],
+      "hurdle_any_success_pct": [
+        88.0,
+        94.2841,
+        91.9745,
+        92.8431
+      ],
+      "delta_vs_honest_l1_exact_pp": 9.211767225200866,
+      "delta_vs_honest_l1_pct_pp": 9.2118,
+      "strassen_h123_h4_exact": [
+        62.35207167590946,
+        74.25851682774133
+      ],
+      "strassen_h123_h4_pct": [
+        62.3521,
+        74.2585
+      ],
+      "sharp_h23_transport_lp_exact": [
+        59.57560044733074,
+        74.33721170701659
+      ],
+      "sharp_h23_transport_lp_pct": [
+        59.5756,
+        74.3372
+      ],
+      "any_arm_per_hurdle_frechet_diagnostic_exact": [
+        67.10166294133577,
+        88.0
+      ],
+      "any_arm_per_hurdle_frechet_diagnostic_pct": [
+        67.1017,
+        88.0
+      ]
+    },
+    "Wave6_5Arm_Central_H1_88_LOCKED": {
+      "locked_exact": 68.461471997588,
+      "modular_exact": 70.1592137514282,
+      "ceiling_exact": 73.39668597594398,
+      "locked_pct": 68.4615,
+      "modular_pct": 70.1592,
+      "ceiling_pct": 73.3967,
+      "hurdle_caps_exact_pct": [
+        88.0,
+        94.37368421052629,
+        94.19999999999999,
+        93.81925207756233
+      ],
+      "hurdle_caps_pct": [
+        88.0,
+        94.3737,
+        94.2,
+        93.8193
+      ],
+      "hurdle_any_success_exact_pct": [
+        88.0,
+        94.28410534291898,
+        93.33034768719169,
+        93.40446076438495
+      ],
+      "hurdle_any_success_pct": [
+        88.0,
+        94.2841,
+        93.3303,
+        93.4045
+      ],
+      "delta_vs_honest_l1_exact_pp": 10.864834378278708,
+      "delta_vs_honest_l1_pct_pp": 10.8648,
+      "strassen_h123_h4_exact": [
+        64.55245560287547,
+        75.55829593208844
+      ],
+      "strassen_h123_h4_pct": [
+        64.5525,
+        75.5583
+      ],
+      "sharp_h23_transport_lp_exact": [
+        61.40971793235855,
+        75.79351559105146
+      ],
+      "sharp_h23_transport_lp_pct": [
+        61.4097,
+        75.7935
+      ],
+      "any_arm_per_hurdle_frechet_diagnostic_exact": [
+        69.01891379449565,
+        88.0
+      ],
+      "any_arm_per_hurdle_frechet_diagnostic_pct": [
+        69.0189,
+        88.0
+      ]
+    },
+    "Wave6_6Arm_Conservative_NoInvVax": {
+      "locked_exact": 68.87860956028517,
+      "modular_exact": 70.1146543703729,
+      "ceiling_exact": 73.54473208339019,
+      "locked_pct": 68.8786,
+      "modular_pct": 70.1147,
+      "ceiling_pct": 73.5447,
+      "hurdle_caps_exact_pct": [
+        89.83891891891892,
+        94.40919851457734,
+        93.0,
+        93.23732258335433
+      ],
+      "hurdle_caps_pct": [
+        89.8389,
+        94.4092,
+        93.0,
+        93.2373
+      ],
+      "hurdle_any_success_exact_pct": [
+        89.83891891891892,
+        94.40919851457734,
+        92.14871813406785,
+        92.84306554571845
+      ],
+      "hurdle_any_success_pct": [
+        89.8389,
+        94.4092,
+        92.1487,
+        92.8431
+      ],
+      "delta_vs_honest_l1_exact_pp": 10.820274997223414,
+      "delta_vs_honest_l1_pct_pp": 10.8203,
+      "strassen_h123_h4_exact": [
+        64.5912143935431,
+        75.98287659970111
+      ],
+      "strassen_h123_h4_pct": [
+        64.5912,
+        75.9829
+      ],
+      "sharp_h23_transport_lp_exact": [
+        61.923998669643744,
+        75.90921750663885
+      ],
+      "sharp_h23_transport_lp_pct": [
+        61.924,
+        75.9092
+      ],
+      "any_arm_per_hurdle_frechet_diagnostic_exact": [
+        69.23990111328257,
+        89.83891891891892
+      ],
+      "any_arm_per_hurdle_frechet_diagnostic_pct": [
+        69.2399,
+        89.8389
+      ]
+    },
+    "Wave6_6Arm_Central_EnSC_H1_88_LOCKED": {
+      "locked_exact": 70.59588306296519,
+      "modular_exact": 71.78644962735174,
+      "ceiling_exact": 74.95863978207102,
+      "locked_pct": 70.5959,
+      "modular_pct": 71.7864,
+      "ceiling_pct": 74.9586,
+      "hurdle_caps_exact_pct": [
+        89.83891891891892,
+        94.40919851457734,
+        94.19999999999999,
+        93.81925207756233
+      ],
+      "hurdle_caps_pct": [
+        89.8389,
+        94.4092,
+        94.2,
+        93.8193
+      ],
+      "hurdle_any_success_exact_pct": [
+        89.83891891891892,
+        94.40919851457734,
+        93.48175212381649,
+        93.40446076438495
+      ],
+      "hurdle_any_success_pct": [
+        89.8389,
+        94.4092,
+        93.4818,
+        93.4045
+      ],
+      "delta_vs_honest_l1_exact_pp": 12.492070254202254,
+      "delta_vs_honest_l1_pct_pp": 12.4921,
+      "strassen_h123_h4_exact": [
+        66.75708763672297,
+        77.29402940317706
+      ],
+      "strassen_h123_h4_pct": [
+        66.7571,
+        77.294
+      ],
+      "sharp_h23_transport_lp_exact": [
+        64.04418396593314,
+        77.40942806416903
+      ],
+      "sharp_h23_transport_lp_pct": [
+        64.0442,
+        77.4094
+      ],
+      "any_arm_per_hurdle_frechet_diagnostic_exact": [
+        71.13433032169772,
+        89.83891891891892
+      ],
+      "any_arm_per_hurdle_frechet_diagnostic_pct": [
+        71.1343,
+        89.8389
+      ]
+    },
+    "Wave6_6Arm_Selected_Harsh_Stress_phi050_NoInvVax": {
+      "locked_exact": 66.05753648831148,
+      "modular_exact": 67.06401382424588,
+      "ceiling_exact": 71.21570956445746,
+      "locked_pct": 66.0575,
+      "modular_pct": 67.064,
+      "ceiling_pct": 71.2157,
+      "hurdle_caps_exact_pct": [
+        89.24782608695652,
+        93.97913833733497,
+        93.0,
+        91.29852308736984
+      ],
+      "hurdle_caps_pct": [
+        89.2478,
+        93.9791,
+        93.0,
+        91.2985
+      ],
+      "hurdle_any_success_exact_pct": [
+        89.24782608695652,
+        93.97913833733497,
+        90.72495478472274,
+        90.9818522040147
+      ],
+      "hurdle_any_success_pct": [
+        89.2478,
+        93.9791,
+        90.725,
+        90.9819
+      ],
+      "delta_vs_honest_l1_exact_pp": 7.769634451096387,
+      "delta_vs_honest_l1_pct_pp": 7.7696,
+      "strassen_h123_h4_exact": [
+        61.78239874691377,
+        74.08299940229655
+      ],
+      "strassen_h123_h4_pct": [
+        61.7824,
+        74.083
+      ]
+    }
+  },
+  "diagnostic_prerequisite_waived_counterfactuals": {
+    "scope_warning": "Explicitly disables C1 prerequisites for marginal isolation; carries 0.0% released-state weight.",
+    "Diag_PrereqWaived_C2_isolated_zeroRest": {
+      "locked_exact": 61.740676681986315,
+      "modular_exact": 63.90048401830782,
+      "ceiling_exact": 69.34506424478786,
+      "locked_pct": 61.7407,
+      "modular_pct": 63.9005,
+      "ceiling_pct": 69.3451,
+      "hurdle_caps_exact_pct": [
+        88.0,
+        94.37368421052629,
+        89.0,
+        93.81925207756233
+      ],
+      "hurdle_caps_pct": [
+        88.0,
+        94.3737,
+        89.0,
+        93.8193
+      ],
+      "hurdle_any_success_exact_pct": [
+        88.0,
+        94.26387235095338,
+        87.38475620136839,
+        93.40446076438495
+      ],
+      "hurdle_any_success_pct": [
+        88.0,
+        94.2639,
+        87.3848,
+        93.4045
+      ],
+      "delta_vs_honest_l1_exact_pp": 4.606104645158332,
+      "delta_vs_honest_l1_pct_pp": 4.6061,
+      "strassen_h123_h4_exact": [
+        57.50544962976907,
+        68.9550488595424
+      ],
+      "strassen_h123_h4_pct": [
+        57.5054,
+        68.955
+      ]
+    },
+    "Diag_PrereqWaived_C2_c4univ_held_0.92_site_only": {
+      "locked_exact": 60.57846156122773,
+      "modular_exact": 62.35416788885464,
+      "ceiling_exact": 67.46332943339355,
+      "locked_pct": 60.5785,
+      "modular_pct": 62.3542,
+      "ceiling_pct": 67.4633,
+      "hurdle_caps_exact_pct": [
+        88.0,
+        94.37368421052629,
+        89.0,
+        91.27339024102079
+      ],
+      "hurdle_caps_pct": [
+        88.0,
+        94.3737,
+        89.0,
+        91.2734
+      ],
+      "hurdle_any_success_exact_pct": [
+        88.0,
+        94.26387235095338,
+        87.38475620136839,
+        90.99619362041
+      ],
+      "hurdle_any_success_pct": [
+        88.0,
+        94.2639,
+        87.3848,
+        90.9962
+      ],
+      "delta_vs_honest_l1_exact_pp": 3.0597885157051508,
+      "delta_vs_honest_l1_pct_pp": 3.0598,
+      "strassen_h123_h4_exact": [
+        55.73142467350471,
+        68.9550488595424
+      ],
+      "strassen_h123_h4_pct": [
+        55.7314,
+        68.955
+      ]
+    },
+    "Diag_PrereqWaived_C2_prospective_rest_1p5pp_all_eligible_BXYD": {
+      "locked_exact": 62.01654401687588,
+      "modular_exact": 64.02184491875119,
+      "ceiling_exact": 69.34506424478786,
+      "locked_pct": 62.0165,
+      "modular_pct": 64.0218,
+      "ceiling_pct": 69.3451,
+      "hurdle_caps_exact_pct": [
+        88.0,
+        94.37368421052629,
+        89.0,
+        93.81925207756233
+      ],
+      "hurdle_caps_pct": [
+        88.0,
+        94.3737,
+        89.0,
+        93.8193
+      ],
+      "hurdle_any_success_exact_pct": [
+        88.0,
+        94.26387235095338,
+        87.38475620136839,
+        93.50301658426068
+      ],
+      "hurdle_any_success_pct": [
+        88.0,
+        94.2639,
+        87.3848,
+        93.503
+      ],
+      "delta_vs_honest_l1_exact_pp": 4.727465545601696,
+      "delta_vs_honest_l1_pct_pp": 4.7275,
+      "strassen_h123_h4_exact": [
+        58.055685603491014,
+        68.9550488595424
+      ],
+      "strassen_h123_h4_pct": [
+        58.0557,
+        68.955
+      ]
+    },
+    "Diag_PrereqWaived_C4_isolated_EnSC_R3P": {
+      "locked_exact": 60.180018361332685,
+      "modular_exact": 60.77106422543922,
+      "ceiling_exact": 67.81296370774933,
+      "locked_pct": 60.18,
+      "modular_pct": 60.7711,
+      "ceiling_pct": 67.813,
+      "hurdle_caps_exact_pct": [
+        89.83891891891892,
+        94.39250097173417,
+        89.0,
+        89.85054347826087
+      ],
+      "hurdle_caps_pct": [
+        89.8389,
+        94.3925,
+        89.0,
+        89.8505
+      ],
+      "hurdle_any_success_exact_pct": [
+        89.83891891891892,
+        94.39250097173417,
+        87.6606180636066,
+        88.54037911839927
+      ],
+      "hurdle_any_success_pct": [
+        89.8389,
+        94.3925,
+        87.6606,
+        88.5404
+      ],
+      "delta_vs_honest_l1_exact_pp": 1.4766848522897291,
+      "delta_vs_honest_l1_pct_pp": 1.4767,
+      "strassen_h123_h4_exact": [
+        46.19984469971521,
+        70.94682782808894
+      ],
+      "strassen_h123_h4_pct": [
+        46.1998,
+        70.9468
+      ]
+    }
+  },
+  "mandatory_audit_sensitivities": {
+    "Sens_C1_marginals_only_at_phi_inc_0.50": {
+      "locked_exact": 59.679578357172915,
+      "modular_exact": 60.29996169838577,
+      "ceiling_exact": 66.4116540257437,
+      "locked_pct": 59.6796,
+      "modular_pct": 60.3,
+      "ceiling_pct": 66.4117,
+      "hurdle_caps_exact_pct": [
+        88.0,
+        94.37368421052629,
+        89.0,
+        89.85054347826087
+      ],
+      "hurdle_caps_pct": [
+        88.0,
+        94.3737,
+        89.0,
+        89.8505
+      ],
+      "hurdle_any_success_exact_pct": [
+        88.0,
+        94.27414771128237,
+        87.31837631923285,
+        88.54037911839927
+      ],
+      "hurdle_any_success_pct": [
+        88.0,
+        94.2741,
+        87.3184,
+        88.5404
+      ],
+      "delta_vs_honest_l1_exact_pp": 1.0055823252362828,
+      "delta_vs_honest_l1_pct_pp": 1.0056
+    },
+    "Sens_C1_marginals_only_at_phi_inc_0.75": {
+      "locked_exact": 58.8267603485893,
+      "modular_exact": 59.322562290740535,
+      "ceiling_exact": 66.4116540257437,
+      "locked_pct": 58.8268,
+      "modular_pct": 59.3226,
+      "ceiling_pct": 66.4117,
+      "hurdle_caps_exact_pct": [
+        88.0,
+        94.37368421052629,
+        89.0,
+        89.85054347826087
+      ],
+      "hurdle_caps_pct": [
+        88.0,
+        94.3737,
+        89.0,
+        89.8505
+      ],
+      "hurdle_any_success_exact_pct": [
+        88.0,
+        94.26419007964576,
+        86.63182419042062,
+        88.54037911839927
+      ],
+      "hurdle_any_success_pct": [
+        88.0,
+        94.2642,
+        86.6318,
+        88.5404
+      ],
+      "delta_vs_honest_l1_exact_pp": 0.028182917591045964,
+      "delta_vs_honest_l1_pct_pp": 0.0282
+    },
+    "Sens_C3_full_c3cap_held_0.89": {
+      "locked_exact": 60.484956756120646,
+      "modular_exact": 60.96979512004661,
+      "ceiling_exact": 66.4116540257437,
+      "locked_pct": 60.485,
+      "modular_pct": 60.9698,
+      "ceiling_pct": 66.4117,
+      "hurdle_caps_exact_pct": [
+        88.0,
+        94.37368421052629,
+        89.0,
+        89.85054347826087
+      ],
+      "hurdle_caps_pct": [
+        88.0,
+        94.3737,
+        89.0,
+        89.8505
+      ],
+      "hurdle_any_success_exact_pct": [
+        88.0,
+        94.26387235095338,
+        88.42036956410276,
+        88.54037911839927
+      ],
+      "hurdle_any_success_pct": [
+        88.0,
+        94.2639,
+        88.4204,
+        88.5404
+      ],
+      "delta_vs_honest_l1_exact_pp": 1.675415746897123,
+      "delta_vs_honest_l1_pct_pp": 1.6754
+    },
+    "Sens_6Arm_Central_at_phi_inc_0.50": {
+      "locked_exact": 70.00963153041153,
+      "modular_exact": 71.23767878565461,
+      "ceiling_exact": 74.95211515189798,
+      "locked_pct": 70.0096,
+      "modular_pct": 71.2377,
+      "ceiling_pct": 74.9521,
+      "hurdle_caps_exact_pct": [
+        89.83891891891892,
+        94.40098084804777,
+        94.19999999999999,
+        93.81925207756233
+      ],
+      "hurdle_caps_pct": [
+        89.8389,
+        94.401,
+        94.2,
+        93.8193
+      ],
+      "hurdle_any_success_exact_pct": [
+        89.83891891891892,
+        94.40098084804777,
+        92.9650918560708,
+        93.40446076438495
+      ],
+      "hurdle_any_success_pct": [
+        89.8389,
+        94.401,
+        92.9651,
+        93.4045
+      ],
+      "delta_vs_honest_l1_exact_pp": 11.94329941250512,
+      "delta_vs_honest_l1_pct_pp": 11.9433
+    },
+    "Sens_6Arm_Central_c4univ_held_0.92": {
+      "locked_exact": 69.03344833580091,
+      "modular_exact": 70.01862386194814,
+      "ceiling_exact": 72.92457602527969,
+      "locked_pct": 69.0334,
+      "modular_pct": 70.0186,
+      "ceiling_pct": 72.9246,
+      "hurdle_caps_exact_pct": [
+        89.83891891891892,
+        94.40919851457734,
+        94.19999999999999,
+        91.27339024102079
+      ],
+      "hurdle_caps_pct": [
+        89.8389,
+        94.4092,
+        94.2,
+        91.2734
+      ],
+      "hurdle_any_success_exact_pct": [
+        89.83891891891892,
+        94.40919851457734,
+        93.48175212381649,
+        90.99619362041
+      ],
+      "hurdle_any_success_pct": [
+        89.8389,
+        94.4092,
+        93.4818,
+        90.9962
+      ],
+      "delta_vs_honest_l1_exact_pp": 10.724244488798654,
+      "delta_vs_honest_l1_pct_pp": 10.7242
+    },
+    "Sens_6Arm_Central_c3_held_0.89": {
+      "locked_exact": 67.61885070980965,
+      "modular_exact": 68.60095883809615,
+      "ceiling_exact": 70.82079554781657,
+      "locked_pct": 67.6189,
+      "modular_pct": 68.601,
+      "ceiling_pct": 70.8208,
+      "hurdle_caps_exact_pct": [
+        89.83891891891892,
+        94.40919851457734,
+        89.0,
+        93.81925207756233
+      ],
+      "hurdle_caps_pct": [
+        89.8389,
+        94.4092,
+        89.0,
+        93.8193
+      ],
+      "hurdle_any_success_exact_pct": [
+        89.83891891891892,
+        94.40919851457734,
+        88.7412449070257,
+        93.40446076438495
+      ],
+      "hurdle_any_success_pct": [
+        89.8389,
+        94.4092,
+        88.7412,
+        93.4045
+      ],
+      "delta_vs_honest_l1_exact_pp": 9.306579464946658,
+      "delta_vs_honest_l1_pct_pp": 9.3066
+    },
+    "Sens_6Arm_Central_Z_fully_nested_H1": {
+      "locked_exact": 69.61999065519942,
+      "modular_exact": 70.66208581381329,
+      "ceiling_exact": 73.4243063051056,
+      "locked_pct": 69.62,
+      "modular_pct": 70.6621,
+      "ceiling_pct": 73.4243,
+      "hurdle_caps_exact_pct": [
+        88.0,
+        94.40919851457734,
+        94.19999999999999,
+        93.81925207756233
+      ],
+      "hurdle_caps_pct": [
+        88.0,
+        94.4092,
+        94.2,
+        93.8193
+      ],
+      "hurdle_any_success_exact_pct": [
+        88.0,
+        94.40919851457734,
+        93.48175212381649,
+        93.40446076438495
+      ],
+      "hurdle_any_success_pct": [
+        88.0,
+        94.4092,
+        93.4818,
+        93.4045
+      ],
+      "delta_vs_honest_l1_exact_pp": 11.367706440663802,
+      "delta_vs_honest_l1_pct_pp": 11.3677
+    },
+    "Sens_6Arm_TrueSingleParam_c1_allo_90_c1univ_925_incl_A_H1": {
+      "locked_exact": 71.60863234180724,
+      "modular_exact": 72.77092915356823,
+      "ceiling_exact": 75.94544802651555,
+      "locked_pct": 71.6086,
+      "modular_pct": 72.7709,
+      "ceiling_pct": 75.9454,
+      "hurdle_caps_exact_pct": [
+        91.02162162162162,
+        94.40919851457734,
+        94.19999999999999,
+        93.81925207756233
+      ],
+      "hurdle_caps_pct": [
+        91.0216,
+        94.4092,
+        94.2,
+        93.8193
+      ],
+      "hurdle_any_success_exact_pct": [
+        91.02162162162162,
+        94.40919851457734,
+        93.48175212381649,
+        93.40446076438495
+      ],
+      "hurdle_any_success_pct": [
+        91.0216,
+        94.4092,
+        93.4818,
+        93.4045
+      ],
+      "delta_vs_honest_l1_exact_pp": 13.476549780418743,
+      "delta_vs_honest_l1_pct_pp": 13.4765
+    },
+    "Sens_6Arm_TwoParam_c1_allo_90_and_c1univ_940_incl_A_H1": {
+      "locked_exact": 71.9196689953855,
+      "modular_exact": 73.12961643521304,
+      "ceiling_exact": 76.4351289234194,
+      "locked_pct": 71.9197,
+      "modular_pct": 73.1296,
+      "ceiling_pct": 76.4351,
+      "hurdle_caps_exact_pct": [
+        91.60851063829787,
+        94.40919851457734,
+        94.19999999999999,
+        93.81925207756233
+      ],
+      "hurdle_caps_pct": [
+        91.6085,
+        94.4092,
+        94.2,
+        93.8193
+      ],
+      "hurdle_any_success_exact_pct": [
+        91.60851063829787,
+        94.40919851457734,
+        93.48175212381649,
+        93.40446076438495
+      ],
+      "hurdle_any_success_pct": [
+        91.6085,
+        94.4092,
+        93.4818,
+        93.4045
+      ],
+      "delta_vs_honest_l1_exact_pp": 13.835237062063548,
+      "delta_vs_honest_l1_pct_pp": 13.8352
+    },
+    "Sens_6Arm_Central_Prospective_Rest_1p5pp_AllEligible_BXYDZ": {
+      "locked_exact": 70.83463402549732,
+      "modular_exact": 71.91309927161313,
+      "ceiling_exact": 74.95863978207102,
+      "locked_pct": 70.8346,
+      "modular_pct": 71.9131,
+      "ceiling_pct": 74.9586,
+      "hurdle_caps_exact_pct": [
+        89.83891891891892,
+        94.40919851457734,
+        94.19999999999999,
+        93.81925207756233
+      ],
+      "hurdle_caps_pct": [
+        89.8389,
+        94.4092,
+        94.2,
+        93.8193
+      ],
+      "hurdle_any_success_exact_pct": [
+        89.83891891891892,
+        94.40919851457734,
+        93.48175212381649,
+        93.50301658426068
+      ],
+      "hurdle_any_success_pct": [
+        89.8389,
+        94.4092,
+        93.4818,
+        93.503
+      ],
+      "delta_vs_honest_l1_exact_pp": 12.618719898463645,
+      "delta_vs_honest_l1_pct_pp": 12.6187
+    }
+  },
+  "released_product_24state_scenario_average": {
+    "Conservative": {
+      "priors": {
+        "p_c1": 0.35,
+        "p_c2": 0.35,
+        "p_c3_none_partial_full": [
+          0.6,
+          0.3,
+          0.1
+        ],
+        "p_c4": 0.25
+      },
+      "all_pass_weight_exact_pct": 0.30624999999999997,
+      "all_pass_weight_pct": 0.3062,
+      "locked_exact": 61.156698536378016,
+      "modular_exact": 61.934513751978585,
+      "ceiling_exact": 68.18940543858886,
+      "locked_pct": 61.1567,
+      "modular_pct": 61.9345,
+      "ceiling_pct": 68.1894,
+      "delta_vs_honest_l1_exact_pp": 2.640134378829096,
+      "delta_vs_shipped_l1_exact_pp": 0.34242721002524945,
+      "delta_vs_honest_l1_pct_pp": 2.6401,
+      "delta_vs_shipped_l1_pct_pp": 0.3424,
+      "fixed_marginal_arbitrary_package_dependence_lp_exact_pct": [
+        61.23186131756666,
+        63.333500113105664
+      ],
+      "fixed_marginal_arbitrary_package_dependence_lp_pct": [
+        61.2319,
+        63.3335
+      ]
+    },
+    "Central": {
+      "priors": {
+        "p_c1": 0.5,
+        "p_c2": 0.5,
+        "p_c3_none_partial_full": [
+          0.45,
+          0.415,
+          0.135
+        ],
+        "p_c4": 0.4
+      },
+      "all_pass_weight_exact_pct": 1.35,
+      "all_pass_weight_pct": 1.35,
+      "locked_exact": 62.59079176354844,
+      "modular_exact": 63.47306358850067,
+      "ceiling_exact": 69.22356077219933,
+      "locked_pct": 62.5908,
+      "modular_pct": 63.4731,
+      "ceiling_pct": 69.2236,
+      "delta_vs_honest_l1_exact_pp": 4.178684215351183,
+      "delta_vs_shipped_l1_exact_pp": 1.8809770465473363,
+      "delta_vs_honest_l1_pct_pp": 4.1787,
+      "delta_vs_shipped_l1_pct_pp": 1.881,
+      "fixed_marginal_arbitrary_package_dependence_lp_exact_pct": [
+        62.00101180099032,
+        65.06380162575805
+      ],
+      "fixed_marginal_arbitrary_package_dependence_lp_pct": [
+        62.001,
+        65.0638
+      ]
+    },
+    "Upper": {
+      "priors": {
+        "p_c1": 0.65,
+        "p_c2": 0.65,
+        "p_c3_none_partial_full": [
+          0.35,
+          0.48,
+          0.17
+        ],
+        "p_c4": 0.55
+      },
+      "all_pass_weight_exact_pct": 3.950375000000001,
+      "all_pass_weight_pct": 3.9504,
+      "locked_exact": 64.16567914311827,
+      "modular_exact": 65.16358048277088,
+      "ceiling_exact": 70.31854538686645,
+      "locked_pct": 64.1657,
+      "modular_pct": 65.1636,
+      "ceiling_pct": 70.3185,
+      "delta_vs_honest_l1_exact_pp": 5.869201109621393,
+      "delta_vs_shipped_l1_exact_pp": 3.571493940817547,
+      "delta_vs_honest_l1_pct_pp": 5.8692,
+      "delta_vs_shipped_l1_pct_pp": 3.5715,
+      "fixed_marginal_arbitrary_package_dependence_lp_exact_pct": [
+        64.2575291000403,
+        66.65302384458913
+      ],
+      "fixed_marginal_arbitrary_package_dependence_lp_pct": [
+        64.2575,
+        66.653
+      ]
+    }
+  },
+  "states_24": {
+    "c1=0|c2=0|c3=none|c4=0": {
+      "r4_active": false,
+      "z_active": false,
+      "locked_exact": 58.65924512465153,
+      "modular_exact": 59.29437937314949,
+      "ceiling_exact": 66.4116540257437,
+      "locked_pct": 58.6592,
+      "modular_pct": 59.2944,
+      "ceiling_pct": 66.4117
+    },
+    "c1=0|c2=0|c3=none|c4=1": {
+      "r4_active": false,
+      "z_active": false,
+      "locked_exact": 58.65924512465153,
+      "modular_exact": 59.29437937314949,
+      "ceiling_exact": 66.4116540257437,
+      "locked_pct": 58.6592,
+      "modular_pct": 59.2944,
+      "ceiling_pct": 66.4117
+    },
+    "c1=0|c2=0|c3=partial|c4=0": {
+      "r4_active": false,
+      "z_active": false,
+      "locked_exact": 61.482145941905806,
+      "modular_exact": 62.11596524957535,
+      "ceiling_exact": 69.39644746510297,
+      "locked_pct": 61.4821,
+      "modular_pct": 62.116,
+      "ceiling_pct": 69.3964
+    },
+    "c1=0|c2=0|c3=partial|c4=1": {
+      "r4_active": false,
+      "z_active": false,
+      "locked_exact": 61.482145941905806,
+      "modular_exact": 62.11596524957535,
+      "ceiling_exact": 69.39644746510297,
+      "locked_pct": 61.4821,
+      "modular_pct": 62.116,
+      "ceiling_pct": 69.3964
+    },
+    "c1=0|c2=0|c3=full|c4=0": {
+      "r4_active": false,
+      "z_active": false,
+      "locked_exact": 62.603361329334795,
+      "modular_exact": 63.207914366339466,
+      "ceiling_exact": 70.29188549691074,
+      "locked_pct": 62.6034,
+      "modular_pct": 63.2079,
+      "ceiling_pct": 70.2919
+    },
+    "c1=0|c2=0|c3=full|c4=1": {
+      "r4_active": false,
+      "z_active": false,
+      "locked_exact": 62.603361329334795,
+      "modular_exact": 63.207914366339466,
+      "ceiling_exact": 70.29188549691074,
+      "locked_pct": 62.6034,
+      "modular_pct": 63.2079,
+      "ceiling_pct": 70.2919
+    },
+    "c1=0|c2=1|c3=none|c4=0": {
+      "r4_active": false,
+      "z_active": false,
+      "locked_exact": 58.65924512465153,
+      "modular_exact": 59.29437937314949,
+      "ceiling_exact": 66.4116540257437,
+      "locked_pct": 58.6592,
+      "modular_pct": 59.2944,
+      "ceiling_pct": 66.4117
+    },
+    "c1=0|c2=1|c3=none|c4=1": {
+      "r4_active": false,
+      "z_active": false,
+      "locked_exact": 58.65924512465153,
+      "modular_exact": 59.29437937314949,
+      "ceiling_exact": 66.4116540257437,
+      "locked_pct": 58.6592,
+      "modular_pct": 59.2944,
+      "ceiling_pct": 66.4117
+    },
+    "c1=0|c2=1|c3=partial|c4=0": {
+      "r4_active": false,
+      "z_active": false,
+      "locked_exact": 61.482145941905806,
+      "modular_exact": 62.11596524957535,
+      "ceiling_exact": 69.39644746510297,
+      "locked_pct": 61.4821,
+      "modular_pct": 62.116,
+      "ceiling_pct": 69.3964
+    },
+    "c1=0|c2=1|c3=partial|c4=1": {
+      "r4_active": false,
+      "z_active": false,
+      "locked_exact": 61.482145941905806,
+      "modular_exact": 62.11596524957535,
+      "ceiling_exact": 69.39644746510297,
+      "locked_pct": 61.4821,
+      "modular_pct": 62.116,
+      "ceiling_pct": 69.3964
+    },
+    "c1=0|c2=1|c3=full|c4=0": {
+      "r4_active": false,
+      "z_active": false,
+      "locked_exact": 62.603361329334795,
+      "modular_exact": 63.207914366339466,
+      "ceiling_exact": 70.29188549691074,
+      "locked_pct": 62.6034,
+      "modular_pct": 63.2079,
+      "ceiling_pct": 70.2919
+    },
+    "c1=0|c2=1|c3=full|c4=1": {
+      "r4_active": false,
+      "z_active": false,
+      "locked_exact": 62.603361329334795,
+      "modular_exact": 63.207914366339466,
+      "ceiling_exact": 70.29188549691074,
+      "locked_pct": 62.6034,
+      "modular_pct": 63.2079,
+      "ceiling_pct": 70.2919
+    },
+    "c1=1|c2=0|c3=none|c4=0": {
+      "r4_active": false,
+      "z_active": false,
+      "locked_exact": 60.54182952632944,
+      "modular_exact": 61.29338703649355,
+      "ceiling_exact": 66.4116540257437,
+      "locked_pct": 60.5418,
+      "modular_pct": 61.2934,
+      "ceiling_pct": 66.4117
+    },
+    "c1=1|c2=0|c3=none|c4=1": {
+      "r4_active": false,
+      "z_active": true,
+      "locked_exact": 61.83402031259102,
+      "modular_exact": 62.54279332364858,
+      "ceiling_exact": 67.82495946859025,
+      "locked_pct": 61.834,
+      "modular_pct": 62.5428,
+      "ceiling_pct": 67.825
+    },
+    "c1=1|c2=0|c3=partial|c4=0": {
+      "r4_active": false,
+      "z_active": false,
+      "locked_exact": 63.52680478294902,
+      "modular_exact": 64.2718375803478,
+      "ceiling_exact": 69.39644746510297,
+      "locked_pct": 63.5268,
+      "modular_pct": 64.2718,
+      "ceiling_pct": 69.3964
+    },
+    "c1=1|c2=0|c3=partial|c4=1": {
+      "r4_active": false,
+      "z_active": true,
+      "locked_exact": 64.84511191534668,
+      "modular_exact": 65.54613693195053,
+      "ceiling_exact": 70.87327225369545,
+      "locked_pct": 64.8451,
+      "modular_pct": 65.5461,
+      "ceiling_pct": 70.8733
+    },
+    "c1=1|c2=0|c3=full|c4=0": {
+      "r4_active": false,
+      "z_active": false,
+      "locked_exact": 64.71283748701748,
+      "modular_exact": 65.4224968681757,
+      "ceiling_exact": 70.29188549691074,
+      "locked_pct": 64.7128,
+      "modular_pct": 65.4225,
+      "ceiling_pct": 70.2919
+    },
+    "c1=1|c2=0|c3=full|c4=1": {
+      "r4_active": false,
+      "z_active": true,
+      "locked_exact": 66.03496801108612,
+      "modular_exact": 66.70206524299277,
+      "ceiling_exact": 71.78776608922698,
+      "locked_pct": 66.035,
+      "modular_pct": 66.7021,
+      "ceiling_pct": 71.7878
+    },
+    "c1=1|c2=1|c3=none|c4=0": {
+      "r4_active": true,
+      "z_active": false,
+      "locked_exact": 63.97055489305322,
+      "modular_exact": 65.77158023270616,
+      "ceiling_exact": 69.34506424478786,
+      "locked_pct": 63.9706,
+      "modular_pct": 65.7716,
+      "ceiling_pct": 69.3451
+    },
+    "c1=1|c2=1|c3=none|c4=1": {
+      "r4_active": true,
+      "z_active": true,
+      "locked_exact": 66.19496876397515,
+      "modular_exact": 67.36241945520402,
+      "ceiling_exact": 70.82079554781657,
+      "locked_pct": 66.195,
+      "modular_pct": 67.3624,
+      "ceiling_pct": 70.8208
+    },
+    "c1=1|c2=1|c3=partial|c4=0": {
+      "r4_active": true,
+      "z_active": false,
+      "locked_exact": 67.1408200628807,
+      "modular_exact": 68.91647505305323,
+      "ceiling_exact": 72.4616963456772,
+      "locked_pct": 67.1408,
+      "modular_pct": 68.9165,
+      "ceiling_pct": 72.4617
+    },
+    "c1=1|c2=1|c3=partial|c4=1": {
+      "r4_active": true,
+      "z_active": true,
+      "locked_exact": 69.32219116553611,
+      "modular_exact": 70.53854505797808,
+      "ceiling_exact": 74.00375265108923,
+      "locked_pct": 69.3222,
+      "modular_pct": 70.5385,
+      "ceiling_pct": 74.0038
+    },
+    "c1=1|c2=1|c3=full|c4=0": {
+      "r4_active": true,
+      "z_active": false,
+      "locked_exact": 68.461471997588,
+      "modular_exact": 70.1592137514282,
+      "ceiling_exact": 73.39668597594398,
+      "locked_pct": 68.4615,
+      "modular_pct": 70.1592,
+      "ceiling_pct": 73.3967
+    },
+    "c1=1|c2=1|c3=full|c4=1": {
+      "r4_active": true,
+      "z_active": true,
+      "locked_exact": 70.59588306296519,
+      "modular_exact": 71.78644962735174,
+      "ceiling_exact": 74.95863978207102,
+      "locked_pct": 70.5959,
+      "modular_pct": 71.7864,
+      "ceiling_pct": 74.9586
+    }
+  },
+  "candidate_assignments": {
+    "W6-C1": {
+      "staged_rel": "../iip0046",
+      "staged_iip": "IIP-0055",
+      "staged_dec": "DEC-136",
+      "staged_gate": "GATE-34",
+      "staged_gy": "GY-033",
+      "gate_role": "W6_HYGIENE_DUAL_FAILSAFE",
+      "terminal_iip": "IIP-0055",
+      "terminal_dec": "DEC-136",
+      "terminal_gate": "GATE-34",
+      "terminal_gy": "GY-033",
+      "terminal_installed_paths": {
+        "construct_fasta": "data/constructs/islet1_v090_repaired_safecell_minifh_d1bk2_v0.9.0.fasta",
+        "receipt": "data/extracted/iip0055_hygiene_safecell_minifh_orthogonality_v0.9.0.json",
+        "side_contract": "data/protocols/iip0055_v090_hygiene_safecell_orthogonality_side_contract_v0.9.0.json",
+        "protocol_doc": "docs/GATE-34-V090-HYGIENE-SAFECELL-MINIFH-ORTHOGONALITY-PROTOCOL.md",
+        "graveyard_entry": "data/protocols/iip0055_gy033_entry.json",
+        "draft_doc": "iip0055_draft.md",
+        "verifier_script": "scripts/verify_iip0055_hygiene_safecell_minifh_orthogonality.py",
+        "test_fixture": "tests/fixtures/iip0055_verified_pubmed_abstracts.json",
+        "test_suite": "tests/test_iip0055_hygiene_safecell_minifh_orthogonality.py"
+      }
+    },
+    "W6-C2": {
+      "staged_rel": "../iip0047",
+      "staged_iip": "IIP-0056",
+      "staged_dec": "DEC-137",
+      "staged_gate": "GATE-35",
+      "staged_gy": "GY-034",
+      "gate_role": "W6_ROUTE4_OMENTUM_EXVIVO",
+      "terminal_iip": "IIP-0056",
+      "terminal_dec": "DEC-137",
+      "terminal_gate": "GATE-35",
+      "terminal_gy": "GY-034",
+      "terminal_installed_paths": {
+        "receipt": "data/extracted/iip0056_route4_omentum_and_exvivo_rest_v0.9.0.json",
+        "side_contract": "data/protocols/iip0056_route4_omentum_exvivo_side_contract_v0.9.0.json",
+        "protocol_doc": "docs/GATE-35-ROUTE4-OMENTUM-AND-EXVIVO-REST-PROTOCOL.md",
+        "graveyard_entry": "data/protocols/iip0056_gy034_entry.json",
+        "draft_doc": "iip0056_draft.md",
+        "verifier_script": "scripts/verify_iip0056_route4_omentum_and_exvivo_rest.py",
+        "test_fixture": "tests/fixtures/iip0056_verified_pubmed_abstracts.json",
+        "test_suite": "tests/test_iip0056_route4_omentum_and_exvivo_rest.py"
+      }
+    },
+    "W6-C3": {
+      "staged_rel": "../iip0048",
+      "staged_iip": "IIP-0057",
+      "staged_dec": "DEC-138",
+      "staged_gate": "GATE-36",
+      "staged_gy": "GY-035",
+      "gate_role": "W6_FOUNDRY_V2_H3_BIOLOGICS",
+      "terminal_iip": "IIP-0057",
+      "terminal_dec": "DEC-138",
+      "terminal_gate": "GATE-36",
+      "terminal_gy": "GY-035",
+      "terminal_installed_paths": {
+        "construct_fasta": "data/constructs/openislet_foundry_v2_cuff_v2_and_shield_fc_v0.9.0.fasta",
+        "receipt": "data/extracted/iip0057_foundry_v2_shield_invvax_insl82i_cuffv2_v0.9.0.json",
+        "side_contract": "data/protocols/iip0057_foundry_v2_h3_side_contract_v0.9.0.json",
+        "structure_coords": "data/structures/rcsb_shield_interface_coords_v0.9.0.json",
+        "protocol_doc": "docs/GATE-36-FOUNDRY-V2-SHIELD-INVVAX-INSL82I-CUFFV2-PROTOCOL.md",
+        "graveyard_entry": "data/protocols/iip0057_gy035_entry.json",
+        "draft_doc": "iip0057_draft.md",
+        "verifier_script": "scripts/verify_iip0057_foundry_v2_shield_invvax_insl82i_cuffv2.py",
+        "test_fixture": "tests/fixtures/iip0057_verified_pubmed_abstracts.json",
+        "test_suite": "tests/test_iip0057_foundry_v2_h3_biologics.py"
+      }
+    },
+    "W6-C4": {
+      "staged_rel": "../iip0049",
+      "staged_iip": "IIP-0058",
+      "staged_dec": "DEC-139",
+      "staged_gate": "GATE-37",
+      "staged_gy": "GY-036",
+      "gate_role": "W6_ARMZ_ENSC_ISLETSORT_V2",
+      "terminal_iip": "IIP-0058",
+      "terminal_dec": "DEC-139",
+      "terminal_gate": "GATE-37",
+      "terminal_gy": "GY-036",
+      "terminal_installed_paths": {
+        "receipt": "data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json",
+        "side_contract": "data/protocols/iip0058_armz_ensc_sortv2_portfolio_side_contract_v0.9.0.json",
+        "protocol_doc": "docs/GATE-37-ARMZ-ENSC-ISLETSORT-V2-AND-2P24-PORTFOLIO-PROTOCOL.md",
+        "graveyard_entry": "data/protocols/iip0058_gy036_entry.json",
+        "draft_doc": "iip0058_draft.md",
+        "verifier_script": "scripts/verify_iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio.py",
+        "test_fixture": "tests/fixtures/iip0058_verified_pubmed_abstracts.json",
+        "test_suite": "tests/test_iip0058_armz_ensc_isletsort_v2_portfolio.py"
+      }
+    }
+  },
+  "manifest_installation_schema_version": "wave6_terminal_installed_v2",
+  "installation_state": "TERMINAL_INSTALLED_FLATTENED_REPO",
+  "staged_source_contract_sha256": "3e369e4fd5b4915c4baeedf2a6b8acf090c15d9226e1819332fbda2479cdc045",
+  "contract_sha256": "53f90447f1f32213adff883f26d30aa1268f4848e6d3d1d946c03d9c7c8a8b42"
+}

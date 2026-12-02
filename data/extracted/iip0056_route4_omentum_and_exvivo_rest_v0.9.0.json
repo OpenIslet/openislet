@@ -1,0 +1,5507 @@
+{
+  "schema_version": "iip0056_route4_omentum_and_exvivo_rest_v0.9.0_r14",
+  "staged_slot_id": "IIP-0047",
+  "contribution_id": "IIP-0056",
+  "decision_id": "DEC-137",
+  "gate_id": "GATE-35",
+  "graveyard_card_id": "GY-034",
+  "live_role_disambiguation": {
+    "live_iip0047_dec127": "Occupied on live main (historical prior fold-in); W6-C2 uses staged slot IIP-0047 and provisional next-free IIP-0056 / DEC-137 pending atomic live fold-in allocation.",
+    "live_gate32_dec130": "Occupied on live main (Islet-SHIELD debris recall); W6-C1 Dual-FailSafe uses collision-free GATE-34.",
+    "live_gate33_dec131": "Occupied on live main (hTMPK/AZT PK); W6-C2 R4-Omentum & H4-6-ExVivo uses collision-free GATE-35 and GY-034 (live GY-032 occupied)."
+  },
+  "verification_mode": "STANDALONE",
+  "zero_lims_touch_compliant": true,
+  "canonical_contract_provenance": {
+    "arm_manifest_schema_version": "wave6_canonical_arm_manifest_v0.9.0_r5",
+    "arm_manifest_sha256": "0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235",
+    "arm_manifest_canonical_json_sha256": "9e84e0b64925f9fdeb9450b364728a4076fa43cf8b46085ba2215722541f0d50",
+    "master_contract_schema_version": "wave6_master_contract_v0.9.0_r5",
+    "master_contract_sha256": "53f90447f1f32213adff883f26d30aa1268f4848e6d3d1d946c03d9c7c8a8b42",
+    "master_contract_file_sha256": "2108aa272bfe657c2767ba0f10961443fa280d5f074a84d5578d42c204fff35a",
+    "all_canonical_arm_and_switch_definitions_verified": true
+  },
+  "runtime_environment": {
+    "python_version": "3.12.12 (main, Dec  9 2025, 19:05:33) [Clang 21.1.4 ]",
+    "python_version_info": [
+      3,
+      12,
+      12
+    ],
+    "numpy_version": "2.5.5"
+  },
+  "global_fvm_mass_balance_audit": {
+    "max_raw_o2_rel_mass_balance_error": 6.165e-13,
+    "max_raw_transient_solute_rel_mass_balance_error": 1.5401e-12,
+    "o2_all_solves_lt_1e10": true,
+    "transient_solute_all_solves_lt_1e10": true,
+    "threshold": 1e-10
+  },
+  "nw08_biophysical_constants": {
+    "alpha_o2_nominal_mol_cm3_mmhg": 1.34e-09,
+    "alpha_o2_krbh_mol_cm3_mmhg": 1.27e-09,
+    "d_o2_gel_chronic_cm2_s": 1.5e-05,
+    "d_o2_gel_acute_cm2_s": 9.40254e-06,
+    "d_o2_islet_cm2_s": 1.3e-05,
+    "d_o2_fibrin_0p5x_cm2_s": 7.5e-06,
+    "vmax_islet_pure_mol_cm3_s": 3.4e-08,
+    "km_o2_mmhg": 0.44,
+    "po2_gsis_face_floor_mmhg": 15.0,
+    "po2_core_floor_mmhg": 5.0,
+    "po2_anoxia_floor_mmhg": 0.5,
+    "vol_1_ieq_cm3": 1.7671458676442582e-06,
+    "ocr_mult_nominal_stimulated": 1.097,
+    "ocr_mult_nw08_vasc_stress": 1.3164,
+    "stromal_ocr_fraction": 0.15,
+    "d_insulin_hydrogel_cm2_s": 5e-07,
+    "d_insulin_free_interstitial_cm2_s": 1e-06,
+    "insulin_intrinsic_t50_min": 1.75,
+    "insulin_target_t50_min": 3.0,
+    "repo_constants_cross_verified": false,
+    "repo_iip0034_refs_cross_verified": false
+  },
+  "part_a_incumbent_route3p_failure_and_parity": {
+    "clean_35mmHg_65um": {
+      "grid": [
+        28,
+        28,
+        32
+      ],
+      "area_cm2": 333.3,
+      "loading_ieq_cm2": 1500.15,
+      "pitch_um": 104.155,
+      "h_slot_um": 180.0,
+      "cluster_diam_um": 65.0,
+      "bed_po2_mmhg": 35.0,
+      "fibrin_um": 0.0,
+      "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+      "worst_face_mmhg": 20.1252,
+      "worst_core_mmhg": 18.8875,
+      "passes_15_and_5": true,
+      "o2_rel_mass_balance_error": 7.8251e-16,
+      "o2_post_rel_residual": 2.2428e-15
+    },
+    "fibrin_10um_0p5D_35mmHg_65um_FAIL": {
+      "grid": [
+        28,
+        28,
+        32
+      ],
+      "area_cm2": 333.3,
+      "loading_ieq_cm2": 1500.15,
+      "pitch_um": 104.155,
+      "h_slot_um": 180.0,
+      "cluster_diam_um": 65.0,
+      "bed_po2_mmhg": 35.0,
+      "fibrin_um": 10.0,
+      "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+      "worst_face_mmhg": 14.7151,
+      "worst_core_mmhg": 13.4812,
+      "passes_15_and_5": false,
+      "o2_rel_mass_balance_error": 1.4581e-13,
+      "o2_post_rel_residual": 3.0152e-14
+    },
+    "fibrin_15um_0p5D_35mmHg_65um_FAIL": {
+      "grid": [
+        28,
+        28,
+        32
+      ],
+      "area_cm2": 333.3,
+      "loading_ieq_cm2": 1500.15,
+      "pitch_um": 104.155,
+      "h_slot_um": 180.0,
+      "cluster_diam_um": 65.0,
+      "bed_po2_mmhg": 35.0,
+      "fibrin_um": 15.0,
+      "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+      "worst_face_mmhg": 12.0792,
+      "worst_core_mmhg": 10.8523,
+      "passes_15_and_5": false,
+      "o2_rel_mass_balance_error": 3.9567e-16,
+      "o2_post_rel_residual": 1.7639e-14
+    },
+    "clean_30mmHg_KRBH_65um_FAIL": {
+      "grid": [
+        28,
+        28,
+        32
+      ],
+      "area_cm2": 333.3,
+      "loading_ieq_cm2": 1500.15,
+      "pitch_um": 104.155,
+      "h_slot_um": 180.0,
+      "cluster_diam_um": 65.0,
+      "bed_po2_mmhg": 30.0,
+      "fibrin_um": 0.0,
+      "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+      "worst_face_mmhg": 14.4198,
+      "worst_core_mmhg": 13.1252,
+      "passes_15_and_5": false,
+      "o2_rel_mass_balance_error": 1.2603e-14,
+      "o2_post_rel_residual": 2.2263e-15
+    },
+    "insulin_t50_clean_65um": {
+      "h_um": 180.0,
+      "pitch_um": 104.16,
+      "fibrin_um": 0.0,
+      "bilayer": true,
+      "top_adiabatic": false,
+      "grid": [
+        18,
+        18,
+        24
+      ],
+      "t50_3d_fvm_min": 2.8492,
+      "margin_below_3min_s": 9.05,
+      "passes_lt_3p0_min": true,
+      "ss_rel_mass_balance_error": 2.6645e-15,
+      "max_step_rel_mass_balance_error": 1.2154e-12,
+      "cumulative_rel_mass_balance_error": 9.9853e-13
+    },
+    "insulin_t50_10um_fibrin_65um_FAIL": {
+      "h_um": 180.0,
+      "pitch_um": 104.16,
+      "fibrin_um": 10.0,
+      "bilayer": true,
+      "top_adiabatic": false,
+      "grid": [
+        18,
+        18,
+        24
+      ],
+      "t50_3d_fvm_min": 3.4351,
+      "margin_below_3min_s": -26.1,
+      "passes_lt_3p0_min": false,
+      "ss_rel_mass_balance_error": 2.0428e-14,
+      "max_step_rel_mass_balance_error": 1.3323e-12,
+      "cumulative_rel_mass_balance_error": 9.5957e-13
+    },
+    "exact_iip0034_parity_lt_1e3_mmhg": true
+  },
+  "part_0_three_mesh_refinement_checks": {
+    "uniform_refinement_ratio_xyz": 1.5,
+    "r3p_ladder_nx_nz": [
+      [
+        16,
+        20
+      ],
+      [
+        24,
+        30
+      ],
+      [
+        36,
+        45
+      ]
+    ],
+    "r4_ladder_nx_nz": [
+      [
+        16,
+        16
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "route3p_65um_35mmHg_10umFibrin_face_ALL_FAIL": {
+      "uniform_refinement_ratio_xyz": 1.5,
+      "coarse_medium_fine_mmhg": [
+        14.704,
+        14.6917,
+        14.7529
+      ],
+      "raw_grid_min_max_mmhg": [
+        14.6917,
+        14.7529
+      ],
+      "max_spread_mmhg": 0.0612,
+      "raw_o2_rel_mass_balance_errors": [
+        1.5764e-13,
+        1.4016e-13,
+        1.3793e-13
+      ],
+      "convergence_type": "OSCILLATORY_STAIRCASE_BOUND",
+      "asymptotic_order_resolved": false,
+      "observed_order_p": null,
+      "asme_half_range_uncertainty_mmhg": 0.0306,
+      "conservative_bracket_covering_all_grids_mmhg": [
+        14.6611,
+        14.7835
+      ],
+      "diagnostic_note": "Voxelized spherical interface shifts discontinuously across Cartesian refinement; oscillatory half-range bracket reported."
+    },
+    "r4_omentum_65um_p150_40mmHg_20umBar_face_ALL_PASS": {
+      "uniform_refinement_ratio_xyz": 1.5,
+      "coarse_medium_fine_mmhg": [
+        32.5768,
+        32.7188,
+        32.8063
+      ],
+      "raw_grid_min_max_mmhg": [
+        32.5768,
+        32.8063
+      ],
+      "max_spread_mmhg": 0.2295,
+      "raw_o2_rel_mass_balance_errors": [
+        1.7114e-14,
+        1.0372e-15,
+        7.2601e-15
+      ],
+      "convergence_type": "MONOTONE_ASYMPTOTIC",
+      "asymptotic_order_resolved": true,
+      "observed_order_p": 1.194,
+      "gci_order_used": 1.194,
+      "gci_fine_mmhg": 0.1756,
+      "conservative_bracket_covering_all_grids_mmhg": [
+        32.5768,
+        32.9819
+      ]
+    },
+    "r4_omentum_tier1_1200IEQ_35mmHg_10umFib_lowD_KRBH_ALL_PASS": {
+      "uniform_refinement_ratio_xyz": 1.5,
+      "coarse_medium_fine_mmhg": [
+        16.4135,
+        16.4331,
+        16.5873
+      ],
+      "raw_grid_min_max_mmhg": [
+        16.4135,
+        16.5873
+      ],
+      "max_spread_mmhg": 0.1738,
+      "raw_o2_rel_mass_balance_errors": [
+        3.0665e-14,
+        2.6994e-14,
+        2.8173e-14
+      ],
+      "convergence_type": "MONOTONE_NON_ASYMPTOTIC_UNRESOLVED_ORDER",
+      "asymptotic_order_resolved": false,
+      "observed_order_p": -5.087,
+      "asme_half_range_uncertainty_mmhg": 0.0869,
+      "conservative_bracket_covering_all_grids_mmhg": [
+        16.3266,
+        16.6742
+      ],
+      "diagnostic_note": "Observed order is non-positive (not clamped); grid sequence is outside asymptotic regime due to discrete sphere voxelization."
+    },
+    "r4_omentum_tier2_1500IEQ_40mmHg_12umFib_lowD_KRBH_ALL_PASS": {
+      "uniform_refinement_ratio_xyz": 1.5,
+      "coarse_medium_fine_mmhg": [
+        16.6553,
+        16.5748,
+        16.6271
+      ],
+      "raw_grid_min_max_mmhg": [
+        16.5748,
+        16.6553
+      ],
+      "max_spread_mmhg": 0.0805,
+      "raw_o2_rel_mass_balance_errors": [
+        1.3366e-13,
+        1.3118e-13,
+        1.4218e-13
+      ],
+      "convergence_type": "OSCILLATORY_STAIRCASE_BOUND",
+      "asymptotic_order_resolved": false,
+      "observed_order_p": null,
+      "asme_half_range_uncertainty_mmhg": 0.0403,
+      "conservative_bracket_covering_all_grids_mmhg": [
+        16.5345,
+        16.6956
+      ],
+      "diagnostic_note": "Voxelized spherical interface shifts discontinuously across Cartesian refinement; oscillatory half-range bracket reported."
+    },
+    "r4_sars_65um_2500IEQ_35mmHg_10umFib_face_ALL_FAIL": {
+      "uniform_refinement_ratio_xyz": 1.5,
+      "coarse_medium_fine_mmhg": [
+        9.0181,
+        9.0579,
+        9.0342
+      ],
+      "raw_grid_min_max_mmhg": [
+        9.0181,
+        9.0579
+      ],
+      "max_spread_mmhg": 0.0398,
+      "raw_o2_rel_mass_balance_errors": [
+        1.195e-15,
+        1.5929e-15,
+        2.6552e-16
+      ],
+      "convergence_type": "OSCILLATORY_STAIRCASE_BOUND",
+      "asymptotic_order_resolved": false,
+      "observed_order_p": null,
+      "asme_half_range_uncertainty_mmhg": 0.0199,
+      "conservative_bracket_covering_all_grids_mmhg": [
+        8.9982,
+        9.0778
+      ],
+      "diagnostic_note": "Voxelized spherical interface shifts discontinuously across Cartesian refinement; oscillatory half-range bracket reported."
+    }
+  },
+  "part_b_demoted_r4_sars_free_audit": {
+    "disposition": "DEMOTED_TO_SECONDARY_BACKUP_LE_1200_IEQ_CM2_PLANAR_CARRIER_DUAL_FAILSAFE_Y_Z_ONLY_D1B_BARRED",
+    "eligible_arms_canonical_manifest": [
+      "ISLET1_DESIGN_Y_V3",
+      "ISLET1_ARM_Z_ENSC_V090"
+    ],
+    "barred_arms_canonical_manifest": [
+      "ISLET1_DESIGN_A_V080_REF",
+      "ISLET1_DESIGN_B_V090",
+      "ISLET1_DESIGN_X_V090",
+      "ISLET1_DESIGN_D1B_LEAN_K2"
+    ],
+    "clinical_bilayer_3d_fvm_stress": [
+      {
+        "site": "R4_SARS_Free_ClinicalAudit",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 2000.0,
+        "pitch_um": 90.21,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 78.06,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 0.0,
+        "d_matrix_cm2_s": 1.5e-05,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": true,
+        "worst_face_mmhg": 0.1198,
+        "worst_core_mmhg": 0.0536,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.1522,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 1.5706e-16,
+        "o2_post_rel_residual": 1.8359e-15,
+        "d_tag": "nom",
+        "alpha_tag": "nom"
+      },
+      {
+        "site": "R4_SARS_Free_ClinicalAudit",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 2500.0,
+        "pitch_um": 80.68,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 72.66,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 0.0,
+        "d_matrix_cm2_s": 1.5e-05,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": true,
+        "worst_face_mmhg": 0.0182,
+        "worst_core_mmhg": 0.0089,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.2608,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 0.0,
+        "o2_post_rel_residual": 2.1276e-15,
+        "d_tag": "nom",
+        "alpha_tag": "nom"
+      },
+      {
+        "site": "R4_SARS_Free_ClinicalAudit",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 2000.0,
+        "pitch_um": 90.21,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 78.06,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 0.0,
+        "d_matrix_cm2_s": 1.5e-05,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 21.1077,
+        "worst_core_mmhg": 19.7684,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": true,
+        "o2_rel_mass_balance_error": 3.9096e-16,
+        "o2_post_rel_residual": 2.2802e-15,
+        "d_tag": "nom",
+        "alpha_tag": "nom"
+      },
+      {
+        "site": "R4_SARS_Free_ClinicalAudit",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 2000.0,
+        "pitch_um": 90.21,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 78.06,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 10.0,
+        "d_matrix_cm2_s": 1.5e-05,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 13.9089,
+        "worst_core_mmhg": 12.5708,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 1.183e-15,
+        "o2_post_rel_residual": 7.8981e-15,
+        "d_tag": "nom",
+        "alpha_tag": "nom"
+      },
+      {
+        "site": "R4_SARS_Free_ClinicalAudit",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 2500.0,
+        "pitch_um": 80.68,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 72.66,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 0.0,
+        "d_matrix_cm2_s": 1.5e-05,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 17.914,
+        "worst_core_mmhg": 16.9812,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": true,
+        "o2_rel_mass_balance_error": 7.8357e-16,
+        "o2_post_rel_residual": 2.4705e-15,
+        "d_tag": "nom",
+        "alpha_tag": "nom"
+      },
+      {
+        "site": "R4_SARS_Free_ClinicalAudit",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 2500.0,
+        "pitch_um": 80.68,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 72.66,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 10.0,
+        "d_matrix_cm2_s": 1.5e-05,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 9.1491,
+        "worst_core_mmhg": 8.2313,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 1.0616e-15,
+        "o2_post_rel_residual": 1.0015e-14,
+        "d_tag": "nom",
+        "alpha_tag": "nom"
+      },
+      {
+        "site": "R4_SARS_Free_ClinicalAudit",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 2500.0,
+        "pitch_um": 80.68,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 72.66,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 30.0,
+        "bed_po2_bot_mmhg": 30.0,
+        "bed_po2_top_mmhg": 30.0,
+        "fibrin_um": 0.0,
+        "d_matrix_cm2_s": 1.5e-05,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 12.1393,
+        "worst_core_mmhg": 11.1668,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 6.165e-13,
+        "o2_post_rel_residual": 2.2747e-14,
+        "d_tag": "nom",
+        "alpha_tag": "KRBH"
+      },
+      {
+        "site": "R4_SARS_Free_ClinicalAudit",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 1500.0,
+        "pitch_um": 104.16,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 86.31,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 10.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 12.8957,
+        "worst_core_mmhg": 11.3649,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 7.9019e-16,
+        "o2_post_rel_residual": 5.8546e-15,
+        "d_tag": "lowD",
+        "alpha_tag": "KRBH"
+      },
+      {
+        "site": "R4_SARS_Free_ClinicalAudit",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 1200.0,
+        "pitch_um": 116.45,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 93.84,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 10.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 16.5345,
+        "worst_core_mmhg": 14.7321,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": true,
+        "o2_rel_mass_balance_error": 2.293e-14,
+        "o2_post_rel_residual": 7.1586e-15,
+        "d_tag": "lowD",
+        "alpha_tag": "KRBH"
+      }
+    ],
+    "unilateral_clinical_2500_insulin_t50_FAIL": {
+      "h_um": 120.0,
+      "pitch_um": 80.68,
+      "fibrin_um": 0.0,
+      "bilayer": true,
+      "top_adiabatic": true,
+      "grid": [
+        16,
+        16,
+        20
+      ],
+      "t50_3d_fvm_min": 3.4584,
+      "margin_below_3min_s": -27.51,
+      "passes_lt_3p0_min": false,
+      "ss_rel_mass_balance_error": 1.3034e-13,
+      "max_step_rel_mass_balance_error": 1.5401e-12,
+      "cumulative_rel_mass_balance_error": 9.6198e-13
+    },
+    "liang_2022_pmid36624157_subars_cohort_correction": "n=4 diabetic NHPs received sub-ARS implants within n=8 total (vs intramuscular comparators), under xenogeneic systemic IS.",
+    "wang_2024_pmid39326417_confounders": "N=1 recipient on maintenance tacrolimus from prior liver transplant; 1,488,283 IEQ (~19,843 IEQ/kg, ~3x adult 500k dose) in ~6 mL."
+  },
+  "part_c_lead_visceral_r4_omentum": {
+    "disposition": "PROSPECTIVE_STAGE0_HEAD_TO_HEAD_CANDIDATE_VS_ROUTE3P_PROMOTES_TO_LEAD_R4_ONLY_UPON_STAGE0_AND_LIVE_OQ012_GATES",
+    "live_odds_credit_today_pp": 0.0,
+    "eligible_arms_canonical_manifest": [
+      "ISLET1_DESIGN_Y_V3",
+      "ISLET1_DESIGN_D1B_LEAN_K2",
+      "ISLET1_ARM_Z_ENSC_V090"
+    ],
+    "clinical_matrix_lead": "GMP_AUTOLOGOUS_PLASMA_THROMBIN_OR_RESORBABLE_FIBRIN",
+    "ppcn_disposition": "STAGE0_RESEARCH_COMPARATOR_ONLY (Burke 2024 PMID:38848367: separate 4-animal PPCN-only biocompatibility cohort showed ~20% visually residual non-hydrolyzable pNIPAAm at 3 mo; distinct 2 autologous graft NHPs underwent partial pancreatectomy plus chemical beta-cell ablation and averaged 2.8 and 3.0 U/day supplemental insulin after month 1 [0/2 insulin independent]; 28 C LCST catheter-clogging risk, 0 human IND/DMF; post-omentectomy C-peptide extinction establishes assay-level localization in PPCN, NOT quantitative viable-cell mass retrieval in GMP fibrin).",
+    "clinical_and_nhp_evidence_fidelity": {
+      "nct02213003_miami_trial_results_2025_08_12": {
+        "enrollment_n": 3,
+        "hba1c_no_she_composite": "2/3 (66.7%)",
+        "procedural_complications": "3/3 (100%)",
+        "serious_adverse_events": "0/3 (0%)",
+        "primary_endpoint_window_days": [
+          28,
+          365
+        ],
+        "calendar_study_duration_years": 10
+      },
+      "verhoeff_2022_pmid35676866": {
+        "total_n": 264,
+        "extrahepatic_n": 9,
+        "extrahepatic_site_breakdown": {
+          "omental": 4,
+          "subcutaneous": 3,
+          "gastric": 2
+        },
+        "stimulated_c_peptide_comparison": "0.05 vs 1.2 nmol/L (P<0.001) pooled extrahepatic vs intraportal stimulated C-peptide at 1-3 months (NOT 1-year omental-specific)"
+      },
+      "van_hulle_2024_pmid38534981": {
+        "clamp_response": "2-8% of normal hyperglycemic clamp C-peptide in 4/7 recipients; 0/7 insulin-independent",
+        "suture_confounder_caution": "Polyglactin-910 suture subgroup caution; suture material is a plausible confounder, not a randomized causal proof of full efficacy rescue"
+      },
+      "deng_2023_pmid36863336": {
+        "nhp_n": 3,
+        "exogenous_insulin_continued_through_day": 28,
+        "sustained_insulin_independence_under_immunosuppression": "2/3 NHPs"
+      },
+      "burke_2024_pmid38848367": {
+        "ppcn_only_biocompatibility_cohort_n": 4,
+        "ppcn_only_3mo_visual_residual_pct": "~20% visually residual material",
+        "autologous_graft_cohort_n": 2,
+        "autologous_graft_model": "partial pancreatectomy + chemical beta-cell ablation (NOT total pancreatectomy)",
+        "autologous_graft_post_month1_insulin_u_day": [
+          2.8,
+          3.0
+        ],
+        "autologous_graft_complete_insulin_independence": "0/2"
+      },
+      "nct07503028_crg002_registry": "ClinicalTrials.gov registry entry without posted clinical results; not efficacy evidence.",
+      "pilot_sample_size_binomial_bounds": {
+        "porcine_0_of_6_one_sided_u95_pct": 39.3,
+        "nhp_3_of_4_exact_one_sided_l95_pct": 24.9,
+        "interpretation": "Pilot 0/6 (U95 = 39.3%) and 3/4 (L95 = 24.9%) gates provide Stage-1 feasibility filters, not powered pivotal statistical proof."
+      },
+      "dec009_primate_free_alignment": {
+        "primary_pathway": "DEC-009 0-NHP primate-free strategy: porcine surgical safety (R4O-04) + Pillar 1 humanized mouse efficacy + Pillar 2 50-donor Chandler loop + Pillar 1 Cohort-3 GLP biodistribution/erasure (with DEC-009 Pillar 3 reserved strictly for the separate post-launch companion-dog cIslet-1 track).",
+        "conditional_nhp_exception": "Any NHP cohort (R4O-05) is strictly optional/conditional and requires explicit DEC-009 FDA CBER INTERACT/Pre-IND agreement (dec009_fda_cber_nhp_exception_authorized=True)."
+      },
+      "gate0s_insulin_inventory_and_glucagon_tail_note": "Stage-0 ex-vivo rest qualification (H4-6-ExVivo) must pair OQ-018 shutoff t50 and first-phase AUC with Gate 0S total insulin-inventory reconciliation and full post-washout glucagon-tail completeness (not solely peak glucagon ratio).",
+      "c4_r4_route_cap_assumption_disclosure": "The c4_r4 = 0.87 route cap (with c4_univ = 0.95 and phi_r4 = 0.30) is a supplied prospective scenario parameter, not a statistically identified parameter from these small heterogeneous clinical cohorts; live Blueprint odds credit today is +0.00 pp."
+    },
+    "r4o_02_portal_fasl_ban_and_cuff_allowlist": {
+      "fasl_disposition": "UNCONDITIONAL_HARD_VETO_ON_ALL_FASL_AND_CD95_AGONISTS",
+      "strict_cuff_component_allowlist": [
+        "CCL22",
+        "CD200-ECD",
+        "IL18BP",
+        "IL1RN",
+        "THBD-M406L",
+        "sCR1_v2"
+      ]
+    },
+    "admitted_clinical_bilayer_operating_envelope": {
+      "tier_union_rule": "Monotone UNION of Tier-1 (load <= 1,200, min_bilateral_bed >= 35.0, fibrin <= 10.0) OR Tier-2 (load <= 1,500, min_bilateral_bed >= 40.0, fibrin <= 12.0), with mandatory STAGGERED_BILAYER layout, 100 <= H <= 120 um, 40 <= d_min <= d_rms3 <= d_p95 <= d_max <= 65 um, |z_c| >= 20.0 um, live GY-028 confocal wall clearance wall_clearance = H/2 - |z_c| - d_max/2 >= 7.5 um minimum, pitch_um > d_max, min_dist_um > d_max, lot OCR <= 1.097x, face O2 >= 15.0 mmHg, and core O2 >= 5.0 mmHg.",
+      "wall_clearance_definition": "wall_clearance = H/2 - |z_c| - d_max/2 >= 7.5 um minimum (live GY-028 confocal outer-cluster-to-slab-wall spacing; at H=120 um, d_max=65 um, |z_c|=20.0 um gives exact 7.50 um clearance).",
+      "tier1_primary_unconditional": {
+        "max_loading_ieq_cm2": 1200.0,
+        "min_bed_po2_mmhg": 35.0,
+        "max_fibrin_capsule_um": 10.0,
+        "slab_thickness_range_um": [
+          100.0,
+          120.0
+        ],
+        "cluster_diam_range_um": [
+          40.0,
+          65.0
+        ],
+        "min_staggered_plane_offset_um": 20.0,
+        "min_wall_clearance_um": 7.5,
+        "max_lot_ocr_mult": 1.097,
+        "bilateral_vascular_perfusion_mandatory": true,
+        "worst_admitted_corner_face_core_mmhg": [
+          16.5345,
+          14.7321
+        ],
+        "gy028_zc20_7p5um_face_core_mmhg": [
+          16.1228,
+          14.1638
+        ],
+        "max_admitted_t50_min": 2.7105,
+        "gy028_zc20_7p5um_t50_min": 2.729,
+        "all_admitted_corners_pass_o2_and_t50": true,
+        "corners": [
+          {
+            "site": "R4O_Tier1_Admitted_1200",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1200.0,
+            "pitch_um": 116.45,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 93.84,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 35.0,
+            "bed_po2_bot_mmhg": 35.0,
+            "bed_po2_top_mmhg": 35.0,
+            "fibrin_um": 0.0,
+            "d_matrix_cm2_s": 1.5e-05,
+            "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 26.1458,
+            "worst_core_mmhg": 24.1024,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 4.9393e-15,
+            "o2_post_rel_residual": 1.5451e-15,
+            "d_tag": "nom_1p50e5",
+            "alpha_tag": "nom_1p34e9"
+          },
+          {
+            "site": "R4O_Tier1_Admitted_1200",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1200.0,
+            "pitch_um": 116.45,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 93.84,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 35.0,
+            "bed_po2_bot_mmhg": 35.0,
+            "bed_po2_top_mmhg": 35.0,
+            "fibrin_um": 0.0,
+            "d_matrix_cm2_s": 1.5e-05,
+            "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 25.6606,
+            "worst_core_mmhg": 23.5055,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 1.3002e-16,
+            "o2_post_rel_residual": 1.5418e-15,
+            "d_tag": "nom_1p50e5",
+            "alpha_tag": "KRBH_1p27e9"
+          },
+          {
+            "site": "R4O_Tier1_Admitted_1200",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1200.0,
+            "pitch_um": 116.45,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 93.84,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 35.0,
+            "bed_po2_bot_mmhg": 35.0,
+            "bed_po2_top_mmhg": 35.0,
+            "fibrin_um": 0.0,
+            "d_matrix_cm2_s": 9.40254e-06,
+            "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 21.8941,
+            "worst_core_mmhg": 20.2275,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 2.3453e-15,
+            "o2_post_rel_residual": 1.5537e-15,
+            "d_tag": "lowD_0p94e5",
+            "alpha_tag": "nom_1p34e9"
+          },
+          {
+            "site": "R4O_Tier1_Admitted_1200",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1200.0,
+            "pitch_um": 116.45,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 93.84,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 35.0,
+            "bed_po2_bot_mmhg": 35.0,
+            "bed_po2_top_mmhg": 35.0,
+            "fibrin_um": 0.0,
+            "d_matrix_cm2_s": 9.40254e-06,
+            "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 21.18,
+            "worst_core_mmhg": 19.4229,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 5.2145e-16,
+            "o2_post_rel_residual": 1.779e-15,
+            "d_tag": "lowD_0p94e5",
+            "alpha_tag": "KRBH_1p27e9"
+          },
+          {
+            "site": "R4O_Tier1_Admitted_1200",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1200.0,
+            "pitch_um": 116.45,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 93.84,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 35.0,
+            "bed_po2_bot_mmhg": 35.0,
+            "bed_po2_top_mmhg": 35.0,
+            "fibrin_um": 10.0,
+            "d_matrix_cm2_s": 1.5e-05,
+            "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 21.7469,
+            "worst_core_mmhg": 19.6393,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 7.824e-16,
+            "o2_post_rel_residual": 8.0737e-15,
+            "d_tag": "nom_1p50e5",
+            "alpha_tag": "nom_1p34e9"
+          },
+          {
+            "site": "R4O_Tier1_Admitted_1200",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1200.0,
+            "pitch_um": 116.45,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 93.84,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 35.0,
+            "bed_po2_bot_mmhg": 35.0,
+            "bed_po2_top_mmhg": 35.0,
+            "fibrin_um": 10.0,
+            "d_matrix_cm2_s": 1.5e-05,
+            "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 21.0256,
+            "worst_core_mmhg": 18.8036,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 2.0877e-15,
+            "o2_post_rel_residual": 8.8654e-15,
+            "d_tag": "nom_1p50e5",
+            "alpha_tag": "KRBH_1p27e9"
+          },
+          {
+            "site": "R4O_Tier1_Admitted_1200",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1200.0,
+            "pitch_um": 116.45,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 93.84,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 35.0,
+            "bed_po2_bot_mmhg": 35.0,
+            "bed_po2_top_mmhg": 35.0,
+            "fibrin_um": 10.0,
+            "d_matrix_cm2_s": 9.40254e-06,
+            "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 17.4772,
+            "worst_core_mmhg": 15.7662,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 9.4232e-15,
+            "o2_post_rel_residual": 5.4299e-15,
+            "d_tag": "lowD_0p94e5",
+            "alpha_tag": "nom_1p34e9"
+          },
+          {
+            "site": "R4O_Tier1_Admitted_1200",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1200.0,
+            "pitch_um": 116.45,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 93.84,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 35.0,
+            "bed_po2_bot_mmhg": 35.0,
+            "bed_po2_top_mmhg": 35.0,
+            "fibrin_um": 10.0,
+            "d_matrix_cm2_s": 9.40254e-06,
+            "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 16.5345,
+            "worst_core_mmhg": 14.7321,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 2.293e-14,
+            "o2_post_rel_residual": 7.1586e-15,
+            "d_tag": "lowD_0p94e5",
+            "alpha_tag": "KRBH_1p27e9"
+          },
+          {
+            "site": "R4O_Tier1_Admitted_1200",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1200.0,
+            "pitch_um": 116.45,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 93.84,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 40.0,
+            "bed_po2_bot_mmhg": 40.0,
+            "bed_po2_top_mmhg": 40.0,
+            "fibrin_um": 0.0,
+            "d_matrix_cm2_s": 9.40254e-06,
+            "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 26.1294,
+            "worst_core_mmhg": 24.365,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 6.496e-16,
+            "o2_post_rel_residual": 1.3446e-15,
+            "d_tag": "lowD_0p94e5",
+            "alpha_tag": "KRBH_1p27e9"
+          },
+          {
+            "site": "R4O_Tier1_Admitted_1200",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1200.0,
+            "pitch_um": 116.45,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 93.84,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 40.0,
+            "bed_po2_bot_mmhg": 40.0,
+            "bed_po2_top_mmhg": 40.0,
+            "fibrin_um": 10.0,
+            "d_matrix_cm2_s": 9.40254e-06,
+            "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 21.4324,
+            "worst_core_mmhg": 19.6182,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 1.9552e-15,
+            "o2_post_rel_residual": 5.5922e-15,
+            "d_tag": "lowD_0p94e5",
+            "alpha_tag": "KRBH_1p27e9"
+          },
+          {
+            "site": "R4O_Tier1_Admitted_1200",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1200.0,
+            "pitch_um": 116.45,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 93.84,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 45.0,
+            "bed_po2_bot_mmhg": 45.0,
+            "bed_po2_top_mmhg": 45.0,
+            "fibrin_um": 0.0,
+            "d_matrix_cm2_s": 9.40254e-06,
+            "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 31.0943,
+            "worst_core_mmhg": 29.325,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 2.7219e-15,
+            "o2_post_rel_residual": 1.3659e-15,
+            "d_tag": "lowD_0p94e5",
+            "alpha_tag": "KRBH_1p27e9"
+          },
+          {
+            "site": "R4O_Tier1_Admitted_1200",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1200.0,
+            "pitch_um": 116.45,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 93.84,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 45.0,
+            "bed_po2_bot_mmhg": 45.0,
+            "bed_po2_top_mmhg": 45.0,
+            "fibrin_um": 10.0,
+            "d_matrix_cm2_s": 9.40254e-06,
+            "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 26.3666,
+            "worst_core_mmhg": 24.545,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 5.1965e-16,
+            "o2_post_rel_residual": 5.6872e-15,
+            "d_tag": "lowD_0p94e5",
+            "alpha_tag": "KRBH_1p27e9"
+          }
+        ],
+        "safety_margin_12um_check": {
+          "site": "R4O_Tier1_Margin_1200_12um",
+          "grid": [
+            20,
+            20,
+            20
+          ],
+          "loading_ieq_cm2": 1200.0,
+          "pitch_um": 116.45,
+          "h_um": 120.0,
+          "z_c_um": 22.5,
+          "wall_clearance_um": 5.0,
+          "min_cross_plane_center_dist_um": 93.84,
+          "ocr_mult": 1.097,
+          "bed_po2_mmhg": 35.0,
+          "bed_po2_bot_mmhg": 35.0,
+          "bed_po2_top_mmhg": 35.0,
+          "fibrin_um": 12.0,
+          "d_matrix_cm2_s": 9.40254e-06,
+          "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+          "top_adiabatic": false,
+          "worst_face_mmhg": 15.6234,
+          "worst_core_mmhg": 13.8182,
+          "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+          "passes_15_and_5": true,
+          "o2_rel_mass_balance_error": 1.064e-13,
+          "o2_post_rel_residual": 2.8644e-14
+        }
+      },
+      "tier2_high_perfusion_gated": {
+        "max_loading_ieq_cm2": 1500.0,
+        "min_measured_bed_po2_mmhg": 40.0,
+        "max_fibrin_capsule_um": 12.0,
+        "slab_thickness_range_um": [
+          100.0,
+          120.0
+        ],
+        "cluster_diam_range_um": [
+          40.0,
+          65.0
+        ],
+        "min_staggered_plane_offset_um": 20.0,
+        "min_wall_clearance_um": 7.5,
+        "max_lot_ocr_mult": 1.097,
+        "bilateral_vascular_perfusion_mandatory": true,
+        "worst_admitted_corner_face_core_mmhg": [
+          16.582,
+          15.0349
+        ],
+        "gy028_zc20_7p5um_face_core_mmhg": [
+          16.1438,
+          14.4943
+        ],
+        "max_admitted_t50_min": 2.7935,
+        "gy028_zc20_7p5um_t50_min": 2.8125,
+        "all_admitted_corners_pass_o2_and_t50": true,
+        "corners": [
+          {
+            "site": "R4O_Tier2_Admitted_1500_Bed40",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1500.0,
+            "pitch_um": 104.16,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 86.31,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 40.0,
+            "bed_po2_bot_mmhg": 40.0,
+            "bed_po2_top_mmhg": 40.0,
+            "fibrin_um": 0.0,
+            "d_matrix_cm2_s": 9.40254e-06,
+            "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 23.5282,
+            "worst_core_mmhg": 22.0091,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 2.6017e-15,
+            "o2_post_rel_residual": 1.5711e-15,
+            "d_tag": "lowD_0p94e5",
+            "alpha_tag": "KRBH_1p27e9"
+          },
+          {
+            "site": "R4O_Tier2_Admitted_1500_Bed40",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1500.0,
+            "pitch_um": 104.16,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 86.31,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 40.0,
+            "bed_po2_bot_mmhg": 40.0,
+            "bed_po2_top_mmhg": 40.0,
+            "fibrin_um": 10.0,
+            "d_matrix_cm2_s": 1.5e-05,
+            "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 23.7807,
+            "worst_core_mmhg": 21.9904,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 2.6029e-15,
+            "o2_post_rel_residual": 9.6453e-15,
+            "d_tag": "nom_1p50e5",
+            "alpha_tag": "nom_1p34e9"
+          },
+          {
+            "site": "R4O_Tier2_Admitted_1500_Bed40",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1500.0,
+            "pitch_um": 104.16,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 86.31,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 40.0,
+            "bed_po2_bot_mmhg": 40.0,
+            "bed_po2_top_mmhg": 40.0,
+            "fibrin_um": 10.0,
+            "d_matrix_cm2_s": 1.5e-05,
+            "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 22.8977,
+            "worst_core_mmhg": 21.0102,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 7.8135e-16,
+            "o2_post_rel_residual": 8.231e-15,
+            "d_tag": "nom_1p50e5",
+            "alpha_tag": "KRBH_1p27e9"
+          },
+          {
+            "site": "R4O_Tier2_Admitted_1500_Bed40",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1500.0,
+            "pitch_um": 104.16,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 86.31,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 40.0,
+            "bed_po2_bot_mmhg": 40.0,
+            "bed_po2_top_mmhg": 40.0,
+            "fibrin_um": 10.0,
+            "d_matrix_cm2_s": 9.40254e-06,
+            "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 18.8589,
+            "worst_core_mmhg": 17.391,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 6.6606e-15,
+            "o2_post_rel_residual": 7.1606e-15,
+            "d_tag": "lowD_0p94e5",
+            "alpha_tag": "nom_1p34e9"
+          },
+          {
+            "site": "R4O_Tier2_Admitted_1500_Bed40",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1500.0,
+            "pitch_um": 104.16,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 86.31,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 40.0,
+            "bed_po2_bot_mmhg": 40.0,
+            "bed_po2_top_mmhg": 40.0,
+            "fibrin_um": 10.0,
+            "d_matrix_cm2_s": 9.40254e-06,
+            "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 17.7212,
+            "worst_core_mmhg": 16.1749,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 3.0594e-14,
+            "o2_post_rel_residual": 8.5497e-15,
+            "d_tag": "lowD_0p94e5",
+            "alpha_tag": "KRBH_1p27e9"
+          },
+          {
+            "site": "R4O_Tier2_Admitted_1500_Bed40",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1500.0,
+            "pitch_um": 104.16,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 86.31,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 40.0,
+            "bed_po2_bot_mmhg": 40.0,
+            "bed_po2_top_mmhg": 40.0,
+            "fibrin_um": 12.0,
+            "d_matrix_cm2_s": 1.5e-05,
+            "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 22.6839,
+            "worst_core_mmhg": 20.8934,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 3.5168e-15,
+            "o2_post_rel_residual": 9.8765e-15,
+            "d_tag": "nom_1p50e5",
+            "alpha_tag": "nom_1p34e9"
+          },
+          {
+            "site": "R4O_Tier2_Admitted_1500_Bed40",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1500.0,
+            "pitch_um": 104.16,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 86.31,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 40.0,
+            "bed_po2_bot_mmhg": 40.0,
+            "bed_po2_top_mmhg": 40.0,
+            "fibrin_um": 12.0,
+            "d_matrix_cm2_s": 1.5e-05,
+            "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 21.7432,
+            "worst_core_mmhg": 19.8558,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 1.5641e-15,
+            "o2_post_rel_residual": 9.7737e-15,
+            "d_tag": "nom_1p50e5",
+            "alpha_tag": "KRBH_1p27e9"
+          },
+          {
+            "site": "R4O_Tier2_Admitted_1500_Bed40",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1500.0,
+            "pitch_um": 104.16,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 86.31,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 40.0,
+            "bed_po2_bot_mmhg": 40.0,
+            "bed_po2_top_mmhg": 40.0,
+            "fibrin_um": 12.0,
+            "d_matrix_cm2_s": 9.40254e-06,
+            "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 17.773,
+            "worst_core_mmhg": 16.3038,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 3.1119e-14,
+            "o2_post_rel_residual": 9.7661e-15,
+            "d_tag": "lowD_0p94e5",
+            "alpha_tag": "nom_1p34e9"
+          },
+          {
+            "site": "R4O_Tier2_Admitted_1500_Bed40",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1500.0,
+            "pitch_um": 104.16,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 86.31,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 40.0,
+            "bed_po2_bot_mmhg": 40.0,
+            "bed_po2_top_mmhg": 40.0,
+            "fibrin_um": 12.0,
+            "d_matrix_cm2_s": 9.40254e-06,
+            "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 16.582,
+            "worst_core_mmhg": 15.0349,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 1.4493e-13,
+            "o2_post_rel_residual": 3.2848e-14,
+            "d_tag": "lowD_0p94e5",
+            "alpha_tag": "KRBH_1p27e9"
+          },
+          {
+            "site": "R4O_Tier2_Admitted_1500_Bed40",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1500.0,
+            "pitch_um": 104.16,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 86.31,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 45.0,
+            "bed_po2_bot_mmhg": 45.0,
+            "bed_po2_top_mmhg": 45.0,
+            "fibrin_um": 0.0,
+            "d_matrix_cm2_s": 9.40254e-06,
+            "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 28.4796,
+            "worst_core_mmhg": 26.9554,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 7.3945e-15,
+            "o2_post_rel_residual": 1.6187e-15,
+            "d_tag": "lowD_0p94e5",
+            "alpha_tag": "KRBH_1p27e9"
+          },
+          {
+            "site": "R4O_Tier2_Admitted_1500_Bed40",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1500.0,
+            "pitch_um": 104.16,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 86.31,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 45.0,
+            "bed_po2_bot_mmhg": 45.0,
+            "bed_po2_top_mmhg": 45.0,
+            "fibrin_um": 10.0,
+            "d_matrix_cm2_s": 9.40254e-06,
+            "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 22.6165,
+            "worst_core_mmhg": 21.0615,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 5.2069e-15,
+            "o2_post_rel_residual": 6.2035e-15,
+            "d_tag": "lowD_0p94e5",
+            "alpha_tag": "KRBH_1p27e9"
+          },
+          {
+            "site": "R4O_Tier2_Admitted_1500_Bed40",
+            "grid": [
+              20,
+              20,
+              20
+            ],
+            "loading_ieq_cm2": 1500.0,
+            "pitch_um": 104.16,
+            "h_um": 120.0,
+            "z_c_um": 22.5,
+            "wall_clearance_um": 5.0,
+            "min_cross_plane_center_dist_um": 86.31,
+            "ocr_mult": 1.097,
+            "bed_po2_mmhg": 45.0,
+            "bed_po2_bot_mmhg": 45.0,
+            "bed_po2_top_mmhg": 45.0,
+            "fibrin_um": 12.0,
+            "d_matrix_cm2_s": 9.40254e-06,
+            "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+            "top_adiabatic": false,
+            "worst_face_mmhg": 21.4596,
+            "worst_core_mmhg": 19.9026,
+            "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+            "passes_15_and_5": true,
+            "o2_rel_mass_balance_error": 2.3452e-15,
+            "o2_post_rel_residual": 7.4496e-15,
+            "d_tag": "lowD_0p94e5",
+            "alpha_tag": "KRBH_1p27e9"
+          }
+        ]
+      },
+      "retired_out_of_envelope_limits": [
+        "1,800 IEQ/cm^2 clinical cap (RETIRED: fails at 35 mmHg/low-D/10 um and 40 mmHg/low-D/KRBH/10 um)",
+        "1,500 IEQ/cm^2 at 35 mmHg (RETIRED: fails low-D/10 um at 14.00/12.90 mmHg -> strictly gated to min bilateral bed >= 40 mmHg)",
+        "19 um fibrin capsule (RETIRED: fails insulin shutoff t50 = 3.0793-3.0806 > 3.0 min)",
+        "Back-to-back unperfused folded stacking (two-plane overload surrogate 2,400 IEQ/cm^2: 0 um face/core = 12.0622/11.3664 mmHg, 10 um face/core = 4.4184/3.7651 mmHg; 3,000 IEQ/cm^2: 0 um 7.6154/7.1684, 10 um 1.1368/0.8304; retired 3,600: 0 um 4.0060/3.7942, 10 um 0.3295/0.2574 mmHg)",
+        "Unilateral acute perfusion (fails at 0.27-0.01 mmHg)",
+        "Midplane-shifted bilayer |z_c| = 10 um (fails at 14.6028/13.9908 mmHg -> |z_c| >= 20.0 um AND live GY-028 wall_clearance >= 7.5 um mandatory)",
+        "+10% lot OCR (fails at 14.6341/14.3183 mmHg -> lot OCR <= 1.097x mandatory)",
+        "Asymmetric bilateral bed 25/45 mmHg mean 35 (fails at 14.9212 mmHg -> min(bot, top) >= tier floor mandatory)",
+        "Same-load/depth 65 um monolayer H=120 um (fails at 14.0490/13.1827 mmHg -> STAGGERED_BILAYER layout mandatory)",
+        "Implied leaf overload 500k/300 cm^2 = 1,666.67 IEQ/cm^2 and degraded 0.75x low-D matrix (both FAIL 15 mmHg face floor -> per-leaf area/IEQ & D_O2 >= 9.40254e-10 m^2/s mandatory)"
+      ]
+    },
+    "out_of_envelope_fail_proofs_ALL_FAIL": [
+      {
+        "site": "FAIL_1500_at_35mmHg_lowD_nom_10um",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 1500.0,
+        "pitch_um": 104.16,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 86.31,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 10.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 14.0049,
+        "worst_core_mmhg": 12.5496,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 1.3144e-15,
+        "o2_post_rel_residual": 5.4836e-15,
+        "d_tag": "lowD",
+        "alpha_tag": "nom"
+      },
+      {
+        "site": "FAIL_1500_at_35mmHg_lowD_KRBH_10um",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 1500.0,
+        "pitch_um": 104.16,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 86.31,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 10.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 12.8957,
+        "worst_core_mmhg": 11.3649,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 7.9019e-16,
+        "o2_post_rel_residual": 5.8546e-15,
+        "d_tag": "lowD",
+        "alpha_tag": "KRBH"
+      },
+      {
+        "site": "FAIL_1800_RETIRED_35mmHg_lowD_nom_10um",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 1800.0,
+        "pitch_um": 95.08,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 80.9,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 10.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 10.5543,
+        "worst_core_mmhg": 9.4303,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 3.1744e-15,
+        "o2_post_rel_residual": 5.4277e-15,
+        "d_tag": "lowD",
+        "alpha_tag": "nom"
+      },
+      {
+        "site": "FAIL_1800_RETIRED_35mmHg_lowD_KRBH_10um",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 1800.0,
+        "pitch_um": 95.08,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 80.9,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 10.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 9.3093,
+        "worst_core_mmhg": 8.1303,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 3.9818e-16,
+        "o2_post_rel_residual": 5.4169e-15,
+        "d_tag": "lowD",
+        "alpha_tag": "KRBH"
+      },
+      {
+        "site": "FAIL_1800_RETIRED_35mmHg_lowD_nom_19um_BOTH_FAIL",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 1800.0,
+        "pitch_um": 95.08,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 80.9,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 19.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 5.4495,
+        "worst_core_mmhg": 4.3622,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 2.7113e-16,
+        "o2_post_rel_residual": 8.2888e-15,
+        "d_tag": "lowD",
+        "alpha_tag": "nom"
+      },
+      {
+        "site": "FAIL_1800_RETIRED_40mmHg_lowD_KRBH_10um",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 1800.0,
+        "pitch_um": 95.08,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 80.9,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 40.0,
+        "bed_po2_bot_mmhg": 40.0,
+        "bed_po2_top_mmhg": 40.0,
+        "fibrin_um": 10.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 13.9972,
+        "worst_core_mmhg": 12.7989,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 2.6258e-16,
+        "o2_post_rel_residual": 6.7779e-15,
+        "d_tag": "lowD",
+        "alpha_tag": "KRBH"
+      },
+      {
+        "site": "FAIL_2500_OVERLOADED_35mmHg_lowD_0um",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 2500.0,
+        "pitch_um": 80.68,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 72.66,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 0.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 11.5405,
+        "worst_core_mmhg": 10.8622,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 3.9488e-16,
+        "o2_post_rel_residual": 2.3341e-15,
+        "d_tag": "lowD",
+        "alpha_tag": "nom"
+      },
+      {
+        "site": "FAIL_STACKED_BACK_TO_BACK_3000_DOUBLED_TIER2_35mmHg_lowD_0um",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 3000.0,
+        "pitch_um": 73.65,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 68.83,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 0.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 7.6154,
+        "worst_core_mmhg": 7.1684,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 1.3283e-16,
+        "o2_post_rel_residual": 2.98e-15,
+        "d_tag": "lowD",
+        "alpha_tag": "nom"
+      },
+      {
+        "site": "FAIL_STACKED_BACK_TO_BACK_3000_DOUBLED_TIER2_35mmHg_lowD_10um",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 3000.0,
+        "pitch_um": 73.65,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 68.83,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 10.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 1.1368,
+        "worst_core_mmhg": 0.8304,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 2.054e-15,
+        "o2_post_rel_residual": 8.1101e-15,
+        "d_tag": "lowD",
+        "alpha_tag": "nom"
+      },
+      {
+        "site": "FAIL_STACKED_BACK_TO_BACK_3600_RETIRED_OVERLOAD_35mmHg_lowD_0um",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 3600.0,
+        "pitch_um": 67.24,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 65.46,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 0.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 4.006,
+        "worst_core_mmhg": 3.7942,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 2.1637e-15,
+        "o2_post_rel_residual": 2.8494e-15,
+        "d_tag": "lowD",
+        "alpha_tag": "nom"
+      },
+      {
+        "site": "FAIL_STACKED_BACK_TO_BACK_3600_RETIRED_OVERLOAD_35mmHg_lowD_10um",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 3600.0,
+        "pitch_um": 67.24,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 65.46,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 10.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 0.3295,
+        "worst_core_mmhg": 0.2574,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.183,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 3.2397e-16,
+        "o2_post_rel_residual": 7.4771e-15,
+        "d_tag": "lowD",
+        "alpha_tag": "nom"
+      },
+      {
+        "site": "FAIL_UNILATERAL_1200_35mmHg_lowD_0um",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 1200.0,
+        "pitch_um": 116.45,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 93.84,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 0.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": true,
+        "worst_face_mmhg": 0.2692,
+        "worst_core_mmhg": 0.1453,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0833,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 2.6732e-15,
+        "o2_post_rel_residual": 1.5126e-15,
+        "d_tag": "lowD",
+        "alpha_tag": "nom"
+      },
+      {
+        "site": "FAIL_UNILATERAL_1500_35mmHg_lowD_0um",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 1500.0,
+        "pitch_um": 104.16,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 86.31,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 0.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": true,
+        "worst_face_mmhg": 0.0624,
+        "worst_core_mmhg": 0.0283,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.2036,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 3.2825e-16,
+        "o2_post_rel_residual": 1.6951e-15,
+        "d_tag": "lowD",
+        "alpha_tag": "nom"
+      },
+      {
+        "site": "FAIL_UNILATERAL_1500_40mmHg_lowD_10um",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 1500.0,
+        "pitch_um": 104.16,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 86.31,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 40.0,
+        "bed_po2_bot_mmhg": 40.0,
+        "bed_po2_top_mmhg": 40.0,
+        "fibrin_um": 10.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": true,
+        "worst_face_mmhg": 0.0361,
+        "worst_core_mmhg": 0.0153,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.2534,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 1.5675e-15,
+        "o2_post_rel_residual": 4.9355e-15,
+        "d_tag": "lowD",
+        "alpha_tag": "nom"
+      },
+      {
+        "site": "FAIL_UNILATERAL_1800_40mmHg_lowD_10um",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 1800.0,
+        "pitch_um": 95.08,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 80.9,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 40.0,
+        "bed_po2_bot_mmhg": 40.0,
+        "bed_po2_top_mmhg": 40.0,
+        "fibrin_um": 10.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": true,
+        "worst_face_mmhg": 0.0096,
+        "worst_core_mmhg": 0.0043,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.3365,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 1.9351e-16,
+        "o2_post_rel_residual": 4.3399e-15,
+        "d_tag": "lowD",
+        "alpha_tag": "nom"
+      }
+    ],
+    "stacked_doubled_tier1_2400_fail_proofs_ALL_FAIL": [
+      {
+        "site": "FAIL_TWO_PLANE_OVERLOAD_SURROGATE_2400_DOUBLED_TIER1_35mmHg_lowD_0um",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 2400.0,
+        "pitch_um": 82.35,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 73.59,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 0.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 12.0622,
+        "worst_core_mmhg": 11.3664,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 7.8917e-16,
+        "o2_post_rel_residual": 2.0731e-15,
+        "geometry_model_note": "Two-plane overload surrogate for doubled Tier-1 (2,400 IEQ/cm^2) unperfused stacking"
+      },
+      {
+        "site": "FAIL_TWO_PLANE_OVERLOAD_SURROGATE_2400_DOUBLED_TIER1_35mmHg_lowD_10um",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 2400.0,
+        "pitch_um": 82.35,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 73.59,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 10.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 4.4184,
+        "worst_core_mmhg": 3.7651,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 1.0877e-15,
+        "o2_post_rel_residual": 6.1577e-15,
+        "geometry_model_note": "Two-plane overload surrogate for doubled Tier-1 (2,400 IEQ/cm^2) unperfused stacking"
+      }
+    ],
+    "round3_physical_placement_ocr_asymmetry_and_layout_fail_proofs": {
+      "proof_1_midplane_shift_zc10_FAIL_vs_zc20_floor_PASS": {
+        "gate33_rule_proven": "|z_c| >= 20.0 um AND live GY-028 confocal wall clearance wall_clearance = H/2 - |z_c| - d_max/2 >= 7.5 um minimum mandatory (at H=120 um, d_max=65 um, |z_c|=20.0 um gives exact 7.50 um clearance and passes at 16.1228/14.1638 mmHg Tier-1 and 16.1438/14.4943 mmHg Tier-2); closer midplane placements (|z_c|=10 um) breach the 15.0 mmHg face floor.",
+        "tier1_zc10_FAIL": {
+          "site": "FAIL_MIDPLANE_SHIFT_ZC10_TIER1_1200_35mmHg_10um_lowD_KRBH",
+          "grid": [
+            20,
+            20,
+            20
+          ],
+          "loading_ieq_cm2": 1200.0,
+          "pitch_um": 116.45,
+          "h_um": 120.0,
+          "z_c_um": 10.0,
+          "wall_clearance_um": 17.5,
+          "min_cross_plane_center_dist_um": 84.74,
+          "ocr_mult": 1.097,
+          "bed_po2_mmhg": 35.0,
+          "bed_po2_bot_mmhg": 35.0,
+          "bed_po2_top_mmhg": 35.0,
+          "fibrin_um": 10.0,
+          "d_matrix_cm2_s": 9.40254e-06,
+          "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+          "top_adiabatic": false,
+          "worst_face_mmhg": 14.6028,
+          "worst_core_mmhg": 12.55,
+          "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+          "passes_15_and_5": false,
+          "o2_rel_mass_balance_error": 2.6307e-16,
+          "o2_post_rel_residual": 5.469e-15
+        },
+        "tier2_zc10_FAIL": {
+          "site": "FAIL_MIDPLANE_SHIFT_ZC10_TIER2_1500_40mmHg_12um_lowD_KRBH",
+          "grid": [
+            20,
+            20,
+            20
+          ],
+          "loading_ieq_cm2": 1500.0,
+          "pitch_um": 104.16,
+          "h_um": 120.0,
+          "z_c_um": 10.0,
+          "wall_clearance_um": 17.5,
+          "min_cross_plane_center_dist_um": 76.32,
+          "ocr_mult": 1.097,
+          "bed_po2_mmhg": 40.0,
+          "bed_po2_bot_mmhg": 40.0,
+          "bed_po2_top_mmhg": 40.0,
+          "fibrin_um": 12.0,
+          "d_matrix_cm2_s": 9.40254e-06,
+          "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+          "top_adiabatic": false,
+          "worst_face_mmhg": 13.9908,
+          "worst_core_mmhg": 12.3771,
+          "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+          "passes_15_and_5": false,
+          "o2_rel_mass_balance_error": 1.5788e-15,
+          "o2_post_rel_residual": 6.2757e-15
+        },
+        "tier1_zc20_floor_PASS": {
+          "site": "PASS_FLOOR_ZC20_TIER1_1200_35mmHg_10um_lowD_KRBH",
+          "grid": [
+            20,
+            20,
+            20
+          ],
+          "loading_ieq_cm2": 1200.0,
+          "pitch_um": 116.45,
+          "h_um": 120.0,
+          "z_c_um": 20.0,
+          "wall_clearance_um": 7.5,
+          "min_cross_plane_center_dist_um": 91.55,
+          "ocr_mult": 1.097,
+          "bed_po2_mmhg": 35.0,
+          "bed_po2_bot_mmhg": 35.0,
+          "bed_po2_top_mmhg": 35.0,
+          "fibrin_um": 10.0,
+          "d_matrix_cm2_s": 9.40254e-06,
+          "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+          "top_adiabatic": false,
+          "worst_face_mmhg": 16.1228,
+          "worst_core_mmhg": 14.1638,
+          "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+          "passes_15_and_5": true,
+          "o2_rel_mass_balance_error": 5.9798e-14,
+          "o2_post_rel_residual": 1.5955e-14
+        },
+        "tier2_zc20_floor_PASS": {
+          "site": "PASS_FLOOR_ZC20_TIER2_1500_40mmHg_12um_lowD_KRBH",
+          "grid": [
+            20,
+            20,
+            20
+          ],
+          "loading_ieq_cm2": 1500.0,
+          "pitch_um": 104.16,
+          "h_um": 120.0,
+          "z_c_um": 20.0,
+          "wall_clearance_um": 7.5,
+          "min_cross_plane_center_dist_um": 83.81,
+          "ocr_mult": 1.097,
+          "bed_po2_mmhg": 40.0,
+          "bed_po2_bot_mmhg": 40.0,
+          "bed_po2_top_mmhg": 40.0,
+          "fibrin_um": 12.0,
+          "d_matrix_cm2_s": 9.40254e-06,
+          "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+          "top_adiabatic": false,
+          "worst_face_mmhg": 16.1438,
+          "worst_core_mmhg": 14.4943,
+          "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+          "passes_15_and_5": true,
+          "o2_rel_mass_balance_error": 3.3755e-13,
+          "o2_post_rel_residual": 7.0166e-14
+        }
+      },
+      "proof_2_lot_ocr_plus10pct_FAIL": {
+        "gate33_rule_proven": "Measured lot OCR multiplier <= 1.097x reference is mandatory; +10% lot OCR breaches the 15.0 mmHg face floor in both tiers.",
+        "tier1_plus10pct_ocr_FAIL": {
+          "site": "FAIL_LOT_OCR_PLUS10PCT_TIER1_1200_35mmHg_10um_lowD_KRBH",
+          "grid": [
+            24,
+            24,
+            24
+          ],
+          "loading_ieq_cm2": 1200.0,
+          "pitch_um": 116.45,
+          "h_um": 120.0,
+          "z_c_um": 22.5,
+          "wall_clearance_um": 5.0,
+          "min_cross_plane_center_dist_um": 93.84,
+          "ocr_mult": 1.2067,
+          "bed_po2_mmhg": 35.0,
+          "bed_po2_bot_mmhg": 35.0,
+          "bed_po2_top_mmhg": 35.0,
+          "fibrin_um": 10.0,
+          "d_matrix_cm2_s": 9.40254e-06,
+          "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+          "top_adiabatic": false,
+          "worst_face_mmhg": 14.6341,
+          "worst_core_mmhg": 12.6906,
+          "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+          "passes_15_and_5": false,
+          "o2_rel_mass_balance_error": 4.4726e-13,
+          "o2_post_rel_residual": 9.4673e-14
+        },
+        "tier2_plus10pct_ocr_FAIL": {
+          "site": "FAIL_LOT_OCR_PLUS10PCT_TIER2_1500_40mmHg_12um_lowD_KRBH",
+          "grid": [
+            24,
+            24,
+            24
+          ],
+          "loading_ieq_cm2": 1500.0,
+          "pitch_um": 104.16,
+          "h_um": 120.0,
+          "z_c_um": 22.5,
+          "wall_clearance_um": 5.0,
+          "min_cross_plane_center_dist_um": 86.31,
+          "ocr_mult": 1.2067,
+          "bed_po2_mmhg": 40.0,
+          "bed_po2_bot_mmhg": 40.0,
+          "bed_po2_top_mmhg": 40.0,
+          "fibrin_um": 12.0,
+          "d_matrix_cm2_s": 9.40254e-06,
+          "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+          "top_adiabatic": false,
+          "worst_face_mmhg": 14.3183,
+          "worst_core_mmhg": 12.706,
+          "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+          "passes_15_and_5": false,
+          "o2_rel_mass_balance_error": 1.91e-15,
+          "o2_post_rel_residual": 8.2135e-15
+        }
+      },
+      "proof_3_asymmetric_bilateral_bed_25_45_mean35_FAIL": {
+        "gate33_rule_proven": "Minimum of BOTH perfused faces min(bed_face_bot_po2_mmhg, bed_face_top_po2_mmhg) >= tier_bed_floor is mandatory (mean 35 mmHg from 25/45 mmHg fails face floor at 14.9212 mmHg).",
+        "tier1_25_45_mean35_FAIL": {
+          "site": "FAIL_ASYMMETRIC_BILATERAL_BED_25_45_MEAN35_TIER1_1200_10um_lowD_KRBH",
+          "grid": [
+            24,
+            24,
+            24
+          ],
+          "loading_ieq_cm2": 1200.0,
+          "pitch_um": 116.45,
+          "h_um": 120.0,
+          "z_c_um": 22.5,
+          "wall_clearance_um": 5.0,
+          "min_cross_plane_center_dist_um": 93.84,
+          "ocr_mult": 1.097,
+          "bed_po2_mmhg": 35.0,
+          "bed_po2_bot_mmhg": 25.0,
+          "bed_po2_top_mmhg": 45.0,
+          "fibrin_um": 10.0,
+          "d_matrix_cm2_s": 9.40254e-06,
+          "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+          "top_adiabatic": false,
+          "worst_face_mmhg": 14.9212,
+          "worst_core_mmhg": 12.3761,
+          "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+          "passes_15_and_5": false,
+          "o2_rel_mass_balance_error": 1.0504e-13,
+          "o2_post_rel_residual": 2.5767e-14
+        }
+      },
+      "proof_4_same_load_depth_65um_monolayer_H120_FAIL": {
+        "gate33_rule_proven": "Staggered bilayer layout (construct_layout == 'STAGGERED_BILAYER') is mandatory; even 65 um clusters fail when placed in a same-load/depth H=120 um monolayer, qualifying the 100 um comparator as an alternate monolayer geometry.",
+        "monolayer_65um_1200_H120_FAIL": {
+          "site": "FAIL_SAME_LOAD_DEPTH_65UM_MONOLAYER_1200_H120_35mmHg_10um_lowD_KRBH",
+          "grid": [
+            24,
+            24,
+            20
+          ],
+          "cluster_diam_um": 65.0,
+          "pitch_um": 82.35,
+          "layer_thickness_um": 120.0,
+          "areal_loading_ieq_cm2": 1200.0,
+          "bed_po2_mmhg": 35.0,
+          "fibrin_um": 10.0,
+          "d_matrix_cm2_s": 9.40254e-06,
+          "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+          "top_adiabatic": false,
+          "worst_face_mmhg": 14.049,
+          "worst_core_mmhg": 11.8948,
+          "passes_15_and_5": false,
+          "o2_rel_mass_balance_error": 2.2395e-15,
+          "o2_post_rel_residual": 1.0521e-14
+        },
+        "monolayer_65um_1500_H120_FAIL": {
+          "site": "FAIL_SAME_LOAD_DEPTH_65UM_MONOLAYER_1500_H120_40mmHg_12um_lowD_KRBH",
+          "grid": [
+            24,
+            24,
+            20
+          ],
+          "cluster_diam_um": 65.0,
+          "pitch_um": 73.65,
+          "layer_thickness_um": 120.0,
+          "areal_loading_ieq_cm2": 1500.0,
+          "bed_po2_mmhg": 40.0,
+          "fibrin_um": 12.0,
+          "d_matrix_cm2_s": 9.40254e-06,
+          "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+          "top_adiabatic": false,
+          "worst_face_mmhg": 13.1827,
+          "worst_core_mmhg": 11.6591,
+          "passes_15_and_5": false,
+          "o2_rel_mass_balance_error": 3.9542e-15,
+          "o2_post_rel_residual": 1.5001e-14
+        }
+      },
+      "proof_5_small_cluster_20um_steric_overlap_FAIL": {
+        "gate33_rule_proven": "40.0 <= d_min <= d_rms3 <= d_p95 <= d_max <= 65.0 um plus explicit pitch_um > d_max and min_dist_um > d_max checks reject sterically overlapping 20 um clusters.",
+        "d_20um_tier1_1200_pitch_um": 19.88,
+        "d_20um_tier2_1500_pitch_um": 17.78,
+        "steric_overlap_at_both_tiers": true
+      }
+    },
+    "round4_leaf_overload_and_matrix_diffusivity_fail_proofs": {
+      "d_o2_low_modeled_floor_m2_s": 9.40254e-10,
+      "implied_1666p67_tier1_FAIL": {
+        "site": "FAIL_SOL_F4_IMPLIED_1666P67_IEQ_CM2_TIER1_35mmHg_10um_lowD_KRBH",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 1666.6666666666667,
+        "pitch_um": 98.82,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 83.11,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 10.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 10.8577,
+        "worst_core_mmhg": 9.5243,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 3.9663e-16,
+        "o2_post_rel_residual": 6.1069e-15
+      },
+      "implied_1666p67_tier2_FAIL": {
+        "site": "FAIL_SOL_F4_IMPLIED_1666P67_IEQ_CM2_TIER2_40mmHg_12um_lowD_KRBH",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 1666.6666666666667,
+        "pitch_um": 98.82,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 83.11,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 40.0,
+        "bed_po2_bot_mmhg": 40.0,
+        "bed_po2_top_mmhg": 40.0,
+        "fibrin_um": 12.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 14.3689,
+        "worst_core_mmhg": 13.0183,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 2.6254e-16,
+        "o2_post_rel_residual": 7.2146e-15
+      },
+      "degraded_0p75x_lowD_tier1_FAIL": {
+        "site": "FAIL_SOL_F4_DEGRADED_0P75X_LOWD_MATRIX_TIER1_1200_35mmHg_10um_KRBH",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 1200.0,
+        "pitch_um": 116.45,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 93.84,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 35.0,
+        "bed_po2_bot_mmhg": 35.0,
+        "bed_po2_top_mmhg": 35.0,
+        "fibrin_um": 10.0,
+        "d_matrix_cm2_s": 7.051905e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 12.8899,
+        "worst_core_mmhg": 11.294,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 5.2687e-16,
+        "o2_post_rel_residual": 4.5245e-15
+      },
+      "degraded_0p75x_lowD_tier2_FAIL": {
+        "site": "FAIL_SOL_F4_DEGRADED_0P75X_LOWD_MATRIX_TIER2_1500_40mmHg_12um_KRBH",
+        "grid": [
+          20,
+          20,
+          20
+        ],
+        "loading_ieq_cm2": 1500.0,
+        "pitch_um": 104.16,
+        "h_um": 120.0,
+        "z_c_um": 22.5,
+        "wall_clearance_um": 5.0,
+        "min_cross_plane_center_dist_um": 86.31,
+        "ocr_mult": 1.097,
+        "bed_po2_mmhg": 40.0,
+        "bed_po2_bot_mmhg": 40.0,
+        "bed_po2_top_mmhg": 40.0,
+        "fibrin_um": 12.0,
+        "d_matrix_cm2_s": 7.051905e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 12.4562,
+        "worst_core_mmhg": 11.1346,
+        "anoxic_islet_frac_lt_0p5mmHg": 0.0,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 2.3705e-15,
+        "o2_post_rel_residual": 5.5723e-15
+      }
+    },
+    "monolayer_p150_lowD_KRBH_0_to_25um_ALL_PASS": [
+      {
+        "site": "R4O_Monolayer_p150_lowD_KRBH",
+        "grid": [
+          24,
+          24,
+          20
+        ],
+        "cluster_diam_um": 65.0,
+        "pitch_um": 150.0,
+        "layer_thickness_um": 95.0,
+        "areal_loading_ieq_cm2": 361.65,
+        "bed_po2_mmhg": 35.0,
+        "fibrin_um": 0.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 28.0327,
+        "worst_core_mmhg": 25.1176,
+        "passes_15_and_5": true,
+        "o2_rel_mass_balance_error": 1.0003e-14,
+        "o2_post_rel_residual": 1.2435e-15
+      },
+      {
+        "site": "R4O_Monolayer_p150_lowD_KRBH",
+        "grid": [
+          24,
+          24,
+          20
+        ],
+        "cluster_diam_um": 65.0,
+        "pitch_um": 150.0,
+        "layer_thickness_um": 95.0,
+        "areal_loading_ieq_cm2": 361.65,
+        "bed_po2_mmhg": 35.0,
+        "fibrin_um": 20.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 24.9256,
+        "worst_core_mmhg": 21.8792,
+        "passes_15_and_5": true,
+        "o2_rel_mass_balance_error": 1.432e-15,
+        "o2_post_rel_residual": 9.8304e-15
+      },
+      {
+        "site": "R4O_Monolayer_p150_lowD_KRBH",
+        "grid": [
+          24,
+          24,
+          20
+        ],
+        "cluster_diam_um": 65.0,
+        "pitch_um": 150.0,
+        "layer_thickness_um": 95.0,
+        "areal_loading_ieq_cm2": 361.65,
+        "bed_po2_mmhg": 35.0,
+        "fibrin_um": 25.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 24.1931,
+        "worst_core_mmhg": 21.1346,
+        "passes_15_and_5": true,
+        "o2_rel_mass_balance_error": 2.2142e-15,
+        "o2_post_rel_residual": 1.2324e-14
+      },
+      {
+        "site": "R4O_Monolayer_p150_lowD_KRBH",
+        "grid": [
+          24,
+          24,
+          20
+        ],
+        "cluster_diam_um": 65.0,
+        "pitch_um": 150.0,
+        "layer_thickness_um": 95.0,
+        "areal_loading_ieq_cm2": 361.65,
+        "bed_po2_mmhg": 40.0,
+        "fibrin_um": 0.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 33.0157,
+        "worst_core_mmhg": 30.0928,
+        "passes_15_and_5": true,
+        "o2_rel_mass_balance_error": 2.333e-15,
+        "o2_post_rel_residual": 1.1483e-15
+      },
+      {
+        "site": "R4O_Monolayer_p150_lowD_KRBH",
+        "grid": [
+          24,
+          24,
+          20
+        ],
+        "cluster_diam_um": 65.0,
+        "pitch_um": 150.0,
+        "layer_thickness_um": 95.0,
+        "areal_loading_ieq_cm2": 361.65,
+        "bed_po2_mmhg": 40.0,
+        "fibrin_um": 20.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 29.8951,
+        "worst_core_mmhg": 26.8383,
+        "passes_15_and_5": true,
+        "o2_rel_mass_balance_error": 1.6614e-14,
+        "o2_post_rel_residual": 1.0764e-14
+      },
+      {
+        "site": "R4O_Monolayer_p150_lowD_KRBH",
+        "grid": [
+          24,
+          24,
+          20
+        ],
+        "cluster_diam_um": 65.0,
+        "pitch_um": 150.0,
+        "layer_thickness_um": 95.0,
+        "areal_loading_ieq_cm2": 361.65,
+        "bed_po2_mmhg": 40.0,
+        "fibrin_um": 25.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 29.1585,
+        "worst_core_mmhg": 26.0889,
+        "passes_15_and_5": true,
+        "o2_rel_mass_balance_error": 7.9205e-15,
+        "o2_post_rel_residual": 1.4872e-14
+      },
+      {
+        "site": "R4O_Monolayer_p150_lowD_KRBH",
+        "grid": [
+          24,
+          24,
+          20
+        ],
+        "cluster_diam_um": 65.0,
+        "pitch_um": 150.0,
+        "layer_thickness_um": 95.0,
+        "areal_loading_ieq_cm2": 361.65,
+        "bed_po2_mmhg": 45.0,
+        "fibrin_um": 0.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 38.0031,
+        "worst_core_mmhg": 35.0746,
+        "passes_15_and_5": true,
+        "o2_rel_mass_balance_error": 1.3197e-14,
+        "o2_post_rel_residual": 1.0314e-15
+      },
+      {
+        "site": "R4O_Monolayer_p150_lowD_KRBH",
+        "grid": [
+          24,
+          24,
+          20
+        ],
+        "cluster_diam_um": 65.0,
+        "pitch_um": 150.0,
+        "layer_thickness_um": 95.0,
+        "areal_loading_ieq_cm2": 361.65,
+        "bed_po2_mmhg": 45.0,
+        "fibrin_um": 20.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 34.8733,
+        "worst_core_mmhg": 31.8092,
+        "passes_15_and_5": true,
+        "o2_rel_mass_balance_error": 4.2743e-15,
+        "o2_post_rel_residual": 1.2138e-14
+      },
+      {
+        "site": "R4O_Monolayer_p150_lowD_KRBH",
+        "grid": [
+          24,
+          24,
+          20
+        ],
+        "cluster_diam_um": 65.0,
+        "pitch_um": 150.0,
+        "layer_thickness_um": 95.0,
+        "areal_loading_ieq_cm2": 361.65,
+        "bed_po2_mmhg": 45.0,
+        "fibrin_um": 25.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 34.1341,
+        "worst_core_mmhg": 31.0568,
+        "passes_15_and_5": true,
+        "o2_rel_mass_balance_error": 2.5912e-15,
+        "o2_post_rel_residual": 1.8342e-14
+      }
+    ],
+    "matched_loading_100um_vs_65um_sieving_audit": {
+      "geometry_qualification_note": "Alternate monolayer geometry comparison (H=120 um): both 100 um monolayer (13.7115 / 14.3684 mmHg) AND same-load/depth 65 um monolayer (14.0490 / 13.1827 mmHg) fail at clinical 1,200/1,500 IEQ/cm^2, proving both <=65 um sieving AND staggered bilayer placement (|z_c| >= 20.0 um) are jointly required.",
+      "matched_1200_tier1_corner_35mmHg_10um_lowD_KRBH_FAIL": {
+        "site": "matched_1200_tier1_corner_35mmHg_10um_lowD_KRBH_FAIL",
+        "grid": [
+          24,
+          24,
+          20
+        ],
+        "cluster_diam_um": 100.0,
+        "pitch_um": 157.13,
+        "layer_thickness_um": 120.0,
+        "areal_loading_ieq_cm2": 1200.0,
+        "bed_po2_mmhg": 35.0,
+        "fibrin_um": 10.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 13.7115,
+        "worst_core_mmhg": 7.5602,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 1.1617e-15,
+        "o2_post_rel_residual": 5.0276e-15
+      },
+      "matched_1500_tier2_corner_40mmHg_12um_lowD_KRBH_FAIL": {
+        "site": "matched_1500_tier2_corner_40mmHg_12um_lowD_KRBH_FAIL",
+        "grid": [
+          24,
+          24,
+          20
+        ],
+        "cluster_diam_um": 100.0,
+        "pitch_um": 140.55,
+        "layer_thickness_um": 120.0,
+        "areal_loading_ieq_cm2": 1500.0,
+        "bed_po2_mmhg": 40.0,
+        "fibrin_um": 12.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 14.3684,
+        "worst_core_mmhg": 8.7192,
+        "passes_15_and_5": false,
+        "o2_rel_mass_balance_error": 1.8827e-15,
+        "o2_post_rel_residual": 5.5408e-15
+      },
+      "matched_361p65_dilute_monolayer_40mmHg_20um_lowD_nom_PASS": {
+        "site": "matched_361p65_dilute_monolayer_40mmHg_20um_lowD_nom_PASS",
+        "grid": [
+          24,
+          24,
+          20
+        ],
+        "cluster_diam_um": 100.0,
+        "pitch_um": 286.23,
+        "layer_thickness_um": 120.0,
+        "areal_loading_ieq_cm2": 361.65,
+        "bed_po2_mmhg": 40.0,
+        "fibrin_um": 20.0,
+        "d_matrix_cm2_s": 9.40254e-06,
+        "alpha_o2_mol_cm3_mmhg": 1.34e-09,
+        "top_adiabatic": false,
+        "worst_face_mmhg": 22.7232,
+        "worst_core_mmhg": 15.7895,
+        "passes_15_and_5": true,
+        "o2_rel_mass_balance_error": 2.867e-16,
+        "o2_post_rel_residual": 6.285e-15
+      }
+    },
+    "insulin_shutoff_3d_fvm_matched_pitch_and_envelope_bounds": {
+      "monolayer_p150_H95_clean_PASS": {
+        "h_um": 95.0,
+        "pitch_um": 150.0,
+        "fibrin_um": 0.0,
+        "bilayer": false,
+        "top_adiabatic": false,
+        "grid": [
+          18,
+          18,
+          20
+        ],
+        "t50_3d_fvm_min": 2.1117,
+        "margin_below_3min_s": 53.3,
+        "passes_lt_3p0_min": true,
+        "ss_rel_mass_balance_error": 1.1768e-14,
+        "max_step_rel_mass_balance_error": 1.8284e-13,
+        "cumulative_rel_mass_balance_error": 1.4065e-13
+      },
+      "monolayer_p150_H95_20um_PASS": {
+        "h_um": 95.0,
+        "pitch_um": 150.0,
+        "fibrin_um": 20.0,
+        "bilayer": false,
+        "top_adiabatic": false,
+        "grid": [
+          18,
+          18,
+          20
+        ],
+        "t50_3d_fvm_min": 2.808,
+        "margin_below_3min_s": 11.52,
+        "passes_lt_3p0_min": true,
+        "ss_rel_mass_balance_error": 2.3981e-14,
+        "max_step_rel_mass_balance_error": 7.1721e-13,
+        "cumulative_rel_mass_balance_error": 3.8011e-13
+      },
+      "monolayer_p150_H95_25um_CEILING_PASS": {
+        "h_um": 95.0,
+        "pitch_um": 150.0,
+        "fibrin_um": 25.0,
+        "bilayer": false,
+        "top_adiabatic": false,
+        "grid": [
+          18,
+          18,
+          20
+        ],
+        "t50_3d_fvm_min": 2.9719,
+        "margin_below_3min_s": 1.68,
+        "passes_lt_3p0_min": true,
+        "ss_rel_mass_balance_error": 2.7089e-14,
+        "max_step_rel_mass_balance_error": 4.3321e-13,
+        "cumulative_rel_mass_balance_error": 2.1573e-13
+      },
+      "monolayer_p150_H95_30um_FAIL": {
+        "h_um": 95.0,
+        "pitch_um": 150.0,
+        "fibrin_um": 30.0,
+        "bilayer": false,
+        "top_adiabatic": false,
+        "grid": [
+          18,
+          18,
+          20
+        ],
+        "t50_3d_fvm_min": 3.1312,
+        "margin_below_3min_s": -7.87,
+        "passes_lt_3p0_min": false,
+        "ss_rel_mass_balance_error": 3.042e-14,
+        "max_step_rel_mass_balance_error": 2.8933e-13,
+        "cumulative_rel_mass_balance_error": 1.8274e-13
+      },
+      "monolayer_p150_H95_50um_FAIL": {
+        "h_um": 95.0,
+        "pitch_um": 150.0,
+        "fibrin_um": 50.0,
+        "bilayer": false,
+        "top_adiabatic": false,
+        "grid": [
+          18,
+          18,
+          20
+        ],
+        "t50_3d_fvm_min": 3.7286,
+        "margin_below_3min_s": -43.72,
+        "passes_lt_3p0_min": false,
+        "ss_rel_mass_balance_error": 4.774e-14,
+        "max_step_rel_mass_balance_error": 2.3945e-13,
+        "cumulative_rel_mass_balance_error": 9.8361e-14
+      },
+      "tier1_bilayer_1200IEQ_H120_clean_PASS": {
+        "h_um": 120.0,
+        "pitch_um": 116.45,
+        "fibrin_um": 0.0,
+        "bilayer": true,
+        "top_adiabatic": false,
+        "grid": [
+          18,
+          18,
+          24
+        ],
+        "t50_3d_fvm_min": 2.2739,
+        "margin_below_3min_s": 43.56,
+        "passes_lt_3p0_min": true,
+        "ss_rel_mass_balance_error": 4.885e-15,
+        "max_step_rel_mass_balance_error": 6.1587e-13,
+        "cumulative_rel_mass_balance_error": 4.7054e-13
+      },
+      "tier1_bilayer_1200IEQ_H120_10um_MAX_ADMITTED_PASS": {
+        "h_um": 120.0,
+        "pitch_um": 116.45,
+        "fibrin_um": 10.0,
+        "bilayer": true,
+        "top_adiabatic": false,
+        "grid": [
+          18,
+          18,
+          24
+        ],
+        "t50_3d_fvm_min": 2.7105,
+        "margin_below_3min_s": 17.37,
+        "passes_lt_3p0_min": true,
+        "ss_rel_mass_balance_error": 4.4409e-16,
+        "max_step_rel_mass_balance_error": 1.7764e-13,
+        "cumulative_rel_mass_balance_error": 1.2304e-13
+      },
+      "tier1_bilayer_1200IEQ_H120_10um_GY028_zc20_7p5um_PASS": {
+        "h_um": 120.0,
+        "pitch_um": 116.45,
+        "fibrin_um": 10.0,
+        "bilayer": true,
+        "top_adiabatic": false,
+        "grid": [
+          18,
+          18,
+          24
+        ],
+        "t50_3d_fvm_min": 2.729,
+        "margin_below_3min_s": 16.26,
+        "passes_lt_3p0_min": true,
+        "ss_rel_mass_balance_error": 4.4409e-16,
+        "max_step_rel_mass_balance_error": 2.2239e-13,
+        "cumulative_rel_mass_balance_error": 1.7326e-13
+      },
+      "tier2_bilayer_1500IEQ_H120_clean_PASS": {
+        "h_um": 120.0,
+        "pitch_um": 104.16,
+        "fibrin_um": 0.0,
+        "bilayer": true,
+        "top_adiabatic": false,
+        "grid": [
+          18,
+          18,
+          24
+        ],
+        "t50_3d_fvm_min": 2.2726,
+        "margin_below_3min_s": 43.64,
+        "passes_lt_3p0_min": true,
+        "ss_rel_mass_balance_error": 1.7764e-15,
+        "max_step_rel_mass_balance_error": 4.3729e-13,
+        "cumulative_rel_mass_balance_error": 3.666e-13
+      },
+      "tier2_bilayer_1500IEQ_H120_12um_MAX_ADMITTED_PASS": {
+        "h_um": 120.0,
+        "pitch_um": 104.16,
+        "fibrin_um": 12.0,
+        "bilayer": true,
+        "top_adiabatic": false,
+        "grid": [
+          18,
+          18,
+          24
+        ],
+        "t50_3d_fvm_min": 2.7935,
+        "margin_below_3min_s": 12.39,
+        "passes_lt_3p0_min": true,
+        "ss_rel_mass_balance_error": 3.1086e-15,
+        "max_step_rel_mass_balance_error": 6.1798e-13,
+        "cumulative_rel_mass_balance_error": 3.9864e-13
+      },
+      "tier2_bilayer_1500IEQ_H120_12um_GY028_zc20_7p5um_PASS": {
+        "h_um": 120.0,
+        "pitch_um": 104.16,
+        "fibrin_um": 12.0,
+        "bilayer": true,
+        "top_adiabatic": false,
+        "grid": [
+          18,
+          18,
+          24
+        ],
+        "t50_3d_fvm_min": 2.8125,
+        "margin_below_3min_s": 11.25,
+        "passes_lt_3p0_min": true,
+        "ss_rel_mass_balance_error": 1.1102e-16,
+        "max_step_rel_mass_balance_error": 6.6693e-13,
+        "cumulative_rel_mass_balance_error": 4.2286e-13
+      },
+      "out_of_envelope_bilayer_1500IEQ_19um_FAIL": {
+        "h_um": 120.0,
+        "pitch_um": 104.16,
+        "fibrin_um": 19.0,
+        "bilayer": true,
+        "top_adiabatic": false,
+        "grid": [
+          18,
+          18,
+          24
+        ],
+        "t50_3d_fvm_min": 3.0793,
+        "margin_below_3min_s": -4.76,
+        "passes_lt_3p0_min": false,
+        "ss_rel_mass_balance_error": 1.3323e-15,
+        "max_step_rel_mass_balance_error": 3.7427e-13,
+        "cumulative_rel_mass_balance_error": 2.529e-13
+      },
+      "out_of_envelope_bilayer_1800IEQ_19um_FAIL": {
+        "h_um": 120.0,
+        "pitch_um": 95.08,
+        "fibrin_um": 19.0,
+        "bilayer": true,
+        "top_adiabatic": false,
+        "grid": [
+          18,
+          18,
+          24
+        ],
+        "t50_3d_fvm_min": 3.0806,
+        "margin_below_3min_s": -4.83,
+        "passes_lt_3p0_min": false,
+        "ss_rel_mass_balance_error": 6.9278e-14,
+        "max_step_rel_mass_balance_error": 3.5191e-13,
+        "cumulative_rel_mass_balance_error": 2.7956e-13
+      }
+    },
+    "enbloc_retrievability_prospective_stage1_target_pct": 99.9
+  },
+  "part_d_gy014_diazoxide_kill_and_h46_exvivo": {
+    "gy014_status": "IN_VIVO_72H_DIAZOXIDE_KILLED_BLOCK",
+    "diazoxide_mw_da": 230.68,
+    "sphere_65um_bare_cluster_washout": {
+      "free_interstitial_5e-6": {
+        "t50_s": 0.06453,
+        "t90_s": 0.38656,
+        "t99_s": 0.87917
+      },
+      "hindered_hydrogel_2e-6": {
+        "t50_s": 0.16132,
+        "t90_s": 0.96639,
+        "t99_s": 2.19792
+      },
+      "cellular_retarded_Kp10_3e-7": {
+        "t50_s": 1.07549,
+        "t90_s": 6.44261,
+        "t99_s": 14.65279
+      },
+      "hydrophobic_PPCN_Kp50_6e-8": {
+        "t50_s": 5.37746,
+        "t90_s": 32.21305,
+        "t99_s": 73.26393
+      }
+    },
+    "slab_85um_washout": {
+      "free_interstitial_5e-6": {
+        "t50_s": 0.7107,
+        "t90_s": 3.0637,
+        "t99_s": 6.4349
+      },
+      "hindered_hydrogel_2e-6": {
+        "t50_s": 1.7767,
+        "t90_s": 7.6593,
+        "t99_s": 16.0873
+      },
+      "cellular_retarded_Kp10_3e-7": {
+        "t50_s": 11.8448,
+        "t90_s": 51.0618,
+        "t99_s": 107.2484
+      },
+      "hydrophobic_PPCN_Kp50_6e-8": {
+        "t50_s": 59.2241,
+        "t90_s": 255.309,
+        "t99_s": 536.2419
+      }
+    },
+    "slab_120um_washout": {
+      "free_interstitial_5e-6": {
+        "t50_s": 1.4165,
+        "t90_s": 6.1062,
+        "t99_s": 12.8253
+      },
+      "hindered_hydrogel_2e-6": {
+        "t50_s": 3.5412,
+        "t90_s": 15.2655,
+        "t99_s": 32.0632
+      },
+      "cellular_retarded_Kp10_3e-7": {
+        "t50_s": 23.6077,
+        "t90_s": 101.7702,
+        "t99_s": 213.7546
+      },
+      "hydrophobic_PPCN_Kp50_6e-8": {
+        "t50_s": 118.0384,
+        "t90_s": 508.8512,
+        "t99_s": 1068.7728
+      }
+    },
+    "slab_350um_route1_matches_gy014_7_to_177s": {
+      "free_interstitial_5e-6": {
+        "t50_s": 12.0498,
+        "t90_s": 51.9452,
+        "t99_s": 109.1039
+      },
+      "hindered_hydrogel_2e-6": {
+        "t50_s": 30.1244,
+        "t90_s": 129.8631,
+        "t99_s": 272.7597
+      },
+      "cellular_retarded_Kp10_3e-7": {
+        "t50_s": 200.8293,
+        "t90_s": 865.7539,
+        "t99_s": 1818.3982
+      },
+      "hydrophobic_PPCN_Kp50_6e-8": {
+        "t50_s": 1004.1465,
+        "t90_s": 4328.7693,
+        "t99_s": 9091.9908
+      }
+    },
+    "overestimate_factor_vs_3h_bare_65um": 167364.0,
+    "overestimate_factor_vs_3h_120um_gel": 3049.8,
+    "systemic_oral_proglycem_free_pk": [
+      {
+        "total_plasma_ug_mL": 10.0,
+        "total_uM": 43.35,
+        "free_fraction_fu": 0.06,
+        "free_uM": 2.6,
+        "katp_occupancy_pct": 1.54,
+        "modeled_max_ocr_cut_at_20mM_glc_pct": 0.46
+      },
+      {
+        "total_plasma_ug_mL": 10.0,
+        "total_uM": 43.35,
+        "free_fraction_fu": 0.1,
+        "free_uM": 4.34,
+        "katp_occupancy_pct": 3.42,
+        "modeled_max_ocr_cut_at_20mM_glc_pct": 1.02
+      },
+      {
+        "total_plasma_ug_mL": 20.0,
+        "total_uM": 86.7,
+        "free_fraction_fu": 0.06,
+        "free_uM": 5.2,
+        "katp_occupancy_pct": 4.52,
+        "modeled_max_ocr_cut_at_20mM_glc_pct": 1.36
+      },
+      {
+        "total_plasma_ug_mL": 20.0,
+        "total_uM": 86.7,
+        "free_fraction_fu": 0.1,
+        "free_uM": 8.67,
+        "katp_occupancy_pct": 9.68,
+        "modeled_max_ocr_cut_at_20mM_glc_pct": 2.91
+      },
+      {
+        "total_plasma_ug_mL": 35.0,
+        "total_uM": 151.73,
+        "free_fraction_fu": 0.06,
+        "free_uM": 9.1,
+        "katp_occupancy_pct": 10.39,
+        "modeled_max_ocr_cut_at_20mM_glc_pct": 3.12
+      },
+      {
+        "total_plasma_ug_mL": 35.0,
+        "total_uM": 151.73,
+        "free_fraction_fu": 0.1,
+        "free_uM": 15.17,
+        "katp_occupancy_pct": 20.79,
+        "modeled_max_ocr_cut_at_20mM_glc_pct": 6.24
+      }
+    ],
+    "required_total_plasma_ug_mL_for_100uM_free_at_fu0p08": 288.4,
+    "systemic_pk_epistemic_note": "Albumin binding (90-94%, fu=0.06-0.10) limits free plasma diazoxide to 2.60-8.67 uM at 10-20 ug/mL total; reaching 100 uM free requires ~288.4 ug/mL total (14.4-28.8x the 10-20 ug/mL reference plasma concentration range), with no unsubstantiated human toxicity threshold multiple claimed.",
+    "alpha_cell_glucagon_suppression_threshold_uM": 30.0,
+    "alpha_cell_glucagon_suppression_pmid": "17503968",
+    "exvivo_dose_selectivity_illustration": {
+      "model_scope": "SINGLE_POINT_PARAMETRIC_ILLUSTRATION_ANCHORED_TO_GRIMMSMANN_1998_500UM_MINUS_29PCT_ONLY",
+      "warning": "Not a multi-point fitted dose-response curve; Stage-0 FCCP maximal reserve measurement (H46E-01) is mandatory.",
+      "rows": [
+        {
+          "diazoxide_uM": 50.0,
+          "katp_occupancy_frac": 0.6389,
+          "modeled_exvivo_ocr_drop_pct": 19.17,
+          "parametric_1pt_illustration_atp_drop_pct": 1.12,
+          "within_h46_exvivo_prospective_window": false
+        },
+        {
+          "diazoxide_uM": 100.0,
+          "katp_occupancy_frac": 0.8429,
+          "modeled_exvivo_ocr_drop_pct": 25.29,
+          "parametric_1pt_illustration_atp_drop_pct": 3.69,
+          "within_h46_exvivo_prospective_window": true
+        },
+        {
+          "diazoxide_uM": 150.0,
+          "katp_occupancy_frac": 0.9112,
+          "modeled_exvivo_ocr_drop_pct": 27.34,
+          "parametric_1pt_illustration_atp_drop_pct": 7.07,
+          "within_h46_exvivo_prospective_window": true
+        },
+        {
+          "diazoxide_uM": 325.0,
+          "katp_occupancy_frac": 0.9725,
+          "modeled_exvivo_ocr_drop_pct": 29.17,
+          "parametric_1pt_illustration_atp_drop_pct": 19.73,
+          "within_h46_exvivo_prospective_window": false
+        },
+        {
+          "diazoxide_uM": 500.0,
+          "katp_occupancy_frac": 0.986,
+          "modeled_exvivo_ocr_drop_pct": 29.58,
+          "parametric_1pt_illustration_atp_drop_pct": 29.0,
+          "within_h46_exvivo_prospective_window": false
+        }
+      ]
+    },
+    "preclinical_evidence_scope_fidelity": {
+      "ma_2013_pmid23935835": "40% hypoxic necrosis reduction and preserved post-rest glucose-stimulated OCR are 22 h rat islet endpoints (where hypoxia-associated apoptosis was observed and not reversed by diazoxide, and residual diazoxide carryover was not ruled out); the two-preparation human pilot used 22 h / 325 uM; the human-islet xenograft used 48 h / 325 uM with 14-day follow-up in mice.",
+      "wang_2020_pmid32433410": "8 h / 150 uM diazoxide preservation of whole NHP donor pancreata during procurement/cold storage, with functional efficacy assessed after transplantation into diabetic mice.",
+      "tudca_pmid20541525_and_pmid24225943": "Porcine (Lee 2010) and mouse (Engin 2013, which carries a published author-spelling correction notice) preclinical anchors; human SC-islet paired validation remains prospective under H46E-01..04."
+    },
+    "h46_exvivo_clinical_protocol": {
+      "preconditioning_duration_h": 22.0,
+      "diazoxide_uM_range": [
+        100.0,
+        150.0
+      ],
+      "tudca_gmp_uM": 250.0,
+      "ferrostatin_1_excluded_from_clinical_lead": true,
+      "isrib_excluded_from_clinical_lead": true,
+      "design_a_strictly_excluded_from_exvivo_rest": true,
+      "design_a_preexisting_catalase_hydrogel_exception_disclosed": "Governed v0.8.0 Design A retains its pre-existing passive CaO2-PDMS + >=20 um planar recombinant human P04040 catalase barrier hydrogel (GY-013 / live GATE-31), with zero additional immobilized cuff proteins, zero soluble biologics, zero ex-vivo rest, and zero drugs.",
+      "eligible_arms_for_optional_exvivo_rest": [
+        "B",
+        "X",
+        "Y",
+        "D",
+        "Z"
+      ],
+      "min_washout_cycles": 3,
+      "lcms_distinct_supernatant_and_pellet_loq_cap_uM": 0.05,
+      "day0_invivo_fvm_ocr_credit_pct": 0.0,
+      "primary_h4_credit_pp": 0.0,
+      "prospective_sensitivity_h4_credit_pp": 1.5,
+      "prospective_sensitivity_scope": "All eligible non-A arms (B/X/Y/D/Z) ONLY pending paired H46E-01..04 wet-lab qualification; zero primary portfolio credit.",
+      "paired_perioperative_clamp_gate": "R3P-06 (5-day euglycemic insulin clamp 100-180 mg/dL)",
+      "ideal_washout_dilution_illustration": [
+        {
+          "wash_cycle": 0,
+          "ideal_supernatant_diazoxide_uM": 150.0,
+          "below_lcms_loq_0p05uM": false,
+          "below_alpha_glucagon_threshold_30uM": false
+        },
+        {
+          "wash_cycle": 1,
+          "ideal_supernatant_diazoxide_uM": 7.5,
+          "below_lcms_loq_0p05uM": false,
+          "below_alpha_glucagon_threshold_30uM": true
+        },
+        {
+          "wash_cycle": 2,
+          "ideal_supernatant_diazoxide_uM": 0.375,
+          "below_lcms_loq_0p05uM": false,
+          "below_alpha_glucagon_threshold_30uM": true
+        },
+        {
+          "wash_cycle": 3,
+          "ideal_supernatant_diazoxide_uM": 0.01875,
+          "below_lcms_loq_0p05uM": true,
+          "below_alpha_glucagon_threshold_30uM": true
+        }
+      ]
+    },
+    "decoupled_retrievability_and_oq012_audit": {
+      "epistemic_status": "PROSPECTIVE_STAGE1_ENDPOINT_NOT_YET_ACHIEVED",
+      "prospective_stage1_mass_recovery_target_pct": 99.9,
+      "oq012_governing_gate": "BLUEPRINT_GATE_5_LONG_HORIZON_CLONOGENIC_ERADICATION (distinct from acute stressed 5-lineage Gate 0V-Kill under GY-030)",
+      "three_separate_non_commensurate_endpoints": [
+        "1_surgical_mass_recovery_pct (prospective Stage-1 R4O-04 porcine/NHP partial-omentectomy endpoint >= 99.9%)",
+        "2_residual_viable_cell_localization_and_burden (histology/bioluminescence/C-peptide extinction; 99.9% still leaves 500 IEQ / 933,500 cells / 93.35 putative clonogens at 1e-4)",
+        "3_post_switch_clonogenic_regrowth_oq012 (<= 1e-8 long-horizon pan-lineage clonogenic eradication owned by Blueprint Gate 5, strictly distinct from acute 24-h/72-h stressed 5-lineage Gate 0V-Kill under GY-030 — never divided by surgical mass fraction)"
+      ],
+      "residual_burden_by_recovery_fraction": {
+        "surgical_mass_recovery_85.0pct": {
+          "residual_mass_fraction": 0.15,
+          "residual_IEQ_of_500k": 75000.0,
+          "residual_living_cells_of_933p5M": 140025000,
+          "residual_putative_clonogens_at_1e-4": 14002.5,
+          "residual_stored_insulin_IU_at_138p3_cap": 20.745,
+          "sufficient_alone_to_satisfy_oq012_without_switch": false
+        },
+        "surgical_mass_recovery_95.0pct": {
+          "residual_mass_fraction": 0.05,
+          "residual_IEQ_of_500k": 25000.0,
+          "residual_living_cells_of_933p5M": 46675000,
+          "residual_putative_clonogens_at_1e-4": 4667.5,
+          "residual_stored_insulin_IU_at_138p3_cap": 6.915,
+          "sufficient_alone_to_satisfy_oq012_without_switch": false
+        },
+        "surgical_mass_recovery_99.0pct": {
+          "residual_mass_fraction": 0.01,
+          "residual_IEQ_of_500k": 5000.0,
+          "residual_living_cells_of_933p5M": 9335000,
+          "residual_putative_clonogens_at_1e-4": 933.5,
+          "residual_stored_insulin_IU_at_138p3_cap": 1.383,
+          "sufficient_alone_to_satisfy_oq012_without_switch": false
+        },
+        "surgical_mass_recovery_99.9pct": {
+          "residual_mass_fraction": 0.001,
+          "residual_IEQ_of_500k": 500.0,
+          "residual_living_cells_of_933p5M": 933500,
+          "residual_putative_clonogens_at_1e-4": 93.35,
+          "residual_stored_insulin_IU_at_138p3_cap": 0.1383,
+          "sufficient_alone_to_satisfy_oq012_without_switch": false
+        }
+      }
+    },
+    "needle_bleb_gy028_3_collapse_audit": [
+      {
+        "bleb_thickness_um": 120.0,
+        "loading_ieq_cm2": 2500.0,
+        "slab_center_pO2_35mmHg_bilateral_mmhg": 19.85,
+        "slab_worst_pO2_35mmHg_unilateral_mmhg": 0.0
+      },
+      {
+        "bleb_thickness_um": 250.0,
+        "loading_ieq_cm2": 2500.0,
+        "slab_center_pO2_35mmHg_bilateral_mmhg": 3.43,
+        "slab_worst_pO2_35mmHg_unilateral_mmhg": 0.0
+      },
+      {
+        "bleb_thickness_um": 400.0,
+        "loading_ieq_cm2": 2500.0,
+        "slab_center_pO2_35mmHg_bilateral_mmhg": 0.0,
+        "slab_worst_pO2_35mmHg_unilateral_mmhg": 0.0
+      }
+    ]
+  },
+  "part_e_geometry_and_footprint_scaling": {
+    "packed_500k_ieq_volume_ml": 0.8836,
+    "packed_200k_ieq_volume_ml": 0.3534,
+    "clusters_65um_per_500k_ieq": 6144743,
+    "sars_monolayer_p150_area_500k_cm2": 1382.6,
+    "sars_monolayer_p200_area_500k_cm2": 2457.9,
+    "sars_monolayer_p250_area_500k_cm2": 3840.5,
+    "adult_human_greater_omentum_area_range_cm2": [
+      300.0,
+      1500.0
+    ],
+    "tier1_1200_IEQ_cm2_500k_total_bilateral_omental_area_cm2": 416.7,
+    "tier1_1200_IEQ_cm2_two_separated_vascularized_leaves_each_cm2": 208.3,
+    "tier1_1200_IEQ_cm2_200k_total_bilateral_area_cm2": 166.7,
+    "tier2_1500_IEQ_cm2_500k_total_bilateral_omental_area_cm2": 333.3,
+    "tier2_1500_IEQ_cm2_two_separated_vascularized_leaves_each_cm2": 166.7,
+    "tier2_1500_IEQ_cm2_200k_total_bilateral_area_cm2": 133.3,
+    "sars_backup_1200_IEQ_cm2_max_ieq_in_250cm2_adult_rectus": 300000,
+    "folded_leaf_perfusion_invariant": "Combined bilayer loading L counts BOTH cluster planes per unit bilateral-perfused sheet area, so 500,000 IEQ requires a nominal arithmetic floor of 500,000 / L cm^2 of bilateral-perfused omentum (416.7 cm^2 at 1,200 IEQ/cm^2; 333.3 cm^2 at 1,500 IEQ/cm^2) BEFORE surgical fold/seam/anatomical wastage (actual patient omental deployment requires extra perimeter/vascular-pedicle margin). If folded into two leaves (2 x 208.3 cm^2 or 2 x 166.7 cm^2 nominal), EACH leaf MUST be separated by intervening perfused vascularized omentum; two-plane overload surrogates for unperfused back-to-back stacking double Tier-1/Tier-2 effective loading to 2,400/3,000 IEQ/cm^2 (2,400 IEQ/cm^2: 0 um fibrin face/core = 12.0622/11.3664 mmHg, 10 um fibrin face/core = 4.4184/3.7651 mmHg; 3,000 IEQ/cm^2: 0 um face/core = 7.6154/7.1684 mmHg, 10 um face/core = 1.1368/0.8304 mmHg), while retired 3,600 IEQ/cm^2 overload stress fails at 0 um face/core = 4.0060/3.7942 mmHg and 10 um face/core = 0.3295/0.2574 mmHg."
+  },
+  "part_f_exact_2pow20_portfolio": {
+    "external_master_contract_verified": true,
+    "external_master_contract_sha256": "53f90447f1f32213adff883f26d30aa1268f4848e6d3d1d946c03d9c7c8a8b42",
+    "external_master_contract_file_sha256": "2108aa272bfe657c2767ba0f10961443fa280d5f074a84d5578d42c204fff35a",
+    "external_arm_manifest_sha256": "0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235",
+    "exact_master_contract_parity_max_abs_err_unrounded": 4.263256414560601e-14,
+    "display_master_contract_parity_max_abs_err": 0.0,
+    "exact_parity_lt_1e12": true,
+    "live_odds_credit_today_pp": 0.0,
+    "rounding_policy": "Both unrounded IEEE-754 float64 (*_exact, verified <1e-12) and 4-decimal display (*_pct, verified ==0.0) values are preserved.",
+    "c4_r4_route_cap_epistemic_note": "c4_r4 = 0.87 (and c4_univ = 0.95, phi_r4 = 0.30) is an explicit supplied scenario parameter, NOT a statistically identified parameter from small heterogeneous clinical omental cohorts; live OpenIslet odds credit today is +0.00 pp pending Stage-0/1 clearance.",
+    "h1_allo_locked_pct": 88.0,
+    "design_a_strictly_invariant_tuple": [
+      0.88,
+      0.78,
+      0.57,
+      0.69
+    ],
+    "home_route_locked_selector_guard_verified": true,
+    "core_3arm_baseline_invariant": {
+      "name": "L0_core_3arm",
+      "locked_exact": 50.778198035232116,
+      "modular_exact": 54.116275172928866,
+      "ceiling_exact": 57.91763999999999,
+      "locked_pct": 50.7782,
+      "modular_pct": 54.1163,
+      "ceiling_pct": 57.9176,
+      "hurdle_caps_exact_pct": [
+        88.0,
+        87.0,
+        89.0,
+        85.0
+      ],
+      "hurdle_caps_pct": [
+        88.0,
+        87.0,
+        89.0,
+        85.0
+      ],
+      "hurdle_any_success_exact_pct": [
+        88.0,
+        86.95243757431629,
+        87.38404241888651,
+        82.17647058823529
+      ],
+      "hurdle_any_success_pct": [
+        88.0,
+        86.9524,
+        87.384,
+        82.1765
+      ]
+    },
+    "reachable_scenarios": {
+      "L1_shipped_IIP0035_phi0": {
+        "name": "L1_shipped_IIP0035_phi0",
+        "locked_exact": 60.64389039505886,
+        "modular_exact": 61.592086541953336,
+        "ceiling_exact": 66.4116540257437,
+        "locked_pct": 60.6439,
+        "modular_pct": 61.5921,
+        "ceiling_pct": 66.4117,
+        "hurdle_caps_exact_pct": [
+          88.0,
+          94.37368421052629,
+          89.0,
+          89.85054347826087
+        ],
+        "hurdle_caps_pct": [
+          88.0,
+          94.3737,
+          89.0,
+          89.8505
+        ],
+        "hurdle_any_success_exact_pct": [
+          88.0,
+          94.29382201978434,
+          88.70365897513925,
+          88.54037911839927
+        ],
+        "hurdle_any_success_pct": [
+          88.0,
+          94.2938,
+          88.7037,
+          88.5404
+        ],
+        "strassen_h123_h4_exact": [
+          50.74928564908944,
+          70.7383092489861
+        ],
+        "strassen_h123_h4_pct": [
+          50.7493,
+          70.7383
+        ],
+        "max_marginal_err": 1.1102e-16
+      },
+      "Wave5_L3B_audited_caveated": {
+        "name": "Wave5_L3B_audited_caveated",
+        "locked_exact": 66.00787450699171,
+        "modular_exact": 66.57313735189612,
+        "ceiling_exact": 70.59206074620995,
+        "locked_pct": 66.0079,
+        "modular_pct": 66.5731,
+        "ceiling_pct": 70.5921,
+        "hurdle_caps_exact_pct": [
+          90.0,
+          94.37368421052629,
+          92.5,
+          89.85054347826087
+        ],
+        "hurdle_caps_pct": [
+          90.0,
+          94.3737,
+          92.5,
+          89.8505
+        ],
+        "hurdle_any_success_exact_pct": [
+          90.0,
+          94.29382201978434,
+          92.35722028667762,
+          89.0232311098992
+        ],
+        "hurdle_any_success_pct": [
+          90.0,
+          94.2938,
+          92.3572,
+          89.0232
+        ],
+        "strassen_h123_h4_exact": [
+          56.93512703269301,
+          75.73835914973822
+        ],
+        "strassen_h123_h4_pct": [
+          56.9351,
+          75.7384
+        ],
+        "max_marginal_err": 1.1102e-16
+      },
+      "L1_honest_monoculture_phi_inc_0.50": {
+        "name": "L1_honest_monoculture_phi_inc_0.50",
+        "locked_exact": 58.65924512465153,
+        "modular_exact": 59.29437937314949,
+        "ceiling_exact": 66.4116540257437,
+        "locked_pct": 58.6592,
+        "modular_pct": 59.2944,
+        "ceiling_pct": 66.4117,
+        "hurdle_caps_exact_pct": [
+          88.0,
+          94.37368421052629,
+          89.0,
+          89.85054347826087
+        ],
+        "hurdle_caps_pct": [
+          88.0,
+          94.3737,
+          89.0,
+          89.8505
+        ],
+        "hurdle_any_success_exact_pct": [
+          88.0,
+          94.26387235095338,
+          87.38475620136839,
+          88.54037911839927
+        ],
+        "hurdle_any_success_pct": [
+          88.0,
+          94.2639,
+          87.3848,
+          88.5404
+        ],
+        "strassen_h123_h4_exact": [
+          45.53038198298482,
+          68.95504885954237
+        ],
+        "strassen_h123_h4_pct": [
+          45.5304,
+          68.955
+        ],
+        "max_marginal_err": 1.1102e-16
+      },
+      "W6_C1_standalone_over_honest_L1": {
+        "name": "W6_C1_standalone_over_honest_L1",
+        "locked_exact": 60.54182952632944,
+        "modular_exact": 61.29338703649355,
+        "ceiling_exact": 66.4116540257437,
+        "locked_pct": 60.5418,
+        "modular_pct": 61.2934,
+        "ceiling_pct": 66.4117,
+        "hurdle_caps_exact_pct": [
+          88.0,
+          94.37368421052629,
+          89.0,
+          89.85054347826087
+        ],
+        "hurdle_caps_pct": [
+          88.0,
+          94.3737,
+          89.0,
+          89.8505
+        ],
+        "hurdle_any_success_exact_pct": [
+          88.0,
+          94.28410534291898,
+          88.00492844804508,
+          88.54037911839927
+        ],
+        "hurdle_any_success_pct": [
+          88.0,
+          94.2841,
+          88.0049,
+          88.5404
+        ],
+        "strassen_h123_h4_exact": [
+          49.32620918458697,
+          70.88687318127795
+        ],
+        "strassen_h123_h4_pct": [
+          49.3262,
+          70.8869
+        ],
+        "max_marginal_err": 1.1102e-16,
+        "delta_vs_honest_l1_exact_pp": 1.9990076633440594,
+        "delta_vs_honest_l1_pct_pp": 1.999,
+        "delta_vs_shipped_l1_exact_pp": -0.29869950545978696,
+        "delta_vs_shipped_l1_pct_pp": -0.2987,
+        "scenario_role": "REACHABLE_W6_C1_STANDALONE_PREREQUISITE_BASELINE",
+        "released_state_eligible": true
+      },
+      "W6_C2_plus_C1_R4Omentum_zeroRest": {
+        "name": "W6_C2_plus_C1_R4Omentum_zeroRest",
+        "locked_exact": 63.97055489305322,
+        "modular_exact": 65.77158023270616,
+        "ceiling_exact": 69.34506424478786,
+        "locked_pct": 63.9706,
+        "modular_pct": 65.7716,
+        "ceiling_pct": 69.3451,
+        "hurdle_caps_exact_pct": [
+          88.0,
+          94.37368421052629,
+          89.0,
+          93.81925207756233
+        ],
+        "hurdle_caps_pct": [
+          88.0,
+          94.3737,
+          89.0,
+          93.8193
+        ],
+        "hurdle_any_success_exact_pct": [
+          88.0,
+          94.28410534291898,
+          88.00492844804508,
+          93.40446076438495
+        ],
+        "hurdle_any_success_pct": [
+          88.0,
+          94.2841,
+          88.0049,
+          93.4045
+        ],
+        "strassen_h123_h4_exact": [
+          59.63134966723133,
+          70.88687318127795
+        ],
+        "strassen_h123_h4_pct": [
+          59.6313,
+          70.8869
+        ],
+        "max_marginal_err": 1.1102e-16,
+        "delta_vs_honest_l1_exact_pp": 6.4772008595566675,
+        "delta_vs_honest_l1_pct_pp": 6.4772,
+        "delta_vs_shipped_l1_exact_pp": 4.179493690752821,
+        "delta_vs_shipped_l1_pct_pp": 4.1795,
+        "conditional_c2_given_c1_exact_pp": 4.478193196212608,
+        "conditional_c2_given_c1_pct_pp": 4.4782,
+        "scenario_role": "PRIMARY_REACHABLE_PREREQUISITE_PAIRED_C2_PLUS_C1_ZERO_EXVIVO_REST_CREDIT",
+        "released_state_eligible": true,
+        "gy027_1_compliant": true,
+        "gy014_compliant": true,
+        "design_a_invariant_verified": true
+      }
+    },
+    "diagnostic_prerequisite_waived_counterfactuals": {
+      "scope_warning": "Explicitly disables W6-C1 prerequisites for marginal isolation; carries 0.0% released-state weight and is excluded from reachable qualification comparisons.",
+      "released_state_weight_pct": 0.0,
+      "Diag_PrereqWaived_C2_isolated_zeroRest": {
+        "name": "Diag_PrereqWaived_C2_isolated_zeroRest",
+        "locked_exact": 61.740676681986315,
+        "modular_exact": 63.90048401830782,
+        "ceiling_exact": 69.34506424478786,
+        "locked_pct": 61.7407,
+        "modular_pct": 63.9005,
+        "ceiling_pct": 69.3451,
+        "hurdle_caps_exact_pct": [
+          88.0,
+          94.37368421052629,
+          89.0,
+          93.81925207756233
+        ],
+        "hurdle_caps_pct": [
+          88.0,
+          94.3737,
+          89.0,
+          93.8193
+        ],
+        "hurdle_any_success_exact_pct": [
+          88.0,
+          94.26387235095338,
+          87.38475620136839,
+          93.40446076438495
+        ],
+        "hurdle_any_success_pct": [
+          88.0,
+          94.2639,
+          87.3848,
+          93.4045
+        ],
+        "strassen_h123_h4_exact": [
+          57.50544962976909,
+          68.95504885954237
+        ],
+        "strassen_h123_h4_pct": [
+          57.5054,
+          68.955
+        ],
+        "max_marginal_err": 1.1102e-16,
+        "delta_vs_honest_l1_exact_pp": 4.606104645158332,
+        "delta_vs_honest_l1_pct_pp": 4.6061,
+        "delta_vs_shipped_l1_exact_pp": 2.308397476354486,
+        "delta_vs_shipped_l1_pct_pp": 2.3084,
+        "scenario_role": "DIAGNOSTIC_PREREQ_WAIVED_ISOLATED_C2_ZERO_EXVIVO_REST_CREDIT",
+        "released_state_eligible": false,
+        "gy027_1_compliant": true,
+        "gy014_compliant": true,
+        "design_a_invariant_verified": true
+      },
+      "Diag_PrereqWaived_C2_c4univ_held_0.92_site_only": {
+        "name": "Diag_PrereqWaived_C2_c4univ_held_0.92_site_only",
+        "locked_exact": 60.57846156122773,
+        "modular_exact": 62.35416788885464,
+        "ceiling_exact": 67.46332943339355,
+        "locked_pct": 60.5785,
+        "modular_pct": 62.3542,
+        "ceiling_pct": 67.4633,
+        "hurdle_caps_exact_pct": [
+          88.0,
+          94.37368421052629,
+          89.0,
+          91.27339024102079
+        ],
+        "hurdle_caps_pct": [
+          88.0,
+          94.3737,
+          89.0,
+          91.2734
+        ],
+        "hurdle_any_success_exact_pct": [
+          88.0,
+          94.26387235095338,
+          87.38475620136839,
+          90.99619362041
+        ],
+        "hurdle_any_success_pct": [
+          88.0,
+          94.2639,
+          87.3848,
+          90.9962
+        ],
+        "strassen_h123_h4_exact": [
+          55.73142467350475,
+          68.95504885954237
+        ],
+        "strassen_h123_h4_pct": [
+          55.7314,
+          68.955
+        ],
+        "max_marginal_err": 1.1102e-16,
+        "delta_vs_honest_l1_exact_pp": 3.0597885157051508,
+        "delta_vs_honest_l1_pct_pp": 3.0598,
+        "delta_vs_shipped_l1_exact_pp": 0.7620813469013044,
+        "delta_vs_shipped_l1_pct_pp": 0.7621,
+        "scenario_role": "DIAGNOSTIC_PREREQ_WAIVED_C4_UNIV_HELD_0P92_SITE_ONLY",
+        "released_state_eligible": false
+      },
+      "Diag_PrereqWaived_C2_prospective_rest_1p5pp_all_eligible_BXYD": {
+        "name": "Diag_PrereqWaived_C2_prospective_rest_1p5pp_all_eligible_BXYD",
+        "locked_exact": 62.01654401687588,
+        "modular_exact": 64.02184491875121,
+        "ceiling_exact": 69.34506424478786,
+        "locked_pct": 62.0165,
+        "modular_pct": 64.0218,
+        "ceiling_pct": 69.3451,
+        "hurdle_caps_exact_pct": [
+          88.0,
+          94.37368421052629,
+          89.0,
+          93.81925207756233
+        ],
+        "hurdle_caps_pct": [
+          88.0,
+          94.3737,
+          89.0,
+          93.8193
+        ],
+        "hurdle_any_success_exact_pct": [
+          88.0,
+          94.26387235095338,
+          87.38475620136839,
+          93.50301658426068
+        ],
+        "hurdle_any_success_pct": [
+          88.0,
+          94.2639,
+          87.3848,
+          93.503
+        ],
+        "strassen_h123_h4_exact": [
+          58.05568560349105,
+          68.95504885954237
+        ],
+        "strassen_h123_h4_pct": [
+          58.0557,
+          68.955
+        ],
+        "max_marginal_err": 1.1102e-16,
+        "delta_vs_honest_l1_exact_pp": 4.727465545601724,
+        "delta_vs_honest_l1_pct_pp": 4.7275,
+        "delta_vs_shipped_l1_exact_pp": 2.429758376797878,
+        "delta_vs_shipped_l1_pct_pp": 2.4298,
+        "scenario_role": "DIAGNOSTIC_PREREQ_WAIVED_PROSPECTIVE_REST_1P5PP_ALL_ELIGIBLE_NON_A_ARMS_BXYD_ZERO_PRIMARY_CREDIT",
+        "released_state_eligible": false,
+        "design_a_invariant_verified": true
+      },
+      "Diag_PrereqWaived_Demoted_R4SARS_Free_DualSwitch_Y_Only": {
+        "name": "Diag_PrereqWaived_Demoted_R4SARS_Free_DualSwitch_Y_Only",
+        "locked_exact": 60.66704126424347,
+        "modular_exact": 61.38824390017135,
+        "ceiling_exact": 67.7461234722488,
+        "locked_pct": 60.667,
+        "modular_pct": 61.3882,
+        "ceiling_pct": 67.7461,
+        "hurdle_caps_exact_pct": [
+          88.0,
+          94.37368421052629,
+          89.0,
+          91.65599173553719
+        ],
+        "hurdle_caps_pct": [
+          88.0,
+          94.3737,
+          89.0,
+          91.656
+        ],
+        "hurdle_any_success_exact_pct": [
+          88.0,
+          94.26387235095338,
+          87.38475620136839,
+          91.32010955618306
+        ],
+        "hurdle_any_success_pct": [
+          88.0,
+          94.2639,
+          87.3848,
+          91.3201
+        ],
+        "strassen_h123_h4_exact": [
+          46.62764138721408,
+          68.95504885954237
+        ],
+        "strassen_h123_h4_pct": [
+          46.6276,
+          68.955
+        ],
+        "max_marginal_err": 1.1102e-16,
+        "delta_vs_honest_l1_exact_pp": 2.093864527021857,
+        "delta_vs_honest_l1_pct_pp": 2.0939,
+        "delta_vs_shipped_l1_exact_pp": -0.2038426417819892,
+        "delta_vs_shipped_l1_pct_pp": -0.2038,
+        "scenario_role": "DIAGNOSTIC_PREREQ_WAIVED_DEMOTED_BACKUP_DUAL_FAILSAFE_Y_ONLY_D1B_BARRED",
+        "released_state_eligible": false,
+        "advantage_of_isolated_omentum_zeroRest_exact_pp": 2.512240118136475,
+        "advantage_of_isolated_omentum_zeroRest_pct_pp": 2.5122
+      }
+    }
+  },
+  "part_g_gate33_synthetic_adjudicator_self_tests": {
+    "epistemic_scope": "SYNTHETIC_ADJUDICATOR_SELF_TESTS_ONLY_NOT_WETLAB_LOT_RELEASE",
+    "gate_id": "GATE-35",
+    "synthetic_fixture_isolation_verified": true,
+    "all_synthetic_cases_promotion_authorized_false": true,
+    "total_cases": 213,
+    "passed_cases": 213,
+    "all_passed": true,
+    "cases": [
+      {
+        "case": "pos_synth_tier1_omentum_d1b_k2_isolated",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_r14_dec009_0nhp_primate_free_primary_passes",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_r14_upstream_gate34_record_key_passes",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_r14_partial_responder_cpeptide_extinction_passes",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_r14_gy028_exact_7p5um_wall_clearance_passes",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_tier2_omentum_design_y_v3_isolated",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_union_boundary_1200_at_40mmHg_12um",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_union_boundary_1201_at_40mmHg_12um",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_tier1_omentum_arm_z_zero_rest",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_sars_backup_design_y_v3",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_stage0_booking_isolated",
+        "expected_status": "SYNTHETIC_SELF_TEST_BOOKING_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_BOOKING_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_porcine_surgical_only_day60_0p1_insulin_passes",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_r14_gate5_live_oq012_exact_299573228_passes",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r14_gate5_live_oq012_299573227_underpowered_hold",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r14_gate5_live_oq012_0_of_100k_underpowered_hold",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r14_gate5_live_oq012_1_of_100k_survivor_fail",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r14_gate5_live_oq012_1_of_1e9_survivor_fail",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r14_gate5_live_oq012_eta_0p29_below_0p30_fail",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r14_gate5_live_oq012_neff_exceeds_floor_n_f_eta_fail",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r14_gate5_live_oq012_omitted_recovery_denominator_hold",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r14_gate5_live_oq012_forged_u95_mismatch_fail",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r14_live_gate32_role_collision_rejected",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r14_live_gate33_role_collision_rejected",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r14_gy028_wall_clearance_5p25um_lt_7p5um_fail",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r14_gy028_sub_ulp_7p499999999999999um_fail",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r14_partial_responder_missing_paired_cpeptide_lloq",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r14_partial_responder_pre_cpeptide_le_lloq_fail",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r14_partial_responder_post_cpeptide_gt_lloq_fail",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r14_dec009_missing_pillar1_hold",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r14_dec009_unauthorized_nhp_exception_false_fail",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r14_dec009_missing_nhp_exception_auth_hold",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r14_dec009_primate_free_with_unapproved_nhp_cohort_fail",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_gy027_1_design_a_on_r4",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_gy027_1_design_x_on_r4",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_d1b_single_switch_barred_from_sars_backup",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_retired_cdk1_htmpk_switch",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_product_id_manifest_mismatch",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_midplane_shift_zc_10um",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_impossible_10um_slab_sol_probe",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_20um_clusters_below_40um_domain",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_42_65um_1500_steric_overlap",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_monolayer_layout_rejected",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_lot_ocr_plus10pct",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_asymmetric_bed_25_45_mean35",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_adverse_face_o2_14p6_mmhg",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_adverse_core_o2_4p5_mmhg",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_tier2_1500_at_35mmHg_bed",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_retired_1800_loading_cap",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_tier1_fibrin_gt_10um_at_36mmHg",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_retired_19um_fibrin",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_unilateral_perfusion",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_back_to_back_folded_stacking",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_cluster_max_diam_200um",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_sars_backup_loading_1500",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_sol_f4_500k_over_300cm2_implied_1667",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_sol_f4_degraded_0p75x_matrix_d_o2",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_sol_f4_sensor_coverage_unverified",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r5_sol_r403_actual_leaf_1500_vs_reported_1475_packing",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r5_review6_actual_leaf_1199p9999_vs_reported_1180_packing",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r5_single_leaf_500k_relabeled_animal_scale",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_nondiabetic_nhp_cohort_0_of_4_eligible",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_nhp_nonresponder_short_followup_60d",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r5_nhp_responder_followup_day41_lt_90d",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r5_nhp_nonresponder_contradictory_day120_event",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r6_porcine_day1_followup_and_capsule",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r6_porcine_day1_capsule_with_90d_followup",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r6_porcine_day1_retrieval_assessment",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r6_porcine_capsule_day_exceeds_followup",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r6_porcine_bowel_obstruction_contradicts_aggregate",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r6_porcine_bowel_obstruction_alias_contradicts_aggregate",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r6_porcine_monitored_complications_nonempty",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r6_nhp_day1_capsule_sampling_with_90d_followup",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r6_nhp_day1_capsule_alias_contradiction",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r6_nhp_day1_cpeptide_extinction_assessment",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r6_nhp_day1_portal_gradient_assessment",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r6_nhp_omental_torsion_event",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r6_porcine_missing_capsule_sampling_day",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r6_porcine_missing_bowel_obstruction_event",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r6_nhp_missing_capsule_sampling_day",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r6_nhp_missing_responder_cpeptide_extinction_day",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r6_nhp_missing_monitored_complications",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_r7_chronological_day120_omentectomy_responder_and_day90_nonresponder",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r7_sol_r605_extinction_day90_precedes_omentectomy_day120",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r7_procedure_day_alias_120_vs_extinction_90",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r7_explant_day_alias_120_vs_extinction_90",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r7_extinction_subject_id_mismatch",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r7_extinction_procedure_id_mismatch",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r7_portal_gradient_post_omentectomy_invalid",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r7_responder_omentectomy_performed_false",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r7_nhp_whitespace_duplicate_subject_id",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r7_porcine_whitespace_duplicate_subject_id",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r7_nhp_missing_omentectomy_day",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r7_nhp_missing_omentectomy_procedure_id",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r7_nhp_missing_omentectomy_performed",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r7_nhp_missing_extinction_subject_id",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r7_nhp_missing_extinction_procedure_id",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_r8_prompt_14d_boundary_omentectomy90_extinction104_passes",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_r8_nonresponder_clean_performed_false_and_extinguished_false",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r8_sol_r708_nonresponder_only_omentectomy_day",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r8_sol_r708_nonresponder_only_procedure_day_alias",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r8_sol_r708_nonresponder_only_omentectomy_procedure_id",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r8_sol_r708_nonresponder_only_procedure_id_alias",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r8_sol_r708_nonresponder_only_positive_extinction_without_tuple",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r8_sol_r708_nonresponder_only_extinction_subject_id",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r8_sol_r708_conflicting_nhp_procedure_date_aliases_100_vs_120",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r8_sol_r708_conflicting_porcine_capsule_date_aliases_90_vs_95",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r8_sol_r708_conflicting_nhp_extinction_outcome_aliases",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r8_sol_r708_conflicting_nhp_procedure_id_aliases",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r8_sol_r708_nonascii_zwsp_nhp_subject_id",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r8_sol_r708_nonascii_fullwidth_porcine_subject_id",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r8_sol_r713_prompt_window_exceeded_15d_oment90_ext105",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r8_sol_r713_prompt_window_exceeded_90d_oment90_ext180",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_r9_sol_r804_nonresponder_full_proc_tuple_explicit_false_outcome",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r9_sol_r804_nonresponder_full_proc_tuple_none_outcome",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r9_sol_r804_nonresponder_full_proc_tuple_omitted_outcome_key",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_r9_sol_r804_responder_omitted_extinction_outcome",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_r9_sol_r805_exact_0d_window_90_to_90",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_r9_sol_r805_exact_14d_decimal_window_127p1_to_141p1",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r9_sol_r805_14d_plus_5e10_43p2us_over_window_fail",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r9_sol_r805_14d_plus_2e9_172p8us_over_window_fail",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r9_sol_r805_minus_5e10_43p2us_before_omentectomy_fail",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_r10_sol_r906_raw_json_exact_14d_104p000000000000000",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_r10_sol_r906_raw_json_exact_14d_shifted_90p1e15_to_104p1e15",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r10_sol_r906_raw_json_86p4ps_over_14d_104p000000000000001",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r10_sol_r906_raw_json_86p4ps_over_14d_shifted_90p1e15_to_104p2e15",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r10_sol_r906_raw_json_86p4ps_before_omentectomy_89p999999999999999",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r10_sol_r906_raw_json_86p4ps_before_omentectomy_95_to_94p999999999999999",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r11_sol_r1005_extreme_omentectomy_1e1000",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r11_sol_r1005_extreme_omentectomy_1e99999999",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r11_sol_r1005_extreme_omentectomy_neg_1e99999999",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r11_sol_r1005_extreme_omentectomy_1e_minus99999999",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r11_sol_r1005_extreme_cpep_9p999e99999999",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r11_sol_r1005_extreme_alias_post_oment_cpep_1e99999999",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r11_sol_r1005_extreme_alias_proc_day_1e99999999",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r11_sol_r1005_extreme_gate5_u95_1e99999999",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r11_sol_r1005_extreme_gate5_u95_neg_1e99999999",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r11_sol_r1005_extreme_gate5_u95_1e_minus99999999",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_r13_sol_r1204_raw_json_ductal_1p99999999999999999_passes",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r13_sol_r1204_raw_json_ductal_exact_2p0_fails",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_r13_sol_r1204_raw_json_endotoxin_0p49999999999999999_passes",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r13_sol_r1204_raw_json_endotoxin_exact_0p5_fails",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r13_sol_r1204_raw_json_fasl_1e_minus350_no_underflow_veto",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r13_sol_r1204_raw_json_fasl_neg_1e_minus350_invalid",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_r13_sol_r1204_raw_json_caspase37_exact_1p15_passes",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r13_sol_r1204_raw_json_caspase37_1p15000000000000001_fails",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r13_sol_r1204_raw_json_alt_ldh_1p15000000000000001_fails",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_r13_sol_r1204_raw_json_face_and_core_exact_15_and_5_passes",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r13_sol_r1204_raw_json_worst_face_o2_14p9999999999999999_fails",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r13_sol_r1204_raw_json_worst_core_o2_4p9999999999999999_fails",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r13_sol_r1204_raw_json_leaf_face_o2_14p9999999999999999_fails",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r13_sol_r1204_raw_json_leaf_core_o2_4p9999999999999999_fails",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r13_sol_r1204_raw_json_leaf_d_o2_sub_ulp_below_floor_fails",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r13_sol_r1204_raw_json_lot_ocr_1p09700000000000001_fails",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_r13_sol_r1204_raw_json_clean_t50_2p5999999999999999_passes",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "pos_synth_r13_sol_r1204_raw_json_fibrin_t50_2p9999999999999999_passes",
+        "expected_status": "SYNTHETIC_SELF_TEST_PASS",
+        "observed_status": "SYNTHETIC_SELF_TEST_PASS",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r13_sol_r1204_raw_json_lcms_pellet_0p050000000000000001_fails",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r13_sol_r1204_raw_json_tier1_fibrin_10p000000000000001_fails",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r13_sol_r1204_raw_json_nhp_responder_residual_ins_1e_minus350_fails",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r13_sol_r1204_raw_json_nhp_baseline_ins_0p49999999999999999_fails",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r13_sol_r1204_raw_json_nhp_baseline_cpep_0p20000000000000001_fails",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r13_sol_r1204_raw_json_porcine_retrieval_99p89999999999999999_fails",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r5_porcine_residual_sampling_1e_minus320",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_sol_f5_100pct_retrieval_with_933p5M_residual",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_porcine_major_hemorrhage",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_nhp_day150_late_endpoint",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_nhp_18000_ieq_kg_overdose",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_nhp_30um_month3_capsule",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_porcine_19um_month3_capsule",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_nhp_paired_gsis_secretory_delay",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_exvivo_21pct_normoxic_challenge",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_exvivo_day1_collection_rejected",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_exvivo_overstated_claimed_ratio",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r5_exvivo_rest_ratio_underflow_zero_no_zerodiv",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_h46e04_secretory_delay",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r5_gate5_99983553_of_1e12_survivor_veto",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r5_gate5_100k_of_1005216927_survivor_veto",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r5_gate5_10_of_100k_forged_1e_minus6_survivor_veto",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r5_gate5_100k_of_100k_forged_1e_minus6_survivor_veto",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r5_missing_current_assay_record",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r5_archived_endotoxin_3p0_vs_parent_0p12",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r5_sterility_false",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r5_mycoplasma_positive",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r5_gate0v_physical_qualification_complete_false",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_upstream_bank_id_mismatch",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_upstream_zero_digest",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_upstream_contrary_product_id",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_upstream_gate5_oq012_failed",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_underflow_d_rms3_1e_minus110",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_underflow_d_rms3_1e_minus150",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_underflow_loading_1e_minus305",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_underflow_loading_1e_minus310",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_underflow_loading_1e_minus320",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_huge_int_10p600_no_overflow",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_auc_l95_120_exceeds_point_90",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_unhashable_list_arm_key",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_r4o02_portal_fasl_ban",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_unregistered_cuff_component",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_endotoxin_ge_0p5",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_hepatocyte_caspase37",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_cuff_leachate_failed",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_ppcn_quarantined",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_invivo_diazoxide_claimed",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_lcms_pellet_exceeds_loq",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_fail_lcms_supernatant_exceeds_loq",
+        "expected_status": "FAIL",
+        "observed_status": "FAIL",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_missing_bank_id",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_missing_construct_manifest_sha256",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_missing_per_leaf_records",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_missing_upstream_gate0v",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_missing_upstream_gate5_oq012",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_missing_plane_offset",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_missing_porcine_subjects",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_missing_nhp_subjects",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      },
+      {
+        "case": "neg_hold_missing_lcms_pellet_washout",
+        "expected_status": "HOLD",
+        "observed_status": "HOLD",
+        "expected_promotion_authorized": false,
+        "observed_promotion_authorized": false,
+        "passed": true
+      }
+    ]
+  },
+  "verified_pmids": [
+    "9535004",
+    "17130499",
+    "17503968",
+    "19276268",
+    "20541525",
+    "21054943",
+    "21183510",
+    "23935835",
+    "24225943",
+    "25194818",
+    "28489987",
+    "29789532",
+    "32433410",
+    "34735732",
+    "35227510",
+    "35241836",
+    "35559682",
+    "35676866",
+    "36624157",
+    "36863336",
+    "38321214",
+    "38848367",
+    "39326417",
+    "40544428"
+  ],
+  "verified_trials": [
+    "NCT02213003",
+    "NCT07503028"
+  ],
+  "portable_payload_sha256": "78adc34701de5d8ff14c6f35289fa2fac42618ace628582e1e20b4266b766efe"
+}

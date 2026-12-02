@@ -63,7 +63,7 @@ def test_iip0048_materialized_b2m_constructs_use_internal_promoters_not_endogeno
 def test_iip0048_gy009_rescoped_while_preserving_immutable_machine_pins():
     gy = json.loads(GRAVEYARD_PATH.read_text(encoding="utf-8"))
     assert len(gy["graveyard_entries"]) == 10
-    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) == 22
+    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) == 26
 
     gy9 = next(e for e in gy["graveyard_entries"] if e["graveyard_id"].startswith("GRAVEYARD_009_"))
     assert gy9["graveyard_id"] == "GRAVEYARD_009_RESTING_B2M_PROMOTER_HOUR0_INNATE_DENSITY_DEFICIT"

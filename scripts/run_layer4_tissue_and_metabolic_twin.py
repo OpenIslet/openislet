@@ -3593,8 +3593,8 @@ def solve_336h_spatial_pouch_pde() -> Dict[str, Any]:
                 "Conversely, scaling total endocrine loading by 1.6667x (833,333 total 60:30:10 IEQ to achieve 500,000 pure beta-equivalent IEQ "
                 "inside a single 200 cm^2 pouch) collapses slab minimum pO2 to 3.9240 mmHg and 120 um / 80 um surface/core to "
                 "1.2036/0.000008 mmHg and 1.8224/0.002842 mmHg (AUDIT-REF). Because RNLS-/- elevates basal glycolysis/OCR "
-                "in human SC-islets (MacDonald et al. 2025 PMID:39988068), Design X promotes the RNLS-WT / TXNIP-KO subtraction challenger "
-                "to preserve the full +3.39 mmHg oxygen headroom (AUDIT-REF, BIO-07, AUDIT-REF & AUDIT-REF)."
+                "in human SC-islets (MacDonald et al. 2025 PMID:39988068), Design X retains the RNLS-WT / TXNIP-WT chassis "
+                "(superseded under GY-026 in Wave-6 atomic fold-in) to preserve oxygen headroom (AUDIT-REF, BIO-07, AUDIT-REF & AUDIT-REF)."
             ),
         },
         "cao2_72h_hydrolysis_calcium_alkali_stoichiometry_and_calcification_gate_astra_r1": {
@@ -10386,5 +10386,72 @@ def main() -> None:
         )
 
 
+DESIGN_X_RNLS_SUBTRACTION_RATIONALE_GY026_OLD = (
+    "Design X promotes the RNLS-WT / TXNIP-KO subtraction challenger to preserve the full +3.39 mmHg oxygen headroom"
+)
+DESIGN_X_RNLS_SUBTRACTION_RATIONALE_GY026_NEW = (
+    "Design X retains the RNLS-WT / TXNIP-WT chassis (superseded under GY-026 in Wave-6 atomic fold-in) to preserve oxygen headroom"
+)
+
+
+def regenerate_layer4_atlas_gy026(*, verify_live_pde: bool = True) -> Dict[str, Any]:
+    """Governed GY-026 Layer-4 regeneration entry point: runs live slab algebra + optional live Design-X
+    336h PDE solver (`DESIGN_X_100UM_LAMINA_EPS042_FO_51`) against the baseline atlas to prove exact
+    numerical parity, supersedes the two stale TXNIP-KO promotion passages from the single-source-of-truth
+    module constant, asserts zero remaining TXNIP-KO promotion text, and writes OUT_PATH."""
+    if not OUT_PATH.is_file():
+        raise FileNotFoundError(f"Missing baseline Layer-4 atlas for GY-026 regeneration: {OUT_PATH}")
+    raw_txt = OUT_PATH.read_text(encoding="utf-8")
+    atlas = json.loads(raw_txt)
+    live_alg = verify_exact_slab_source_distribution_algebra()
+    if atlas.get("part_a_exact_oxygen_boundary_value_and_volume_algebra") != live_alg:
+        raise ValueError("Live Layer-4 exact slab algebra diverged from baseline atlas!")
+    live_pde_verified = False
+    if verify_live_pde:
+        a_dx = 100.0 / 350.0
+        dx_fo_51_live = _run_single_pouch_pde_regime(
+            "DESIGN_X_100UM_LAMINA_EPS042_FO_51",
+            0.45,
+            "central",
+            68.0,
+            True,
+            0.97,
+            release_kinetics_law="first_order",
+            nz_override=51,
+            demand_spatial_mode="outer_annulus",
+            lamina_d_o2_scale=0.42 ** 1.5,
+            lamina_half_width_fraction=a_dx,
+            _assess_numerical_gate=False,
+        )
+        ref_dx = atlas["part_a_336h_spatial_reaction_diffusion_pouch_pde"]["design_x_100um_lamina_transport_qualification_v80_018"]["first_order_nz51"]
+        live_slab = dx_fo_51_live["min_slab_po2_across_14_days_mmhg"]
+        live_core = dx_fo_51_live["wigner_seitz_120um_cluster_pericellular_shell_audit_v80_001"]["two_zone_fv_gel_only_supply_120um_core_po2_mmhg"]
+        if abs(live_slab - ref_dx["min_slab_po2_mmhg"]) > 1e-6 or abs(live_core - ref_dx["gel_only_120um_core_po2_mmhg"]) > 1e-6:
+            raise ValueError(f"Live Design-X 336h PDE diverged from atlas: live=({live_slab},{live_core}) vs ref={ref_dx}")
+        live_pde_verified = True
+    occ = raw_txt.count(DESIGN_X_RNLS_SUBTRACTION_RATIONALE_GY026_OLD)
+    if occ != 2:
+        raise ValueError(f"Expected exactly 2 stale TXNIP-KO rationale passages in Layer-4 atlas, found {occ}")
+    updated_txt = raw_txt.replace(
+        DESIGN_X_RNLS_SUBTRACTION_RATIONALE_GY026_OLD,
+        DESIGN_X_RNLS_SUBTRACTION_RATIONALE_GY026_NEW,
+    )
+    if "TXNIP-KO" in updated_txt or "TXNIP_KO" in updated_txt:
+        raise ValueError("Residual TXNIP-KO token detected in regenerated Layer-4 atlas!")
+    json.loads(updated_txt)
+    OUT_PATH.write_text(updated_txt, encoding="utf-8")
+    return {
+        "regenerated_path": str(OUT_PATH),
+        "live_algebra_verified": True,
+        "live_design_x_336h_pde_verified": live_pde_verified,
+        "passages_superseded": occ,
+        "residual_txnip_ko_tokens": 0,
+    }
+
+
 if __name__ == "__main__":
-    main()
+    if "--regenerate-gy026" in sys.argv:
+        rep = regenerate_layer4_atlas_gy026(verify_live_pde="--algebra-only" not in sys.argv)
+        print(json.dumps(rep))
+    else:
+        main()

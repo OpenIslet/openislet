@@ -1,0 +1,13 @@
+{
+  "authorized_store_root": "data/governed_gate0v_store",
+  "canonical_arm_manifest_path": "data/protocols/wave6_canonical_arm_manifest.json",
+  "canonical_arm_manifest_sha256": "0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235",
+  "installation_id": "OPENISLET_CANONICAL_REPO_PROD_V1",
+  "installation_identity_path": "data/protocols/gate0v_installation_identity.json",
+  "installation_identity_sha256": "bccd641aaa535470fea13fb04e9dba40f4ca09c3be8594112bd6fe16eff89751",
+  "owner_authority_id": "OPENISLET_GATE0V_OWNER_TRUST_ANCHOR_V1",
+  "provenance_mode": "OWNER_PROVISIONED_PRODUCTION",
+  "qa_issuer_registry_sha256": "d339197c19e231e501b848ebf62840b0ca90ea8d217dac6adf6037dad8724d51",
+  "schema_version": "openislet_gate0v_governed_trust_config_v1",
+  "trust_config_sha256": "6da6ca670d7c8d12e9e2f5c04b5214241f613312089663bc7277fb386ee49d92"
+}

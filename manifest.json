@@ -108,24 +108,24 @@
     "extracted_studies_total": 642,
     "extracted_arms_total": 783,
     "extracted_atomic_effects_total": 3220,
-    "ceg_screened_records_total": 3990,
-    "ceg_candidates_advanced_total": 3314,
-    "ceg_studies_total": 1234,
-    "ceg_empirical_primary_studies_total": 1207,
+    "ceg_screened_records_total": 4015,
+    "ceg_candidates_advanced_total": 3339,
+    "ceg_studies_total": 1259,
+    "ceg_empirical_primary_studies_total": 1230,
     "ceg_trial_registry_protocols_total": 11,
     "ceg_regulatory_or_guidance_records_total": 7,
     "ceg_computational_models_total": 4,
-    "ceg_correspondence_secondary_total": 2,
+    "ceg_correspondence_secondary_total": 4,
     "ceg_superseded_preprint_duplicates_total": 3,
-    "ceg_arms_total": 7914,
-    "ceg_outcomes_total": 14351,
-    "ceg_blueprint_links_total": 2570,
+    "ceg_arms_total": 7975,
+    "ceg_outcomes_total": 14397,
+    "ceg_blueprint_links_total": 2602,
     "ceg_effector_nodes_total": 20,
     "extracted_thresholds_total": 5,
     "extracted_failure_modes_total": 721,
     "graveyard_entries_total": 10,
-    "graveyard_offgrid_guardrails_total": 22,
-    "graveyard_public_cards_total": 32,
+    "graveyard_offgrid_guardrails_total": 26,
+    "graveyard_public_cards_total": 36,
     "omics_gnomad_raw_files_total": 34,
     "candidate_stacks_evaluated": 2160,
     "graph_target_nodes": 45,
@@ -272,43 +272,43 @@
       "bytes": 1157
     },
     "ISLET-1-BLUEPRINT.md": {
-      "sha256": "b2e657ae3c7d8ccb49b75c0afa39f6d126c16e4096b2fbb285f043bbb0eca3b3",
+      "sha256": "b1f8c01fa1d2d7257b1805092f79cc0b2a6f23956782b132996e53a23f7901bf",
       "bytes": 254836
     },
     "README.md": {
-      "sha256": "79ba8a5ce3478949fa98f0baf890413ca3f60aa999410c036c7f13baa7b279ef",
+      "sha256": "fa729a754c51723be8c8b1f3886f0a3ad90e42814b1842832461a28c3c4244f0",
       "bytes": 8674
     },
     "docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md": {
-      "sha256": "020c8aa78e35af89d6b0eb729dd847f17ddf3dff21c95ddc0072809b4535e79e",
+      "sha256": "54ac265fd0cab3854fcda79ebb59d53cd2bb95607c0431be896592c1910b72a4",
       "bytes": 66682
     },
     "docs/ISLET-1-MASTER-SPEC-v0.1.md": {
-      "sha256": "4726d0b36cc90efaca8dc39c3f4dce0cfac47d88c21bca748e48462337234947",
+      "sha256": "ebfd583fc8323f87ed31dafc57c70db3cfc7da4f9031d5795188b691599e3f5f",
       "bytes": 109616
     },
     "docs/ISLET-1-SYNTHESIS-REPORT-v0.4.md": {
-      "sha256": "517f20bc460dbbd50d39dcd3713903e6456e5783724342672786c77702279e76",
+      "sha256": "65e3f72634fd73104fe21c81468b2b7d033770aad8edee8e73193400ed3e7d48",
       "bytes": 16487
     },
     "docs/ISLET-1-CANDIDATE-BLUEPRINTS-AND-OPTIMIZER-v0.2.md": {
-      "sha256": "9dc8717494fb5956f9896149e8d4b69a0b8a9ad74e376006bb40a0778256c3f1",
+      "sha256": "0cada8e6580c22d786625af39999b308a6683ee95e0b96bc9585fe0e91f74b27",
       "bytes": 47177
     },
     "docs/PROJECT-ISLET-1-RING1-DISCOVERY-ATLAS-AND-STRATEGY.md": {
-      "sha256": "9e8cf312b2eb38e07b9bb26486cb12f04e01633ff1a3599aa7300ff6868dc020",
+      "sha256": "663f68c076d333c4c7e2a41e48cfdf65001fa2c321c0f7c12ac2fb266cb27ba2",
       "bytes": 20411
     },
     "docs/PROJECT-DECISIONS-LOG.md": {
-      "sha256": "ea38e373e9d0e29e70ef98e1736c33e71b76d3873f3f1123408797d3087aea20",
-      "bytes": 718425
+      "sha256": "5731a6e2a1c5f947e75a96bf7a9a9f373a4c00feea95e17e1e34443463c6bf1f",
+      "bytes": 730617
     },
     "docs/OPENISLET-2026-2030-MASTER-TIMELINE.md": {
       "sha256": "9c42a296f5aab5cf8d75361505cf8cfc42ebd3e5ac1fc83816a9d5a4ca395305",
       "bytes": 32751
     },
     "docs/STAGE-0-EXECUTION-PLAYBOOK.md": {
-      "sha256": "fee0454fc80cbcd1d6244405e8c6a5c8fdcbcf9ae350e07b8a9fa25a952ca2fd",
+      "sha256": "054d0467cee36b28fcc3fab804845ec84032b2fb98a7588c4da65515ced71722",
       "bytes": 242551
     },
     "docs/SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md": {
@@ -328,31 +328,31 @@
       "bytes": 14396
     },
     "docs/GATE-28-ABX-CD64T-IL1RN-AND-H1-PROTOCOL.md": {
-      "sha256": "fdcdfd7b2360379d3824f8afb427ad3355f048e1cfadb3671b6fa1879fec525b",
+      "sha256": "b831173f63c5f0a4dc342181af33ed04a3ee27804465b77640a1bfeeccd57de1",
       "bytes": 69061
     },
     "docs/GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md": {
-      "sha256": "d0a2c02cfce10c829ca84954c869c4077da6fcd9c4570dd51bf0923b344edcbd",
+      "sha256": "dc1c606f9d212d384dddc92d07e8262cedf332ff78c58d244f16ce363724a3be",
       "bytes": 92675
     },
     "docs/GATE-0V-WHOLEGRAFT-PROTOCOL.md": {
-      "sha256": "b2aba78e876749804ec2a42c62e34428e3d31297e6e15f2ff237faa040f61ace",
+      "sha256": "5f43c512d1b0edf8ea84fa9ada15f29c74ddbd8adccbc7bf1e714630f1b6b4fd",
       "bytes": 84441
     },
     "docs/FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md": {
-      "sha256": "61582fd350df55ad55834985605c853c1514fc88106cd35f682f3776470e32e4",
+      "sha256": "59d46f93f2672edab21dccdd817f8232b25f50432554fe61e42c4035dddc2b39",
       "bytes": 61892
     },
     "docs/GATE-31-CAO2-BEAD-HALFLIFE-BARRIER-COUPLED-PROTOCOL.md": {
-      "sha256": "56874526bed08e1496ba561f0e1edf057e147bb8f7a36dc2fa81fe07d8fff80c",
+      "sha256": "19edc1db7a91d18eb58939b0c201ee94ceb3ddd6220af2287a27190cba9f20bb",
       "bytes": 22172
     },
     "docs/GATE-32-ISLET-SHIELD-EPITOPE-COVERAGE-AND-DEBRIS-RECALL-PROTOCOL.md": {
-      "sha256": "fca2e0be241a568dbaeb57555c3830548e80dcaf034e5c7bccf8e89a77ac5d4e",
+      "sha256": "80af74bb7e3d665c0f8f2ee0fd690e428693f02666962906cb9f31b7cfa22613",
       "bytes": 20973
     },
     "docs/GATE-33-HTMPK-AZT-CLINICAL-PK-AND-CLONOGENIC-PROTOCOL.md": {
-      "sha256": "86ebaedeed13b69bed16b497125b173b397f843b43c4bd8aeb5b548a610d48ca",
+      "sha256": "36593803ec45dd9123a3d5a04ad3b73172ecb5d1f29e1d95f20a16ebf2aec0ed",
       "bytes": 18145
     },
     "data/raw/corpus_manifest_all_sources.jsonl": {
@@ -368,8 +368,8 @@
       "bytes": 12054
     },
     "data/raw/doc_citation_metadata_cache.json": {
-      "sha256": "be5276f9b83e2272377058b6864b1f5d7b22a8a2e406fdcf11bc30d81b749ef9",
-      "bytes": 162920
+      "sha256": "66c8d4d433a3aa49c2a58bdde5434df3d23655712790e17730024cbb3933c261",
+      "bytes": 163933
     },
     "data/raw/layer2_genomic_and_jaspar_reference.json": {
       "sha256": "224409b79e6d37676b35f59e6061e6882b255a1afbd9d7ca8adfee2f33492756",
@@ -440,8 +440,8 @@
       "bytes": 1068
     },
     "data/graveyard/idea_graveyard_v0.5.json": {
-      "sha256": "64998328c6767c5435b744721e3216018d0dfbf8e55241492030a7958949a838",
-      "bytes": 111427
+      "sha256": "52fe379b27221ca677f937e74d601e950da1d9c63ff593f293f32ba47d78299c",
+      "bytes": 159020
     },
     "data/omics/target_prior_table.json": {
       "sha256": "a55269bdb1ef8f7a3b0c3b3f87c27cd7681a0ddd921827c9275a21bcbdb8a3e5",
@@ -461,12 +461,12 @@
       "local_audit_tree_sha256": "0bab649f55fcd21b638b47bbb0c861b35edaefb8aa3dd53e70286765f5023262"
     },
     "data/extracted/context_evidence_graph_v1.json": {
-      "sha256": "1556b997ef8a2839fb6d464b864617c697cce62d0f424f2427472ae7d5c38ca7",
-      "bytes": 24422136
+      "sha256": "b825f6baf8de9e2ec90bfe51ae3bc65658f0533ce7002587bbb399795c971c37",
+      "bytes": 24673001
     },
     "data/extracted/layer1_context_evidence_graph_atlas.json": {
-      "sha256": "ef14d07bc16337d6cae1e4755282243c7ac3364c69fdd1eb364d49a69e47c848",
-      "bytes": 793004
+      "sha256": "bd8c83437e0a65356a57db0391d1cf936bf77abbf752d17c21df44743a893076",
+      "bytes": 822316
     },
     "data/extracted/islet1_candidate_stack_rankings.json": {
       "sha256": "1d8852b2b8eebf938aec914499cabea9934ea49ebb80bab127256037fb169c76",
@@ -508,8 +508,8 @@
       "bytes": 349361
     },
     "data/extracted/layer4_tissue_and_metabolic_twin_atlas.json": {
-      "sha256": "4518948fa022ee442271c12d9fc4488326525b85c465d6d9b7a29acc4be752f4",
-      "bytes": 1396467
+      "sha256": "f1544309c3bd16226fea4664c2c4c5cf0b5b0519039bd843aeb8627bf258aa4b",
+      "bytes": 1396497
     },
     "data/extracted/layer5_personalized_patient_and_crispr_atlas.json": {
       "sha256": "9b159dbff99ca00ddc0bb1af8ccb61983a9e5b50b71f18eaa83aa77296df4c02",
@@ -644,24 +644,24 @@
       "bytes": 2029
     },
     "scripts/product_contract.py": {
-      "sha256": "baa1641edece98cd1354552d6a40b1194ebf8aa4ecd7906d1cac0a86068a1635",
-      "bytes": 52574
+      "sha256": "cdea1adb1914ce0e29e239c981b6f0dbc0c8139de91098b5aae58dd9dcd2be49",
+      "bytes": 52816
     },
     "scripts/public_excerpt_policy.py": {
       "sha256": "36c1561e21072dd08168b6254b18619843a7b1b4b287f89f91c1964bcd7c4e6e",
       "bytes": 8193
     },
     "scripts/wetlab_contract.py": {
-      "sha256": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
-      "bytes": 935309
+      "sha256": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
+      "bytes": 935385
     },
     "scripts/render_documentation.py": {
-      "sha256": "acba59c0d4e17d93c76121ea6ec3d206be19acff7ecd638bbc78a40b0794d6ce",
-      "bytes": 63113
+      "sha256": "86355364c5e7c249e87a91e52b9e593d50af87d187677f85cb43542aa8a618de",
+      "bytes": 63377
     },
     "data/protocols/islet1_product_definitions_v0.8.0.json": {
-      "sha256": "f9344058826ca761a5ebec57db970611e2a684c332850ee37f79e94117779deb",
-      "bytes": 180085
+      "sha256": "e792e69451d5b7854666f7eec21f1117ed52f1898d74ecae690c4ea30dc0e58b",
+      "bytes": 191543
     },
     "data/protocols/wetlab_endpoint_contract_v0.8.0.json": {
       "sha256": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f",
@@ -696,7 +696,7 @@
       "bytes": 8723
     },
     "data/extracted/documentation_facts_v0.8.0.json": {
-      "sha256": "f5ff4028aa65d9580a040a9c58ff44b0c921b17da0e24e16dc6106ae1b872a7a",
+      "sha256": "824423d20b939b13f2df7e07aef417a3b95bedbdbe40cb7ef7a790669146e832",
       "bytes": 1620408
     },
     "data/extracted/iip0033_bilayer_and_respirometry_verification_v0.8.0.json": {
@@ -804,8 +804,8 @@
       "bytes": 18165
     },
     "scripts/build_context_evidence_graph.py": {
-      "sha256": "beadaf19ef5448ae7176e331cecdcf1ed8c317b941b12f8d020cdeddff35ee56",
-      "bytes": 135917
+      "sha256": "2758ba22e378ffed5a769699137cc19bf9a7236e4079266096cf0a322d71d0fc",
+      "bytes": 234353
     },
     "scripts/build_cross_study_graph.py": {
       "sha256": "94a7b2be6571d9e13876de3e7964eb9502dc41aedc3ab7a122bc039dd33fb089",
@@ -820,8 +820,8 @@
       "bytes": 302664
     },
     "scripts/generate_release_manifest.py": {
-      "sha256": "324756f9540b7fd1690fbfbce034cb22cf0fa8ca7012e8d4ca754f067adf0eea",
-      "bytes": 147687
+      "sha256": "845068525835e78f47cad7c98bea7ea844a37f2b18b9859d6f670036982921e8",
+      "bytes": 149952
     },
     "scripts/harvest_corpus.py": {
       "sha256": "c61503b386f1f4860b56cc805ae139bf1a7b4f4ff7239a4b9dfa3a8740b14c1e",
@@ -848,8 +848,8 @@
       "bytes": 419585
     },
     "scripts/run_layer4_tissue_and_metabolic_twin.py": {
-      "sha256": "580f5784a9d40f7f15a3e505531676bab263f23a6c6ce54784b29675b66cb802",
-      "bytes": 726794
+      "sha256": "624a491d5e418a7dbc73e9ecbe887bb33286f3cdcf4d72e7fb714ff522de6825",
+      "bytes": 730327
     },
     "scripts/run_layer5_personalized_patient_compiler.py": {
       "sha256": "0b285369ac6e44099e521fa9e905b0b92fe0db47c5a63317eb8757dd9800af76",
@@ -880,8 +880,8 @@
       "bytes": 902591
     },
     "scripts/verify_iip0043_wholegraft_gate0v_and_calibration.py": {
-      "sha256": "df2b92c6a2d2ba6d7f8f76b0b23961714203a936081dd1123b55440390e1e3db",
-      "bytes": 1031892
+      "sha256": "20706180ed1ed6a2ad078e3a6a3ccd4b4d081a6714a5200b00d88fc95b56c0ec",
+      "bytes": 1032407
     },
     "scripts/verify_iip0044_foundry_v1_3_biologics.py": {
       "sha256": "1d6c53a0817f6254fa336bc5fe185edc229f0fc474c82fa0bb87487773a640e9",
@@ -900,8 +900,8 @@
       "bytes": 30351
     },
     "scripts/evaluate_gate0v_composite_release.py": {
-      "sha256": "e03aae115e8a18ebfac63b178acd28bb86ddc7475e02980e1b4952b7db5c5516",
-      "bytes": 266923
+      "sha256": "2be0252340222fe4ae55f1efced376bff023dc1a7d590c467b3dfff616a79fd7",
+      "bytes": 365949
     },
     "tests/test_adversarial_acceptance.py": {
       "sha256": "de166eed78ad17b3417988f7e35c2a812b917c3970a38cf8440e428156ac5d53",
@@ -912,8 +912,8 @@
       "bytes": 10379
     },
     "tests/test_context_evidence_graph.py": {
-      "sha256": "ef0922935ac703f7456a2e60743faca6cdf379fb957ddaf5c7738973ed28a5f2",
-      "bytes": 50500
+      "sha256": "6d6dbb20f3d1ae4c1c3659e52b3d02043f3581dcccb6c7f03e4fecc481ae2c62",
+      "bytes": 50606
     },
     "tests/test_design_algebra_exact.py": {
       "sha256": "e41f7581722142beea8cc1771434b931d2c17ea9472ac296102a5909c64bdbf3",
@@ -928,15 +928,15 @@
       "bytes": 32749
     },
     "tests/test_iip0033_bilayer_respirometry.py": {
-      "sha256": "10285dc8302a484cbc42d3413de734fe8653c7d579776703dbad9e5048a41974",
+      "sha256": "b5ba384c294374d07df92f9ca8029cd993086940c967d8f0cd62ab8c00995bab",
       "bytes": 12156
     },
     "tests/test_iip0034_design_y_and_route3p.py": {
-      "sha256": "1a099df9962f24a79999a35146414aef40c6dc648da8173cf7bfa4b83734ba83",
+      "sha256": "4ebf7794b60d41dbedf56d40c1f93c56552f850560ba2a090dd0c41574ba9fe0",
       "bytes": 69373
     },
     "tests/test_iip0035_d1b_auto_and_portfolio.py": {
-      "sha256": "1fbd0ff175aa666d28aae86171615083e75ddd2dee1d27d9da372d7b96dd7d4e",
+      "sha256": "cd1b3b13e67bceca3ba4186a9d420052569d69f2b9b6cc04ca97a2d3620fd224",
       "bytes": 195143
     },
     "tests/test_iip0041_iip0042_iip0043_wave5_suite.py": {
@@ -944,7 +944,7 @@
       "bytes": 493300
     },
     "tests/test_iip0044_foundry_v1_3_biologics.py": {
-      "sha256": "35567ffb7b11159d67c9b21edb3b689c50964824a70456ae446ecd2d9aff5645",
+      "sha256": "fdc578b133043673a7f80a7a12969326eb74d7ca8040c7bb1e91bd19e327e654",
       "bytes": 248520
     },
     "tests/test_iip0045_cao2_coupled_gate31.py": {
@@ -952,27 +952,27 @@
       "bytes": 12131
     },
     "tests/test_iip0046_fcmr_proliferation_and_ceg_fixes.py": {
-      "sha256": "5e897af62d98c70c165eb89c6396b259b37013f853285888c7645366347c4e44",
+      "sha256": "cfdfb30f4dbbec895deb369c014e677994d934da6a9bf0ee2c521c1cfffa8295",
       "bytes": 7961
     },
     "tests/test_iip0047_cd47_qualification_note.py": {
-      "sha256": "965d7faf9a2d07c606820dd3d570afd5ccf5feedd6043dc03a614297da08f3ec",
+      "sha256": "a2e2400232a7c5cc896970337e637d8b61cf3c2cd2c5bf5b2b87aa9ffb7dcc86",
       "bytes": 4304
     },
     "tests/test_iip0048_gy009_promoter_scope.py": {
-      "sha256": "8a7b1f8eed4943657446915b152043f8dc897adc306d05024341bd5f24beabab",
+      "sha256": "66d0786455386a34036b07e189730dc21ff93f4280d9ea01c08b55317cf1bee4",
       "bytes": 7324
     },
     "tests/test_iip0049_tnfa_ifng_intrinsic_apoptosis.py": {
-      "sha256": "abcfe31d7de60790cc36c4486f60340cecb4b213de2537d60bc92121edf0d97d",
+      "sha256": "36d8a7130d8739b05a111da93f5360f9e4550d17c7073fc7d84d5762fe65321f",
       "bytes": 4239
     },
     "tests/test_iip0050_islet_shield_coverage_and_debris_gate.py": {
-      "sha256": "353837b3334283bbe78411e2f1267cde315b16a18fe8b6998969aacf8e2598e1",
+      "sha256": "ee7802fb47c049d290bd8ee6353c7d81fa06dba0dbefb1c5cb31a7119c1908e2",
       "bytes": 8587
     },
     "tests/test_iip0051_htmpk_azt_switch_gate.py": {
-      "sha256": "c13773bbb13fc2fc2085c175810bdce0d535a37e6549ec03911d82276aaae4d3",
+      "sha256": "b310d2afe3d4d5d30a15877c1162f34780e130ee737243c6289f9df3e210a9fd",
       "bytes": 7282
     },
     "tests/test_bpr_audit_remediations_dec133.py": {
@@ -980,8 +980,136 @@
       "bytes": 30279
     },
     "tests/test_iip0054_prediff_hypoxia_priming_note.py": {
-      "sha256": "d484289fc5957eaeef7c63caf255d2d6e9f00c8e305a95eac8834c577f31b09b",
+      "sha256": "24875c1d74cfcdfa925bfaaa6ce44442a20a65051777e7ab49f8ea424898ac57",
       "bytes": 3003
+    },
+    "data/constructs/islet1_v090_repaired_safecell_minifh_d1bk2_v0.9.0.fasta": {
+      "sha256": "9b3afd7a822d773a3652bcb6318d1e9489a3b0624212113dfb9d38dafc6e3568",
+      "bytes": 38773
+    },
+    "data/constructs/openislet_foundry_v2_cuff_v2_and_shield_fc_v0.9.0.fasta": {
+      "sha256": "e64235d3e510715a11a4793acaf99723e4e791bb934fb7d94abaaaa603c285ba",
+      "bytes": 8880
+    },
+    "data/extracted/iip0055_hygiene_safecell_minifh_orthogonality_v0.9.0.json": {
+      "sha256": "4c440d9ee64e76fb071d1417d50bf3eea6fcb9706a16fc684f435ed4ff9ae1b5",
+      "bytes": 137492
+    },
+    "data/extracted/iip0056_route4_omentum_and_exvivo_rest_v0.9.0.json": {
+      "sha256": "907b1f9cebec7b5f59866eae4b527a2ffbfc270e7d36f4ee31c69ee8d61c9fcc",
+      "bytes": 188098
+    },
+    "data/extracted/iip0057_foundry_v2_shield_invvax_insl82i_cuffv2_v0.9.0.json": {
+      "sha256": "fc9efbdbbad0c6da349e3eba89900a9d71068da4d8c4562593117016cc7d97bb",
+      "bytes": 96208
+    },
+    "data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json": {
+      "sha256": "4bd3933abe39451c559a698b80ecedd59d3ea5f7332610be6967a9ef4d063dde",
+      "bytes": 98015
+    },
+    "data/protocols/gate0v_governed_trust_config.json": {
+      "sha256": "72efc0c671bd505b98f562c97e20f8048ddf749f674959b12f8745893d5b1a2d",
+      "bytes": 867
+    },
+    "data/protocols/gate0v_installation_identity.json": {
+      "sha256": "bccd641aaa535470fea13fb04e9dba40f4ca09c3be8594112bd6fe16eff89751",
+      "bytes": 465
+    },
+    "data/protocols/iip0055_gy033_entry.json": {
+      "sha256": "6182575a779d500a0906155dc03343b419960470b3dcd008077b73c24d827894",
+      "bytes": 10828
+    },
+    "data/protocols/iip0055_v090_hygiene_safecell_orthogonality_side_contract_v0.9.0.json": {
+      "sha256": "6eba011d135ef4aedfd90ecb563d78ca52daec00a6c5411cd958b835d97415f0",
+      "bytes": 30409
+    },
+    "data/protocols/iip0056_gy034_entry.json": {
+      "sha256": "10f0258af0e08acd8916e02d7c6aa931657157ad7cbb8f2e16ed08d335dbb067",
+      "bytes": 9509
+    },
+    "data/protocols/iip0056_route4_omentum_exvivo_side_contract_v0.9.0.json": {
+      "sha256": "38b7677a8eafacf6b15c31416b032efb2e88f2c76d5824b1a125f7a158029224",
+      "bytes": 55541
+    },
+    "data/protocols/iip0057_foundry_v2_h3_side_contract_v0.9.0.json": {
+      "sha256": "c19e77c82c95b135a0375daba078bf66f7e34f9b7bc7247a7822521b38ba452e",
+      "bytes": 39717
+    },
+    "data/protocols/iip0057_gy035_entry.json": {
+      "sha256": "fb65f412c2bbc57a4adc894f3f5abc33687a7a61ec95561181690b16ca5bfda9",
+      "bytes": 12987
+    },
+    "data/protocols/iip0058_armz_ensc_sortv2_portfolio_side_contract_v0.9.0.json": {
+      "sha256": "7e5f523b145a5611d89b4abcaaad52479d3bf29f7f260b287fb6860e80d448b6",
+      "bytes": 59979
+    },
+    "data/protocols/iip0058_gy036_entry.json": {
+      "sha256": "eaa35e07c8b70b70d6fe452b26d04c404de99dc0fcfac4bf7171df5530584ba4",
+      "bytes": 13131
+    },
+    "data/protocols/wave6_canonical_arm_manifest.json": {
+      "sha256": "0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235",
+      "bytes": 16014
+    },
+    "data/protocols/wave6_master_contract.json": {
+      "sha256": "2108aa272bfe657c2767ba0f10961443fa280d5f074a84d5578d42c204fff35a",
+      "bytes": 46667
+    },
+    "data/protocols/wetlab_endpoint_contract_v0.9.0.json": {
+      "sha256": "81df3c56682ce7f6eee8b4546d9c80d5452fbcab602ac1a6aa4e6d2c70ec49fc",
+      "bytes": 156937
+    },
+    "data/structures/rcsb_shield_interface_coords_v0.9.0.json": {
+      "sha256": "fa33b321eb9fd5b3abaa427769c4086716919c712bf288e1966b86a760bb8627",
+      "bytes": 61793
+    },
+    "docs/GATE-34-V090-HYGIENE-SAFECELL-MINIFH-ORTHOGONALITY-PROTOCOL.md": {
+      "sha256": "b079daa3a2ca6b5af935338d74385783e44cafc49d7e7b84272b1076b7b74879",
+      "bytes": 24493
+    },
+    "docs/GATE-35-ROUTE4-OMENTUM-AND-EXVIVO-REST-PROTOCOL.md": {
+      "sha256": "02d366fffaf0606a381349a99ff20ae502241cd93d5452d0ebc3c1daf8c2e2e1",
+      "bytes": 34723
+    },
+    "docs/GATE-36-FOUNDRY-V2-SHIELD-INVVAX-INSL82I-CUFFV2-PROTOCOL.md": {
+      "sha256": "86fa76678b74a27b4be49b68e303815d91feb995e5e09cfe8667bba016f86e7c",
+      "bytes": 44591
+    },
+    "docs/GATE-37-ARMZ-ENSC-ISLETSORT-V2-AND-2P24-PORTFOLIO-PROTOCOL.md": {
+      "sha256": "bb34386a1ec6ff2aa485bebe9c0cf6583921b6761128742a31eb05ad7a15cf4c",
+      "bytes": 53554
+    },
+    "scripts/verify_iip0055_hygiene_safecell_minifh_orthogonality.py": {
+      "sha256": "d5b98e2ba1310333a38cba7f4ff346b2fe191e7fd98c1f7b14054ef1d92e9d0b",
+      "bytes": 426732
+    },
+    "scripts/verify_iip0056_route4_omentum_and_exvivo_rest.py": {
+      "sha256": "25e12d578ba80b55fd967d4abb7a7c385b690798540a8b1230975a8630e1c487",
+      "bytes": 477587
+    },
+    "scripts/verify_iip0057_foundry_v2_shield_invvax_insl82i_cuffv2.py": {
+      "sha256": "1c63dcf649c42be403d96c29dfc30cc57d6f604433f3e56db17566c71ad6e033",
+      "bytes": 421476
+    },
+    "scripts/verify_iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio.py": {
+      "sha256": "33439d619c00fcc39b24a9f4801ad6c8bb1c913d596ef43deed65bc5264320e5",
+      "bytes": 857410
+    },
+    "tests/test_iip0055_hygiene_safecell_minifh_orthogonality.py": {
+      "sha256": "5c94c6274cd82a451e7e783ab64f38c02949b74a84bf50c75129b22e0e5ee1a8",
+      "bytes": 114567
+    },
+    "tests/test_iip0056_route4_omentum_and_exvivo_rest.py": {
+      "sha256": "36c97d8b1ad368d5f5461d223ecf0093801076dbb12ff2cc0aafc1a99db565f9",
+      "bytes": 201631
+    },
+    "tests/test_iip0057_foundry_v2_h3_biologics.py": {
+      "sha256": "30d2a18918a5d7c8e0f2ed9a4d08c04a2089587406603fda671e33e46f8f47e9",
+      "bytes": 216221
+    },
+    "tests/test_iip0058_armz_ensc_isletsort_v2_portfolio.py": {
+      "sha256": "3dd79428e706977f1cd617c6cf51109188d905d54c1333ab626f2d581c62ee07",
+      "bytes": 296347
     },
     "data/extracted/10202046.json": {
       "sha256": "9a017146495eff8f937b68c887f31480467ac33932f338e98c743032b493abbd",
@@ -7519,9 +7647,11 @@
     "data/constructs/islet1_locus2_ciita_modeb_comparators_v0.8.0.fasta",
     "data/constructs/islet1_locus3_multimir_modeb_comparators_v0.8.0.fasta",
     "data/constructs/islet1_scenario_a_constructs_v0.7.0.fasta",
+    "data/constructs/islet1_v090_repaired_safecell_minifh_d1bk2_v0.9.0.fasta",
     "data/constructs/islet_shield_comp2_comparators_v1_3.fasta",
     "data/constructs/nm_021999_5_archival_mrna.fasta",
     "data/constructs/openislet_cleanroom_v1_3_all_leads.fasta",
+    "data/constructs/openislet_foundry_v2_cuff_v2_and_shield_fc_v0.9.0.fasta",
     "data/extracted/10202046.json",
     "data/extracted/10480601.json",
     "data/extracted/10531307.json",
@@ -8179,6 +8309,10 @@
     "data/extracted/iip0045_cao2_coupled_gate31_verification_v0.8.0.json",
     "data/extracted/iip0050_islet_shield_coverage_verification_v0.8.0.json",
     "data/extracted/iip0051_htmpk_azt_switch_verification_v0.8.0.json",
+    "data/extracted/iip0055_hygiene_safecell_minifh_orthogonality_v0.9.0.json",
+    "data/extracted/iip0056_route4_omentum_and_exvivo_rest_v0.9.0.json",
+    "data/extracted/iip0057_foundry_v2_shield_invvax_insl82i_cuffv2_v0.9.0.json",
+    "data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json",
     "data/extracted/islet1_5arm_autologous_portfolio_v0.8.0.json",
     "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json",
     "data/extracted/islet1_multiparadigm_portfolio_v0.8.0.json",
@@ -8230,6 +8364,8 @@
     "data/omics/t1d_associated_targets_top100.json",
     "data/omics/t1d_disease_search.json",
     "data/omics/target_prior_table.json",
+    "data/protocols/gate0v_governed_trust_config.json",
+    "data/protocols/gate0v_installation_identity.json",
     "data/protocols/hip_core_fractional_factorial_v0.6.2.json",
     "data/protocols/iip0041_abx_cd64t_il1rn_side_contract_v0.8.0.json",
     "data/protocols/iip0042_portfolio_and_trackb_side_contract_v0.8.0.json",
@@ -8237,9 +8373,20 @@
     "data/protocols/iip0045_cao2_coupled_gate31_side_contract_v0.8.0.json",
     "data/protocols/iip0050_islet_shield_coverage_and_debris_gate_side_contract_v0.8.0.json",
     "data/protocols/iip0051_htmpk_azt_switch_gate33_side_contract_v0.8.0.json",
+    "data/protocols/iip0055_gy033_entry.json",
+    "data/protocols/iip0055_v090_hygiene_safecell_orthogonality_side_contract_v0.9.0.json",
+    "data/protocols/iip0056_gy034_entry.json",
+    "data/protocols/iip0056_route4_omentum_exvivo_side_contract_v0.9.0.json",
+    "data/protocols/iip0057_foundry_v2_h3_side_contract_v0.9.0.json",
+    "data/protocols/iip0057_gy035_entry.json",
+    "data/protocols/iip0058_armz_ensc_sortv2_portfolio_side_contract_v0.9.0.json",
+    "data/protocols/iip0058_gy036_entry.json",
     "data/protocols/islet1_product_definitions_v0.8.0.json",
     "data/protocols/stage0_decision_tree_v1.json",
+    "data/protocols/wave6_canonical_arm_manifest.json",
+    "data/protocols/wave6_master_contract.json",
     "data/protocols/wetlab_endpoint_contract_v0.8.0.json",
+    "data/protocols/wetlab_endpoint_contract_v0.9.0.json",
     "data/raw/corpus_manifest_all_sources.jsonl",
     "data/raw/corpus_stratification_manifest.json",
     "data/raw/doc_citation_metadata_cache.json",
@@ -8270,6 +8417,7 @@
     "data/structures/pdb_metadata.json",
     "data/structures/pymol/layer3_hlae_cd94_nkg2a_3cdg.png",
     "data/structures/pymol/openislet_layer3_all_complexes_v0.7.0.pse",
+    "data/structures/rcsb_shield_interface_coords_v0.9.0.json",
     "data/structures/serpinb9_foldseek_results.md",
     "docs/CD47-DENSITY-CEILING-AND-HYPOXIC-TSP1-QUALIFICATION-NOTE.md",
     "docs/FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md",
@@ -8279,6 +8427,10 @@
     "docs/GATE-31-CAO2-BEAD-HALFLIFE-BARRIER-COUPLED-PROTOCOL.md",
     "docs/GATE-32-ISLET-SHIELD-EPITOPE-COVERAGE-AND-DEBRIS-RECALL-PROTOCOL.md",
     "docs/GATE-33-HTMPK-AZT-CLINICAL-PK-AND-CLONOGENIC-PROTOCOL.md",
+    "docs/GATE-34-V090-HYGIENE-SAFECELL-MINIFH-ORTHOGONALITY-PROTOCOL.md",
+    "docs/GATE-35-ROUTE4-OMENTUM-AND-EXVIVO-REST-PROTOCOL.md",
+    "docs/GATE-36-FOUNDRY-V2-SHIELD-INVVAX-INSL82I-CUFFV2-PROTOCOL.md",
+    "docs/GATE-37-ARMZ-ENSC-ISLETSORT-V2-AND-2P24-PORTFOLIO-PROTOCOL.md",
     "docs/ISLET-1-CANDIDATE-BLUEPRINTS-AND-OPTIMIZER-v0.2.md",
     "docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md",
     "docs/ISLET-1-MASTER-SPEC-v0.1.md",
@@ -8321,6 +8473,10 @@
     "scripts/verify_iip0045_cao2_coupled_gate31.py",
     "scripts/verify_iip0050_islet_shield_coverage_and_debris_gate.py",
     "scripts/verify_iip0051_htmpk_azt_switch_gate.py",
+    "scripts/verify_iip0055_hygiene_safecell_minifh_orthogonality.py",
+    "scripts/verify_iip0056_route4_omentum_and_exvivo_rest.py",
+    "scripts/verify_iip0057_foundry_v2_shield_invvax_insl82i_cuffv2.py",
+    "scripts/verify_iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio.py",
     "scripts/wetlab_contract.py",
     "tests/test_adversarial_acceptance.py",
     "tests/test_bpr_audit_remediations_dec133.py",
@@ -8340,6 +8496,10 @@
     "tests/test_iip0050_islet_shield_coverage_and_debris_gate.py",
     "tests/test_iip0051_htmpk_azt_switch_gate.py",
     "tests/test_iip0054_prediff_hypoxia_priming_note.py",
+    "tests/test_iip0055_hygiene_safecell_minifh_orthogonality.py",
+    "tests/test_iip0056_route4_omentum_and_exvivo_rest.py",
+    "tests/test_iip0057_foundry_v2_h3_biologics.py",
+    "tests/test_iip0058_armz_ensc_isletsort_v2_portfolio.py",
     "tests/test_layer2_and_layer3_planes.py",
     "tests/test_layer4_and_layer5_planes.py",
     "tests/test_master_molecular_validation.py",

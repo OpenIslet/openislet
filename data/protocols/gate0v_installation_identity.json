@@ -1,0 +1,8 @@
+{
+  "authorized_qa_issuer_registry_sha256": "d339197c19e231e501b848ebf62840b0ca90ea8d217dac6adf6037dad8724d51",
+  "installation_id": "OPENISLET_CANONICAL_REPO_PROD_V1",
+  "installation_identity_sha256": "613b1012ac1741dfeaa447983ace75691ff5d0967ca883b9a3fc10e439ec474d",
+  "owner_authority_id": "OPENISLET_GOVERNED_GATE0V_OWNER_V1",
+  "provenance_mode": "OWNER_PROVISIONED_PRODUCTION_INSTALLATION",
+  "schema_version": "openislet_gate0v_installation_identity_v1"
+}

@@ -155,7 +155,7 @@ def test_iip0050_gate32_cli_and_zero_atg_firewall(tmp_path: Path):
 def test_iip0050_gy010_decision_tree_zero_lims_and_manifest():
     gy = v50.load_strict_json_file(GRAVEYARD_PATH)
     assert len(gy["graveyard_entries"]) == 10
-    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) == 22
+    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) == 26
     gy10 = next(e for e in gy["graveyard_entries"] if e["graveyard_id"] == "GRAVEYARD_010_MHC_NULL_INDIRECT_APC_BYSTANDER_BLINDSPOT")
     assert gy10["severity_level"] == "WARN"
     assert gy10["evaluator_logit_delta"] == -0.25

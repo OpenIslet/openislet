@@ -302,7 +302,7 @@ def test_04_zero_lims_touch_invariance_and_0pp_live_odds_lock() -> None:
 
     gy = json.loads((ROOT / "data" / "graveyard" / "idea_graveyard_v0.5.json").read_text(encoding="utf-8"))
     assert len(gy["graveyard_entries"]) == 10
-    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) == 22
+    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) == 26
 
     rank_mod = _load_mod("scripts/rank_islet1_stacks.py", "openislet_rank_iip0044_test")
     _, studies_all, omics = rank_mod.load_inputs()
