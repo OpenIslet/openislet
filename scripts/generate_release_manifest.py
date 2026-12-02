@@ -575,6 +575,7 @@ def _generate_release_manifest() -> None:
         "docs/SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md",
         "docs/CD47-DENSITY-CEILING-AND-HYPOXIC-TSP1-QUALIFICATION-NOTE.md",
         "docs/TNFA-IFNG-INTRINSIC-APOPTOSIS-QUALIFICATION-NOTE.md",
+        "docs/PREDIFF-HYPOXIA-PRIMING-QUALIFICATION-NOTE.md",
         "docs/GATE-28-ABX-CD64T-IL1RN-AND-H1-PROTOCOL.md",
         "docs/GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md",
         "docs/GATE-0V-WHOLEGRAFT-PROTOCOL.md",
@@ -737,6 +738,7 @@ def _generate_release_manifest() -> None:
         "tests/test_iip0050_islet_shield_coverage_and_debris_gate.py",
         "tests/test_iip0051_htmpk_azt_switch_gate.py",
         "tests/test_bpr_audit_remediations_dec133.py",
+        "tests/test_iip0054_prediff_hypoxia_priming_note.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:
