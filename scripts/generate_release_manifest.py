@@ -771,6 +771,11 @@ def _generate_release_manifest() -> None:
         "tests/test_iip0056_route4_omentum_and_exvivo_rest.py",
         "tests/test_iip0057_foundry_v2_h3_biologics.py",
         "tests/test_iip0058_armz_ensc_isletsort_v2_portfolio.py",
+        "data/protocols/iip0059_five_transgene_joint_coverage_side_contract_v0.9.0.json",
+        "data/extracted/iip0059_five_transgene_joint_coverage_verification_v0.9.0.json",
+        "docs/GATE-38-FIVE-TRANSGENE-JOINT-COVERAGE-AND-DEPENDENCE-PROTOCOL.md",
+        "scripts/verify_iip0059_five_transgene_joint_coverage_gate.py",
+        "tests/test_iip0059_five_transgene_joint_coverage_gate.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:

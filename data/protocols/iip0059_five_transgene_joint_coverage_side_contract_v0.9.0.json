@@ -1,0 +1,154 @@
+{
+  "schema_version": "iip0059_five_transgene_joint_coverage_side_contract_v0.9.0",
+  "gate_id": "GATE-38",
+  "gate_code": "GATE-38-FIVE-TRANSGENE-JOINT",
+  "contribution_id": "IIP-0059",
+  "decision_id": "DEC-140",
+  "status": "COMPUTATIONAL_CALIBRATION_AND_STAGE0_COMPANION_GATE",
+  "live_odds_delta_pp": 0.0,
+  "zero_lims_touch_invariants": {
+    "preserved_zero_byte_files": [
+      "scripts/wetlab_contract.py",
+      "scripts/ingest_wetlab_results.py",
+      "data/protocols/wetlab_endpoint_contract_v0.8.0.json",
+      "data/protocols/wetlab_endpoint_contract_v0.9.0.json",
+      "data/graveyard/idea_graveyard_v0.5.json"
+    ],
+    "preserved_graveyard_rule_count": 36,
+    "preserved_stage0_endpoint_count_v080": 366,
+    "preserved_stage0_endpoint_count_v090": 366
+  },
+  "mathematical_reconciliation": {
+    "wetlab_contract_crit_95_mult": 1.644854,
+    "joint_gate_min_fraction": 0.90,
+    "joint_gate_default_se": 0.01,
+    "joint_gate_min_point_estimate_for_lower95_at_default_se": 0.91644854,
+    "p10_certified_marginal_coverage": 0.90,
+    "p10_five_axis_frechet_lower_bound": 0.50,
+    "p10_five_axis_independent_product": 0.59049,
+    "p10_five_axis_frechet_upper_bound": 0.90,
+    "p02_certified_marginal_coverage": 0.98,
+    "p02_five_axis_frechet_lower_bound": 0.90,
+    "p02_five_axis_independent_product": 0.9039207968,
+    "p02_five_axis_frechet_upper_bound": 0.98,
+    "independent_equal_marginal_for_0p90_joint": 0.9791483624,
+    "frechet_clause_reconciliation": "In DEC-053/DEC-078 (correlated_ribosomal_er_bottleneck_rationale), the 1 - 5*(1 - 0.98) = 0.90 expression is strictly a worst-case stringency-calibration remark for 98% marginals, NOT a derivation from Stage-0 p10 feeding gates (which certify 90% marginals with Fréchet lower bound 0.50 and independent product 0.59049). Conversely, a shared PERK-eIF2alpha hypoxic ISR bottleneck induces positive co-failure approaching the Fréchet upper bound min(p_i), NOT the Fréchet lower bound.",
+    "minimum_qualifying_lot_inconsistency": "At the atlas minimum remediated lot (Hour-0 CD47 = 320,000, Hour-0 HLA-E = 26,144, PD-L1 = 45,000, SERPINB9 = 0.89 uM, f_ISR = 0.85, sigma_ln = 0.28), 72-h HLA-E marginal coverage is exactly 0.90000 (binding marginal). Even under perfect comonotonic co-failure (rho = 1.0, Fréchet upper bound = 0.90000), lower95 >= 0.90 requires point estimate >= 0.91645 at default_se = 0.01 and is therefore unattainable in expectation for a minimum-spec lot. Lots carrying genuine headroom above the floors (e.g. Hour-0 CD47 = 366,000 and HLA-E = 32,000 at f_ISR = 0.85, sigma_ln = 0.28) achieve joint coverage 0.9369 even at rho = 0.0 and clear lower95 >= 0.90 across all rho in [0, 1].",
+    "blind_p02_cd47_escalation_prohibited": true,
+    "blind_p02_escalation_guardrail_ref": "GY-018 / IIP-0047 (DEC-127) / OQ-008: Do NOT blindly raise CD47 feeding floors from p10 to p02 (which demands Hour-0 CD47 >= 385,784 at f_ISR=0.85 or >= 614,684 at f_ISR=0.50 at sigma_ln=0.28), because high CD47-IgV-GPI density under hypoxia + TSP-1 remains uncharacterized on the upper side."
+  },
+  "canonical_five_transgene_vector": {
+    "CD47_IgV_GPI": {
+      "threshold": 180000.0,
+      "unit": "surface_molecules_per_cell",
+      "t_half_h": 20.0,
+      "existing_72h_p10_endpoint": "gate0a_hypoxic_72h_cd47_single_cell_p10_molecules",
+      "calibration_chain": "QuantiBRITE_surface_flow_molecules_per_cell",
+      "hour0_prior_recorded_in_layer2": true
+    },
+    "HLAE_SCT": {
+      "threshold": 15000.0,
+      "unit": "surface_molecules_per_cell",
+      "t_half_h": 14.0,
+      "existing_72h_p10_endpoint": "gate0a_hypoxic_72h_hlae_single_cell_p10_molecules",
+      "calibration_chain": "QuantiBRITE_surface_flow_molecules_per_cell",
+      "hour0_prior_recorded_in_layer2": true
+    },
+    "PDL1": {
+      "threshold": 5000.0,
+      "unit": "surface_molecules_per_cell",
+      "t_half_h": 16.0,
+      "existing_72h_p10_endpoint": null,
+      "calibration_chain": "QuantiBRITE_surface_flow_molecules_per_cell",
+      "hour0_prior_recorded_in_layer2": true
+    },
+    "SERPINB9": {
+      "threshold": 0.30,
+      "unit": "cytosolic_uM",
+      "t_half_h": 6.0,
+      "existing_72h_p10_endpoint": null,
+      "calibration_chain": "intracellular_flow_plus_0p5pL_cytosolic_uM_standard_curve",
+      "hour0_prior_recorded_in_layer2": true
+    },
+    "iCasp9": {
+      "threshold": 0.05,
+      "unit": "dimerizable_uM",
+      "t_half_h": 24.0,
+      "existing_72h_p10_endpoint": null,
+      "calibration_chain": "intracellular_iCasp9_plus_AP1903_dimerizable_uM_baseline_calibration",
+      "hour0_prior_recorded_in_layer2": false,
+      "audit_gap_note": "Layer-2 atlas records dimensionless normoxic/hypoxic iCasp9 monomer fractions (1.0, 0.5188, 0.30) without an Hour-0 uM concentration prior; Gate 38 requires an explicit Hour-0 dimerizable uM calibration chain before crediting the 5th axis."
+    }
+  },
+  "f_isr_floor_reconciliation": {
+    "contract_registered_floor": 0.50,
+    "atlas_clearing_trajectory_range": [0.75, 0.85],
+    "operational_sigma_ln_target_max": 0.28,
+    "floor_policy": "EXPLICIT_EXPECTED_SCRAP_RISK_BELOW_0P75_UNLESS_BYPASS_PROVEN",
+    "policy_note": "Retains wetlab_contract.py's obs_hypoxic_15mmhg_f_isr_translation_ratio >= 0.50 floor 0-byte invariant, while formally declaring that lots near f_ISR = 0.50 (without Hour-0 CD47 >= 495,166 and HLA-E >= 43,437 at sigma_ln = 0.28) are expected to fail the 72-h p10 and 0.90 joint gates (fail-closed scrap risk). Even remediated Hour-0 366k CD47 / 32k HLA-E lots drop to 58.0% / 57.5% marginals and 29.7%-57.5% joint coverage at f_ISR = 0.50."
+  },
+  "stress_regime_matching_rule": {
+    "allowed_matched_regimes": [
+      "72h_1pct_O2_16p7mM_glc_cytokines_DEC053",
+      "72h_2pct_O2_15mmHg_16p7mM_glc_cytokines_DEC050_052"
+    ],
+    "cross_regime_comparison_prohibited": true,
+    "rule_note": "All per-axis marginals, sigma_ln estimates, f_ISR ratio, and joint coverage fraction MUST be evaluated under the same declared 72-h hypoxia+cytokine O2 regime (forbidding 2% O2 marginals paired against a 1% O2 joint readout)."
+  },
+  "required_companion_observables": [
+    "obs_hypoxic_72h_joint_above_threshold_fraction",
+    "obs_hypoxic_72h_joint_above_threshold_se",
+    "obs_hypoxic_72h_per_axis_marginals_above_threshold",
+    "obs_hypoxic_72h_sigma_ln_by_axis",
+    "obs_hypoxic_72h_stress_o2_regime",
+    "obs_hypoxic_72h_calibration_chains_verified",
+    "obs_hypoxic_15mmhg_f_isr_translation_ratio"
+  ],
+  "arm_scoping_table": {
+    "ISLET1_DESIGN_A_V080_REF": {
+      "arm": "A",
+      "scope": "FULL_5_TRANSGENE",
+      "active_axes": ["CD47_IgV_GPI", "HLAE_SCT", "PDL1", "SERPINB9", "iCasp9"]
+    },
+    "ISLET1_DESIGN_A_V090_TBP_CANDIDATE": {
+      "arm": "A",
+      "scope": "FULL_5_TRANSGENE",
+      "active_axes": ["CD47_IgV_GPI", "HLAE_SCT", "PDL1", "SERPINB9", "iCasp9"]
+    },
+    "ISLET1_DESIGN_X_V080_REF": {
+      "arm": "X_v080",
+      "scope": "FULL_5_TRANSGENE",
+      "active_axes": ["CD47_IgV_GPI", "HLAE_SCT", "PDL1", "SERPINB9", "iCasp9"]
+    },
+    "ISLET1_DESIGN_Y_V3": {
+      "arm": "Y",
+      "scope": "FULL_5_TRANSGENE",
+      "active_axes": ["CD47_IgV_GPI", "HLAE_SCT", "PDL1", "SERPINB9", "iCasp9"]
+    },
+    "ISLET1_ARM_Z_ENSC_V090": {
+      "arm": "Z",
+      "scope": "FULL_5_TRANSGENE",
+      "active_axes": ["CD47_IgV_GPI", "HLAE_SCT", "PDL1", "SERPINB9", "iCasp9"]
+    },
+    "ISLET1_DESIGN_B_V080_CORE": {
+      "arm": "B_v080",
+      "scope": "SUBSET_NO_CD47_NO_HLAE_KI",
+      "active_axes": ["PDL1", "SERPINB9", "iCasp9"]
+    },
+    "ISLET1_DESIGN_B_V090": {
+      "arm": "B",
+      "scope": "SUBSET_3_TRANSGENE",
+      "active_axes": ["CD47_IgV_GPI", "PDL1", "iCasp9"]
+    },
+    "ISLET1_DESIGN_X_V090": {
+      "arm": "X",
+      "scope": "SUBSET_3_TRANSGENE_HLAC_RETAINED",
+      "active_axes": ["PDL1", "SERPINB9", "iCasp9"]
+    },
+    "ISLET1_DESIGN_D1B_LEAN_K2": {
+      "arm": "D",
+      "scope": "SUBSET_3_TRANSGENE_AUTOLOGOUS_ICASP8",
+      "active_axes": ["PDL1", "SERPINB9", "iCasp8"]
+    }
+  }
+}
