@@ -64,6 +64,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 sys.dont_write_bytecode = True
 
 ART_DIR = Path(__file__).resolve().parent
@@ -12811,6 +12813,276 @@ def subadditive_overlap(base: float, delta_a: float, delta_b: float, omega: floa
     return val
 
 
+def _solve_lp_min_bpr05(
+    c: np.ndarray,
+    A: list[np.ndarray] | np.ndarray,
+    b: list[float] | np.ndarray,
+    *,
+    tol: float = 1e-11,
+    max_iter: int = 30000,
+) -> tuple[float, np.ndarray]:
+    """Pure-NumPy two-phase simplex solver (minimize c^T x s.t. A x = b, x >= 0) with zero SciPy dependency."""
+    A_mat = np.array(A, dtype=np.float64)
+    b_vec = np.array(b, dtype=np.float64)
+    c_vec = np.array(c, dtype=np.float64)
+    m_raw, n = A_mat.shape
+    for i in range(m_raw):
+        if b_vec[i] < 0.0:
+            A_mat[i] = -A_mat[i]
+            b_vec[i] = -b_vec[i]
+    # Remove linearly dependent equality rows via Modified Gram-Schmidt
+    indep: list[int] = []
+    q_list: list[np.ndarray] = []
+    for i in range(m_raw):
+        v = A_mat[i].copy()
+        for q in q_list:
+            v = v - float(np.dot(v, q)) * q
+        nv = float(np.linalg.norm(v))
+        if nv > 1e-10:
+            q_list.append(v / nv)
+            indep.append(i)
+    A_mat = A_mat[indep]
+    b_vec = b_vec[indep]
+    m, n = A_mat.shape
+    for i in range(m):
+        if b_vec[i] < 0.0:
+            A_mat[i] = -A_mat[i]
+            b_vec[i] = -b_vec[i]
+
+    def _pivot(T: np.ndarray, basis: list[int], r: int, col: int) -> None:
+        T[r, :] /= T[r, col]
+        factors = T[:, col].copy()
+        factors[r] = 0.0
+        T -= np.outer(factors, T[r, :])
+        T[r, col] = 1.0
+        basis[r] = col
+
+    def _run_simplex(T: np.ndarray, basis: list[int], nv: int) -> None:
+        mm = T.shape[0] - 1
+        for it in range(max_iter):
+            rc = T[mm, :nv]
+            if float(np.min(rc)) >= -tol:
+                return
+            if it > 2500 and (it % 5 != 0):
+                col = int(np.where(rc < -tol)[0][0])
+            else:
+                col = int(np.argmin(rc))
+            cv = T[:mm, col]
+            pos = np.where(cv > tol)[0]
+            if len(pos) == 0:
+                raise RuntimeError("BPR-05 LP unbounded")
+            ratios = T[pos, -1] / cv[pos]
+            min_r = float(np.min(ratios))
+            cands = pos[ratios <= min_r + 1e-12]
+            r = int(cands[int(np.argmin([basis[int(i)] for i in cands]))])
+            _pivot(T, basis, r, col)
+        raise RuntimeError("BPR-05 LP simplex did not converge")
+
+    # Phase 1: minimize sum of artificial variables
+    T = np.zeros((m + 1, n + m + 1), dtype=np.float64)
+    T[:m, :n] = A_mat
+    T[:m, n : n + m] = np.eye(m, dtype=np.float64)
+    T[:m, -1] = b_vec
+    T[m, n : n + m] = 1.0
+    T[m, :] -= np.sum(T[:m, :], axis=0)
+    basis = list(range(n, n + m))
+    _run_simplex(T, basis, n + m)
+    if abs(float(T[m, -1])) > 1e-6:
+        raise RuntimeError(f"BPR-05 LP Phase 1 infeasible: residual={abs(float(T[m, -1])):.3e}")
+
+    # Drive out zero-valued artificial variables from basis
+    for r in range(m):
+        if basis[r] >= n:
+            nz = np.where(np.abs(T[r, :n]) > 1e-9)[0]
+            if len(nz) > 0:
+                _pivot(T, basis, r, int(nz[0]))
+    keep = [r for r in range(m) if basis[r] < n]
+    m2 = len(keep)
+    T2 = np.zeros((m2 + 1, n + 1), dtype=np.float64)
+    basis2 = [basis[r] for r in keep]
+    T2[:m2, :n] = T[keep, :n]
+    T2[:m2, -1] = T[keep, -1]
+    T2[m2, :n] = c_vec
+    for r in range(m2):
+        cb = float(c_vec[basis2[r]])
+        if cb != 0.0:
+            T2[m2, :] -= cb * T2[r, :]
+    _run_simplex(T2, basis2, n)
+    x = np.zeros(n, dtype=np.float64)
+    for r in range(m2):
+        x[basis2[r]] = max(0.0, float(T2[r, -1]))
+    return float(np.dot(c_vec, x)), x
+
+
+def compute_bpr05_dependence_sensitivity_bounds(
+    *,
+    scenario_id: str,
+    arms: list[tuple[float, float, float, float]],
+    dists: list[list[float]],
+    v_h123: list[float],
+    routes: tuple[str, ...],
+    compat_map: dict[str, frozenset[str]],
+    cell_classes: tuple[str, ...],
+    preserve_incumbent_3arm_joint_history: bool = False,
+    stage_ceilings: tuple[float, float, float, float] | None = None,
+) -> dict[str, Any]:
+    """
+    BPR-05 cross-stage dependence sensitivity via exact LP over permissible couplings of
+    earlier survivors (M_cell = H1&H2&H3) and final-route outcomes (M_h4 = H4) conditioned on
+    the stage-level shared ceilings passing:
+      - Holds published stage distributions (v_h123, d4), shared ceilings
+        (explicit `stage_ceilings` when supplied, e.g. (0.88, 0.87, 0.89, 0.85) for Core 3-arm,
+        or stage-positive survival ceilings (1-d1[0])(1-d2[0])(1-d3[0]) and (1-d4[0])), and EVERY
+        individual arm's full-path success probability fixed at both extremes.
+      - For 5-arm scenarios (`preserve_incumbent_3arm_joint_history=True`), ALSO holds fixed the
+        entire 4-stage joint history of the 3 incumbent designs (A, B, X) alongside M_cell.
+      - Evaluates both locked and modular feasible ranges AND the paired same-branch
+        (modular - locked) policy advantage under the SAME joint distribution.
+      - Note: feasible dependence sensitivity ranges carry NO sampling confidence level, do NOT
+        measure cure probability, and must NOT replace the independently reproduced point
+        estimates with pessimistic endpoints.
+    """
+    n_arms = len(arms)
+    n_states = 1 << n_arms
+    d1, d2, d3, dh4 = dists
+    if stage_ceilings is not None:
+        c1_c, c2_c, c3_c, c4_c = stage_ceilings
+        f_s = float(c1_c) * float(c2_c) * float(c3_c)
+        f_h = float(c4_c)
+    else:
+        f_s = (1.0 - d1[0]) * (1.0 - d2[0]) * (1.0 - d3[0])
+        f_h = 1.0 - dh4[0]
+    scale = f_s * f_h
+
+    ps = [v_h123[s] / f_s for s in range(n_states)]
+    ps[0] = max(0.0, 1.0 - sum(ps[1:]))
+    ph = [dh4[h] / f_h for h in range(n_states)]
+    ph[0] = max(0.0, 1.0 - sum(ph[1:]))
+
+    nz_s = [s for s in range(n_states) if ps[s] > 1e-15]
+    nz_h = [h for h in range(n_states) if ph[h] > 1e-15]
+    ns, nh = len(nz_s), len(nz_h)
+    nv = ns * nh
+
+    def _is_mod_ok(m_cell: int, m_h4: int) -> bool:
+        if m_cell == 0 or m_h4 == 0:
+            return False
+        allowed_r: set[str] = set()
+        for i in range(n_arms):
+            if m_cell & (1 << i):
+                allowed_r |= compat_map[cell_classes[i]]
+        return any(routes[j] in allowed_r for j in range(n_arms) if (m_h4 & (1 << j)))
+
+    rows: list[np.ndarray] = []
+    rhs: list[float] = []
+
+    # 1. Row marginals: conditional M_cell distribution
+    for si, s in enumerate(nz_s):
+        r = np.zeros(nv, dtype=np.float64)
+        r[si * nh : (si + 1) * nh] = 1.0
+        rows.append(r)
+        rhs.append(ps[s])
+
+    # 2. Column marginals: conditional M_h4 distribution
+    for hi, h in enumerate(nz_h):
+        r = np.zeros(nv, dtype=np.float64)
+        r[hi::nh] = 1.0
+        rows.append(r)
+        rhs.append(ph[h])
+
+    # 3. Optional 5-arm constraint: preserve entire 4-stage joint history of the 3 incumbent designs
+    if preserve_incumbent_3arm_joint_history:
+        ph_inc = [sum(ph[h] for h in nz_h if (h & 7) == h3) for h3 in range(8)]
+        for si, s in enumerate(nz_s):
+            for h3 in range(8):
+                if ph_inc[h3] <= 1e-15:
+                    continue
+                r = np.zeros(nv, dtype=np.float64)
+                for hi, h in enumerate(nz_h):
+                    if (h & 7) == h3:
+                        r[si * nh + hi] = 1.0
+                rows.append(r)
+                rhs.append(ps[s] * ph_inc[h3])
+
+    # 4. Fixed individual arm full-path success probabilities
+    arm_full_targets = [math.prod(vec) for vec in arms]
+    arm_cond_rows: list[np.ndarray] = []
+    for arm_i in range(n_arms):
+        bit = 1 << arm_i
+        r = np.zeros(nv, dtype=np.float64)
+        for si, s in enumerate(nz_s):
+            if not (s & bit):
+                continue
+            for hi, h in enumerate(nz_h):
+                if h & bit:
+                    r[si * nh + hi] = 1.0
+        rows.append(r)
+        rhs.append(arm_full_targets[arm_i] / scale)
+        arm_cond_rows.append(r)
+
+    c_lck = np.array([1.0 if (s & h) != 0 else 0.0 for s in nz_s for h in nz_h], dtype=np.float64)
+    c_mod = np.array([1.0 if _is_mod_ok(s, h) else 0.0 for s in nz_s for h in nz_h], dtype=np.float64)
+    c_gain = c_mod - c_lck
+
+    # Published independent cross-stage baseline on this exact support
+    x_indep = np.array([ps[s] * ph[h] for s in nz_s for h in nz_h], dtype=np.float64)
+    pub_lck = scale * float(np.dot(c_lck, x_indep))
+    pub_mod = scale * float(np.dot(c_mod, x_indep))
+
+    lck_min_raw, x_lck_min = _solve_lp_min_bpr05(c_lck, rows, rhs)
+    lck_max_neg, x_lck_max = _solve_lp_min_bpr05(-c_lck, rows, rhs)
+    mod_min_raw, x_mod_min = _solve_lp_min_bpr05(c_mod, rows, rhs)
+    mod_max_neg, x_mod_max = _solve_lp_min_bpr05(-c_mod, rows, rhs)
+    gain_min_raw, x_gain_min = _solve_lp_min_bpr05(c_gain, rows, rhs)
+    gain_max_neg, x_gain_max = _solve_lp_min_bpr05(-c_gain, rows, rhs)
+
+    # Verify every individual arm marginal stays fixed across all 6 extreme-point witnesses
+    max_arm_err = 0.0
+    for x_sol in (x_lck_min, x_lck_max, x_mod_min, x_mod_max, x_gain_min, x_gain_max):
+        for arm_i in range(n_arms):
+            rec_p = scale * float(np.dot(arm_cond_rows[arm_i], x_sol))
+            err = abs(rec_p - arm_full_targets[arm_i])
+            if err > max_arm_err:
+                max_arm_err = err
+    if max_arm_err > 1e-8:
+        raise RuntimeError(f"BPR-05 arm marginal invariance violated on {scenario_id}: {max_arm_err:.3e}")
+
+    lck_min = scale * lck_min_raw
+    lck_max = scale * (-lck_max_neg)
+    mod_min = scale * mod_min_raw
+    mod_max = scale * (-mod_max_neg)
+    gain_min = scale * gain_min_raw
+    gain_max = scale * (-gain_max_neg)
+
+    return {
+        "scenario_id": scenario_id,
+        "n_arms": n_arms,
+        "constraints_preserved": {
+            "stage_distributions_v_h123_and_dh4_fixed": True,
+            "stage_shared_ceilings_fixed": True,
+            "individual_arm_full_path_successes_fixed_pct": [round(100.0 * p, 4) for p in arm_full_targets],
+            "incumbent_3arm_4stage_joint_history_preserved": preserve_incumbent_3arm_joint_history,
+            "max_abs_arm_marginal_err_across_all_extremes": max_arm_err,
+        },
+        "published_independent_cross_stage": {
+            "locked_pct": round(100.0 * pub_lck, 4),
+            "modular_k100_pct": round(100.0 * pub_mod, 4),
+            "paired_modular_gain_pp": round(100.0 * (pub_mod - pub_lck), 4),
+        },
+        "feasible_locked_range_pct": [round(100.0 * lck_min, 4), round(100.0 * lck_max, 4)],
+        "feasible_modular_range_pct": [round(100.0 * mod_min, 4), round(100.0 * mod_max, 4)],
+        "paired_same_branch_modular_gain_range_pp": [round(100.0 * gain_min, 4), round(100.0 * gain_max, 4)],
+        "paired_modular_strictly_positive_across_feasible_set": gain_min > 0.0,
+        "locked_crosses_50pct_under_permissible_cross_stage_coupling": (lck_min < 0.50 < lck_max),
+        "interpretation_notice": (
+            "Feasible cross-stage dependence sensitivity bounds (NOT sampling confidence intervals and NOT cure "
+            "probabilities). Published cross-stage-independent points are retained; do NOT replace them with "
+            "pessimistic endpoints as new point estimates. Policy comparisons between modular and locked use "
+            "paired outcomes under the same joint distribution."
+        ),
+    }
+
+
 def run_all(
     openislet_root: Path,
     *,
@@ -12919,6 +13191,13 @@ def run_all(
             "delta_locked_vs_l0_pp": 0.0,
             "delta_mod100_vs_l0_pp": 0.0,
             "parity_err_vs_rank_islet1_stacks": max(abs(dp_locked - p0_l), abs(dp_mod100 - p0_m)),
+            "_internal_l0_bpr05": {
+                "arms": [pa, pb, px],
+                "dists": dists,
+                "v_h123": v_h123,
+                "routes": ("R1", "R2", "R1"),
+                "cell_classes": ("UNHARDENED_A_B_X", "UNHARDENED_A_B_X", "UNHARDENED_A_B_X"),
+            },
         }
 
     def build_h1_dist_5arm(c1_allo: float, p_d1: float) -> tuple[list[float], float]:
@@ -13280,6 +13559,10 @@ def run_all(
         if return_state_laws:
             out["_internal_v_h123"] = v_h123
             out["_internal_dh4"] = dh4
+            out["_internal_dists"] = dists
+            out["_internal_arms"] = arms
+            out["_internal_routes"] = routes
+            out["_internal_cell_classes"] = cell_classes
         return out
 
     def compute_checkerboard_stress_test(
@@ -13748,6 +14031,7 @@ def run_all(
             (0.80, "L3A_STRICT_ZERODRUG_PLUS_RESET_OMEGA_0P80", "Layer 3A Strict Zero-Drug + Track-B Reset (omega=0.80, 0 R3B, A Drug-Free)"),
         ):
             c3j = subadditive_overlap(0.89, DC3_SHIELD1, DC3_RESET_CENTRAL, om)
+            _need_bpr05_laws = (lid == "L3A_STRICT_ZERODRUG_PLUS_RESET_OMEGA_0P60" and abs(phi_c - 0.25) < 1e-9)
             res = _run(
                 lid, lbl,
                 "Tier-B_Sensitivity_Plus_Tier-A_Reset",
@@ -13763,6 +14047,7 @@ def run_all(
                 c3_a=0.89 + DC3_SHIELD1, c3_bx=c3j, c3_y=c3j, c3_d=c3j,
                 h4_topology="TWO_PARADIGM_WU3", c4_univ=0.92,
                 l1_ref=l1_ref,
+                return_state_laws=_need_bpr05_laws,
             )
             res["overlap_damping_omega"] = om
             res["c3_joint_exact"] = round(c3j, 6)
@@ -13877,6 +14162,7 @@ def run_all(
             c3_a=0.89 + DC3_SHIELD_COCKTAIL, c3_bx=0.89 + DC3_SHIELD_COCKTAIL, c3_y=0.89 + DC3_SHIELD_COCKTAIL, c3_d=0.89 + DC3_SHIELD_COCKTAIL,
             h4_topology="TWO_PARADIGM_WU3", c4_univ=0.92,
             l1_ref=l1_ref,
+            return_state_laws=(abs(phi_c - 0.25) < 1e-9),
         )
         strict_rows.append(l3b_strict_df)
 
@@ -14208,6 +14494,27 @@ def run_all(
             row["live_activated_today"] = False
             row["scenario_activation_status"] = "PARKED_COUNTERFACTUAL_UNREGISTERED_R3B_GY027_BLOCK"
 
+        bpr05_5arm_sensitivities: dict[str, Any] = {}
+        for row in strict_rows:
+            if "_internal_v_h123" in row:
+                bpr05_5arm_sensitivities[row["layer_id"]] = compute_bpr05_dependence_sensitivity_bounds(
+                    scenario_id=row["layer_id"],
+                    arms=row.pop("_internal_arms"),
+                    dists=row.pop("_internal_dists"),
+                    v_h123=row.pop("_internal_v_h123"),
+                    routes=row.pop("_internal_routes"),
+                    compat_map=compat_strict_live,
+                    cell_classes=row.pop("_internal_cell_classes"),
+                    preserve_incumbent_3arm_joint_history=True,
+                )
+                row.pop("_internal_dh4", None)
+        for row in ineligible_full_cocktail_diag_rows:
+            for _k in ("_internal_v_h123", "_internal_dh4", "_internal_dists", "_internal_arms", "_internal_routes", "_internal_cell_classes"):
+                row.pop(_k, None)
+        for row in parked_r3b_rows:
+            for _k in ("_internal_v_h123", "_internal_dh4", "_internal_dists", "_internal_arms", "_internal_routes", "_internal_cell_classes"):
+                row.pop(_k, None)
+
         return {
             "strict_rows": strict_rows,
             "ineligible_full_cocktail_diag_rows": ineligible_full_cocktail_diag_rows,
@@ -14216,6 +14523,7 @@ def run_all(
             "omega_sweep_parked_r3b": omega_sweep_parked_r3b,
             "checkerboard_strict_l3b_ae": strict_checkerboard,
             "checkerboard_parked_l4_ae": l4_ae_checkerboard,
+            "bpr05_5arm_sensitivities": bpr05_5arm_sensitivities,
         }
 
     def verify_shipped_and_cross_track_parity(
@@ -14592,6 +14900,18 @@ def run_all(
         return parity_out
 
     l0 = eval_3arm_baseline()
+    l0_bpr05_inputs = l0.pop("_internal_l0_bpr05")
+    bpr05_l0_core = compute_bpr05_dependence_sensitivity_bounds(
+        scenario_id="L0_CORE_3ARM",
+        arms=l0_bpr05_inputs["arms"],
+        dists=l0_bpr05_inputs["dists"],
+        v_h123=l0_bpr05_inputs["v_h123"],
+        routes=l0_bpr05_inputs["routes"],
+        compat_map=compat_strict_live,
+        cell_classes=l0_bpr05_inputs["cell_classes"],
+        preserve_incumbent_3arm_joint_history=False,
+        stage_ceilings=(0.88, 0.87, 0.89, 0.85),
+    )
     l0_locked = l0["locked_exact"]
     l0_mod100 = l0["modular_k100_exact"]
 
@@ -15016,15 +15336,21 @@ def run_all(
             "portable_check_cli_flag": "--check-portable",
         },
         "epistemic_notice": (
-            "SPLIT-SHIP & PUBLIC ODDS LOCK: Live OQ-016 3x2 headline odds (50.7782% locked / 54.1163% modular / "
-            "57.9176% ceiling) and shipped IIP-0035 5-arm W_U3 odds (60.6439% locked / 61.5921% modular / "
-            "66.4117% ceiling; informally ~62% shorthand) remain strictly unchanged (+0.00 pp today). "
-            "Do NOT publish stacked 65-74% conditional scenarios as public headlines before wet-lab validation. "
-            "Track-B reset rows are strictly inactive today (all 12 Track-B rows per sensitivity carry "
-            "option1_eligible=false and current_active_ev_pp=0.0 while Gate 30-ATG-XREACT, Gate 30-SHIELD-SPR, "
-            "and owner re-authorization remain pending: the 3 reset-alone sensitivity rows carry "
-            "scenario_activation_status=PENDING_SHIELD_DISPOSITION_AND_OWNER_REAUTH, while the other 9 conditional "
-            "Track-B rows carry scenario_activation_status=CONDITIONAL_SCENARIO_PENDING_XREACT_PASS_AND_OWNER_REAUTH); "
+            "SPLIT-SHIP & COMPUTATIONAL #ODDS CONVENTION (BPR-13 DATED SUPERSESSION, 2026-12-02): "
+            "Historical IIP-0042 split-ship provenance is preserved intact — the frozen Core 3x2 OQ-016 baseline "
+            "(50.7782% locked / 54.1163% modular / 57.9176% ceiling) and shipped IIP-0035 5-arm W_U3 baseline "
+            "(60.6439% locked / 61.5921% modular / 66.4117% ceiling; informally ~62% shorthand) remain unchanged "
+            "(live_headline_delta_pp_today = +0.00 pp in this IIP-0042 split-ship receipt). "
+            "Superseding the obsolete earlier Gate 30 §4 publication prohibition, maintainer public-display policy "
+            "(AGENTS.md and TNFA-IFNG-INTRINSIC-APOPTOSIS-QUALIFICATION-NOTE.md §4) explicitly "
+            "permits publishing audited staged computational scenarios (e.g. 66.57% zero-drug / 67.21% optional-reset "
+            "computational modular scenarios) on openislet.org/blueprint#odds alongside the invariant underlying baselines "
+            "and explicit unmeasured-assumption caveats. Public display of a computational scenario does NOT activate "
+            "Track-B or alter gate eligibility: Track-B reset rows remain strictly inactive today (all 12 Track-B rows "
+            "per sensitivity carry option1_eligible=false, live_activated_today=false, and current_active_ev_pp=0.0 while "
+            "Gate 30-ATG-XREACT, Gate 30-SHIELD-SPR, and owner re-authorization remain pending: the 3 reset-alone "
+            "sensitivity rows carry scenario_activation_status=PENDING_SHIELD_DISPOSITION_AND_OWNER_REAUTH, while the "
+            "other 9 conditional Track-B rows carry scenario_activation_status=CONDITIONAL_SCENARIO_PENDING_XREACT_PASS_AND_OWNER_REAUTH); "
             "the 4 ineligible full-cocktail-plus-reset diagnostic rows (option1_eligible=false, 0.0000 pp EV weight) "
             "are segregated into ineligible_full_cocktail_diagnostics_zero_ev_weight; parked EXP-029 R3B scenarios "
             "are strictly segregated into parked_counterfactual_r3b_sensitivity_exp029_gy027_block with R3B masked "
@@ -15098,6 +15424,18 @@ def run_all(
             "legacy_parked_r3b_comparator_eligibility_audit": ev_legacy_r3b_eligibility_audit,
         },
         "honest_stage0_foundry_unconditional_ev": honest_stage0_foundry,
+        "bpr05_cross_stage_dependence_sensitivity": {
+            "audit_id": "BPR-05",
+            "method": (
+                "Exact LP bounds over permissible joint couplings of earlier survivors (M_cell = H1&H2&H3) and "
+                "final-route successes (M_h4 = H4) conditioned on stage-level shared ceilings passing, holding "
+                "published stage distributions, shared ceilings, and all individual full-path arm successes fixed "
+                "(plus full 4-stage 3-incumbent joint history in 5-arm scenarios)."
+            ),
+            "L0_CORE_3ARM": bpr05_l0_core,
+            "L3B_STACK_STRICT_100PCT_ZERO_DRUG_phi_0p25": sc_25["bpr05_5arm_sensitivities"]["L3B_STACK_STRICT_100PCT_ZERO_DRUG"],
+            "L3A_STRICT_ZERODRUG_PLUS_RESET_OMEGA_0P60_phi_0p25": sc_25["bpr05_5arm_sensitivities"]["L3A_STRICT_ZERODRUG_PLUS_RESET_OMEGA_0P60"],
+        },
     }
     receipt["portable_payload_sha256"] = compute_portable_payload_sha256(receipt)
     return receipt

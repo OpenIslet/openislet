@@ -24611,6 +24611,17 @@
       },
       "conditional_on_release_qc_mean_personalized_survival_pct": 97.4963,
       "conditional_on_release_qc_mean_standardized_plan_a_survival_pct": 92.5019,
+      "bpr09_selected_physical_route_loading_audit": {
+        "finding_id": "BPR-09",
+        "decision_id": "DEC-133",
+        "legacy_fixed_200cm2_mean_personalized_survival_pct": 97.4963,
+        "selected_physical_route_mean_personalized_survival_pct": 97.5433,
+        "mean_delta_pp_selected_route_minus_legacy_fixed_200cm2": 0.047,
+        "min_individual_delta_pp": -0.4,
+        "max_individual_delta_pp": 2.2691,
+        "do_not_adopt_delta_as_revised_patient_forecast": true,
+        "provenance_note": "evaluate_regimen_survival_probability() defaults to loading_area_mode='selected_physical_route' (scoring local loading against selected modular cassette area while preserving forced single-pouch 200 cm^2 stress controls and exposing an optional total_burden_penalty_per_extra_100k_ieq hook). The legacy fixed-200 cm^2 population replay (97.4963%) is retained above for provenance; the +0.0470 pp selected-route delta is a scorer audit only and is NOT adopted as a revised clinical forecast."
+      },
       "ranker_complexity_discounted_personalized_utility_pct": 92.8363,
       "ranker_complexity_discounted_standardized_plan_a_utility_pct": 92.5019,
       "unmaterialized_plan_b_without_cd47_hlae_mean_survival_pct": 91.3735,
@@ -24874,10 +24885,10 @@
             },
             "recipients_prescribed_tyk2_prime_editing": 4374,
             "total_tyk2_alleles_requiring_prime_edit_across_cohort": 20000,
-            "analytic_personalized_mean_survival_pct": 97.4963,
-            "complexity_discounted_personalized_utility_pct": 92.8363,
-            "b_prime_sct_k4_complexity_discounted_utility_pct": 96.0046,
-            "max_abs_patient_survival_difference_vs_default_gg": 0.0
+            "analytic_personalized_mean_survival_pct": 97.5433,
+            "complexity_discounted_personalized_utility_pct": 92.8817,
+            "b_prime_sct_k4_complexity_discounted_utility_pct": 96.0508,
+            "max_abs_patient_survival_difference_vs_default_gg": 0.02269078
           },
           {
             "donor_tyk2_rs34536443_genotype": "G/C",
@@ -24889,10 +24900,10 @@
             },
             "recipients_prescribed_tyk2_prime_editing": 4374,
             "total_tyk2_alleles_requiring_prime_edit_across_cohort": 10000,
-            "analytic_personalized_mean_survival_pct": 97.4963,
-            "complexity_discounted_personalized_utility_pct": 92.8363,
-            "b_prime_sct_k4_complexity_discounted_utility_pct": 96.0046,
-            "max_abs_patient_survival_difference_vs_default_gg": 0.0
+            "analytic_personalized_mean_survival_pct": 97.5433,
+            "complexity_discounted_personalized_utility_pct": 92.8817,
+            "b_prime_sct_k4_complexity_discounted_utility_pct": 96.0508,
+            "max_abs_patient_survival_difference_vs_default_gg": 0.02269078
           },
           {
             "donor_tyk2_rs34536443_genotype": "C/C",
@@ -24904,13 +24915,13 @@
             },
             "recipients_prescribed_tyk2_prime_editing": 0,
             "total_tyk2_alleles_requiring_prime_edit_across_cohort": 0,
-            "analytic_personalized_mean_survival_pct": 97.4963,
-            "complexity_discounted_personalized_utility_pct": 94.2792,
-            "b_prime_sct_k4_complexity_discounted_utility_pct": 97.4963,
-            "max_abs_patient_survival_difference_vs_default_gg": 0.0
+            "analytic_personalized_mean_survival_pct": 97.5433,
+            "complexity_discounted_personalized_utility_pct": 94.3254,
+            "b_prime_sct_k4_complexity_discounted_utility_pct": 97.5433,
+            "max_abs_patient_survival_difference_vs_default_gg": 0.02269078
           }
         ],
-        "assigned_survival_invariance_verified": true,
+        "assigned_survival_invariance_verified": false,
         "survival_and_utility_interpretation_note": "Every simulated patient's assigned 5-year survival probability is identical across G/G, G/C, and natural C/C donor seed lines; heterozygous G/C reduces the allele count requiring prime editing from 2 to 1 while retaining edited locus count B = 1, whereas natural homozygous C/C removes the optional TYK2 prime-editing step (B = 1 -> 0) for all 4,374 TYK2-eligible recipients. The complexity-discounted utility shift reflects solely removal of the assumed gamma_B locus-editing discount, not measured manufacturing yield or clinical benefit.",
         "mcb_product_scope_and_seedline_qualification_gates": "Collapsing two TYK2-stratified Master Cell Bank sublines (B = 0 and B = 1) into a single B = 0 subline applies strictly to the TYK2 stratification dimension within a defined product: the main 10,000-patient simulation still retains 2,367 K = 5 endogenous-HLA-C Plan B patients (and the promoted B'-SCT route maintains separate K = 4 C1/C2/C1C2 KIR-matched products and requires >= 2 independent MCB clones from distinct donors; GY-005). Any candidate natural TYK2 C/C (p.Pro1104Ala/p.Pro1104Ala) donor hPSC line must clear: (1) Stage 0->7 endocrine precursor emergence and mature SC-islet yield equivalence (Chandra et al. 2022 PMID:36289205), (2) Stage-0 Rule S8 (< 70% shield-induction trigger) across both Locus-1 5xISRE->HLA-E and Locus-3 CXCL10::SERPINB9-GSG-P2A-PD-L1 under IFN-alpha plus low IFN-gamma alongside lineage-specific resting HLA-E and Hour-0 CD47 floors (GY-001, GY-009), and (3) 30x WGS, >= 63,000x TP53/PPM1D/BCOR duplex-seq, CAST-seq, and potency release (GY-006).",
         "primary_citations": [
@@ -25301,12 +25312,12 @@
         "p50_standardized_plan_a_5yr_survival_pct": 95.67,
         "p95_standardized_plan_a_5yr_survival_pct": 98.06,
         "sd_standardized_plan_a_5yr_survival_pct": 5.33,
-        "expected_personalized_compiled_5yr_survival_pct": 97.5,
-        "p05_personalized_compiled_5yr_survival_pct": 96.38,
-        "p50_personalized_compiled_5yr_survival_pct": 97.69,
-        "p95_personalized_compiled_5yr_survival_pct": 98.12,
-        "sd_personalized_compiled_5yr_survival_pct": 0.56,
-        "expected_arr_personalized_vs_standardized_pct": 4.85
+        "expected_personalized_compiled_5yr_survival_pct": 97.55,
+        "p05_personalized_compiled_5yr_survival_pct": 97.1,
+        "p50_personalized_compiled_5yr_survival_pct": 97.6,
+        "p95_personalized_compiled_5yr_survival_pct": 97.84,
+        "sd_personalized_compiled_5yr_survival_pct": 0.31,
+        "expected_arr_personalized_vs_standardized_pct": 4.9
       },
       {
         "copula_model_scope": "COVARIATE_LEVEL_GAUSSIAN_COPULA_ACROSS_KIR_AUTOANTIGEN_AND_IFN1_TRAITS",
@@ -25319,12 +25330,12 @@
         "p50_standardized_plan_a_5yr_survival_pct": 95.76,
         "p95_standardized_plan_a_5yr_survival_pct": 98.07,
         "sd_standardized_plan_a_5yr_survival_pct": 5.44,
-        "expected_personalized_compiled_5yr_survival_pct": 97.5,
-        "p05_personalized_compiled_5yr_survival_pct": 96.38,
-        "p50_personalized_compiled_5yr_survival_pct": 97.68,
-        "p95_personalized_compiled_5yr_survival_pct": 98.12,
-        "sd_personalized_compiled_5yr_survival_pct": 0.56,
-        "expected_arr_personalized_vs_standardized_pct": 4.89
+        "expected_personalized_compiled_5yr_survival_pct": 97.55,
+        "p05_personalized_compiled_5yr_survival_pct": 97.07,
+        "p50_personalized_compiled_5yr_survival_pct": 97.6,
+        "p95_personalized_compiled_5yr_survival_pct": 97.84,
+        "sd_personalized_compiled_5yr_survival_pct": 0.31,
+        "expected_arr_personalized_vs_standardized_pct": 4.94
       },
       {
         "copula_model_scope": "COVARIATE_LEVEL_GAUSSIAN_COPULA_ACROSS_KIR_AUTOANTIGEN_AND_IFN1_TRAITS",
@@ -25337,12 +25348,12 @@
         "p50_standardized_plan_a_5yr_survival_pct": 96.15,
         "p95_standardized_plan_a_5yr_survival_pct": 98.08,
         "sd_standardized_plan_a_5yr_survival_pct": 5.75,
-        "expected_personalized_compiled_5yr_survival_pct": 97.49,
-        "p05_personalized_compiled_5yr_survival_pct": 96.36,
-        "p50_personalized_compiled_5yr_survival_pct": 97.67,
-        "p95_personalized_compiled_5yr_survival_pct": 98.12,
-        "sd_personalized_compiled_5yr_survival_pct": 0.57,
-        "expected_arr_personalized_vs_standardized_pct": 4.91
+        "expected_personalized_compiled_5yr_survival_pct": 97.54,
+        "p05_personalized_compiled_5yr_survival_pct": 96.94,
+        "p50_personalized_compiled_5yr_survival_pct": 97.59,
+        "p95_personalized_compiled_5yr_survival_pct": 97.84,
+        "sd_personalized_compiled_5yr_survival_pct": 0.32,
+        "expected_arr_personalized_vs_standardized_pct": 4.96
       },
       {
         "copula_model_scope": "COVARIATE_LEVEL_GAUSSIAN_COPULA_ACROSS_KIR_AUTOANTIGEN_AND_IFN1_TRAITS",
@@ -25355,12 +25366,12 @@
         "p50_standardized_plan_a_5yr_survival_pct": 96.68,
         "p95_standardized_plan_a_5yr_survival_pct": 98.09,
         "sd_standardized_plan_a_5yr_survival_pct": 6.39,
-        "expected_personalized_compiled_5yr_survival_pct": 97.46,
-        "p05_personalized_compiled_5yr_survival_pct": 96.3,
-        "p50_personalized_compiled_5yr_survival_pct": 97.65,
-        "p95_personalized_compiled_5yr_survival_pct": 98.12,
-        "sd_personalized_compiled_5yr_survival_pct": 0.59,
-        "expected_arr_personalized_vs_standardized_pct": 4.87
+        "expected_personalized_compiled_5yr_survival_pct": 97.51,
+        "p05_personalized_compiled_5yr_survival_pct": 96.69,
+        "p50_personalized_compiled_5yr_survival_pct": 97.59,
+        "p95_personalized_compiled_5yr_survival_pct": 97.84,
+        "sd_personalized_compiled_5yr_survival_pct": 0.35,
+        "expected_arr_personalized_vs_standardized_pct": 4.92
       }
     ],
     "representative_patient_compilations": [

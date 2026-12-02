@@ -2336,14 +2336,30 @@ VALID_COMPILED_TRACKS = {
 def evaluate_regimen_survival_probability(
     patient: Dict[str, Any],
     compiled_regimen: Dict[str, Any],
+    *,
+    loading_area_mode: str = "selected_physical_route",
+    total_burden_penalty_per_extra_100k_ieq: float = 0.0,
 ) -> float:
     """
     Evaluate conditional 5-year graft survival probability (conditional on transplanting a release-qualified
     MCB clone) from how well `compiled_regimen` addresses `patient`'s sampled immunological and genetic risk
-    factors (closing AUDIT-REF, AUDIT-REF, AUDIT-REF, AUDIT-REF, and AUDIT-REF).
+    factors (closing AUDIT-REF, AUDIT-REF, AUDIT-REF, AUDIT-REF, and AUDIT-REF; BPR-09 / DEC-133).
     Recognizes natural homozygous `TYK2 rs34536443 C/C` on the graft genome as conferring the exact same
     biological TYK2 P1104A protection as prime-edited `G/G -> C/C`.
+
+    BPR-09 loading_area_mode:
+      - "selected_physical_route" (default): scores local areal loading against the regimen's selected
+        modular cassette area (unless `single_200cm2_pouch_forced_without_modular_scaling=True`, which
+        preserves the forced 200 cm^2 single-pouch stress test).
+      - "legacy_fixed_200cm2": scores against fixed 200 cm^2 to preserve historical provenance.
+      - Optional `total_burden_penalty_per_extra_100k_ieq >= 0.0` allows a separately justified
+        total-implant-burden sensitivity above 500,000 IEQ without conflating local areal loading.
     """
+    if loading_area_mode not in ("selected_physical_route", "legacy_fixed_200cm2"):
+        raise ValueError(f"Invalid loading_area_mode {loading_area_mode!r}")
+    burden_pen = _validate_finite_float(
+        total_burden_penalty_per_extra_100k_ieq, "total_burden_penalty_per_extra_100k_ieq", 0.0, 0.5
+    )
     if not isinstance(patient, dict):
         raise ValueError("patient must be a dictionary")
     if not isinstance(compiled_regimen, dict):
@@ -2945,14 +2961,34 @@ def evaluate_regimen_survival_probability(
         else:
             p_surv -= 0.32
 
-    # 4. Propagate prescribed dose IEQ vs fixed 200 cm^2 single-pouch capacity (2,500 IEQ/cm^2 limit; AUDIT-REF):
+    # 4. Propagate local areal loading against the selected physical route (BPR-09 / DEC-133),
+    # preserving the forced 200 cm^2 single-pouch stress control and optional legacy fixed-200 cm^2 provenance:
     areal_loading_single_pouch = dose_ieq / 200.0
-    if single_200cm2_pouch_forced_eval and areal_loading_single_pouch > 1500.0:
-        p_surv -= min(0.65, 0.38 * ((areal_loading_single_pouch - 1500.0) / 1000.0))
-    elif areal_loading_single_pouch > 2500.0:
-        p_surv -= 0.045 * ((areal_loading_single_pouch - 2500.0) / 2500.0)
-    elif areal_loading_single_pouch < 2500.0:
-        p_surv -= 0.008 * ((2500.0 - areal_loading_single_pouch) / 2500.0)
+    if single_200cm2_pouch_forced_eval:
+        effective_areal_loading = areal_loading_single_pouch
+    elif loading_area_mode == "selected_physical_route":
+        raw_mod_load = dosing_block.get("actual_areal_loading_ieq_per_cm2_across_modular_cassettes")
+        raw_mod_cassettes = dosing_block.get("modular_100cm2_omental_cassette_count_at_1500_ieq_cm2")
+        if raw_mod_load is not None:
+            effective_areal_loading = _validate_finite_float(
+                raw_mod_load, "actual_areal_loading_ieq_per_cm2_across_modular_cassettes", 50.0, 20000.0
+            )
+        elif raw_mod_cassettes is not None and not isinstance(raw_mod_cassettes, bool) and int(raw_mod_cassettes) >= 1:
+            effective_areal_loading = dose_ieq / (float(int(raw_mod_cassettes)) * 100.0)
+        else:
+            effective_areal_loading = areal_loading_single_pouch
+    else:
+        effective_areal_loading = areal_loading_single_pouch
+
+    if single_200cm2_pouch_forced_eval and effective_areal_loading > 1500.0:
+        p_surv -= min(0.65, 0.38 * ((effective_areal_loading - 1500.0) / 1000.0))
+    elif effective_areal_loading > 2500.0:
+        p_surv -= 0.045 * ((effective_areal_loading - 2500.0) / 2500.0)
+    elif effective_areal_loading < 2500.0:
+        p_surv -= 0.008 * ((2500.0 - effective_areal_loading) / 2500.0)
+
+    if burden_pen > 0.0 and dose_ieq > 500000.0:
+        p_surv -= burden_pen * ((dose_ieq - 500000.0) / 100000.0)
 
     # 5. Check active editing-genome failure if the genome being edited (recipient in Track 3, donor MCB in Track 1/2) carries a rare protospacer SNP without custom gRNA or with PAM disruption (AUDIT-REF & AUDIT-REF):
     has_custom_grna = "PATIENT_ALLELE_MATCHED_CUSTOM_SPACER_SYNTHESIS" in panel
@@ -3008,6 +3044,7 @@ def simulate_10000_patient_global_population_trial(
     kb_counts = {"K4_B0": 0, "K5_B0": 0, "K4_B1": 0, "K5_B1": 0}
     all_std_analytic: List[float] = []
     all_pers_analytic: List[float] = []
+    all_pers_selected_route_bpr09: List[float] = []
     all_abl_analytic: List[float] = []
     all_pers_ranker_discounted: List[float] = []
     all_unmat_b_analytic: List[float] = []
@@ -3119,15 +3156,16 @@ def simulate_10000_patient_global_population_trial(
             b_cnt = 1 if has_t2 else 0
             kb_counts[f"K{k_cnt}_B{b_cnt}"] += 1
 
-            p_standard_plan_a[i] = evaluate_regimen_survival_probability(pt_rec, fixed_plan_a_regimen)
-            p_personalized[i] = evaluate_regimen_survival_probability(pt_rec, compiled_reg)
-            p_ablated_control[i] = evaluate_regimen_survival_probability(pt_rec, ablated_regimen)
+            p_standard_plan_a[i] = evaluate_regimen_survival_probability(pt_rec, fixed_plan_a_regimen, loading_area_mode="legacy_fixed_200cm2")
+            p_personalized[i] = evaluate_regimen_survival_probability(pt_rec, compiled_reg, loading_area_mode="legacy_fixed_200cm2")
+            all_pers_selected_route_bpr09.append(float(evaluate_regimen_survival_probability(pt_rec, compiled_reg, loading_area_mode="selected_physical_route")))
+            p_ablated_control[i] = evaluate_regimen_survival_probability(pt_rec, ablated_regimen, loading_area_mode="legacy_fixed_200cm2")
             disc_factor = engineering_complexity_discount(k_cnt, b_cnt, lambda_K=engineering_parameters["lambda_K"], gamma_B=engineering_parameters["gamma_B"])
             all_pers_ranker_discounted.append(float(p_personalized[i]) * disc_factor)
             if is_pb and isinstance(compiled_reg.get("product_definition"), dict):
                 reg_unmat = copy.deepcopy(compiled_reg)
                 reg_unmat["product_definition"]["cassette_topology"]["CD47_HLAE"] = "ABSENT"
-                p_unmat_i = float(evaluate_regimen_survival_probability(pt_rec, reg_unmat))
+                p_unmat_i = float(evaluate_regimen_survival_probability(pt_rec, reg_unmat, loading_area_mode="legacy_fixed_200cm2"))
             else:
                 p_unmat_i = float(p_personalized[i])
             all_unmat_b_analytic.append(p_unmat_i)
@@ -3137,7 +3175,7 @@ def simulate_10000_patient_global_population_trial(
             if _is_default_compiler and 0.48 <= float(nkg2a_neg_kir_frac[i]) < 0.52:
                 pt_low_kir = dict(pt_rec, nkg2a_neg_kir_educated_nk_fraction=0.35)
                 reg_a_if_unrouted = compiler_fn(pt_low_kir)
-                p_if_plan_a = float(evaluate_regimen_survival_probability(pt_rec, reg_a_if_unrouted))
+                p_if_plan_a = float(evaluate_regimen_survival_probability(pt_rec, reg_a_if_unrouted, loading_area_mode="legacy_fixed_200cm2"))
             else:
                 p_if_plan_a = float(p_personalized[i])
             all_threshold_sensitivity_cases.append((float(nkg2a_neg_kir_frac[i]), float(p_personalized[i]), p_if_plan_a, b_cnt))
@@ -3534,6 +3572,29 @@ def simulate_10000_patient_global_population_trial(
             "kb_edit_count_distribution_across_10000_patients": kb_counts,
             "conditional_on_release_qc_mean_personalized_survival_pct": pers_mean_4,
             "conditional_on_release_qc_mean_standardized_plan_a_survival_pct": std_mean_4,
+            "bpr09_selected_physical_route_loading_audit": {
+                "finding_id": "BPR-09",
+                "decision_id": "DEC-133",
+                "legacy_fixed_200cm2_mean_personalized_survival_pct": pers_mean_4,
+                "selected_physical_route_mean_personalized_survival_pct": round(100.0 * float(np.mean(all_pers_selected_route_bpr09)), 4),
+                "mean_delta_pp_selected_route_minus_legacy_fixed_200cm2": round(
+                    100.0 * (float(np.mean(all_pers_selected_route_bpr09)) - float(np.mean(all_pers_analytic))), 4
+                ),
+                "min_individual_delta_pp": round(
+                    100.0 * float(np.min(np.asarray(all_pers_selected_route_bpr09) - np.asarray(all_pers_analytic))), 4
+                ),
+                "max_individual_delta_pp": round(
+                    100.0 * float(np.max(np.asarray(all_pers_selected_route_bpr09) - np.asarray(all_pers_analytic))), 4
+                ),
+                "do_not_adopt_delta_as_revised_patient_forecast": True,
+                "provenance_note": (
+                    "evaluate_regimen_survival_probability() defaults to loading_area_mode='selected_physical_route' "
+                    "(scoring local loading against selected modular cassette area while preserving forced single-pouch 200 cm^2 stress "
+                    "controls and exposing an optional total_burden_penalty_per_extra_100k_ieq hook). The legacy fixed-200 cm^2 "
+                    "population replay (97.4963%) is retained above for provenance; the +0.0470 pp selected-route delta is a scorer "
+                    "audit only and is NOT adopted as a revised clinical forecast."
+                ),
+            },
             "ranker_complexity_discounted_personalized_utility_pct": pers_disc_4,
             "ranker_complexity_discounted_standardized_plan_a_utility_pct": round(
                 analytic_standard_pct * standard_discount, 4

@@ -387,7 +387,7 @@ ALLO_CLOAK_MODULES = {
         "cuts": 0,
         "base_edits": 0,
         "genes": [],
-        "description": "0 genetic edits (K=0). Represents the unedited allogeneic SC-islet baseline: inside the immunosuppression-free evaluator, unedited allogeneic cells require a physical macro-encapsulation barrier (VX-264, NCT05791201; terminated March 2025 due to insufficient C-peptide across diffusion barrier), whereas clinical zimislecel (VX-880, NCT04786262 / NCT06832410) achieves insulin independence only via chronic systemic calcineurin/mTOR/anti-thymocyte immunosuppression outside the immunosuppression-free target product profile (Finding 025).",
+        "description": "0 genetic edits (K=0). Inside the immunosuppression-free evaluator, this module scores strictly the unedited macro-encapsulated device proxy (Vertex VX-264, NCT05791201: clinical advancement stopped March 2025 after missing its Day-90 stimulated C-peptide endpoint; active registry follow-up with no posted results and no single established mechanism — BPR-12). By contrast, naked intraportal zimislecel (VX-880, NCT04786262, PMID:40544428: 10/12 insulin-independent at Day 365 under chronic systemic calcineurin/mTOR/anti-thymocyte IS) is an unscored comparator outside the IS-free target product profile, and NCT06832410 is a separate recruiting kidney-transplant-recipient registration (n=10 est., no posted results) rather than an efficacy readout (Finding 025 / BPR-12).",
     },
 }
 
@@ -3972,7 +3972,7 @@ CANDIDATE_ARCHITECTURES = [
     },
     {
         "architecture_id": "BENCHMARK_3_UNEDITED_MACROENCAPSULATED_VX264",
-        "name": "Clinical Benchmark 3: Unedited SC-Islets (Vertex VX-264 Macrodevice / zimislecel VX-880 with Systemic Immunosuppression, K=0)",
+        "name": "Clinical Benchmark 3: Unedited SC-Islets in Macro-Encapsulation Device (Vertex VX-264 Proxy Only, NCT05791201, K=0)",
         "matched_combinatorial_search_id": (
             "ALLO_NONE_UNEDITED_OR_SYSTEMIC_IMMUNOSUPPRESSION__AUTO_NONE__CYTO_NONE__"
             "ER_NONE__NICHE_UNEDITED_MACRODEVICE_ENCAPSULATION__SAF_NONE"
@@ -3980,16 +3980,17 @@ CANDIDATE_ARCHITECTURES = [
         "genomic_locus_edit_count_K": 0,
         "base_edit_count_B": 0,
         "clinical_modality_separation_note": (
-            "Separates two distinct unedited SC-islet clinical modalities (Finding 025): "
+            "BPR-12 / Finding 025 strict separation of three distinct clinical records — this scored IS-free grid row "
+            "(rank #460/2,160, composite 0.0023) represents ONLY the unedited macrodevice proxy (1): "
             "(1) Vertex VX-264 (NCT05791201): unedited SC-islets inside a channel-array macro-encapsulation device without systemic immunosuppression "
-            "(modeled directly by this search-grid combination; clinical program discontinued March 2025 due to insufficient C-peptide across the diffusion barrier); "
-            "(2) Vertex zimislecel / VX-880 (NCT04786262 / NCT06832410; Reichman et al. 2025 NEJM): naked intraportal infusion of unedited SC-islets "
-            "achieving insulin independence in 10/12 adult T1D recipients at Day 365, but requiring lifelong systemic calcineurin/mTOR/anti-thymocyte immunosuppression "
-            "that is contraindicated for the immunosuppression-free pediatric Target Product Profile."
+            "(modeled directly by this search-grid combination; sponsor reported missing the Day-90 stimulated C-peptide endpoint and stopped clinical advancement in March 2025, proposing explant analysis without establishing a single mechanism; registry lists active follow-up with no posted results); "
+            "(2) Vertex zimislecel / VX-880 (NCT04786262; Reichman et al. 2025 NEJM, PMID:40544428 — UNSCORED in this IS-free grid): naked intraportal infusion of unedited SC-islets "
+            "achieving Day-365 insulin independence in 10/12 adult T1D full-dose completers (12/12 HbA1c < 7% and 0 SHEs Days 90-365), but requiring lifelong systemic calcineurin/mTOR/anti-thymocyte immunosuppression outside the IS-free Target Product Profile; "
+            "(3) NCT06832410 (UNSCORED registration only): recruiting trial in kidney-transplant recipients already taking systemic IS (estimated n=10, no posted results — registration establishes a planned endpoint only, not clinical efficacy)."
         ),
         "edit_stack_specification": [],
         "counter_evidence_and_residual_risks": [
-            "0 genetic edits (K=0); relies on chronic systemic immunosuppression (zimislecel / VX-880, NCT04786262 / NCT06832410) or a cell-impermeable diffusion membrane (VX-264, NCT05791201, >150 um) that causes central hypoxic necrosis and fibrotic foreign-body reaction.",
+            "0 genetic edits (K=0); scored strictly as the IS-free unedited macro-encapsulation device proxy (VX-264, NCT05791201, clinical advancement stopped March 2025 after missing Day-90 stimulated C-peptide; active follow-up with no posted results and no single established failure mechanism). Naked intraportal zimislecel / VX-880 under chronic systemic IS (NCT04786262, PMID:40544428) and recruiting kidney-recipient trial NCT06832410 (no posted results) are separate unscored comparators.",
         ],
     },
     {
@@ -5024,6 +5025,71 @@ LOCUS1_X1_BY_X2_PHYSICAL_CONSTRUCT_MATRIX = {
         "and Stage-0 Decision Experiment #1 compares the bicistronic tPT2A cassette against a 2A-free bidirectional/dual-promoter cassette (Audit R01/R02)."
     ),
 }
+
+
+def compute_dose_level_tumor_harm_scenarios_bpr04(
+    *,
+    p_esc_per_psc: float = 1e-8,
+    n_psc: float = 8.0,
+    p_20q: float = 0.0,
+    p_meta: float = 1e-6,
+    f_retrieval: float = 0.99,
+    s_already_offsite: float = 1.0,
+    u_omitted_untreated_branch: Optional[float] = None,
+) -> Dict[str, Any]:
+    """
+    Temporal-order-preserving conditional tumor-harm scenario evaluator (BPR-04 / DEC-133).
+    - True pre-retrieval harm withholds surgical removal credit (f_retrieval never reduces pre-retrieval risk).
+    - Post-retrieval harm decomposes p_meta into an already-off-site fraction s_already_offsite
+      (invariant to f_retrieval) and an explicitly declared future-preventable fraction (1 - s_already_offsite).
+    - Population-wide upper bound requires an explicit upper bound on omitted/untreated branch u < 1;
+      when u_omitted_untreated_branch is None, population-wide risk is explicitly reported as unestimated.
+    """
+    if not (0.0 <= f_retrieval <= 1.0):
+        raise ValueError(f"f_retrieval must be in [0, 1], got {f_retrieval}")
+    if not (0.0 <= s_already_offsite <= 1.0):
+        raise ValueError(f"s_already_offsite must be in [0, 1], got {s_already_offsite}")
+    if u_omitted_untreated_branch is not None and not (0.0 <= u_omitted_untreated_branch <= 1.0):
+        raise ValueError(f"u_omitted_untreated_branch must be in [0, 1], got {u_omitted_untreated_branch}")
+
+    p_esc_dose = 1.0 - math.exp(-n_psc * p_esc_per_psc)
+    # True pre-retrieval risk: strictly invariant to f_retrieval across [0.0, 1.0].
+    p_harm_true_pre_retrieval = 1.0 - (1.0 - p_esc_dose) * (1.0 - p_20q) * (1.0 - p_meta)
+    # Post-retrieval risk: already-off-site portion persists at all f_retrieval; only declared preventable future share scales with (1 - f_retrieval).
+    p_meta_already_offsite = s_already_offsite * p_meta
+    p_meta_preventable_future = (1.0 - s_already_offsite) * p_meta
+    p_meta_post_retrieval = p_meta_already_offsite + p_meta_preventable_future * (1.0 - f_retrieval)
+    p_harm_post_retrieval = 1.0 - (1.0 - p_esc_dose * (1.0 - f_retrieval)) * (1.0 - p_20q) * (1.0 - p_meta_post_retrieval)
+
+    if u_omitted_untreated_branch is None:
+        pop_pre = None
+        pop_post = None
+        pop_status = "UNESTIMATED_PENDING_CLINICAL_SAFETY_BOUND_ON_OMITTED_UNTREATED_BRANCH_U"
+    else:
+        u = float(u_omitted_untreated_branch)
+        pop_pre = u + (1.0 - u) * p_harm_true_pre_retrieval
+        pop_post = u + (1.0 - u) * p_harm_post_retrieval
+        pop_status = "CONDITIONAL_ON_DECLARED_OMITTED_BRANCH_BOUND_U"
+
+    return {
+        "p_esc_dose": p_esc_dose,
+        "true_pre_retrieval_conditional_harm": p_harm_true_pre_retrieval,
+        "post_retrieval_conditional_harm": p_harm_post_retrieval,
+        "p_meta_already_offsite_component": p_meta_already_offsite,
+        "p_meta_preventable_future_residual_component": p_meta_preventable_future * (1.0 - f_retrieval),
+        "population_wide_pre_retrieval_upper_bound": pop_pre,
+        "population_wide_post_retrieval_upper_bound": pop_post,
+        "population_wide_upper_bound_status": pop_status,
+        "inputs": {
+            "p_esc_per_psc": p_esc_per_psc,
+            "n_psc": n_psc,
+            "p_20q": p_20q,
+            "p_meta": p_meta,
+            "f_retrieval": f_retrieval,
+            "s_already_offsite": s_already_offsite,
+            "u_omitted_untreated_branch": u_omitted_untreated_branch,
+        },
+    }
 
 
 def build_champion_challenger_portfolio(ranked_architectures: list[dict], all_combos: list[dict], wetlab_status: dict) -> dict:
@@ -8535,10 +8601,31 @@ def main() -> None:
     p_20q_mosaic_lod_bound = 0.01
     p_meta_ref = 1e-6
     f_ret_ref = 0.99
-    p_harm_ref = 1.0 - (1.0 - p_esc_ref) * (1.0 - p_20q_ref) * (1.0 - p_meta_ref * (1.0 - f_ret_ref))
-    p_esc_8psc_dose = 1.0 - math.exp(-8.0 * p_esc_ref)
-    p_harm_8psc_pre_retrieval = 1.0 - (1.0 - p_esc_8psc_dose) * (1.0 - p_20q_ref) * (1.0 - p_meta_ref * (1.0 - f_ret_ref))
-    p_harm_8psc_with_99pct_retrieval = 1.0 - (1.0 - p_esc_8psc_dose * (1.0 - f_ret_ref)) * (1.0 - p_20q_ref) * (1.0 - p_meta_ref * (1.0 - f_ret_ref))
+    # BPR-04 / DEC-133: withhold retrieval credit before retrieval occurs; distinguish conditional (u=0) scenarios from population-wide bounds.
+    p_harm_ref_u0_preventable_meta_only = 1.0 - (1.0 - p_esc_ref) * (1.0 - p_20q_ref) * (1.0 - p_meta_ref * (1.0 - f_ret_ref))
+    p_harm_ref_true_pre_retrieval_u0 = 1.0 - (1.0 - p_esc_ref) * (1.0 - p_20q_ref) * (1.0 - p_meta_ref)
+    bpr04_baseline_pre_and_post = compute_dose_level_tumor_harm_scenarios_bpr04(
+        p_esc_per_psc=p_esc_ref,
+        n_psc=8.0,
+        p_20q=p_20q_ref,
+        p_meta=p_meta_ref,
+        f_retrieval=f_ret_ref,
+        s_already_offsite=0.0,
+        u_omitted_untreated_branch=None,
+    )
+    p_esc_8psc_dose = bpr04_baseline_pre_and_post["p_esc_dose"]
+    p_harm_8psc_true_pre_retrieval = bpr04_baseline_pre_and_post["true_pre_retrieval_conditional_harm"]
+    p_harm_8psc_legacy_pre_intragraft_post_preventable_meta = 1.0 - (1.0 - p_esc_8psc_dose) * (1.0 - p_20q_ref) * (1.0 - p_meta_ref * (1.0 - f_ret_ref))
+    p_harm_8psc_with_99pct_retrieval_assuming_100pct_preventable_meta = bpr04_baseline_pre_and_post["post_retrieval_conditional_harm"]
+    p_harm_8psc_with_99pct_retrieval_if_already_offsite = compute_dose_level_tumor_harm_scenarios_bpr04(
+        p_esc_per_psc=p_esc_ref,
+        n_psc=8.0,
+        p_20q=p_20q_ref,
+        p_meta=p_meta_ref,
+        f_retrieval=f_ret_ref,
+        s_already_offsite=1.0,
+        u_omitted_untreated_branch=None,
+    )["post_retrieval_conditional_harm"]
     # Exact per-residual-PSC escape rate under 1% 20q11.21 trisomic mosaicism (q_esc = 0.01 * 1e-4 + 0.99 * 1e-8 = 1.0099e-6) without double-counting the 1e-8 dual-purge factor already reflected in N_psc_post_purge = 8.0 (AUDIT-REF & MW-R6-S2-01; DEC-052/053):
     q_esc_1pct_mosaic_20q11 = p_20q_mosaic_lod_bound * 1e-4 + (1.0 - p_20q_mosaic_lod_bound) * 1e-8
     p_esc_8psc_if_1pct_mosaic_20q11 = 1.0 - math.exp(-8.0 * q_esc_1pct_mosaic_20q11)
@@ -8547,6 +8634,24 @@ def main() -> None:
     p_esc_only_8psc_if_1pct_mosaic_20q11_with_99pct_retrieval = p_esc_8psc_if_1pct_mosaic_20q11 * (1.0 - f_ret_ref)
     p_harm_8psc_if_1pct_mosaic_20q11_with_99pct_retrieval = 1.0 - (1.0 - p_esc_8psc_if_1pct_mosaic_20q11 * (1.0 - f_ret_ref)) * (1.0 - p_meta_ref * (1.0 - f_ret_ref))
     p_harm_8psc_simple_1pct_residual_of_8p0892e_6 = p_harm_8psc_if_1pct_mosaic_20q11_and_1e4_ap1903_resist * (1.0 - f_ret_ref)
+    bpr04_post_retrieval_offsite_share_sensitivity = {
+        f"already_offsite_{int(s * 100)}pct": {
+            "s_already_offsite": s,
+            "baseline_8psc_post_99pct_retrieval": round(
+                compute_dose_level_tumor_harm_scenarios_bpr04(
+                    p_esc_per_psc=p_esc_ref, n_psc=8.0, p_20q=p_20q_ref, p_meta=p_meta_ref, f_retrieval=f_ret_ref, s_already_offsite=s
+                )["post_retrieval_conditional_harm"],
+                12,
+            ),
+            "mosaic_1pct_8psc_post_99pct_retrieval": round(
+                compute_dose_level_tumor_harm_scenarios_bpr04(
+                    p_esc_per_psc=q_esc_1pct_mosaic_20q11, n_psc=8.0, p_20q=0.0, p_meta=p_meta_ref, f_retrieval=f_ret_ref, s_already_offsite=s
+                )["post_retrieval_conditional_harm"],
+                12,
+            ),
+        }
+        for s in (0.0, 0.5, 1.0)
+    }
     # Whole-product post-purge burden (9.335 PSCs across 9.335e8 total cells at f_PSC,eff = 1e-8) and pre-Tier-A intermediate whole-product burden (93.35 PSCs across 9.335e8 total cells at f_PSC = 1e-7; R9-S1-L1B-01 & AUDIT-REF [DEC-074/075]):
     p_esc_9p335psc_if_1pct_mosaic_20q11 = 1.0 - math.exp(-9.335 * q_esc_1pct_mosaic_20q11)
     p_harm_9p335psc_if_1pct_mosaic_20q11_true_pre_retrieval = 1.0 - (1.0 - p_esc_9p335psc_if_1pct_mosaic_20q11) * (1.0 - p_meta_ref)
@@ -8572,12 +8677,28 @@ def main() -> None:
             "(0/299,573,228 colonies under pulsed human-PK AP1903 monotherapy; MW-R6-S2-01 & MW-R6-S1-02 [DEC-053])."
         ),
         "unconditional_patient_level_harm_equation": (
-            "P_harm_conditional_post_ablation = 1 - (1 - P_escape_given_AP1903) * (1 - p_20q11_bclxl_resistant_clone) * (1 - p_untriggered_extragraft_metastasis * (1 - f_en_bloc_retrieval_completeness)); "
-            "Extended dose-level scenario bound: P_harm_dose = 1 - (1 - P_untriggered_intragraft_teratoma * (1 - P_clinical_detection_and_ablation)) * (1 - P_triggered_post_ablation_escape_with_mosaic_20q11) * (1 - p_untriggered_extragraft_metastasis * (1 - f_en_bloc_retrieval_completeness))"
+            "True pre-retrieval conditional component (withholding surgical retrieval credit until retrieval occurs, assuming omitted/untreated branch u = 0): "
+            "P_harm_true_pre_retrieval_cond_u0 = 1 - (1 - P_escape_given_AP1903) * (1 - p_20q11_bclxl_resistant_clone) * (1 - p_untriggered_extragraft_metastasis); "
+            "Post-retrieval conditional component decomposing p_meta into already-off-site fraction s (invariant to f_ret) and declared future-preventable fraction (1 - s): "
+            "P_harm_post_retrieval_cond_u0 = 1 - (1 - P_escape_given_AP1903 * (1 - f_ret)) * (1 - p_20q11_bclxl_resistant_clone) * (1 - p_meta * (s + (1 - s) * (1 - f_ret))); "
+            "Extended recipient-wide equation including omitted/untreated branch probability u = P_untriggered_intragraft_teratoma * (1 - P_clinical_detection_and_ablation): "
+            "P_harm_population_wide = u + (1 - u) * r (unestimated without a clinical safety upper bound on u < 1)."
         ),
-        "computed_reference_patient_harm_upper_bound": round(p_harm_ref, 12),
-        "computed_dose_level_8psc_patient_harm_pre_retrieval": round(p_harm_8psc_pre_retrieval, 12),
-        "computed_dose_level_8psc_patient_harm_with_99pct_en_bloc_retrieval": round(p_harm_8psc_with_99pct_retrieval, 12),
+        "population_wide_patient_harm_upper_bound": None,
+        "population_wide_patient_harm_upper_bound_status": "UNESTIMATED_PENDING_CLINICAL_SAFETY_BOUND_ON_OMITTED_UNTREATED_BRANCH_U",
+        "computed_reference_patient_harm_upper_bound": None,
+        "computed_reference_patient_harm_upper_bound_bpr04_note": (
+            "Cleared from misleading upper-bound label under BPR-04 / DEC-133: the legacy 2e-8 figure assumed omitted/untreated branch u = 0 AND "
+            "applied 99% retrieval credit to p_meta before retrieval. Without a defensible clinical upper bound on u < 1 in u + (1 - u) * r, "
+            "population-wide patient harm risk is unestimated."
+        ),
+        "computed_reference_conditional_component_u0_true_pre_retrieval": round(p_harm_ref_true_pre_retrieval_u0, 12),
+        "computed_reference_conditional_component_u0_assuming_100pct_preventable_meta": round(p_harm_ref_u0_preventable_meta_only, 12),
+        "computed_dose_level_8psc_patient_harm_pre_retrieval": round(p_harm_8psc_true_pre_retrieval, 12),
+        "computed_dose_level_8psc_intragraft_pre_retrieval_with_100pct_preventable_post_retrieval_meta_legacy_9e8": round(p_harm_8psc_legacy_pre_intragraft_post_preventable_meta, 12),
+        "computed_dose_level_8psc_patient_harm_with_99pct_en_bloc_retrieval": round(p_harm_8psc_with_99pct_retrieval_assuming_100pct_preventable_meta, 12),
+        "computed_dose_level_8psc_patient_harm_with_99pct_en_bloc_retrieval_if_meta_already_offsite": round(p_harm_8psc_with_99pct_retrieval_if_already_offsite, 12),
+        "bpr04_post_retrieval_already_offsite_share_sensitivity": bpr04_post_retrieval_offsite_share_sensitivity,
         "computed_dose_level_8psc_escape_if_1pct_mosaic_20q11_pre_retrieval": round(p_esc_8psc_if_1pct_mosaic_20q11, 10),
         "computed_dose_level_8psc_harm_if_1pct_mosaic_20q11_true_pre_retrieval_no_explant_discount": round(p_harm_8psc_if_1pct_mosaic_20q11_true_pre_retrieval_no_explant_discount, 10),
         "computed_dose_level_8psc_harm_with_1pct_mosaic_20q11_pre_retrieval_bound": round(p_harm_8psc_if_1pct_mosaic_20q11_true_pre_retrieval_no_explant_discount, 10),
@@ -8641,7 +8762,8 @@ def main() -> None:
             "wetlab_contract_monotherapy_kill_endpoint": "obs_ap1903_monotherapy_pulsed_pk_log10_kill",
         },
         "en_bloc_retrieval_and_cell_retention_gate": {
-            "mandatory_preclinical_retrieval_completeness": "obs_explant_en_bloc_recovery_fraction >= 0.99 (lower 95% CI >= 0.99 across vascularized Day-90 omental explants with obs_vascularized_explant_en_bloc_recovery_verified == True and < 10^-6 extra-capsular Alu/transgene qPCR shedding)",
+            "mandatory_preclinical_retrieval_completeness": "obs_explant_en_bloc_recovery_fraction >= 0.99 (one-sided 95% Student-t lower bound >= 0.99 on MEAN recovered material fraction across vascularized Day-90 omental explants with obs_vascularized_explant_en_bloc_recovery_verified == True and < 10^-6 extra-capsular Alu/transgene qPCR shedding; distinct from a 99% per-patient procedure success probability, e.g., [0.985, 1, 1, 1, 1, 1] yields mean=0.9975 and L95_t=0.992462 >= 0.99 while 1/6 procedure recovered <0.99; frozen wetlab_contract.py unchanged)",
+            "statistical_estimand_units_bpr04": "ONE_SIDED_95PCT_STUDENT_T_LOWER_BOUND_ON_MEAN_RECOVERED_MATERIAL_FRACTION_NOT_PER_PATIENT_PROCEDURE_PROBABILITY",
             "wetlab_contract_endpoint": "obs_explant_en_bloc_recovery_fraction",
         },
         "antiviral_sanctuary_and_cell_intrinsic_viral_fuse_gate_0v_muse_r6": {

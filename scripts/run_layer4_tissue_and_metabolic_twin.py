@@ -87,6 +87,19 @@ def _segment_duration_in_closed_band_iip0024(dt: float, g0: float, g1: float, lo
     return dt * max(0.0, s_max - s_min)
 
 
+def _segment_duration_above_iip0024(dt: float, g0: float, g1: float, threshold: float) -> float:
+    """Exact linear-interpolation duration spent strictly above `threshold` on [0, dt] (BPR-11 / DEC-133)."""
+    if g0 > threshold and g1 > threshold:
+        return dt
+    if g0 <= threshold and g1 <= threshold:
+        return 0.0
+    if abs(g1 - g0) <= 1e-15:
+        return dt if g0 > threshold else 0.0
+    s_cross = (threshold - g0) / (g1 - g0)
+    s_cross = max(0.0, min(1.0, s_cross))
+    return dt * (s_cross if g0 > threshold else (1.0 - s_cross))
+
+
 def compute_exact_elapsed_glycemic_metrics_iip_0024(
     times_min: Any,
     glucose_mM: Any,
@@ -128,6 +141,8 @@ def compute_exact_elapsed_glycemic_metrics_iip_0024(
     below_3p9 = 0.0
     below_3p0 = 0.0
     in_band = 0.0
+    above_10p0 = 0.0
+    above_13p9 = 0.0
     for i in range(len(t_vals) - 1):
         dt = t_vals[i + 1] - t_vals[i]
         if dt <= 0.0:
@@ -141,6 +156,8 @@ def compute_exact_elapsed_glycemic_metrics_iip_0024(
         below_3p9 += _segment_duration_below_iip0024(dt, g0, g1, 3.9)
         below_3p0 += _segment_duration_below_iip0024(dt, g0, g1, 3.0)
         in_band += _segment_duration_in_closed_band_iip0024(dt, g0, g1, 3.9, 10.0)
+        above_10p0 += _segment_duration_above_iip0024(dt, g0, g1, 10.0)
+        above_13p9 += _segment_duration_above_iip0024(dt, g0, g1, 13.9)
 
     if total_dt + 1e-9 < min_duration_min:
         raise ValueError(f"Elapsed trajectory span {total_dt:.6f} min < required {min_duration_min:.1f} min (IIP-0024; DEC-103)")
@@ -148,13 +165,25 @@ def compute_exact_elapsed_glycemic_metrics_iip_0024(
     tbr39_pct = 100.0 * below_3p9 / total_dt
     tbr30_pct = 100.0 * below_3p0 / total_dt
     tir_pct = 100.0 * in_band / total_dt
+    tar10_pct = 100.0 * above_10p0 / total_dt
+    tar139_pct = 100.0 * above_13p9 / total_dt
     sample_tbr39_pct = 100.0 * sum(1 for gv in g_vals if gv < 3.9) / float(len(g_vals))
     nadir_mM = min(g_vals)
+    peak_mM = max(g_vals)
 
     passes_layer4_model_gate = bool(
         tir_pct >= 85.0 and tbr39_pct < 4.0 and tbr30_pct == 0.0 and nadir_mM >= 3.5
     )
-    passes_adult_consensus = bool(
+    # BPR-11 / DEC-133: full adult international CGM consensus (Battelino et al. 2019 PMID:31177185 Table 3):
+    # TIR [3.9, 10.0] >= 70%, TBR < 3.9 < 4%, Level-2 TBR < 3.0 < 1%, TAR > 10.0 < 25%, Level-2 TAR > 13.9 < 5%.
+    passes_adult_consensus_full = bool(
+        tir_pct >= 70.0
+        and tbr39_pct < 4.0
+        and tbr30_pct < 1.0
+        and tar10_pct < 25.0
+        and tar139_pct < 5.0
+    )
+    passes_adult_consensus_tir_and_low_time_only_partial = bool(
         tir_pct >= 70.0 and tbr39_pct < 4.0 and tbr30_pct == 0.0 and nadir_mM >= 3.0
     )
     passes_fragile_tbr_lt_1pct = bool(
@@ -168,14 +197,26 @@ def compute_exact_elapsed_glycemic_metrics_iip_0024(
         "tir_3p9_10p0_pct": round(tir_pct, 6),
         "tbr_lt_3p9_pct": round(tbr39_pct, 6),
         "tbr_lt_3p0_pct": round(tbr30_pct, 6),
+        "level2_biochemical_hypoglycemia_lt_3p0_pct": round(tbr30_pct, 6),
+        "tar_gt_10p0_pct": round(tar10_pct, 6),
+        "tar_gt_13p9_pct": round(tar139_pct, 6),
         "sample_fraction_lt_3p9_pct": round(sample_tbr39_pct, 6),
         "tbr39_elapsed_unrounded_pct": tbr39_pct,
         "tbr30_elapsed_unrounded_pct": tbr30_pct,
         "tir_elapsed_unrounded_pct": tir_pct,
+        "tar10_elapsed_unrounded_pct": tar10_pct,
+        "tar139_elapsed_unrounded_pct": tar139_pct,
         "nadir_mM": round(nadir_mM, 6),
+        "peak_mM": round(peak_mM, 6),
         "passes_layer4_model_gate": passes_layer4_model_gate,
-        "passes_adult_consensus_context": passes_adult_consensus,
+        "passes_adult_consensus_context": passes_adult_consensus_full,
+        "passes_adult_consensus_full_tir_tbr_tar": passes_adult_consensus_full,
+        "passes_adult_consensus_tir_and_low_time_only_partial": passes_adult_consensus_tir_and_low_time_only_partial,
         "passes_fragile_tbr_lt_1pct": passes_fragile_tbr_lt_1pct,
+        "hypoglycemia_terminology_note_bpr11": (
+            "tbr_lt_3p0_pct (<3.0 mmol/L / 54 mg/dL) measures Level-2 biochemical hypoglycemia, NOT Level-3 severe hypoglycemia "
+            "(which is defined clinically by requiring external assistance regardless of glucose reading)."
+        ),
     }
 
 
@@ -4428,6 +4469,285 @@ def _trajectory_half_drop_time(times: np.ndarray, secretion: np.ndarray, start_m
     return None
 
 
+def evaluate_measured_washout_trace_completeness_bpr15(
+    times_min: List[float],
+    remaining_fraction: List[float],
+    *,
+    mass_recovery_fraction: Optional[float] = None,
+    required_tail_bound_fraction: float = 0.10,
+    min_observation_window_min: float = 15.0,
+) -> Dict[str, Any]:
+    """
+    Validate whether a measured whole-device insulin washout trace sufficiently bounds the
+    late washout tail before extrapolating an exercise glucose verdict (BPR-15 / DEC-133).
+    A trace ending before the late fraction is bounded leaves extrapolation unresolved.
+    """
+    if len(times_min) < 2 or len(times_min) != len(remaining_fraction):
+        return {
+            "status": "EXTRAPOLATION_UNRESOLVED_INVALID_TRACE",
+            "tail_bounded": False,
+            "reason": "Need matching time and remaining_fraction sequences of length >= 2.",
+        }
+    t_arr = [float(x) for x in times_min]
+    s_arr = [float(x) for x in remaining_fraction]
+    if any(t_arr[i + 1] <= t_arr[i] for i in range(len(t_arr) - 1)):
+        return {
+            "status": "EXTRAPOLATION_UNRESOLVED_NON_MONOTONIC_TIME",
+            "tail_bounded": False,
+            "reason": "Washout timestamps must be strictly increasing.",
+        }
+    obs_window = t_arr[-1] - t_arr[0]
+    end_remaining = s_arr[-1]
+    reasons: List[str] = []
+    if obs_window < min_observation_window_min:
+        reasons.append(f"observation_window_min={obs_window:.3f} < {min_observation_window_min:.1f}")
+    if end_remaining > required_tail_bound_fraction:
+        reasons.append(
+            f"remaining_fraction_at_end={end_remaining:.4f} > {required_tail_bound_fraction:.2f} (late tail unbounded)"
+        )
+    if mass_recovery_fraction is None or not math.isfinite(float(mass_recovery_fraction)) or not (0.80 <= float(mass_recovery_fraction) <= 1.20):
+        reasons.append(f"mass_recovery_fraction={mass_recovery_fraction!r} missing or outside [0.80, 1.20]")
+    if reasons:
+        return {
+            "status": "EXTRAPOLATION_UNRESOLVED_INSUFFICIENT_TAIL_WINDOW",
+            "tail_bounded": False,
+            "observation_window_min": round(obs_window, 6),
+            "remaining_fraction_at_end": round(end_remaining, 6),
+            "mass_recovery_fraction": mass_recovery_fraction,
+            "reasons": reasons,
+        }
+    return {
+        "status": "TAIL_WINDOW_BOUNDED_FOR_SHAPE_EVALUATION",
+        "tail_bounded": True,
+        "observation_window_min": round(obs_window, 6),
+        "remaining_fraction_at_end": round(end_remaining, 6),
+        "mass_recovery_fraction": float(mass_recovery_fraction),
+        "reasons": [],
+    }
+
+
+def evaluate_device_insulin_transit_shape_sensitivity_bpr15(
+    *,
+    t_pub_min: float = 5.17,
+    viable_endocrine_fraction: float = 0.60,
+    dt_max: float = 0.25,
+) -> Dict[str, Any]:
+    """
+    Evaluate identifiability of Layer-4 exercise glucose nadirs across unit-gain device
+    insulin transfer curves sharing the IDENTICAL step-down half-time t_50 = 4.338527 min
+    (BPR-15 / DEC-133).
+
+    Demonstrates:
+      - Published 2 equal serial stages (T=5.17 min, t90=10.055 min, S(15)=2.05%): clears 3.50 mM.
+      - 1 exponential passage (identical t50, t90=14.412 min, S(15)=9.10%): reverses verdict (< 3.50 mM).
+      - 2 parallel passages 80%/20% (identical t50, t90=19.173 min, S(15)=14.01%): reverses verdict (< 3.50 mM).
+      - Mean (5.17 min) + median (4.338527 min) + unit-gain matched positive controls clear >= 3.50 mM.
+    All half-time screens are explicitly labeled conditional on the assumed transfer curve shape.
+    """
+    tau_pub = 0.5 * t_pub_min
+
+    def _erlang_survival(t_val: float, k_stages: int, tau_stage: float) -> float:
+        x = t_val / tau_stage
+        acc = 0.0
+        term = 1.0
+        for j in range(k_stages):
+            if j > 0:
+                term *= x / j
+            acc += term
+        return acc * math.exp(-x)
+
+    def _mixture_survival(t_val: float, branches: List[Tuple[float, int, float]]) -> float:
+        return sum(w * _erlang_survival(t_val, k, tau) for w, k, tau in branches)
+
+    def _solve_quantile(branches: List[Tuple[float, int, float]], target_s: float) -> float:
+        lo, hi = 0.0, 1.0
+        while _mixture_survival(hi, branches) > target_s:
+            hi *= 2.0
+        for _ in range(90):
+            mid = 0.5 * (lo + hi)
+            if _mixture_survival(mid, branches) > target_s:
+                lo = mid
+            else:
+                hi = mid
+        return 0.5 * (lo + hi)
+
+    pub_branches = [(1.0, 2, tau_pub)]
+    t50_target = _solve_quantile(pub_branches, 0.5)
+
+    # Counterexample 1: single exponential matching exact t50
+    one_exp_branches = [(1.0, 1, t50_target / math.log(2.0))]
+
+    # Counterexample 2: two parallel exponentials (80% fast, 20% slow) matching exact t50
+    tau_slow_par = 5.0 * t50_target
+    tau_fast_par = -t50_target / math.log((0.5 - 0.2 * math.exp(-t50_target / tau_slow_par)) / 0.8)
+    two_par_branches = [(0.8, 1, tau_fast_par), (0.2, 1, tau_slow_par)]
+
+    # Mean + median + unit-gain matched positive controls: w*Erlang(k, tau_e) + (1-w)*Exp(tau_x)
+    def _solve_mean_median_control(w_e: float, k_e: int) -> List[Tuple[float, int, float]]:
+        def f_err(tau_e: float) -> float:
+            tau_x = (t_pub_min - w_e * k_e * tau_e) / (1.0 - w_e)
+            return _mixture_survival(t50_target, [(w_e, k_e, tau_e), (1.0 - w_e, 1, tau_x)]) - 0.5
+
+        max_tau_e = (t_pub_min / (w_e * k_e)) * 0.999
+        lo_t, hi_t = 0.2, max_tau_e
+        # Find sign change across grid
+        grid = [lo_t + (hi_t - lo_t) * idx / 200.0 for idx in range(201)]
+        vals = [f_err(g) for g in grid]
+        bracket = None
+        for idx in range(len(grid) - 1):
+            if vals[idx] == 0.0:
+                bracket = (grid[idx], grid[idx])
+                break
+            if vals[idx] * vals[idx + 1] < 0.0:
+                bracket = (grid[idx], grid[idx + 1])
+                break
+        if bracket is None:
+            raise RuntimeError(f"Failed to bracket mean+median control (w={w_e}, k={k_e})")
+        a_b, b_b = bracket
+        fa = f_err(a_b)
+        for _ in range(90):
+            mid = 0.5 * (a_b + b_b)
+            fm = f_err(mid)
+            if fa * fm <= 0.0:
+                b_b = mid
+            else:
+                a_b, fa = mid, fm
+        tau_e_star = 0.5 * (a_b + b_b)
+        tau_x_star = (t_pub_min - w_e * k_e * tau_e_star) / (1.0 - w_e)
+        return [(w_e, k_e, tau_e_star), (1.0 - w_e, 1, tau_x_star)]
+
+    ctrl_e4_exp = _solve_mean_median_control(0.50, 4)
+    ctrl_e3_exp = _solve_mean_median_control(0.85, 3)
+
+    # Shared low-glucose exercise ODE (identical to Layer 4 lead v=0.60, low_glucose_challenge_mode=True)
+    meals_sched = [(60.0, 60.0), (360.0, 60.0), (840.0, 80.0)]
+    ex_start_min, ex_end_min, ex_intensity = 448.0, 536.0, 1.51
+    k05, nh, g_thresh = 7.2, 4.2, 3.5
+    k_ip_clear = 0.14
+    k_x_decay = 0.035
+    v = float(viable_endocrine_fraction)
+    lpf = v
+    t_grid = np.linspace(0.0, 1440.0, 5761)
+    piecewise_events = (ex_start_min, ex_end_min)
+
+    def _meal_app(t_min: float) -> float:
+        r = 0.0
+        for t0, grams in meals_sched:
+            if t_min > t0:
+                dt_m = t_min - t0
+                r += ((grams * 0.095) / (34.0 * 34.0)) * dt_m * math.exp(-dt_m / 34.0)
+        return r
+
+    def _sec_ins(G_val: float, S_val: float, M_val: float) -> float:
+        G_pos = max(0.5, G_val)
+        S_pos = max(0.0, S_val)
+        g_s = (S_pos / (1e-4 + S_pos)) if S_pos > 0.0 else 0.0
+        base_rate = 6.8 - 0.8 * g_s
+        tail_clamp = (1.0 - g_s * (1.0 - ((G_pos / 4.20) ** 8))) if G_pos < 4.20 else 1.0
+        return v * (base_rate * tail_clamp + 88.0 * max(0.0, M_val) * tail_clamp)
+
+    def _run_branches(branches: List[Tuple[float, int, float]]) -> float:
+        n_tr = sum(k for _, k, _ in branches)
+        s0 = 0.12 * lpf
+        g0 = 5.1
+        m0 = 0.08 * lpf
+        s_ins0 = _sec_ins(g0, s0, m0)
+        y0 = np.array([g0, 48.0 * v, 0.03 * v, m0, s0, 60.0, m0] + [s_ins0] * n_tr, dtype=np.float64)
+
+        def rhs(t: float, y: np.ndarray) -> np.ndarray:
+            G, Ip, X, U, S, Gcg, M_sec = y[0], y[1], y[2], y[3], y[4], y[5], y[6]
+            G_pos = max(0.5, G)
+            S_pos = max(0.0, S)
+            g_s = (S_pos / (1e-4 + S_pos)) if S_pos > 0.0 else 0.0
+            g_eff = max(0.0, G_pos - g_thresh)
+            k_eff = max(1.0, k05 - g_thresh)
+            hill = (g_eff ** nh) / ((k_eff ** nh) + (g_eff ** nh))
+            m_target = hill / (1.0 + 1.50 * S_pos * g_s)
+            if m_target < M_sec:
+                tau_sst = 1.85 / (1.0 + 0.8 * S_pos)
+                if G_pos < 4.20:
+                    tau_sst = tau_sst * ((G_pos / 4.20) ** 4)
+                tau_m = 6.80 * (1.0 - g_s) + tau_sst * g_s
+            else:
+                tau_m = 2.00
+            dM_dt = (m_target - M_sec) / tau_m
+            sec_ins = _sec_ins(G_pos, S_pos, M_sec)
+
+            d_tr = np.zeros(n_tr, dtype=np.float64)
+            flux_out = 0.0
+            pos = 0
+            for w_b, k_b, tau_b in branches:
+                prev_in = sec_ins
+                for j in range(k_b):
+                    cur = y[7 + pos + j]
+                    d_tr[pos + j] = (prev_in - cur) / tau_b
+                    prev_in = cur
+                flux_out += w_b * y[7 + pos + k_b - 1]
+                pos += k_b
+            dIp_dt = flux_out - k_ip_clear * Ip
+            dX_dt = k_x_decay * (max(0.0, Ip - 45.0) / 100.0 - X)
+            dU_dt = (1.2 * lpf * M_sec - U) / 2.5
+            sst_drive = lpf * (0.65 * U + 0.45 * ((G_pos ** 4) / (5.8 ** 4 + G_pos ** 4)))
+            dS_dt = (sst_drive - S) / 1.5
+            low_g = 1.0 / (1.0 + ((G_pos / 4.45) ** 6))
+            ins_eff = Ip * (1.0 - g_s * (1.0 - ((G_pos / 4.20) ** 8))) if G_pos < 4.20 else Ip
+            gcg_sec = 11.4 + (56.0 * v) * low_g / (1.0 + 0.018 * max(0.0, ins_eff - 52.0) + 0.35 * S_pos)
+            dGcg_dt = gcg_sec - 0.20 * Gcg
+            ex = ex_intensity if ex_start_min <= t <= ex_end_min else 0.0
+            basal_tone = min(1.0, (max(0.0, Ip) / 25.0) ** 2)
+            egp = max(0.010, 0.056 * (1.0 + 0.018 * (Gcg - 58.0)) / (1.0 + 0.26 * max(0.0, X)) + 0.068 * (1.0 - basal_tone))
+            uptake_ind = 0.032 * (G_pos / (1.2 + G_pos)) * (1.0 + 0.48 * ex)
+            uptake_ins = (0.0052 * basal_tone + 0.0135 * max(0.0, X)) * G_pos * (1.0 + 1.55 * ex)
+            renal = 0.0065 * max(0.0, G_pos - 10.0)
+            dG_dt = egp + _meal_app(t) - uptake_ind - uptake_ins - renal
+            return np.concatenate(([dG_dt, dIp_dt, dX_dt, dU_dt, dS_dt, dGcg_dt, dM_dt], d_tr))
+
+        rhs.integration_breakpoints = piecewise_events  # type: ignore[attr-defined]
+        sol = rk4_integrate(rhs, (0.0, 1440.0), y0, t_grid, dt_max=dt_max)
+        return float(np.min(sol[0, :]))
+
+    specs = [
+        ("published_two_equal_serial_stages", "baseline_control", pub_branches),
+        ("one_exponential_passage_same_t50", "half_time_counterexample", one_exp_branches),
+        ("two_parallel_80pct_fast_20pct_slow_same_t50", "half_time_counterexample", two_par_branches),
+        ("mean_and_median_matched_50pct_erlang4_50pct_exp", "mean_median_positive_control", ctrl_e4_exp),
+        ("mean_and_median_matched_85pct_erlang3_15pct_exp", "mean_median_positive_control", ctrl_e3_exp),
+    ]
+    rows: List[Dict[str, Any]] = []
+    for name, role, branches in specs:
+        mean_t = sum(w * k * tau for w, k, tau in branches)
+        t50_chk = _solve_quantile(branches, 0.5)
+        t90_chk = _solve_quantile(branches, 0.1)
+        s15_pct = 100.0 * _mixture_survival(15.0, branches)
+        nadir = _run_branches(branches)
+        rows.append({
+            "curve_id": name,
+            "role": role,
+            "mean_transit_min": round(mean_t, 6),
+            "step_down_t50_min": round(t50_chk, 6),
+            "step_down_t90_min": round(t90_chk, 6),
+            "fraction_remaining_at_15min_pct": round(s15_pct, 4),
+            "simulated_exercise_glucose_nadir_mM": round(nadir, 6),
+            "passes_3p50_mM_screen": bool(nadir >= 3.50),
+        })
+
+    return {
+        "finding_id": "BPR-15",
+        "decision_id": "DEC-133",
+        "conditional_scope": "HALF_TIME_SCREEN_CONDITIONAL_ON_ASSUMED_TWO_SERIAL_STAGE_TRANSFER_CURVE",
+        "reference_t_pub_min": t_pub_min,
+        "shared_step_down_t50_min": round(t50_target, 6),
+        "viable_endocrine_fraction": v,
+        "rk4_dt_max_min": dt_max,
+        "curves": rows,
+        "owner_boundary_note": (
+            "Measured whole-device raw washout traces (with mass recovery, late tail fraction, and observation window) "
+            "must be evaluated directly through the glucose challenge; traces ending before bounding the late tail leave "
+            "extrapolation unresolved. Acceptable washout tail and clinical safety limits belong to device and clinical leads."
+        ),
+    }
+
+
 def _validate_pde_coupling_regimes(regimes: List[Dict[str, Any]] | None) -> None:
     """Fail before metabolic execution when imported PDE states have invalid units/domains.
 
@@ -4974,9 +5294,17 @@ def solve_24h_paracrine_and_whole_body_metabolic_ode(
             "max_postprandial_glucose_mg_dL": round(max_g_mM * 18.0182, 1),
             "time_in_tight_range_3p9_to_10p0_mM_pct": round(tir_3p9_to_10_pct, 2),
             "time_below_range_lt_3p9_mM_70_mg_dL_pct": round(time_below_3p9_mM_pct, 2),
+            "time_level2_biochemical_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": round(time_below_3p0_mM_pct, 2),
             "time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": round(time_below_3p0_mM_pct, 2),
             "hypoglycemic_auc_below_3p9_mM_min": round(auc_hypo_lt_3p9, 2),
+            "level2_biochemical_hypoglycemia_auc_below_3p0_mM_min": round(auc_severe_hypo_lt_3p0, 2),
             "severe_hypoglycemic_auc_below_3p0_mM_min": round(auc_severe_hypo_lt_3p0, 2),
+            "level3_severe_hypoglycemia_events_clinician_adjudicated": None,
+            "level2_vs_level3_hypoglycemia_label_note_bpr11": (
+                "Legacy keys time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct / severe_hypoglycemic_auc_below_3p0_mM_min "
+                "are retained for backwards schema compatibility only and measure Level-2 biochemical hypoglycemia (<3.0 mmol/L / 54 mg/dL). "
+                "Level-3 severe hypoglycemia is defined clinically by requiring assistance and requires clinician adjudication."
+            ),
             "kovatchev_low_bg_risk_index_lbgi": round(lbgi, 3),
             "kovatchev_high_bg_risk_index_hbgi": round(hbgi, 3),
             "kovatchev_total_bg_risk_index_bgri": round(bgri, 3),
@@ -5874,6 +6202,7 @@ def solve_24h_paracrine_and_whole_body_metabolic_ode(
         "matched_pde_ode_qualification_scenarios": coupled_pde_ode_table,
         "graft_architectures_compared": simulations,
         "paracrine_submechanism_oat_ablation_table_sol_v80_r2_11": oat_ablations,
+        "device_insulin_transit_shape_sensitivity_bpr15": evaluate_device_insulin_transit_shape_sensitivity_bpr15(dt_max=0.25),
         "t1d_null_graft_and_viable_dose_response_controls_v80_008": viable_dose_response_controls,
         "low_glucose_challenge_below_4p2mM_oat1_verification_ultracode_v80_15": {
             "protocol": (

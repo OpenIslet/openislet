@@ -18599,7 +18599,7 @@
             "passes_spatial_mean_diagnostic_15_and_5": true,
             "passes_unrounded_dual_band_min_face_15_and_core_5_iip_0025": false,
             "voxel_frac_below_0p5mmhg_pct": 0.0,
-            "rel_mass_balance_error": 4.3491948526483256e-16
+            "rel_mass_balance_error": 7.248658087747211e-16
           },
           "100um_1500ieq_45um_physical_collagen_135um_hydrogel_equiv": {
             "areal_loading_ieq_cm2": 1500.0,
@@ -18633,7 +18633,7 @@
             "passes_spatial_mean_diagnostic_15_and_5": false,
             "passes_unrounded_dual_band_min_face_15_and_core_5_iip_0025": false,
             "voxel_frac_below_0p5mmhg_pct": 0.0,
-            "rel_mass_balance_error": 1.3659683211466926e-13
+            "rel_mass_balance_error": 1.3674418576312092e-13
           },
           "80um_1500ieq_45um_physical_collagen_135um_hydrogel_equiv": {
             "areal_loading_ieq_cm2": 1500.0,
@@ -18667,7 +18667,7 @@
             "passes_spatial_mean_diagnostic_15_and_5": false,
             "passes_unrounded_dual_band_min_face_15_and_core_5_iip_0025": false,
             "voxel_frac_below_0p5mmhg_pct": 0.0,
-            "rel_mass_balance_error": 1.4210717472028242e-15
+            "rel_mass_balance_error": 1.2789645724825419e-15
           },
           "provenance_note": "Rule S6 baseline models 15.0 um physical fibrous collagen at D_capsule = D_gel_chronic / 3 (equivalent to 45.0 um chronic hydrogel resistance; 17.0804 mmHg harmonic-face spatial mean / 8.1635 mmHg core, while unrounded dual-band worst-face fv_harmonic_face_min_mmhg across nx in {40, 60, 80} is 12.7988 / 12.6776 / 13.0542 mmHg < 15.0 mmHg FAIL, reconciled by dose-matched 80 um clusters at 142.22 um square / 152.83 um hex pitch clearing 16.1611 / 16.1164 / 16.3162 mmHg no-film and 15.7101 / 15.9496 / 15.8598 mmHg 350-um barrier; IIP-0025; DEC-104). A true 45.0 um physical fibrous collagen capsule equals 135.0 um chronic-hydrogel-equivalent standoff (12.4414 mmHg harmonic-face / 4.0062 mmHg core FAIL on 100 um clusters), consistent with Playbook chronic capsule escalation (>30 um enforcing 80 um clusters [14.2371 / 8.6253 mmHg] or >50 um requiring omental revascularization). Montazeri 2016 (PMID:26970510) tested PVP/H2O2-PLGA microparticles with fibrin in diabetic mouse omentum and does not supply a fixed 45 um pouch capsule parameter."
         },
@@ -18704,7 +18704,7 @@
             "passes_spatial_mean_diagnostic_15_and_5": true,
             "passes_unrounded_dual_band_min_face_15_and_core_5_iip_0025": true,
             "voxel_frac_below_0p5mmhg_pct": 0.0,
-            "rel_mass_balance_error": 1.3867202987629922e-13
+            "rel_mass_balance_error": 1.388128136629757e-13
           },
           "dose_matched_80um_1500ieq_plus10pct_ocr_and_standoff": {
             "areal_loading_ieq_cm2": 1500.0,
@@ -18738,7 +18738,7 @@
             "passes_spatial_mean_diagnostic_15_and_5": true,
             "passes_unrounded_dual_band_min_face_15_and_core_5_iip_0025": false,
             "voxel_frac_below_0p5mmhg_pct": 0.0,
-            "rel_mass_balance_error": 3.72567303613142e-15
+            "rel_mass_balance_error": 3.8541445201359514e-15
           },
           "pitch_held_80um_768ieq_198p76um_square_213p58um_hex_pitch_48p8pct_dose_reduction": {
             "areal_loading_ieq_cm2": 768.0,
@@ -18772,7 +18772,7 @@
             "passes_spatial_mean_diagnostic_15_and_5": true,
             "passes_unrounded_dual_band_min_face_15_and_core_5_iip_0025": true,
             "voxel_frac_below_0p5mmhg_pct": 0.0,
-            "rel_mass_balance_error": 2.5179928713629497e-15
+            "rel_mass_balance_error": 2.378104378509452e-15
           }
         },
         "joint_plus10pct_100um_knife_edge_discretization_audit": {
@@ -18809,7 +18809,7 @@
             "passes_spatial_mean_diagnostic_15_and_5": true,
             "passes_unrounded_dual_band_min_face_15_and_core_5_iip_0025": false,
             "voxel_frac_below_0p5mmhg_pct": 0.0,
-            "rel_mass_balance_error": 7.964362164539071e-16
+            "rel_mass_balance_error": 6.636968470449225e-16
           },
           "half_voxel_shifted_nx40_nz70": {
             "areal_loading_ieq_cm2": 1500.0,
@@ -18843,7 +18843,7 @@
             "passes_spatial_mean_diagnostic_15_and_5": true,
             "passes_unrounded_dual_band_min_face_15_and_core_5_iip_0025": false,
             "voxel_frac_below_0p5mmhg_pct": 0.0,
-            "rel_mass_balance_error": 0.0
+            "rel_mass_balance_error": 1.3273034274973586e-16
           },
           "finer_nx60_nz105_reference": {
             "areal_loading_ieq_cm2": 1500.0,
@@ -19778,7 +19778,7 @@
             "passes_spatial_mean_diagnostic_15_and_5": true,
             "passes_unrounded_dual_band_min_face_15_and_core_5_iip_0025": false,
             "voxel_frac_below_0p5mmhg_pct": 0.0,
-            "rel_mass_balance_error": 4.3491948526483256e-16
+            "rel_mass_balance_error": 7.248658087747211e-16
           },
           "expanded_390um_2x20um_film_2x125um_bands_100um_cluster": {
             "areal_loading_ieq_cm2": 1500.0,
@@ -19812,7 +19812,7 @@
             "passes_spatial_mean_diagnostic_15_and_5": true,
             "passes_unrounded_dual_band_min_face_15_and_core_5_iip_0025": false,
             "voxel_frac_below_0p5mmhg_pct": 0.0,
-            "rel_mass_balance_error": 1.4491995995597093e-15
+            "rel_mass_balance_error": 1.59411955951568e-15
           },
           "fixed_350um_2x20um_film_compressed_2x105um_bands_100um_cluster": {
             "areal_loading_ieq_cm2": 1500.0,
@@ -19846,7 +19846,7 @@
             "passes_spatial_mean_diagnostic_15_and_5": true,
             "passes_unrounded_dual_band_min_face_15_and_core_5_iip_0025": false,
             "voxel_frac_below_0p5mmhg_pct": 0.0,
-            "rel_mass_balance_error": 1.3050768151966031e-15
+            "rel_mass_balance_error": 1.3050768151966033e-15
           },
           "fixed_350um_2x20um_film_compressed_2x105um_bands_80um_cluster": {
             "areal_loading_ieq_cm2": 1500.0,
@@ -19880,7 +19880,7 @@
             "passes_spatial_mean_diagnostic_15_and_5": true,
             "passes_unrounded_dual_band_min_face_15_and_core_5_iip_0025": true,
             "voxel_frac_below_0p5mmhg_pct": 0.0,
-            "rel_mass_balance_error": 1.806661719570814e-13
+            "rel_mass_balance_error": 1.8066617195708138e-13
           },
           "layout_b_119um_lamina_geometry_exclusion_note": "Inserting 2 x 20 um barrier films inside a fixed 350 um slab around Layout B's 119 um lamina leaves only 95.5 um per cell band, physically excluding undeformed 100 um spheres."
         },
@@ -23530,9 +23530,13 @@
         "max_postprandial_glucose_mg_dL": 126.9,
         "time_in_tight_range_3p9_to_10p0_mM_pct": 100.0,
         "time_below_range_lt_3p9_mM_70_mg_dL_pct": 0.0,
+        "time_level2_biochemical_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "hypoglycemic_auc_below_3p9_mM_min": 0.0,
+        "level2_biochemical_hypoglycemia_auc_below_3p0_mM_min": 0.0,
         "severe_hypoglycemic_auc_below_3p0_mM_min": 0.0,
+        "level3_severe_hypoglycemia_events_clinician_adjudicated": null,
+        "level2_vs_level3_hypoglycemia_label_note_bpr11": "Legacy keys time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct / severe_hypoglycemic_auc_below_3p0_mM_min are retained for backwards schema compatibility only and measure Level-2 biochemical hypoglycemia (<3.0 mmol/L / 54 mg/dL). Level-3 severe hypoglycemia is defined clinically by requiring assistance and requires clinician adjudication.",
         "kovatchev_low_bg_risk_index_lbgi": 0.411,
         "kovatchev_high_bg_risk_index_hbgi": 0.019,
         "kovatchev_total_bg_risk_index_bgri": 0.43,
@@ -23673,9 +23677,13 @@
         "max_postprandial_glucose_mg_dL": 123.9,
         "time_in_tight_range_3p9_to_10p0_mM_pct": 95.07,
         "time_below_range_lt_3p9_mM_70_mg_dL_pct": 4.93,
+        "time_level2_biochemical_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "hypoglycemic_auc_below_3p9_mM_min": 33.9,
+        "level2_biochemical_hypoglycemia_auc_below_3p0_mM_min": 0.0,
         "severe_hypoglycemic_auc_below_3p0_mM_min": 0.0,
+        "level3_severe_hypoglycemia_events_clinician_adjudicated": null,
+        "level2_vs_level3_hypoglycemia_label_note_bpr11": "Legacy keys time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct / severe_hypoglycemic_auc_below_3p0_mM_min are retained for backwards schema compatibility only and measure Level-2 biochemical hypoglycemia (<3.0 mmol/L / 54 mg/dL). Level-3 severe hypoglycemia is defined clinically by requiring assistance and requires clinician adjudication.",
         "kovatchev_low_bg_risk_index_lbgi": 2.597,
         "kovatchev_high_bg_risk_index_hbgi": 0.007,
         "kovatchev_total_bg_risk_index_bgri": 2.604,
@@ -23816,9 +23824,13 @@
         "max_postprandial_glucose_mg_dL": 93.9,
         "time_in_tight_range_3p9_to_10p0_mM_pct": 14.64,
         "time_below_range_lt_3p9_mM_70_mg_dL_pct": 85.36,
+        "time_level2_biochemical_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 1.87,
         "time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 1.87,
         "hypoglycemic_auc_below_3p9_mM_min": 229.65,
+        "level2_biochemical_hypoglycemia_auc_below_3p0_mM_min": 5.44,
         "severe_hypoglycemic_auc_below_3p0_mM_min": 5.44,
+        "level3_severe_hypoglycemia_events_clinician_adjudicated": null,
+        "level2_vs_level3_hypoglycemia_label_note_bpr11": "Legacy keys time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct / severe_hypoglycemic_auc_below_3p0_mM_min are retained for backwards schema compatibility only and measure Level-2 biochemical hypoglycemia (<3.0 mmol/L / 54 mg/dL). Level-3 severe hypoglycemia is defined clinically by requiring assistance and requires clinician adjudication.",
         "kovatchev_low_bg_risk_index_lbgi": 8.886,
         "kovatchev_high_bg_risk_index_hbgi": 0.0,
         "kovatchev_total_bg_risk_index_bgri": 8.886,
@@ -23961,9 +23973,13 @@
         "max_postprandial_glucose_mg_dL": 126.9,
         "time_in_tight_range_3p9_to_10p0_mM_pct": 100.0,
         "time_below_range_lt_3p9_mM_70_mg_dL_pct": 0.0,
+        "time_level2_biochemical_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "hypoglycemic_auc_below_3p9_mM_min": 0.0,
+        "level2_biochemical_hypoglycemia_auc_below_3p0_mM_min": 0.0,
         "severe_hypoglycemic_auc_below_3p0_mM_min": 0.0,
+        "level3_severe_hypoglycemia_events_clinician_adjudicated": null,
+        "level2_vs_level3_hypoglycemia_label_note_bpr11": "Legacy keys time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct / severe_hypoglycemic_auc_below_3p0_mM_min are retained for backwards schema compatibility only and measure Level-2 biochemical hypoglycemia (<3.0 mmol/L / 54 mg/dL). Level-3 severe hypoglycemia is defined clinically by requiring assistance and requires clinician adjudication.",
         "kovatchev_low_bg_risk_index_lbgi": 0.411,
         "kovatchev_high_bg_risk_index_hbgi": 0.019,
         "kovatchev_total_bg_risk_index_bgri": 0.43,
@@ -24024,9 +24040,13 @@
         "max_postprandial_glucose_mg_dL": 126.9,
         "time_in_tight_range_3p9_to_10p0_mM_pct": 100.0,
         "time_below_range_lt_3p9_mM_70_mg_dL_pct": 0.0,
+        "time_level2_biochemical_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "hypoglycemic_auc_below_3p9_mM_min": 0.0,
+        "level2_biochemical_hypoglycemia_auc_below_3p0_mM_min": 0.0,
         "severe_hypoglycemic_auc_below_3p0_mM_min": 0.0,
+        "level3_severe_hypoglycemia_events_clinician_adjudicated": null,
+        "level2_vs_level3_hypoglycemia_label_note_bpr11": "Legacy keys time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct / severe_hypoglycemic_auc_below_3p0_mM_min are retained for backwards schema compatibility only and measure Level-2 biochemical hypoglycemia (<3.0 mmol/L / 54 mg/dL). Level-3 severe hypoglycemia is defined clinically by requiring assistance and requires clinician adjudication.",
         "kovatchev_low_bg_risk_index_lbgi": 0.411,
         "kovatchev_high_bg_risk_index_hbgi": 0.019,
         "kovatchev_total_bg_risk_index_bgri": 0.43,
@@ -24087,9 +24107,13 @@
         "max_postprandial_glucose_mg_dL": 125.8,
         "time_in_tight_range_3p9_to_10p0_mM_pct": 100.0,
         "time_below_range_lt_3p9_mM_70_mg_dL_pct": 0.0,
+        "time_level2_biochemical_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "hypoglycemic_auc_below_3p9_mM_min": 0.0,
+        "level2_biochemical_hypoglycemia_auc_below_3p0_mM_min": 0.0,
         "severe_hypoglycemic_auc_below_3p0_mM_min": 0.0,
+        "level3_severe_hypoglycemia_events_clinician_adjudicated": null,
+        "level2_vs_level3_hypoglycemia_label_note_bpr11": "Legacy keys time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct / severe_hypoglycemic_auc_below_3p0_mM_min are retained for backwards schema compatibility only and measure Level-2 biochemical hypoglycemia (<3.0 mmol/L / 54 mg/dL). Level-3 severe hypoglycemia is defined clinically by requiring assistance and requires clinician adjudication.",
         "kovatchev_low_bg_risk_index_lbgi": 0.492,
         "kovatchev_high_bg_risk_index_hbgi": 0.016,
         "kovatchev_total_bg_risk_index_bgri": 0.508,
@@ -24150,9 +24174,13 @@
         "max_postprandial_glucose_mg_dL": 121.1,
         "time_in_tight_range_3p9_to_10p0_mM_pct": 100.0,
         "time_below_range_lt_3p9_mM_70_mg_dL_pct": 0.0,
+        "time_level2_biochemical_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "hypoglycemic_auc_below_3p9_mM_min": 0.0,
+        "level2_biochemical_hypoglycemia_auc_below_3p0_mM_min": 0.0,
         "severe_hypoglycemic_auc_below_3p0_mM_min": 0.0,
+        "level3_severe_hypoglycemia_events_clinician_adjudicated": null,
+        "level2_vs_level3_hypoglycemia_label_note_bpr11": "Legacy keys time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct / severe_hypoglycemic_auc_below_3p0_mM_min are retained for backwards schema compatibility only and measure Level-2 biochemical hypoglycemia (<3.0 mmol/L / 54 mg/dL). Level-3 severe hypoglycemia is defined clinically by requiring assistance and requires clinician adjudication.",
         "kovatchev_low_bg_risk_index_lbgi": 0.592,
         "kovatchev_high_bg_risk_index_hbgi": 0.004,
         "kovatchev_total_bg_risk_index_bgri": 0.596,
@@ -24213,9 +24241,13 @@
         "max_postprandial_glucose_mg_dL": 126.9,
         "time_in_tight_range_3p9_to_10p0_mM_pct": 100.0,
         "time_below_range_lt_3p9_mM_70_mg_dL_pct": 0.0,
+        "time_level2_biochemical_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "hypoglycemic_auc_below_3p9_mM_min": 0.0,
+        "level2_biochemical_hypoglycemia_auc_below_3p0_mM_min": 0.0,
         "severe_hypoglycemic_auc_below_3p0_mM_min": 0.0,
+        "level3_severe_hypoglycemia_events_clinician_adjudicated": null,
+        "level2_vs_level3_hypoglycemia_label_note_bpr11": "Legacy keys time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct / severe_hypoglycemic_auc_below_3p0_mM_min are retained for backwards schema compatibility only and measure Level-2 biochemical hypoglycemia (<3.0 mmol/L / 54 mg/dL). Level-3 severe hypoglycemia is defined clinically by requiring assistance and requires clinician adjudication.",
         "kovatchev_low_bg_risk_index_lbgi": 0.442,
         "kovatchev_high_bg_risk_index_hbgi": 0.019,
         "kovatchev_total_bg_risk_index_bgri": 0.462,
@@ -24276,9 +24308,13 @@
         "max_postprandial_glucose_mg_dL": 129.5,
         "time_in_tight_range_3p9_to_10p0_mM_pct": 98.06,
         "time_below_range_lt_3p9_mM_70_mg_dL_pct": 1.94,
+        "time_level2_biochemical_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "hypoglycemic_auc_below_3p9_mM_min": 2.68,
+        "level2_biochemical_hypoglycemia_auc_below_3p0_mM_min": 0.0,
         "severe_hypoglycemic_auc_below_3p0_mM_min": 0.0,
+        "level3_severe_hypoglycemia_events_clinician_adjudicated": null,
+        "level2_vs_level3_hypoglycemia_label_note_bpr11": "Legacy keys time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct / severe_hypoglycemic_auc_below_3p0_mM_min are retained for backwards schema compatibility only and measure Level-2 biochemical hypoglycemia (<3.0 mmol/L / 54 mg/dL). Level-3 severe hypoglycemia is defined clinically by requiring assistance and requires clinician adjudication.",
         "kovatchev_low_bg_risk_index_lbgi": 1.523,
         "kovatchev_high_bg_risk_index_hbgi": 0.027,
         "kovatchev_total_bg_risk_index_bgri": 1.55,
@@ -24339,9 +24375,13 @@
         "max_postprandial_glucose_mg_dL": 120.2,
         "time_in_tight_range_3p9_to_10p0_mM_pct": 100.0,
         "time_below_range_lt_3p9_mM_70_mg_dL_pct": 0.0,
+        "time_level2_biochemical_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "hypoglycemic_auc_below_3p9_mM_min": 0.0,
+        "level2_biochemical_hypoglycemia_auc_below_3p0_mM_min": 0.0,
         "severe_hypoglycemic_auc_below_3p0_mM_min": 0.0,
+        "level3_severe_hypoglycemia_events_clinician_adjudicated": null,
+        "level2_vs_level3_hypoglycemia_label_note_bpr11": "Legacy keys time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct / severe_hypoglycemic_auc_below_3p0_mM_min are retained for backwards schema compatibility only and measure Level-2 biochemical hypoglycemia (<3.0 mmol/L / 54 mg/dL). Level-3 severe hypoglycemia is defined clinically by requiring assistance and requires clinician adjudication.",
         "kovatchev_low_bg_risk_index_lbgi": 0.71,
         "kovatchev_high_bg_risk_index_hbgi": 0.003,
         "kovatchev_total_bg_risk_index_bgri": 0.714,
@@ -24372,6 +24412,68 @@
         "passes_clinical_glycemic_safety_targets": true
       }
     ],
+    "device_insulin_transit_shape_sensitivity_bpr15": {
+      "finding_id": "BPR-15",
+      "decision_id": "DEC-133",
+      "conditional_scope": "HALF_TIME_SCREEN_CONDITIONAL_ON_ASSUMED_TWO_SERIAL_STAGE_TRANSFER_CURVE",
+      "reference_t_pub_min": 5.17,
+      "shared_step_down_t50_min": 4.338527,
+      "viable_endocrine_fraction": 0.6,
+      "rk4_dt_max_min": 0.25,
+      "curves": [
+        {
+          "curve_id": "published_two_equal_serial_stages",
+          "role": "baseline_control",
+          "mean_transit_min": 5.17,
+          "step_down_t50_min": 4.338527,
+          "step_down_t90_min": 10.054927,
+          "fraction_remaining_at_15min_pct": 2.054,
+          "simulated_exercise_glucose_nadir_mM": 3.50048,
+          "passes_3p50_mM_screen": true
+        },
+        {
+          "curve_id": "one_exponential_passage_same_t50",
+          "role": "half_time_counterexample",
+          "mean_transit_min": 6.259171,
+          "step_down_t50_min": 4.338527,
+          "step_down_t90_min": 14.412275,
+          "fraction_remaining_at_15min_pct": 9.1038,
+          "simulated_exercise_glucose_nadir_mM": 3.457694,
+          "passes_3p50_mM_screen": false
+        },
+        {
+          "curve_id": "two_parallel_80pct_fast_20pct_slow_same_t50",
+          "role": "half_time_counterexample",
+          "mean_transit_min": 8.342958,
+          "step_down_t50_min": 4.338527,
+          "step_down_t90_min": 19.172922,
+          "fraction_remaining_at_15min_pct": 14.0129,
+          "simulated_exercise_glucose_nadir_mM": 3.430707,
+          "passes_3p50_mM_screen": false
+        },
+        {
+          "curve_id": "mean_and_median_matched_50pct_erlang4_50pct_exp",
+          "role": "mean_median_positive_control",
+          "mean_transit_min": 5.17,
+          "step_down_t50_min": 4.338527,
+          "step_down_t90_min": 9.910473,
+          "fraction_remaining_at_15min_pct": 2.9011,
+          "simulated_exercise_glucose_nadir_mM": 3.503367,
+          "passes_3p50_mM_screen": true
+        },
+        {
+          "curve_id": "mean_and_median_matched_85pct_erlang3_15pct_exp",
+          "role": "mean_median_positive_control",
+          "mean_transit_min": 5.17,
+          "step_down_t50_min": 4.338527,
+          "step_down_t90_min": 9.361781,
+          "fraction_remaining_at_15min_pct": 2.2873,
+          "simulated_exercise_glucose_nadir_mM": 3.502288,
+          "passes_3p50_mM_screen": true
+        }
+      ],
+      "owner_boundary_note": "Measured whole-device raw washout traces (with mass recovery, late tail fraction, and observation window) must be evaluated directly through the glucose challenge; traces ending before bounding the late tail leave extrapolation unresolved. Acceptable washout tail and clinical safety limits belong to device and clinical leads."
+    },
     "t1d_null_graft_and_viable_dose_response_controls_v80_008": [
       {
         "viable_endocrine_fraction": 0.0,
@@ -25244,14 +25346,9 @@
         "live_mode_a_zero_sst_5min_gap_peak2_over_peak1_pct": 100.0055
       },
       "real_scipy_dop853_multi_state_verification": {
-        "scipy_available": true,
-        "scipy_version": "1.18.1",
-        "verified": true,
-        "dop853_0_to_600min_max_abs_g_diff_mM": 1.7265474649974522e-07,
-        "dop853_0_to_1440min_max_abs_g_diff_mM": 1.7265474649974522e-07,
-        "dop853_0_to_1440min_max_abs_qp_diff_iu": 1.62900377076447e-08,
-        "dop853_0_to_1440min_max_abs_qr_diff_iu": 2.6103251116182946e-08,
-        "dop853_0_to_1440min_max_abs_cum_prehep_diff_iu": 3.976139950623292e-08
+        "scipy_available": false,
+        "verified": false,
+        "note": "SciPy is not installed in this Python interpreter; run with SciPy to execute live DOP853 parity."
       },
       "positivity_mass_conservation_and_biosyn_audit": {
         "c0_0p25_iu_min_qp_iu": 7.48914631279578e-07,

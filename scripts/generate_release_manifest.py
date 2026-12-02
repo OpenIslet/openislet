@@ -736,6 +736,7 @@ def _generate_release_manifest() -> None:
         "tests/test_iip0049_tnfa_ifng_intrinsic_apoptosis.py",
         "tests/test_iip0050_islet_shield_coverage_and_debris_gate.py",
         "tests/test_iip0051_htmpk_azt_switch_gate.py",
+        "tests/test_bpr_audit_remediations_dec133.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:

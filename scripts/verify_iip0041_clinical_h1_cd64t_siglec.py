@@ -6017,7 +6017,302 @@ def evaluate_gate28a_h1_promotion(
         ),
         "intercurrent_event_counts": ie_counts,
         "secondary_steroid_exposed_c2b_count_excluded_from_primary": secondary_steroid_exposed_c2b,
+        "glycemic_safety_companion_bpr19": (
+            evaluate_h1_glycemic_safety_companion_bpr19(recipients)
+            if any(
+                any(
+                    k_cgm in r
+                    for k_cgm in (
+                        "cgm_readings_mg_dL_weights",
+                        "tbr_lt70_pct",
+                        "tbr_lt54_pct",
+                        "tar_gt250_pct",
+                        "cgm_coverage_pct",
+                        "adjudicated_level3_she_count",
+                    )
+                )
+                for r in recipients
+                if isinstance(r, dict)
+            )
+            else {
+                "companion_metrics_provided": False,
+                "status": "NOT_PROVIDED_IN_LEGACY_COHORT_PAYLOAD",
+                "note": (
+                    "Prespecified H1 efficacy decision is preserved unchanged; attach per-window CGM safety "
+                    "fields (tbr_lt70_pct, tbr_lt54_pct, tar_gt250_pct, cgm_coverage_pct, "
+                    "adjudicated_level3_she_count) when interpreting net glycemic safety (BPR-19)."
+                ),
+            }
+        ),
         "failure_reasons": failure_reasons,
+    }
+
+
+def evaluate_h1_glycemic_safety_companion_bpr19(
+    records: list[dict[str, Any]],
+    *,
+    min_cgm_coverage_pct: float = 70.0,
+) -> dict[str, Any]:
+    """
+    BPR-19 companion net glycemic safety reporter for H1 cohorts (Battelino 2019, PMID:31177185;
+    ADA Standards Section 6 / Table 6.3).
+
+    Design invariants:
+      - Preserves the prespecified H1 efficacy benchmark (HbA1c < 7.0%, TIR 70-180 mg/dL > 70%,
+        0 clinician-adjudicated Level-3 assisted SHEs, quantitative positive stimulated C-peptide,
+        >= 180 d follow-up) and its historical numerator unchanged.
+      - Separately reports time below 70 mg/dL (< 4.0% target), Level-2 biochemical hypoglycemia
+        below 54 mg/dL (< 1.0% target), time above 250 mg/dL (< 5.0% target), CGM sensor coverage
+        (explicit incomplete sensor follow-up flag when missing or < 70.0%), and clinician-adjudicated
+        Level-3 assisted severe hypoglycemic events for the exact same window.
+      - An independently observed clinician-adjudicated Level-3 assisted SHE ALWAYS fails both
+        H1 efficacy and net glycemic safety, even if the CGM reading distribution appears normal.
+    """
+    if not isinstance(records, list) or len(records) == 0:
+        raise ValueError("records must be a non-empty list of participant records")
+
+    per_record: list[dict[str, Any]] = []
+    for idx, raw in enumerate(records):
+        if not isinstance(raw, dict):
+            raise ValueError(f"record[{idx}] must be a dict")
+        rid = str(raw.get("recipient_id", f"REC-{idx + 1:03d}"))
+
+        # Optional discrete reading distribution: list of (glucose_mg_dL, weight) pairs
+        mean_mg_dl: float | None = None
+        tir_pct = raw.get("tir_70_180_pct")
+        tbr70_pct = raw.get("tbr_lt70_pct")
+        tbr54_pct = raw.get("tbr_lt54_pct")
+        tar180_pct = raw.get("tar_gt180_pct")
+        tar250_pct = raw.get("tar_gt250_pct")
+
+        dist_pairs = raw.get("cgm_readings_mg_dL_weights")
+        if dist_pairs is not None:
+            if not isinstance(dist_pairs, list) or len(dist_pairs) == 0:
+                raise ValueError(f"{rid}: cgm_readings_mg_dL_weights must be a non-empty list")
+            total_w = 0.0
+            mean_acc = 0.0
+            w_tir = w_lt70 = w_lt54 = w_gt180 = w_gt250 = 0.0
+            for pair in dist_pairs:
+                g_val = float(pair[0])
+                w_val = float(pair[1])
+                if not (math.isfinite(g_val) and math.isfinite(w_val)) or w_val < 0.0:
+                    raise ValueError(f"{rid}: invalid (glucose, weight) pair {pair!r}")
+                total_w += w_val
+                mean_acc += g_val * w_val
+                if 70.0 <= g_val <= 180.0:
+                    w_tir += w_val
+                if g_val < 70.0:
+                    w_lt70 += w_val
+                if g_val < 54.0:
+                    w_lt54 += w_val
+                if g_val > 180.0:
+                    w_gt180 += w_val
+                if g_val > 250.0:
+                    w_gt250 += w_val
+            if total_w <= 0.0:
+                raise ValueError(f"{rid}: cgm_readings_mg_dL_weights sum must be > 0")
+            mean_mg_dl = mean_acc / total_w
+            tir_pct = 100.0 * w_tir / total_w
+            tbr70_pct = 100.0 * w_lt70 / total_w
+            tbr54_pct = 100.0 * w_lt54 / total_w
+            tar180_pct = 100.0 * w_gt180 / total_w
+            tar250_pct = 100.0 * w_gt250 / total_w
+
+        hba1c_pct = raw.get("hba1c_pct")
+        cpep_pos = raw.get("stimulated_c_peptide_positive")
+        followup_days = raw.get("followup_days", 180.0)
+        she_raw = raw.get("adjudicated_level3_she_count")
+        she_count = int(she_raw) if (she_raw is not None and type(she_raw) is not bool) else None
+        cov_raw = raw.get("cgm_coverage_pct")
+        cov_pct = float(cov_raw) if (cov_raw is not None and type(cov_raw) is not bool) else None
+
+        # Prespecified H1 efficacy composite (preserved untouched)
+        if "meets_h1_efficacy_override" in raw:
+            meets_h1_eff = bool(raw["meets_h1_efficacy_override"]) and (she_count == 0)
+        else:
+            meets_h1_eff = (
+                (hba1c_pct is not None and float(hba1c_pct) < 7.0)
+                and (tir_pct is not None and float(tir_pct) > 70.0)
+                and (she_count is not None and she_count == 0)
+                and (cpep_pos is True)
+                and (float(followup_days) >= 180.0)
+            )
+
+        incomplete_sensor_followup = (
+            cov_pct is None
+            or not math.isfinite(cov_pct)
+            or cov_pct < float(min_cgm_coverage_pct)
+            or tbr70_pct is None
+            or tbr54_pct is None
+            or tar250_pct is None
+        )
+
+        safety_flags: list[str] = []
+        if she_count is None:
+            safety_flags.append("MISSING_LEVEL3_SHE_ADJUDICATION")
+        elif she_count > 0:
+            safety_flags.append(f"CLINICIAN_ADJUDICATED_LEVEL3_ASSISTED_SHE_COUNT={she_count}")
+
+        if incomplete_sensor_followup:
+            safety_flags.append(
+                f"INCOMPLETE_SENSOR_FOLLOWUP(coverage={cov_pct!r}<{min_cgm_coverage_pct:.1f}%_or_missing_cgm_safety_fields)"
+            )
+        else:
+            if float(tbr70_pct) >= 4.0:
+                safety_flags.append(f"TBR_LT70_EXCEEDS_ADA_4PCT({float(tbr70_pct):.2f}%)")
+            if float(tbr54_pct) >= 1.0:
+                safety_flags.append(f"LEVEL2_BIOCHEMICAL_HYPO_TBR_LT54_EXCEEDS_ADA_1PCT({float(tbr54_pct):.2f}%)")
+            if float(tar250_pct) >= 5.0:
+                safety_flags.append(f"TAR_GT250_EXCEEDS_ADA_5PCT({float(tar250_pct):.2f}%)")
+
+        # Strict precedence: Level-3 assisted SHE ALWAYS fails safety regardless of normal CGM
+        if she_count is not None and she_count > 0:
+            safety_status = "FAIL_LEVEL3_ASSISTED_SHE"
+            passes_net_safety = False
+        elif incomplete_sensor_followup or she_count is None:
+            safety_status = "INCOMPLETE_SENSOR_FOLLOWUP"
+            passes_net_safety = False
+        elif len(safety_flags) > 0:
+            safety_status = "FAIL_BIOCHEMICAL_HYPO_OR_HYPERGLYCEMIA"
+            passes_net_safety = False
+        else:
+            safety_status = "PASS_ADA_CGM_SAFETY_COMPANION"
+            passes_net_safety = True
+
+        per_record.append({
+            "recipient_id": rid,
+            "meets_h1_efficacy_benchmark": meets_h1_eff,
+            "passes_net_glycemic_safety_companion": passes_net_safety,
+            "net_glycemic_safety_status": safety_status,
+            "incomplete_sensor_followup": incomplete_sensor_followup,
+            "mean_glucose_mg_dL": round(mean_mg_dl, 4) if mean_mg_dl is not None else None,
+            "hba1c_pct": round(float(hba1c_pct), 4) if hba1c_pct is not None else None,
+            "tir_70_180_pct": round(float(tir_pct), 4) if tir_pct is not None else None,
+            "tbr_lt70_pct": round(float(tbr70_pct), 4) if tbr70_pct is not None else None,
+            "tbr_lt54_pct": round(float(tbr54_pct), 4) if tbr54_pct is not None else None,
+            "tar_gt180_pct": round(float(tar180_pct), 4) if tar180_pct is not None else None,
+            "tar_gt250_pct": round(float(tar250_pct), 4) if tar250_pct is not None else None,
+            "cgm_coverage_pct": round(cov_pct, 4) if cov_pct is not None else None,
+            "adjudicated_level3_she_count": she_count,
+            "safety_flags": safety_flags,
+        })
+
+    n_tot = len(per_record)
+    n_h1 = sum(1 for r in per_record if r["meets_h1_efficacy_benchmark"])
+    n_safe = sum(1 for r in per_record if r["passes_net_glycemic_safety_companion"])
+    n_inc = sum(1 for r in per_record if r["incomplete_sensor_followup"])
+    n_she = sum(1 for r in per_record if (r["adjudicated_level3_she_count"] or 0) > 0)
+    return {
+        "audit_id": "BPR-19",
+        "companion_metrics_provided": True,
+        "preserves_prespecified_h1_efficacy_benchmark": True,
+        "min_cgm_coverage_pct_required": float(min_cgm_coverage_pct),
+        "ada_adult_consensus_targets": {
+            "tbr_lt70_pct_lt": 4.0,
+            "tbr_lt54_level2_biochemical_hypo_pct_lt": 1.0,
+            "tar_gt250_pct_lt": 5.0,
+            "adjudicated_level3_assisted_she_count_eq": 0,
+        },
+        "n_records": n_tot,
+        "n_meeting_h1_efficacy_benchmark": n_h1,
+        "n_passing_net_glycemic_safety_companion": n_safe,
+        "n_h1_efficacy_pass_but_safety_fail_or_incomplete": sum(
+            1 for r in per_record if r["meets_h1_efficacy_benchmark"] and not r["passes_net_glycemic_safety_companion"]
+        ),
+        "n_incomplete_sensor_followup": n_inc,
+        "n_with_clinician_adjudicated_level3_she": n_she,
+        "records": per_record,
+    }
+
+
+def evaluate_bpr06_baseline_attribution(record: dict[str, Any]) -> dict[str, Any]:
+    """
+    BPR-06 clinical baseline and graft-benefit attribution evaluator (Igls consensus & Stage 5
+    indication separation between early-onset insulin-deficient T1D and early/longstanding LADA).
+
+    Rules:
+      - Requires explicit declaration of age_at_implantation_years, baseline endogenous C-peptide
+        status, baseline insulin use, baseline severe hypoglycemia history, and background care.
+      - When pre-implant endogenous C-peptide is measurable and ONLY post-implant positive
+        C-peptide (without graft-attributed change from baseline) is supplied, returns
+        `attribution_status = "ATTRIBUTION_UNRESOLVED"` ("attribution unresolved").
+      - In an insulin-deficient recipient (undetectable baseline C-peptide), improved glycemic
+        control (e.g., delta_tir_pct > 0 or delta_hba1c_pct < 0) with continued exogenous insulin
+        is explicitly recognized as partial clinical benefit rather than zero benefit.
+    """
+    if not isinstance(record, dict):
+        raise ValueError("record must be a dict")
+    required_baseline_fields = (
+        "age_at_implantation_years",
+        "baseline_endogenous_c_peptide_measurable",
+        "baseline_exogenous_insulin_u_per_day",
+        "baseline_severe_hypo_events_prior_12mo",
+        "background_care_regimen",
+    )
+    missing_fields = [f for f in required_baseline_fields if record.get(f) is None]
+    base_cpep_meas = record.get("baseline_endogenous_c_peptide_measurable")
+    post_cpep_pos = record.get("post_implant_c_peptide_positive")
+    delta_cpep = record.get("delta_stimulated_c_peptide_ng_ml")
+    delta_tir = record.get("delta_tir_pct")
+    delta_hba1c = record.get("delta_hba1c_pct")
+    continued_insulin = bool(record.get("post_implant_continued_exogenous_insulin", False))
+
+    if missing_fields:
+        status = "ATTRIBUTION_UNRESOLVED"
+        label = "attribution unresolved"
+        reason = f"Missing required baseline stratification fields: {', '.join(missing_fields)}."
+    elif base_cpep_meas is True:
+        # Measurable pre-implant C-peptide (e.g., early LADA): post-implant positivity alone proves nothing
+        has_verified_change = (
+            (delta_cpep is not None and float(delta_cpep) > 0.0 and record.get("graft_specific_attribution_verified") is True)
+            and (
+                (delta_tir is not None and float(delta_tir) > 0.0)
+                or (delta_hba1c is not None and float(delta_hba1c) < 0.0)
+            )
+        )
+        if not has_verified_change:
+            status = "ATTRIBUTION_UNRESOLVED"
+            label = "attribution unresolved"
+            reason = (
+                "Pre-implant endogenous C-peptide is measurable; post-implant positive C-peptide or "
+                "insulin freedom alone cannot separate graft function from residual native beta cells "
+                "without verified graft-attributed change from baseline."
+            )
+        else:
+            status = "GRAFT_ATTRIBUTED_CHANGE_FROM_BASELINE"
+            label = "graft-attributed improvement over measurable baseline"
+            reason = "Verified graft-attributed C-peptide increment accompanied by improved glycemic outcomes."
+    else:
+        # Insulin-deficient baseline (undetectable baseline C-peptide)
+        improved_glycemic = (
+            (delta_tir is not None and float(delta_tir) > 0.0)
+            or (delta_hba1c is not None and float(delta_hba1c) < 0.0)
+        )
+        if post_cpep_pos is True and improved_glycemic and continued_insulin:
+            status = "PARTIAL_CLINICAL_BENEFIT_RECOGNIZED_WITH_CONTINUED_INSULIN"
+            label = "partial clinical benefit with continued insulin"
+            reason = (
+                "Insulin-deficient recipient achieved graft-derived C-peptide and improved glycemic control "
+                "while continuing reduced exogenous insulin (recognized as genuine clinical benefit per BPR-06/Igls)."
+            )
+        elif post_cpep_pos is True and improved_glycemic and not continued_insulin:
+            status = "INSULIN_INDEPENDENT_CLINICAL_BENEFIT_FROM_DEFICIENT_BASELINE"
+            label = "insulin-independent clinical benefit from insulin-deficient baseline"
+            reason = "Insulin-deficient recipient achieved graft-derived C-peptide and improved glycemia without exogenous insulin."
+        else:
+            status = "ATTRIBUTION_UNRESOLVED"
+            label = "attribution unresolved"
+            reason = "Insufficient post-implant change-from-baseline glycemic or C-peptide evidence."
+
+    return {
+        "audit_id": "BPR-06",
+        "attribution_status": status,
+        "attribution_label": label,
+        "missing_baseline_fields": missing_fields,
+        "baseline_endogenous_c_peptide_measurable": base_cpep_meas,
+        "post_implant_c_peptide_positive": post_cpep_pos,
+        "continued_exogenous_insulin": continued_insulin,
+        "reason": reason,
     }
 
 

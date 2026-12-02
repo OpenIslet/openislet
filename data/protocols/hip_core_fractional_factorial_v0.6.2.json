@@ -2512,10 +2512,34 @@
       "evidence_class": "STAGE0_GATE_CHECKLIST_AND_CONDITIONAL_SCENARIO_BOUND_NOT_RANKER_SCORE_INPUT",
       "model_conditioning_scope_sol61_r6": "conditional_scenario_bound_with_mosaic_20q11_and_untriggered_intragraft_terms",
       "conditional_scenario_bound_not_unconditional_correlated_selection_disclaimer_muse_r6": "This equation is a conditional scenario bound under parameterized post-gate residual fractions; because 20q11.21/BCL2L1 amplification, partial pluripotency retention, and iCasp9/AP1903 apoptosis resistance are mechanistically coupled along the mitochondrial MOMP/XIAP axis (Avery et al. 2013 PMID:24286026), Stage-0 Gate 0S directly measures the coupled joint survival probability empirically via the post-stress 20q11.21 outgrowth assay (obs_post_stress_20q11_bcl2l1_outgrowth_fold <= 1.0) and the sorted hazard-state proliferative clonogenic assay (0/299,573,228 colonies under pulsed human-PK AP1903 monotherapy; MW-R6-S2-01 & MW-R6-S1-02 [DEC-053]).",
-      "unconditional_patient_level_harm_equation": "P_harm_conditional_post_ablation = 1 - (1 - P_escape_given_AP1903) * (1 - p_20q11_bclxl_resistant_clone) * (1 - p_untriggered_extragraft_metastasis * (1 - f_en_bloc_retrieval_completeness)); Extended dose-level scenario bound: P_harm_dose = 1 - (1 - P_untriggered_intragraft_teratoma * (1 - P_clinical_detection_and_ablation)) * (1 - P_triggered_post_ablation_escape_with_mosaic_20q11) * (1 - p_untriggered_extragraft_metastasis * (1 - f_en_bloc_retrieval_completeness))",
-      "computed_reference_patient_harm_upper_bound": 2e-08,
-      "computed_dose_level_8psc_patient_harm_pre_retrieval": 9e-08,
+      "unconditional_patient_level_harm_equation": "True pre-retrieval conditional component (withholding surgical retrieval credit until retrieval occurs, assuming omitted/untreated branch u = 0): P_harm_true_pre_retrieval_cond_u0 = 1 - (1 - P_escape_given_AP1903) * (1 - p_20q11_bclxl_resistant_clone) * (1 - p_untriggered_extragraft_metastasis); Post-retrieval conditional component decomposing p_meta into already-off-site fraction s (invariant to f_ret) and declared future-preventable fraction (1 - s): P_harm_post_retrieval_cond_u0 = 1 - (1 - P_escape_given_AP1903 * (1 - f_ret)) * (1 - p_20q11_bclxl_resistant_clone) * (1 - p_meta * (s + (1 - s) * (1 - f_ret))); Extended recipient-wide equation including omitted/untreated branch probability u = P_untriggered_intragraft_teratoma * (1 - P_clinical_detection_and_ablation): P_harm_population_wide = u + (1 - u) * r (unestimated without a clinical safety upper bound on u < 1).",
+      "population_wide_patient_harm_upper_bound": null,
+      "population_wide_patient_harm_upper_bound_status": "UNESTIMATED_PENDING_CLINICAL_SAFETY_BOUND_ON_OMITTED_UNTREATED_BRANCH_U",
+      "computed_reference_patient_harm_upper_bound": null,
+      "computed_reference_patient_harm_upper_bound_bpr04_note": "Cleared from misleading upper-bound label under BPR-04 / DEC-133: the legacy 2e-8 figure assumed omitted/untreated branch u = 0 AND applied 99% retrieval credit to p_meta before retrieval. Without a defensible clinical upper bound on u < 1 in u + (1 - u) * r, population-wide patient harm risk is unestimated.",
+      "computed_reference_conditional_component_u0_true_pre_retrieval": 1.01e-06,
+      "computed_reference_conditional_component_u0_assuming_100pct_preventable_meta": 2e-08,
+      "computed_dose_level_8psc_patient_harm_pre_retrieval": 1.08e-06,
+      "computed_dose_level_8psc_intragraft_pre_retrieval_with_100pct_preventable_post_retrieval_meta_legacy_9e8": 9e-08,
       "computed_dose_level_8psc_patient_harm_with_99pct_en_bloc_retrieval": 1.08e-08,
+      "computed_dose_level_8psc_patient_harm_with_99pct_en_bloc_retrieval_if_meta_already_offsite": 1.0008e-06,
+      "bpr04_post_retrieval_already_offsite_share_sensitivity": {
+        "already_offsite_0pct": {
+          "s_already_offsite": 0.0,
+          "baseline_8psc_post_99pct_retrieval": 1.08e-08,
+          "mosaic_1pct_8psc_post_99pct_retrieval": 9.0792e-08
+        },
+        "already_offsite_50pct": {
+          "s_already_offsite": 0.5,
+          "baseline_8psc_post_99pct_retrieval": 5.058e-07,
+          "mosaic_1pct_8psc_post_99pct_retrieval": 5.85792e-07
+        },
+        "already_offsite_100pct": {
+          "s_already_offsite": 1.0,
+          "baseline_8psc_post_99pct_retrieval": 1.0008e-06,
+          "mosaic_1pct_8psc_post_99pct_retrieval": 1.080792e-06
+        }
+      },
       "computed_dose_level_8psc_escape_if_1pct_mosaic_20q11_pre_retrieval": 8.0792e-06,
       "computed_dose_level_8psc_harm_if_1pct_mosaic_20q11_true_pre_retrieval_no_explant_discount": 9.0792e-06,
       "computed_dose_level_8psc_harm_with_1pct_mosaic_20q11_pre_retrieval_bound": 9.0792e-06,
@@ -2568,7 +2592,8 @@
         "wetlab_contract_monotherapy_kill_endpoint": "obs_ap1903_monotherapy_pulsed_pk_log10_kill"
       },
       "en_bloc_retrieval_and_cell_retention_gate": {
-        "mandatory_preclinical_retrieval_completeness": "obs_explant_en_bloc_recovery_fraction >= 0.99 (lower 95% CI >= 0.99 across vascularized Day-90 omental explants with obs_vascularized_explant_en_bloc_recovery_verified == True and < 10^-6 extra-capsular Alu/transgene qPCR shedding)",
+        "mandatory_preclinical_retrieval_completeness": "obs_explant_en_bloc_recovery_fraction >= 0.99 (one-sided 95% Student-t lower bound >= 0.99 on MEAN recovered material fraction across vascularized Day-90 omental explants with obs_vascularized_explant_en_bloc_recovery_verified == True and < 10^-6 extra-capsular Alu/transgene qPCR shedding; distinct from a 99% per-patient procedure success probability, e.g., [0.985, 1, 1, 1, 1, 1] yields mean=0.9975 and L95_t=0.992462 >= 0.99 while 1/6 procedure recovered <0.99; frozen wetlab_contract.py unchanged)",
+        "statistical_estimand_units_bpr04": "ONE_SIDED_95PCT_STUDENT_T_LOWER_BOUND_ON_MEAN_RECOVERED_MATERIAL_FRACTION_NOT_PER_PATIENT_PROCEDURE_PROBABILITY",
         "wetlab_contract_endpoint": "obs_explant_en_bloc_recovery_fraction"
       },
       "antiviral_sanctuary_and_cell_intrinsic_viral_fuse_gate_0v_muse_r6": {

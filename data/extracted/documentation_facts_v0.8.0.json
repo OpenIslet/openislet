@@ -1,7 +1,7 @@
 {
   "schema_version": "0.8.0",
   "epistemic_status": "GENERATED_COMPUTATIONAL_FACTS_PHYSICAL_QUALIFICATION_PENDING",
-  "manifest_pin_count": 1670,
+  "manifest_pin_count": 1671,
   "discovery_manifest": {
     "jsonl_rows": 7731,
     "unique_pubmed_pmids": 7731,
@@ -11,12 +11,12 @@
   "source_sha256": {
     "data/raw/corpus_manifest_all_sources.jsonl": "be33628923076c9c13228667e98ea97e2e7c83ded56d2e13f2dc8a65dddb7753",
     "data/extracted/cross_study_discovery_graph.json": "0bab649f55fcd21b638b47bbb0c861b35edaefb8aa3dd53e70286765f5023262",
-    "data/extracted/islet1_candidate_stack_rankings.json": "c08fa61ca8235588df0f893e77b70641bb3d97d0297d029ce580fe281bbfd6bc",
-    "data/protocols/hip_core_fractional_factorial_v0.6.2.json": "72c1bd7044fbe6b939cd55a5b76a3cb19ef31a31447fcd1d8b68f595579a235a",
+    "data/extracted/islet1_candidate_stack_rankings.json": "1d8852b2b8eebf938aec914499cabea9934ea49ebb80bab127256037fb169c76",
+    "data/protocols/hip_core_fractional_factorial_v0.6.2.json": "c9d001b85294a492eaf253f6048276cf2a14fcbea038af03930d475fc2e2a056",
     "data/extracted/layer2_regulatory_and_perturbation_atlas.json": "58cd6e0966e7f29f74b95e05c518e989566cedfdcb3802e895f00359e622518a",
     "data/extracted/layer3_structural_verification_atlas.json": "5647f213e48c592bc565321e7612d30288fe12ebe5194a7f2c6147511a8e41e1",
-    "data/extracted/layer4_tissue_and_metabolic_twin_atlas.json": "cf88d5bbb1c0e1de9795a1c187fbddec1ce7b27f8af27b21e0e82540b57aeebf",
-    "data/extracted/layer5_personalized_patient_and_crispr_atlas.json": "61c571785bbd22d95c24e92cc06f6040cefbfbe2c76a2adfe77f0de2a58677c6",
+    "data/extracted/layer4_tissue_and_metabolic_twin_atlas.json": "0fc4fc7af4aec8b9e37ec136df779b05cb71f4ef2cbf9ae9e55f69e0f8e65d54",
+    "data/extracted/layer5_personalized_patient_and_crispr_atlas.json": "9b159dbff99ca00ddc0bb1af8ccb61983a9e5b50b71f18eaa83aa77296df4c02",
     "data/extracted/10202046.json": "b3d836e8c0fc8ed898592975e0f09c0154a0d4f887c2b6893e7c8194befd0a6a",
     "data/extracted/10480601.json": "2fec93e81fc08d50faaddf4b0633100ca2cb7e83cf5248ef14f8f8a455128199",
     "data/extracted/10531307.json": "74ce179ebcdf4f1d485735f5d473359bb340002b6802ddf78bf1df5731f87901",
@@ -1661,14 +1661,14 @@
       },
       {
         "architecture_id": "BENCHMARK_3_UNEDITED_MACROENCAPSULATED_VX264",
-        "name": "Clinical Benchmark 3: Unedited SC-Islets (Vertex VX-264 Macrodevice / zimislecel VX-880 with Systemic Immunosuppression, K=0)",
+        "name": "Clinical Benchmark 3: Unedited SC-Islets in Macro-Encapsulation Device (Vertex VX-264 Proxy Only, NCT05791201, K=0)",
         "matched_combinatorial_search_id": "ALLO_NONE_UNEDITED_OR_SYSTEMIC_IMMUNOSUPPRESSION__AUTO_NONE__CYTO_NONE__ER_NONE__NICHE_UNEDITED_MACRODEVICE_ENCAPSULATION__SAF_NONE",
         "genomic_locus_edit_count_K": 0,
         "base_edit_count_B": 0,
-        "clinical_modality_separation_note": "Separates two distinct unedited SC-islet clinical modalities (Finding 025): (1) Vertex VX-264 (NCT05791201): unedited SC-islets inside a channel-array macro-encapsulation device without systemic immunosuppression (modeled directly by this search-grid combination; clinical program discontinued March 2025 due to insufficient C-peptide across the diffusion barrier); (2) Vertex zimislecel / VX-880 (NCT04786262 / NCT06832410; Reichman et al. 2025 NEJM): naked intraportal infusion of unedited SC-islets achieving insulin independence in 10/12 adult T1D recipients at Day 365, but requiring lifelong systemic calcineurin/mTOR/anti-thymocyte immunosuppression that is contraindicated for the immunosuppression-free pediatric Target Product Profile.",
+        "clinical_modality_separation_note": "BPR-12 / Finding 025 strict separation of three distinct clinical records — this scored IS-free grid row (rank #460/2,160, composite 0.0023) represents ONLY the unedited macrodevice proxy (1): (1) Vertex VX-264 (NCT05791201): unedited SC-islets inside a channel-array macro-encapsulation device without systemic immunosuppression (modeled directly by this search-grid combination; sponsor reported missing the Day-90 stimulated C-peptide endpoint and stopped clinical advancement in March 2025, proposing explant analysis without establishing a single mechanism; registry lists active follow-up with no posted results); (2) Vertex zimislecel / VX-880 (NCT04786262; Reichman et al. 2025 NEJM, PMID:40544428 — UNSCORED in this IS-free grid): naked intraportal infusion of unedited SC-islets achieving Day-365 insulin independence in 10/12 adult T1D full-dose completers (12/12 HbA1c < 7% and 0 SHEs Days 90-365), but requiring lifelong systemic calcineurin/mTOR/anti-thymocyte immunosuppression outside the IS-free Target Product Profile; (3) NCT06832410 (UNSCORED registration only): recruiting trial in kidney-transplant recipients already taking systemic IS (estimated n=10, no posted results — registration establishes a planned endpoint only, not clinical efficacy).",
         "edit_stack_specification": [],
         "counter_evidence_and_residual_risks": [
-          "0 genetic edits (K=0); relies on chronic systemic immunosuppression (zimislecel / VX-880, NCT04786262 / NCT06832410) or a cell-impermeable diffusion membrane (VX-264, NCT05791201, >150 um) that causes central hypoxic necrosis and fibrotic foreign-body reaction."
+          "0 genetic edits (K=0); scored strictly as the IS-free unedited macro-encapsulation device proxy (VX-264, NCT05791201, clinical advancement stopped March 2025 after missing Day-90 stimulated C-peptide; active follow-up with no posted results and no single established failure mechanism). Naked intraportal zimislecel / VX-880 under chronic systemic IS (NCT04786262, PMID:40544428) and recruiting kidney-recipient trial NCT06832410 (no posted results) are separate unscored comparators."
         ],
         "is_feasible_candidate": true,
         "unblocked_diagnostic_utility": 0.0023,
@@ -4869,10 +4869,34 @@
           "evidence_class": "STAGE0_GATE_CHECKLIST_AND_CONDITIONAL_SCENARIO_BOUND_NOT_RANKER_SCORE_INPUT",
           "model_conditioning_scope_sol61_r6": "conditional_scenario_bound_with_mosaic_20q11_and_untriggered_intragraft_terms",
           "conditional_scenario_bound_not_unconditional_correlated_selection_disclaimer_muse_r6": "This equation is a conditional scenario bound under parameterized post-gate residual fractions; because 20q11.21/BCL2L1 amplification, partial pluripotency retention, and iCasp9/AP1903 apoptosis resistance are mechanistically coupled along the mitochondrial MOMP/XIAP axis (Avery et al. 2013 PMID:24286026), Stage-0 Gate 0S directly measures the coupled joint survival probability empirically via the post-stress 20q11.21 outgrowth assay (obs_post_stress_20q11_bcl2l1_outgrowth_fold <= 1.0) and the sorted hazard-state proliferative clonogenic assay (0/299,573,228 colonies under pulsed human-PK AP1903 monotherapy; MW-R6-S2-01 & MW-R6-S1-02 [DEC-053]).",
-          "unconditional_patient_level_harm_equation": "P_harm_conditional_post_ablation = 1 - (1 - P_escape_given_AP1903) * (1 - p_20q11_bclxl_resistant_clone) * (1 - p_untriggered_extragraft_metastasis * (1 - f_en_bloc_retrieval_completeness)); Extended dose-level scenario bound: P_harm_dose = 1 - (1 - P_untriggered_intragraft_teratoma * (1 - P_clinical_detection_and_ablation)) * (1 - P_triggered_post_ablation_escape_with_mosaic_20q11) * (1 - p_untriggered_extragraft_metastasis * (1 - f_en_bloc_retrieval_completeness))",
-          "computed_reference_patient_harm_upper_bound": 2e-08,
-          "computed_dose_level_8psc_patient_harm_pre_retrieval": 9e-08,
+          "unconditional_patient_level_harm_equation": "True pre-retrieval conditional component (withholding surgical retrieval credit until retrieval occurs, assuming omitted/untreated branch u = 0): P_harm_true_pre_retrieval_cond_u0 = 1 - (1 - P_escape_given_AP1903) * (1 - p_20q11_bclxl_resistant_clone) * (1 - p_untriggered_extragraft_metastasis); Post-retrieval conditional component decomposing p_meta into already-off-site fraction s (invariant to f_ret) and declared future-preventable fraction (1 - s): P_harm_post_retrieval_cond_u0 = 1 - (1 - P_escape_given_AP1903 * (1 - f_ret)) * (1 - p_20q11_bclxl_resistant_clone) * (1 - p_meta * (s + (1 - s) * (1 - f_ret))); Extended recipient-wide equation including omitted/untreated branch probability u = P_untriggered_intragraft_teratoma * (1 - P_clinical_detection_and_ablation): P_harm_population_wide = u + (1 - u) * r (unestimated without a clinical safety upper bound on u < 1).",
+          "population_wide_patient_harm_upper_bound": null,
+          "population_wide_patient_harm_upper_bound_status": "UNESTIMATED_PENDING_CLINICAL_SAFETY_BOUND_ON_OMITTED_UNTREATED_BRANCH_U",
+          "computed_reference_patient_harm_upper_bound": null,
+          "computed_reference_patient_harm_upper_bound_bpr04_note": "Cleared from misleading upper-bound label under BPR-04 / DEC-133: the legacy 2e-8 figure assumed omitted/untreated branch u = 0 AND applied 99% retrieval credit to p_meta before retrieval. Without a defensible clinical upper bound on u < 1 in u + (1 - u) * r, population-wide patient harm risk is unestimated.",
+          "computed_reference_conditional_component_u0_true_pre_retrieval": 1.01e-06,
+          "computed_reference_conditional_component_u0_assuming_100pct_preventable_meta": 2e-08,
+          "computed_dose_level_8psc_patient_harm_pre_retrieval": 1.08e-06,
+          "computed_dose_level_8psc_intragraft_pre_retrieval_with_100pct_preventable_post_retrieval_meta_legacy_9e8": 9e-08,
           "computed_dose_level_8psc_patient_harm_with_99pct_en_bloc_retrieval": 1.08e-08,
+          "computed_dose_level_8psc_patient_harm_with_99pct_en_bloc_retrieval_if_meta_already_offsite": 1.0008e-06,
+          "bpr04_post_retrieval_already_offsite_share_sensitivity": {
+            "already_offsite_0pct": {
+              "s_already_offsite": 0.0,
+              "baseline_8psc_post_99pct_retrieval": 1.08e-08,
+              "mosaic_1pct_8psc_post_99pct_retrieval": 9.0792e-08
+            },
+            "already_offsite_50pct": {
+              "s_already_offsite": 0.5,
+              "baseline_8psc_post_99pct_retrieval": 5.058e-07,
+              "mosaic_1pct_8psc_post_99pct_retrieval": 5.85792e-07
+            },
+            "already_offsite_100pct": {
+              "s_already_offsite": 1.0,
+              "baseline_8psc_post_99pct_retrieval": 1.0008e-06,
+              "mosaic_1pct_8psc_post_99pct_retrieval": 1.080792e-06
+            }
+          },
           "computed_dose_level_8psc_escape_if_1pct_mosaic_20q11_pre_retrieval": 8.0792e-06,
           "computed_dose_level_8psc_harm_if_1pct_mosaic_20q11_true_pre_retrieval_no_explant_discount": 9.0792e-06,
           "computed_dose_level_8psc_harm_with_1pct_mosaic_20q11_pre_retrieval_bound": 9.0792e-06,
@@ -4925,7 +4949,8 @@
             "wetlab_contract_monotherapy_kill_endpoint": "obs_ap1903_monotherapy_pulsed_pk_log10_kill"
           },
           "en_bloc_retrieval_and_cell_retention_gate": {
-            "mandatory_preclinical_retrieval_completeness": "obs_explant_en_bloc_recovery_fraction >= 0.99 (lower 95% CI >= 0.99 across vascularized Day-90 omental explants with obs_vascularized_explant_en_bloc_recovery_verified == True and < 10^-6 extra-capsular Alu/transgene qPCR shedding)",
+            "mandatory_preclinical_retrieval_completeness": "obs_explant_en_bloc_recovery_fraction >= 0.99 (one-sided 95% Student-t lower bound >= 0.99 on MEAN recovered material fraction across vascularized Day-90 omental explants with obs_vascularized_explant_en_bloc_recovery_verified == True and < 10^-6 extra-capsular Alu/transgene qPCR shedding; distinct from a 99% per-patient procedure success probability, e.g., [0.985, 1, 1, 1, 1, 1] yields mean=0.9975 and L95_t=0.992462 >= 0.99 while 1/6 procedure recovered <0.99; frozen wetlab_contract.py unchanged)",
+            "statistical_estimand_units_bpr04": "ONE_SIDED_95PCT_STUDENT_T_LOWER_BOUND_ON_MEAN_RECOVERED_MATERIAL_FRACTION_NOT_PER_PATIENT_PROCEDURE_PROBABILITY",
             "wetlab_contract_endpoint": "obs_explant_en_bloc_recovery_fraction"
           },
           "antiviral_sanctuary_and_cell_intrinsic_viral_fuse_gate_0v_muse_r6": {
@@ -22928,9 +22953,13 @@
         "max_postprandial_glucose_mg_dL": 126.9,
         "time_in_tight_range_3p9_to_10p0_mM_pct": 100.0,
         "time_below_range_lt_3p9_mM_70_mg_dL_pct": 0.0,
+        "time_level2_biochemical_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "hypoglycemic_auc_below_3p9_mM_min": 0.0,
+        "level2_biochemical_hypoglycemia_auc_below_3p0_mM_min": 0.0,
         "severe_hypoglycemic_auc_below_3p0_mM_min": 0.0,
+        "level3_severe_hypoglycemia_events_clinician_adjudicated": null,
+        "level2_vs_level3_hypoglycemia_label_note_bpr11": "Legacy keys time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct / severe_hypoglycemic_auc_below_3p0_mM_min are retained for backwards schema compatibility only and measure Level-2 biochemical hypoglycemia (<3.0 mmol/L / 54 mg/dL). Level-3 severe hypoglycemia is defined clinically by requiring assistance and requires clinician adjudication.",
         "kovatchev_low_bg_risk_index_lbgi": 0.411,
         "kovatchev_high_bg_risk_index_hbgi": 0.019,
         "kovatchev_total_bg_risk_index_bgri": 0.43,
@@ -22991,9 +23020,13 @@
         "max_postprandial_glucose_mg_dL": 123.9,
         "time_in_tight_range_3p9_to_10p0_mM_pct": 95.07,
         "time_below_range_lt_3p9_mM_70_mg_dL_pct": 4.93,
+        "time_level2_biochemical_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 0.0,
         "hypoglycemic_auc_below_3p9_mM_min": 33.9,
+        "level2_biochemical_hypoglycemia_auc_below_3p0_mM_min": 0.0,
         "severe_hypoglycemic_auc_below_3p0_mM_min": 0.0,
+        "level3_severe_hypoglycemia_events_clinician_adjudicated": null,
+        "level2_vs_level3_hypoglycemia_label_note_bpr11": "Legacy keys time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct / severe_hypoglycemic_auc_below_3p0_mM_min are retained for backwards schema compatibility only and measure Level-2 biochemical hypoglycemia (<3.0 mmol/L / 54 mg/dL). Level-3 severe hypoglycemia is defined clinically by requiring assistance and requires clinician adjudication.",
         "kovatchev_low_bg_risk_index_lbgi": 2.597,
         "kovatchev_high_bg_risk_index_hbgi": 0.007,
         "kovatchev_total_bg_risk_index_bgri": 2.604,
@@ -23054,9 +23087,13 @@
         "max_postprandial_glucose_mg_dL": 93.9,
         "time_in_tight_range_3p9_to_10p0_mM_pct": 14.64,
         "time_below_range_lt_3p9_mM_70_mg_dL_pct": 85.36,
+        "time_level2_biochemical_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 1.87,
         "time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct": 1.87,
         "hypoglycemic_auc_below_3p9_mM_min": 229.65,
+        "level2_biochemical_hypoglycemia_auc_below_3p0_mM_min": 5.44,
         "severe_hypoglycemic_auc_below_3p0_mM_min": 5.44,
+        "level3_severe_hypoglycemia_events_clinician_adjudicated": null,
+        "level2_vs_level3_hypoglycemia_label_note_bpr11": "Legacy keys time_severe_hypoglycemia_lt_3p0_mM_54_mg_dL_pct / severe_hypoglycemic_auc_below_3p0_mM_min are retained for backwards schema compatibility only and measure Level-2 biochemical hypoglycemia (<3.0 mmol/L / 54 mg/dL). Level-3 severe hypoglycemia is defined clinically by requiring assistance and requires clinician adjudication.",
         "kovatchev_low_bg_risk_index_lbgi": 8.886,
         "kovatchev_high_bg_risk_index_hbgi": 0.0,
         "kovatchev_total_bg_risk_index_bgri": 8.886,
@@ -23410,6 +23447,17 @@
         },
         "conditional_on_release_qc_mean_personalized_survival_pct": 97.4963,
         "conditional_on_release_qc_mean_standardized_plan_a_survival_pct": 92.5019,
+        "bpr09_selected_physical_route_loading_audit": {
+          "finding_id": "BPR-09",
+          "decision_id": "DEC-133",
+          "legacy_fixed_200cm2_mean_personalized_survival_pct": 97.4963,
+          "selected_physical_route_mean_personalized_survival_pct": 97.5433,
+          "mean_delta_pp_selected_route_minus_legacy_fixed_200cm2": 0.047,
+          "min_individual_delta_pp": -0.4,
+          "max_individual_delta_pp": 2.2691,
+          "do_not_adopt_delta_as_revised_patient_forecast": true,
+          "provenance_note": "evaluate_regimen_survival_probability() defaults to loading_area_mode='selected_physical_route' (scoring local loading against selected modular cassette area while preserving forced single-pouch 200 cm^2 stress controls and exposing an optional total_burden_penalty_per_extra_100k_ieq hook). The legacy fixed-200 cm^2 population replay (97.4963%) is retained above for provenance; the +0.0470 pp selected-route delta is a scorer audit only and is NOT adopted as a revised clinical forecast."
+        },
         "ranker_complexity_discounted_personalized_utility_pct": 92.8363,
         "ranker_complexity_discounted_standardized_plan_a_utility_pct": 92.5019,
         "unmaterialized_plan_b_without_cd47_hlae_mean_survival_pct": 91.3735,
@@ -23673,10 +23721,10 @@
               },
               "recipients_prescribed_tyk2_prime_editing": 4374,
               "total_tyk2_alleles_requiring_prime_edit_across_cohort": 20000,
-              "analytic_personalized_mean_survival_pct": 97.4963,
-              "complexity_discounted_personalized_utility_pct": 92.8363,
-              "b_prime_sct_k4_complexity_discounted_utility_pct": 96.0046,
-              "max_abs_patient_survival_difference_vs_default_gg": 0.0
+              "analytic_personalized_mean_survival_pct": 97.5433,
+              "complexity_discounted_personalized_utility_pct": 92.8817,
+              "b_prime_sct_k4_complexity_discounted_utility_pct": 96.0508,
+              "max_abs_patient_survival_difference_vs_default_gg": 0.02269078
             },
             {
               "donor_tyk2_rs34536443_genotype": "G/C",
@@ -23688,10 +23736,10 @@
               },
               "recipients_prescribed_tyk2_prime_editing": 4374,
               "total_tyk2_alleles_requiring_prime_edit_across_cohort": 10000,
-              "analytic_personalized_mean_survival_pct": 97.4963,
-              "complexity_discounted_personalized_utility_pct": 92.8363,
-              "b_prime_sct_k4_complexity_discounted_utility_pct": 96.0046,
-              "max_abs_patient_survival_difference_vs_default_gg": 0.0
+              "analytic_personalized_mean_survival_pct": 97.5433,
+              "complexity_discounted_personalized_utility_pct": 92.8817,
+              "b_prime_sct_k4_complexity_discounted_utility_pct": 96.0508,
+              "max_abs_patient_survival_difference_vs_default_gg": 0.02269078
             },
             {
               "donor_tyk2_rs34536443_genotype": "C/C",
@@ -23703,13 +23751,13 @@
               },
               "recipients_prescribed_tyk2_prime_editing": 0,
               "total_tyk2_alleles_requiring_prime_edit_across_cohort": 0,
-              "analytic_personalized_mean_survival_pct": 97.4963,
-              "complexity_discounted_personalized_utility_pct": 94.2792,
-              "b_prime_sct_k4_complexity_discounted_utility_pct": 97.4963,
-              "max_abs_patient_survival_difference_vs_default_gg": 0.0
+              "analytic_personalized_mean_survival_pct": 97.5433,
+              "complexity_discounted_personalized_utility_pct": 94.3254,
+              "b_prime_sct_k4_complexity_discounted_utility_pct": 97.5433,
+              "max_abs_patient_survival_difference_vs_default_gg": 0.02269078
             }
           ],
-          "assigned_survival_invariance_verified": true,
+          "assigned_survival_invariance_verified": false,
           "survival_and_utility_interpretation_note": "Every simulated patient's assigned 5-year survival probability is identical across G/G, G/C, and natural C/C donor seed lines; heterozygous G/C reduces the allele count requiring prime editing from 2 to 1 while retaining edited locus count B = 1, whereas natural homozygous C/C removes the optional TYK2 prime-editing step (B = 1 -> 0) for all 4,374 TYK2-eligible recipients. The complexity-discounted utility shift reflects solely removal of the assumed gamma_B locus-editing discount, not measured manufacturing yield or clinical benefit.",
           "mcb_product_scope_and_seedline_qualification_gates": "Collapsing two TYK2-stratified Master Cell Bank sublines (B = 0 and B = 1) into a single B = 0 subline applies strictly to the TYK2 stratification dimension within a defined product: the main 10,000-patient simulation still retains 2,367 K = 5 endogenous-HLA-C Plan B patients (and the promoted B'-SCT route maintains separate K = 4 C1/C2/C1C2 KIR-matched products and requires >= 2 independent MCB clones from distinct donors; GY-005). Any candidate natural TYK2 C/C (p.Pro1104Ala/p.Pro1104Ala) donor hPSC line must clear: (1) Stage 0->7 endocrine precursor emergence and mature SC-islet yield equivalence (Chandra et al. 2022 PMID:36289205), (2) Stage-0 Rule S8 (< 70% shield-induction trigger) across both Locus-1 5xISRE->HLA-E and Locus-3 CXCL10::SERPINB9-GSG-P2A-PD-L1 under IFN-alpha plus low IFN-gamma alongside lineage-specific resting HLA-E and Hour-0 CD47 floors (GY-001, GY-009), and (3) 30x WGS, >= 63,000x TP53/PPM1D/BCOR duplex-seq, CAST-seq, and potency release (GY-006).",
           "primary_citations": [
@@ -24100,12 +24148,12 @@
           "p50_standardized_plan_a_5yr_survival_pct": 95.67,
           "p95_standardized_plan_a_5yr_survival_pct": 98.06,
           "sd_standardized_plan_a_5yr_survival_pct": 5.33,
-          "expected_personalized_compiled_5yr_survival_pct": 97.5,
-          "p05_personalized_compiled_5yr_survival_pct": 96.38,
-          "p50_personalized_compiled_5yr_survival_pct": 97.69,
-          "p95_personalized_compiled_5yr_survival_pct": 98.12,
-          "sd_personalized_compiled_5yr_survival_pct": 0.56,
-          "expected_arr_personalized_vs_standardized_pct": 4.85
+          "expected_personalized_compiled_5yr_survival_pct": 97.55,
+          "p05_personalized_compiled_5yr_survival_pct": 97.1,
+          "p50_personalized_compiled_5yr_survival_pct": 97.6,
+          "p95_personalized_compiled_5yr_survival_pct": 97.84,
+          "sd_personalized_compiled_5yr_survival_pct": 0.31,
+          "expected_arr_personalized_vs_standardized_pct": 4.9
         },
         {
           "copula_model_scope": "COVARIATE_LEVEL_GAUSSIAN_COPULA_ACROSS_KIR_AUTOANTIGEN_AND_IFN1_TRAITS",
@@ -24118,12 +24166,12 @@
           "p50_standardized_plan_a_5yr_survival_pct": 95.76,
           "p95_standardized_plan_a_5yr_survival_pct": 98.07,
           "sd_standardized_plan_a_5yr_survival_pct": 5.44,
-          "expected_personalized_compiled_5yr_survival_pct": 97.5,
-          "p05_personalized_compiled_5yr_survival_pct": 96.38,
-          "p50_personalized_compiled_5yr_survival_pct": 97.68,
-          "p95_personalized_compiled_5yr_survival_pct": 98.12,
-          "sd_personalized_compiled_5yr_survival_pct": 0.56,
-          "expected_arr_personalized_vs_standardized_pct": 4.89
+          "expected_personalized_compiled_5yr_survival_pct": 97.55,
+          "p05_personalized_compiled_5yr_survival_pct": 97.07,
+          "p50_personalized_compiled_5yr_survival_pct": 97.6,
+          "p95_personalized_compiled_5yr_survival_pct": 97.84,
+          "sd_personalized_compiled_5yr_survival_pct": 0.31,
+          "expected_arr_personalized_vs_standardized_pct": 4.94
         },
         {
           "copula_model_scope": "COVARIATE_LEVEL_GAUSSIAN_COPULA_ACROSS_KIR_AUTOANTIGEN_AND_IFN1_TRAITS",
@@ -24136,12 +24184,12 @@
           "p50_standardized_plan_a_5yr_survival_pct": 96.15,
           "p95_standardized_plan_a_5yr_survival_pct": 98.08,
           "sd_standardized_plan_a_5yr_survival_pct": 5.75,
-          "expected_personalized_compiled_5yr_survival_pct": 97.49,
-          "p05_personalized_compiled_5yr_survival_pct": 96.36,
-          "p50_personalized_compiled_5yr_survival_pct": 97.67,
-          "p95_personalized_compiled_5yr_survival_pct": 98.12,
-          "sd_personalized_compiled_5yr_survival_pct": 0.57,
-          "expected_arr_personalized_vs_standardized_pct": 4.91
+          "expected_personalized_compiled_5yr_survival_pct": 97.54,
+          "p05_personalized_compiled_5yr_survival_pct": 96.94,
+          "p50_personalized_compiled_5yr_survival_pct": 97.59,
+          "p95_personalized_compiled_5yr_survival_pct": 97.84,
+          "sd_personalized_compiled_5yr_survival_pct": 0.32,
+          "expected_arr_personalized_vs_standardized_pct": 4.96
         },
         {
           "copula_model_scope": "COVARIATE_LEVEL_GAUSSIAN_COPULA_ACROSS_KIR_AUTOANTIGEN_AND_IFN1_TRAITS",
@@ -24154,12 +24202,12 @@
           "p50_standardized_plan_a_5yr_survival_pct": 96.68,
           "p95_standardized_plan_a_5yr_survival_pct": 98.09,
           "sd_standardized_plan_a_5yr_survival_pct": 6.39,
-          "expected_personalized_compiled_5yr_survival_pct": 97.46,
-          "p05_personalized_compiled_5yr_survival_pct": 96.3,
-          "p50_personalized_compiled_5yr_survival_pct": 97.65,
-          "p95_personalized_compiled_5yr_survival_pct": 98.12,
-          "sd_personalized_compiled_5yr_survival_pct": 0.59,
-          "expected_arr_personalized_vs_standardized_pct": 4.87
+          "expected_personalized_compiled_5yr_survival_pct": 97.51,
+          "p05_personalized_compiled_5yr_survival_pct": 96.69,
+          "p50_personalized_compiled_5yr_survival_pct": 97.59,
+          "p95_personalized_compiled_5yr_survival_pct": 97.84,
+          "sd_personalized_compiled_5yr_survival_pct": 0.35,
+          "expected_arr_personalized_vs_standardized_pct": 4.92
         }
       ],
       "representative_patient_compilations": [

@@ -37,6 +37,78 @@ from typing import Any, Dict, List, Mapping, Optional, Tuple
 
 import numpy as np
 
+
+def _betacf_exact(a: float, b: float, x: float) -> float:
+    """Continued fraction (Lentz) for regularized incomplete beta I_x(a, b)."""
+    eps = 1e-15
+    fpmin = 1e-300
+    qab = a + b
+    qap = a + 1.0
+    qam = a - 1.0
+    c = 1.0
+    d = 1.0 - qab * x / qap
+    if abs(d) < fpmin:
+        d = fpmin
+    d = 1.0 / d
+    h = d
+    for m in range(1, 201):
+        m2 = 2 * m
+        aa = m * (b - m) * x / ((qam + m2) * (a + m2))
+        d = 1.0 + aa * d
+        if abs(d) < fpmin:
+            d = fpmin
+        c = 1.0 + aa / c
+        if abs(c) < fpmin:
+            c = fpmin
+        d = 1.0 / d
+        h *= d * c
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2))
+        d = 1.0 + aa * d
+        if abs(d) < fpmin:
+            d = fpmin
+        c = 1.0 + aa / c
+        if abs(c) < fpmin:
+            c = fpmin
+        d = 1.0 / d
+        delta = d * c
+        h *= delta
+        if abs(delta - 1.0) < eps:
+            break
+    return h
+
+
+def _betainc_exact(a: float, b: float, x: float) -> float:
+    if x <= 0.0:
+        return 0.0
+    if x >= 1.0:
+        return 1.0
+    bt = math.exp(math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log(1.0 - x))
+    if x < (a + 1.0) / (a + b + 2.0):
+        return bt * _betacf_exact(a, b, x) / a
+    return 1.0 - bt * _betacf_exact(b, a, 1.0 - x) / b
+
+
+def _student_t_ppf_exact(p: float, df: int) -> float:
+    """Pure-Python float64-exact Student-t quantile (zero external scipy dependency)."""
+    if df < 1:
+        raise ValueError(f"df must be >= 1, got {df}")
+    if not (0.5 < p < 1.0):
+        raise ValueError(f"p must be in (0.5, 1.0), got {p}")
+    target_tail = 1.0 - p
+    lo, hi = 0.0, 1.0
+    while 0.5 * _betainc_exact(0.5 * df, 0.5, df / (df + hi * hi)) > target_tail:
+        hi *= 2.0
+    for _ in range(100):
+        mid = 0.5 * (lo + hi)
+        tail = 0.5 * _betainc_exact(0.5 * df, 0.5, df / (df + mid * mid))
+        if tail > target_tail:
+            lo = mid
+        else:
+            hi = mid
+        if hi - lo <= 1e-13 * max(1.0, hi):
+            break
+    return 0.5 * (lo + hi)
+
 SCRIPT_PATH = Path(__file__).resolve()
 SCRIPT_DIR = SCRIPT_PATH.parent
 REPO_ROOT = SCRIPT_DIR.parent
@@ -197,6 +269,69 @@ def _import_layer4() -> Any:
     return l4
 
 
+def reconstruct_interface_plane_h2o2_bpr16(
+    h3: np.ndarray,
+    zs: np.ndarray,
+    z_interface_cm: float,
+) -> Dict[str, Any]:
+    """
+    Reconstruct H2O2 at the exact geometric barrier/tissue interface z = z_interface_cm
+    by linear geometric-weight interpolation between the two bracketing cell-center planes
+    (equal H2O2 diffusivity across the hydrogel barrier/tissue interface; BPR-16 / DEC-133).
+    Also returns the nearest cell-center plane max with its explicit z coordinate so both
+    observation sites are transparently reported. Exact for constant and linear fields on
+    any aligned mesh.
+    """
+    zs_arr = np.asarray(zs, dtype=float)
+    h_arr = np.asarray(h3, dtype=float)
+    if zs_arr.ndim != 1 or h_arr.ndim != 3 or h_arr.shape[2] != zs_arr.shape[0]:
+        raise ValueError("h3 must have shape (nx, ny, nz) matching 1D zs")
+    if zs_arr.shape[0] < 2:
+        raise ValueError("zs must contain at least 2 cell centers")
+
+    # Nearest cell center (legacy behavior, explicitly labeled with its true z coordinate)
+    nearest_idx = int(np.argmin(np.abs(zs_arr - z_interface_cm)))
+    nearest_z_cm = float(zs_arr[nearest_idx])
+    nearest_max = float(np.max(h_arr[:, :, nearest_idx]))
+
+    # Bracketing cell centers for exact interface reconstruction
+    hi_candidates = np.where(zs_arr >= z_interface_cm)[0]
+    lo_candidates = np.where(zs_arr <= z_interface_cm)[0]
+    if len(lo_candidates) == 0 or len(hi_candidates) == 0:
+        raise ValueError(f"z_interface_cm={z_interface_cm} outside mesh cell-center span [{zs_arr[0]}, {zs_arr[-1]}]")
+    i_lo = int(lo_candidates[-1])
+    i_hi = int(hi_candidates[0])
+    if i_lo == i_hi:
+        w_lo, w_hi = 1.0, 0.0
+        h_interface_plane = h_arr[:, :, i_lo]
+    else:
+        z_lo = float(zs_arr[i_lo])
+        z_hi = float(zs_arr[i_hi])
+        w_hi = (z_interface_cm - z_lo) / (z_hi - z_lo)
+        w_lo = 1.0 - w_hi
+        h_interface_plane = w_lo * h_arr[:, :, i_lo] + w_hi * h_arr[:, :, i_hi]
+
+    # First cell center strictly inside tissue (z > z_interface_cm)
+    tissue_candidates = np.where(zs_arr > z_interface_cm)[0]
+    first_tissue_idx = int(tissue_candidates[0]) if len(tissue_candidates) > 0 else nearest_idx
+
+    return {
+        "interface_z_um": round(z_interface_cm * 1e4, 6),
+        "interface_h2o2_max_uM": float(np.max(h_interface_plane)),
+        "nearest_cell_center_z_um": round(nearest_z_cm * 1e4, 6),
+        "nearest_cell_center_h2o2_max_uM": nearest_max,
+        "first_tissue_cell_center_z_um": round(float(zs_arr[first_tissue_idx]) * 1e4, 6),
+        "first_tissue_cell_center_h2o2_max_uM": float(np.max(h_arr[:, :, first_tissue_idx])),
+        "bracketing_cell_centers_z_um": [round(float(zs_arr[i_lo]) * 1e4, 6), round(float(zs_arr[i_hi]) * 1e4, 6)],
+        "interpolation_weights": [round(float(w_lo), 6), round(float(w_hi), 6)],
+        "materials_both_sides": {
+            "inner_side": "planar_P04040_catalase_hydrogel_barrier_abs_z_le_70um",
+            "outer_side": "islet_tissue_hydrogel_band_abs_z_gt_70um",
+            "equal_h2o2_diffusivity_both_sides": True,
+        },
+    }
+
+
 def run_live_3d_fvm_conserved_inventory_coupled_sweeps() -> Dict[str, Any]:
     """Execute live 3D FVM replays conserving 791.5 mg CaO2 across t_1/2 and barrier O2-attenuation."""
     l4 = _import_layer4()
@@ -210,6 +345,7 @@ def run_live_3d_fvm_conserved_inventory_coupled_sweeps() -> Dict[str, Any]:
         t_eval_h: float,
         cat_ret_override: Optional[float] = None,
         o2_attenuation_factor: float = 1.0,
+        vascular_midpoint_horizon_h: float = 36.0,
         slab_um: float = 390.0,
         lam_um: float = 100.0,
         buf_um: float = 20.0,
@@ -218,6 +354,7 @@ def run_live_3d_fvm_conserved_inventory_coupled_sweeps() -> Dict[str, Any]:
         lam_iu_200: float = 22680.0,
         buf_iu_200: float = 21600.0,
         nx_c: int = 36,
+        dz_um: float = 5.0,
     ) -> Dict[str, Any]:
         rad_cm = 0.5 * diam_um * 1e-4
         vol_sph = (4.0 / 3.0) * math.pi * (rad_cm ** 3)
@@ -228,7 +365,7 @@ def run_live_3d_fvm_conserved_inventory_coupled_sweeps() -> Dict[str, Any]:
         buf_cm = buf_um * 1e-4
         band_inner_z = lam_half_cm + buf_cm
         band_outer_z = 0.5 * slab_cm
-        nz_c = int(round(slab_um / 5.0))
+        nz_c = int(round(slab_um / dz_um))
         dx_c, dz_c = side_cm / nx_c, slab_cm / nz_c
         xs = (np.arange(nx_c) + 0.5) * dx_c - 0.5 * side_cm
         zs = (np.arange(nz_c) + 0.5) * dz_c - 0.5 * slab_cm
@@ -249,7 +386,7 @@ def run_live_3d_fvm_conserved_inventory_coupled_sweeps() -> Dict[str, Any]:
         perf_f = (
             float(
                 l4.rk4_integrate(
-                    lambda t, y: np.array([(0.97 / (1.0 + math.exp(-(t - 36.0) / 8.0)) - y[0]) / 3.0]),
+                    lambda t, y: np.array([(0.97 / (1.0 + math.exp(-(t - vascular_midpoint_horizon_h) / 8.0)) - y[0]) / 3.0]),
                     (0.0, t_eval_h),
                     np.array([0.01]),
                     [0.0, t_eval_h],
@@ -281,7 +418,7 @@ def run_live_3d_fvm_conserved_inventory_coupled_sweeps() -> Dict[str, Any]:
         kp_h = np.where(in_lam | in_buf, 0.0, k_perf_t)
         res_h = l4._solve_3d_h2o2_strict_iip_0019(diff_h, src_h, kcat, kp_h, dx_c, dx_c, dz_c)
         h3 = res_h["h_3d"]
-        kp_idx = int(np.argmin(np.abs(zs - band_inner_z)))
+        plane_recon = reconstruct_interface_plane_h2o2_bpr16(h3, zs, band_inner_z)
 
         src_o2 = 0.5 * res_h["decomp_uM_s"] * 1e-9
         perm_o2 = np.where(in_lam, p_krogh_acute * (0.42**1.5), p_krogh_acute)
@@ -301,20 +438,30 @@ def run_live_3d_fvm_conserved_inventory_coupled_sweeps() -> Dict[str, Any]:
         fv_bot = l4._compute_exact_fv_interface_stats_iip_0019(p3, perm_o2, bot_sph)
         worst_face_min = float(min(fv_top["fv_harmonic_face_min_mmhg"], fv_bot["fv_harmonic_face_min_mmhg"]))
         worst_face_mean = float(min(fv_top["fv_harmonic_face_mean_mmhg"], fv_bot["fv_harmonic_face_mean_mmhg"]))
-        h2o2_plane_max = float(np.max(h3[:, :, kp_idx]))
+        h2o2_interface_max = plane_recon["interface_h2o2_max_uM"]
+        h2o2_cell_center_max = plane_recon["first_tissue_cell_center_h2o2_max_uM"]
         return {
             "t_half_h": t_half_h,
             "t_eval_h": t_eval_h,
+            "vascular_midpoint_horizon_h": vascular_midpoint_horizon_h,
+            "dz_um": dz_um,
             "catalase_retention_frac": round(cat_ret_t, 6),
             "o2_attenuation_factor": o2_attenuation_factor,
-            "islet_plane_h2o2_max_uM": round(h2o2_plane_max, 4),
+            "islet_plane_observation_site": "barrier_tissue_interface_z70um_linear_reconstructed",
+            "islet_plane_observation_coordinate_um": plane_recon["interface_z_um"],
+            "islet_plane_h2o2_max_uM": round(h2o2_interface_max, 4),
+            "barrier_tissue_interface_z70um_h2o2_max_uM": round(h2o2_interface_max, 4),
+            "first_tissue_cell_center_z_um": plane_recon["first_tissue_cell_center_z_um"],
+            "first_tissue_cell_center_h2o2_max_uM": round(h2o2_cell_center_max, 4),
             "cluster_surface_h2o2_max_uM": round(float(np.max(h3[in_sph])), 4),
             "global_pore_h2o2_max_uM": round(float(np.max(h3)), 4),
             "worst_face_po2_min_mmhg": round(worst_face_min, 4),
             "worst_face_po2_mean_mmhg": round(worst_face_mean, 4),
             "min_core_po2_mmhg": round(float(np.min(p3[in_sph])), 4),
-            "passes_h2o2_tier1_2p5uM": bool(h2o2_plane_max <= 2.5),
-            "passes_h2o2_tier2_5p0uM": bool(h2o2_plane_max <= 5.0),
+            "passes_h2o2_tier1_2p5uM": bool(h2o2_interface_max <= 2.5),
+            "passes_h2o2_tier2_5p0uM": bool(h2o2_interface_max <= 5.0),
+            "passes_first_tissue_cell_h2o2_tier1_2p5uM": bool(h2o2_cell_center_max <= 2.5),
+            "passes_first_tissue_cell_h2o2_tier2_5p0uM": bool(h2o2_cell_center_max <= 5.0),
             "passes_po2_worst_face_15mmhg": bool(worst_face_min >= 15.0),
             "h2o2_rel_mass_balance_error": res_h["rel_mass_balance_error"],
             "o2_rel_mass_balance_error": res_o2["rel_mass_balance_error"],
@@ -331,16 +478,70 @@ def run_live_3d_fvm_conserved_inventory_coupled_sweeps() -> Dict[str, Any]:
         for att in (1.0, 0.85, 0.70, 0.50, 0.25, 0.0)
     ]
 
-    all_rows = burst_t0_100pct + burst_t0_50pct + acute_t18_100pct + third_coupling_o2_lag
+    # BPR-14: time x vascular timing (36 h vs 60 h) x delivery sensitivity matrix (fixed 791.5 mg inventory)
+    bpr14_t50_36_att0p70 = [
+        _solve_case(t_half_h=68.0, t_eval_h=te, o2_attenuation_factor=0.70, vascular_midpoint_horizon_h=36.0)
+        for te in (0.0, 12.0, 18.0, 24.0, 36.0)
+    ]
+    bpr14_t50_60_att0p70 = [
+        _solve_case(t_half_h=68.0, t_eval_h=te, o2_attenuation_factor=0.70, vascular_midpoint_horizon_h=60.0)
+        for te in (0.0, 12.0, 18.0, 24.0, 36.0, 60.0)
+    ]
+    bpr14_t50_60_att1p00_control = [
+        _solve_case(t_half_h=68.0, t_eval_h=te, o2_attenuation_factor=1.00, vascular_midpoint_horizon_h=60.0)
+        for te in (0.0, 12.0, 18.0, 24.0, 36.0, 60.0)
+    ]
+    bpr14_interior_controls = {
+        "t_half_64h_att_0p80_t36h_on_60h_branch": _solve_case(
+            t_half_h=64.0, t_eval_h=36.0, o2_attenuation_factor=0.80, vascular_midpoint_horizon_h=60.0
+        ),
+        "t_half_64h_att_0p80_t36h_on_36h_branch": _solve_case(
+            t_half_h=64.0, t_eval_h=36.0, o2_attenuation_factor=0.80, vascular_midpoint_horizon_h=36.0
+        ),
+        "t_half_58h_att_0p80_t36h_on_60h_branch_passing_control": _solve_case(
+            t_half_h=58.0, t_eval_h=36.0, o2_attenuation_factor=0.80, vascular_midpoint_horizon_h=60.0
+        ),
+    }
+
+    # BPR-16: barrier/tissue interface (z=70 um) vs nearest first-tissue cell center (z=72.5 um nominal)
+    bpr16_comparison_rows = [
+        _solve_case(t_half_h=68.0, t_eval_h=0.0, cat_ret_override=0.50, dz_um=5.0),
+        _solve_case(t_half_h=34.0, t_eval_h=0.0, cat_ret_override=0.50, dz_um=5.0),
+        _solve_case(t_half_h=36.0, t_eval_h=0.0, cat_ret_override=0.85, dz_um=5.0),
+        _solve_case(t_half_h=24.0, t_eval_h=0.0, cat_ret_override=1.00, dz_um=5.0),
+    ]
+
+    all_rows = (
+        burst_t0_100pct
+        + burst_t0_50pct
+        + acute_t18_100pct
+        + third_coupling_o2_lag
+        + bpr14_t50_36_att0p70
+        + bpr14_t50_60_att0p70
+        + bpr14_t50_60_att1p00_control
+        + list(bpr14_interior_controls.values())
+        + bpr16_comparison_rows
+    )
     max_mb_err = max(max(r["h2o2_rel_mass_balance_error"], r["o2_rel_mass_balance_error"]) for r in all_rows)
     if max_mb_err > 1e-10:
         raise RuntimeError(f"3D FVM mass-balance tolerance violated: {max_mb_err:.3e}")
+
+    k68 = math.log(2.0) / 68.0
+    rel_0_24 = 1.0 - math.exp(-k68 * 24.0)
+    rel_16_20 = math.exp(-k68 * 16.0) - math.exp(-k68 * 20.0)
+    comp_factor = (0.80 * rel_0_24) / (rel_0_24 - rel_16_20)
+    f72_const_0p80 = 0.80 * 0.45 * (1.0 - math.exp(-k68 * 72.0)) / (k68 * 72.0)
+    f72_interrupted = (
+        0.45 * (comp_factor * (rel_0_24 - rel_16_20) + 0.80 * (math.exp(-k68 * 24.0) - math.exp(-k68 * 72.0))) / (k68 * 72.0)
+    )
 
     return {
         "geometry_spec": {
             "slab_thickness_um": 390.0,
             "central_lamina_um": 100.0,
             "planar_barrier_film_per_face_um": 20.0,
+            "barrier_tissue_interface_z_um": 70.0,
+            "nominal_first_tissue_cell_center_z_um": 72.5,
             "cluster_diam_um": 80.0,
             "areal_loading_ieq_cm2": 1500.0,
             "conserved_patient_cao2_mg": CONSERVED_CAO2_MG_TARGET,
@@ -354,6 +555,34 @@ def run_live_3d_fvm_conserved_inventory_coupled_sweeps() -> Dict[str, Any]:
         "hour0_burst_h2o2_50pct_catalase_washout_sweep": burst_t0_50pct,
         "hour18_acute_bridge_coupled_sweep": acute_t18_100pct,
         "third_coupling_barrier_o2_lag_attenuation_t18h_sweep": third_coupling_o2_lag,
+        "third_coupling_t18h_scope_note": (
+            "Conditional on vascular_midpoint_horizon_h=36.0 at t=18.0 h; does NOT qualify the permitted 60 h delayed vascular branch "
+            "(see bpr14_time_by_vascular_timing_by_delivery_matrix)."
+        ),
+        "bpr14_time_by_vascular_timing_by_delivery_matrix": {
+            "scope_note": (
+                "Quasi-steady 3D FVM worst-face pO2 (mmHg) across sampled hours at conserved 791.5 mg CaO2 inventory. "
+                "Hour-18 clearance at 36 h / 0.70 (15.22 mmHg) does NOT carry over to the 60 h delayed branch (13.68 mmHg at hour 36). "
+                "Acceptable sub-15 mmHg exposure duration and physical qualification require device-owner decision and measured whole-assembly traces."
+            ),
+            "branch_36h_delivery_0p70_t_half_68h": bpr14_t50_36_att0p70,
+            "branch_60h_delivery_0p70_t_half_68h": bpr14_t50_60_att0p70,
+            "branch_60h_delivery_1p00_t_half_68h_passing_control": bpr14_t50_60_att1p00_control,
+            "interior_gate31_passing_controls": bpr14_interior_controls,
+            "interrupted_delivery_aggregate_ambiguity": {
+                "constant_delivery_factor": 0.80,
+                "interruption_window_h": [16.0, 20.0],
+                "day1_compensated_delivery_factor": round(comp_factor, 6),
+                "constant_0_to_72h_demand_fraction": round(f72_const_0p80, 6),
+                "interrupted_0_to_72h_demand_fraction": round(f72_interrupted, 6),
+                "hour18_constant_0p80_po2_mmhg": _solve_case(t_half_h=68.0, t_eval_h=18.0, o2_attenuation_factor=0.80)["worst_face_po2_min_mmhg"],
+                "hour18_interrupted_0p00_po2_mmhg": _solve_case(t_half_h=68.0, t_eval_h=18.0, o2_attenuation_factor=0.00)["worst_face_po2_min_mmhg"],
+            },
+        },
+        "bpr16_interface_vs_cell_center_h2o2_audit": {
+            "declared_primary_coordinate": "z = 70.0 um barrier/tissue interface (linear geometric reconstruction across equal-diffusivity bracketing cell centers)",
+            "comparison_cases": bpr16_comparison_rows,
+        },
     }
 
 
@@ -377,6 +606,173 @@ def _extract_ci(
     lo = m - Z_95_TWO_SIDED * s
     hi = m + Z_95_TWO_SIDED * s
     return m, lo, hi, None
+
+
+def evaluate_gate31c_paired_ratio_contrast_bpr17(
+    payload: Mapping[str, Any],
+    *,
+    th_m: Optional[float],
+    th_se: Optional[float],
+    os_th_m: Optional[float],
+    os_th_se: Optional[float],
+    ratio_threshold: float = 0.50,
+) -> Dict[str, Any]:
+    """
+    Propagate uncertainty from BOTH open-sink numerator and limited-exchange denominator
+    for Gate 31-C's ratio criterion (open_sink / limited_exchange >= 0.50) via the equivalent
+    linear contrast d = open - 0.50 * limited >= 0 for positive denominators (BPR-17 / DEC-133).
+
+    Supports three explicit modes:
+      1. Raw paired blocks (`obs_paired_blocks`: list of {limited_h, open_sink_h}, n >= 2):
+         exact Student-t two-sided & one-sided 95% lower bounds on block contrasts d_i.
+      2. Summary moments with explicit pairing metadata (`obs_paired_blocks_n` >= 2 and
+         `obs_open_limited_paired_corr` in [-1, 1]): exact paired Student-t lower bounds
+         using SE_d = sqrt(SE_open^2 + 0.25*SE_lim^2 - 2*0.5*r*SE_open*SE_lim).
+      3. Summary-only without pairing covariance: conservative worst-case Cauchy-Schwarz
+         propagation (r = -1 => SE_d_worst = SE_open + 0.5*SE_lim) so an unavailable
+         correlation never silently admits an inconclusive lot.
+    """
+    holds_out: List[str] = []
+    if th_m is None or th_se is None or os_th_m is None or os_th_se is None:
+        return {
+            "mode": "UNAVAILABLE_MISSING_HALFLIFE_SUMMARY",
+            "contrast_threshold": ratio_threshold,
+            "clears_95pct_two_sided": False,
+            "holds": [],
+        }
+    if th_m <= 0.0:
+        holds_out.append(f"INVALID_NONPOSITIVE_LIMITED_HALFLIFE_MEAN:{th_m}")
+        return {
+            "mode": "INVALID_DENOMINATOR",
+            "contrast_threshold": ratio_threshold,
+            "clears_95pct_two_sided": False,
+            "holds": holds_out,
+        }
+
+    legacy_shortcut_ratio = (os_th_m - Z_95_TWO_SIDED * os_th_se) / th_m
+
+    # Mode 1: Raw paired block observations
+    if "obs_paired_blocks" in payload and payload.get("obs_paired_blocks") is not None:
+        raw_blocks = payload.get("obs_paired_blocks")
+        if not isinstance(raw_blocks, list) or len(raw_blocks) < 2:
+            holds_out.append("INVALID_OBS_PAIRED_BLOCKS_REQUIRES_LIST_LEN_GE_2")
+            return {
+                "mode": "PAIRED_BLOCKS_INVALID",
+                "contrast_threshold": ratio_threshold,
+                "clears_95pct_two_sided": False,
+                "holds": holds_out,
+            }
+        lim_vals: List[float] = []
+        op_vals: List[float] = []
+        for idx, blk in enumerate(raw_blocks):
+            if not isinstance(blk, Mapping):
+                holds_out.append(f"INVALID_PAIRED_BLOCK_TYPE_AT_{idx}")
+                return {"mode": "PAIRED_BLOCKS_INVALID", "clears_95pct_two_sided": False, "holds": holds_out}
+            lv = blk.get("limited_h")
+            ov = blk.get("open_sink_h")
+            if not _is_finite_real(lv) or not _is_finite_real(ov) or float(lv) <= 0.0 or float(ov) <= 0.0:
+                holds_out.append(f"INVALID_PAIRED_BLOCK_VALUE_AT_{idx}")
+                return {"mode": "PAIRED_BLOCKS_INVALID", "clears_95pct_two_sided": False, "holds": holds_out}
+            lim_vals.append(float(lv))
+            op_vals.append(float(ov))
+        arr_l = np.asarray(lim_vals, dtype=float)
+        arr_o = np.asarray(op_vals, dtype=float)
+        diffs = arr_o - ratio_threshold * arr_l
+        n_blk = len(diffs)
+        df = n_blk - 1
+        d_mean = float(np.mean(diffs))
+        d_sd = float(np.std(diffs, ddof=1))
+        d_se = d_sd / math.sqrt(n_blk)
+        t_two = _student_t_ppf_exact(0.975, df)
+        t_one = _student_t_ppf_exact(0.95, df)
+        d_l95_two = d_mean - t_two * d_se
+        d_l95_one = d_mean - t_one * d_se
+        corr = (
+            float(np.corrcoef(arr_l, arr_o)[0, 1])
+            if (np.std(arr_l, ddof=1) > 0.0 and np.std(arr_o, ddof=1) > 0.0)
+            else None
+        )
+        clears = bool(d_l95_two >= 0.0)
+        if not clears:
+            holds_out.append(
+                f"OPEN_SINK_PAIRED_CONTRAST_95CI_BELOW_ZERO:d_mean={d_mean:.4f}h,d_se={d_se:.4f}h,l95_two={d_l95_two:.4f}h,df={df}"
+            )
+        return {
+            "mode": "PAIRED_BLOCKS_STUDENT_T",
+            "n_blocks": n_blk,
+            "df": df,
+            "paired_correlation": round(corr, 6) if corr is not None else None,
+            "contrast_mean_h": round(d_mean, 6),
+            "contrast_se_h": round(d_se, 6),
+            "contrast_l95_two_sided_h": round(d_l95_two, 6),
+            "contrast_l95_one_sided_h": round(d_l95_one, 6),
+            "legacy_numerator_only_ratio_diagnostic": round(legacy_shortcut_ratio, 6),
+            "clears_95pct_two_sided": clears,
+            "holds": holds_out,
+        }
+
+    # Mode 2: Summary moments with explicit pairing metadata (n_blocks + correlation)
+    has_corr = "obs_open_limited_paired_corr" in payload and payload.get("obs_open_limited_paired_corr") is not None
+    has_n = "obs_paired_blocks_n" in payload and payload.get("obs_paired_blocks_n") is not None
+    if has_corr or has_n:
+        raw_r = payload.get("obs_open_limited_paired_corr")
+        raw_n = payload.get("obs_paired_blocks_n")
+        if not has_corr or not _is_finite_real(raw_r) or not (-1.0 <= float(raw_r) <= 1.0):
+            holds_out.append(f"INVALID_OR_MISSING_PAIRED_CORRELATION:{raw_r!r}")
+            return {"mode": "PAIRED_SUMMARY_INVALID", "clears_95pct_two_sided": False, "holds": holds_out}
+        if not has_n or not isinstance(raw_n, int) or isinstance(raw_n, bool) or raw_n < 2:
+            holds_out.append(f"INVALID_OR_MISSING_PAIRED_BLOCKS_N:{raw_n!r}")
+            return {"mode": "PAIRED_SUMMARY_INVALID", "clears_95pct_two_sided": False, "holds": holds_out}
+        r_val = float(raw_r)
+        df = raw_n - 1
+        d_mean = os_th_m - ratio_threshold * th_m
+        d_var = max(0.0, os_th_se**2 + (ratio_threshold * th_se) ** 2 - 2.0 * ratio_threshold * r_val * os_th_se * th_se)
+        d_se = math.sqrt(d_var)
+        t_two = _student_t_ppf_exact(0.975, df)
+        t_one = _student_t_ppf_exact(0.95, df)
+        d_l95_two = d_mean - t_two * d_se
+        d_l95_one = d_mean - t_one * d_se
+        clears = bool(d_l95_two >= 0.0)
+        if not clears:
+            holds_out.append(
+                f"OPEN_SINK_PAIRED_CONTRAST_95CI_BELOW_ZERO:d_mean={d_mean:.4f}h,d_se={d_se:.4f}h,l95_two={d_l95_two:.4f}h,r={r_val:.3f},df={df}"
+            )
+        return {
+            "mode": "PAIRED_SUMMARY_STUDENT_T",
+            "n_blocks": raw_n,
+            "df": df,
+            "paired_correlation": round(r_val, 6),
+            "contrast_mean_h": round(d_mean, 6),
+            "contrast_se_h": round(d_se, 6),
+            "contrast_l95_two_sided_h": round(d_l95_two, 6),
+            "contrast_l95_one_sided_h": round(d_l95_one, 6),
+            "legacy_numerator_only_ratio_diagnostic": round(legacy_shortcut_ratio, 6),
+            "clears_95pct_two_sided": clears,
+            "holds": holds_out,
+        }
+
+    # Mode 3: Summary-only without pairing covariance -> propagate denominator uncertainty conservatively (worst-case r = -1)
+    d_mean = os_th_m - ratio_threshold * th_m
+    d_se_worst = os_th_se + ratio_threshold * th_se
+    d_se_indep = math.sqrt(os_th_se**2 + (ratio_threshold * th_se) ** 2)
+    d_l95_worst = d_mean - Z_95_TWO_SIDED * d_se_worst
+    d_l95_indep = d_mean - Z_95_TWO_SIDED * d_se_indep
+    clears = bool(d_l95_worst >= 0.0)
+    if not clears:
+        holds_out.append(
+            f"OPEN_SINK_RATIO_UNPAIRED_DENOMINATOR_UNCERTAINTY_INCONCLUSIVE:d_mean={d_mean:.4f}h,se_worst={d_se_worst:.4f}h,l95_worst={d_l95_worst:.4f}h"
+        )
+    return {
+        "mode": "UNPAIRED_CONSERVATIVE_DENOMINATOR_PROPAGATION",
+        "contrast_mean_h": round(d_mean, 6),
+        "contrast_se_worst_case_h": round(d_se_worst, 6),
+        "contrast_se_uncorrelated_h": round(d_se_indep, 6),
+        "contrast_l95_worst_case_h": round(d_l95_worst, 6),
+        "contrast_l95_uncorrelated_h": round(d_l95_indep, 6),
+        "legacy_numerator_only_ratio_diagnostic": round(legacy_shortcut_ratio, 6),
+        "clears_95pct_two_sided": clears,
+        "holds": holds_out,
+    }
 
 
 def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
@@ -494,13 +890,19 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
                 f"CAO2_INVENTORY_OUTSIDE_CONSERVED_791P5MG_BAND:mg={inv_f:.2f}_not_in_[{CONSERVED_CAO2_MG_MIN},{CONSERVED_CAO2_MG_MAX}]"
             )
 
-    t50_horizon = payload.get("vascular_midpoint_horizon_h", 36.0)
-    if not _is_finite_real(t50_horizon) or float(t50_horizon) not in (36.0, 60.0):
-        holds.append(f"INVALID_VASCULAR_MIDPOINT_HORIZON_H:{t50_horizon!r}")
-        t_half_upper_limit = 68.0
+    t50_valid = False
+    t50_horizon: Optional[float] = None
+    t_half_upper_limit: Optional[float] = None
+    if "vascular_midpoint_horizon_h" not in payload:
+        holds.append("MISSING_VASCULAR_MIDPOINT_HORIZON_H")
     else:
-        t50_horizon = float(t50_horizon)
-        t_half_upper_limit = 87.0 if t50_horizon == 36.0 else 68.0
+        raw_t50 = payload.get("vascular_midpoint_horizon_h")
+        if not _is_finite_real(raw_t50) or float(raw_t50) not in (36.0, 60.0):
+            holds.append(f"INVALID_VASCULAR_MIDPOINT_HORIZON_H:{raw_t50!r}")
+        else:
+            t50_valid = True
+            t50_horizon = float(raw_t50)
+            t_half_upper_limit = 87.0 if t50_horizon == 36.0 else 68.0
 
     th_m, th_l95, th_u95, err = _extract_ci(payload, "obs_cao2_release_half_life_h", "obs_cao2_release_half_life_se_h")
     if err:
@@ -509,16 +911,24 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
         assert th_l95 is not None and th_u95 is not None
         if th_l95 < 34.0:
             hard_stops.append(f"CAO2_HALFLIFE_BURST_BELOW_34H_FLOOR:l95={th_l95:.4f}")
-        if th_u95 > t_half_upper_limit:
+        if t50_valid and t_half_upper_limit is not None and t50_horizon is not None:
+            if th_u95 > t_half_upper_limit:
+                hard_stops.append(
+                    f"CAO2_HALFLIFE_EXCEEDS_UPPER_WINDOW:u95={th_u95:.4f}>limit={t_half_upper_limit:.1f}_at_t50={t50_horizon:.0f}h"
+                )
+        elif th_u95 > 87.0:
+            # Exceeds maximum allowed window under BOTH explicit timings (36 h and 60 h) -> hard stop keeps precedence.
             hard_stops.append(
-                f"CAO2_HALFLIFE_EXCEEDS_UPPER_WINDOW:u95={th_u95:.4f}>limit={t_half_upper_limit:.1f}_at_t50={t50_horizon:.0f}h"
+                f"CAO2_HALFLIFE_EXCEEDS_UPPER_WINDOW_BOTH_TIMINGS:u95={th_u95:.4f}>max_limit=87.0"
             )
 
     kl_code = payload.get("obs_cao2_kinetic_law_code")
     if not isinstance(kl_code, int) or isinstance(kl_code, bool) or kl_code not in (0, 1, 2):
         holds.append(f"MISSING_OR_INVALID_KINETIC_LAW_CODE:{kl_code!r}")
-    elif kl_code == 2 and t50_horizon == 60.0:
+    elif kl_code == 2 and t50_valid and t50_horizon == 60.0:
         hard_stops.append("GINSTLING_BROUNSHTEIN_DIFFUSION_LAW_NO_PASSING_WINDOW_AT_T50_60H")
+    elif kl_code == 2 and not t50_valid:
+        holds.append("GINSTLING_BROUNSHTEIN_REQUIRES_EXPLICIT_VASCULAR_HORIZON_AND_60H_RESCUE")
     elif kl_code == 2:
         holds.append("GINSTLING_BROUNSHTEIN_REQUIRES_S9_ESCALATION_AND_60H_RESCUE")
 
@@ -578,16 +988,29 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
     os_th_m, os_th_l95, os_th_u95, err = _extract_ci(
         payload, "obs_open_sink_cao2_half_life_h", "obs_open_sink_cao2_half_life_se_h"
     )
+    th_se_val = float(payload["obs_cao2_release_half_life_se_h"]) if (th_m is not None and _is_finite_real(payload.get("obs_cao2_release_half_life_se_h"))) else None
+    os_th_se_val = float(payload["obs_open_sink_cao2_half_life_se_h"]) if (os_th_m is not None and _is_finite_real(payload.get("obs_open_sink_cao2_half_life_se_h"))) else None
+    paired_contrast_eval: Dict[str, Any] = {}
     if err:
         holds.append(err)
     else:
         assert os_th_l95 is not None and os_th_u95 is not None
         if os_th_l95 < 34.0:
             hard_stops.append(f"OPEN_SINK_HALFLIFE_BURST_BELOW_34H_FLOOR:l95={os_th_l95:.4f}")
-        if os_th_u95 > t_half_upper_limit:
-            hard_stops.append(f"OPEN_SINK_HALFLIFE_EXCEEDS_UPPER_WINDOW:u95={os_th_u95:.4f}")
-        if th_m is not None and th_m > 0.0 and os_th_l95 / th_m < 0.50:
-            holds.append(f"OPEN_SINK_SEVERE_ACCELERATION_RATIO_LT_0P50:ratio={os_th_l95 / th_m:.4f}")
+        if t50_valid and t_half_upper_limit is not None:
+            if os_th_u95 > t_half_upper_limit:
+                hard_stops.append(f"OPEN_SINK_HALFLIFE_EXCEEDS_UPPER_WINDOW:u95={os_th_u95:.4f}")
+        elif os_th_u95 > 87.0:
+            hard_stops.append(f"OPEN_SINK_HALFLIFE_EXCEEDS_UPPER_WINDOW_BOTH_TIMINGS:u95={os_th_u95:.4f}>87.0")
+        paired_contrast_eval = evaluate_gate31c_paired_ratio_contrast_bpr17(
+            payload,
+            th_m=th_m,
+            th_se=th_se_val,
+            os_th_m=os_th_m,
+            os_th_se=os_th_se_val,
+            ratio_threshold=0.50,
+        )
+        holds.extend(paired_contrast_eval.get("holds", []))
 
     os_h2_m, _, os_h2_u95, err = _extract_ci(
         payload, "obs_open_sink_islet_plane_h2o2_max_uM", "obs_open_sink_islet_plane_h2o2_max_se_uM"
@@ -604,8 +1027,9 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
         "design_family": design,
         "product_route_id": route,
         "lot_id": lot_id,
-        "vascular_midpoint_horizon_h": t50_horizon,
-        "t_half_passing_window_h": [34.0, t_half_upper_limit],
+        "vascular_midpoint_horizon_h": t50_horizon if t50_valid else None,
+        "vascular_midpoint_horizon_valid": t50_valid,
+        "t_half_passing_window_h": [34.0, t_half_upper_limit] if (t50_valid and t_half_upper_limit is not None) else None,
         "obs_microbead_d99_u95_um": round(d99_u95, 4) if d99_u95 is not None else None,
         "obs_t_half_95ci_h": [round(th_l95, 4), round(th_u95, 4)] if (th_l95 is not None and th_u95 is not None) else None,
         "obs_open_sink_t_half_95ci_h": (
@@ -615,6 +1039,7 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
         "obs_cumulative_72h_o2_l95": round(o2_72_l95, 4) if o2_72_l95 is not None else None,
         "obs_islet_plane_h2o2_u95_uM": round(h2o2_u95, 4) if h2o2_u95 is not None else None,
         "obs_open_sink_h2o2_u95_uM": round(os_h2_u95, 4) if os_h2_u95 is not None else None,
+        "gate31c_paired_ratio_contrast_bpr17": paired_contrast_eval,
     })
 
     # Fail-first precedence: hard stops always override holds
