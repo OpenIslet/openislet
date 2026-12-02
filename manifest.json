@@ -272,12 +272,12 @@
       "bytes": 1157
     },
     "ISLET-1-BLUEPRINT.md": {
-      "sha256": "b1f8c01fa1d2d7257b1805092f79cc0b2a6f23956782b132996e53a23f7901bf",
-      "bytes": 254836
+      "sha256": "e70f422c04e7e315011f5bba72146e265fbc9b2cc48443b7c3a16339446a04e5",
+      "bytes": 259404
     },
     "README.md": {
-      "sha256": "fa729a754c51723be8c8b1f3886f0a3ad90e42814b1842832461a28c3c4244f0",
-      "bytes": 8674
+      "sha256": "930b4afaaad29d46c73f72b58e08de6817c893b62e25bde0084d3f257abaea8f",
+      "bytes": 9238
     },
     "docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md": {
       "sha256": "54ac265fd0cab3854fcda79ebb59d53cd2bb95607c0431be896592c1910b72a4",
@@ -308,8 +308,8 @@
       "bytes": 32751
     },
     "docs/STAGE-0-EXECUTION-PLAYBOOK.md": {
-      "sha256": "054d0467cee36b28fcc3fab804845ec84032b2fb98a7588c4da65515ced71722",
-      "bytes": 242551
+      "sha256": "94df6dec68be73dd81a11e8450317003b07ce2ec05be593f8024351e95aa015f",
+      "bytes": 246757
     },
     "docs/SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md": {
       "sha256": "bb13686ae2d494bfd999c19b6150914f49d72e58373a6669d706f2d35911a5bb",
