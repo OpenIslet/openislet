@@ -7,7 +7,7 @@
   "generated_date": "2026-12-01",
   "live_odds_delta_pp": 0.0,
   "side_contract_path": "data/protocols/iip0045_cao2_coupled_gate31_side_contract_v0.8.0.json",
-  "side_contract_sha256": "36461d9b90fdb718be36e9e94724ae45f8a651870f47f31f2acfe82a2cca0df5",
+  "side_contract_sha256": "7a63a81eab14f6cdcdd78317dc3e0736afb667f4bc275469d36caa80fa283cfb",
   "zero_lims_touch_invariance": {
     "wetlab_contract_not_imported": true,
     "frozen_lims_files": {
@@ -1564,6 +1564,139 @@
         "GINSTLING_BROUNSHTEIN_DIFFUSION_LAW_NO_PASSING_WINDOW_AT_T50_60H"
       ],
       "holds": []
+    }
+  },
+  "dec134_stage0_release_policy_verification": {
+    "policy_decision_id": "DEC-134",
+    "legacy_36h_default_physical_lots_count": 0,
+    "reference_release_lot_evaluation": {
+      "gate_id": "GATE-31",
+      "contribution_id": "IIP-0045",
+      "decision_id": "DEC-125",
+      "policy_decision_id": "DEC-134",
+      "verdict": "PASS_GATE_31_COUPLED_CAO2_LOT",
+      "exit_code": 0,
+      "release_authorizing": true,
+      "hard_stops": [],
+      "holds": [],
+      "diagnostics": {
+        "design_family": "X",
+        "product_route_id": "ROUTE_1_CAO2_390UM_EXPANDED_PLANAR_BARRIER",
+        "lot_id": "LOT-GATE31-REF-001",
+        "vascular_midpoint_horizon_h": 60.0,
+        "vascular_midpoint_horizon_valid": true,
+        "t_half_passing_window_h": [
+          34.0,
+          68.0
+        ],
+        "obs_microbead_d99_u95_um": 48.356,
+        "obs_t_half_95ci_h": [
+          52.0801,
+          59.9199
+        ],
+        "obs_open_sink_t_half_95ci_h": [
+          42.9721,
+          50.0279
+        ],
+        "obs_hour0_to_24h_o2_l95": 0.8812,
+        "obs_cumulative_72h_o2_l95": 0.2806,
+        "obs_islet_plane_h2o2_u95_uM": 1.544,
+        "obs_open_sink_h2o2_u95_uM": 2.0028,
+        "gate31c_paired_ratio_contrast_bpr17": {
+          "mode": "PAIRED_BLOCKS_STUDENT_T",
+          "n_blocks": 6,
+          "df": 5,
+          "paired_correlation": 0.993361,
+          "contrast_mean_h": 18.5,
+          "contrast_se_h": 0.253311,
+          "contrast_l95_two_sided_h": 17.848842,
+          "contrast_l95_one_sided_h": 17.989565,
+          "legacy_numerator_only_ratio_diagnostic": 0.767358,
+          "clears_95pct_two_sided": true,
+          "clears_95pct_one_sided": true,
+          "holds": []
+        },
+        "dec134_stage0_bench_policy": {
+          "policy_decision_id": "DEC-134",
+          "authoritative_vascular_midpoint_h": 60.0,
+          "sub_15mmhg_excursion_cap_h": 4.0,
+          "hard_hypoxia_floor_mmhg": 10.0,
+          "obs_po2_below_15mmhg_cumulative_h": 0.0,
+          "obs_po2_min_mmhg": 16.15,
+          "authoritative_h2o2_coordinate": "BARRIER_TISSUE_INTERFACE_Z_70P0_UM",
+          "gate31c_one_sided_95_paired_contrast": {
+            "mode": "PAIRED_BLOCKS_STUDENT_T",
+            "n_blocks": 6,
+            "df": 5,
+            "paired_correlation": 0.993361,
+            "contrast_mean_h": 18.5,
+            "contrast_se_h": 0.253311,
+            "contrast_l95_two_sided_h": 17.848842,
+            "contrast_l95_one_sided_h": 17.989565,
+            "legacy_numerator_only_ratio_diagnostic": 0.767358,
+            "clears_95pct_two_sided": true,
+            "clears_95pct_one_sided": true,
+            "holds": []
+          },
+          "dec134_legacy_36h_default_physical_lots_count": 0
+        }
+      }
+    },
+    "negative_control_matrix": {
+      "sensitivity_36h_hold": {
+        "verdict": "HOLD_GATE_31_INCOMPLETE_OR_TIER1_MARGIN",
+        "exit_code": 2,
+        "release_authorizing": false,
+        "hard_stops": [],
+        "holds": [
+          "DEC134_36H_IS_SENSITIVITY_ONLY_60H_PRIMARY_REQUIRED"
+        ]
+      },
+      "excursion_over_4h_fail": {
+        "verdict": "FAIL_HARD_STOP_GATE_31_COUPLED_CAO2_LOT",
+        "exit_code": 3,
+        "release_authorizing": false,
+        "hard_stops": [
+          "DEC134_PO2_BELOW_15MMHG_EXCURSION_EXCEEDS_4H_CAP:hours=4.500"
+        ],
+        "holds": []
+      },
+      "hypoxia_below_10mmhg_fail": {
+        "verdict": "FAIL_HARD_STOP_GATE_31_COUPLED_CAO2_LOT",
+        "exit_code": 3,
+        "release_authorizing": false,
+        "hard_stops": [
+          "DEC134_PO2_MIN_BREACHES_10MMHG_HARD_FLOOR:po2_min=9.500"
+        ],
+        "holds": []
+      },
+      "h2o2_cell_center_72p5um_hold": {
+        "verdict": "HOLD_GATE_31_INCOMPLETE_OR_TIER1_MARGIN",
+        "exit_code": 2,
+        "release_authorizing": false,
+        "hard_stops": [],
+        "holds": [
+          "DEC134_H2O2_NOT_AT_Z70P0_INTERFACE:LIMITED_EXCHANGE:site='FIRST_TISSUE_CELL_CENTER_Z_72P5_UM',z_um=72.5"
+        ]
+      },
+      "paired_blocks_n4_lt_6_hold": {
+        "verdict": "HOLD_GATE_31_INCOMPLETE_OR_TIER1_MARGIN",
+        "exit_code": 2,
+        "release_authorizing": false,
+        "hard_stops": [],
+        "holds": [
+          "DEC134_GATE31C_REQUIRES_PAIRED_BLOCKS_N_GE_6:n_blocks=4"
+        ]
+      },
+      "unpaired_summary_only_hold": {
+        "verdict": "HOLD_GATE_31_INCOMPLETE_OR_TIER1_MARGIN",
+        "exit_code": 2,
+        "release_authorizing": false,
+        "hard_stops": [],
+        "holds": [
+          "DEC134_GATE31C_REQUIRES_PAIRED_BLOCKS_N_GE_6:mode=UNPAIRED_CONSERVATIVE_DENOMINATOR_PROPAGATION"
+        ]
+      }
     }
   }
 }

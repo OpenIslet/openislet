@@ -24415,6 +24415,20 @@
     "device_insulin_transit_shape_sensitivity_bpr15": {
       "finding_id": "BPR-15",
       "decision_id": "DEC-133",
+      "dec134_locked_washout_tail_gate": {
+        "decision_id": "DEC-134",
+        "t50_max_min": 4.5,
+        "mean_transit_max_min": 5.5,
+        "t90_max_min": 11.0,
+        "required_end_remaining_fraction_max": 0.1,
+        "min_observation_window_min": 15.0,
+        "mass_recovery_fraction_range": [
+          0.8,
+          1.2
+        ],
+        "all_passing_controls_pass_dec134": true,
+        "all_failing_counterexamples_rejected_by_dec134": true
+      },
       "conditional_scope": "HALF_TIME_SCREEN_CONDITIONAL_ON_ASSUMED_TWO_SERIAL_STAGE_TRANSFER_CURVE",
       "reference_t_pub_min": 5.17,
       "shared_step_down_t50_min": 4.338527,
@@ -24429,7 +24443,8 @@
           "step_down_t90_min": 10.054927,
           "fraction_remaining_at_15min_pct": 2.054,
           "simulated_exercise_glucose_nadir_mM": 3.50048,
-          "passes_3p50_mM_screen": true
+          "passes_3p50_mM_screen": true,
+          "passes_dec134_washout_tail_gate": true
         },
         {
           "curve_id": "one_exponential_passage_same_t50",
@@ -24439,7 +24454,8 @@
           "step_down_t90_min": 14.412275,
           "fraction_remaining_at_15min_pct": 9.1038,
           "simulated_exercise_glucose_nadir_mM": 3.457694,
-          "passes_3p50_mM_screen": false
+          "passes_3p50_mM_screen": false,
+          "passes_dec134_washout_tail_gate": false
         },
         {
           "curve_id": "two_parallel_80pct_fast_20pct_slow_same_t50",
@@ -24449,7 +24465,8 @@
           "step_down_t90_min": 19.172922,
           "fraction_remaining_at_15min_pct": 14.0129,
           "simulated_exercise_glucose_nadir_mM": 3.430707,
-          "passes_3p50_mM_screen": false
+          "passes_3p50_mM_screen": false,
+          "passes_dec134_washout_tail_gate": false
         },
         {
           "curve_id": "mean_and_median_matched_50pct_erlang4_50pct_exp",
@@ -24459,7 +24476,8 @@
           "step_down_t90_min": 9.910473,
           "fraction_remaining_at_15min_pct": 2.9011,
           "simulated_exercise_glucose_nadir_mM": 3.503367,
-          "passes_3p50_mM_screen": true
+          "passes_3p50_mM_screen": true,
+          "passes_dec134_washout_tail_gate": true
         },
         {
           "curve_id": "mean_and_median_matched_85pct_erlang3_15pct_exp",
@@ -24469,10 +24487,11 @@
           "step_down_t90_min": 9.361781,
           "fraction_remaining_at_15min_pct": 2.2873,
           "simulated_exercise_glucose_nadir_mM": 3.502288,
-          "passes_3p50_mM_screen": true
+          "passes_3p50_mM_screen": true,
+          "passes_dec134_washout_tail_gate": true
         }
       ],
-      "owner_boundary_note": "Measured whole-device raw washout traces (with mass recovery, late tail fraction, and observation window) must be evaluated directly through the glucose challenge; traces ending before bounding the late tail leave extrapolation unresolved. Acceptable washout tail and clinical safety limits belong to device and clinical leads."
+      "owner_boundary_note": "DEC-134 locks the Stage-0 bench perifusion washout tail gate (trace run to <= 10% remaining with 80-120% mass recovery, t50 <= 4.50 min, mean transit <= 5.50 min, t90 <= 11.0 min), revisable with physical whole-device perifusion data. Direct human exercise-challenge and multi-year CGM durability endpoints remain parked on the Stage 4-5 Pre-IND Clinical Checklist."
     },
     "t1d_null_graft_and_viable_dose_response_controls_v80_008": [
       {

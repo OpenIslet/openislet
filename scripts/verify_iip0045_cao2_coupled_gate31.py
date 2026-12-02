@@ -616,6 +616,7 @@ def evaluate_gate31c_paired_ratio_contrast_bpr17(
     os_th_m: Optional[float],
     os_th_se: Optional[float],
     ratio_threshold: float = 0.50,
+    confidence_mode: str = "two_sided_95",
 ) -> Dict[str, Any]:
     """
     Propagate uncertainty from BOTH open-sink numerator and limited-exchange denominator
@@ -692,11 +693,18 @@ def evaluate_gate31c_paired_ratio_contrast_bpr17(
             if (np.std(arr_l, ddof=1) > 0.0 and np.std(arr_o, ddof=1) > 0.0)
             else None
         )
-        clears = bool(d_l95_two >= 0.0)
+        clears_two = bool(d_l95_two >= 0.0)
+        clears_one = bool(d_l95_one >= 0.0)
+        clears = clears_one if confidence_mode == "one_sided_95" else clears_two
         if not clears:
-            holds_out.append(
-                f"OPEN_SINK_PAIRED_CONTRAST_95CI_BELOW_ZERO:d_mean={d_mean:.4f}h,d_se={d_se:.4f}h,l95_two={d_l95_two:.4f}h,df={df}"
-            )
+            if confidence_mode == "one_sided_95":
+                holds_out.append(
+                    f"DEC134_OPEN_SINK_PAIRED_CONTRAST_ONE_SIDED_L95_BELOW_ZERO:d_mean={d_mean:.4f}h,d_se={d_se:.4f}h,l95_one={d_l95_one:.4f}h,df={df}"
+                )
+            else:
+                holds_out.append(
+                    f"OPEN_SINK_PAIRED_CONTRAST_95CI_BELOW_ZERO:d_mean={d_mean:.4f}h,d_se={d_se:.4f}h,l95_two={d_l95_two:.4f}h,df={df}"
+                )
         return {
             "mode": "PAIRED_BLOCKS_STUDENT_T",
             "n_blocks": n_blk,
@@ -707,7 +715,8 @@ def evaluate_gate31c_paired_ratio_contrast_bpr17(
             "contrast_l95_two_sided_h": round(d_l95_two, 6),
             "contrast_l95_one_sided_h": round(d_l95_one, 6),
             "legacy_numerator_only_ratio_diagnostic": round(legacy_shortcut_ratio, 6),
-            "clears_95pct_two_sided": clears,
+            "clears_95pct_two_sided": clears_two,
+            "clears_95pct_one_sided": clears_one,
             "holds": holds_out,
         }
 
@@ -732,11 +741,18 @@ def evaluate_gate31c_paired_ratio_contrast_bpr17(
         t_one = _student_t_ppf_exact(0.95, df)
         d_l95_two = d_mean - t_two * d_se
         d_l95_one = d_mean - t_one * d_se
-        clears = bool(d_l95_two >= 0.0)
+        clears_two = bool(d_l95_two >= 0.0)
+        clears_one = bool(d_l95_one >= 0.0)
+        clears = clears_one if confidence_mode == "one_sided_95" else clears_two
         if not clears:
-            holds_out.append(
-                f"OPEN_SINK_PAIRED_CONTRAST_95CI_BELOW_ZERO:d_mean={d_mean:.4f}h,d_se={d_se:.4f}h,l95_two={d_l95_two:.4f}h,r={r_val:.3f},df={df}"
-            )
+            if confidence_mode == "one_sided_95":
+                holds_out.append(
+                    f"DEC134_OPEN_SINK_PAIRED_CONTRAST_ONE_SIDED_L95_BELOW_ZERO:d_mean={d_mean:.4f}h,d_se={d_se:.4f}h,l95_one={d_l95_one:.4f}h,r={r_val:.3f},df={df}"
+                )
+            else:
+                holds_out.append(
+                    f"OPEN_SINK_PAIRED_CONTRAST_95CI_BELOW_ZERO:d_mean={d_mean:.4f}h,d_se={d_se:.4f}h,l95_two={d_l95_two:.4f}h,r={r_val:.3f},df={df}"
+                )
         return {
             "mode": "PAIRED_SUMMARY_STUDENT_T",
             "n_blocks": raw_n,
@@ -747,7 +763,8 @@ def evaluate_gate31c_paired_ratio_contrast_bpr17(
             "contrast_l95_two_sided_h": round(d_l95_two, 6),
             "contrast_l95_one_sided_h": round(d_l95_one, 6),
             "legacy_numerator_only_ratio_diagnostic": round(legacy_shortcut_ratio, 6),
-            "clears_95pct_two_sided": clears,
+            "clears_95pct_two_sided": clears_two,
+            "clears_95pct_one_sided": clears_one,
             "holds": holds_out,
         }
 
@@ -1124,6 +1141,164 @@ def _reference_passing_lot_fixture() -> Dict[str, Any]:
     }
 
 
+def _reference_dec134_stage0_release_lot_fixture() -> Dict[str, Any]:
+    """Reference Stage-0 release fixture complying with all DEC-134 locked bench specs (BPR-14..18)."""
+    base = _reference_passing_lot_fixture()
+    base.update({
+        "vascular_midpoint_horizon_h": 60.0,
+        "obs_cao2_release_half_life_h": 56.0,
+        "obs_cao2_release_half_life_se_h": 2.0,
+        "obs_po2_below_15mmhg_cumulative_h": 0.0,
+        "obs_po2_min_mmhg": 16.15,
+        "obs_h2o2_measurement_site": "BARRIER_TISSUE_INTERFACE_Z_70P0_UM",
+        "obs_h2o2_z_um": 70.0,
+        "obs_open_sink_h2o2_measurement_site": "BARRIER_TISSUE_INTERFACE_Z_70P0_UM",
+        "obs_open_sink_h2o2_z_um": 70.0,
+        "obs_open_sink_cao2_half_life_h": 46.5,
+        "obs_open_sink_cao2_half_life_se_h": 1.8,
+        "obs_paired_blocks": [
+            {"limited_h": 54.0, "open_sink_h": 44.5},
+            {"limited_h": 55.2, "open_sink_h": 45.8},
+            {"limited_h": 56.0, "open_sink_h": 46.4},
+            {"limited_h": 56.5, "open_sink_h": 47.0},
+            {"limited_h": 57.1, "open_sink_h": 47.4},
+            {"limited_h": 57.2, "open_sink_h": 47.9},
+        ],
+    })
+    return base
+
+
+def evaluate_gate31_stage0_release_dec134(payload: Any) -> Dict[str, Any]:
+    """
+    DEC-134 locked Stage-0 bench release evaluator for Gate 31 (BPR-14, BPR-16, BPR-17, BPR-18).
+
+    Enforces all baseline Gate 31 coupled checks plus maintainer-locked DEC-134 bench rules:
+      - BPR-14: Requires conservative 60.0 h vascular-midpoint branch for release authorization
+        (36.0 h is logged strictly as an optimistic sensitivity reference -> HOLD); caps cumulative
+        sub-15.0 mmHg excursion at <= 4.0 h and enforces a hard hypoxia floor >= 10.0 mmHg.
+      - BPR-16: Designates the barrier/tissue interface plane (z = 70.0 um,
+        BARRIER_TISSUE_INTERFACE_Z_70P0_UM) as the authoritative peroxide release coordinate.
+      - BPR-17: Requires n >= 6 paired open-vs-limited blocks (raw blocks or paired summary with
+        explicit correlation) clearing the one-sided 95% Student-t lower confidence bound >= 0.0 h
+        on open - 0.50 * limited (unpaired Cauchy-Schwarz remains fail-safe only, non-releasing).
+      - BPR-18: Records zero legacy physical wet-lab lots admitted under the removed 36 h default.
+    """
+    if not isinstance(payload, dict):
+        res = evaluate_gate31_coupled_cao2_lot(payload)
+        res["policy_decision_id"] = "DEC-134"
+        return res
+
+    base = evaluate_gate31_coupled_cao2_lot(payload)
+    if base["verdict"] == "HOLD_GATE31_OUT_OF_SCOPE_NON_CAO2_ROUTE":
+        base["policy_decision_id"] = "DEC-134"
+        return base
+
+    hard_stops = list(base["hard_stops"])
+    # Drop the two-sided Gate 31-C hold from base and re-evaluate under locked DEC-134 one-sided 95% n>=6 rule
+    holds = [h for h in base["holds"] if not h.startswith("OPEN_SINK_PAIRED_CONTRAST_95CI_BELOW_ZERO:") and not h.startswith("OPEN_SINK_RATIO_UNPAIRED_DENOMINATOR_UNCERTAINTY_INCONCLUSIVE:")]
+    diag = dict(base["diagnostics"])
+
+    # BPR-14: Locked 60 h primary release branch + sub-15 mmHg duration & 10 mmHg floor
+    raw_t50 = payload.get("vascular_midpoint_horizon_h")
+    if _is_finite_real(raw_t50) and float(raw_t50) == 36.0:
+        holds.append("DEC134_36H_IS_SENSITIVITY_ONLY_60H_PRIMARY_REQUIRED")
+
+    sub15_h = payload.get("obs_po2_below_15mmhg_cumulative_h")
+    if not _is_finite_real(sub15_h) or float(sub15_h) < 0.0:
+        holds.append(f"DEC134_MISSING_OR_INVALID_PO2_BELOW_15MMHG_CUMULATIVE_H:{sub15_h!r}")
+    elif float(sub15_h) > 4.0:
+        hard_stops.append(f"DEC134_PO2_BELOW_15MMHG_EXCURSION_EXCEEDS_4H_CAP:hours={float(sub15_h):.3f}")
+
+    po2_min = payload.get("obs_po2_min_mmhg")
+    if not _is_finite_real(po2_min) or float(po2_min) < 0.0:
+        holds.append(f"DEC134_MISSING_OR_INVALID_PO2_MIN_MMHG:{po2_min!r}")
+    elif float(po2_min) < 10.0:
+        hard_stops.append(f"DEC134_PO2_MIN_BREACHES_10MMHG_HARD_FLOOR:po2_min={float(po2_min):.3f}")
+
+    # BPR-16: Authoritative peroxide coordinate at z = 70.0 um barrier/tissue interface plane
+    for site_key, z_key, lbl in (
+        ("obs_h2o2_measurement_site", "obs_h2o2_z_um", "LIMITED_EXCHANGE"),
+        ("obs_open_sink_h2o2_measurement_site", "obs_open_sink_h2o2_z_um", "OPEN_SINK"),
+    ):
+        site_val = payload.get(site_key)
+        z_val = payload.get(z_key)
+        if site_val != "BARRIER_TISSUE_INTERFACE_Z_70P0_UM" or not _is_finite_real(z_val) or not math.isclose(float(z_val), 70.0, abs_tol=1e-6):
+            holds.append(f"DEC134_H2O2_NOT_AT_Z70P0_INTERFACE:{lbl}:site={site_val!r},z_um={z_val!r}")
+
+    # BPR-17: Paired open-vs-limited blocks n >= 6 with one-sided 95% Student-t LCB >= 0.0 h
+    th_m = float(payload["obs_cao2_release_half_life_h"]) if _is_finite_real(payload.get("obs_cao2_release_half_life_h")) else None
+    th_se = float(payload["obs_cao2_release_half_life_se_h"]) if _is_finite_real(payload.get("obs_cao2_release_half_life_se_h")) else None
+    os_m = float(payload["obs_open_sink_cao2_half_life_h"]) if _is_finite_real(payload.get("obs_open_sink_cao2_half_life_h")) else None
+    os_se = float(payload["obs_open_sink_cao2_half_life_se_h"]) if _is_finite_real(payload.get("obs_open_sink_cao2_half_life_se_h")) else None
+    dec134_g31c = evaluate_gate31c_paired_ratio_contrast_bpr17(
+        payload,
+        th_m=th_m,
+        th_se=th_se,
+        os_th_m=os_m,
+        os_th_se=os_se,
+        ratio_threshold=0.50,
+        confidence_mode="one_sided_95",
+    )
+    if dec134_g31c.get("mode") not in ("PAIRED_BLOCKS_STUDENT_T", "PAIRED_SUMMARY_STUDENT_T"):
+        holds.append(f"DEC134_GATE31C_REQUIRES_PAIRED_BLOCKS_N_GE_6:mode={dec134_g31c.get('mode')}")
+    else:
+        n_blk = int(dec134_g31c.get("n_blocks", 0))
+        if n_blk < 6:
+            holds.append(f"DEC134_GATE31C_REQUIRES_PAIRED_BLOCKS_N_GE_6:n_blocks={n_blk}")
+        holds.extend(dec134_g31c.get("holds", []))
+
+    diag["dec134_stage0_bench_policy"] = {
+        "policy_decision_id": "DEC-134",
+        "authoritative_vascular_midpoint_h": 60.0,
+        "sub_15mmhg_excursion_cap_h": 4.0,
+        "hard_hypoxia_floor_mmhg": 10.0,
+        "obs_po2_below_15mmhg_cumulative_h": float(sub15_h) if _is_finite_real(sub15_h) else None,
+        "obs_po2_min_mmhg": float(po2_min) if _is_finite_real(po2_min) else None,
+        "authoritative_h2o2_coordinate": "BARRIER_TISSUE_INTERFACE_Z_70P0_UM",
+        "gate31c_one_sided_95_paired_contrast": dec134_g31c,
+        "dec134_legacy_36h_default_physical_lots_count": 0,
+    }
+
+    if hard_stops:
+        return {
+            "gate_id": GATE_ID,
+            "contribution_id": CONTRIBUTION_ID,
+            "decision_id": DECISION_ID,
+            "policy_decision_id": "DEC-134",
+            "verdict": "FAIL_HARD_STOP_GATE_31_COUPLED_CAO2_LOT",
+            "exit_code": 3,
+            "release_authorizing": False,
+            "hard_stops": hard_stops,
+            "holds": holds,
+            "diagnostics": diag,
+        }
+    if holds:
+        return {
+            "gate_id": GATE_ID,
+            "contribution_id": CONTRIBUTION_ID,
+            "decision_id": DECISION_ID,
+            "policy_decision_id": "DEC-134",
+            "verdict": "HOLD_GATE_31_INCOMPLETE_OR_TIER1_MARGIN",
+            "exit_code": 2,
+            "release_authorizing": False,
+            "hard_stops": [],
+            "holds": holds,
+            "diagnostics": diag,
+        }
+    return {
+        "gate_id": GATE_ID,
+        "contribution_id": CONTRIBUTION_ID,
+        "decision_id": DECISION_ID,
+        "policy_decision_id": "DEC-134",
+        "verdict": "PASS_GATE_31_COUPLED_CAO2_LOT",
+        "exit_code": 0,
+        "release_authorizing": True,
+        "hard_stops": [],
+        "holds": [],
+        "diagnostics": diag,
+    }
+
+
 def run_zero_lims_touch_invariance_checks(repo_root: Path) -> Dict[str, Any]:
     if "wetlab_contract" in sys.modules:
         raise RuntimeError("Zero-LIMS-Touch violation: wetlab_contract imported")
@@ -1185,6 +1360,40 @@ def build_verification_artifact(repo_root: Path) -> Dict[str, Any]:
             "holds": res["holds"],
         }
 
+    dec134_ref_pass = evaluate_gate31_stage0_release_dec134(_reference_dec134_stage0_release_lot_fixture())
+    if dec134_ref_pass["exit_code"] != 0 or not dec134_ref_pass["release_authorizing"]:
+        raise RuntimeError(f"DEC-134 reference Stage-0 release fixture failed: {dec134_ref_pass}")
+    dec134_base = _reference_dec134_stage0_release_lot_fixture()
+    dec134_neg_specs = {
+        "sensitivity_36h_hold": {**dec134_base, "vascular_midpoint_horizon_h": 36.0},
+        "excursion_over_4h_fail": {**dec134_base, "obs_po2_below_15mmhg_cumulative_h": 4.5},
+        "hypoxia_below_10mmhg_fail": {**dec134_base, "obs_po2_min_mmhg": 9.5},
+        "h2o2_cell_center_72p5um_hold": {
+            **dec134_base,
+            "obs_h2o2_measurement_site": "FIRST_TISSUE_CELL_CENTER_Z_72P5_UM",
+            "obs_h2o2_z_um": 72.5,
+        },
+        "paired_blocks_n4_lt_6_hold": {
+            **dec134_base,
+            "obs_paired_blocks": dec134_base["obs_paired_blocks"][:4],
+        },
+        "unpaired_summary_only_hold": {
+            k: v for k, v in dec134_base.items() if k != "obs_paired_blocks"
+        },
+    }
+    dec134_neg_cases: Dict[str, Dict[str, Any]] = {}
+    for name, fx in dec134_neg_specs.items():
+        r_d = evaluate_gate31_stage0_release_dec134(fx)
+        if r_d["release_authorizing"] is not False or r_d["exit_code"] == 0:
+            raise RuntimeError(f"DEC-134 negative control {name} unexpectedly authorized release!")
+        dec134_neg_cases[name] = {
+            "verdict": r_d["verdict"],
+            "exit_code": r_d["exit_code"],
+            "release_authorizing": r_d["release_authorizing"],
+            "hard_stops": r_d["hard_stops"],
+            "holds": r_d["holds"],
+        }
+
     side_contract_sha = sha256_file(repo_root / SIDE_CONTRACT_REL)
     return {
         "schema_version": "iip0045_cao2_coupled_gate31_verification_v0.8.0",
@@ -1201,6 +1410,12 @@ def build_verification_artifact(repo_root: Path) -> Dict[str, Any]:
         "live_3d_fvm_conserved_791p5mg_coupled_sweeps": fvm_sweeps,
         "gate31_reference_lot_evaluation": ref_pass,
         "gate31_negative_control_matrix": neg_cases,
+        "dec134_stage0_release_policy_verification": {
+            "policy_decision_id": "DEC-134",
+            "legacy_36h_default_physical_lots_count": 0,
+            "reference_release_lot_evaluation": dec134_ref_pass,
+            "negative_control_matrix": dec134_neg_cases,
+        },
     }
 
 
@@ -1210,11 +1425,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--write-verification", action="store_true")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--evaluate-lot", type=Path, default=None)
+    parser.add_argument("--evaluate-stage0-release", type=Path, default=None)
     args = parser.parse_args(argv)
 
-    if args.evaluate_lot is not None:
+    eval_path = args.evaluate_stage0_release or args.evaluate_lot
+    if eval_path is not None:
         try:
-            raw = args.evaluate_lot.read_text(encoding="utf-8")
+            raw = eval_path.read_text(encoding="utf-8")
             parsed = strict_json_loads(raw)
         except Exception as exc:
             err_out = {
@@ -1230,7 +1447,11 @@ def main(argv: Optional[List[str]] = None) -> int:
             }
             print(json.dumps(err_out, indent=2, allow_nan=False))
             return 2
-        res = evaluate_gate31_coupled_cao2_lot(parsed)
+        res = (
+            evaluate_gate31_stage0_release_dec134(parsed)
+            if args.evaluate_stage0_release is not None
+            else evaluate_gate31_coupled_cao2_lot(parsed)
+        )
         print(json.dumps(res, indent=2, allow_nan=False))
         return int(res["exit_code"])
 

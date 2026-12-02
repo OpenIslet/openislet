@@ -4526,6 +4526,96 @@ def evaluate_measured_washout_trace_completeness_bpr15(
     }
 
 
+def evaluate_whole_device_washout_gate_dec134(
+    times_min: List[float],
+    remaining_fraction: List[float],
+    *,
+    mass_recovery_fraction: Optional[float] = None,
+    t50_max_min: float = 4.50,
+    mean_transit_max_min: float = 5.50,
+    t90_max_min: float = 11.0,
+) -> Dict[str, Any]:
+    """
+    DEC-134 locked Stage-0 whole-device insulin perifusion washout tail gate (BPR-15).
+
+    Requires a complete washout trace (window >= 15.0 min, end remaining <= 0.10, mass recovery
+    in [0.80, 1.20]) AND simultaneous clearance of t50 <= 4.50 min, mean transit <= 5.50 min,
+    and t90 <= 11.0 min (separating passing >3.50 mM controls from heavy-tail <3.50 mM shapes).
+    """
+    comp = evaluate_measured_washout_trace_completeness_bpr15(
+        times_min,
+        remaining_fraction,
+        mass_recovery_fraction=mass_recovery_fraction,
+        required_tail_bound_fraction=0.10,
+        min_observation_window_min=15.0,
+    )
+    if not comp.get("tail_bounded"):
+        return {
+            "decision_id": "DEC-134",
+            "verdict": "HOLD_DEC134_INCOMPLETE_WASHOUT_TRACE",
+            "passes_gate": False,
+            "trace_completeness": comp,
+            "t50_min": None,
+            "mean_transit_min": None,
+            "t90_min": None,
+            "failures": list(comp.get("reasons", [])),
+        }
+
+    t_arr = [float(x) for x in times_min]
+    s_arr = [float(x) for x in remaining_fraction]
+    # Shift to t0 = 0 for elapsed washout quantiles & trapezoidal survival integral E[T] = int_0^inf S(t) dt
+    t0 = t_arr[0]
+    dt_arr = [t - t0 for t in t_arr]
+
+    def _interp_crossing(target_s: float) -> Optional[float]:
+        if s_arr[0] <= target_s:
+            return 0.0
+        for i in range(len(s_arr) - 1):
+            s0_i, s1_i = s_arr[i], s_arr[i + 1]
+            if s0_i >= target_s >= s1_i and s0_i > s1_i:
+                frac = (s0_i - target_s) / (s0_i - s1_i)
+                return dt_arr[i] + frac * (dt_arr[i + 1] - dt_arr[i])
+        return None
+
+    t50 = _interp_crossing(0.50)
+    t90 = _interp_crossing(0.10)
+    mean_tr = 0.0
+    for i in range(len(dt_arr) - 1):
+        mean_tr += 0.5 * (s_arr[i] + s_arr[i + 1]) * (dt_arr[i + 1] - dt_arr[i])
+    # Conservative residual tail integral if s_end > 0 using local log-slope over last positive segment
+    if s_arr[-1] > 1e-9 and s_arr[-2] > s_arr[-1]:
+        k_tail = math.log(s_arr[-2] / s_arr[-1]) / (dt_arr[-1] - dt_arr[-2])
+        if k_tail > 0.0:
+            mean_tr += s_arr[-1] / k_tail
+
+    failures: List[str] = []
+    if t50 is None or t50 > t50_max_min:
+        failures.append(f"t50_min={t50!r} > {t50_max_min:.2f}")
+    if mean_tr > mean_transit_max_min:
+        failures.append(f"mean_transit_min={mean_tr:.4f} > {mean_transit_max_min:.2f}")
+    if t90 is None or t90 > t90_max_min:
+        failures.append(f"t90_min={t90!r} > {t90_max_min:.2f}")
+
+    passes = len(failures) == 0
+    return {
+        "decision_id": "DEC-134",
+        "verdict": "PASS_DEC134_WASHOUT_TAIL_GATE" if passes else "FAIL_DEC134_WASHOUT_TAIL_EXCEEDED",
+        "passes_gate": passes,
+        "thresholds": {
+            "t50_max_min": t50_max_min,
+            "mean_transit_max_min": mean_transit_max_min,
+            "t90_max_min": t90_max_min,
+            "end_remaining_max": 0.10,
+            "min_window_min": 15.0,
+        },
+        "t50_min": round(t50, 6) if t50 is not None else None,
+        "mean_transit_min": round(mean_tr, 6),
+        "t90_min": round(t90, 6) if t90 is not None else None,
+        "trace_completeness": comp,
+        "failures": failures,
+    }
+
+
 def evaluate_device_insulin_transit_shape_sensitivity_bpr15(
     *,
     t_pub_min: float = 5.17,
@@ -4720,6 +4810,7 @@ def evaluate_device_insulin_transit_shape_sensitivity_bpr15(
         t90_chk = _solve_quantile(branches, 0.1)
         s15_pct = 100.0 * _mixture_survival(15.0, branches)
         nadir = _run_branches(branches)
+        dec134_pass = bool(t50_chk <= 4.50 and mean_t <= 5.50 and t90_chk <= 11.0)
         rows.append({
             "curve_id": name,
             "role": role,
@@ -4729,11 +4820,27 @@ def evaluate_device_insulin_transit_shape_sensitivity_bpr15(
             "fraction_remaining_at_15min_pct": round(s15_pct, 4),
             "simulated_exercise_glucose_nadir_mM": round(nadir, 6),
             "passes_3p50_mM_screen": bool(nadir >= 3.50),
+            "passes_dec134_washout_tail_gate": dec134_pass,
         })
 
     return {
         "finding_id": "BPR-15",
         "decision_id": "DEC-133",
+        "dec134_locked_washout_tail_gate": {
+            "decision_id": "DEC-134",
+            "t50_max_min": 4.50,
+            "mean_transit_max_min": 5.50,
+            "t90_max_min": 11.0,
+            "required_end_remaining_fraction_max": 0.10,
+            "min_observation_window_min": 15.0,
+            "mass_recovery_fraction_range": [0.80, 1.20],
+            "all_passing_controls_pass_dec134": all(
+                r["passes_dec134_washout_tail_gate"] for r in rows if r["passes_3p50_mM_screen"]
+            ),
+            "all_failing_counterexamples_rejected_by_dec134": all(
+                not r["passes_dec134_washout_tail_gate"] for r in rows if not r["passes_3p50_mM_screen"]
+            ),
+        },
         "conditional_scope": "HALF_TIME_SCREEN_CONDITIONAL_ON_ASSUMED_TWO_SERIAL_STAGE_TRANSFER_CURVE",
         "reference_t_pub_min": t_pub_min,
         "shared_step_down_t50_min": round(t50_target, 6),
@@ -4741,9 +4848,10 @@ def evaluate_device_insulin_transit_shape_sensitivity_bpr15(
         "rk4_dt_max_min": dt_max,
         "curves": rows,
         "owner_boundary_note": (
-            "Measured whole-device raw washout traces (with mass recovery, late tail fraction, and observation window) "
-            "must be evaluated directly through the glucose challenge; traces ending before bounding the late tail leave "
-            "extrapolation unresolved. Acceptable washout tail and clinical safety limits belong to device and clinical leads."
+            "DEC-134 locks the Stage-0 bench perifusion washout tail gate (trace run to <= 10% remaining with "
+            "80-120% mass recovery, t50 <= 4.50 min, mean transit <= 5.50 min, t90 <= 11.0 min), revisable with "
+            "physical whole-device perifusion data. Direct human exercise-challenge and multi-year CGM durability "
+            "endpoints remain parked on the Stage 4-5 Pre-IND Clinical Checklist."
         ),
     }
 

@@ -200,5 +200,50 @@
       "role": "ISLET_H2O2_IMAGING_AND_ACUTE_TOXICITY_CONTEXT",
       "verified_scope_note": "Distinguishes acute intact-islet H2O2 threshold (<50 uM) from conservative chronic redox engineering targets (<=2.5 / 5.0 uM)."
     }
-  ]
+  ],
+  "dec134_locked_stage0_bench_policy": {
+    "decision_id": "DEC-134",
+    "decision_date": "2026-12-02",
+    "live_odds_delta_pp": 0.0,
+    "scope": "LOCKED_STAGE0_BENCH_SPECIFICATIONS_REVISABLE_WITH_PHYSICAL_BENCH_DATA_GROUP_B_CLINICAL_PARKED_FOR_PRE_IND",
+    "bpr14_vascular_midpoint_policy": {
+      "authoritative_release_branch_h": 60.0,
+      "sensitivity_reference_branch_h": 36.0,
+      "sub_15mmhg_cumulative_excursion_cap_h": 4.0,
+      "hard_hypoxia_floor_mmhg": 10.0,
+      "note": "Stage-0 release lots must pass on the conservative 60 h vascular-midpoint branch; 36 h is logged strictly as an optimistic sensitivity reference. Any modeled or measured cumulative excursion below 15.0 mmHg is capped at <= 4.0 h and must never breach 10.0 mmHg."
+    },
+    "bpr15_insulin_washout_tail_policy": {
+      "required_trace_end_remaining_fraction_max": 0.10,
+      "min_observation_window_min": 15.0,
+      "mass_recovery_fraction_range": [
+        0.80,
+        1.20
+      ],
+      "t50_max_min": 4.50,
+      "mean_transit_time_max_min": 5.50,
+      "t90_max_min": 11.0,
+      "note": "Whole-device perifusion washout traces must run until remaining insulin <= 10% of peak with 80-120% mass recovery and clear t50 <= 4.50 min, mean transit <= 5.50 min, and t90 <= 11.0 min (separating all 3 passing >3.50 mM controls from both heavy-tail <3.50 mM counterexamples)."
+    },
+    "bpr16_authoritative_h2o2_coordinate": {
+      "authoritative_release_site": "BARRIER_TISSUE_INTERFACE_Z_70P0_UM",
+      "authoritative_z_um": 70.0,
+      "secondary_diagnostic_sites": [
+        "FIRST_TISSUE_CELL_CENTER_Z_72P5_UM",
+        "CLUSTER_VOXEL_SURFACE_MAX"
+      ],
+      "tier1_target_uM_u95_max": 2.5,
+      "tier2_hard_stop_uM_u95_max": 5.0
+    },
+    "bpr17_gate31c_paired_design": {
+      "required_paired_blocks_min_n": 6,
+      "one_sided_confidence_level": 0.95,
+      "contrast_definition": "open_sink_t_half_h - 0.50 * limited_exchange_t_half_h >= 0.0",
+      "unpaired_cauchy_schwarz_role": "FAIL_SAFE_ONLY_NOT_PLANNED_RELEASE_DESIGN"
+    },
+    "bpr18_legacy_gate31_audit": {
+      "physical_wetlab_lots_admitted_under_removed_36h_default": 0,
+      "audit_status": "CLOSED_ZERO_LEGACY_PHYSICAL_LOTS_PRE_WETLAB"
+    }
+  }
 }

@@ -430,3 +430,78 @@ def test_bpr01_02_03_07_08_10_12_13_documentation_remediations() -> None:
 
     ms = (ROOT / "docs/ISLET-1-MASTER-SPEC-v0.1.md").read_text(encoding="utf-8")
     assert "BPR-12" in ms and "BPR-10" in ms and "BPR-15" in ms
+
+
+def test_dec134_locked_stage0_bench_specs_gate31_and_washout() -> None:
+    """DEC-134: verify all 5 locked Stage-0 bench specs (BPR-14..18) and side-contract metadata."""
+    # 1. Passing DEC-134 Stage-0 release fixture (60 h branch, <=4 h sub-15, >=10 mmHg, z=70 um, n>=6 paired blocks)
+    base = v45._reference_dec134_stage0_release_lot_fixture()
+    ok = v45.evaluate_gate31_stage0_release_dec134(base)
+    assert ok["exit_code"] == 0 and ok["release_authorizing"] is True
+    assert ok["policy_decision_id"] == "DEC-134"
+    assert ok["diagnostics"]["dec134_stage0_bench_policy"]["dec134_legacy_36h_default_physical_lots_count"] == 0
+
+    # BPR-14: 36 h branch is sensitivity-only -> HOLD (never authorizes release)
+    r36 = v45.evaluate_gate31_stage0_release_dec134({**base, "vascular_midpoint_horizon_h": 36.0})
+    assert r36["exit_code"] == 2 and r36["release_authorizing"] is False
+    assert any("DEC134_36H_IS_SENSITIVITY_ONLY_60H_PRIMARY_REQUIRED" in h for h in r36["holds"])
+
+    # BPR-14: sub-15 mmHg excursion > 4.0 h or min pO2 < 10.0 mmHg -> FAIL_HARD_STOP (exit 3)
+    r_exc = v45.evaluate_gate31_stage0_release_dec134({**base, "obs_po2_below_15mmhg_cumulative_h": 4.25})
+    assert r_exc["exit_code"] == 3 and r_exc["release_authorizing"] is False
+    assert any("DEC134_PO2_BELOW_15MMHG_EXCURSION_EXCEEDS_4H_CAP" in s for s in r_exc["hard_stops"])
+
+    r_hyp = v45.evaluate_gate31_stage0_release_dec134({**base, "obs_po2_min_mmhg": 9.8})
+    assert r_hyp["exit_code"] == 3 and r_hyp["release_authorizing"] is False
+    assert any("DEC134_PO2_MIN_BREACHES_10MMHG_HARD_FLOOR" in s for s in r_hyp["hard_stops"])
+
+    # BPR-16: z = 72.5 um cell-center measurement cannot release -> HOLD
+    r_z72 = v45.evaluate_gate31_stage0_release_dec134({
+        **base,
+        "obs_h2o2_measurement_site": "FIRST_TISSUE_CELL_CENTER_Z_72P5_UM",
+        "obs_h2o2_z_um": 72.5,
+    })
+    assert r_z72["exit_code"] == 2 and r_z72["release_authorizing"] is False
+    assert any("DEC134_H2O2_NOT_AT_Z70P0_INTERFACE" in h for h in r_z72["holds"])
+
+    # BPR-17: n < 6 paired blocks or unpaired summary -> HOLD; n >= 6 one-sided 95% LCB >= 0 passes
+    r_n5 = v45.evaluate_gate31_stage0_release_dec134({**base, "obs_paired_blocks": base["obs_paired_blocks"][:5]})
+    assert r_n5["exit_code"] == 2 and r_n5["release_authorizing"] is False
+    assert any("DEC134_GATE31C_REQUIRES_PAIRED_BLOCKS_N_GE_6" in h for h in r_n5["holds"])
+
+    r_unpaired = v45.evaluate_gate31_stage0_release_dec134({k: v for k, v in base.items() if k != "obs_paired_blocks"})
+    assert r_unpaired["exit_code"] == 2 and r_unpaired["release_authorizing"] is False
+    assert any("DEC134_GATE31C_REQUIRES_PAIRED_BLOCKS_N_GE_6" in h for h in r_unpaired["holds"])
+
+    # BPR-15: DEC-134 whole-device insulin washout tail gate passes 2-stage curve & rejects heavy tails / truncated traces
+    ts = [0.25 * i for i in range(121)]  # 0..30 min
+    tau_pub = 5.17 / 2.0
+    s_pub = [(1.0 + t / tau_pub) * math.exp(-t / tau_pub) for t in ts]
+    w_pass = l4.evaluate_whole_device_washout_gate_dec134(ts, s_pub, mass_recovery_fraction=0.98)
+    assert w_pass["passes_gate"] is True and w_pass["verdict"] == "PASS_DEC134_WASHOUT_TAIL_GATE"
+    assert w_pass["t50_min"] <= 4.50 and w_pass["mean_transit_min"] <= 5.50 and w_pass["t90_min"] <= 11.0
+
+    # Single exponential sharing exact t50 = 4.338527 min -> heavy tail fails DEC-134 (t90 ~ 14.41 min, mean ~ 6.26 min)
+    tau_1exp = 4.338527 / math.log(2.0)
+    s_1exp = [math.exp(-t / tau_1exp) for t in ts]
+    w_fail = l4.evaluate_whole_device_washout_gate_dec134(ts, s_1exp, mass_recovery_fraction=0.98)
+    assert w_fail["passes_gate"] is False and w_fail["verdict"] == "FAIL_DEC134_WASHOUT_TAIL_EXCEEDED"
+
+    # Truncated trace ending at 8 min (>10% remaining) -> HOLD
+    w_hold = l4.evaluate_whole_device_washout_gate_dec134(ts[:33], s_pub[:33], mass_recovery_fraction=0.98)
+    assert w_hold["passes_gate"] is False and w_hold["verdict"] == "HOLD_DEC134_INCOMPLETE_WASHOUT_TRACE"
+
+    # Side contract & Layer-4 atlas DEC-134 metadata parity
+    sc = json.loads((ROOT / "data/protocols/iip0045_cao2_coupled_gate31_side_contract_v0.8.0.json").read_text(encoding="utf-8"))
+    pol = sc["dec134_locked_stage0_bench_policy"]
+    assert pol["decision_id"] == "DEC-134" and pol["live_odds_delta_pp"] == 0.0
+    assert pol["bpr14_vascular_midpoint_policy"]["authoritative_release_branch_h"] == 60.0
+    assert pol["bpr16_authoritative_h2o2_coordinate"]["authoritative_z_um"] == 70.0
+    assert pol["bpr17_gate31c_paired_design"]["required_paired_blocks_min_n"] == 6
+    assert pol["bpr18_legacy_gate31_audit"]["physical_wetlab_lots_admitted_under_removed_36h_default"] == 0
+
+    l4_atlas = json.loads((ROOT / "data/extracted/layer4_tissue_and_metabolic_twin_atlas.json").read_text(encoding="utf-8"))
+    b15_gate = l4_atlas["part_b_24h_trihormonal_paracrine_and_whole_body_metabolic_ode"]["device_insulin_transit_shape_sensitivity_bpr15"]["dec134_locked_washout_tail_gate"]
+    assert b15_gate["all_passing_controls_pass_dec134"] is True
+    assert b15_gate["all_failing_counterexamples_rejected_by_dec134"] is True
+

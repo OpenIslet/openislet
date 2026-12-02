@@ -300,16 +300,16 @@
       "bytes": 20411
     },
     "docs/PROJECT-DECISIONS-LOG.md": {
-      "sha256": "4ca5607d8a3576df4b844dba8c93b916940b204a3288cf314471bbe90fb379c7",
-      "bytes": 710319
+      "sha256": "548365972b59a7e155911eb55b50044c99f1fd0934040ca4863371076cbc11ec",
+      "bytes": 714648
     },
     "docs/OPENISLET-2026-2030-MASTER-TIMELINE.md": {
       "sha256": "9c42a296f5aab5cf8d75361505cf8cfc42ebd3e5ac1fc83816a9d5a4ca395305",
       "bytes": 32751
     },
     "docs/STAGE-0-EXECUTION-PLAYBOOK.md": {
-      "sha256": "354a20202882ecb6cbc50195c813a2e46e9829c7abdc171127d0983851a1aeff",
-      "bytes": 242122
+      "sha256": "0d0d016fe6207d5e898af574366c6dae47082bfe1afa3c39f07f371ab59bbe45",
+      "bytes": 242551
     },
     "docs/SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md": {
       "sha256": "bb13686ae2d494bfd999c19b6150914f49d72e58373a6669d706f2d35911a5bb",
@@ -340,8 +340,8 @@
       "bytes": 61892
     },
     "docs/GATE-31-CAO2-BEAD-HALFLIFE-BARRIER-COUPLED-PROTOCOL.md": {
-      "sha256": "29d44b709f5b17ceb599f8a6a386be53fe0ff93e9fc0469a15ae062f16660d27",
-      "bytes": 19471
+      "sha256": "0ea52f14aa5f80a8c890d398cd303d3bc4d4acb12b13c052136dcc78d52f1a65",
+      "bytes": 22172
     },
     "docs/GATE-32-ISLET-SHIELD-EPITOPE-COVERAGE-AND-DEBRIS-RECALL-PROTOCOL.md": {
       "sha256": "827f5c679dea42dab838ad250fa1d586899b429d281ded5f2264fcd9c55e471d",
@@ -504,8 +504,8 @@
       "bytes": 349361
     },
     "data/extracted/layer4_tissue_and_metabolic_twin_atlas.json": {
-      "sha256": "0fc4fc7af4aec8b9e37ec136df779b05cb71f4ef2cbf9ae9e55f69e0f8e65d54",
-      "bytes": 1395701
+      "sha256": "4518948fa022ee442271c12d9fc4488326525b85c465d6d9b7a29acc4be752f4",
+      "bytes": 1396467
     },
     "data/extracted/layer5_personalized_patient_and_crispr_atlas.json": {
       "sha256": "9b159dbff99ca00ddc0bb1af8ccb61983a9e5b50b71f18eaa83aa77296df4c02",
@@ -680,8 +680,8 @@
       "bytes": 59163
     },
     "data/protocols/iip0045_cao2_coupled_gate31_side_contract_v0.8.0.json": {
-      "sha256": "36461d9b90fdb718be36e9e94724ae45f8a651870f47f31f2acfe82a2cca0df5",
-      "bytes": 13108
+      "sha256": "7a63a81eab14f6cdcdd78317dc3e0736afb667f4bc275469d36caa80fa283cfb",
+      "bytes": 15341
     },
     "data/protocols/iip0050_islet_shield_coverage_and_debris_gate_side_contract_v0.8.0.json": {
       "sha256": "f4dab7c94d4ea89a6dea24a36f83548f76c518753a8a10319ef683f45dc16dc9",
@@ -692,7 +692,7 @@
       "bytes": 8723
     },
     "data/extracted/documentation_facts_v0.8.0.json": {
-      "sha256": "8fbfbca1f7fcc7c5ddb645d72bee67ec0e6a84bf2bdfafdcb260fd716959e022",
+      "sha256": "d88cdbf1d4a99473e1e71de061bb4eede9404ecb4f7e6bdb30db34e8ba2e9226",
       "bytes": 1620408
     },
     "data/extracted/iip0033_bilayer_and_respirometry_verification_v0.8.0.json": {
@@ -732,8 +732,8 @@
       "bytes": 40436
     },
     "data/extracted/iip0045_cao2_coupled_gate31_verification_v0.8.0.json": {
-      "sha256": "b2504cf3ce5d43b8023a316955a03fd2cbe26a360ba56637c9c7762c44f8d3f0",
-      "bytes": 69457
+      "sha256": "b1fb3692b4798ca4b05e04125fcdb7e44e2f865302e57368b07b8f79fa380947",
+      "bytes": 74105
     },
     "data/extracted/iip0050_islet_shield_coverage_verification_v0.8.0.json": {
       "sha256": "111a27131d3dfc1283224d7f74b2eb00d99f8f60bac11f8c8855090105425b78",
@@ -844,8 +844,8 @@
       "bytes": 419585
     },
     "scripts/run_layer4_tissue_and_metabolic_twin.py": {
-      "sha256": "74a9ff5d9553231bc1df7ad11e4bee1b499efc32c26551c3755f25b2a8096a19",
-      "bytes": 722305
+      "sha256": "580f5784a9d40f7f15a3e505531676bab263f23a6c6ce54784b29675b66cb802",
+      "bytes": 726794
     },
     "scripts/run_layer5_personalized_patient_compiler.py": {
       "sha256": "0b285369ac6e44099e521fa9e905b0b92fe0db47c5a63317eb8757dd9800af76",
@@ -884,8 +884,8 @@
       "bytes": 633806
     },
     "scripts/verify_iip0045_cao2_coupled_gate31.py": {
-      "sha256": "0f45545d1325c56e95cd1f2cb4716a064511d473bca01b283672d979c33205a2",
-      "bytes": 58759
+      "sha256": "00443954dd735914fc73c7649865f86b979d0c26557aa06a8ff990e0256e451d",
+      "bytes": 69814
     },
     "scripts/verify_iip0050_islet_shield_coverage_and_debris_gate.py": {
       "sha256": "b5a517900e706ea48ed630433c4535c38158e7468c809f49b49433c9b82434b6",
@@ -972,8 +972,8 @@
       "bytes": 7282
     },
     "tests/test_bpr_audit_remediations_dec133.py": {
-      "sha256": "9764f058d043db05b134b3e703e3815b536b0bc019a449c8a48d8533269521ae",
-      "bytes": 25143
+      "sha256": "bf4bd300b36fc570cbb193d8d3fc79574cd6a7ca04d9c20c3fe1ee476e773139",
+      "bytes": 30279
     },
     "data/extracted/10202046.json": {
       "sha256": "9a017146495eff8f937b68c887f31480467ac33932f338e98c743032b493abbd",
