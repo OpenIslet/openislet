@@ -795,6 +795,7 @@ def _generate_release_manifest() -> None:
         "scripts/verify_cellgemma_islet_v0_1.py",
         "scripts/verify_wave7_cellgemma_2p24_rebase.py",
         "tests/test_wave7_cellgemma_iip0062_0065.py",
+        "tests/test_iip0066_layer1_registry_declaration.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:

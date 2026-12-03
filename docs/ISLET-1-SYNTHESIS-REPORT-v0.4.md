@@ -6,7 +6,7 @@
 
 Current corpus: 642 studies, 627 active deduplicated, 622 active empirical, 604 strict peer-reviewed empirical; 3,220 effects, 783 arms, 87 reference controls, 261 edit entries and 262 expanded gene occurrences under the ranker expander. Direction/penalty labels are rule-based heuristics; 44 flagged penalties are not an independently adjudicated accuracy dataset.
 
-Layer 1 evaluates 2,160 prior-anchored stacks (480 feasible, 48 code-defined top tier). Registry: 48 source terms / 46 net offsets / 39 auxiliary scalar leaves / 6 engineering priors. Structural share of component variance is 99.8488% from unrounded latent logits. Current auxiliary non-stack utility-target profiles with typed numeric LRR evidence: 2 (0 evaluated Islet-1 stack targets with new typed numeric LRR changes; the shrinkage branch is checked separately against an actual HNF1A-KO source contrast when zero). Seeded direct and shared-parameter Monte Carlo are exploratory sensitivity simulations with finite-draw Wilson intervals and rank quantiles, not clinical probabilities or fitted posterior intervals. CHK-12 recomputes and compares the complete current replay.
+Layer 1 evaluates 2,160 prior-anchored stacks (480 feasible, 48 code-defined top tier). Registry: 48 source terms / 46 net offsets / 39 auxiliary scalar leaves / 6 engineering priors / global structural logit scale pw_base_scale = 0.08 (range [0.05, 0.12]). Structural share of component variance is 99.8488% from unrounded latent logits. Current auxiliary non-stack utility-target profiles with typed numeric LRR evidence: 2 (0 evaluated Islet-1 stack targets with new typed numeric LRR changes; the shrinkage branch is checked separately against an actual HNF1A-KO source contrast when zero). Seeded direct and shared-parameter Monte Carlo are exploratory sensitivity simulations with finite-draw Wilson intervals and rank quantiles, not clinical probabilities or fitted posterior intervals. CHK-12 recomputes and compares the complete current replay.
 
 HIP-Core executes all 36 coded rows, including all 11 repeat/bridge/lead rows, across 25 distinct genotypes. The quoted covariance/power applies to 108 independent run-nested clones or 75 shared-genotype clones; 61-clone power is UNEVALUATED with null SE/MDE. Current factor sums are [-10, -10, -6, -10, -6, -10]; +1 counts are [13, 13, 15, 13, 15, 13].
 
@@ -19,7 +19,7 @@ HIP-Core executes all 36 coded rows, including all 11 repeat/bridge/lead rows, a
 
 Native EEF1A1 core: 230 bp, 19 CpG dinucleotides, 3 exact/RC donor occurrences; these are native CpG-containing promoter sequences.
 
-Release manifest: `1,729` pinned files. Machine facts: `data/extracted/documentation_facts_v0.8.0.json`. These facts supersede stale numeric summaries in explicitly historical rationale sections. Outward rankings remain unfrozen (`outward_rankings_frozen: false`); no exact product has passed physical qualification.
+Release manifest: `1,730` pinned files. Machine facts: `data/extracted/documentation_facts_v0.8.0.json`. These facts supersede stale numeric summaries in explicitly historical rationale sections. Outward rankings remain unfrozen (`outward_rankings_frozen: false`); no exact product has passed physical qualification.
 
 <!-- OPENISLET_GENERATED_FACTS_END -->
 
@@ -28,7 +28,7 @@ Release manifest: `1,729` pinned files. Machine facts: `data/extracted/documenta
 **Author:** Chief Scientist (`Gemini 4 Argon (High Effort)`, incorporating audits from `Claude 5.5 Sonnet Max Effort`, `ChatGPT 6 Astra xhigh`, `Kimi K3.1 Pro xhigh`, `ChatGPT 6.1 Pro / Sol 6.1`, `Spark Muse Wonder`, `Grok 4.7 Heavy`, and the 5-Agent Red-Team Swarm)  
 **Date:** 2026-10-23  
 **Project Root:** `./` (`OpenIslet` repository root)  
-**Release Manifest (`P0-8`):** [`manifest.json`](../manifest.json) (`1,729` pinned files + `public_redistribution_allowlist_spec` + `export_public_bundle` with `<=240`-char non-OA per-article excerpt cap)  
+**Release Manifest (`P0-8`):** [`manifest.json`](../manifest.json) (`1,730` pinned files + `public_redistribution_allowlist_spec` + `export_public_bundle` with `<=240`-char non-OA per-article excerpt cap)  
 **Companion Blueprint & Evaluator Spec:** [`docs/ISLET-1-CANDIDATE-BLUEPRINTS-AND-OPTIMIZER-v0.2.md`](ISLET-1-CANDIDATE-BLUEPRINTS-AND-OPTIMIZER-v0.2.md)
 
 ---
