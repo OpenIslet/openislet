@@ -782,6 +782,19 @@ def _generate_release_manifest() -> None:
         "scripts/verify_iip0060_cuff_stratum_coverage_gate.py",
         "tests/test_iip0060_cuff_stratum_coverage_gate.py",
         "tests/test_iip0061_layer1_prose_parity.py",
+        "data/extracted/cellgemma_islet_v0_1_receipt.json",
+        "data/extracted/wave7_cellgemma_iip0062_0065_2p24_portfolio_v0.9.0.json",
+        "docs/GATE-40-PIRFENIDONE-LOCAL-ANTIFBR-H4-PROTOCOL.md",
+        "docs/GATE-41-DEUCRAVACITINIB-LOCAL-TYK2-IBMIR-NK-PROTOCOL.md",
+        "docs/GATE-42-GY032-CHANNEL-C-BYSTANDER-SCREEN-PROTOCOL.md",
+        "docs/GATE-43-CELLGEMMA-WARN-GUARDRAILS-AND-PILOTS-PROTOCOL.md",
+        "docs/IIP_DRAFT_A_PIRFENIDONE_LOCAL_ANTIFBR_IEC_H4.md",
+        "docs/IIP_DRAFT_B_DEUCRAVACITINIB_LOCAL_TYK2_IBMIR_NK.md",
+        "docs/IIP_DRAFT_C_BBC3_PMAIP1_JAK2_H3_CHANNEL_C_BYSTANDER.md",
+        "docs/IIP_DRAFT_D_CELLGEMMA_BLUEPRINT_GUARDRAILS_AND_HIPCORE_AUDIT.md",
+        "scripts/verify_cellgemma_islet_v0_1.py",
+        "scripts/verify_wave7_cellgemma_2p24_rebase.py",
+        "tests/test_wave7_cellgemma_iip0062_0065.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:

@@ -1,7 +1,7 @@
 {
  "_meta": {
   "purpose": "offline snapshot for tests/test_citations_resolve.py; bibliographic facts only (first author, year, journal, title)",
-  "retrieved": "2026-12-03",
+  "retrieved": "2026-12-04",
   "source": "NCBI E-utilities esummary (db=pubmed)"
  },
  "pmids": {
@@ -70,6 +70,12 @@
    "journal": "Mol Cell Biol",
    "pubdate_year": "2000",
    "title": "A novel form of DAP5 protein accumulates in apoptotic cells as a result of caspase cleavage and internal ribosome entry site-mediated translation."
+  },
+  "10614862": {
+   "first_author": "Dirks WG",
+   "journal": "In Vitro Cell Dev Biol Anim",
+   "pubdate_year": "1999",
+   "title": "ECV304 (endothelial) is really T24 (bladder carcinoma): cell line cross- contamination at source."
   },
   "10647616": {
    "first_author": "Breitz HB",
@@ -587,6 +593,12 @@
    "pubdate_year": "2007",
    "title": "ARMET is a soluble ER protein induced by the unfolded protein response via ERSE-II element."
   },
+  "17617868": {
+   "first_author": "Truong W",
+   "journal": "Am J Transplant",
+   "pubdate_year": "2007",
+   "title": "Human islet function is not impaired by the sphingosine-1-phosphate receptor modulator FTY720."
+  },
   "17804164": {
    "first_author": "Northup A",
    "journal": "J Hazard Mater",
@@ -604,6 +616,12 @@
    "journal": "J Biol Chem",
    "pubdate_year": "2008",
    "title": "Regulated intramembrane proteolysis of Bri2 (Itm2b) by ADAM10 and SPPL2a/SPPL2b."
+  },
+  "17968613": {
+   "first_author": "Gancedo M",
+   "journal": "Aesthetic Plast Surg",
+   "pubdate_year": "2008",
+   "title": "Pirfenidone prevents capsular contracture after mammary implantation."
   },
   "17982459": {
    "first_author": "Takenaka K",
@@ -797,6 +815,12 @@
    "pubdate_year": "2009",
    "title": "Quantitative microplate-based respirometry with correction for oxygen diffusion."
   },
+  "19629134": {
+   "first_author": "Gurzov EN",
+   "journal": "Cell Death Differ",
+   "pubdate_year": "2009",
+   "title": "Signaling by IL-1beta+IFN-gamma and ER stress converge on DP5/Hrk activation: a novel mechanism for pancreatic beta-cell apoptosis."
+  },
   "19641142": {
    "first_author": "Tanaka S",
    "journal": "Diabetes",
@@ -827,11 +851,23 @@
    "pubdate_year": "2010",
    "title": "Effect of genome size on AAV vector packaging."
   },
+  "19959756": {
+   "first_author": "McKenzie MD",
+   "journal": "Diabetes",
+   "pubdate_year": "2010",
+   "title": "Glucose induces pancreatic islet cell apoptosis that requires the BH3-only proteins Bim and Puma and multi-BH domain protein Bax."
+  },
   "20042454": {
    "first_author": "Shima H",
    "journal": "Int Immunol",
    "pubdate_year": "2010",
    "title": "Identification of TOSO/FAIM3 as an Fc receptor for IgM"
+  },
+  "20059481": {
+   "first_author": "Roep BO",
+   "journal": "Clin Exp Immunol",
+   "pubdate_year": "2010",
+   "title": "Islet inflammation and CXCL10 in recent-onset type 1 diabetes."
   },
   "20062523": {
    "first_author": "Dickson J",
@@ -868,6 +904,12 @@
    "journal": "Immunology",
    "pubdate_year": "2010",
    "title": "Assessing the immunopotency of Toll-like receptor agonists in an in vitro tissue-engineered immunological model."
+  },
+  "20421300": {
+   "first_author": "Gurzov EN",
+   "journal": "J Biol Chem",
+   "pubdate_year": "2010",
+   "title": "p53 up-regulated modulator of apoptosis (PUMA) activation contributes to pancreatic beta-cell apoptosis induced by proinflammatory cytokines and endoplasmic reticulum stress."
   },
   "20541525": {
    "first_author": "Lee YY",
@@ -1037,6 +1079,12 @@
    "pubdate_year": "2011",
    "title": "Design and development of TT30, a novel C3d-targeted C3/C5 convertase inhibitor for treatment of human complement alternative pathway-mediated diseases."
   },
+  "21888768": {
+   "first_author": "Roma LP",
+   "journal": "Redox Rep",
+   "pubdate_year": "2011",
+   "title": "N-acetylcysteine protects pancreatic islet against glucocorticoid toxicity."
+  },
   "21912932": {
    "first_author": "Noble JA",
    "journal": "Curr Diab Rep",
@@ -1054,6 +1102,12 @@
    "journal": "Nature",
    "pubdate_year": "2011",
    "title": "CTCF-promoted RNA polymerase II pausing links DNA methylation to splicing."
+  },
+  "21971510": {
+   "first_author": "Nilsson B",
+   "journal": "Curr Opin Organ Transplant",
+   "pubdate_year": "2011",
+   "title": "Control of instant blood-mediated inflammatory reaction to improve islets of Langerhans engraftment."
   },
   "21989056": {
    "first_author": "Davison LJ",
@@ -1150,6 +1204,12 @@
    "journal": "J Virol",
    "pubdate_year": "2012",
    "title": "Safer, silencing-resistant lentiviral vectors: optimization of the ubiquitous chromatin-opening element through elimination of aberrant splicing."
+  },
+  "22773666": {
+   "first_author": "Cunha DA",
+   "journal": "Diabetes",
+   "pubdate_year": "2012",
+   "title": "Death protein 5 and p53-upregulated modulator of apoptosis mediate the endoplasmic reticulum stress-mitochondrial dialog triggering lipotoxic rodent and human β-cell apoptosis."
   },
   "22862941": {
    "first_author": "Taylor CJ",
@@ -1294,6 +1354,12 @@
    "journal": "Nat Biotechnol",
    "pubdate_year": "2013",
    "title": "DNA targeting specificity of RNA-guided Cas9 nucleases."
+  },
+  "23916707": {
+   "first_author": "Verfaillie T",
+   "journal": "Biochem Biophys Res Commun",
+   "pubdate_year": "2013",
+   "title": "Pro-apoptotic signaling induced by photo-oxidative ER stress is amplified by Noxa, not Bim."
   },
   "23935835": {
    "first_author": "Ma Z",
@@ -1499,6 +1565,12 @@
    "pubdate_year": "2014",
    "title": "Self-hydrolyzing maleimides improve the stability and pharmacological properties of antibody-drug conjugates."
   },
+  "25211370": {
+   "first_author": "Rezania A",
+   "journal": "Nat Biotechnol",
+   "pubdate_year": "2014",
+   "title": "Reversal of diabetes with insulin-producing cells derived in vitro from human pluripotent stem cells."
+  },
   "25301392": {
    "first_author": "Zhao Y",
    "journal": "Diabetologia",
@@ -1576,6 +1648,12 @@
    "journal": "Genes Dev",
    "pubdate_year": "1989",
    "title": "Definition of an efficient synthetic poly(A) site."
+  },
+  "25745043": {
+   "first_author": "Wollin L",
+   "journal": "Eur Respir J",
+   "pubdate_year": "2015",
+   "title": "Mode of action of nintedanib in the treatment of idiopathic pulmonary fibrosis."
   },
   "25782016": {
    "first_author": "Hilderink J",
@@ -1757,6 +1835,18 @@
    "pubdate_year": "2016",
    "title": "Improvement of islet engrafts by enhanced angiogenesis and microparticle-mediated oxygenation."
   },
+  "27117005": {
+   "first_author": "Omori K",
+   "journal": "Am J Physiol Endocrinol Metab",
+   "pubdate_year": "2016",
+   "title": "Involvement of a proapoptotic gene (BBC3) in islet injury mediated by cold preservation and rewarming."
+  },
+  "27143855": {
+   "first_author": "Jung KI",
+   "journal": "Drug Des Devel Ther",
+   "pubdate_year": "2016",
+   "title": "Pirfenidone inhibits fibrosis in foreign body reaction after glaucoma drainage device implantation."
+  },
   "27151456": {
    "first_author": "Kang E",
    "journal": "Cell Stem Cell",
@@ -1883,11 +1973,23 @@
    "pubdate_year": "2017",
    "title": "Postprandial macrophage-derived IL-1β stimulates insulin, and both synergistically promote glucose disposal and inflammation."
   },
+  "28240814": {
+   "first_author": "Bowers DT",
+   "journal": "J Biomed Mater Res B Appl Biomater",
+   "pubdate_year": "2018",
+   "title": "An engineered macroencapsulation membrane releasing FTY720 to precondition pancreatic islet transplantation."
+  },
   "28263308": {
    "first_author": "Kracht MJ",
    "journal": "Nat Med",
    "pubdate_year": "2017",
    "title": "Autoimmunity against a defective ribosomal insulin gene product in type 1 diabetes."
+  },
+  "28319612": {
+   "first_author": "Doloff JC",
+   "journal": "Nat Mater",
+   "pubdate_year": "2017",
+   "title": "Colony stimulating factor-1 receptor is a central component of the foreign body response to biomaterial implants in rodents and non-human primates."
   },
   "28325479": {
    "first_author": "Chambers AP",
@@ -2141,6 +2243,12 @@
    "pubdate_year": "2018",
    "title": "Pathogen-derived HLA-E bound epitopes reveal broad primary anchor pocket tolerability and conformationally malleable peptide binding."
   },
+  "30205746": {
+   "first_author": "Papp K",
+   "journal": "N Engl J Med",
+   "pubdate_year": "2018",
+   "title": "Phase 2 Trial of Selective Tyrosine Kinase 2 Inhibition in Psoriasis."
+  },
   "30269996": {
    "first_author": "Colli ML",
    "journal": "EBioMedicine",
@@ -2212,6 +2320,12 @@
    "journal": "Stem Cell Reports",
    "pubdate_year": "2019",
    "title": "Acquisition of Dynamic Function in Human Stem Cell-Derived β Cells."
+  },
+  "30701645": {
+   "first_author": "Westermeyer HD",
+   "journal": "Vet Ophthalmol",
+   "pubdate_year": "2019",
+   "title": "Safety and efficacy of topically applied 0.5% and 1% pirfenidone in a canine model of subconjunctival fibrosis."
   },
   "30710150": {
    "first_author": "Nair GG",
@@ -2338,6 +2452,12 @@
    "journal": "Nat Biotechnol",
    "pubdate_year": "2019",
    "title": "Continuous evolution of base editors with expanded target compatibility and improved activity."
+  },
+  "31341059": {
+   "first_author": "Burke JR",
+   "journal": "Sci Transl Med",
+   "pubdate_year": "2019",
+   "title": "Autoimmune pathways in mice and humans are blocked by pharmacological stabilization of the TYK2 pseudokinase domain."
   },
   "31427818": {
    "first_author": "Deuse T",
@@ -2765,6 +2885,18 @@
    "pubdate_year": "2021",
    "title": "Receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitors Necrostatin-1 (Nec-1) and 7-Cl-O-Nec-1 (Nec-1s) are potent inhibitors of NAD(P)H: Quinone oxidoreductase 1 (NQO1)."
   },
+  "34324441": {
+   "first_author": "Dong S",
+   "journal": "JCI Insight",
+   "pubdate_year": "2021",
+   "title": "The effect of low-dose IL-2 and Treg adoptive cell therapy in patients with type 1 diabetes."
+  },
+  "34327818": {
+   "first_author": "Ying H",
+   "journal": "J Cell Mol Med",
+   "pubdate_year": "2021",
+   "title": "Pirfenidone modulates macrophage polarization and ameliorates radiation-induced lung fibrosis by inhibiting the TGF-β1/Smad3 pathway."
+  },
   "34345868": {
    "first_author": "Kenty JH",
    "journal": "STAR Protoc",
@@ -2789,17 +2921,35 @@
    "pubdate_year": "2021",
    "title": "Selective deletion of human leukocyte antigens protects stem cell-derived islets from immune rejection."
   },
+  "34414215": {
+   "first_author": "Fujita T",
+   "journal": "Case Rep Nephrol Dial",
+   "pubdate_year": "2021",
+   "title": "Nintedanib-Induced Renal Thrombotic Microangiopathy."
+  },
   "34417258": {
    "first_author": "Frick R",
    "journal": "Sci Immunol",
    "pubdate_year": "2021",
    "title": "A high-affinity human TCR-like antibody detects celiac disease gluten peptide-MHC complexes and inhibits T cell activation."
   },
+  "34440057": {
+   "first_author": "Fayzullin A",
+   "journal": "Biomedicines",
+   "pubdate_year": "2021",
+   "title": "Local Delivery of Pirfenidone by PLA Implants Modifies Foreign Body Reaction and Prevents Fibrosis."
+  },
   "34480863": {
    "first_author": "Aghazadeh Y",
    "journal": "Cell Stem Cell",
    "pubdate_year": "2021",
    "title": "Microvessels support engraftment and functionality of human islets and hESC-derived pancreatic progenitors in diabetes models."
+  },
+  "34498509": {
+   "first_author": "Yao M",
+   "journal": "Cell Transplant",
+   "pubdate_year": "2021",
+   "title": "Cibinetide Protects Isolated Human Islets in a Stressful Environment and Improves Engraftment in the Perspective of Intra Portal Islet Transplantation."
   },
   "34504013": {
    "first_author": "Yang K",
@@ -2902,6 +3052,12 @@
    "journal": "Commun Biol",
    "pubdate_year": "2022",
    "title": "Mouse and human antibodies bind HLA-E-leader peptide complexes and enhance NK cell cytotoxicity"
+  },
+  "35360018": {
+   "first_author": "Bracco Gartner TCL",
+   "journal": "Front Cardiovasc Med",
+   "pubdate_year": "2022",
+   "title": "Pirfenidone Has Anti-fibrotic Effects in a Tissue-Engineered Model of Human Cardiac Fibrosis."
   },
   "35362224": {
    "first_author": "Willemen NGA",
@@ -3053,6 +3209,12 @@
    "pubdate_year": "2022",
    "title": "Engineering of immune checkpoints B7-H3 and CD155 enhances immune compatibility of MHC-I(-/-) iPSCs for β cell replacement."
   },
+  "36182993": {
+   "first_author": "Ji J",
+   "journal": "Drug Deliv Transl Res",
+   "pubdate_year": "2023",
+   "title": "Pirfenidone-loaded hyaluronic acid methacryloyl hydrogel for preventing epidural adhesions after laminectomy."
+  },
   "36289205": {
    "first_author": "Chandra V",
    "journal": "Nat Commun",
@@ -3064,6 +3226,12 @@
    "journal": "Nat Biotechnol",
    "pubdate_year": "2023",
    "title": "Evolution of an adenine base editor into a small, efficient cytosine base editor with low off-target activity."
+  },
+  "36443294": {
+   "first_author": "Zhang JY",
+   "journal": "Nat Commun",
+   "pubdate_year": "2022",
+   "title": "Low-dose IL-2 reduces IL-21+ T cell frequency and induces anti-inflammatory gene expression in type 1 diabetes."
   },
   "36497105": {
    "first_author": "Triolo TM",
@@ -3082,6 +3250,12 @@
    "journal": "Viruses",
    "pubdate_year": "2022",
    "title": "Switching of Receptor Binding Poses between Closely Related Enteroviruses."
+  },
+  "36585256": {
+   "first_author": "Ma HY",
+   "journal": "Eur Respir J",
+   "pubdate_year": "2023",
+   "title": "Inhibition of MRTF activation as a clinically achievable anti-fibrotic mechanism for pirfenidone."
   },
   "3658675": {
    "first_author": "Shapiro MB",
@@ -3179,6 +3353,12 @@
    "pubdate_year": "2024",
    "title": "Hypoimmune induced pluripotent stem cells survive long term in fully immunocompetent, allogeneic rhesus macaques."
   },
+  "37175767": {
+   "first_author": "Sánchez-Vera I",
+   "journal": "Int J Mol Sci",
+   "pubdate_year": "2023",
+   "title": "The Prohibitin-Binding Compound Fluorizoline Activates the Integrated Stress Response through the eIF2α Kinase HRI."
+  },
   "37175900": {
    "first_author": "Yan L",
    "journal": "Int J Mol Sci",
@@ -3238,6 +3418,12 @@
    "journal": "JCI Insight",
    "pubdate_year": "2023",
    "title": "ST6GAL1 sialyltransferase promotes acinar to ductal metaplasia and pancreatic cancer progression."
+  },
+  "37649552": {
+   "first_author": "Lee M",
+   "journal": "Discov Immunol",
+   "pubdate_year": "2023",
+   "title": "CD56bright natural killer cells preferentially kill proliferating CD4+ T cells."
   },
   "37675979": {
    "first_author": "Diong SJ",
@@ -3335,6 +3521,12 @@
    "pubdate_year": "2024",
    "title": "Controlled Release of Oxygen from Calcium Peroxide in a Weak Acidic Condition by Stabilized Amorphous Calcium Carbonate Nanocoating for Biomedical Applications."
   },
+  "38351043": {
+   "first_author": "Mine K",
+   "journal": "Nat Commun",
+   "pubdate_year": "2024",
+   "title": "TYK2 signaling promotes the development of autoreactive CD8+ cytotoxic T lymphocytes and type 1 diabetes."
+  },
   "38401844": {
    "first_author": "Sonnentag SJ",
    "journal": "J Biol Chem",
@@ -3346,6 +3538,12 @@
    "journal": "Nat Commun",
    "pubdate_year": "2024",
    "title": "Phage-assisted evolution of highly active cytosine base editors with enhanced selectivity and minimal sequence context preference."
+  },
+  "38467779": {
+   "first_author": "Morand E",
+   "journal": "Nat Rev Rheumatol",
+   "pubdate_year": "2024",
+   "title": "TYK2: an emerging therapeutic target in rheumatic disease."
   },
   "38508139": {
    "first_author": "Xu L",
@@ -3382,6 +3580,12 @@
    "journal": "Cells",
    "pubdate_year": "2024",
    "title": "Prime Editing and DNA Repair System: Balancing Efficiency with Safety."
+  },
+  "38832304": {
+   "first_author": "Zhu X",
+   "journal": "Bioact Mater",
+   "pubdate_year": "2024",
+   "title": "Intra-articular sustained-release of pirfenidone as a disease-modifying treatment for early osteoarthritis."
   },
   "38843830": {
    "first_author": "Lin Y",
@@ -3424,6 +3628,12 @@
    "journal": "Nat Commun",
    "pubdate_year": "2024",
    "title": "Intra-islet α-cell Gs signaling promotes glucagon release."
+  },
+  "38884133": {
+   "first_author": "Wu X",
+   "journal": "Adv Sci (Weinh)",
+   "pubdate_year": "2024",
+   "title": "Islet-Resident Memory T Cells Orchestrate the Immunopathogenesis of Type 1 Diabetes through the FABP4-CXCL10 Axis."
   },
   "38907368": {
    "first_author": "Zebrauskaite A",
@@ -3521,6 +3731,12 @@
    "pubdate_year": "2024",
    "title": "Crystallization and crystallographic studies of human serine protease inhibitor (serpin) B9."
   },
+  "39403378": {
+   "first_author": "Johnson B",
+   "journal": "Front Immunol",
+   "pubdate_year": "2024",
+   "title": "Nonclinical evaluations of deucravacitinib and Janus kinase inhibitors in homeostatic and inflammatory pathways."
+  },
   "39508879": {
    "first_author": "Rao C",
    "journal": "Diabetologia",
@@ -3575,6 +3791,12 @@
    "pubdate_year": "2025",
    "title": "SARS-CoV-2 Spike S1 Subunit Triggers Pericyte and Microvascular Dysfunction in Human Pancreatic Islets."
   },
+  "39742289": {
+   "first_author": "Tang KT",
+   "journal": "Mediators Inflamm",
+   "pubdate_year": "2024",
+   "title": "Inhibiting Tyrosine Kinase 2 Ameliorates Antiphospholipid Syndrome Nephropathy."
+  },
   "39753706": {
    "first_author": "Wang Y",
    "journal": "Nat Chem Biol",
@@ -3607,6 +3829,18 @@
    "pubdate_year": "2025",
    "title": "Renalase inhibition defends against acute and chronic β cell stress by regulating cell metabolism."
   },
+  "40033777": {
+   "first_author": "Zernic M",
+   "journal": "J Biomed Mater Res A",
+   "pubdate_year": "2025",
+   "title": "Pirfenidone Delivery by Blow-Molded PCL Nanofiber Mat to Reduce Collagen Synthesis by Fibroblasts."
+  },
+  "40045918": {
+   "first_author": "Armstrong AW",
+   "journal": "J Eur Acad Dermatol Venereol",
+   "pubdate_year": "2025",
+   "title": "Deucravacitinib in plaque psoriasis: Four-year safety and efficacy results from the Phase 3 POETYK PSO-1, PSO-2 and long-term extension trials."
+  },
   "40066448": {
    "first_author": "Garnica J",
    "journal": "Front Immunol",
@@ -3636,6 +3870,12 @@
    "journal": "Stem Cell Res Ther",
    "pubdate_year": "2025",
    "title": "Genome editing of TXNIP in human pluripotent stem cells for the generation of hepatocyte-like cells and insulin-producing islet-like aggregates."
+  },
+  "40335415": {
+   "first_author": "Syed F",
+   "journal": "EBioMedicine",
+   "pubdate_year": "2025",
+   "title": "Pharmacological inhibition of tyrosine protein-kinase 2 reduces islet inflammation and delays type 1 diabetes onset in mice."
   },
   "40404627": {
    "first_author": "Wang X",
@@ -3672,6 +3912,12 @@
    "journal": "Mol Cancer Ther",
    "pubdate_year": "2025",
    "title": "Pretargeted Anti-CD20 Radioimmunotherapy with scFv Fusion Protein Safely Combines with BEAM and ASCT in Patients with High-risk B-cell Lymphomas."
+  },
+  "40630286": {
+   "first_author": "Ouellet G",
+   "journal": "Kidney Int Rep",
+   "pubdate_year": "2025",
+   "title": "Reversible Glomerular Thrombotic Microangiopathy Associated With Nintedanib in a Kidney Transplant Recipient."
   },
   "40644632": {
    "first_author": "Filatov E",
@@ -3739,6 +3985,12 @@
    "pubdate_year": "2025",
    "title": "Proteogenomic Discovery of Novel Open Reading Frames With HLA Immune Presentation on Human β-Cells."
   },
+  "40966855": {
+   "first_author": "Roca-Rivada A",
+   "journal": "EBioMedicine",
+   "pubdate_year": "2025",
+   "title": "The type 1 diabetes candidate genes PTPN2 and BACH2 regulate the IFN-α-induced crosstalk between JAK/STAT and MAPKs pathways in human beta cells."
+  },
   "40976248": {
    "first_author": "Mathieu C",
    "journal": "Lancet",
@@ -3798,6 +4050,12 @@
    "journal": "Diabetes",
    "pubdate_year": "2026",
    "title": "Killing of Human β-Cells by CD8+ T Cells Triggers Inflammatory Paracrine Signaling and Neighboring β-Cell Dysfunction."
+  },
+  "41251053": {
+   "first_author": "Shrestha M",
+   "journal": "Small",
+   "pubdate_year": "2026",
+   "title": "eVLP-Mediated Cas9 Delivery for Preventing IBMIR in Islet Transplantation."
   },
   "41372150": {
    "first_author": "Lietzke AC",
@@ -3919,6 +4177,12 @@
    "pubdate_year": "2026",
    "title": "RIP kinase inhibition with Necrostatin-1 improves human marginal mass islet graft survival and function for the management of type 1 diabetes."
   },
+  "41993948": {
+   "first_author": "Abdulhadi R",
+   "journal": "J Tissue Eng Regen Med",
+   "pubdate_year": "2026",
+   "title": "Pirfenidone Attenuates Fibrosis and Neovascularization in 3D Spheroid-Laden Hydrogel Culture."
+  },
   "41997152": {
    "first_author": "Wu S",
    "journal": "Stem Cell Reports",
@@ -4026,6 +4290,12 @@
    "journal": "Cell Rep",
    "pubdate_year": "2026",
    "title": "Engineering the insulin signal peptide to protect human pancreatic beta cells from autoimmune destruction."
+  },
+  "42736478": {
+   "first_author": "Babaev N",
+   "journal": "Aesthetic Plast Surg",
+   "pubdate_year": "2026",
+   "title": "Antifibrotic Agents for Silicone Implant Capsular Contracture: A Study on Nintedanib and Pirfenidone in Rats."
   },
   "42749803": {
    "first_author": "Levesque S",
@@ -4212,6 +4482,12 @@
    "journal": "Nature",
    "pubdate_year": "1998",
    "title": "HLA-E binds to natural killer cell receptors CD94/NKG2A, B and C."
+  },
+  "9489946": {
+   "first_author": "Dietrich JB",
+   "journal": "Cell Mol Biol (Noisy-le-grand)",
+   "pubdate_year": "1997",
+   "title": "Expression of thyroid hormone receptors alpha and beta-1 messenger RNAs in human endothelial cells. The T3 hormone stimulates the synthesis of the messenger RNA of the intercellular adhesion molecule-1."
   },
   "9573279": {
    "first_author": "Donello JE",

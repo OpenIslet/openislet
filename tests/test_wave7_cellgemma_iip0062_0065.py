@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Pytest integration suite for Wave-7 CellGemma-Islet (IIP-0062 to IIP-0065 / GATE-40 to GATE-43)."""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _load_wave7_module():
+    here = Path(__file__).resolve().parent
+    cand = here / "verify_wave7_cellgemma_2p24_rebase.py"
+    if not cand.is_file():
+        cand = ROOT / "scripts" / "verify_wave7_cellgemma_2p24_rebase.py"
+    spec = importlib.util.spec_from_file_location("verify_wave7_cellgemma_2p24_rebase", cand)
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod, cand
+
+
+def test_wave7_rebase_verifier_cli_and_optimized_mode():
+    import os
+    _, script_path = _load_wave7_module()
+    w6_path = ROOT / "data" / "protocols" / "wave6_master_contract.json"
+    env_root = os.environ.get("OPENISLET_REPO_ROOT")
+    if not w6_path.is_file() and env_root:
+        cand_w6 = Path(env_root) / "data" / "protocols" / "wave6_master_contract.json"
+        if cand_w6.is_file():
+            w6_path = cand_w6
+    extra_args = ["--wave6-contract", str(w6_path)] if w6_path.is_file() else []
+    for flags in (["-W", "error", "-B"], ["-W", "error", "-O", "-B"]):
+        res = subprocess.run(
+            [sys.executable, *flags, str(script_path), *extra_args, "--check", "--json"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert res.returncode == 0, f"CLI failed ({flags}): {res.stderr}\n{res.stdout}"
+        data = json.loads(res.stdout)
+        assert data["status"] == "PASS"
+        if w6_path.is_file():
+            assert data["portable_payload_sha256"] == "318d8e5d41fef65332b8d765d0e8ec6245672e1137c82dfbfda4e2af442aca86"
+        assert data["iip_ids"] == ["IIP-0062", "IIP-0063", "IIP-0064", "IIP-0065"]
+        assert data["gate_ids"] == ["GATE-40", "GATE-41", "GATE-42", "GATE-43"]
+        assert data["wave6_6arm_baseline_modular_pct"] == 71.7864
+        assert data["wave7_6arm_central_modular_pct"] == 73.5239
+        assert data["wave7_6arm_central_locked_pct"] == 72.4180
+        assert data["wave7_6arm_central_ceiling_pct"] == 76.7345
+        assert data["wave7_6arm_ceil_lift_band_modular_pct"] == [72.9751, 74.0671]
+        assert data["wave7_6arm_h2_ceil_held_central_modular_pct"] == 73.3177
+        assert data["wave7_6arm_fixed_ceil_band_modular_pct"] == [71.9194, 72.0879]
+        assert data["wave7_192state_prelab_avg_central_modular_pct"] == 64.4372
+        assert data["wave7_192state_c_foundry_conditional_band_central_pct"] == [64.1368, 64.2480]
+        assert data["c3_base_lifted_central_iip0064"] == 0.948573
+        assert data["design_a_physical_coated_route_modular_leak_pp"] == 0.0
+        assert data["non_whitelisted_product_coated_route_modular_leak_pp"] == 0.0
+        assert data["uncoated_xdz_spillover_pp"] == 0.0
+        assert data["uncoated_b_r1_spillover_pp"] == 0.0
+        assert data["uncoated_r1_and_r4_drift_pp"] == 0.0
+        assert data["gate_self_tests"]["passed"] == 796
+        assert data["gate_self_tests"]["total"] == 796
+        assert data["gate_self_tests"]["gates"] == ["GATE-40", "GATE-41", "GATE-42", "GATE-43"]
+
+
+def test_wave7_652_gate_self_tests_and_zero_spillover_firewall():
+    mod, _ = _load_wave7_module()
+    gt = mod.run_wave7_gate_self_tests()
+    assert gt["passed"] == 796 and gt["total"] == 796
+    cw = mod.build_wave7_crosswalk()
+    p25 = cw["primary_6arm_2p24_rebased"]["phi_0p25_central"]
+    base = p25["WAVE6_6ARM_BASELINE"]
+    for key, row in p25.items():
+        if key == "WAVE6_6ARM_BASELINE":
+            continue
+        assert row["design_a_firewall_verified"] is True
+        assert row["design_a_only_coated_route_modular_mass_pp"] == 0.0
+        assert row["non_eligible_product_coated_route_modular_leak_pp"] == 0.0
+        assert abs(row["design_a_standalone_exact"] - base["design_a_standalone_exact"]) <= 1e-12
+        for h in range(4):
+            assert abs(row["design_a_4_marginals_exact"][h] - base["design_a_4_marginals_exact"][h]) <= 1e-12
+        for c in range(4):
+            assert abs(row["design_a_d_h2_joint_4cell_exact"][c] - base["design_a_d_h2_joint_4cell_exact"][c]) <= 1e-12
+        if key.startswith(("IIP0062_", "IIP0063_")):
+            assert row["uncoated_xdz_spillover_pp"] == 0.0
+            assert row["uncoated_b_r1_spillover_pp"] == 0.0
+            assert row["uncoated_r1_and_r4_drift_pp"] == 0.0
+
+
+def test_wave7_ordering_monotone_192state_and_single_pair_decomposition():
+    mod, _ = _load_wave7_module()
+    cw = mod.build_wave7_crosswalk()
+    p25 = cw["primary_6arm_2p24_rebased"]["phi_0p25_central"]
+    b = p25["WAVE6_6ARM_BASELINE"]["modular_exact"]
+    low = p25["COMBINED_ABC_OMEGA_0P50_CEIL_LIFT_LOW"]["modular_exact"]
+    cent = p25["COMBINED_ABC_OMEGA_0P50_CEIL_LIFT_CENTRAL"]["modular_exact"]
+    high = p25["COMBINED_ABC_OMEGA_0P50_CEIL_LIFT_HIGH"]["modular_exact"]
+    fix_hi = p25["COMBINED_ABC_OMEGA_0P50_FIXED_CEIL_HIGH"]["modular_exact"]
+    h2_held = cw["audit_sensitivities"]["h2_ceiling_held_diagnostic"]["COMBINED_ABC_CENTRAL"]["modular_exact"]
+    assert b < fix_hi < low < h2_held < cent < high < 75.0
+    # Verify single-coated-pair monotonicity (Both > Y/R3P-only > B/R2-only)
+    sp = cw["audit_sensitivities"]["single_coated_pair_decomposition"]
+    for sc in ("IIP0062_A", "IIP0063_B", "COMBINED_AB"):
+        assert sp[sc]["both_y_r3p_and_b_r2"]["modular_exact"] > sp[sc]["y_r3p_coated_only"]["modular_exact"] > sp[sc]["b_r2_coated_only"]["modular_exact"]
+    # Verify Draft D (IIP-0065) stays strictly +0.00 pp
+    d_row = p25["IIP0065_D_GUARDRAILS_PILOTS"]
+    assert abs(d_row["delta_modular_vs_wave6_exact_pp"]) <= 1e-12
+    assert abs(d_row["delta_locked_vs_wave6_exact_pp"]) <= 1e-12
+    # Verify exact 192-state pre-wet-lab scenario average + Foundry-conditional bounds
+    ev = cw["audit_sensitivities"]["exact_192state_prelab_scenario_average"]
+    assert ev["Conservative"]["wave6_24state_modular_pct"] == 61.9345
+    assert ev["Central"]["wave6_24state_modular_pct"] == 63.4731
+    assert ev["Upper"]["wave6_24state_modular_pct"] == 65.1636
+    assert cw["headline_summary"]["c_to_coated_h3_spillover_pp"] == 0.0
+    assert ev["Central"]["foundry_conditional_c_full_only_modular_pct"] == 64.1368
+    assert ev["Central"]["foundry_conditional_c_partial_or_full_modular_pct"] == 64.2480
+    assert ev["Central"]["wave7_192state_exact_modular_pct"] == 64.4372
+    assert cw["headroom_compression_factors"]["c3_base_lifted_central_iip0064"] == 0.948573
+    # Verify omega_H4 & Design B TYK2 discount monotonicity
+    om = cw["audit_sensitivities"]["omega_h4_overlap_sweep"]["phi_0p25_central"]
+    assert om["omega_0p0_CENTRAL"]["modular_exact"] > om["omega_0p5_CENTRAL"]["modular_exact"] > om["omega_1p0_CENTRAL"]["modular_exact"]
+    bd = cw["audit_sensitivities"]["design_b_tyk2_discount_sweep"]
+    assert bd["discount_0pct_B2_base_WT_TYK2_CENTRAL"]["modular_exact"] > bd["discount_50pct_partial_overlap_CENTRAL"]["modular_exact"] > bd["discount_100pct_full_redundancy_CENTRAL"]["modular_exact"]
+
+
+def test_wave7_readout2_live_wetlab_contract_parity():
+    """Differential parity check against live scripts/wetlab_contract.py STAGE0_IIP0029_CONSTANTS when present."""
+    import os
+    mod, _ = _load_wave7_module()
+    live_wc = ROOT / "scripts" / "wetlab_contract.py"
+    env_root = os.environ.get("OPENISLET_REPO_ROOT")
+    if not live_wc.is_file() and env_root:
+        live_wc = Path(env_root) / "scripts" / "wetlab_contract.py"
+    if not live_wc.is_file():
+        return
+    spec = importlib.util.spec_from_file_location("live_wetlab_contract_parity", live_wc)
+    assert spec is not None and spec.loader is not None
+    wc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(wc)
+    C = wc.STAGE0_IIP0029_CONSTANTS
+    assert float(C["INTEGRATED_SI1_MIN"]) == 3.0
+    assert float(C["DYNAMIC_PEAK1_OVER_BASAL1_MIN"]) == 4.5
+    assert float(C["DYNAMIC_TIME_TO_PEAK1_MAX_MIN"]) == 8.0
+    assert float(C["READOUT2_T50_MAX_MIN"]) == 3.0
+    assert float(C["GATE0M_T90_MAX_MIN"]) == 3.0
+    assert float(C["SORTED_MIN_SORT_DAY"]) == 7.0
+    assert float(C["SORTED_MIN_POST_SORT_DAYS"]) == 5.0
+    assert float(C["SORTED_ETA_MIN"]) == 0.05
+    assert float(C["SORTED_ETA_MAX_EXCLUSIVE"]) == 0.95
+    assert float(C["STORED_INSULIN_FLOOR_AT_300K_BETA_IU"]) == 41.5
+    assert float(C["GATE0S_ABSOLUTE_STORED_INSULIN_CEILING_IU"]) == 138.3
+    assert float(C["PROINSULIN_TO_CPEPTIDE_CONTENT_MOLAR_MAX"]) == 0.10
+    assert float(C["S8_WITHIN_RECIPE_FIELLER_THETA0"]) == 0.85
+    # Verify offline _validate_readout2_gsis passes clean raw fixture and rejects live-parity failures!
+    r2_ok = mod._mk_r8_readout2(matched_comparator_id="CTRL-PAR-1", block_prefix="PAR", lot_id="LOT-PAR-1")
+    fails_ok: list[str] = []
+    holds_ok: list[str] = []
+    mod._validate_readout2_gsis(
+        r2_ok, fails=fails_ok, holds=holds_ok, prefix="PAR",
+        expected_comparator_id="CTRL-PAR-1", min_comparator_output_ratio=0.90,
+    )
+    assert fails_ok == [] and holds_ok == []
+    # Depleted KCl reserve must fail offline exactly as in live wetlab_contract.py:13130-13133
+    r2_kcl = mod._mk_r8_readout2(matched_comparator_id="CTRL-PAR-1", block_prefix="PAR", lot_id="LOT-PAR-1")
+    for b in r2_kcl["o2_40_mmhg"]["blocks"]:
+        b["kcl_value"] = round(b["high2_value"] - 0.1, 6)
+    f_kcl: list[str] = []
+    h_kcl: list[str] = []
+    mod._validate_readout2_gsis(
+        r2_kcl, fails=f_kcl, holds=h_kcl, prefix="PAR",
+        expected_comparator_id="CTRL-PAR-1", min_comparator_output_ratio=0.90,
+    )
+    assert "FAIL_PAR_READOUT2_O2_40_KCL_RESERVE_L95_FAILED" in f_kcl
+    # Zero between-block variance WITH positive extra_within_var must match live _one_sided_t_bounds_iip0029!
+    import math
+    _, live_l95, live_u95 = wc._one_sided_t_bounds_iip0029([1.8] * 6, 2.015048, extra_within_var=0.008 / 6.0)
+    assert math.isinf(live_l95) and live_l95 < 0.0 and math.isinf(live_u95) and live_u95 > 0.0
+    assert mod.sample_t_one_sided_bounds([1.8] * 6, extra_within_var=0.008 / 6.0) is None
+    r2_zv = mod._mk_r8_readout2(matched_comparator_id="CTRL-PAR-1", block_prefix="PAR", lot_id="LOT-PAR-1")
+    for b in r2_zv["o2_40_mmhg"]["blocks"]:
+        b["stepdown_t90_min"] = 2.6
+    f_zv: list[str] = []
+    h_zv: list[str] = []
+    mod._validate_readout2_gsis(
+        r2_zv, fails=f_zv, holds=h_zv, prefix="PAR",
+        expected_comparator_id="CTRL-PAR-1", min_comparator_output_ratio=0.90,
+    )
+    assert "HOLD_PAR_READOUT2_O2_40_DEGENERATE_ZERO_VARIANCE_UNESTIMABLE" in h_zv
+    assert "FAIL_PAR_READOUT2_O2_40_GATE0M_SHUTOFF_T90_U95_GT_3MIN_FAILED" in f_zv

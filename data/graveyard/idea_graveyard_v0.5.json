@@ -304,8 +304,8 @@
   "off_grid_molecular_dead_end_guardrails": {
     "schema_role": "Non-grid Stage-0 molecular, bioconjugation, oxygen-transport, and statistical/epigenetic provenance guardrails (preserving exact 10 grid-firing graveyard_entries for CHK-05 while indexing all shipped IIP-0017..IIP-0033 Stage-0 dead ends and context-dependent traps)",
     "decision_id": "DEC-101",
-    "latest_update_decision_id": "DEC-129",
-    "contribution_id": "IIP-0017..IIP-0033 + IIP-0041 + IIP-0043 + IIP-0045 + IIP-0049",
+    "latest_update_decision_id": "DEC-146",
+    "contribution_id": "IIP-0017..IIP-0033 + IIP-0041 + IIP-0043 + IIP-0045 + IIP-0049 + IIP-0055..IIP-0058 + IIP-0065",
     "consumed_by_validators": [
       "scripts/wetlab_contract.py (evaluate_stage0_decision_tree & evaluate_stage0_research_and_molecular_guardrails)",
       "tests/test_round3_supporting_boundaries.py (sections 47, 49, 50, and 51)",
@@ -977,6 +977,31 @@
           "41851084",
           "42523425",
           "42962661"
+        ]
+      },
+      {
+        "guardrail_id": "OFFGRID_GUARD_027_CELLGEMMA_PROVISIONAL_WARN_GUARDRAILS_AND_BETA_CHALLENGERS",
+        "graveyard_card_id": "GY-037",
+        "severity_level": "WARN",
+        "curation_status": "provisional_stage0_computational_guardrail",
+        "evidence_basis_class": "literature_risk_anchored_and_cellgemma_e4b_in_silico_prior",
+        "contribution_id": "IIP-0065",
+        "decision_id": "DEC-146",
+        "gate_id": "GATE-43",
+        "status": "REVOCABLE_PRECAUTIONARY_WARN_ZERO_SCORING_PENALTY",
+        "summary": "Revocable precautionary WARN guardrail (zero scoring penalty; live and prospective odds delta = +0.00 pp; does not assert permanent exclusions and preserves pre-existing GY-027 Trap 3 Design-A exclusions under GY-027) covering six candidate local-coating/peri-graft pharmacologies (Nintedanib: VEGFR1-3/FGFR/PDGFR blockade [PMID:25745043] and systemic TMA reports [PMID:34414215, 40630286]; Fingolimod/FTY720: undetectable ex vivo mouse islet function under direct PHBV/PCL co-loading [PMID:28240814], weighed alongside human islet safety under tested systemic/in vitro conditions [PMID:17617868]; wild-type IL-2: related NK/MAIT/CD8+ subset expansion signal in the Phase 1 T1D TILT trial of low-dose Proleukin/aldesleukin plus polyclonal Tregs [PMID:34324441]; Upadacitinib: broad JAK1 inhibition posing GY-001 CXCL10 shield-suppression risk; Pentoxifylline: retrospective CellGemma macrophage model flag only with zero human islet harm data; Sirolimus: impaired human islet insulin secretion and amyloid toxicity [DOI:10.1172/jci.insight.130770]) plus four unvalidated beta-cell genetic challengers (ICAM1, CD58, CD276, and constitutive NLRC5 KO, distinct from Design B's held NLRC5 ISRE cis-edit; CAR-T/NK lineage precedent PMID:38981470). Because CellGemma-E4B failed Step-0 falsifying G1 checks on both preregistered tracks (Track 1 post-cutoff CM & 6-cond Flex; Track 2 8-target RQC), all CellGemma flags remain strictly revocable hypothesis-generation warnings. Descriptive Stage-0 pilots under GATE-43 (Check D-1 matched 24-h T3 isolation, Check D-2 per-lot challenger pilot, Check D-3 exploratory iEC F3 knockdown) carry zero adoption or revocation authority (gy037_warn_retained=true, gy037_revocation_eligible=false); revoking or narrowing any warning requires a follow-on IIP submitting authenticated, source-bound bench data clearing the per-item criteria in docs/GATE-43-CELLGEMMA-WARN-GUARDRAILS-AND-PILOTS-PROTOCOL.md.",
+        "cheapest_falsification_assay": "Run scripts/verify_cellgemma_islet_v0_1.py (10/10 PASS) and scripts/verify_wave7_cellgemma_2p24_rebase.py --check --json (796/796 PASS) to verify exact zero-odds preservation (+0.0000 pp), GY-037 WARN retention, and GATE-43 fail-closed pilot contracts (Check D-1 matched 24-h T3/ZM447439/NAC single-plate pilot, Check D-2 per-lot Playbook Readout-2 + safety markers pilot, Check D-3 exploratory iEC F3 Chandler-loop pilot with C3 explicitly untested); revoke any individual warning only via a follow-on IIP clearing its specific bench criterion in docs/GATE-43-CELLGEMMA-WARN-GUARDRAILS-AND-PILOTS-PROTOCOL.md.",
+        "pmids": [
+          "10614862",
+          "17617868",
+          "25745043",
+          "28240814",
+          "34324441",
+          "34414215",
+          "35241836",
+          "36136756",
+          "38981470",
+          "40630286"
         ]
       }
     ]
