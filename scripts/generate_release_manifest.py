@@ -776,6 +776,11 @@ def _generate_release_manifest() -> None:
         "docs/GATE-38-FIVE-TRANSGENE-JOINT-COVERAGE-AND-DEPENDENCE-PROTOCOL.md",
         "scripts/verify_iip0059_five_transgene_joint_coverage_gate.py",
         "tests/test_iip0059_five_transgene_joint_coverage_gate.py",
+        "data/protocols/iip0060_cuff_stratum_coverage_side_contract_v0.9.0.json",
+        "data/extracted/iip0060_cuff_stratum_coverage_verification_v0.9.0.json",
+        "docs/GATE-39-CUFF-HUMORAL-STRATUM-COVERAGE-AND-OMISSION-PROTOCOL.md",
+        "scripts/verify_iip0060_cuff_stratum_coverage_gate.py",
+        "tests/test_iip0060_cuff_stratum_coverage_gate.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:

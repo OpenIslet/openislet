@@ -1,0 +1,74 @@
+{
+  "schema_version": "iip0060_cuff_stratum_coverage_verification_v0.9.0",
+  "gate_id": "GATE-39",
+  "contribution_id": "IIP-0060",
+  "decision_id": "DEC-141",
+  "generated_date": "2026-12-03",
+  "overall_status": "PASSED",
+  "live_odds_delta_pp": 0.0,
+  "side_contract_sha256": "153f7f9aef3bbfd9a7db05f9b2335959815dc75f48863350dcb62ff300c3d876",
+  "self_tests_passed": 12,
+  "self_tests_total": 12,
+  "self_tests": [
+    {
+      "test": "T01_exact_u95_and_yang2016_expected_draw",
+      "passed": true,
+      "detail": "U95(12)=0.220922, U95(6)=0.393038, E[hi_PEG]=0.84"
+    },
+    {
+      "test": "T02_full_4stratum_sa_cuff_lot_passes",
+      "passed": true,
+      "detail": "PASS_GATE39_CUFF_STRATUM_COVERAGE"
+    },
+    {
+      "test": "T03_single_normal_stratum_blocked",
+      "passed": true,
+      "detail": "HOLD_CUFF_SERUM_STRATUM_COVERAGE_INCOMPLETE missing=['HIGH_ANTI_PEG_IGG_GT_500NG_ML', 'ANTI_SA_POSITIVE_HUMAN_SERA', 'DAY28_SA_FASL_PRIMED_SERA']"
+    },
+    {
+      "test": "T04_omission_bypass_blocked",
+      "passed": true,
+      "detail": "HOLD_CUFF_OMISSION_BYPASS_BLOCKED"
+    },
+    {
+      "test": "T05_non_cuff_design_a_not_overblocked",
+      "passed": true,
+      "detail": "NOT_APPLICABLE_NON_CUFF_LOT"
+    },
+    {
+      "test": "T06_design_a_cuff_v2_blocked",
+      "passed": true,
+      "detail": "BLOCK_DESIGN_A_ZERO_ADDITIONAL_BIOLOGIC_BOUNDARY"
+    },
+    {
+      "test": "T07_n6_baseline_stratum_underpowered_blocked",
+      "passed": true,
+      "detail": "HOLD_CUFF_STRATUM_UNDERPOWERED_N_LT_12"
+    },
+    {
+      "test": "T08_clustered_anti_peg_upper_tail_blocked",
+      "passed": true,
+      "detail": "HOLD_CUFF_ANTI_PEG_UPPER_TAIL_UNCHARACTERIZED"
+    },
+    {
+      "test": "T09_cross_lot_provenance_mismatch_blocked",
+      "passed": true,
+      "detail": "HOLD_CUFF_CROSS_LOT_PROVENANCE_MISMATCH"
+    },
+    {
+      "test": "T10_donor_failure_rejected",
+      "passed": true,
+      "detail": "FAIL_CUFF_STRATUM_DONOR_FAILURE"
+    },
+    {
+      "test": "T11_illegal_stratum_pooling_rejected",
+      "passed": true,
+      "detail": "FAIL_CUFF_ILLEGAL_STRATUM_POOLING"
+    },
+    {
+      "test": "T12_streptavidin_free_cuff_v2_scoped_cleanly",
+      "passed": true,
+      "detail": "PASS_GATE39_CUFF_STRATUM_COVERAGE"
+    }
+  ]
+}
