@@ -781,6 +781,7 @@ def _generate_release_manifest() -> None:
         "docs/GATE-39-CUFF-HUMORAL-STRATUM-COVERAGE-AND-OMISSION-PROTOCOL.md",
         "scripts/verify_iip0060_cuff_stratum_coverage_gate.py",
         "tests/test_iip0060_cuff_stratum_coverage_gate.py",
+        "tests/test_iip0061_layer1_prose_parity.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:

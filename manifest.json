@@ -272,43 +272,43 @@
       "bytes": 1157
     },
     "ISLET-1-BLUEPRINT.md": {
-      "sha256": "8e293ed224d3b901c05fc00a304f3731719278f1ce881f7a937b8c372471d30d",
-      "bytes": 259404
+      "sha256": "a8e0b19be52f4f407a1bf58491fb20d39c9b470c168a3299860f1eb992e73108",
+      "bytes": 260142
     },
     "README.md": {
-      "sha256": "b14aa95a33c6e5d675ae5547e1a24bd9193cb289f72a7bed57b5f55f3d28579c",
+      "sha256": "b90e9a79a6808a8282f13192d21ffaa166bdf37929eb06cebff89b9ee0f8a497",
       "bytes": 9238
     },
     "docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md": {
-      "sha256": "119e4d78dc50fa54ac0603e24b248ef51ae221b0e5bed8c665740b10e9229b90",
-      "bytes": 66682
+      "sha256": "ed315446e382d1a533eaa0dbb677eece3c70f7a0be9b404a9425779203c50f7a",
+      "bytes": 66807
     },
     "docs/ISLET-1-MASTER-SPEC-v0.1.md": {
-      "sha256": "be53fce485a09c8601168bf2ce0e4db37a7b5934481631ef8d2088e265d9b698",
+      "sha256": "d3ca7f4ef617c3f530792d589387bc7c7774dda7058e2540dbcb16f7d0e4dd4b",
       "bytes": 109616
     },
     "docs/ISLET-1-SYNTHESIS-REPORT-v0.4.md": {
-      "sha256": "f05a9489d0defa0cb59ce717c82f9374dd31c94e9e209e9b94ee322b39cb9242",
+      "sha256": "8aa8267afc9846af42809237410dcece648adc264279595d3cb7466a36bf9db2",
       "bytes": 16487
     },
     "docs/ISLET-1-CANDIDATE-BLUEPRINTS-AND-OPTIMIZER-v0.2.md": {
-      "sha256": "97432e877affb4d62d7f66b8128660df5a55d8689c68118ac03c3258dbc4b556",
+      "sha256": "0b64c46cae3c0b83fd76518170f1047a34a9c5040048dbeb751909de7ee1cf35",
       "bytes": 47177
     },
     "docs/PROJECT-ISLET-1-RING1-DISCOVERY-ATLAS-AND-STRATEGY.md": {
-      "sha256": "4f6f04adbe7137ada21d749343037019b459198678f48405ccade8b313b4b8f8",
+      "sha256": "c7c4c5fc5ea79b96aed8fac4cda8f8670e8f5b5f2903f1a8fd15021ad1c3c5f7",
       "bytes": 20411
     },
     "docs/PROJECT-DECISIONS-LOG.md": {
-      "sha256": "4a31fa654b08f2854d2efa02aaf10ec99e440576c5d5dcc1bf2bc12ed32a618c",
-      "bytes": 740252
+      "sha256": "83d72b667525d0946b7f577f98717a1d1c21a0b8e7988c106860bbe3da5e6ba3",
+      "bytes": 744773
     },
     "docs/OPENISLET-2026-2030-MASTER-TIMELINE.md": {
       "sha256": "9c42a296f5aab5cf8d75361505cf8cfc42ebd3e5ac1fc83816a9d5a4ca395305",
       "bytes": 32751
     },
     "docs/STAGE-0-EXECUTION-PLAYBOOK.md": {
-      "sha256": "531b230e87cbca51a10faae8372a2854c10ae60074929582deb694492049293f",
+      "sha256": "f133088e128981f5e9b5243e6b0f1a3bb2d3bf59d416bdfec05dd0eb517bc7a1",
       "bytes": 246757
     },
     "docs/SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md": {
@@ -328,31 +328,31 @@
       "bytes": 14396
     },
     "docs/GATE-28-ABX-CD64T-IL1RN-AND-H1-PROTOCOL.md": {
-      "sha256": "d169fe552ac9983b3ceef819fb142c5b1fc2bbdeab8c01ce94b270d3aa67de9b",
+      "sha256": "8e40f516afd98bfc4d86548756c4e149ef7a3983380808b750a53bc591a69ec0",
       "bytes": 69061
     },
     "docs/GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md": {
-      "sha256": "46be2b362def39654bcfce4a1df98b6c5736bb6062ef236578607c3dd43bbf59",
+      "sha256": "5afb719d83a076761079522c0fcd4fb873345890beecfee4067d5849771f9149",
       "bytes": 92675
     },
     "docs/GATE-0V-WHOLEGRAFT-PROTOCOL.md": {
-      "sha256": "33306e5def81aca05b95613342ebc51e08f0e020f38c84ceea206c10977a8d3a",
+      "sha256": "b73ba19082b97f9b11781822c7c5da67736fa07976f7ef5f24d4747c4c82de9d",
       "bytes": 84441
     },
     "docs/FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md": {
-      "sha256": "b05066c7ccf1e3e90a27f362cac45f6e518a1ef5901c94e1c6b52631cd1d75d8",
+      "sha256": "ad9539a388ccd5d1e0d1bcbe6fe234dfd6033aeb4a8424386cd1c3a8fe713d78",
       "bytes": 61892
     },
     "docs/GATE-31-CAO2-BEAD-HALFLIFE-BARRIER-COUPLED-PROTOCOL.md": {
-      "sha256": "3196647b491d90adfd6ad82a3b020a3833a0de9f7ca57776c1efb2de73926850",
+      "sha256": "253cdbf8abb050dfa2c46a88ce25cf5d51c66081ad081067ce33177f4229635e",
       "bytes": 22172
     },
     "docs/GATE-32-ISLET-SHIELD-EPITOPE-COVERAGE-AND-DEBRIS-RECALL-PROTOCOL.md": {
-      "sha256": "ad8c08f5264060b52256e030d0f0babf91471feffd0e71800b31ef80f8c54ba9",
+      "sha256": "55ebaa2a39b562d22009a49c86a40ec3b80c0901198db88323822c5396a9524d",
       "bytes": 20973
     },
     "docs/GATE-33-HTMPK-AZT-CLINICAL-PK-AND-CLONOGENIC-PROTOCOL.md": {
-      "sha256": "1ef8a931393c5a7b615533f77b733f9712becebf7e933b64a009e9b848f90de7",
+      "sha256": "9af43bd7f8d15f4d5ff2da6bf98e0dbccc6abfe5e2d2fd7e26b23c0961bb01bb",
       "bytes": 18145
     },
     "data/raw/corpus_manifest_all_sources.jsonl": {
@@ -696,7 +696,7 @@
       "bytes": 8723
     },
     "data/extracted/documentation_facts_v0.8.0.json": {
-      "sha256": "ba92b4c070430842a93913c4d26d39eb443f86306165be2f8eee0b4185ad145b",
+      "sha256": "155758eab18fc551f8def19315ed2856246790b6e57aacd92a1742cdf8752947",
       "bytes": 1620408
     },
     "data/extracted/iip0033_bilayer_and_respirometry_verification_v0.8.0.json": {
@@ -820,8 +820,8 @@
       "bytes": 302664
     },
     "scripts/generate_release_manifest.py": {
-      "sha256": "3909bf3d07c428c470423fd8a47da2343935c08d1e61137302045bc17188a358",
-      "bytes": 150718
+      "sha256": "098cc27e86e67b31d2e7af7ec2b85b6a44393969eb82263542895c4061191a7d",
+      "bytes": 150771
     },
     "scripts/harvest_corpus.py": {
       "sha256": "c61503b386f1f4860b56cc805ae139bf1a7b4f4ff7239a4b9dfa3a8740b14c1e",
@@ -1150,6 +1150,10 @@
     "tests/test_iip0060_cuff_stratum_coverage_gate.py": {
       "sha256": "82288b1f82521c6e3eac8a4747c6f20183a216546f154ccd37dbe114b48a10b3",
       "bytes": 6357
+    },
+    "tests/test_iip0061_layer1_prose_parity.py": {
+      "sha256": "43a60d8d171dd69f57b1ed5bf9a5c0e8fcfb3fd8f597677338ac67afca4216bd",
+      "bytes": 10633
     },
     "data/extracted/10202046.json": {
       "sha256": "9a017146495eff8f937b68c887f31480467ac33932f338e98c743032b493abbd",
@@ -8550,6 +8554,7 @@
     "tests/test_iip0058_armz_ensc_isletsort_v2_portfolio.py",
     "tests/test_iip0059_five_transgene_joint_coverage_gate.py",
     "tests/test_iip0060_cuff_stratum_coverage_gate.py",
+    "tests/test_iip0061_layer1_prose_parity.py",
     "tests/test_layer2_and_layer3_planes.py",
     "tests/test_layer4_and_layer5_planes.py",
     "tests/test_master_molecular_validation.py",
