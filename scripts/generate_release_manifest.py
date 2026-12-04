@@ -801,6 +801,11 @@ def _generate_release_manifest() -> None:
         "docs/GATE-44-PO2-EXCURSION-CADENCE-AND-TRACE-PROTOCOL.md",
         "scripts/verify_iip0067_po2_excursion_cadence_gate.py",
         "tests/test_iip0067_po2_excursion_cadence_gate.py",
+        "data/protocols/iip0068_gate32_parta_stratified_and_gate36_bridge_side_contract_v0.9.0.json",
+        "data/extracted/iip0068_gate32_parta_stratified_and_gate36_bridge_verification_v0.9.0.json",
+        "docs/GATE-45-GATE32-PARTA-STRATIFIED-PANEL-AND-GATE36-BRIDGE-PROTOCOL.md",
+        "scripts/verify_iip0068_gate32_parta_stratified_and_gate36_bridge.py",
+        "tests/test_iip0068_gate32_parta_stratified_and_gate36_bridge.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:

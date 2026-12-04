@@ -1,0 +1,174 @@
+{
+  "schema_version": "iip0068_gate32_parta_stratified_and_gate36_bridge_side_contract_v0.9.0",
+  "gate_id": "GATE-45",
+  "gate_code": "GATE-45-GATE32-PARTA-STRATIFIED-AND-GATE36-BRIDGE",
+  "contribution_id": "IIP-0068",
+  "decision_id": "DEC-149",
+  "amends_gate_ids": [
+    "GATE-32 (DEC-130 / IIP-0050)",
+    "GATE-36 (DEC-138 / IIP-0057) live Gate 32 producer-consumer bridge"
+  ],
+  "amends_graveyard_card_id": "GY-010",
+  "status": "COMPUTATIONAL_CALIBRATION_AND_STAGE0_COMPANION_GATE",
+  "live_odds_delta_pp": 0.0,
+  "zero_lims_touch_invariants": {
+    "preserved_zero_byte_files": [
+      "scripts/wetlab_contract.py",
+      "scripts/ingest_wetlab_results.py",
+      "data/protocols/wetlab_endpoint_contract_v0.8.0.json",
+      "data/protocols/wetlab_endpoint_contract_v0.9.0.json",
+      "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json",
+      "scripts/verify_iip0057_foundry_v2_shield_invvax_insl82i_cuffv2.py"
+    ],
+    "preserved_graveyard_rule_count": 37,
+    "adds_new_graveyard_rule": false
+  },
+  "scope_and_policy_firewall": {
+    "affected_hurdle": "Hurdle 3 (Channel A: host-APC indirect presentation of shed graft debris)",
+    "affected_tests": [
+      "Test 2B (primary)",
+      "Test 2A (secondary)"
+    ],
+    "channel_a_credit_designs": [
+      "A",
+      "B",
+      "X",
+      "Y",
+      "D"
+    ],
+    "trackb_retirement_designs": [
+      "B",
+      "X",
+      "Y",
+      "D"
+    ],
+    "design_a_drug_free_firewall": "Design A remains unconditionally excluded from Track-B ATG induction.",
+    "never_triggers_trackb_atg_policy": "Preserves Gate 32's POLICY_OPTION_1 firewall identically: GATE-45 NEVER emits a Track-B-ATG-triggering FAIL verdict (trackb_atg_triggered = false universally across every passing, held, and invalid state)."
+  },
+  "verified_audit_and_scientific_adjudication": {
+    "live_pubmed_verification_10_pmids": {
+      "39554513": "Bhattacharjee P (2024 Nov, PNAS Nexus, non-retracted; in CEG)",
+      "34611019": "Anderson AM (2021 Oct 12, PNAS, non-retracted; in CEG)",
+      "33841327": "Landry LG (2021, Front Endocrinol, non-retracted; in doc_citation_metadata_cache)",
+      "27798614": "Babon JA (2016 Dec, Nat Med, non-retracted; in doc_citation_metadata_cache)",
+      "32291282": "Arribas-Layton D (2020 Jul, Diabetes, non-retracted; in doc_citation_metadata_cache)",
+      "27920090": "Michels AW (2017 Mar, Diabetes, non-retracted; in doc_citation_metadata_cache)",
+      "33151102": "Cepeda JR (2020, MAbs, non-retracted; in doc_citation_metadata_cache)",
+      "24550292": "Zhang L (2014 Feb 18, PNAS, non-retracted; in doc_citation_metadata_cache)",
+      "26168013": "Hu X (2015 Aug, Nat Genet, non-retracted; in doc_citation_metadata_cache)",
+      "20086230": "Vendrame F (2010 Apr, Diabetes, non-retracted; in Ring-1 + CEG + doc_citation_metadata_cache)"
+    },
+    "confirmed_defects": [
+      "In scripts/verify_iip0050_islet_shield_coverage_and_debris_gate.py, panel_unblocked_u95 (L635, L733) was computed over pooled on-target + off-target counts and never thresholded; mutating all 6 control groups to 12/12 unblocked (U95 = 1.0) still returned PASS_DEBRIS_RECALL_FULL_CREDIT (cap = 1.0, trackb_retirement = True) even while contradicting on-target mean_suppression_pct = 82-88%.",
+      "Neither the protocol nor verifier operationally defined what makes a single reporter line 'unblocked', nor cross-checked k_lines_unblocked against mean_suppression_pct.",
+      "Line 922 comment in verify_iip0050 stated ~0.7576 whereas exact one-sided 95% Clopper-Pearson U95(6, 12) = 0.754700 (repaired in place to 0.7547 matching receipt L641).",
+      "Gate 36 (verify_iip0057_foundry_v2_shield_invvax_insl82i_cuffv2.py:3143-3223) consumes a 14-field v2_round5_unified envelope plus 5 Gate-32-specific fields (decision, debris_recall_verdict, debris_recall_l95_suppressed_frac, residual_class2_recall_u95_frac, unrelated_recall_preserved) that Gate 32 never emitted under those names (and unrelated_recall_preserved did not exist in Gate 32); Gate 36 already failed closed on missing fields, but lacked a sealed producer-consumer round-trip adapter and end-to-end test.",
+      "Bonus catch from blind review L224: scripts/render_documentation.py:501 corrupted '6 arms' in GATE-32:91 and CEG '7,975 arms' in ISLET-1-BLUEPRINT.md:291,298 and CLAUDE.md:46 into '783 arms'; repaired permanently using structural CEG/deconvolution skip tokens."
+    ],
+    "scientific_correction_to_draft_proposal_2": "Submitted draft #68 Proposal 2 requested binding Part A's OFF-TARGET deterministic TCR strata (HLA-DR, HLA-DP, non-target HLA-DQ) to U95 <= 0.30, contradicting its own blind review (L210) which reviewed an earlier draft confining the ceiling to ON-TARGET groups. Because Islet-SHIELD is an on-target HLA-DQ steric blocker (HIP11 + InsB:9-23) and Part A off-target groups are deliberately selected DR/DP/non-target-DQ specificity controls, thresholding off-target deterministic lines at U95 <= 0.30 would guarantee 100% failure on every honest selective cocktail and push toward unsafe MHC-II broadening barred by GY-010, GY-026, and GY-029. GATE-45 therefore adjudicates the ON-TARGET stratum (operational per-line < 70% unblocked definition, n >= 3/group >= 9 total, balanced across groups, per-group escape <= 25%, pooled on-target U95 <= 0.30 — explicitly noting that at n = 9 this is operationally a strict k = 0 check over the pre-selected clonal panel, not random-sample repertoire prevalence), guards clonal DR/DP specificity controls against non-specific pan-MHC-II suppression (mean >= 50% or any DR/DP line >= 70%), requires positive baseline responsiveness on all Part A controls, and keeps whole-repertoire residual off-target adjudication in Part B (>= 6 valid primary T1D donors, L95(f) >= 0.70, U95(residual) <= 0.30)."
+  },
+  "part_a_stratified_requirements": {
+    "operational_unblocked_definition": "A Part A reporter line is defined as UNBLOCKED iff its whole-debris suppression percentage relative to matched vehicle is strictly < 70.0% (and BLOCKED iff >= 70.0%).",
+    "per_line_suppression_threshold_pct": 70.0,
+    "per_line_suppression_bounds_pct": [
+      -50.0,
+      100.0
+    ],
+    "max_lines_per_group_sanity_cap": 500,
+    "max_total_lines_sanity_cap": 900,
+    "mean_suppression_parity_abs_tol_pct": 0.05,
+    "on_target_groups": [
+      "on_target_dq25_hip11",
+      "on_target_dq8_insb923_r2",
+      "on_target_dq8_insb923_r3"
+    ],
+    "off_target_control_groups": [
+      "nontarget_dq_cpep_or_insa",
+      "hla_dr_islet_hip_or_drb4",
+      "hla_dp_islet_proinsulin"
+    ],
+    "clonal_dr_dp_specificity_guard_groups": [
+      "hla_dr_islet_hip_or_drb4",
+      "hla_dp_islet_proinsulin"
+    ],
+    "min_on_target_lines_per_group": 3,
+    "min_on_target_lines_total": 9,
+    "max_on_target_group_size_imbalance_ratio": 2.0,
+    "max_on_target_per_group_unblocked_fraction": 0.25,
+    "recommended_on_target_lines_for_1_escape_tolerance_total": 14,
+    "max_on_target_unblocked_clopper_pearson_u95": 0.3,
+    "on_target_group_min_mean_suppression_pct": 70.0,
+    "min_off_target_lines_per_group": 2,
+    "min_off_target_lines_total": 6,
+    "dr_dp_offtarget_max_mean_suppression_pct": 50.0,
+    "dr_dp_offtarget_max_single_line_suppression_pct": 70.0,
+    "off_target_control_baseline_validity": {
+      "min_baseline_stimulation_index": 2.0,
+      "min_baseline_net_ifng_pg_ml": 50.0,
+      "rationale": "Confirms every Part A control group responds robustly to whole debris in the assay so both blockade (on-target) and escape (off-target) are demonstrably detectable."
+    },
+    "off_target_u95_adjudicating": false,
+    "legacy_pooled_u95_adjudicating": false
+  },
+  "unrelated_recall_and_gate36_bridge_requirements": {
+    "required_mhc_class_ii_cd4_antigen_panels": [
+      "TETANUS_TOXOID_CLASS_II_CD4_RECALL",
+      "INFLUENZA_HA_CLASS_II_CD4_POOL_RECALL",
+      "CANDIDA_ALBICANS_OR_PPD_CLASS_II_CD4_RECALL",
+      "CMV_WHOLE_LYSATE_CLASS_II_CD4_RECALL"
+    ],
+    "forbidden_class_i_only_panel_tokens": [
+      "CEF",
+      "CEF23",
+      "CLASS_I",
+      "MHC_I",
+      "CD8",
+      "CD8_ONLY"
+    ],
+    "require_100pct_valid_part_b_donor_coverage": true,
+    "reject_unknown_donor_ids": true,
+    "min_matched_valid_donors": 6,
+    "donor_retained_recall_frac_input_bounds": [
+      0.0,
+      1.5
+    ],
+    "cap_donor_retained_recall_at_1p0_for_l95": true,
+    "min_per_donor_retained_recall_floor": 0.5,
+    "min_unrelated_recall_retained_l95": 0.8,
+    "gate36_target_fields": [
+      "record_id",
+      "gate_source",
+      "product_id",
+      "lot_id",
+      "bank_id",
+      "bank_origin",
+      "canonical_arm_manifest_sha256",
+      "construct_manifest_sha256",
+      "evidence_tier",
+      "decision",
+      "authority_scope",
+      "bank_qualified",
+      "promotion_authorized",
+      "archive_sha256",
+      "debris_recall_verdict",
+      "debris_recall_l95_suppressed_frac",
+      "residual_class2_recall_u95_frac",
+      "unrelated_recall_preserved"
+    ]
+  },
+  "exit_codes": {
+    "PASS_GATE_45_STRATIFIED_DEBRIS_RECALL_AND_BRIDGE": 0,
+    "HOLD_DEC149_PART_A_COUNT_SUPPRESSION_CONTRADICTION": 2,
+    "HOLD_DEC149_PART_A_MIN_PANEL_SIZE_NOT_MET": 2,
+    "HOLD_DEC149_PART_A_OFFTARGET_POSITIVE_CONTROL_INVALID": 2,
+    "HOLD_DEC149_PART_A_OFFTARGET_NONSPECIFIC_SUPPRESSION": 2,
+    "HOLD_DEC149_PART_A_ONTARGET_ESCAPE_BOUND_EXCEEDED": 2,
+    "HOLD_DEC149_MISSING_UNRELATED_RECALL_CONTROL": 2,
+    "HOLD_DEC149_UNRELATED_RECALL_NOT_PRESERVED": 2,
+    "HOLD_PARTIAL_EPITOPE_COVERAGE_GRADED_CAP": 2,
+    "HOLD_ZERO_WHOLE_DEBRIS_BLOCKADE_NO_CREDIT": 2,
+    "HOLD_INSUFFICIENT_BASELINE_RECALL": 2,
+    "HOLD_ONTARGET_WHOLE_DEBRIS_PROCESSING_INCOMPLETE": 2,
+    "HOLD_INVALID_OR_MISSING_INPUT": 2
+  }
+}

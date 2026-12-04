@@ -34,6 +34,7 @@ RENDER_EXEMPT_DOCS = frozenset({
     'GATE-42-GY032-CHANNEL-C-BYSTANDER-SCREEN-PROTOCOL.md',
     'GATE-43-CELLGEMMA-WARN-GUARDRAILS-AND-PILOTS-PROTOCOL.md',
     'GATE-44-PO2-EXCURSION-CADENCE-AND-TRACE-PROTOCOL.md',
+    'GATE-45-GATE32-PARTA-STRATIFIED-PANEL-AND-GATE36-BRIDGE-PROTOCOL.md',
     'IIP_DRAFT_A_PIRFENIDONE_LOCAL_ANTIFBR_IEC_H4.md',
     'IIP_DRAFT_B_DEUCRAVACITINIB_LOCAL_TYK2_IBMIR_NK.md',
     'IIP_DRAFT_C_BBC3_PMAIP1_JAK2_H3_CHANNEL_C_BYSTANDER.md',
@@ -498,7 +499,7 @@ def render_text(text, facts, filename):
         # Current count assertions must follow regenerated records, including
         # review reclassification; do not freeze values from a prior audit.
         for label, key in [('total arms', 'arms'), ('arms', 'arms'), ('atomic effects', 'atomic_effects'), ('atomic quantitative & qualitative effects', 'atomic_effects')]:
-            if label == 'arms' and any(tok in line for tok in ('Mode-B', 'islet1_locus1_s10_modeb_comparators', 'ASTAR_4143', 'ARM1B_3974')):
+            if label == 'arms' and any(tok in line for tok in ('Mode-B', 'islet1_locus1_s10_modeb_comparators', 'ASTAR_4143', 'ARM1B_3974', '6-Arm Deconvolution', 'Context–Evidence Graph', 'Context-Evidence Graph', 'context_evidence_graph', 'CEG')):
                 continue
             line=re.sub(r'`[\d,]+`(?= '+label+r'\b)', '`'+f"{facts['corpus'][key]:,}"+'`', line)
         line=re.sub(r'`[\d,]+ / [\d,]+ = 100\.0%`(?= exact)', '`'+f"{facts['corpus']['atomic_effects']:,} / {facts['corpus']['atomic_effects']:,} = 100.0%"+'`', line)

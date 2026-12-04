@@ -1,0 +1,144 @@
+{
+  "schema_version": "iip0068_gate32_parta_stratified_and_gate36_bridge_verification_v0.9.0",
+  "gate_id": "GATE-45",
+  "contribution_id": "IIP-0068",
+  "decision_id": "DEC-149",
+  "overall_status": "PASSED",
+  "self_tests_passed": 26,
+  "self_tests_total": 26,
+  "live_odds_delta_pp": 0.0,
+  "zero_lims_touch_wetlab_contract_not_imported": true,
+  "side_contract_sha256": "eb6ec336a25164df1674a13ab8cd776968295688ef068c2e6607310445009ca3",
+  "self_tests": [
+    {
+      "test": "T01_selective_reference_passes_with_unblocked_offtarget_controls",
+      "passed": true,
+      "detail": "on_u95=0.2831, off_u95=1.0"
+    },
+    {
+      "test": "T02_legacy_12_of_12_unblocked_exploit_blocked_by_gate45",
+      "passed": true,
+      "detail": "legacy=PASS_DEBRIS_RECALL_FULL_CREDIT -> gate45=HOLD_DEC149_PART_A_COUNT_SUPPRESSION_CONTRADICTION"
+    },
+    {
+      "test": "T03_single_unblocked_ontarget_line_at_n9_blocked_despite_high_mean",
+      "passed": true,
+      "detail": "u95=0.4291 -> HOLD_DEC149_PART_A_ONTARGET_ESCAPE_BOUND_EXCEEDED"
+    },
+    {
+      "test": "T04_n14_balanced_panel_single_outlier_u95_0p2967_passes",
+      "passed": true,
+      "detail": "u95=0.2967 -> PASS_GATE_45_STRATIFIED_DEBRIS_RECALL_AND_BRIDGE"
+    },
+    {
+      "test": "T05_undersized_ontarget_panel_n6_blocked",
+      "passed": true,
+      "detail": "HOLD_DEC149_PART_A_MIN_PANEL_SIZE_NOT_MET"
+    },
+    {
+      "test": "T06_ontarget_epitope_group_dilution_exploit_blocked",
+      "passed": true,
+      "detail": "imbalanced=HOLD_DEC149_PART_A_MIN_PANEL_SIZE_NOT_MET, balanced_per_grp=HOLD_DEC149_PART_A_ONTARGET_ESCAPE_BOUND_EXCEEDED"
+    },
+    {
+      "test": "T07_spoofed_k_or_mean_vs_per_line_vector_blocked",
+      "passed": true,
+      "detail": "k=HOLD_DEC149_PART_A_COUNT_SUPPRESSION_CONTRADICTION, m=HOLD_DEC149_PART_A_COUNT_SUPPRESSION_CONTRADICTION"
+    },
+    {
+      "test": "T08_dead_part_a_baseline_control_blocked",
+      "passed": true,
+      "detail": "off=HOLD_DEC149_PART_A_OFFTARGET_POSITIVE_CONTROL_INVALID, on=HOLD_DEC149_PART_A_OFFTARGET_POSITIVE_CONTROL_INVALID"
+    },
+    {
+      "test": "T09_clonal_dr_dp_nonspecific_suppression_blocked",
+      "passed": true,
+      "detail": "HOLD_DEC149_PART_A_OFFTARGET_NONSPECIFIC_SUPPRESSION"
+    },
+    {
+      "test": "T10_class_i_and_cd8_pools_rejected",
+      "passed": true,
+      "detail": "checked=3_class_i_variants"
+    },
+    {
+      "test": "T11_unrelated_recall_donor_cherry_picking_blocked",
+      "passed": true,
+      "detail": "HOLD_DEC149_MISSING_UNRELATED_RECALL_CONTROL"
+    },
+    {
+      "test": "T12_unrelated_recall_unknown_donor_key_rejected",
+      "passed": true,
+      "detail": "HOLD_DEC149_MISSING_UNRELATED_RECALL_CONTROL"
+    },
+    {
+      "test": "T13_stimulatory_inflation_cannot_mask_suppressed_donors",
+      "passed": true,
+      "detail": "capped_l95=0.7427 -> HOLD_DEC149_UNRELATED_RECALL_NOT_PRESERVED"
+    },
+    {
+      "test": "T14_missing_and_low_unrelated_recall_hold_never_atg",
+      "passed": true,
+      "detail": "miss=HOLD_DEC149_MISSING_UNRELATED_RECALL_CONTROL, low=HOLD_DEC149_UNRELATED_RECALL_NOT_PRESERVED"
+    },
+    {
+      "test": "T15_part_b_partial_and_low_baseline_verdicts",
+      "passed": true,
+      "detail": "part=HOLD_PARTIAL_EPITOPE_COVERAGE_GRADED_CAP, lowb=HOLD_INSUFFICIENT_BASELINE_RECALL"
+    },
+    {
+      "test": "T16_boundary_69p98_and_69p975_clean_reasons_no_fallthrough",
+      "passed": true,
+      "detail": "b1=HOLD_DEC149_PART_A_COUNT_SUPPRESSION_CONTRADICTION, b2=HOLD_ONTARGET_WHOLE_DEBRIS_PROCESSING_INCOMPLETE"
+    },
+    {
+      "test": "T17_feasibility_helper_rejects_nan_bool_and_boundary_errors",
+      "passed": true,
+      "detail": "nan=False, bool=False, k0=False, kn=False, kn_valid=True"
+    },
+    {
+      "test": "T18_overflow_safe_clopper_pearson_and_n_sanity_caps",
+      "passed": true,
+      "detail": "u95(1,2000)=0.002370, single_1200=HOLD_INVALID_OR_MISSING_INPUT, total_6x200=HOLD_INVALID_OR_MISSING_INPUT"
+    },
+    {
+      "test": "T19_e2e_gate36_shield_sel_pass_from_real_gate45_output",
+      "passed": true,
+      "detail": "g36_decision=PASS, promo=True"
+    },
+    {
+      "test": "T20_e2e_gate36_shield_sel_partial_hold_from_real_gate45_output",
+      "passed": true,
+      "detail": "g36_decision=HOLD"
+    },
+    {
+      "test": "T21_e2e_gate36_shield_sel_fail_on_unrelated_recall_false",
+      "passed": true,
+      "detail": "g36_decision=FAIL"
+    },
+    {
+      "test": "T22_e2e_gate36_shield_sel_rejects_parta_ontarget_escape_hold",
+      "passed": true,
+      "detail": "g36_decision=FAIL"
+    },
+    {
+      "test": "T23_incomplete_validity_holds_not_exported_keep_gate36_in_clean_hold",
+      "passed": true,
+      "detail": "inc_lowb=None, inc_miss=None, g36=HOLD"
+    },
+    {
+      "test": "T24_synthetic_fixture_authority_tuple_coherence",
+      "passed": true,
+      "detail": "incoherent=False, fails=[]"
+    },
+    {
+      "test": "T25_exact_clopper_pearson_boundary_arithmetic",
+      "passed": true,
+      "detail": "verified=7_points"
+    },
+    {
+      "test": "T26_universal_trackb_atg_triggered_false_firewall",
+      "passed": true,
+      "detail": "checked=23_runs"
+    }
+  ]
+}

@@ -919,7 +919,7 @@ def run_gate32_decision_table_self_tests() -> Dict[str, Any]:
         dup_rejected = True
 
     all_res = [r_pass, r_partial, r_zero, r_low_base, r_r3_fail, r_syn, r_nodr, r_untyped, r_short]
-    # Exact Clopper-Pearson check: 6/12 unblocked -> U95 should be ~0.7576 (exact binomial one-sided 95%)
+    # Exact Clopper-Pearson check: 6/12 unblocked -> U95 = 0.7547 (exact beta.ppf(0.95, 7, 6) = 0.754700; comment fixed under IIP-0068 / DEC-149)
     _, cp_u95_6_12 = clopper_pearson_one_sided_95(6, 12)
 
     cases = {
