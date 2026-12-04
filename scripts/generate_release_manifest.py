@@ -796,6 +796,11 @@ def _generate_release_manifest() -> None:
         "scripts/verify_wave7_cellgemma_2p24_rebase.py",
         "tests/test_wave7_cellgemma_iip0062_0065.py",
         "tests/test_iip0066_layer1_registry_declaration.py",
+        "data/protocols/iip0067_po2_excursion_cadence_side_contract_v0.9.0.json",
+        "data/extracted/iip0067_po2_excursion_cadence_verification_v0.9.0.json",
+        "docs/GATE-44-PO2-EXCURSION-CADENCE-AND-TRACE-PROTOCOL.md",
+        "scripts/verify_iip0067_po2_excursion_cadence_gate.py",
+        "tests/test_iip0067_po2_excursion_cadence_gate.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:

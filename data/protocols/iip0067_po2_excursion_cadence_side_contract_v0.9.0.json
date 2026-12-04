@@ -1,0 +1,152 @@
+{
+  "schema_version": "iip0067_po2_excursion_cadence_side_contract_v0.9.0",
+  "gate_id": "GATE-44",
+  "gate_code": "GATE-44-PO2-EXCURSION-CADENCE",
+  "contribution_id": "IIP-0067",
+  "decision_id": "DEC-148",
+  "amends_policy_id": "DEC-134 (BPR-14) / GATE-31",
+  "amends_graveyard_card_id": "GY-031",
+  "status": "COMPUTATIONAL_CALIBRATION_AND_STAGE0_COMPANION_GATE",
+  "live_odds_delta_pp": 0.0,
+  "zero_lims_touch_invariants": {
+    "preserved_zero_byte_files": [
+      "scripts/wetlab_contract.py",
+      "scripts/ingest_wetlab_results.py",
+      "data/protocols/wetlab_endpoint_contract_v0.8.0.json",
+      "data/protocols/wetlab_endpoint_contract_v0.9.0.json",
+      "scripts/verify_iip0045_cao2_coupled_gate31.py",
+      "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json"
+    ],
+    "preserved_graveyard_rule_count": 37,
+    "adds_new_graveyard_rule": false
+  },
+  "applicable_product_scope": {
+    "applicable_designs": [
+      "A",
+      "X"
+    ],
+    "applicable_routes": [
+      "SUPRAFASCIAL_350UM_CAO2_CATALASE_POUCH",
+      "ROUTE_1_CAO2_390UM_EXPANDED_PLANAR_BARRIER",
+      "ROUTE_1_CAO2_350UM_COMPRESSED_PLANAR_BARRIER"
+    ],
+    "applicable_route_scope": "CaO2-bearing Route 1 assemblies only (Designs A and X)",
+    "excluded_non_cao2_designs": [
+      "B",
+      "Y",
+      "D1",
+      "Z"
+    ],
+    "non_cao2_disposition": "NOT_APPLICABLE_NON_CAO2_ROUTE"
+  },
+  "verified_audit_and_fvm_decimation_record": {
+    "pubmed_comparators_verified_live": {
+      "22371586": "Pedraza et al. 2012 (Proc Natl Acad Sci U S A, non-retracted)",
+      "36971050": "Accolla et al. 2023 (Adv Healthc Mater, non-retracted)"
+    },
+    "verified_code_defect": "In scripts/verify_iip0045_cao2_coupled_gate31.py (evaluate_gate31_stage0_release_dec134, L1206-1216), both BPR-14 hard stops (obs_po2_below_15mmhg_cumulative_h > 4.0 and obs_po2_min_mmhg < 10.0) adjudicate bare submitted scalars with no required time-resolved trace, sampling cadence, trace span, integration/rounding rule, source declaration, or worst-face pO2 measurement coordinate. Exhaustive scans across all 7 surfaces (verify_iip0045_cao2_coupled_gate31.py [1,483 lines], wetlab_contract.py [16,133], wetlab_endpoint_contract_v0.9.0.json [4,326], evaluate_gate0v_composite_release.py [6,920], stage0_decision_tree_v1.json [4,244], run_layer4_tissue_and_metabolic_twin.py [10,457], and STAGE-0-EXECUTION-PLAYBOOK.md [400]) reproduce #67's absence counts identically.",
+    "first_party_3d_fvm_precision_refinements": {
+      "published_json_granularity": "data/extracted/iip0045_cao2_coupled_gate31_verification_v0.8.0.json stores 6 discrete sampled hours (0, 12, 18, 24, 36, 60 h) per BPR-14 branch rather than a 73-point hourly vector; maintainer ran the exact 3D FVM solver directly across the full 0-72 h bridge to pin crossings to 1.0 h precision.",
+      "corner_68h_att0p70_60h_branch": {
+        "downward_15mmhg_crossing_h": 10.605,
+        "upward_15mmhg_crossing_h": 53.322,
+        "minimum_po2_mmhg": 13.6719,
+        "minimum_hour": 37.0,
+        "linear_sub15_duration_h": 42.717,
+        "conservative_1h_upper_bound_h": 44.0,
+        "note": "Stays below 15.0 mmHg past Hour 48 (14.2281 mmHg at 48 h, 14.9434 at 53 h, recovering to 15.1191 at 54 h); a 0/56/72 h or 0/60/72 h schedule reads 0.0 h and masks all 42.7 h."
+      },
+      "issue67_66h_att0p72_60h_branch": {
+        "downward_15mmhg_crossing_h": 16.021,
+        "upward_15mmhg_crossing_h": 52.237,
+        "minimum_po2_mmhg": 13.9392,
+        "minimum_hour": 38.0,
+        "linear_sub15_duration_h": 36.216,
+        "conservative_1h_upper_bound_h": 37.0,
+        "note": "Stays below 15.0 mmHg at Hour 48 (14.4359 mmHg) and recovers between Hours 52 and 53 (14.9620 -> 15.1222 mmHg); a 0/56/72 h schedule masks all 36.2 h."
+      },
+      "interior_64h_att0p80_60h_branch": {
+        "downward_15mmhg_crossing_h": 30.133,
+        "upward_15mmhg_crossing_h": 47.235,
+        "minimum_po2_mmhg": 14.7017,
+        "minimum_hour": 40.0,
+        "linear_sub15_duration_h": 17.102,
+        "conservative_1h_upper_bound_h": 18.0,
+        "daily_0_24_48_72h_readings_mmhg": [
+          17.6768,
+          15.4066,
+          15.0656,
+          18.6705
+        ],
+        "note": "Strongest decimation proof: an interior Gate-31-passing lot dips below 15.0 mmHg for 17.10 h (30.13-47.24 h, >4.2x the 4.0 h cap) completely inside the gap between daily Hour-24 (15.41 mmHg) and Hour-48 (15.07 mmHg) readings, so even daily 0/24/48/72 h sampling reports 0.0 h."
+      }
+    }
+  },
+  "bpr14_trace_and_cadence_requirements": {
+    "authoritative_vascular_midpoint_h": 60.0,
+    "sub_15mmhg_threshold_mmhg": 15.0,
+    "sub_15mmhg_cumulative_excursion_cap_h": 4.0,
+    "hard_hypoxia_floor_mmhg": 10.0,
+    "min_trace_start_h_min": 0.0,
+    "min_trace_start_h_max": 0.0,
+    "min_trace_end_h": 72.0,
+    "max_intersample_gap_h": 1.0,
+    "required_provenance_summary_fields": [
+      "declared_n_samples",
+      "declared_start_h",
+      "declared_end_h",
+      "declared_max_intersample_gap_h"
+    ],
+    "require_strictly_positive_uncertainty_on_measured_release": true,
+    "preferred_measurement_mode": "Continuous phosphorescence micro-optode logging (e.g., 1-5 min cadence) across >= 0-72 h (extending up to 336 h if post-bridge surveillance is recorded).",
+    "allowed_integration_methods": [
+      "PIECEWISE_LINEAR_CROSSING_WITH_CONSERVATIVE_INTERVAL_UNION_UPPER_BOUND"
+    ],
+    "allowed_rounding_directions": [
+      "CONSERVATIVE_CEIL_UPPER_BOUND"
+    ],
+    "adjudication_basis": {
+      "excursion_cap_metric": "conservative_upper_bound_h (interval-union upper bound over lower-95% pO2 envelope p_low = max(0, po2 - u95), rounded upward to 1e-4 h; strictly >= linear_crossing_l95_h >= linear_crossing_nominal_h)",
+      "hypoxia_floor_metric": "min_po2_l95_mmhg (minimum over lower-95% pO2 envelope p_low across the full trace, rounded downward to 1e-4 mmHg)",
+      "scalar_parity_tolerance_h": 0.001,
+      "scalar_parity_tolerance_mmhg": 0.01
+    },
+    "allowed_trace_source_classes": [
+      "MEASURED_WHOLE_ASSEMBLY_OPTODE_TRACE",
+      "MODEL_DERIVED_3D_FVM_REPLAY"
+    ],
+    "release_authorizing_trace_source_classes": [
+      "MEASURED_WHOLE_ASSEMBLY_OPTODE_TRACE"
+    ],
+    "model_derived_branch_parity_tolerances": {
+      "vascular_midpoint_horizon_h_exact": 60.0,
+      "t_half_h_abs_tol": 0.5,
+      "o2_delivery_ratio_abs_tol": 0.01
+    },
+    "authoritative_worst_face_po2_coordinate_policy": {
+      "rationale": "Live 3D FVM audits show worst-face pO2 sits at the inner (lamina-facing) pole of the non-bead-adjacent cluster hemisphere (|z| = 92.5-97.5 um in 390 um expanded slabs; 82.5-87.5 um in 350 um compressed slabs), whereas the outer pouch wall (|z| = 192.5 / 172.5 um) reads ~34.3 mmHg and spatial averages mask worst-face dips (GY-020).",
+      "allowed_site_classes": [
+        "WORST_FACE_INNER_CLUSTER_POLE_NON_BEAD_HEMISPHERE",
+        "MULTI_SITE_TISSUE_BAND_WORST_FACE_MIN_TRACE"
+      ],
+      "forbidden_benign_site_classes": [
+        "POUCH_OUTER_WALL_BOUNDARY",
+        "OUTER_CLUSTER_FACE_HOST_SIDE",
+        "SPATIAL_MEAN_SLAB_OR_SHELL",
+        "BULK_PERFUSATE_OUTLET",
+        "UNSPECIFIED"
+      ],
+      "multi_site_min_sensor_count": 3,
+      "allowed_abs_z_um_by_slab_mode": {
+        "EXPANDED_390UM_2X125UM_BANDS": [
+          80.0,
+          110.0
+        ],
+        "FIXED_350UM_2X105UM_BANDS": [
+          72.5,
+          100.0
+        ]
+      }
+    }
+  }
+}

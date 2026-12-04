@@ -1,0 +1,175 @@
+{
+  "schema_version": "iip0067_po2_excursion_cadence_verification_v0.9.0",
+  "gate_id": "GATE-44",
+  "contribution_id": "IIP-0067",
+  "decision_id": "DEC-148",
+  "overall_status": "PASSED",
+  "self_tests_passed": 25,
+  "self_tests_total": 25,
+  "live_odds_delta_pp": 0.0,
+  "zero_lims_touch_wetlab_contract_not_imported": true,
+  "side_contract_sha256": "2430b2c0a44985d5c0559f3e7ed4a6710acdf9c2fc570860bbb9a67abf9eda50",
+  "fvm_decimation_summary": {
+    "published_json_granularity": "data/extracted/iip0045_cao2_coupled_gate31_verification_v0.8.0.json stores 6 discrete sampled hours (0, 12, 18, 24, 36, 60 h) per BPR-14 branch rather than a 73-point hourly vector; maintainer ran the exact 3D FVM solver directly across the full 0-72 h bridge to pin crossings to 1.0 h precision.",
+    "corner_68h_att0p70_60h_branch": {
+      "downward_15mmhg_crossing_h": 10.605,
+      "upward_15mmhg_crossing_h": 53.322,
+      "minimum_po2_mmhg": 13.6719,
+      "minimum_hour": 37.0,
+      "linear_sub15_duration_h": 42.717,
+      "conservative_1h_upper_bound_h": 44.0,
+      "note": "Stays below 15.0 mmHg past Hour 48 (14.2281 mmHg at 48 h, 14.9434 at 53 h, recovering to 15.1191 at 54 h); a 0/56/72 h or 0/60/72 h schedule reads 0.0 h and masks all 42.7 h."
+    },
+    "issue67_66h_att0p72_60h_branch": {
+      "downward_15mmhg_crossing_h": 16.021,
+      "upward_15mmhg_crossing_h": 52.237,
+      "minimum_po2_mmhg": 13.9392,
+      "minimum_hour": 38.0,
+      "linear_sub15_duration_h": 36.216,
+      "conservative_1h_upper_bound_h": 37.0,
+      "note": "Stays below 15.0 mmHg at Hour 48 (14.4359 mmHg) and recovers between Hours 52 and 53 (14.9620 -> 15.1222 mmHg); a 0/56/72 h schedule masks all 36.2 h."
+    },
+    "interior_64h_att0p80_60h_branch": {
+      "downward_15mmhg_crossing_h": 30.133,
+      "upward_15mmhg_crossing_h": 47.235,
+      "minimum_po2_mmhg": 14.7017,
+      "minimum_hour": 40.0,
+      "linear_sub15_duration_h": 17.102,
+      "conservative_1h_upper_bound_h": 18.0,
+      "daily_0_24_48_72h_readings_mmhg": [
+        17.6768,
+        15.4066,
+        15.0656,
+        18.6705
+      ],
+      "note": "Strongest decimation proof: an interior Gate-31-passing lot dips below 15.0 mmHg for 17.10 h (30.13-47.24 h, >4.2x the 4.0 h cap) completely inside the gap between daily Hour-24 (15.41 mmHg) and Hour-48 (15.07 mmHg) readings, so even daily 0/24/48/72 h sampling reports 0.0 h."
+    }
+  },
+  "self_tests": [
+    {
+      "test": "T01_reference_route1_design_x_passes",
+      "passed": true,
+      "detail": "PASS_GATE_44_PO2_EXCURSION_CADENCE"
+    },
+    {
+      "test": "T02_reference_route1_design_a_passes",
+      "passed": true,
+      "detail": "PASS_GATE_44_PO2_EXCURSION_CADENCE"
+    },
+    {
+      "test": "T03_non_cao2_designs_not_applicable",
+      "passed": true,
+      "detail": "B=NOT_APPLICABLE_NON_CAO2_ROUTE, Z=NOT_APPLICABLE_NON_CAO2_ROUTE, X_R2=NOT_APPLICABLE_NON_CAO2_ROUTE"
+    },
+    {
+      "test": "T04_legacy_bare_scalar_blocked_by_gate44",
+      "passed": true,
+      "detail": "legacy_g31=PASS_GATE_31_COUPLED_CAO2_LOT -> gate44=HOLD_DEC148_PO2_TRACE_MISSING_OR_MALFORMED"
+    },
+    {
+      "test": "T05_fvm_interior_64h_0p80_daily_decimation_blocked",
+      "passed": true,
+      "detail": "legacy_g31=PASS_GATE_31_COUPLED_CAO2_LOT -> gate44=HOLD_DEC134_EXCURSION_CADENCE_UNSPECIFIED_OR_TOO_COARSE"
+    },
+    {
+      "test": "T06_fvm_interior_64h_0p80_hourly_hard_stop",
+      "passed": true,
+      "detail": "lin_nom=17.102h, cons_l95=19.000h -> FAIL_HARD_STOP_GATE_44_PO2_EXCURSION_OR_FLOOR"
+    },
+    {
+      "test": "T07_cadence_boundary_1p001h_blocked",
+      "passed": true,
+      "detail": "HOLD_DEC134_EXCURSION_CADENCE_UNSPECIFIED_OR_TOO_COARSE"
+    },
+    {
+      "test": "T08_under_span_71h_blocked",
+      "passed": true,
+      "detail": "HOLD_DEC148_PO2_TRACE_SPAN_LT_72H"
+    },
+    {
+      "test": "T09_extended_96h_post72h_dip_caught_hard_stop",
+      "passed": true,
+      "detail": "cons=7.0h -> FAIL_HARD_STOP_GATE_44_PO2_EXCURSION_OR_FLOOR"
+    },
+    {
+      "test": "T10_l95_uncertainty_envelope_hard_stop",
+      "passed": true,
+      "detail": "nom=0.0h, cons_l95=7.0h -> FAIL_HARD_STOP_GATE_44_PO2_EXCURSION_OR_FLOOR"
+    },
+    {
+      "test": "T11_l95_hypoxia_floor_lt_10mmhg_hard_stop",
+      "passed": true,
+      "detail": "min_l95=9.7 -> FAIL_HARD_STOP_GATE_44_PO2_EXCURSION_OR_FLOOR"
+    },
+    {
+      "test": "T12_model_derived_non_releasing_and_branch_parity",
+      "passed": true,
+      "detail": "holds=3"
+    },
+    {
+      "test": "T13_benign_outer_wall_site_blocked",
+      "passed": true,
+      "detail": "HOLD_DEC148_PO2_MEASUREMENT_SITE_NON_WORST_FACE"
+    },
+    {
+      "test": "T14_out_of_envelope_z_coord_blocked",
+      "passed": true,
+      "detail": "HOLD_DEC148_PO2_MEASUREMENT_SITE_NON_WORST_FACE"
+    },
+    {
+      "test": "T15_multisite_pointwise_min_passes_spatial_mean_blocked",
+      "passed": true,
+      "detail": "min=PASS_GATE_44_PO2_EXCURSION_CADENCE, mean=HOLD_DEC148_PO2_MEASUREMENT_SITE_NON_WORST_FACE"
+    },
+    {
+      "test": "T16_scalar_vs_trace_mismatch_blocked",
+      "passed": true,
+      "detail": "HOLD_DEC148_TRACE_SCALAR_MISMATCH"
+    },
+    {
+      "test": "T17_duplicate_ts_bool_and_missing_uncertainty_rejected",
+      "passed": true,
+      "detail": "dup=False, bool=False, no_unc=False"
+    },
+    {
+      "test": "T18_cross_lot_trace_id_hard_stop",
+      "passed": true,
+      "detail": "FAIL_HARD_STOP_GATE_44_PO2_EXCURSION_OR_FLOOR"
+    },
+    {
+      "test": "T19_missing_provenance_metadata_blocked",
+      "passed": true,
+      "detail": "HOLD_DEC148_TRACE_PROVENANCE_METADATA_MISSING"
+    },
+    {
+      "test": "T20_zero_uncertainty_on_measured_release_blocked",
+      "passed": true,
+      "detail": "HOLD_DEC148_MEASURED_TRACE_ZERO_UNCERTAINTY"
+    },
+    {
+      "test": "T21_negative_preimplant_timestamp_rejected",
+      "passed": true,
+      "detail": "Negative post-implant timestamp at index 0: -1.0"
+    },
+    {
+      "test": "T22_fixed_350um_slab_mode_and_no_silent_default",
+      "passed": true,
+      "detail": "350_ok=0, 350_bad_z=2, missing=2"
+    },
+    {
+      "test": "T23_model_hard_stop_precedence_and_rss_uncertainty",
+      "passed": true,
+      "detail": "mod_exit=3, rss_u95=0.493623"
+    },
+    {
+      "test": "T24_exact_4p0h_cap_boundary_pass_vs_5p0h_hard_stop",
+      "passed": true,
+      "detail": "4h=PASS_GATE_44_PO2_EXCURSION_CADENCE, 5h=FAIL_HARD_STOP_GATE_44_PO2_EXCURSION_OR_FLOOR"
+    },
+    {
+      "test": "T25_contradictory_route_and_spoof_scope_blocked",
+      "passed": true,
+      "detail": "spoof=HOLD_DEC148_UNDECLARED_DESIGN_OR_ROUTE, contra=HOLD_DEC148_UNDECLARED_DESIGN_OR_ROUTE"
+    }
+  ]
+}
