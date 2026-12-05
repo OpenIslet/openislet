@@ -201,8 +201,11 @@ def test_stalled_two_zone_newton_cannot_claim_convergence(monkeypatch):
 
 def synthetic_metabolic_integrator(first_glucose_mutation=None, capture=None, low_lead=4., low_oat=3.8):
     calls = [0]
+    real_rk4 = l4.rk4_integrate
     def integrate(rhs, span, y0, times, dt_max=.25):
         closure = dict(zip(rhs.__code__.co_freevars, (cell.cell_contents for cell in rhs.__closure__)))
+        if "viable_endocrine_fraction" not in closure:
+            return real_rk4(rhs, span, y0, times, dt_max=dt_max)
         viable = closure["viable_endocrine_fraction"]
         if capture is not None:
             capture.append((viable, float(y0[0])))

@@ -6071,19 +6071,74 @@ def evaluate_h1_glycemic_safety_companion_bpr19(
     if not isinstance(records, list) or len(records) == 0:
         raise ValueError("records must be a non-empty list of participant records")
 
+    def _bpr_opt_float(val: Any, name: str, lo: float, hi: float) -> float | None:
+        if val is None:
+            return None
+        if isinstance(val, bool) or not isinstance(val, (int, float)):
+            raise ValueError(f"{name} must be a strict finite non-bool number, got {val!r}")
+        if isinstance(val, int) and abs(val) > 10 ** 300:
+            raise ValueError(f"{name} integer overflows finite float domain")
+        f = float(val)
+        if not math.isfinite(f) or f < lo or f > hi:
+            raise ValueError(f"{name}={val!r} outside valid finite range [{lo}, {hi}]")
+        return f
+
+    def _bpr_opt_nonneg_int(val: Any, name: str) -> int | None:
+        if val is None:
+            return None
+        if isinstance(val, bool) or not isinstance(val, int):
+            raise ValueError(f"{name} must be a strict non-negative int, got {val!r}")
+        if val < 0 or val > 10 ** 9:
+            raise ValueError(f"{name}={val!r} outside valid non-negative int range [0, 1e9]")
+        return int(val)
+
+    min_cov_f = _bpr_opt_float(min_cgm_coverage_pct, "min_cgm_coverage_pct", 0.0, 100.0)
+    if min_cov_f is None:
+        raise ValueError("min_cgm_coverage_pct cannot be None")
+
     per_record: list[dict[str, Any]] = []
     for idx, raw in enumerate(records):
         if not isinstance(raw, dict):
             raise ValueError(f"record[{idx}] must be a dict")
         rid = str(raw.get("recipient_id", f"REC-{idx + 1:03d}"))
 
+        def _validate_cgm_fractions(
+            _tir: float | None,
+            _tbr70: float | None,
+            _tbr54: float | None,
+            _tar180: float | None,
+            _tar250: float | None,
+        ) -> None:
+            if _tbr54 is not None and _tbr70 is not None and _tbr54 > _tbr70 + 1e-6:
+                raise ValueError(f"{rid}: tbr_lt54_pct ({_tbr54}) cannot exceed tbr_lt70_pct ({_tbr70})")
+            if _tar250 is not None and _tar180 is not None and _tar250 > _tar180 + 1e-6:
+                raise ValueError(f"{rid}: tar_gt250_pct ({_tar250}) cannot exceed tar_gt180_pct ({_tar180})")
+            eff_tbr = _tbr70 if _tbr70 is not None else (_tbr54 if _tbr54 is not None else 0.0)
+            eff_tar = _tar180 if _tar180 is not None else (_tar250 if _tar250 is not None else 0.0)
+            eff_tir = _tir if _tir is not None else 0.0
+            if eff_tir + eff_tbr + eff_tar > 100.0 + 1e-6:
+                raise ValueError(
+                    f"{rid}: CGM time fractions exceed 100.0% "
+                    f"(tir={_tir!r}, tbr_lt70={_tbr70!r}, tar_gt180={_tar180!r}, sum={eff_tir + eff_tbr + eff_tar:.6f})"
+                )
+            if _tir is not None and _tbr70 is not None and _tar180 is not None:
+                part_sum = _tir + _tbr70 + _tar180
+                if abs(part_sum - 100.0) > 1.0:
+                    raise ValueError(
+                        f"{rid}: CGM 3-band partition (tir_70_180_pct + tbr_lt70_pct + tar_gt180_pct) "
+                        f"must sum to 100.0% +/- 1.0% (tir={_tir!r}, tbr_lt70={_tbr70!r}, tar_gt180={_tar180!r}, sum={part_sum:.6f})"
+                    )
+
         # Optional discrete reading distribution: list of (glucose_mg_dL, weight) pairs
         mean_mg_dl: float | None = None
-        tir_pct = raw.get("tir_70_180_pct")
-        tbr70_pct = raw.get("tbr_lt70_pct")
-        tbr54_pct = raw.get("tbr_lt54_pct")
-        tar180_pct = raw.get("tar_gt180_pct")
-        tar250_pct = raw.get("tar_gt250_pct")
+        tir_pct = _bpr_opt_float(raw.get("tir_70_180_pct"), f"{rid}.tir_70_180_pct", 0.0, 100.0)
+        tbr70_pct = _bpr_opt_float(raw.get("tbr_lt70_pct"), f"{rid}.tbr_lt70_pct", 0.0, 100.0)
+        tbr54_pct = _bpr_opt_float(raw.get("tbr_lt54_pct"), f"{rid}.tbr_lt54_pct", 0.0, 100.0)
+        tar180_pct = _bpr_opt_float(raw.get("tar_gt180_pct"), f"{rid}.tar_gt180_pct", 0.0, 100.0)
+        tar250_pct = _bpr_opt_float(raw.get("tar_gt250_pct"), f"{rid}.tar_gt250_pct", 0.0, 100.0)
+
+        # S2-MEDIUM-02: Validate explicit raw CGM summary fractions BEFORE cgm_readings_mg_dL_weights overwrites them
+        _validate_cgm_fractions(tir_pct, tbr70_pct, tbr54_pct, tar180_pct, tar250_pct)
 
         dist_pairs = raw.get("cgm_readings_mg_dL_weights")
         if dist_pairs is not None:
@@ -6093,9 +6148,11 @@ def evaluate_h1_glycemic_safety_companion_bpr19(
             mean_acc = 0.0
             w_tir = w_lt70 = w_lt54 = w_gt180 = w_gt250 = 0.0
             for pair in dist_pairs:
-                g_val = float(pair[0])
-                w_val = float(pair[1])
-                if not (math.isfinite(g_val) and math.isfinite(w_val)) or w_val < 0.0:
+                if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+                    raise ValueError(f"{rid}: malformed (glucose, weight) pair {pair!r}")
+                g_val = _bpr_opt_float(pair[0], f"{rid}.glucose_mg_dL", 0.0, 2000.0)
+                w_val = _bpr_opt_float(pair[1], f"{rid}.weight", 0.0, 1e12)
+                if g_val is None or w_val is None:
                     raise ValueError(f"{rid}: invalid (glucose, weight) pair {pair!r}")
                 total_w += w_val
                 mean_acc += g_val * w_val
@@ -6112,36 +6169,71 @@ def evaluate_h1_glycemic_safety_companion_bpr19(
             if total_w <= 0.0:
                 raise ValueError(f"{rid}: cgm_readings_mg_dL_weights sum must be > 0")
             mean_mg_dl = mean_acc / total_w
-            tir_pct = 100.0 * w_tir / total_w
-            tbr70_pct = 100.0 * w_lt70 / total_w
-            tbr54_pct = 100.0 * w_lt54 / total_w
-            tar180_pct = 100.0 * w_gt180 / total_w
-            tar250_pct = 100.0 * w_gt250 / total_w
+            dist_tir = 100.0 * w_tir / total_w
+            dist_tbr70 = 100.0 * w_lt70 / total_w
+            dist_tbr54 = 100.0 * w_lt54 / total_w
+            dist_tar180 = 100.0 * w_gt180 / total_w
+            dist_tar250 = 100.0 * w_gt250 / total_w
+            for fld_name, decl_v, comp_v in (
+                ("tir_70_180_pct", tir_pct, dist_tir),
+                ("tbr_lt70_pct", tbr70_pct, dist_tbr70),
+                ("tbr_lt54_pct", tbr54_pct, dist_tbr54),
+                ("tar_gt180_pct", tar180_pct, dist_tar180),
+                ("tar_gt250_pct", tar250_pct, dist_tar250),
+            ):
+                if decl_v is None:
+                    continue
+                if abs(decl_v - comp_v) > 0.1:
+                    raise ValueError(
+                        f"{rid}: explicit {fld_name}={decl_v:.4f}% conflicts with "
+                        f"cgm_readings_mg_dL_weights computed value {comp_v:.4f}% (> 0.10% tolerance)"
+                    )
+                crossed = (
+                    (fld_name == "tir_70_180_pct" and ((decl_v > 70.0) != (comp_v > 70.0)))
+                    or (fld_name == "tbr_lt70_pct" and ((decl_v >= 4.0) != (comp_v >= 4.0)))
+                    or (fld_name == "tbr_lt54_pct" and ((decl_v >= 1.0) != (comp_v >= 1.0)))
+                    or (fld_name == "tar_gt250_pct" and ((decl_v >= 5.0) != (comp_v >= 5.0)))
+                )
+                if crossed:
+                    raise ValueError(
+                        f"{rid}: explicit {fld_name}={decl_v:.4f}% and cgm_readings_mg_dL_weights "
+                        f"computed value {comp_v:.4f}% fall on opposite sides of clinical threshold"
+                    )
+            tir_pct = dist_tir
+            tbr70_pct = dist_tbr70
+            tbr54_pct = dist_tbr54
+            tar180_pct = dist_tar180
+            tar250_pct = dist_tar250
 
-        hba1c_pct = raw.get("hba1c_pct")
+        hba1c_pct = _bpr_opt_float(raw.get("hba1c_pct"), f"{rid}.hba1c_pct", 0.0, 30.0)
         cpep_pos = raw.get("stimulated_c_peptide_positive")
-        followup_days = raw.get("followup_days", 180.0)
-        she_raw = raw.get("adjudicated_level3_she_count")
-        she_count = int(she_raw) if (she_raw is not None and type(she_raw) is not bool) else None
-        cov_raw = raw.get("cgm_coverage_pct")
-        cov_pct = float(cov_raw) if (cov_raw is not None and type(cov_raw) is not bool) else None
+        if cpep_pos is not None and not isinstance(cpep_pos, bool):
+            raise ValueError(f"{rid}.stimulated_c_peptide_positive must be strict bool or None, got {cpep_pos!r}")
+        followup_days = _bpr_opt_float(raw.get("followup_days", 180.0), f"{rid}.followup_days", 0.0, 36500.0)
+        if followup_days is None:
+            raise ValueError(f"{rid}.followup_days cannot be None")
+        she_count = _bpr_opt_nonneg_int(raw.get("adjudicated_level3_she_count"), f"{rid}.adjudicated_level3_she_count")
+        cov_pct = _bpr_opt_float(raw.get("cgm_coverage_pct"), f"{rid}.cgm_coverage_pct", 0.0, 100.0)
 
         # Prespecified H1 efficacy composite (preserved untouched)
         if "meets_h1_efficacy_override" in raw:
-            meets_h1_eff = bool(raw["meets_h1_efficacy_override"]) and (she_count == 0)
+            ov_raw = raw["meets_h1_efficacy_override"]
+            if not isinstance(ov_raw, bool):
+                raise ValueError(f"{rid}.meets_h1_efficacy_override must be strict bool, got {ov_raw!r}")
+            meets_h1_eff = ov_raw and (she_count == 0)
         else:
             meets_h1_eff = (
-                (hba1c_pct is not None and float(hba1c_pct) < 7.0)
-                and (tir_pct is not None and float(tir_pct) > 70.0)
+                (hba1c_pct is not None and hba1c_pct < 7.0)
+                and (tir_pct is not None and tir_pct > 70.0)
                 and (she_count is not None and she_count == 0)
                 and (cpep_pos is True)
-                and (float(followup_days) >= 180.0)
+                and (followup_days >= 180.0)
             )
 
         incomplete_sensor_followup = (
             cov_pct is None
             or not math.isfinite(cov_pct)
-            or cov_pct < float(min_cgm_coverage_pct)
+            or cov_pct < min_cov_f
             or tbr70_pct is None
             or tbr54_pct is None
             or tar250_pct is None
@@ -6153,17 +6245,21 @@ def evaluate_h1_glycemic_safety_companion_bpr19(
         elif she_count > 0:
             safety_flags.append(f"CLINICIAN_ADJUDICATED_LEVEL3_ASSISTED_SHE_COUNT={she_count}")
 
+        # HIGH-02 + S2-MEDIUM-02: Enforce physical CGM fraction ordering & 3-band partition sum unconditionally
+        # (BEFORE incomplete_sensor_followup check so invalid physical fractions always raise ValueError)
+        _validate_cgm_fractions(tir_pct, tbr70_pct, tbr54_pct, tar180_pct, tar250_pct)
+
         if incomplete_sensor_followup:
             safety_flags.append(
-                f"INCOMPLETE_SENSOR_FOLLOWUP(coverage={cov_pct!r}<{min_cgm_coverage_pct:.1f}%_or_missing_cgm_safety_fields)"
+                f"INCOMPLETE_SENSOR_FOLLOWUP(coverage={cov_pct!r}<{min_cov_f:.1f}%_or_missing_cgm_safety_fields)"
             )
         else:
-            if float(tbr70_pct) >= 4.0:
-                safety_flags.append(f"TBR_LT70_EXCEEDS_ADA_4PCT({float(tbr70_pct):.2f}%)")
-            if float(tbr54_pct) >= 1.0:
-                safety_flags.append(f"LEVEL2_BIOCHEMICAL_HYPO_TBR_LT54_EXCEEDS_ADA_1PCT({float(tbr54_pct):.2f}%)")
-            if float(tar250_pct) >= 5.0:
-                safety_flags.append(f"TAR_GT250_EXCEEDS_ADA_5PCT({float(tar250_pct):.2f}%)")
+            if tbr70_pct >= 4.0:
+                safety_flags.append(f"TBR_LT70_EXCEEDS_ADA_4PCT({tbr70_pct:.2f}%)")
+            if tbr54_pct >= 1.0:
+                safety_flags.append(f"LEVEL2_BIOCHEMICAL_HYPO_TBR_LT54_EXCEEDS_ADA_1PCT({tbr54_pct:.2f}%)")
+            if tar250_pct >= 5.0:
+                safety_flags.append(f"TAR_GT250_EXCEEDS_ADA_5PCT({tar250_pct:.2f}%)")
 
         # Strict precedence: Level-3 assisted SHE ALWAYS fails safety regardless of normal CGM
         if she_count is not None and she_count > 0:
@@ -6186,12 +6282,12 @@ def evaluate_h1_glycemic_safety_companion_bpr19(
             "net_glycemic_safety_status": safety_status,
             "incomplete_sensor_followup": incomplete_sensor_followup,
             "mean_glucose_mg_dL": round(mean_mg_dl, 4) if mean_mg_dl is not None else None,
-            "hba1c_pct": round(float(hba1c_pct), 4) if hba1c_pct is not None else None,
-            "tir_70_180_pct": round(float(tir_pct), 4) if tir_pct is not None else None,
-            "tbr_lt70_pct": round(float(tbr70_pct), 4) if tbr70_pct is not None else None,
-            "tbr_lt54_pct": round(float(tbr54_pct), 4) if tbr54_pct is not None else None,
-            "tar_gt180_pct": round(float(tar180_pct), 4) if tar180_pct is not None else None,
-            "tar_gt250_pct": round(float(tar250_pct), 4) if tar250_pct is not None else None,
+            "hba1c_pct": round(hba1c_pct, 4) if hba1c_pct is not None else None,
+            "tir_70_180_pct": round(tir_pct, 4) if tir_pct is not None else None,
+            "tbr_lt70_pct": round(tbr70_pct, 4) if tbr70_pct is not None else None,
+            "tbr_lt54_pct": round(tbr54_pct, 4) if tbr54_pct is not None else None,
+            "tar_gt180_pct": round(tar180_pct, 4) if tar180_pct is not None else None,
+            "tar_gt250_pct": round(tar250_pct, 4) if tar250_pct is not None else None,
             "cgm_coverage_pct": round(cov_pct, 4) if cov_pct is not None else None,
             "adjudicated_level3_she_count": she_count,
             "safety_flags": safety_flags,
@@ -6206,7 +6302,7 @@ def evaluate_h1_glycemic_safety_companion_bpr19(
         "audit_id": "BPR-19",
         "companion_metrics_provided": True,
         "preserves_prespecified_h1_efficacy_benchmark": True,
-        "min_cgm_coverage_pct_required": float(min_cgm_coverage_pct),
+        "min_cgm_coverage_pct_required": min_cov_f,
         "ada_adult_consensus_targets": {
             "tbr_lt70_pct_lt": 4.0,
             "tbr_lt54_level2_biochemical_hypo_pct_lt": 1.0,
@@ -6229,19 +6325,22 @@ def evaluate_bpr06_baseline_attribution(record: dict[str, Any]) -> dict[str, Any
     """
     BPR-06 clinical baseline and graft-benefit attribution evaluator (Igls consensus & Stage 5
     indication separation between early-onset insulin-deficient T1D and early/longstanding LADA).
-
-    Rules:
-      - Requires explicit declaration of age_at_implantation_years, baseline endogenous C-peptide
-        status, baseline insulin use, baseline severe hypoglycemia history, and background care.
-      - When pre-implant endogenous C-peptide is measurable and ONLY post-implant positive
-        C-peptide (without graft-attributed change from baseline) is supplied, returns
-        `attribution_status = "ATTRIBUTION_UNRESOLVED"` ("attribution unresolved").
-      - In an insulin-deficient recipient (undetectable baseline C-peptide), improved glycemic
-        control (e.g., delta_tir_pct > 0 or delta_hba1c_pct < 0) with continued exogenous insulin
-        is explicitly recognized as partial clinical benefit rather than zero benefit.
     """
     if not isinstance(record, dict):
         raise ValueError("record must be a dict")
+
+    def _bpr06_opt_finite(val: Any, name: str, lo: float = -1e6, hi: float = 1e6) -> float | None:
+        if val is None:
+            return None
+        if isinstance(val, bool) or not isinstance(val, (int, float)):
+            raise ValueError(f"{name} must be a strict finite non-bool number, got {val!r}")
+        if isinstance(val, int) and abs(val) > 10 ** 300:
+            raise ValueError(f"{name} integer overflows finite float domain")
+        f = float(val)
+        if not math.isfinite(f) or f < lo or f > hi:
+            raise ValueError(f"{name}={val!r} outside valid finite range [{lo}, {hi}]")
+        return f
+
     required_baseline_fields = (
         "age_at_implantation_years",
         "baseline_endogenous_c_peptide_measurable",
@@ -6249,13 +6348,42 @@ def evaluate_bpr06_baseline_attribution(record: dict[str, Any]) -> dict[str, Any
         "baseline_severe_hypo_events_prior_12mo",
         "background_care_regimen",
     )
-    missing_fields = [f for f in required_baseline_fields if record.get(f) is None]
+    missing_fields: list[str] = []
+    for f in required_baseline_fields:
+        v = record.get(f)
+        if v is None or (isinstance(v, str) and not v.strip()):
+            missing_fields.append(f)
+
+    # Strict type validation on baseline & post-implant fields (closes REM-23 / REM-32)
+    _bpr06_opt_finite(record.get("age_at_implantation_years"), "age_at_implantation_years", 0.0, 130.0)
+    _bpr06_opt_finite(record.get("baseline_exogenous_insulin_u_per_day"), "baseline_exogenous_insulin_u_per_day", 0.0, 1000.0)
+    she_prior = record.get("baseline_severe_hypo_events_prior_12mo")
+    if she_prior is not None:
+        if isinstance(she_prior, bool) or not isinstance(she_prior, int) or she_prior < 0 or she_prior > 10000:
+            raise ValueError(f"baseline_severe_hypo_events_prior_12mo must be non-negative int, got {she_prior!r}")
+    bg_reg = record.get("background_care_regimen")
+    if bg_reg is not None and not isinstance(bg_reg, str):
+        raise ValueError(f"background_care_regimen must be non-empty str, got {bg_reg!r}")
+
     base_cpep_meas = record.get("baseline_endogenous_c_peptide_measurable")
+    if base_cpep_meas is not None and not isinstance(base_cpep_meas, bool):
+        raise ValueError(
+            f"baseline_endogenous_c_peptide_measurable must be strict bool (never truthy str/int like {base_cpep_meas!r})"
+        )
     post_cpep_pos = record.get("post_implant_c_peptide_positive")
-    delta_cpep = record.get("delta_stimulated_c_peptide_ng_ml")
-    delta_tir = record.get("delta_tir_pct")
-    delta_hba1c = record.get("delta_hba1c_pct")
-    continued_insulin = bool(record.get("post_implant_continued_exogenous_insulin", False))
+    if post_cpep_pos is not None and not isinstance(post_cpep_pos, bool):
+        raise ValueError(f"post_implant_c_peptide_positive must be strict bool or None, got {post_cpep_pos!r}")
+    graft_spec_ver = record.get("graft_specific_attribution_verified")
+    if graft_spec_ver is not None and not isinstance(graft_spec_ver, bool):
+        raise ValueError(f"graft_specific_attribution_verified must be strict bool or None, got {graft_spec_ver!r}")
+    cont_raw = record.get("post_implant_continued_exogenous_insulin", False)
+    if not isinstance(cont_raw, bool):
+        raise ValueError(f"post_implant_continued_exogenous_insulin must be strict bool, got {cont_raw!r}")
+    continued_insulin = cont_raw
+
+    delta_cpep = _bpr06_opt_finite(record.get("delta_stimulated_c_peptide_ng_ml"), "delta_stimulated_c_peptide_ng_ml", -100.0, 100.0)
+    delta_tir = _bpr06_opt_finite(record.get("delta_tir_pct"), "delta_tir_pct", -100.0, 100.0)
+    delta_hba1c = _bpr06_opt_finite(record.get("delta_hba1c_pct"), "delta_hba1c_pct", -30.0, 30.0)
 
     if missing_fields:
         status = "ATTRIBUTION_UNRESOLVED"
@@ -6264,10 +6392,10 @@ def evaluate_bpr06_baseline_attribution(record: dict[str, Any]) -> dict[str, Any
     elif base_cpep_meas is True:
         # Measurable pre-implant C-peptide (e.g., early LADA): post-implant positivity alone proves nothing
         has_verified_change = (
-            (delta_cpep is not None and float(delta_cpep) > 0.0 and record.get("graft_specific_attribution_verified") is True)
+            (delta_cpep is not None and delta_cpep > 0.0 and graft_spec_ver is True)
             and (
-                (delta_tir is not None and float(delta_tir) > 0.0)
-                or (delta_hba1c is not None and float(delta_hba1c) < 0.0)
+                (delta_tir is not None and delta_tir > 0.0)
+                or (delta_hba1c is not None and delta_hba1c < 0.0)
             )
         )
         if not has_verified_change:
@@ -6282,11 +6410,11 @@ def evaluate_bpr06_baseline_attribution(record: dict[str, Any]) -> dict[str, Any
             status = "GRAFT_ATTRIBUTED_CHANGE_FROM_BASELINE"
             label = "graft-attributed improvement over measurable baseline"
             reason = "Verified graft-attributed C-peptide increment accompanied by improved glycemic outcomes."
-    else:
+    elif base_cpep_meas is False:
         # Insulin-deficient baseline (undetectable baseline C-peptide)
         improved_glycemic = (
-            (delta_tir is not None and float(delta_tir) > 0.0)
-            or (delta_hba1c is not None and float(delta_hba1c) < 0.0)
+            (delta_tir is not None and delta_tir > 0.0)
+            or (delta_hba1c is not None and delta_hba1c < 0.0)
         )
         if post_cpep_pos is True and improved_glycemic and continued_insulin:
             status = "PARTIAL_CLINICAL_BENEFIT_RECOGNIZED_WITH_CONTINUED_INSULIN"
@@ -6303,6 +6431,10 @@ def evaluate_bpr06_baseline_attribution(record: dict[str, Any]) -> dict[str, Any
             status = "ATTRIBUTION_UNRESOLVED"
             label = "attribution unresolved"
             reason = "Insufficient post-implant change-from-baseline glycemic or C-peptide evidence."
+    else:
+        status = "ATTRIBUTION_UNRESOLVED"
+        label = "attribution unresolved"
+        reason = "Baseline endogenous C-peptide status unresolved."
 
     return {
         "audit_id": "BPR-06",

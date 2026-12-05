@@ -3932,8 +3932,8 @@
     "live_headline_odds_delta_pp": 0.0,
     "companion_protocol_doc": "docs/FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md",
     "side_contract_path": "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json",
-    "side_contract_file_sha256": "458a67aee973579d1091e50e97c31bbb356072ff9f4b21ab6184bc403d19f51e",
-    "side_contract_canonical_sha256": "6ceea3ac618269ecff3116e42e41668937c5c31100908e2f8e8e24f48feb8b2d",
+    "side_contract_file_sha256": "200adc3881c3f870905e4a184954742b3f784620d623ba36bd18cac27e5fe417",
+    "side_contract_canonical_sha256": "ab129c0b7f32c606c0b1cc014fc2c2ff701ca2fa678dd726d5a882afc29454e3",
     "tier1_summary_path": "data/extracted/iip0044_tier1_metrics_cleanroom_summary_v0.8.0.json",
     "standalone_verifier": "scripts/verify_iip0044_foundry_v1_3_biologics.py",
     "deposited_cc_by_4_fastas": {
@@ -4239,6 +4239,40 @@
       "23633667",
       "24194950",
       "41690310"
+    ],
+    "authority_scope": "LEGACY_V080_COMPARATOR_ONLY",
+    "forbidden_on_wave6_plus_arms": true
+  },
+  "stage0_wave6_wave7_and_master_gate_topology_v0_9_1_dec150": {
+    "decision_id": "DEC-150",
+    "mode": "READ_ONLY_SHADOW_MODE",
+    "release_authorizing": false,
+    "authority_scope": "SHADOW_DIAGNOSTIC_ONLY",
+    "live_odds_delta_pp": 0.0,
+    "master_topology_path": "data/protocols/stage0_master_gate_topology_v0.9.1.json",
+    "verifier_script_path": "scripts/verify_stage0_master_gate_topology.py",
+    "verification_receipt_path": "data/extracted/stage0_master_gate_topology_verification_v0.9.1.json",
+    "safecell_2_0_canonical_architecture": "TBP::iCasp9 + B2M-/- CDK1::HSV-TK",
+    "registered_companion_gates_wave6_to_postwave7": [
+      "GATE-34 (IIP-0055 / DEC-136): v0.9.0 Hygiene, SafeCell-2.0, mini-FH/CD46 & 6-Arm Orthogonality",
+      "GATE-35 (IIP-0056 / DEC-137): Route-4 Laparoscopic Omentum & Ex-Vivo Rest",
+      "GATE-36 (IIP-0057 / DEC-138): Foundry v2.0 SHIELD (GATE-45 Co-Required), InvVax, INS-L82I & Cuff v2.0 (GATE-39 Co-Required + free_thiol_um)",
+      "GATE-37 (IIP-0058 / DEC-139): Arm Z-EnSC, Islet-SORT v2.0 & 2^24 Portfolio Crosswalk",
+      "GATE-38 (IIP-0059 / DEC-140): Five-Transgene 72-h Hypoxic ISR Joint Coverage, Donor Clustering, f_ISR L95 >= 0.50, iCasp8 & Hour-0 CD47 Ceiling",
+      "GATE-39 (IIP-0060 / DEC-141): Cuff Humoral Multi-Stratum Coverage, Design-A Zero-Cuff Firewall & DAY28 Companion Adjudication",
+      "GATE-40 (IIP-0062 / DEC-143): Optional Non-Design-A 14-Day Local Pirfenidone Anti-Fibrotic Coating (Route-1 CaO2 Delegated to GATE-44)",
+      "GATE-41 (IIP-0063 / DEC-144): Optional Non-Design-A 10-Day Local Deucravacitinib TYK2 IBMIR & NK Shield",
+      "GATE-42 (IIP-0064 / DEC-145): 100% Drug-Free GY-032 H3 Channel-C Bystander Comparator Screen (Consumes GATE-45 + GATE-39)",
+      "GATE-43 (IIP-0065 / DEC-146): Revocable Precautionary WARN Guardrails (GY-037) & Descriptive Stage-0 Pilots",
+      "GATE-44 (IIP-0067 / DEC-148): Time-Resolved Whole-Assembly pO2 Excursion Cadence & Trace Gate (Wraps GATE-31/P05)",
+      "GATE-45 (IIP-0068 / DEC-149): Stratified Gate 32 Part A (U95 <= 0.30), Enrollment Roster Binding & Source-Bound GATE-36 Bridge"
+    ],
+    "provenance_linked_comparator_notes": [
+      "IIP-0037 (SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md)",
+      "IIP-0046 (fcmr_pre_screen_proliferation_and_ceg_fixes_iip_0046)",
+      "IIP-0047 (CD47-DENSITY-CEILING-AND-HYPOXIC-TSP1-QUALIFICATION-NOTE.md)",
+      "IIP-0049 (TNFA-IFNG-INTRINSIC-APOPTOSIS-QUALIFICATION-NOTE.md)",
+      "IIP-0054 (PREDIFF-HYPOXIA-PRIMING-QUALIFICATION-NOTE.md)"
     ]
   }
 }

@@ -237,7 +237,7 @@
         "time_to_vascular_inosculation_hours": null,
         "necrotic_core_or_damp_release_pct": null,
         "fibrotic_capsule_thickness_um": null,
-        "in_vivo_graft_survival_days_median": 57.0,
+        "in_vivo_graft_survival_days_median": null,
         "pct_graft_surviving_at_end_of_followup": 100.0,
         "followup_duration_days": 57.0,
         "static_gsis_stimulation_index_mean": null,

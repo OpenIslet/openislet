@@ -6,9 +6,9 @@
   "generated_date": "2026-12-03",
   "overall_status": "PASSED",
   "live_odds_delta_pp": 0.0,
-  "side_contract_sha256": "b072ae7fc6e0090960de0a4811aa2541c4e152bd09e332aede14e44a31858ec1",
-  "self_tests_passed": 11,
-  "self_tests_total": 11,
+  "side_contract_sha256": "2a8cf495486d1eecc29c05f1f753fcb85f2d9f8092feb00dcd6e0616be93d321",
+  "self_tests_passed": 20,
+  "self_tests_total": 20,
   "self_tests": [
     {
       "test": "T01_exact_frechet_and_independence_identities",
@@ -33,7 +33,7 @@
     {
       "test": "T05_valid_arm_a_lot_passes",
       "passed": true,
-      "detail": "PASS_GATE38_JOINT_COVERAGE_AND_DEPENDENCE"
+      "detail": "PASS_GATE38_JOINT_COVERAGE_AND_DEPENDENCE l95=0.933957"
     },
     {
       "test": "T06_impossible_frechet_violation_rejected",
@@ -53,7 +53,7 @@
     {
       "test": "T09_missing_observed_sigma_ln_rejected",
       "passed": true,
-      "detail": "HOLD_MISSING_OBSERVED_SIGMA_LN"
+      "detail": "HOLD_MISSING_OR_INVALID_OBSERVED_SIGMA_LN"
     },
     {
       "test": "T10_blind_p02_cd47_escalation_blocked",
@@ -64,6 +64,51 @@
       "test": "T11_arm_d_autologous_3axis_subset_scoped_cleanly",
       "passed": true,
       "detail": "PASS_GATE38_JOINT_COVERAGE_AND_DEPENDENCE"
+    },
+    {
+      "test": "T12_exact_clopper_pearson_29_of_30_rejects_wald_false_pass",
+      "passed": true,
+      "detail": "cp_l95=0.851404 vs wald_l95=0.912760"
+    },
+    {
+      "test": "T13_donor_cluster_l95_rejects_heterogeneous_donors",
+      "passed": true,
+      "detail": "cp=0.941907 cluster=0.846664"
+    },
+    {
+      "test": "T14_nan_inf_bool_string_bypasses_all_rejected",
+      "passed": true,
+      "detail": "NaN/Inf/bool/string inputs fail closed"
+    },
+    {
+      "test": "T15_f_isr_lower95_below_0p50_rejected",
+      "passed": true,
+      "detail": "HOLD_F_ISR_LOWER95_BELOW_0P50_FLOOR"
+    },
+    {
+      "test": "T16_omitted_marginal_regime_rejected",
+      "passed": true,
+      "detail": "HOLD_MISSING_MARGINAL_STRESS_REGIME"
+    },
+    {
+      "test": "T17_arm_d_empty_sigma_ln_rejected",
+      "passed": true,
+      "detail": "HOLD_MISSING_OR_INVALID_OBSERVED_SIGMA_LN"
+    },
+    {
+      "test": "T18_numeric_hour0_cd47_ceiling_blocked_without_tsp1_qual",
+      "passed": true,
+      "detail": "BLOCK_GY018_CD47_HOUR0_CEILING_UNQUALIFIED"
+    },
+    {
+      "test": "T19_wetlab_five_transgene_key_scoped_to_5axis_only",
+      "passed": true,
+      "detail": "armA=PASS_GATE38_JOINT_COVERAGE_AND_DEPENDENCE armD=FAIL_AXIS_KEY_SCOPE_MISMATCH"
+    },
+    {
+      "test": "T20_unphysical_f_isr_gt_2p0_rejected",
+      "passed": true,
+      "detail": "HOLD_F_ISR_UNPHYSICAL_GT_2P0"
     }
   ],
   "quantitative_audit": {

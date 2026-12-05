@@ -8,7 +8,7 @@
 > - **Test 3 (Early innate/NK/macrophage/blood-contact attack):** `Cuff v2.0` (`sCR1_v2`, `THBD-M406L`, `CD200-ECD`, paired IgG-ADCC);
 > - **Test 1 (Insulin response):** `INS p.Leu82Ile` C-peptide assay fidelity & proinsulin processing;
 > - **Tests 4 & 5:** retained as independent requirements (including whole-graft safety/erasability `GY-026`/`GY-030`, live `GY-013` anti-PEG humoral checks, and live `GY-032` decomposed IL-1-independent TNF-α+IFN-γ intrinsic apoptosis).
-> Leaves frozen LIMS files (`scripts/wetlab_contract.py` SHA-256 `331ecd2f…`, `scripts/ingest_wetlab_results.py` SHA-256 `e0505936…`, `data/protocols/wetlab_endpoint_contract_v0.8.0.json` SHA-256 `757bc1d9…`), the frozen Core 3-design baseline (`50.78%` locked / `54.12%` modular / `57.92%` product-of-caps), and `H1_allo = 88.0%` **strictly untouched**.
+> Leaves frozen LIMS files (`scripts/wetlab_contract.py` SHA-256 `6bb39555…` [v0.9.0 DEC-136 canonical pin; pre-Wave-6 v0.8.0 digest `331ecd2f…`], `scripts/ingest_wetlab_results.py` SHA-256 `e0505936…`, `data/protocols/wetlab_endpoint_contract_v0.8.0.json` SHA-256 `757bc1d9…`), the frozen Core 3-design baseline (`50.78%` locked / `54.12%` modular / `57.92%` product-of-caps), and `H1_allo = 88.0%` **strictly untouched**.
 > Companion machine-readable artifacts:
 > - Side Contract: `data/protocols/iip0057_foundry_v2_h3_side_contract_v0.9.0.json`
 > - Verified UniProt FASTA (`13` records, CC-BY-4.0): `data/constructs/openislet_foundry_v2_cuff_v2_and_shield_fc_v0.9.0.fasta` (`SHA-256: e64235d3e510715a11a4793acaf99723e4e791bb934fb7d94abaaaa603c285ba`)

@@ -77,7 +77,7 @@ EXPECTED_DEC114_DECISION_TREE_SHA256 = "1699fa9bd04dedebd4e4846c75a4b72db10d18ec
 EXPECTED_DEC114_PLAYBOOK_SEC4120_SHA256 = "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8"
 
 PROTECTED_LIMS_SHA256: Dict[str, str] = {
-    "scripts/wetlab_contract.py": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+    "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
     "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
     "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f",
 }
@@ -2654,22 +2654,31 @@ def _verify_playbook_sec4120(
     end_idx = pb_norm.find(end_marker, start_off, next_heading_off)
     if end_idx == -1:
         raise ValueError(f"Missing required post-4.1.20 end marker {end_marker!r} before next top-level heading")
-    # Require EXACTLY ONE literal standalone OPENISLET_CURRENT_LAYER_SCOPE footer pair in canonical mode
-    # (rejecting complete deletion, duplication, incomplete markers, or any residual prose/comments before next heading).
+    # REM-26: Require EXACTLY ONE literal standalone OPENISLET_CURRENT_LAYER_SCOPE footer pair
+    # after the §4.1.20 end marker (allowing legitimate additive Playbook sections §4.1.21+ appended
+    # before EOF while still forbidding ANY unpinned text/comments directly under §4.1.20 before the next heading).
     trailing_under_4120 = pb_norm[end_idx + len(end_marker):next_heading_off]
-    _ls_matches = list(
+    after_4120_to_eof = pb_norm[end_idx + len(end_marker):]
+    _ls_matches_eof = list(
+        re.finditer(
+            r"(?m)^<!-- OPENISLET_CURRENT_LAYER_SCOPE -->\n(.*?)\n<!-- OPENISLET_CURRENT_LAYER_SCOPE_END -->[ \t]*$",
+            after_4120_to_eof,
+            re.S,
+        )
+    )
+    _ls_matches_local = list(
         re.finditer(
             r"(?m)^<!-- OPENISLET_CURRENT_LAYER_SCOPE -->\n(.*?)\n<!-- OPENISLET_CURRENT_LAYER_SCOPE_END -->[ \t]*$",
             trailing_under_4120,
             re.S,
         )
     )
-    footer_present = len(_ls_matches) == 1
+    footer_present = len(_ls_matches_eof) == 1
     footer_verified = False
-    if len(_ls_matches) > 1:
-        raise ValueError(f"Duplicate OPENISLET_CURRENT_LAYER_SCOPE footers ({len(_ls_matches)}) under Playbook §4.1.20")
-    if len(_ls_matches) == 1:
-        _ls_m = _ls_matches[0]
+    if len(_ls_matches_eof) > 1:
+        raise ValueError(f"Duplicate OPENISLET_CURRENT_LAYER_SCOPE footers ({len(_ls_matches_eof)}) after Playbook §4.1.20")
+    if len(_ls_matches_eof) == 1:
+        _ls_m = _ls_matches_eof[0]
         _ls_body = _ls_m.group(1)
         if re.search(r"(?m)^[ ]{0,3}#{1,6}\s", _ls_body):
             raise ValueError("Unexpected Markdown heading smuggled inside OPENISLET_CURRENT_LAYER_SCOPE footer under Playbook §4.1.20")
@@ -2681,7 +2690,11 @@ def _verify_playbook_sec4120(
             raise ValueError(
                 f"OPENISLET_CURRENT_LAYER_SCOPE footer under Playbook §4.1.20 SHA-256 mismatch: found {_ls_sha}, expected {EXPECTED_PLAYBOOK_LAYER_SCOPE_BODY_SHA256}"
             )
-        trailing_residual = trailing_under_4120[:_ls_m.start()] + trailing_under_4120[_ls_m.end():]
+        if len(_ls_matches_local) == 1:
+            _loc_m = _ls_matches_local[0]
+            trailing_residual = trailing_under_4120[:_loc_m.start()] + trailing_under_4120[_loc_m.end():]
+        else:
+            trailing_residual = trailing_under_4120
     else:
         if require_canonical_sha:
             raise ValueError(

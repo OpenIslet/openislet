@@ -6,9 +6,9 @@
   "generated_date": "2026-12-03",
   "overall_status": "PASSED",
   "live_odds_delta_pp": 0.0,
-  "side_contract_sha256": "153f7f9aef3bbfd9a7db05f9b2335959815dc75f48863350dcb62ff300c3d876",
-  "self_tests_passed": 12,
-  "self_tests_total": 12,
+  "side_contract_sha256": "e75d73f005345c32a516957be88f657445947f91b58e64466c4d9b425eb483aa",
+  "self_tests_passed": 20,
+  "self_tests_total": 20,
   "self_tests": [
     {
       "test": "T01_exact_u95_and_yang2016_expected_draw",
@@ -69,6 +69,46 @@
       "test": "T12_streptavidin_free_cuff_v2_scoped_cleanly",
       "passed": true,
       "detail": "PASS_GATE39_CUFF_STRATUM_COVERAGE"
+    },
+    {
+      "test": "T13_duplicate_stratum_overwrite_blocked_order_independent",
+      "passed": true,
+      "detail": "a=FAIL_CUFF_DUPLICATE_STRATUM_RECEIPT b=FAIL_CUFF_DUPLICATE_STRATUM_RECEIPT"
+    },
+    {
+      "test": "T14_strict_int_counts_reject_float_neg_bool_nan",
+      "passed": true,
+      "detail": "11.6/0.4/-5/False/NaN/True all rejected"
+    },
+    {
+      "test": "T15_cuff_present_false_contradiction_rejected",
+      "passed": true,
+      "detail": "FAIL_CUFF_CONTRADICTORY_NON_CUFF_DECLARATION"
+    },
+    {
+      "test": "T16_design_a_firewall_blocks_all_cuffs_and_whitespace",
+      "passed": true,
+      "detail": "SA-FasL, whitespace Cuff-v2, and ADIPOQ-HexaFasL blocked"
+    },
+    {
+      "test": "T17_retired_adipoq_hexafasl_rejected",
+      "passed": true,
+      "detail": "FAIL_CUFF_PERMANENTLY_RETIRED_ARM"
+    },
+    {
+      "test": "T18_bare_boolean_sa_free_waiver_blocked",
+      "passed": true,
+      "detail": "HOLD_CUFF_SA_FREE_EVIDENCE_MISSING"
+    },
+    {
+      "test": "T19_wetlab_contract_arm_status_and_day28_n6_companion_bridge",
+      "passed": true,
+      "detail": "PASS_GATE39_CUFF_STRATUM_COVERAGE mode=DAY28_COMPANION_ADJUDICATED_N_6_TO_11"
+    },
+    {
+      "test": "T20_anti_peg_upper_tail_count_gt_n_rejected",
+      "passed": true,
+      "detail": "FAIL_CUFF_INVALID_UPPER_TAIL_COUNT"
     }
   ]
 }

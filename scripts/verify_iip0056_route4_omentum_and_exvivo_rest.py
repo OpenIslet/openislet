@@ -8765,5 +8765,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
 
 
+# REM-33: Canonical GATE-35 alias preserving backward-compatible Wave-6 evaluator name
+evaluate_gate35_route4_omentum_and_exvivo_rest = evaluate_gate33_route4_omentum_and_exvivo_rest
+
+
 if __name__ == "__main__":
     main()

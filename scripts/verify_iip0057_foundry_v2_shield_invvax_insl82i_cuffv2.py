@@ -85,9 +85,15 @@ ALLOWED_AUTHORITY_SCOPES = frozenset({
     "BANK_QUALIFICATION_ONLY",
     "STAGE_LIMITED_SORT_ONLY",
     "COMPONENT_SORT_QUALIFICATION_ONLY",
+    "COMPONENT_QUALIFICATION_ONLY",
+    "COMPANION_CUFF_STRATUM_COVERAGE",
     "WAVE7_RESERVE_ONLY",
     "SYNTHETIC_SELF_TEST",
     "REJECTED_OR_HELD",
+})
+ALLOWED_GATE39_AUTHORITY_SCOPES = frozenset({
+    "COMPONENT_QUALIFICATION_ONLY",
+    "COMPANION_CUFF_STRATUM_COVERAGE",
 })
 # Collision-free Round-14 gate source bindings:
 # - Upstream W6-C1 Dual-FailSafe / Hygiene lot-release authority = "GATE-34" (explicitly rejects live "GATE-32" role collision!)
@@ -95,14 +101,21 @@ ALLOWED_AUTHORITY_SCOPES = frozenset({
 # - W6-C3 module current-assay gates = "GATE-36-SHIELD", "GATE-36-INS", "GATE-36-CUFF", "GATE-36-INVVAX"
 CANONICAL_UPSTREAM_GATE34_SOURCE = "GATE-34"
 CANONICAL_LIVE_GATE32_DEBRIS_RECALL_SOURCE = "GATE-32"
+CANONICAL_GATE39_CUFF_STRATUM_SOURCE = "GATE-39"
 # Backward-compatible export aliases checked by Wave-6 atomic fold-in rehearsal:
 CANONICAL_GATE32_SOURCE = CANONICAL_UPSTREAM_GATE34_SOURCE
 ALLOWED_GATE34_UPSTREAM_AUTH_DECISIONS = frozenset({"PASS", "PASS_GATE34_CLINICAL_LOT_RELEASE"})
 ALLOWED_GATE32_AUTH_DECISIONS = ALLOWED_GATE34_UPSTREAM_AUTH_DECISIONS
 ALLOWED_LIVE_GATE32_DEBRIS_FULL_CREDIT_DECISIONS = frozenset({"PASS_DEBRIS_RECALL_FULL_CREDIT"})
 ALLOWED_LIVE_GATE32_DEBRIS_PARTIAL_HOLD_DECISIONS = frozenset({"HOLD_PARTIAL_EPITOPE_COVERAGE_GRADED_CAP"})
+ALLOWED_GATE39_CUFF_STRATUM_DECISIONS = frozenset({"PASS_GATE39_CUFF_STRATUM_COVERAGE"})
 LIVE_GATE32_MIN_L95_SUPPRESSED_FRAC = 0.70
 LIVE_GATE32_MAX_RESIDUAL_CLASS2_U95_FRAC = 0.30
+LIVE_GATE45_MAX_PART_A_ONTARGET_UNBLOCKED_U95 = 0.30
+GATE39_MIN_NORMAL_SERA_N = 12
+GATE39_MIN_HIGH_ANTI_PEG_SERA_N = 12
+GATE39_MIN_HIGH_ANTI_PEG_DONORS_GE_1000NG_ML = 3
+GATE39_MAX_RESIDUAL_SA_NG_PER_CM2 = 0.10
 CANONICAL_GATE36_MODULE_SOURCES: dict[str, str] = {
     "shield": "GATE-36-SHIELD",
     "ins": "GATE-36-INS",
@@ -194,7 +207,7 @@ OCCUPANCY_CONVENTION = "FREE_LIGAND_LANGMUIR_C_FREE_OVER_C_FREE_PLUS_KD"
 
 # Frozen LIMS SHA-256 pins (Zero-LIMS-Touch reference invariants)
 FROZEN_LIMS_SHA256 = {
-    "scripts/wetlab_contract.py": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+    "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
     "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
     "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f",
 }
@@ -2410,6 +2423,14 @@ def _require_nonempty_str(val: Any, name: str) -> str:
     return val.strip()
 
 
+def _require_unpadded_nonempty_str(val: Any, name: str) -> str:
+    if not isinstance(val, str) or not val.strip():
+        raise ValueError(f"{name} must be non-empty string, got {type(val).__name__}")
+    if val != val.strip():
+        raise ValueError(f"{name} contains leading/trailing whitespace: {val!r}")
+    return val
+
+
 def _is_strict_canonical_ascii_id(raw: str) -> bool:
     """Enforce strict canonical ASCII identifier grammar: ^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$, ASCII-only, NFKC-invariant, zero C*/Z*/M* chars."""
     if not isinstance(raw, str) or not raw:
@@ -2658,12 +2679,12 @@ def _verify_manifest_context(
     if "manifest_sha256" not in obs or obs["manifest_sha256"] is None:
         missing_fields.append("manifest_sha256")
     else:
-        msha = _require_nonempty_str(obs["manifest_sha256"], "manifest_sha256")
+        msha = _require_unpadded_nonempty_str(obs["manifest_sha256"], "manifest_sha256")
         if msha != EXPECTED_ARM_MANIFEST_SHA256:
             fail_reasons.append(f"MANIFEST_SHA256_MISMATCH:{msha}")
 
     if "canonical_arm_manifest_sha256" in obs and obs["canonical_arm_manifest_sha256"] is not None:
-        cmsha = _require_nonempty_str(obs["canonical_arm_manifest_sha256"], "canonical_arm_manifest_sha256")
+        cmsha = _require_unpadded_nonempty_str(obs["canonical_arm_manifest_sha256"], "canonical_arm_manifest_sha256")
         if cmsha != EXPECTED_ARM_MANIFEST_SHA256:
             fail_reasons.append(f"CANONICAL_ARM_MANIFEST_SHA256_MISMATCH:{cmsha}")
 
@@ -2683,7 +2704,7 @@ def _check_arm_and_design_a_invariants(
     if "target_arm_id" not in obs or obs["target_arm_id"] is None:
         missing_fields.append("target_arm_id")
     else:
-        arm_id = _require_nonempty_str(obs["target_arm_id"], "target_arm_id")
+        arm_id = _require_unpadded_nonempty_str(obs["target_arm_id"], "target_arm_id")
         valid_arms = ("A", "B", "X", "Y", "D", "Z")
         if arm_id not in valid_arms:
             fail_reasons.append(f"UNKNOWN_TARGET_ARM_ID:{arm_id}")
@@ -2714,8 +2735,9 @@ def _check_contradictory_producer_flags(
     field_name: str,
     evidence_tier: str | None,
     fail_reasons: list[str],
+    non_promoting_component: bool = False,
 ) -> bool:
-    """Reject ANY record/payload carrying contradictory physical/release/modeled producer flags (Audit R4-01). Returns True if any flag contradicted."""
+    """Reject ANY record/payload carrying contradictory physical/release/modeled producer flags (Audit R4-01 / DEC-150). Returns True if any flag contradicted."""
     had_contradiction = False
     if "physical_qualification_complete" in obj:
         pqc = _require_exact_bool(obj["physical_qualification_complete"], f"{field_name}.physical_qualification_complete")
@@ -2724,7 +2746,11 @@ def _check_contradictory_producer_flags(
             had_contradiction = True
     if "release_authorizing" in obj:
         ra = _require_exact_bool(obj["release_authorizing"], f"{field_name}.release_authorizing")
-        if ra is False:
+        if non_promoting_component:
+            if ra is True:
+                fail_reasons.append(f"{tag}_RELEASE_AUTHORIZING_TRUE_REJECTED_ON_NON_PROMOTING_COMPONENT")
+                had_contradiction = True
+        elif ra is False:
             fail_reasons.append(f"{tag}_RELEASE_AUTHORIZING_FALSE_REJECTED")
             had_contradiction = True
     if "modeled_qualification_only" in obj:
@@ -2733,7 +2759,7 @@ def _check_contradictory_producer_flags(
             fail_reasons.append(f"{tag}_MODELED_QUALIFICATION_ONLY_TRUE_REJECTED")
             had_contradiction = True
     if "qualification_scope" in obj and obj["qualification_scope"] is not None:
-        qs = _require_nonempty_str(obj["qualification_scope"], f"{field_name}.qualification_scope")
+        qs = _require_unpadded_nonempty_str(obj["qualification_scope"], f"{field_name}.qualification_scope")
         qsu = qs.upper()
         if any(tok in qsu for tok in ("MODELED", "PENDING_PHYSICAL", "SIMULATION", "UNQUALIFIED")):
             fail_reasons.append(f"{tag}_CONTRADICTORY_QUALIFICATION_SCOPE_REJECTED:{qs}")
@@ -2751,8 +2777,10 @@ def _check_authority_tuple_coherence(
     allowed_auth_decisions: frozenset[str],
     fail_reasons: list[str],
     allow_partial_hold_decisions: frozenset[str] = frozenset(),
+    allowed_auth_scopes: frozenset[str] = frozenset({"CLINICAL_LOT_RELEASE"}),
+    non_promoting_component: bool = False,
 ) -> bool:
-    """Enforce coherent (decision, authority_scope, bank_qualified, promotion_authorized) tuples (Audit R4-01 / Round-14 live GATE-32 partial-hold support). Returns True if incoherent or unauthorized."""
+    """Enforce coherent (decision, authority_scope, bank_qualified, promotion_authorized) tuples (Audit R4-01 / Round-14 live GATE-32 partial-hold / DEC-150 GATE-39 non-promotion). Returns True if incoherent or unauthorized."""
     rec_tier = parsed.get("evidence_tier")
     dec = parsed.get("decision")
     scope = parsed.get("authority_scope")
@@ -2775,11 +2803,15 @@ def _check_authority_tuple_coherence(
         "BANK_QUALIFICATION_ONLY",
         "STAGE_LIMITED_SORT_ONLY",
         "COMPONENT_SORT_QUALIFICATION_ONLY",
+        "COMPONENT_QUALIFICATION_ONLY",
+        "COMPANION_CUFF_STRATUM_COVERAGE",
         "WAVE7_RESERVE_ONLY",
     ):
         if pa is True:
             incoherent = True
         if scope == "BANK_QUALIFICATION_ONLY" and bq is False:
+            incoherent = True
+        if scope in ("COMPONENT_QUALIFICATION_ONLY", "COMPANION_CUFF_STRATUM_COVERAGE") and bq is True:
             incoherent = True
     elif scope == "REJECTED_OR_HELD":
         if bq is True or pa is True:
@@ -2814,12 +2846,20 @@ def _check_authority_tuple_coherence(
         if not is_coherent_partial_hold:
             if dec is not None and dec not in allowed_auth_decisions:
                 fail_reasons.append(f"{tag}_WETLAB_DECISION_NOT_AUTHORIZED:{dec}")
-            if scope is not None and scope != "CLINICAL_LOT_RELEASE":
-                fail_reasons.append(f"{tag}_AUTHORITY_SCOPE_NOT_CLINICAL_LOT_RELEASE:{scope}")
-            if bq is not None and bq is not True:
-                fail_reasons.append(f"{tag}_BANK_NOT_QUALIFIED")
-            if pa is not None and pa is not True:
-                fail_reasons.append(f"{tag}_PROMOTION_NOT_AUTHORIZED")
+            if non_promoting_component:
+                if scope is not None and scope not in allowed_auth_scopes:
+                    fail_reasons.append(f"{tag}_AUTHORITY_SCOPE_NOT_ALLOWED_FOR_NON_PROMOTING_COMPONENT:{scope}")
+                if bq is not None and bq is not False:
+                    fail_reasons.append(f"{tag}_NON_PROMOTING_COMPONENT_CANNOT_QUALIFY_BANK")
+                if pa is not None and pa is not False:
+                    fail_reasons.append(f"{tag}_NON_PROMOTING_COMPONENT_CANNOT_AUTHORIZE_PROMOTION")
+            else:
+                if scope is not None and scope not in allowed_auth_scopes:
+                    fail_reasons.append(f"{tag}_AUTHORITY_SCOPE_NOT_CLINICAL_LOT_RELEASE:{scope}")
+                if bq is not None and bq is not True:
+                    fail_reasons.append(f"{tag}_BANK_NOT_QUALIFIED")
+                if pa is not None and pa is not True:
+                    fail_reasons.append(f"{tag}_PROMOTION_NOT_AUTHORIZED")
     elif rec_tier == "SYNTHETIC_FIXTURE":
         if dec is not None and dec != "SYNTHETIC_SELF_TEST_PASS":
             fail_reasons.append(f"{tag}_SYNTHETIC_DECISION_INVALID:{dec}")
@@ -2857,7 +2897,7 @@ def _parse_parent_identity_and_tier(
             missing_fields.append(fld)
             parent_env_ok = False
         else:
-            out[fld] = _require_nonempty_str(obs[fld], fld)
+            out[fld] = _require_unpadded_nonempty_str(obs[fld], fld)
 
     ev_tier = out["evidence_tier"]
     if ev_tier is not None and ev_tier not in ALLOWED_EVIDENCE_TIERS:
@@ -2905,6 +2945,8 @@ def _validate_evidence_record_v2(
     fail_reasons: list[str],
     missing_fields: list[str],
     allow_partial_hold_decisions: frozenset[str] = frozenset(),
+    allowed_auth_scopes: frozenset[str] = frozenset({"CLINICAL_LOT_RELEASE"}),
+    non_promoting_component: bool = False,
 ) -> tuple[dict[str, Any] | None, bool]:
     """Validate all 14 required fields, complete canonical body digest, producer flags, and authority tuple coherence of a v2_round5_unified record."""
     if rec_raw is None:
@@ -2925,7 +2967,7 @@ def _validate_evidence_record_v2(
         elif fld in UPSTREAM_EVIDENCE_BOOL_FIELDS:
             parsed[fld] = _require_exact_bool(rec_raw[fld], f"{field_name}.{fld}")
         else:
-            parsed[fld] = _require_nonempty_str(rec_raw[fld], f"{field_name}.{fld}")
+            parsed[fld] = _require_unpadded_nonempty_str(rec_raw[fld], f"{field_name}.{fld}")
 
     if "gate_source" in parsed and parsed["gate_source"] != expected_gate_source:
         if (
@@ -2948,7 +2990,12 @@ def _validate_evidence_record_v2(
             integrity_ok = False
 
     if _check_contradictory_producer_flags(
-        rec_raw, tag=tag, field_name=field_name, evidence_tier=rec_tier, fail_reasons=fail_reasons
+        rec_raw,
+        tag=tag,
+        field_name=field_name,
+        evidence_tier=rec_tier,
+        fail_reasons=fail_reasons,
+        non_promoting_component=non_promoting_component,
     ):
         integrity_ok = False
 
@@ -3013,6 +3060,8 @@ def _validate_evidence_record_v2(
         allowed_auth_decisions=allowed_auth_decisions,
         fail_reasons=fail_reasons,
         allow_partial_hold_decisions=allow_partial_hold_decisions,
+        allowed_auth_scopes=allowed_auth_scopes,
+        non_promoting_component=non_promoting_component,
     ):
         integrity_ok = False
 
@@ -3028,6 +3077,8 @@ def _lookup_and_verify_store_record(
     expected_gate_source: str,
     allowed_auth_decisions: frozenset[str],
     allow_partial_hold_decisions: frozenset[str] = frozenset(),
+    allowed_auth_scopes: frozenset[str] = frozenset({"CLINICAL_LOT_RELEASE"}),
+    non_promoting_component: bool = False,
 ) -> tuple[str | None, list[str], bool, list[str]]:
     """Resolve record by record_id and/or archive_sha256 in trusted_evidence_store with alias-consistency & full-body SHA-256 verification (Review #5 / Audit R4-01 / Audit R10-03 / Round-14 live GATE-32).
 
@@ -3099,6 +3150,7 @@ def _lookup_and_verify_store_record(
         field_name=f"store[{field_name}]",
         evidence_tier=stored.get("evidence_tier") if isinstance(stored.get("evidence_tier"), str) else None,
         fail_reasons=integrity_errs,
+        non_promoting_component=non_promoting_component,
     )
 
     if stored.get("evidence_tier") != "AUTHENTICATED_ARCHIVED_WETLAB":
@@ -3124,12 +3176,20 @@ def _lookup_and_verify_store_record(
     if not is_stored_partial_hold:
         if stored.get("decision") not in allowed_auth_decisions:
             release_errs.append(f"TRUSTED_EVIDENCE_STORE_DECISION_NOT_AUTHORIZED:{field_name}")
-        if stored.get("authority_scope") != "CLINICAL_LOT_RELEASE":
-            release_errs.append(f"TRUSTED_EVIDENCE_STORE_AUTHORITY_SCOPE_NOT_CLINICAL_LOT_RELEASE:{field_name}")
-        if stored.get("bank_qualified") is not True:
-            release_errs.append(f"TRUSTED_EVIDENCE_STORE_BANK_NOT_QUALIFIED:{field_name}")
-        if stored.get("promotion_authorized") is not True:
-            release_errs.append(f"TRUSTED_EVIDENCE_STORE_PROMOTION_NOT_AUTHORIZED:{field_name}")
+        if non_promoting_component:
+            if stored.get("authority_scope") not in allowed_auth_scopes:
+                release_errs.append(f"TRUSTED_EVIDENCE_STORE_AUTHORITY_SCOPE_NOT_ALLOWED_FOR_NON_PROMOTING_COMPONENT:{field_name}")
+            if stored.get("bank_qualified") is not False:
+                release_errs.append(f"TRUSTED_EVIDENCE_STORE_NON_PROMOTING_COMPONENT_BANK_QUALIFIED_BLOCKED:{field_name}")
+            if stored.get("promotion_authorized") is not False:
+                release_errs.append(f"TRUSTED_EVIDENCE_STORE_NON_PROMOTING_COMPONENT_PROMOTION_BLOCKED:{field_name}")
+        else:
+            if stored.get("authority_scope") not in allowed_auth_scopes:
+                release_errs.append(f"TRUSTED_EVIDENCE_STORE_AUTHORITY_SCOPE_NOT_CLINICAL_LOT_RELEASE:{field_name}")
+            if stored.get("bank_qualified") is not True:
+                release_errs.append(f"TRUSTED_EVIDENCE_STORE_BANK_NOT_QUALIFIED:{field_name}")
+            if stored.get("promotion_authorized") is not True:
+                release_errs.append(f"TRUSTED_EVIDENCE_STORE_PROMOTION_NOT_AUTHORIZED:{field_name}")
 
     all_errs = integrity_errs + release_errs
     store_integrity_ok = len(integrity_errs) == 0
@@ -3157,7 +3217,7 @@ def _evaluate_live_gate32_debris_recall_fields(
         missing_fields.append(f"{pfx}debris_recall_verdict")
         verdict_val: str | None = None
     else:
-        verdict_val = _require_nonempty_str(g32_raw["debris_recall_verdict"], f"{pfx}debris_recall_verdict")
+        verdict_val = _require_unpadded_nonempty_str(g32_raw["debris_recall_verdict"], f"{pfx}debris_recall_verdict")
 
     is_coherent_partial_hold = False
     if verdict_val is not None:
@@ -3221,6 +3281,132 @@ def _evaluate_live_gate32_debris_recall_fields(
     if unrel_val is False:
         fail_reasons.append("LIVE_GATE32_UNRELATED_RECALL_NOT_PRESERVED_FAIL")
 
+    # REM-08 & REM-10 & S2-LOW-01: Enforce GATE-45 stratified Part A producer authority, U95 <= 0.30, and source provenance (reject whitespace padding)
+    if "producer_gate_id" not in g32_raw or g32_raw["producer_gate_id"] is None:
+        missing_fields.append(f"{pfx}producer_gate_id")
+    else:
+        prod_gate = _require_unpadded_nonempty_str(g32_raw["producer_gate_id"], f"{pfx}producer_gate_id")
+        if prod_gate != "GATE-45":
+            fail_reasons.append(f"LIVE_GATE32_PRODUCER_GATE_NOT_GATE45_FAIL:{prod_gate}")
+
+    if "part_a_on_target_unblocked_u95" not in g32_raw or g32_raw["part_a_on_target_unblocked_u95"] is None:
+        missing_fields.append(f"{pfx}part_a_on_target_unblocked_u95")
+    else:
+        part_a_u95 = _require_bounded_float(
+            g32_raw["part_a_on_target_unblocked_u95"], f"{pfx}part_a_on_target_unblocked_u95", lo=0.0, hi=1.0
+        )
+        if part_a_u95 > LIVE_GATE45_MAX_PART_A_ONTARGET_UNBLOCKED_U95:
+            fail_reasons.append(f"LIVE_GATE32_PART_A_ONTARGET_U95_GT_0P30_FAIL:{part_a_u95!r}")
+
+    for prov_fld in ("source_observation_sha256", "enrollment_roster_sha256"):
+        if prov_fld not in g32_raw or g32_raw[prov_fld] is None:
+            missing_fields.append(f"{pfx}{prov_fld}")
+        else:
+            prov_sha = _require_unpadded_nonempty_str(g32_raw[prov_fld], f"{pfx}{prov_fld}")
+            if not _is_valid_nonzero_sha256(prov_sha):
+                fail_reasons.append(f"LIVE_GATE32_INVALID_{prov_fld.upper()}_FAIL:{prov_sha[:64]!r}")
+
+    # HIGH-01: Mandatory Track-B ATG firewall on live_gate32_debris_recall_record (must be strict False)
+    if "trackb_atg_triggered" not in g32_raw or g32_raw["trackb_atg_triggered"] is None:
+        missing_fields.append(f"{pfx}trackb_atg_triggered")
+    else:
+        tb_val = _require_exact_bool(g32_raw["trackb_atg_triggered"], f"{pfx}trackb_atg_triggered")
+        if tb_val is not False:
+            fail_reasons.append("LIVE_GATE32_TRACKB_ATG_TRIGGERED_FAIL")
+
+
+def _evaluate_gate39_cuff_stratum_fields(
+    g39_raw: dict[str, Any],
+    *,
+    fail_reasons: list[str],
+    missing_fields: list[str],
+) -> None:
+    """Enforce GATE-39 (IIP-0060 / DEC-141) anti-PEG & normal-sera donor stratum coverage directly on the archived record (REM-09)."""
+    pfx = "gate39_cuff_stratum_coverage_record."
+
+    # HIGH-15 + S2-HIGH-03: Mandatory cuff_present=True; reject streptavidin_free_cuff_verified != True when declared
+    if "cuff_present" not in g39_raw:
+        missing_fields.append(f"{pfx}cuff_present")
+    elif g39_raw["cuff_present"] is None:
+        fail_reasons.append("GATE39_CUFF_PRESENT_NOT_TRUE_FAIL:None")
+    else:
+        cp_val = _require_exact_bool(g39_raw["cuff_present"], f"{pfx}cuff_present")
+        if cp_val is not True:
+            fail_reasons.append(f"GATE39_CUFF_PRESENT_NOT_TRUE_FAIL:{cp_val!r}")
+
+    if "streptavidin_free_cuff_verified" in g39_raw:
+        if g39_raw["streptavidin_free_cuff_verified"] is None:
+            fail_reasons.append("GATE39_STREPTAVIDIN_FREE_CUFF_VERIFIED_FALSE_FAIL:None")
+        else:
+            sf_val = _require_exact_bool(
+                g39_raw["streptavidin_free_cuff_verified"], f"{pfx}streptavidin_free_cuff_verified"
+            )
+            if sf_val is not True:
+                fail_reasons.append(f"GATE39_STREPTAVIDIN_FREE_CUFF_VERIFIED_FALSE_FAIL:{sf_val!r}")
+
+    if "cuff_stratum_verdict" not in g39_raw or g39_raw["cuff_stratum_verdict"] is None:
+        missing_fields.append(f"{pfx}cuff_stratum_verdict")
+    else:
+        v_str = _require_unpadded_nonempty_str(g39_raw["cuff_stratum_verdict"], f"{pfx}cuff_stratum_verdict")
+        if v_str != "PASS_GATE39_CUFF_STRATUM_COVERAGE":
+            fail_reasons.append(f"GATE39_CUFF_STRATUM_VERDICT_FAIL:{v_str}")
+
+    if "normal_sera_n" not in g39_raw or g39_raw["normal_sera_n"] is None:
+        missing_fields.append(f"{pfx}normal_sera_n")
+    else:
+        n_norm = _require_exact_int(g39_raw["normal_sera_n"], f"{pfx}normal_sera_n", lo=0)
+        if n_norm < GATE39_MIN_NORMAL_SERA_N:
+            fail_reasons.append(f"GATE39_NORMAL_SERA_N_LT_12_FAIL:{n_norm}")
+
+    if "normal_sera_fail" not in g39_raw or g39_raw["normal_sera_fail"] is None:
+        missing_fields.append(f"{pfx}normal_sera_fail")
+    else:
+        f_norm = _require_exact_int(g39_raw["normal_sera_fail"], f"{pfx}normal_sera_fail", lo=0)
+        if f_norm != 0:
+            fail_reasons.append(f"GATE39_NORMAL_SERA_FAIL_NONZERO:{f_norm}")
+
+    n_peg: int | None = None
+    if "high_anti_peg_sera_n" not in g39_raw or g39_raw["high_anti_peg_sera_n"] is None:
+        missing_fields.append(f"{pfx}high_anti_peg_sera_n")
+    else:
+        n_peg = _require_exact_int(g39_raw["high_anti_peg_sera_n"], f"{pfx}high_anti_peg_sera_n", lo=0)
+        if n_peg < GATE39_MIN_HIGH_ANTI_PEG_SERA_N:
+            fail_reasons.append(f"GATE39_HIGH_ANTI_PEG_SERA_N_LT_12_FAIL:{n_peg}")
+
+    if "high_anti_peg_sera_fail" not in g39_raw or g39_raw["high_anti_peg_sera_fail"] is None:
+        missing_fields.append(f"{pfx}high_anti_peg_sera_fail")
+    else:
+        f_peg = _require_exact_int(g39_raw["high_anti_peg_sera_fail"], f"{pfx}high_anti_peg_sera_fail", lo=0)
+        if f_peg != 0:
+            fail_reasons.append(f"GATE39_HIGH_ANTI_PEG_SERA_FAIL_NONZERO:{f_peg}")
+
+    if "high_anti_peg_donors_ge_1000ng_ml" not in g39_raw or g39_raw["high_anti_peg_donors_ge_1000ng_ml"] is None:
+        missing_fields.append(f"{pfx}high_anti_peg_donors_ge_1000ng_ml")
+    else:
+        n_hi = _require_exact_int(
+            g39_raw["high_anti_peg_donors_ge_1000ng_ml"], f"{pfx}high_anti_peg_donors_ge_1000ng_ml", lo=0
+        )
+        if n_hi < GATE39_MIN_HIGH_ANTI_PEG_DONORS_GE_1000NG_ML:
+            fail_reasons.append(f"GATE39_HIGH_ANTI_PEG_DONORS_GE_1000_LT_3_FAIL:{n_hi}")
+        if n_peg is not None and n_hi > n_peg:
+            fail_reasons.append(f"GATE39_HIGH_ANTI_PEG_DONORS_EXCEEDS_N_FAIL:{n_hi}>{n_peg}")
+
+    if "residual_sa_ng_per_cm2" not in g39_raw or g39_raw["residual_sa_ng_per_cm2"] is None:
+        missing_fields.append(f"{pfx}residual_sa_ng_per_cm2")
+    else:
+        sa_val = _require_bounded_float(
+            g39_raw["residual_sa_ng_per_cm2"], f"{pfx}residual_sa_ng_per_cm2", lo=0.0, hi=1e6
+        )
+        if sa_val > GATE39_MAX_RESIDUAL_SA_NG_PER_CM2:
+            fail_reasons.append(f"GATE39_RESIDUAL_SA_GT_0P1_NG_CM2_FAIL:{sa_val!r}")
+
+    if "source_observation_sha256" not in g39_raw or g39_raw["source_observation_sha256"] is None:
+        missing_fields.append(f"{pfx}source_observation_sha256")
+    else:
+        obs_sha = _require_unpadded_nonempty_str(g39_raw["source_observation_sha256"], f"{pfx}source_observation_sha256")
+        if not _is_valid_nonzero_sha256(obs_sha):
+            fail_reasons.append(f"GATE39_INVALID_SOURCE_OBSERVATION_SHA256_FAIL:{obs_sha[:64]!r}")
+
 
 def _verify_upstream_evidence_and_finalize(
     obs: dict[str, Any],
@@ -3236,6 +3422,7 @@ def _verify_upstream_evidence_and_finalize(
     verified_manifest: dict[str, Any] | None = None,
     extra_builder: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
     require_live_gate32_debris_recall: bool = False,
+    require_gate39_cuff_stratum_coverage: bool = False,
 ) -> dict[str, Any]:
     """Enforce v2_round5_unified evidence schema across parent, W6-C1 GATE-34 upstream, independent GATE-36-<MODULE> current-assay, & (for SHIELD) mandatory live GATE-32 whole-islet-debris recall records with unconditional store authentication before statistics emission (Audit R10-03 / Round-14 Review)."""
     parent_id, parent_env_ok = _parse_parent_identity_and_tier(obs, arm_entry, fail_reasons, missing_fields)
@@ -3300,6 +3487,35 @@ def _verify_upstream_evidence_and_finalize(
                     hold_reasons=hold_reasons,
                 )
 
+    g39_raw: Any = None
+    parsed_g39: dict[str, Any] | None = None
+    g39_env_ok = True
+    if require_gate39_cuff_stratum_coverage:
+        g39_raw = obs.get("gate39_cuff_stratum_coverage_record") if "gate39_cuff_stratum_coverage_record" in obs else None
+        if g39_raw is None:
+            missing_fields.append("gate39_cuff_stratum_coverage_record")
+            hold_reasons.append("HOLD_MISSING_GATE39_CUFF_STRATUM_COVERAGE")
+            g39_env_ok = False
+        else:
+            parsed_g39, g39_env_ok = _validate_evidence_record_v2(
+                g39_raw,
+                field_name="gate39_cuff_stratum_coverage_record",
+                expected_gate_source=CANONICAL_GATE39_CUFF_STRATUM_SOURCE,
+                allowed_auth_decisions=ALLOWED_GATE39_CUFF_STRATUM_DECISIONS,
+                parent_id=parent_id,
+                arm_entry=arm_entry,
+                fail_reasons=fail_reasons,
+                missing_fields=missing_fields,
+                allowed_auth_scopes=ALLOWED_GATE39_AUTHORITY_SCOPES,
+                non_promoting_component=True,
+            )
+            if isinstance(g39_raw, dict):
+                _evaluate_gate39_cuff_stratum_fields(
+                    g39_raw,
+                    fail_reasons=fail_reasons,
+                    missing_fields=missing_fields,
+                )
+
     if isinstance(cur_raw, dict) and module_binding_checker is not None:
         module_binding_checker(cur_raw, fail_reasons, missing_fields, hold_reasons)
 
@@ -3330,6 +3546,20 @@ def _verify_upstream_evidence_and_finalize(
                         f"EVIDENCE_TIER_MISMATCH:live_gate32={parsed_g32['evidence_tier']}!={other_name}={other_rec['evidence_tier']}"
                     )
                     records_unconflated = False
+    if require_gate39_cuff_stratum_coverage and parsed_g39 is not None:
+        for other_name, other_rec in (("upstream", parsed_up), ("current_assay", parsed_cur)):
+            if other_rec is not None:
+                if parsed_g39["record_id"] == other_rec["record_id"]:
+                    fail_reasons.append(f"GATE39_AND_{other_name.upper()}_RECORD_ID_CONFLATED")
+                    records_unconflated = False
+                if parsed_g39["archive_sha256"] == other_rec["archive_sha256"]:
+                    fail_reasons.append(f"GATE39_AND_{other_name.upper()}_ARCHIVE_DIGEST_CONFLATED")
+                    records_unconflated = False
+                if parsed_g39["evidence_tier"] != other_rec["evidence_tier"]:
+                    fail_reasons.append(
+                        f"EVIDENCE_TIER_MISMATCH:gate39={parsed_g39['evidence_tier']}!={other_name}={other_rec['evidence_tier']}"
+                    )
+                    records_unconflated = False
 
     ev_tier = parent_id["evidence_tier"]
     all_tiers = {
@@ -3339,11 +3569,14 @@ def _verify_upstream_evidence_and_finalize(
     }
     if require_live_gate32_debris_recall:
         all_tiers.add(parsed_g32["evidence_tier"] if parsed_g32 is not None else None)
+    if require_gate39_cuff_stratum_coverage:
+        all_tiers.add(parsed_g39["evidence_tier"] if parsed_g39 is not None else None)
 
     has_required_parsed = (
         parsed_up is not None
         and parsed_cur is not None
         and (not require_live_gate32_debris_recall or parsed_g32 is not None)
+        and (not require_gate39_cuff_stratum_coverage or parsed_g39 is not None)
     )
     is_pure_synthetic = (
         ev_tier == "SYNTHETIC_FIXTURE"
@@ -3373,6 +3606,11 @@ def _verify_upstream_evidence_and_finalize(
     g32_store_integrity_ok = not require_live_gate32_debris_recall
     g32_store_integrity_errs: list[str] = []
 
+    g39_status: str | None = None
+    g39_errs: list[str] = []
+    g39_store_integrity_ok = not require_gate39_cuff_stratum_coverage
+    g39_store_integrity_errs: list[str] = []
+
     if is_pure_wetlab and isinstance(up_raw, dict) and isinstance(cur_raw, dict):
         up_status, up_errs, up_store_integrity_ok, up_store_integrity_errs = _lookup_and_verify_store_record(
             trusted_evidence_store,
@@ -3400,15 +3638,26 @@ def _verify_upstream_evidence_and_finalize(
                 allowed_auth_decisions=ALLOWED_LIVE_GATE32_DEBRIS_FULL_CREDIT_DECISIONS,
                 allow_partial_hold_decisions=ALLOWED_LIVE_GATE32_DEBRIS_PARTIAL_HOLD_DECISIONS,
             )
+        if require_gate39_cuff_stratum_coverage and isinstance(g39_raw, dict) and parsed_g39 is not None:
+            g39_status, g39_errs, g39_store_integrity_ok, g39_store_integrity_errs = _lookup_and_verify_store_record(
+                trusted_evidence_store,
+                field_name="gate39_cuff_stratum_coverage_record",
+                rec_raw=g39_raw,
+                parsed=parsed_g39,
+                expected_gate_source=CANONICAL_GATE39_CUFF_STRATUM_SOURCE,
+                allowed_auth_decisions=ALLOWED_GATE39_CUFF_STRATUM_DECISIONS,
+                allowed_auth_scopes=ALLOWED_GATE39_AUTHORITY_SCOPES,
+                non_promoting_component=True,
+            )
 
     fail_store_errs: list[str] = []
     hold_store_errs: list[str] = []
-    for st, errs in ((up_status, up_errs), (cur_status, cur_errs), (g32_status, g32_errs)):
+    for st, errs in ((up_status, up_errs), (cur_status, cur_errs), (g32_status, g32_errs), (g39_status, g39_errs)):
         if st in ("FAIL_CORRUPT", "FAIL_MISMATCH"):
             fail_store_errs.extend(errs)
         elif st == "HOLD_UNRESOLVED":
             hold_store_errs.extend(errs)
-    store_tamper_errs = up_store_integrity_errs + cur_store_integrity_errs + g32_store_integrity_errs
+    store_tamper_errs = up_store_integrity_errs + cur_store_integrity_errs + g32_store_integrity_errs + g39_store_integrity_errs
 
     manifest_ok = (
         verified_manifest is not None
@@ -3426,6 +3675,7 @@ def _verify_upstream_evidence_and_finalize(
         and up_env_ok
         and cur_env_ok
         and g32_env_ok
+        and g39_env_ok
         and records_unconflated
     )
     if fail_reasons:
@@ -3453,14 +3703,17 @@ def _verify_upstream_evidence_and_finalize(
             and up_store_integrity_ok
             and cur_store_integrity_ok
             and g32_store_integrity_ok
+            and g39_store_integrity_ok
         ),
         "synthetic_archive_sealed": bool(envelope_chain_ok and is_pure_synthetic),
         "up_store_status": up_status,
         "cur_store_status": cur_status,
         "g32_store_status": g32_status,
+        "g39_store_status": g39_status,
         "up_store_integrity_ok": up_store_integrity_ok,
         "cur_store_integrity_ok": cur_store_integrity_ok,
         "g32_store_integrity_ok": g32_store_integrity_ok,
+        "g39_store_integrity_ok": g39_store_integrity_ok,
     }
     extra = extra_builder(auth_ctx) if extra_builder is not None else (extra_out or {})
 
@@ -3500,7 +3753,7 @@ def _verify_upstream_evidence_and_finalize(
                     )
         return result
 
-    any_corrupt = up_status == "FAIL_CORRUPT" or cur_status == "FAIL_CORRUPT" or g32_status == "FAIL_CORRUPT"
+    any_corrupt = up_status == "FAIL_CORRUPT" or cur_status == "FAIL_CORRUPT" or g32_status == "FAIL_CORRUPT" or g39_status == "FAIL_CORRUPT"
 
     if fail_reasons:
         combined_fails = list(fail_reasons)
@@ -3558,7 +3811,8 @@ def _verify_upstream_evidence_and_finalize(
         and parsed_up is not None
         and isinstance(cur_raw, dict)
         and parsed_cur is not None
-        and (not require_live_gate32_debris_recall or (isinstance(g32_raw, dict) and parsed_g32 is not None)),
+        and (not require_live_gate32_debris_recall or (isinstance(g32_raw, dict) and parsed_g32 is not None))
+        and (not require_gate39_cuff_stratum_coverage or (isinstance(g39_raw, dict) and parsed_g39 is not None)),
         "Internal invariant violation: missing parsed evidence records at store resolution",
     )
 
@@ -4524,7 +4778,7 @@ def _evaluate_ins_measurements(
     has_ed, ed_raw = _opt("editor_class")
     editor_class: str | None = None
     if has_ed:
-        editor_class = _require_nonempty_str(ed_raw, f"{pfx}editor_class")
+        editor_class = _require_unpadded_nonempty_str(ed_raw, f"{pfx}editor_class")
         if editor_class != "PE2max":
             fail_reasons.append(f"{rtag}GY021_EDITOR_CLASS_VIOLATION:{editor_class}")
 
@@ -5383,6 +5637,11 @@ def _evaluate_cuff_measurements(
 
     has_ftu, ftu_raw = _opt("free_thiol_um")
     free_thiol_um = _require_bounded_float(ftu_raw, f"{pfx}free_thiol_um", lo=0.0, hi=1e6) if has_ftu else None
+    if free_thiol_um is not None:
+        if free_thiol_um > 5.0:
+            fail_reasons.append(f"{rtag}FREE_THIOL_UM_FAIL:{free_thiol_um}")
+        elif free_thiol_um > 1.0:
+            hold_reasons.append(f"{rtag}FREE_THIOL_UM_INTERMEDIATE:{free_thiol_um}")
 
     # Co-immobilized CD200R accessibility alongside sCR1_v2
     has_cd200r, cd200r_raw = _opt("coimmobilized_cd200r_accessibility_verified")
@@ -5705,6 +5964,7 @@ def evaluate_gate34_cuff_v2(
             missing_fields,
             hold_reasons,
             verified_manifest=verified_manifest,
+            require_gate39_cuff_stratum_coverage=True,
         )
     except ValueError as exc:
         return _malformed_rejection(exc)
@@ -5977,8 +6237,9 @@ def _make_evidence_record_v2(
     if evidence_tier == "AUTHENTICATED_ARCHIVED_WETLAB":
         dec = decision if decision is not None else "PASS"
         scope = authority_scope if authority_scope is not None else "CLINICAL_LOT_RELEASE"
-        bq = True if bank_qualified is None else bank_qualified
-        pa = True if promotion_authorized is None else promotion_authorized
+        is_non_promo_scope = scope in ALLOWED_GATE39_AUTHORITY_SCOPES
+        bq = (False if is_non_promo_scope else True) if bank_qualified is None else bank_qualified
+        pa = (False if is_non_promo_scope else True) if promotion_authorized is None else promotion_authorized
     else:
         dec = decision if decision is not None else "SYNTHETIC_SELF_TEST_PASS"
         scope = authority_scope if authority_scope is not None else "SYNTHETIC_SELF_TEST"
@@ -6172,6 +6433,11 @@ def _canonical_synthetic_gate34_fixtures() -> dict[str, dict[str, Any]]:
                     "debris_recall_l95_suppressed_frac": 0.78,
                     "residual_class2_recall_u95_frac": 0.22,
                     "unrelated_recall_preserved": True,
+                    "producer_gate_id": "GATE-45",
+                    "part_a_on_target_unblocked_u95": 0.2831,
+                    "trackb_atg_triggered": False,
+                    "source_observation_sha256": sha256_str("gate45_synth_shield_obs|ISLET1_DESIGN_B_V090|SYNTH_SHIELD_LOT_001"),
+                    "enrollment_roster_sha256": sha256_str("gate32_synth_shield_roster|ISLET1_DESIGN_B_V090|SYNTH_SHIELD_LOT_001"),
                 },
             ),
             "current_assay_evidence_record": _make_evidence_record_v2(
@@ -6318,6 +6584,27 @@ def _canonical_synthetic_gate34_fixtures() -> dict[str, dict[str, Any]]:
                 bank_id="MCB_B_SYNTH_01",
                 bank_origin="allogeneic_hiPSC",
                 construct_manifest_sha256=cuff_csha,
+            ),
+            "gate39_cuff_stratum_coverage_record": _make_evidence_record_v2(
+                record_id="REC_G39_SYNTH_CUFF_001",
+                gate_source=CANONICAL_GATE39_CUFF_STRATUM_SOURCE,
+                product_id="ISLET1_DESIGN_B_V090",
+                lot_id="SYNTH_CUFF_LOT_001",
+                bank_id="MCB_B_SYNTH_01",
+                bank_origin="allogeneic_hiPSC",
+                construct_manifest_sha256=cuff_csha,
+                extra_fields={
+                    "cuff_stratum_verdict": "PASS_GATE39_CUFF_STRATUM_COVERAGE",
+                    "cuff_present": True,
+                    "streptavidin_free_cuff_verified": True,
+                    "normal_sera_n": 12,
+                    "normal_sera_fail": 0,
+                    "high_anti_peg_sera_n": 12,
+                    "high_anti_peg_sera_fail": 0,
+                    "high_anti_peg_donors_ge_1000ng_ml": 4,
+                    "residual_sa_ng_per_cm2": 0.0,
+                    "source_observation_sha256": sha256_str("gate39_synth_cuff_obs|ISLET1_DESIGN_B_V090|SYNTH_CUFF_LOT_001"),
+                },
             ),
             "current_assay_evidence_record": _make_evidence_record_v2(
                 record_id="REC_G36_CUFF_SYNTH_001",
@@ -6475,6 +6762,7 @@ def build_trusted_store_for_obs(
         "upstream_lot_evidence_record",
         "current_assay_evidence_record",
         "live_gate32_debris_recall_record",
+        "gate39_cuff_stratum_coverage_record",
     ):
         rec = obs.get(rk)
         if isinstance(rec, dict):
@@ -6499,6 +6787,7 @@ def make_authenticated_gate34_fixture_and_store(
     arm_manifest: dict[str, Any] | None = None,
     upstream_record: dict[str, Any] | None = None,
     live_gate32_debris_recall_record: dict[str, Any] | None = None,
+    gate39_cuff_stratum_coverage_record: dict[str, Any] | None = None,
     store_key_mode: str = "record_id",
 ) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
     """Build an in-memory mock AUTHENTICATED_ARCHIVED_WETLAB Gate 36 observation + trusted_evidence_store.
@@ -6599,9 +6888,46 @@ def make_authenticated_gate34_fixture_and_store(
                     "debris_recall_l95_suppressed_frac": 0.78,
                     "residual_class2_recall_u95_frac": 0.22,
                     "unrelated_recall_preserved": True,
+                    "producer_gate_id": "GATE-45",
+                    "part_a_on_target_unblocked_u95": 0.2831,
+                    "trackb_atg_triggered": False,
+                    "source_observation_sha256": sha256_str(f"gate45_obs|{obs['product_id']}|{obs['lot_id']}|v0.9.0"),
+                    "enrollment_roster_sha256": sha256_str(f"gate32_roster|{obs['product_id']}|{obs['lot_id']}|v0.9.0"),
                 },
             )
         obs["live_gate32_debris_recall_record"] = g32_debris
+
+    if module_name == "cuff":
+        if gate39_cuff_stratum_coverage_record is not None:
+            g39_cuff = copy.deepcopy(gate39_cuff_stratum_coverage_record)
+        else:
+            g39_cuff = _make_evidence_record_v2(
+                record_id=f"REC_G39_CUFF_{'AUTH' if is_auth else 'SYNTH'}_{obs['target_arm_id']}_001",
+                gate_source=CANONICAL_GATE39_CUFF_STRATUM_SOURCE,
+                product_id=obs["product_id"],
+                lot_id=obs["lot_id"],
+                bank_id=obs["bank_id"],
+                bank_origin=obs["bank_origin"],
+                construct_manifest_sha256=obs["construct_manifest_sha256"],
+                evidence_tier=obs["evidence_tier"],
+                decision="PASS_GATE39_CUFF_STRATUM_COVERAGE" if is_auth else "SYNTHETIC_SELF_TEST_PASS",
+                authority_scope="COMPONENT_QUALIFICATION_ONLY" if is_auth else "SYNTHETIC_SELF_TEST",
+                bank_qualified=False,
+                promotion_authorized=False,
+                extra_fields={
+                    "cuff_stratum_verdict": "PASS_GATE39_CUFF_STRATUM_COVERAGE",
+                    "cuff_present": True,
+                    "streptavidin_free_cuff_verified": True,
+                    "normal_sera_n": 12,
+                    "normal_sera_fail": 0,
+                    "high_anti_peg_sera_n": 12,
+                    "high_anti_peg_sera_fail": 0,
+                    "high_anti_peg_donors_ge_1000ng_ml": 4,
+                    "residual_sa_ng_per_cm2": 0.0,
+                    "source_observation_sha256": sha256_str(f"gate39_obs|{obs['product_id']}|{obs['lot_id']}|v0.9.0"),
+                },
+            )
+        obs["gate39_cuff_stratum_coverage_record"] = g39_cuff
 
     store = build_trusted_store_for_obs(obs, store_key_mode=store_key_mode)
     return obs, store
@@ -7910,6 +8236,15 @@ def main(argv: list[str] | None = None) -> int:
         f"(optimize={sys.flags.optimize})"
     )
     return 0
+
+
+# REM-33: Canonical GATE-36 aliases preserving backward-compatible Wave-6 evaluator names
+evaluate_gate36_shield_sel = evaluate_gate34_shield_sel
+evaluate_gate36_ins_l82i_elisa_pe2max = evaluate_gate34_ins_l82i_elisa_pe2max
+evaluate_gate36_ins_l82i = evaluate_gate34_ins_l82i_elisa_pe2max
+evaluate_gate36_cuff_v2 = evaluate_gate34_cuff_v2
+evaluate_gate36_invvax_recall = evaluate_gate34_invvax_recall
+evaluate_gate36_invvax = evaluate_gate34_invvax_recall
 
 
 if __name__ == "__main__":

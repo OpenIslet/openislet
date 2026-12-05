@@ -40,6 +40,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Tuple
@@ -67,27 +68,47 @@ BLUEPRINT_REL = "ISLET-1-BLUEPRINT.md"
 GATE0V_REL = "docs/GATE-0V-WHOLEGRAFT-PROTOCOL.md"
 
 FROZEN_SHA256_PINS: Dict[str, str] = {
-    "scripts/wetlab_contract.py": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+    "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
     "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
     "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f",
-    "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json": "458a67aee973579d1091e50e97c31bbb356072ff9f4b21ab6184bc403d19f51e",
+    "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json": "200adc3881c3f870905e4a184954742b3f784620d623ba36bd18cac27e5fe417",
     "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
 }
 EXPECTED_PLAYBOOK_SEC4120_SHA256 = "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8"
+
+GATE_STATUS = "LEGACY_V080_COMPARATOR_ONLY"
+CANONICAL_WAVE6_SAFETY_SWITCH = "TBP::iCasp9 + B2M-/- CDK1::HSV-TK"
+SUPERSEDED_BY_GATE_ID = "GATE-34"
 
 ALLOWED_PROMOTER_CONSTRUCTS = frozenset({
     "DESIGN_Y_CLYBL_CDK1P_HTMPK_F105Y",
     "DESIGN_D_CLYBL_404BP_CDK1_300_HTMPK_F105Y",
 })
+FORBIDDEN_WAVE6_PLUS_PRODUCTS = frozenset({
+    "ISLET1_DESIGN_A_V090_TBP_CANDIDATE",
+    "ISLET1_DESIGN_B_V090",
+    "ISLET1_DESIGN_X_V090",
+    "ISLET1_DESIGN_Y_V3",
+    "ISLET1_DESIGN_D1B_LEAN_K2",
+    "ISLET1_ARM_Z_ENSC_V090",
+})
 AZT_MW_G_MOL = 267.24
 HUMAN_CMAX_ALONE_UG_ML = 1.5
 HUMAN_CMAX_WITH_ABC_UG_ML = 1.2
+MIN_CERTIFYING_CLINICAL_AZT_PEAK_UM = 0.5
 MAX_CERTIFYING_CLINICAL_AZT_PEAK_UM = 10.0
 MIN_CLINICAL_AZT_DAYS = 5.0
+MIN_CLINICAL_AZT_DAILY_AUC_UM_H = 20.0
 MIN_CLONOGENIC_PLATED = 1_000_000
 MIN_CLONOGENIC_L95_LOG10 = 4.0
+MIN_PLATING_EFFICIENCY_ETA = 0.05
+MIN_POST_WASHOUT_DAYS = 14.0
 MIN_BYSTANDER_BETA_VIAB_L95_PCT = 85.0
+MAX_BYSTANDER_BETA_VIAB_L95_PCT = 100.0
 MIN_BYSTANDER_BETA_GSIS_L95_PCT = 85.0
+MAX_BYSTANDER_BETA_GSIS_L95_PCT = 120.0
+MIN_MTDNA_COPY_PCT_L95 = 80.0
+MIN_MITO_DTTP_PCT_L95 = 75.0
 
 
 class StrictJsonError(ValueError):
@@ -141,11 +162,49 @@ def _extract_playbook_sec4120_sha256(playbook_path: Path) -> str:
 
 
 def _is_real_number(val: Any) -> bool:
-    return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(float(val))
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        return False
+    if isinstance(val, int) and abs(val) > 10 ** 300:
+        return False
+    try:
+        return math.isfinite(float(val))
+    except (OverflowError, ValueError, TypeError):
+        return False
 
 
 def _is_strict_int(val: Any) -> bool:
     return isinstance(val, int) and not isinstance(val, bool)
+
+
+def _is_valid_hex64(val: Any) -> bool:
+    return (
+        isinstance(val, str)
+        and len(val) == 64
+        and all(c in "0123456789abcdef" for c in val)
+        and val != ("0" * 64)
+    )
+
+
+def _poisson_upper_95(k: int) -> float:
+    """Exact one-sided 95% upper Poisson mean bound (chi2_{2(k+1), 0.95}/2), O(1)-safe for large k."""
+    if k == 0:
+        return -math.log(0.05)  # 2.995732273553991
+    if k > 5000:
+        # Wilson-Hilferty chi-square upper quantile for df = 2*(k+1) (rel error < 1e-10 for k > 5000)
+        z = 1.6448536269514722
+        kp1 = float(k + 1)
+        return kp1 * ((1.0 - 1.0 / (9.0 * kp1) + z / (3.0 * math.sqrt(kp1))) ** 3)
+    lo, hi = float(k), float(k) + 10.0 * math.sqrt(float(k)) + 20.0
+    for _ in range(90):
+        mid = 0.5 * (lo + hi)
+        log_terms = [i * math.log(mid) - mid - math.lgamma(i + 1) for i in range(0, k + 1)]
+        m = max(log_terms)
+        cdf = math.exp(m) * sum(math.exp(lt - m) for lt in log_terms)
+        if cdf > 0.05:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
 
 
 def compute_azt_pk_and_clonogenic_anchors() -> Dict[str, Any]:
@@ -192,6 +251,10 @@ def evaluate_gate33_htmpk_azt_switch(observation: Mapping[str, Any]) -> Dict[str
         return {
             "gate_id": GATE_ID,
             "gate_alias": GATE_ALIAS,
+            "gate_status": GATE_STATUS,
+            "superseded_by_gate_id": SUPERSEDED_BY_GATE_ID,
+            "canonical_wave6_safety_switch": CANONICAL_WAVE6_SAFETY_SWITCH,
+            "wave6_plus_release_authorized": False,
             "verdict": verdict,
             "exit_code": exit_code,
             "chr13_backup_switch_qualified": bool(chr13_qualified),
@@ -204,6 +267,34 @@ def evaluate_gate33_htmpk_azt_switch(observation: Mapping[str, Any]) -> Dict[str
     if not isinstance(observation, Mapping):
         reasons.append("Observation payload must be a JSON object.")
         return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, {})
+
+    # 0. REM-12 + MEDIUM-08: GATE-33 is LEGACY_V080_COMPARATOR_ONLY and strictly forbidden on ALL Wave-6+ arms AND Design A
+    prod_id_raw = observation.get("product_id")
+    arm_id_raw = observation.get("target_arm_id")
+    for id_lbl, id_val in (("product_id", prod_id_raw), ("target_arm_id", arm_id_raw)):
+        if id_val is not None:
+            if not isinstance(id_val, str) or not id_val.strip():
+                reasons.append(f"Invalid {id_lbl}={id_val!r}.")
+                return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, {})
+            u_id = id_val.strip().upper()
+            u_compact = re.sub(r"[\s\-_.]+", "_", u_id)
+            if (
+                u_id in FORBIDDEN_WAVE6_PLUS_PRODUCTS
+                or u_id in ("A", "B", "X", "Y", "D", "D1", "D1B", "Z")
+                or u_compact in ("D1_B",)
+                or u_id == "ISLET1_DESIGN_A_V080_REF"
+                or "V090" in u_id
+                or "V3" in u_id
+                or "LEAN_K2" in u_id
+                or bool(re.search(r"(?:^|_)(?:ARM|DESIGN)_?(?:A|B|X|Y|D1_?B|D1|D|Z)(?:$|_)", u_compact))
+            ):
+                reasons.append(
+                    f"REM-12 HARD BLOCK: GATE-33 (hTMPK-F105Y / AZT) is {GATE_STATUS} and FORBIDDEN on "
+                    f"canonical arm/product {id_val!r}; Wave-6 (IIP-0055 / DEC-136) retired hTMPK-F105Y "
+                    f"(RYAFSGVAY HLA-A*24:02 neoepitope) in favor of {CANONICAL_WAVE6_SAFETY_SWITCH} ({SUPERSEDED_BY_GATE_ID}) "
+                    "and Design A carries no hTMPK/AZT switch."
+                )
+                return _res("FAIL_GATE33_RETIRED_ON_WAVE6_PLUS_ARMS", 3, False, {id_lbl: id_val})
 
     # 1. Hard GY-002 post-mitotic scope boundary check
     claimed_pm = observation.get("claimed_as_postmitotic_whole_graft_substitute")
@@ -226,7 +317,7 @@ def evaluate_gate33_htmpk_azt_switch(observation: Mapping[str, Any]) -> Dict[str
         )
         return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, {})
 
-    # 3. Validate clinical AZT PK & intracellular AZT-MP/TP block
+    # 3. Validate clinical AZT PK, time-resolved exposure AUC, & quantitative intracellular AZT-MP/TP LC-MS (REM-12 / ASTRA-06)
     pk_arm = observation.get("clinical_azt_pk_arm")
     if not isinstance(pk_arm, Mapping):
         reasons.append("Missing clinical_azt_pk_arm object.")
@@ -234,22 +325,21 @@ def evaluate_gate33_htmpk_azt_switch(observation: Mapping[str, Any]) -> Dict[str
 
     peak_uM = pk_arm.get("certifying_azt_peak_uM")
     days = pk_arm.get("exposure_duration_days")
-    lcms_ok = pk_arm.get("intracellular_azt_mp_tp_lcms_verified")
+    exp_series = pk_arm.get("exposure_time_series_h_uM")
+    azt_mp = pk_arm.get("intracellular_azt_mp_pmol_per_1e6")
+    azt_tp = pk_arm.get("intracellular_azt_tp_pmol_per_1e6")
+    lcms_sha = pk_arm.get("lcms_assay_receipt_sha256")
     if not _is_real_number(peak_uM) or float(peak_uM) <= 0.0:
         reasons.append(f"Invalid certifying_azt_peak_uM={peak_uM!r}.")
         return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, {})
-    if not _is_real_number(days) or float(days) <= 0.0:
+    if not _is_real_number(days) or float(days) <= 0.0 or float(days) > 60.0:
         reasons.append(f"Invalid exposure_duration_days={days!r}.")
-        return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, {})
-    if not isinstance(lcms_ok, bool):
-        reasons.append("Missing boolean intracellular_azt_mp_tp_lcms_verified.")
         return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, {})
 
     derived: Dict[str, Any] = {
         "promoter_construct_id": construct_id,
         "certifying_azt_peak_uM": float(peak_uM),
         "exposure_duration_days": float(days),
-        "intracellular_azt_mp_tp_lcms_verified": lcms_ok,
     }
 
     if float(peak_uM) > MAX_CERTIFYING_CLINICAL_AZT_PEAK_UM:
@@ -260,14 +350,125 @@ def evaluate_gate33_htmpk_azt_switch(observation: Mapping[str, Any]) -> Dict[str
         )
         return _res("HOLD_SUPRAPHYSIOLOGIC_AZT_ONLY_NOT_CLINICAL_PK", 2, False, derived)
 
-    if float(days) < MIN_CLINICAL_AZT_DAYS or not lcms_ok:
+    if float(peak_uM) < MIN_CERTIFYING_CLINICAL_AZT_PEAK_UM:
         reasons.append(
-            f"Clinical AZT rescue arm requires >= {MIN_CLINICAL_AZT_DAYS:.0f}-day exposure "
-            "(avoiding false-failing 1-2 h single-pulse shortcuts) AND verified intracellular AZT-MP/AZT-TP LC-MS."
+            f"Certifying AZT peak {float(peak_uM):.4f} uM is below pharmacologic lower bound "
+            f"{MIN_CERTIFYING_CLINICAL_AZT_PEAK_UM:.2f} uM (rejects sub-pharmacologic exposure spoofing)."
         )
         return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
 
-    # 4. Validate clonogenic assay dynamic range & matched 10 nM AP1903 iCasp9 comparator
+    if float(days) < MIN_CLINICAL_AZT_DAYS:
+        reasons.append(
+            f"Clinical AZT rescue arm requires >= {MIN_CLINICAL_AZT_DAYS:.0f}-day exposure "
+            "(avoiding false-failing 1-2 h single-pulse shortcuts)."
+        )
+        return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+
+    # Mandatory time-resolved exposure series + trapezoidal AUC integral check (closes ASTRA-06 peak+duration loophole!)
+    if not isinstance(exp_series, list) or len(exp_series) < 6:
+        reasons.append("Missing mandatory exposure_time_series_h_uM (>= 6 time-resolved concentration points required for AUC verification).")
+        return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+    t_pts: List[float] = []
+    c_pts: List[float] = []
+    for idx, pt in enumerate(exp_series):
+        if not isinstance(pt, Mapping) or not _is_real_number(pt.get("time_h")) or not _is_real_number(pt.get("azt_uM")):
+            reasons.append(f"Malformed exposure_time_series_h_uM[{idx}].")
+            return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+        t_v = float(pt["time_h"])
+        c_v = float(pt["azt_uM"])
+        if t_v < 0.0 or c_v < 0.0 or c_v > MAX_CERTIFYING_CLINICAL_AZT_PEAK_UM + 1e-9:
+            reasons.append(f"exposure_time_series_h_uM[{idx}] out of physical clinical bounds (t={t_v}, c={c_v} uM).")
+            return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+        if t_pts and t_v <= t_pts[-1]:
+            reasons.append("exposure_time_series_h_uM times must be strictly increasing.")
+            return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+        t_pts.append(t_v)
+        c_pts.append(c_v)
+    expected_span_h = float(days) * 24.0
+    actual_span_h = t_pts[-1] - t_pts[0]
+    if t_pts[0] > 1e-6 or actual_span_h < expected_span_h - 1e-6 or actual_span_h > expected_span_h + 2.0:
+        reasons.append(
+            f"exposure_time_series_h_uM span [{t_pts[0]:.2f}, {t_pts[-1]:.2f}] h (len={actual_span_h:.2f} h) "
+            f"must match declared exposure_duration_days={float(days):.2f} d ({expected_span_h:.1f} h, tol +2.0 h)."
+        )
+        return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+    series_peak = max(c_pts)
+    if abs(series_peak - float(peak_uM)) > max(0.10, 0.05 * float(peak_uM)):
+        reasons.append(f"Declared certifying_azt_peak_uM={float(peak_uM):.3f} contradicts series peak {series_peak:.3f} uM.")
+        return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+    auc_uM_h = sum(0.5 * (c_pts[i] + c_pts[i + 1]) * (t_pts[i + 1] - t_pts[i]) for i in range(len(t_pts) - 1))
+    min_auc = MIN_CLINICAL_AZT_DAILY_AUC_UM_H * float(days)
+    max_auc = MAX_CERTIFYING_CLINICAL_AZT_PEAK_UM * actual_span_h + 1e-6
+    derived["exposure_auc_uM_h"] = round(auc_uM_h, 4)
+    if auc_uM_h < min_auc or auc_uM_h > max_auc:
+        reasons.append(
+            f"Time-resolved AZT exposure AUC={auc_uM_h:.2f} uM*h outside required multi-day clinical envelope "
+            f"[{min_auc:.1f}, {max_auc:.1f}] uM*h (rejects brief spike-and-washout exposure spoofing)."
+        )
+        return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+
+    # Verify sustained multi-day exposure across every 24-h window (blocks day-1-only spike + washout)
+    def _interp_c(t_q: float) -> float:
+        for i in range(len(t_pts) - 1):
+            if t_pts[i] <= t_q <= t_pts[i + 1]:
+                frac = (t_q - t_pts[i]) / (t_pts[i + 1] - t_pts[i])
+                return c_pts[i] + frac * (c_pts[i + 1] - c_pts[i])
+        return c_pts[-1]
+
+    # MEDIUM-05: Enforce max consecutive sampling gap <= 24.0 h and per-day measured coverage (closes 167.6-h blind gap!)
+    max_gap_h = max(t_pts[i + 1] - t_pts[i] for i in range(len(t_pts) - 1))
+    derived["max_exposure_sampling_gap_h"] = round(max_gap_h, 4)
+    if max_gap_h > 24.0 + 1e-6:
+        reasons.append(
+            f"exposure_time_series_h_uM has consecutive sampling gap {max_gap_h:.2f} h > 24.0 h "
+            "(rejects blind interpolation across multi-day unmeasured gaps)."
+        )
+        return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+
+    n_full_days = int(math.floor(float(days)))
+    for d_idx in range(n_full_days):
+        w0, w1 = 24.0 * d_idx, 24.0 * (d_idx + 1)
+        if not any(w0 < t <= w1 + 1e-6 for t in t_pts):
+            reasons.append(
+                f"Day {d_idx + 1} ({w0:.0f}-{w1:.0f} h) lacks any measured time point in exposure_time_series_h_uM."
+            )
+            return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+        knots = [w0] + [t for t in t_pts if w0 < t < w1] + [w1]
+        day_auc = sum(
+            0.5 * (_interp_c(knots[j]) + _interp_c(knots[j + 1])) * (knots[j + 1] - knots[j])
+            for j in range(len(knots) - 1)
+        )
+        if day_auc < 5.0:
+            reasons.append(
+                f"Day {d_idx + 1} AZT exposure AUC={day_auc:.2f} uM*h < 5.0 uM*h floor "
+                "(rejects single-day spike followed by multi-day washout)."
+            )
+            return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+
+    # Quantitative LC-MS intracellular AZT-MP / AZT-TP verification (replaces bare boolean!)
+    if (
+        not _is_real_number(azt_mp) or not (0.0 < float(azt_mp) <= 1e6)
+        or not _is_real_number(azt_tp) or not (1.0 <= float(azt_tp) <= 1e6)
+        or not _is_valid_hex64(lcms_sha)
+    ):
+        reasons.append(
+            "Missing or invalid quantitative intracellular LC-MS proof "
+            "(requires intracellular_azt_mp_pmol_per_1e6 > 0, intracellular_azt_tp_pmol_per_1e6 >= 1.0, and 64-hex lcms_assay_receipt_sha256)."
+        )
+        return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+    if "intracellular_azt_mp_tp_lcms_verified" in pk_arm:
+        lcms_flag = pk_arm["intracellular_azt_mp_tp_lcms_verified"]
+        if not isinstance(lcms_flag, bool) or lcms_flag is False:
+            reasons.append(f"intracellular_azt_mp_tp_lcms_verified must be strict True when declared (got {lcms_flag!r}).")
+            return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+    derived.update({
+        "intracellular_azt_mp_pmol_per_1e6": float(azt_mp),
+        "intracellular_azt_tp_pmol_per_1e6": float(azt_tp),
+        "lcms_assay_receipt_sha256": lcms_sha,
+        "intracellular_azt_mp_tp_lcms_verified": True,
+    })
+
+    # 4. Validate clonogenic assay dynamic range, plating recovery proof, & quantitative 10 nM AP1903 comparator (REM-12)
     clono = observation.get("clonogenic_kill_assay")
     if not isinstance(clono, Mapping):
         reasons.append("Missing clonogenic_kill_assay object.")
@@ -275,9 +476,14 @@ def evaluate_gate33_htmpk_azt_switch(observation: Mapping[str, Any]) -> Dict[str
 
     assay_type = clono.get("assay_modality")
     n_plated = clono.get("n_clonogenic_cells_plated_per_arm")
+    eta = clono.get("untreated_plating_efficiency_eta")
+    spike_rec = clono.get("spike_in_recovery_verified_pct")
+    obs_surv = clono.get("observed_surviving_colonies")
     l95_log10 = clono.get("l95_log10_dividing_kill")
-    zero_rebound = clono.get("zero_post_washout_colony_rebound")
-    ap1903_comp = clono.get("matched_10nM_ap1903_icasp9_comparator_included")
+    wash_days = clono.get("post_washout_observation_days")
+    rebound_cols = clono.get("post_washout_rebound_colonies")
+    ap_l95 = clono.get("ap1903_comparator_l95_log10_kill")
+    ap_lot = clono.get("ap1903_comparator_lot_id")
 
     if assay_type != "CLONOGENIC_LIMITING_DILUTION_OUTGROWTH":
         reasons.append(
@@ -286,21 +492,80 @@ def evaluate_gate33_htmpk_azt_switch(observation: Mapping[str, Any]) -> Dict[str
         )
         return _res("HOLD_INSUFFICIENT_CLONOGENIC_DYNAMIC_RANGE", 2, False, derived)
 
-    if not _is_strict_int(n_plated) or n_plated < MIN_CLONOGENIC_PLATED:
+    if not _is_strict_int(n_plated) or n_plated < MIN_CLONOGENIC_PLATED or n_plated > 10**12:
         reasons.append(
             f"n_clonogenic_cells_plated_per_arm={n_plated!r} < {MIN_CLONOGENIC_PLATED:,} required for >= 4.0-log10 dynamic range."
         )
         return _res("HOLD_INSUFFICIENT_CLONOGENIC_DYNAMIC_RANGE", 2, False, derived)
 
-    if not _is_real_number(l95_log10) or not isinstance(zero_rebound, bool) or not isinstance(ap1903_comp, bool):
-        reasons.append("Missing or invalid l95_log10_dividing_kill, zero_post_washout_colony_rebound, or matched_10nM_ap1903_icasp9_comparator_included.")
+    if (
+        not _is_real_number(eta) or not (MIN_PLATING_EFFICIENCY_ETA <= float(eta) <= 1.0)
+        or not _is_real_number(spike_rec) or not (50.0 <= float(spike_rec) <= 110.0)
+    ):
+        reasons.append(
+            f"Missing or invalid plating recovery proof (untreated_plating_efficiency_eta={eta!r} in [0.05, 1.0], "
+            f"spike_in_recovery_verified_pct={spike_rec!r} in [50, 110])."
+        )
+        return _res("HOLD_INSUFFICIENT_CLONOGENIC_DYNAMIC_RANGE", 2, False, derived)
+
+    if (
+        not _is_strict_int(obs_surv) or obs_surv < 0 or obs_surv > n_plated
+        or not _is_real_number(l95_log10) or float(l95_log10) < 0.0
+        or not _is_real_number(wash_days) or float(wash_days) < MIN_POST_WASHOUT_DAYS
+        or not _is_strict_int(rebound_cols) or rebound_cols < 0
+    ):
+        reasons.append(
+            "Missing or invalid quantitative clonogenic survival/rebound fields "
+            "(observed_surviving_colonies, l95_log10_dividing_kill, post_washout_observation_days >= 14, post_washout_rebound_colonies)."
+        )
         return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
 
-    if not ap1903_comp:
-        reasons.append("Matched 10 nM AP1903 iCasp9 comparator arm (GY-026 non-inferiority precedent) is mandatory.")
+    n_eff = float(n_plated) * float(eta)
+    u95_surv_count = _poisson_upper_95(obs_surv)
+    max_zero_surv_l95_log10 = math.log10(max(1.0, n_eff / _poisson_upper_95(0)))
+    max_resolvable_l95_log10 = math.log10(max(1.0, n_eff / u95_surv_count))
+    if n_eff < 30_000.0:
+        reasons.append(
+            f"Effective clonogenic denominator n_eff = n_plated * eta = {n_eff:.1f} < 30,000 "
+            "(insufficient plating recovery to prove >= 4.0-log10 kill)."
+        )
+        return _res("HOLD_INSUFFICIENT_CLONOGENIC_DYNAMIC_RANGE", 2, False, derived)
+
+    # Reject physically impossible log10 kill claims (LOW-09: tightened tolerance 1e-4)
+    if float(l95_log10) > max_resolvable_l95_log10 + 1e-4:
+        reasons.append(
+            f"Declared l95_log10_dividing_kill={float(l95_log10):.3f} exceeds physically resolvable 95% bound "
+            f"{max_resolvable_l95_log10:.3f} log10 for n_eff={n_eff:.0f} and observed_surviving_colonies={obs_surv}."
+        )
         return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
 
-    # 5. Validate 1:100 spike-in mature Stage-7 beta-cell bystander & mitochondrial safety
+    ap_comp_flag = clono.get("matched_10nM_ap1903_icasp9_comparator_included")
+    if "matched_10nM_ap1903_icasp9_comparator_included" in clono:
+        if not isinstance(ap_comp_flag, bool) or ap_comp_flag is False:
+            reasons.append(f"matched_10nM_ap1903_icasp9_comparator_included must be strict True when declared (got {ap_comp_flag!r}).")
+            return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+    if (
+        not _is_real_number(ap_l95) or not (0.0 <= float(ap_l95) <= max_zero_surv_l95_log10 + 1.0)
+        or not isinstance(ap_lot, str) or not ap_lot.strip()
+    ):
+        reasons.append(
+            "Matched 10 nM AP1903 iCasp9 comparator arm requires quantitative ap1903_comparator_l95_log10_kill and ap1903_comparator_lot_id."
+        )
+        return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+    if float(ap_l95) < MIN_CLONOGENIC_L95_LOG10:
+        reasons.append(
+            f"Matched 10 nM AP1903 iCasp9 positive comparator failed dynamic-range check (l95={float(ap_l95):.2f} < 4.0 log10)."
+        )
+        return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+
+    reb_flag = clono.get("zero_post_washout_colony_rebound")
+    if "zero_post_washout_colony_rebound" in clono:
+        if not isinstance(reb_flag, bool):
+            reasons.append(f"zero_post_washout_colony_rebound must be strict bool when declared (got {reb_flag!r}).")
+            return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+    zero_rebound = (rebound_cols == 0) and (reb_flag is not False)
+
+    # 5. Validate 1:100 spike-in mature Stage-7 beta-cell bystander & quantitative mitochondrial dTTP safety
     byst = observation.get("mature_beta_bystander_and_mito_safety")
     if not isinstance(byst, Mapping):
         reasons.append("Missing mature_beta_bystander_and_mito_safety object.")
@@ -308,24 +573,53 @@ def evaluate_gate33_htmpk_azt_switch(observation: Mapping[str, Any]) -> Dict[str
 
     viab_l95 = byst.get("mature_beta_viability_l95_pct")
     gsis_l95 = byst.get("mature_beta_gsis_retention_l95_pct")
-    mito_ok = byst.get("mitochondrial_dttp_safety_check_passed")
-    if not _is_real_number(viab_l95) or not _is_real_number(gsis_l95) or not isinstance(mito_ok, bool):
-        reasons.append("Invalid mature_beta_bystander_and_mito_safety fields.")
+    mtdna_l95 = byst.get("mtdna_copy_number_pct_of_vehicle_l95")
+    dttp_l95 = byst.get("mitochondrial_dttp_pool_pct_of_vehicle_l95")
+    if (
+        not _is_real_number(viab_l95) or not (0.0 <= float(viab_l95) <= MAX_BYSTANDER_BETA_VIAB_L95_PCT)
+        or not _is_real_number(gsis_l95) or not (0.0 <= float(gsis_l95) <= MAX_BYSTANDER_BETA_GSIS_L95_PCT)
+        or not _is_real_number(mtdna_l95) or not (0.0 <= float(mtdna_l95) <= 150.0)
+        or not _is_real_number(dttp_l95) or not (0.0 <= float(dttp_l95) <= 150.0)
+    ):
+        reasons.append(
+            "Invalid or out-of-physical-bounds mature_beta_bystander_and_mito_safety fields "
+            "(viab in [0,100]%, GSIS in [0,120]%, mtdna_copy_number_pct_of_vehicle_l95 & mitochondrial_dttp_pool_pct_of_vehicle_l95 in [0,150]%)."
+        )
         return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+
+    mito_flag = byst.get("mitochondrial_dttp_safety_check_passed")
+    if "mitochondrial_dttp_safety_check_passed" in byst:
+        if not isinstance(mito_flag, bool):
+            reasons.append(f"mitochondrial_dttp_safety_check_passed must be strict bool when declared (got {mito_flag!r}).")
+            return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+    mito_ok = (
+        float(mtdna_l95) >= MIN_MTDNA_COPY_PCT_L95
+        and float(dttp_l95) >= MIN_MITO_DTTP_PCT_L95
+        and (mito_flag is not False)
+    )
 
     derived.update({
         "n_clonogenic_cells_plated_per_arm": n_plated,
+        "untreated_plating_efficiency_eta": float(eta),
+        "effective_clonogenic_n_eff": round(n_eff, 1),
+        "max_resolvable_l95_log10": round(max_resolvable_l95_log10, 4),
+        "observed_surviving_colonies": obs_surv,
         "l95_log10_dividing_kill": float(l95_log10),
+        "post_washout_rebound_colonies": rebound_cols,
         "zero_post_washout_colony_rebound": zero_rebound,
+        "ap1903_comparator_l95_log10_kill": float(ap_l95),
         "mature_beta_viability_l95_pct": float(viab_l95),
         "mature_beta_gsis_retention_l95_pct": float(gsis_l95),
+        "mtdna_copy_number_pct_of_vehicle_l95": float(mtdna_l95),
+        "mitochondrial_dttp_pool_pct_of_vehicle_l95": float(dttp_l95),
         "mitochondrial_dttp_safety_check_passed": mito_ok,
     })
 
     if float(viab_l95) < MIN_BYSTANDER_BETA_VIAB_L95_PCT or float(gsis_l95) < MIN_BYSTANDER_BETA_GSIS_L95_PCT or not mito_ok:
         reasons.append(
             f"Mature Stage-7 beta-cell sparing / mitochondrial safety failed "
-            f"(viab L95={float(viab_l95):.1f}% [>=85%], GSIS L95={float(gsis_l95):.1f}% [>=85%], mito_ok={mito_ok}; "
+            f"(viab L95={float(viab_l95):.1f}% [>=85%], GSIS L95={float(gsis_l95):.1f}% [>=85%], "
+            f"mtDNA={float(mtdna_l95):.1f}% [>=80%], dTTP={float(dttp_l95):.1f}% [>=75%]; "
             "Sato 2013 bystander / McKee 2004 mitochondrial IC50 ~7 uM risk)."
         )
         return _res("HOLD_BYSTANDER_OR_MITOCHONDRIAL_BETA_TOXICITY", 2, False, derived)
@@ -333,15 +627,15 @@ def evaluate_gate33_htmpk_azt_switch(observation: Mapping[str, Any]) -> Dict[str
     if float(l95_log10) < MIN_CLONOGENIC_L95_LOG10 or not zero_rebound:
         reasons.append(
             f"Clinical-exposure AZT dividing-cell clonogenic kill L95={float(l95_log10):.2f} log10 (< 4.0) "
-            f"or post-washout colony rebound observed (zero_rebound={zero_rebound}). "
+            f"or post-washout colony rebound observed (rebound={rebound_cols}, zero_rebound={zero_rebound}). "
             "Holding chr13 hTMPK-F105Y switch credit while leaving primary AAVS1 iCasp9 gate unaffected."
         )
         return _res("HOLD_HTMPK_SWITCH_UNQUALIFIED", 2, False, derived)
 
     reasons.append(
-        f"Qualified {construct_id} dividing-cell containment switch under clinical AZT PK "
-        f"({float(peak_uM):.2f} uM x {float(days):.0f} d, L95={float(l95_log10):.2f} log10 across {n_plated:,} cells/arm, "
-        "mature beta spared). Remains dividing-escape containment only (never a post-mitotic whole-graft substitute)."
+        f"Qualified LEGACY_V080_COMPARATOR_ONLY {construct_id} dividing-cell containment switch under clinical AZT PK "
+        f"({float(peak_uM):.2f} uM x {float(days):.0f} d, AUC={auc_uM_h:.1f} uM*h, L95={float(l95_log10):.2f} log10 across "
+        f"n_eff={n_eff:,.0f}, mature beta spared). Forbidden on Wave-6+ arms; never a post-mitotic whole-graft substitute."
     )
     return _res("PASS_GATE33_HTMPK_DIVIDING_SWITCH_QUALIFIED", 0, True, derived)
 
@@ -353,25 +647,48 @@ def _build_valid_obs(construct_id: str = "DESIGN_Y_CLYBL_CDK1P_HTMPK_F105Y") -> 
         "clinical_azt_pk_arm": {
             "certifying_azt_peak_uM": 5.0,
             "exposure_duration_days": 7.0,
+            "exposure_time_series_h_uM": [
+                {"time_h": 0.0, "azt_uM": 0.0},
+                {"time_h": 2.0, "azt_uM": 5.0},
+                {"time_h": 24.0, "azt_uM": 2.2},
+                {"time_h": 48.0, "azt_uM": 2.4},
+                {"time_h": 72.0, "azt_uM": 2.3},
+                {"time_h": 96.0, "azt_uM": 2.2},
+                {"time_h": 120.0, "azt_uM": 2.1},
+                {"time_h": 144.0, "azt_uM": 1.95},
+                {"time_h": 168.0, "azt_uM": 1.8},
+            ],
+            "intracellular_azt_mp_pmol_per_1e6": 18.5,
+            "intracellular_azt_tp_pmol_per_1e6": 6.4,
+            "lcms_assay_receipt_sha256": hashlib.sha256(b"gate33_lcms_azt_mp_tp_ref_v080").hexdigest(),
             "intracellular_azt_mp_tp_lcms_verified": True,
         },
         "clonogenic_kill_assay": {
             "assay_modality": "CLONOGENIC_LIMITING_DILUTION_OUTGROWTH",
             "n_clonogenic_cells_plated_per_arm": 1_000_000,
+            "untreated_plating_efficiency_eta": 0.35,
+            "spike_in_recovery_verified_pct": 92.0,
+            "observed_surviving_colonies": 0,
             "l95_log10_dividing_kill": 4.35,
+            "post_washout_observation_days": 21.0,
+            "post_washout_rebound_colonies": 0,
             "zero_post_washout_colony_rebound": True,
+            "ap1903_comparator_l95_log10_kill": 4.85,
+            "ap1903_comparator_lot_id": "AP1903-COMP-LOT-01",
             "matched_10nM_ap1903_icasp9_comparator_included": True,
         },
         "mature_beta_bystander_and_mito_safety": {
             "mature_beta_viability_l95_pct": 93.5,
             "mature_beta_gsis_retention_l95_pct": 91.2,
+            "mtdna_copy_number_pct_of_vehicle_l95": 95.0,
+            "mitochondrial_dttp_pool_pct_of_vehicle_l95": 91.0,
             "mitochondrial_dttp_safety_check_passed": True,
         },
     }
 
 
 def run_gate33_decision_table_self_tests() -> Dict[str, Any]:
-    """Run 10 deterministic fail-closed self-tests on evaluate_gate33_htmpk_azt_switch."""
+    """Run 14 deterministic fail-closed self-tests on evaluate_gate33_htmpk_azt_switch."""
     r_pass_y = evaluate_gate33_htmpk_azt_switch(_build_valid_obs("DESIGN_Y_CLYBL_CDK1P_HTMPK_F105Y"))
     r_pass_d = evaluate_gate33_htmpk_azt_switch(_build_valid_obs("DESIGN_D_CLYBL_404BP_CDK1_300_HTMPK_F105Y"))
 
@@ -397,6 +714,7 @@ def run_gate33_decision_table_self_tests() -> Dict[str, Any]:
 
     # 7. Sub-4-log10 kill (reproducing Marin-like incomplete clearance) -> HOLD_HTMPK_SWITCH_UNQUALIFIED, primary iCasp9 unaffected!
     o_low = _build_valid_obs()
+    o_low["clonogenic_kill_assay"]["observed_surviving_colonies"] = 5000
     o_low["clonogenic_kill_assay"]["l95_log10_dividing_kill"] = 1.8
     r_low = evaluate_gate33_htmpk_azt_switch(o_low)
 
@@ -421,13 +739,48 @@ def run_gate33_decision_table_self_tests() -> Dict[str, Any]:
     except StrictJsonError:
         dup_rej = True
 
-    all_res = [r_pass_y, r_pass_d, r_pm, r_hi, r_flow, r_small, r_low, r_byst, r_bad_p]
+    # 11. REM-12: Wave-6+ arm/product rejected with FAIL_GATE33_RETIRED_ON_WAVE6_PLUS_ARMS (exit 3)
+    o_w6 = _build_valid_obs()
+    o_w6["product_id"] = "ISLET1_DESIGN_Y_V3"
+    r_w6 = evaluate_gate33_htmpk_azt_switch(o_w6)
+
+    # 12. REM-12 / ASTRA-06: Sub-pharmacologic 0.0001 uM peak OR 1-min spike + washout AUC rejected!
+    o_tiny = _build_valid_obs()
+    o_tiny["clinical_azt_pk_arm"]["certifying_azt_peak_uM"] = 0.0001
+    r_tiny = evaluate_gate33_htmpk_azt_switch(o_tiny)
+    o_spike = _build_valid_obs()
+    o_spike["clinical_azt_pk_arm"]["exposure_time_series_h_uM"] = [
+        {"time_h": 0.0, "azt_uM": 0.0},
+        {"time_h": 0.05, "azt_uM": 5.0},
+        {"time_h": 0.10, "azt_uM": 0.0},
+        {"time_h": 48.0, "azt_uM": 0.0},
+        {"time_h": 96.0, "azt_uM": 0.0},
+        {"time_h": 168.0, "azt_uM": 0.0},
+    ]
+    r_spike = evaluate_gate33_htmpk_azt_switch(o_spike)
+
+    # 13. REM-12: Impossible l95=999.0 log10 kill OR viability=999% rejected!
+    o_k999 = _build_valid_obs()
+    o_k999["clonogenic_kill_assay"]["l95_log10_dividing_kill"] = 999.0
+    r_k999 = evaluate_gate33_htmpk_azt_switch(o_k999)
+    o_v999 = _build_valid_obs()
+    o_v999["mature_beta_bystander_and_mito_safety"]["mature_beta_viability_l95_pct"] = 999.0
+    r_v999 = evaluate_gate33_htmpk_azt_switch(o_v999)
+
+    # 14. REM-12: Unverified plating efficiency (eta=0.01 -> n_eff=10,000) rejected!
+    o_eta = _build_valid_obs()
+    o_eta["clonogenic_kill_assay"]["untreated_plating_efficiency_eta"] = 0.01
+    r_eta = evaluate_gate33_htmpk_azt_switch(o_eta)
+
+    all_res = [r_pass_y, r_pass_d, r_pm, r_hi, r_flow, r_small, r_low, r_byst, r_bad_p, r_w6, r_tiny, r_spike, r_k999, r_v999, r_eta]
     cases = {
         "01_design_y_cdk1p_clinical_pk_clonogenic_pass": (
             r_pass_y["verdict"] == "PASS_GATE33_HTMPK_DIVIDING_SWITCH_QUALIFIED"
             and r_pass_y["exit_code"] == 0
             and r_pass_y["chr13_backup_switch_qualified"] is True
             and r_pass_y["postmitotic_whole_graft_substitute_authorized"] is False
+            and r_pass_y["gate_status"] == "LEGACY_V080_COMPARATOR_ONLY"
+            and r_pass_y["wave6_plus_release_authorized"] is False
         ),
         "02_design_d_cdk1_300_separate_promoter_pass": (
             r_pass_d["verdict"] == "PASS_GATE33_HTMPK_DIVIDING_SWITCH_QUALIFIED"
@@ -470,6 +823,22 @@ def run_gate33_decision_table_self_tests() -> Dict[str, Any]:
             and dup_rej
             and all(r["postmitotic_whole_graft_substitute_authorized"] is False for r in all_res)
             and all(r["primary_aavs1_icasp9_gate_unaffected"] is True for r in all_res)
+            and all(r["wave6_plus_release_authorized"] is False for r in all_res)
+        ),
+        "11_rem12_wave6_plus_arm_rejected_legacy_comparator_only": (
+            r_w6["verdict"] == "FAIL_GATE33_RETIRED_ON_WAVE6_PLUS_ARMS"
+            and r_w6["exit_code"] == 3
+        ),
+        "12_rem12_subpharmacologic_peak_and_spike_only_auc_rejected": (
+            r_tiny["verdict"] == "HOLD_INVALID_OR_MISSING_INPUT"
+            and r_spike["verdict"] == "HOLD_INVALID_OR_MISSING_INPUT"
+        ),
+        "13_rem12_impossible_l95_999_and_viab_999_rejected": (
+            r_k999["verdict"] == "HOLD_INVALID_OR_MISSING_INPUT"
+            and r_v999["verdict"] == "HOLD_INVALID_OR_MISSING_INPUT"
+        ),
+        "14_rem12_insufficient_plating_efficiency_eta_rejected": (
+            r_eta["verdict"] == "HOLD_INSUFFICIENT_CLONOGENIC_DYNAMIC_RANGE"
         ),
     }
     if not all(cases.values()):

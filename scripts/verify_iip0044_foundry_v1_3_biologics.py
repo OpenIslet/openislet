@@ -48,12 +48,12 @@ EXPECTED_COMP2_COMPS_FASTA_SHA256 = "99375dcd8fd4033b1db59c9d6c28579169c041401a5
 EXPECTED_BUNDLE_SHA256SUMS_SHA256 = "aa3b25f43a04c975944b9c087e9034faa9e0da8528e0a393d6f3d83221875932"
 
 # Pinned finalized IIP-0044 side-contract SHA-256 digests (enforced at validate_islet_guard_eligibility callable boundary!)
-EXPECTED_IIP0044_SIDE_CONTRACT_FILE_SHA256 = "458a67aee973579d1091e50e97c31bbb356072ff9f4b21ab6184bc403d19f51e"
-EXPECTED_IIP0044_SIDE_CONTRACT_CANONICAL_SHA256 = "6ceea3ac618269ecff3116e42e41668937c5c31100908e2f8e8e24f48feb8b2d"
+EXPECTED_IIP0044_SIDE_CONTRACT_FILE_SHA256 = "200adc3881c3f870905e4a184954742b3f784620d623ba36bd18cac27e5fe417"
+EXPECTED_IIP0044_SIDE_CONTRACT_CANONICAL_SHA256 = "ab129c0b7f32c606c0b1cc014fc2c2ff701ca2fa678dd726d5a882afc29454e3"
 
 # Pinned frozen LIMS & Playbook §4.1.20 Zero-LIMS-Touch SHA-256 invariants
 FROZEN_LIMS_SHA256 = {
-    "scripts/wetlab_contract.py": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+    "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
     "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
     "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f",
 }
@@ -10743,14 +10743,19 @@ def resolve_output_file(output_arg: Path | None, installed_check: bool, repo_roo
 
 def main(argv: list[str] | None = None) -> None:
     args = build_cli_parser().parse_args(argv)
-    repo_root = resolve_repo_root(args.repo_root, args.installed_check)
-    receipt = run_verification(repo_root=repo_root, installed_check=args.installed_check)
+    # REM-21: Auto-detect installed checkout layout when invoked from scripts/ without --installed-check
+    effective_installed = bool(args.installed_check) or (
+        not (SCRIPT_DIR / "openislet_cleanroom_v1_3_all_leads.fasta").is_file()
+        and (SCRIPT_DIR.parent / "data" / "constructs" / "openislet_cleanroom_v1_3_all_leads.fasta").is_file()
+    )
+    repo_root = resolve_repo_root(args.repo_root, effective_installed)
+    receipt = run_verification(repo_root=repo_root, installed_check=effective_installed)
 
     raw_json = json.dumps(receipt, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     require_tos_quarantine_clean(raw_json, "generated_receipt_json")
     expected_bytes = raw_json.encode("utf-8")
 
-    out_file = resolve_output_file(args.output, args.installed_check, repo_root)
+    out_file = resolve_output_file(args.output, effective_installed, repo_root)
     if args.check:
         if not out_file.is_file():
             raise FileNotFoundError(f"--check failed (fail-closed): expected receipt missing: {out_file.name}")

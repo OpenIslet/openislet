@@ -258,7 +258,7 @@
       "evaluator_logit_delta": -0.2,
       "evaluator_target_gate": "Gate3_Innate_NK_Macrophage_and_IBMIR_Shield",
       "evaluator_disposition_rule": "Applies -0.20 logit discount in Gate 3 + requires Decision Experiment #1 QuantiBRITE gate",
-      "Evaluator_Disposition_Rule": "WARN (non-blocking precautionary gate): does NOT set is_feasible_candidate = false; instead triggers Decision Experiment #1 (Hour-0 QuantiBRITE surface stoichiometry gate across beta, alpha, delta, and iEC lineages) and applies a -0.20 logit stoichiometry penalty on Gate 3 unless paired with a housekeeping promoter or verified enhancer floor."
+      "evaluator_disposition_rationale": "WARN (non-blocking precautionary gate): does NOT set is_feasible_candidate = false; instead triggers Decision Experiment #1 (Hour-0 QuantiBRITE surface stoichiometry gate across beta, alpha, delta, and iEC lineages) and applies a -0.20 logit stoichiometry penalty on Gate 3 unless paired with a housekeeping promoter or verified enhancer floor."
     },
     {
       "graveyard_id": "GRAVEYARD_010_MHC_NULL_INDIRECT_APC_BYSTANDER_BLINDSPOT",
@@ -298,7 +298,7 @@
       "evaluator_logit_delta": -0.25,
       "evaluator_target_gate": "Gate2B_Autoimmune_T1D_Memory_and_Indirect_APC_Stealth",
       "evaluator_disposition_rule": "Applies -0.25 logit discount in Gate 2B + requires Decision Experiment #2 indirect APC / SA-FasL gate",
-      "Evaluator_Disposition_Rule": "WARN (non-blocking mechanistic precaution): retains the existing -0.25 Gate 2B logit discount for listed MHC-null modules, including INS-edited variants. No hard calibrated probability ceiling is implemented or claimed."
+      "evaluator_disposition_rationale": "WARN (non-blocking mechanistic precaution): retains the existing -0.25 Gate 2B logit discount for listed MHC-null modules, including INS-edited variants. No hard calibrated probability ceiling is implemented or claimed."
     }
   ],
   "off_grid_molecular_dead_end_guardrails": {

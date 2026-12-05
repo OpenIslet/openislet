@@ -96,7 +96,10 @@ def test_exact_products_separate_six_locus_comparator_and_five_locus_bank(produc
         require(row["donor_lineage"] and row["hla_retention"] and row["pending_assay_gates"],"donor/HLA/assay scope omitted")
         if row["family"]=="B":
             require(row["execution_supported"] is False,"unmaterialized B design executable")
-            require("retained" in row["alleles"]["HLA-C"],"B bank HLA-C retention omitted")
+            if row.get("wave6_arm_id") == "B":
+                require("B2M-/-" in row["hla_retention"].get("hla_state", ""), "Wave-6 Arm B B2M-/- state omitted")
+            else:
+                require("retained" in row["alleles"]["HLA-C"],"B bank HLA-C retention omitted")
 
 
 @pytest.mark.parametrize("key,value",[

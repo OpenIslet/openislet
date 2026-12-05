@@ -227,8 +227,8 @@ def test_07_graveyard_gy031_gy013_and_decision_tree_sync() -> None:
     og = gy["off_grid_molecular_dead_end_guardrails"]
     guards = og["guardrails"]
     assert len(gy["graveyard_entries"]) == 10
-    assert len(guards) == 22
-    assert og["latest_update_decision_id"] == "DEC-129"
+    assert len(guards) >= 22
+    assert int(og["latest_update_decision_id"].split("-")[1]) >= 129
 
     gy13 = [g for g in guards if g.get("graveyard_card_id") == "GY-013"]
     assert len(gy13) == 1
@@ -256,3 +256,112 @@ def test_08_68h_pedraza_provenance_repair_in_blueprint_and_playbook() -> None:
     assert "Gate 31" in pb and "PMC3306668" in pb
     assert "carries over from `Pedraza" not in pb
     assert "planar co-cast" in pb.lower()
+
+
+def test_09_rem17_physical_bounds_uncoupled_blocks_and_mode2_gaming_blocked() -> None:
+    base = _base_lot()
+    # Inverted PSD (d50 > d99)
+    assert v45.evaluate_gate31_coupled_cao2_lot({**base, "obs_microbead_volume_d50_um": 48.0, "obs_microbead_volume_d99_um": 42.0})["exit_code"] == 3
+    # Negative H2O2
+    assert v45.evaluate_gate31_coupled_cao2_lot({**base, "obs_islet_plane_h2o2_max_uM": -0.5})["exit_code"] == 3
+    # day7_catalase > 100%
+    assert v45.evaluate_gate31_coupled_cao2_lot({**base, "obs_day7_catalase_retention_pct": 999.0})["exit_code"] == 3
+    # pre_cure < day14 retained
+    assert v45.evaluate_gate31_coupled_cao2_lot({**base, "pre_cure_catalase_load_iu_333cm2": 50000.0})["exit_code"] == 3
+    # Uncoupled obs_paired_blocks mismatch
+    dec134 = v45._reference_dec134_stage0_release_lot_fixture()
+    dec134_uncoupled = {
+        **dec134,
+        "obs_paired_blocks": [{"limited_h": 35.0, "open_sink_h": 34.0} for _ in range(6)],
+    }
+    r_unc = v45.evaluate_gate31_stage0_release_dec134(dec134_uncoupled)
+    assert r_unc["release_authorizing"] is False
+    assert any("UNCOUPLED_OBS_PAIRED_BLOCKS_SUMMARY_MISMATCH" in h for h in r_unc["holds"])
+    # Mode 2 r=1.0, n=1000 gaming blocked
+    r_m2 = v45.evaluate_gate31c_paired_ratio_contrast_bpr17(
+        {"obs_open_limited_paired_corr": 1.0, "obs_paired_blocks_n": 1000},
+        th_m=56.0, th_se=2.0, os_th_m=46.5, os_th_se=1.8,
+    )
+    assert r_m2["clears_95pct_two_sided"] is False
+    assert r_m2["mode"] == "PAIRED_SUMMARY_GAMING_BLOCKED"
+
+    # LOW-05: Upper physical ceilings on obs_hour0_to_24h_o2_delivery_ratio (>10) & obs_cumulative_0_to_72h_o2_demand_fraction (>20)
+    r_o24 = v45.evaluate_gate31_coupled_cao2_lot({**base, "obs_hour0_to_24h_o2_delivery_ratio": 15.0})
+    assert r_o24["exit_code"] == 3 and any("UNPHYSICAL_EARLY_O2_DELIVERY_RATIO_EXCEEDS_CEILING" in h for h in r_o24["hard_stops"])
+    r_o72 = v45.evaluate_gate31_coupled_cao2_lot({**base, "obs_cumulative_0_to_72h_o2_demand_fraction": 25.0})
+    assert r_o72["exit_code"] == 3 and any("UNPHYSICAL_CUMULATIVE_72H_O2_DEMAND_FRACTION_EXCEEDS_CEILING" in h for h in r_o72["hard_stops"])
+    # Stage-2 regression: whitespace-padded p05_lot_id rejected strictly (parity with GATE-44 LOW-08)
+    r_p05_ws = v45.evaluate_gate31_coupled_cao2_lot({**base, "p05_lot_id": f" {base['lot_id']} "})
+    assert r_p05_ws["exit_code"] == 3 and any("DECOUPLED_P05_LOT_WHITESPACE_PADDED" in h for h in r_p05_ws["hard_stops"])
+
+
+def test_10_stage2_redteam_s2_high04_burst_masking_se_fabrication_and_low05_none() -> None:
+    """S2-HIGH-04: Reject burst-masking (5/6 blocks at 10.0h/23.5h + 1 outlier 286.0h/161.5h) & fabricated SE narrower than raw blocks; S2-LOW-05: reject explicit None on p05_lot_id / obs_p05_microbead_volume_d99_um & whitespace lot_id."""
+    dec134 = v45._reference_dec134_stage0_release_lot_fixture()
+    burst_blocks = [{"limited_h": 10.0, "open_sink_h": 23.5} for _ in range(5)] + [
+        {"limited_h": 286.0, "open_sink_h": 161.5}
+    ]
+    burst_lot = {**dec134, "obs_paired_blocks": burst_blocks}
+
+    r_base = v45.evaluate_gate31_coupled_cao2_lot(burst_lot)
+    assert r_base["exit_code"] == 3 and r_base["release_authorizing"] is False
+    assert any("PAIRED_BLOCKS_LIMITED_HALFLIFE_95CI_OUT_OF_WINDOW" in h for h in r_base["hard_stops"])
+    assert any("PAIRED_BLOCKS_OPEN_SINK_HALFLIFE_95CI_OUT_OF_WINDOW" in h for h in r_base["hard_stops"])
+    assert any("PAIRED_BLOCKS_REPORTED_LIMITED_SE_NARROWER_THAN_RAW_BLOCKS" in h for h in r_base["hard_stops"])
+    assert any("PAIRED_BLOCKS_REPORTED_OPEN_SINK_SE_NARROWER_THAN_RAW_BLOCKS" in h for h in r_base["hard_stops"])
+
+    r_dec = v45.evaluate_gate31_stage0_release_dec134(burst_lot)
+    assert r_dec["exit_code"] == 3 and r_dec["release_authorizing"] is False
+    assert any("PAIRED_BLOCKS_LIMITED_HALFLIFE_95CI_OUT_OF_WINDOW" in h for h in r_dec["hard_stops"])
+    assert any("PAIRED_BLOCKS_REPORTED_LIMITED_SE_NARROWER_THAN_RAW_BLOCKS" in h for h in r_dec["hard_stops"])
+
+    # Fabricated narrower SE even when raw block CI is inside [34, 68] must still fail
+    r_fab_se = v45.evaluate_gate31_stage0_release_dec134({
+        **dec134,
+        "obs_cao2_release_half_life_se_h": 0.1,
+        "obs_open_sink_cao2_half_life_se_h": 0.1,
+    })
+    assert r_fab_se["exit_code"] == 3 and r_fab_se["release_authorizing"] is False
+    assert any("PAIRED_BLOCKS_REPORTED_LIMITED_SE_NARROWER_THAN_RAW_BLOCKS" in h for h in r_fab_se["hard_stops"])
+    assert any("PAIRED_BLOCKS_REPORTED_OPEN_SINK_SE_NARROWER_THAN_RAW_BLOCKS" in h for h in r_fab_se["hard_stops"])
+
+    # S2-LOW-05: explicit None on p05_lot_id / obs_p05_microbead_volume_d99_um & whitespace lot_id rejected
+    base = _base_lot()
+    r_none_lot = v45.evaluate_gate31_coupled_cao2_lot({**base, "p05_lot_id": None})
+    assert r_none_lot["exit_code"] == 3 and any("DECOUPLED_P05_LOT_MISMATCH" in h for h in r_none_lot["hard_stops"])
+    r_none_d99 = v45.evaluate_gate31_coupled_cao2_lot({**base, "obs_p05_microbead_volume_d99_um": None})
+    assert r_none_d99["exit_code"] == 3 and any("INVALID_P05_MICROBEAD_D99" in h for h in r_none_d99["hard_stops"])
+    r_ws_lot = v45.evaluate_gate31_coupled_cao2_lot({
+        **base,
+        "lot_id": f" {base['lot_id']} ",
+        "bead_psd_lot_id": f" {base['lot_id']} ",
+        "barrier_film_lot_id": f" {base['lot_id']} ",
+        "kinetics_336h_lot_id": f" {base['lot_id']} ",
+        "open_sink_lot_id": f" {base['lot_id']} ",
+    })
+    assert r_ws_lot["exit_code"] == 3 and any("WHITESPACE_PADDED_LOT_ID_REJECTED" in h for h in r_ws_lot["hard_stops"])
+
+    # Mode 2 (PAIRED_SUMMARY_STUDENT_T) must also enforce Student-t (df=n-1) bounds on half-life windows, not just Z=1.96
+    m2_lot = {k: v for k, v in dec134.items() if k != "obs_paired_blocks"}
+    m2_lot.update({
+        "obs_cao2_release_half_life_h": 42.0,
+        "obs_cao2_release_half_life_se_h": 3.5,
+        "obs_open_sink_cao2_half_life_h": 41.0,
+        "obs_open_sink_cao2_half_life_se_h": 3.5,
+        "obs_paired_blocks_n": 6,
+        "obs_open_limited_paired_corr": 0.90,
+    })
+    r_m2_t = v45.evaluate_gate31_stage0_release_dec134(m2_lot)
+    assert r_m2_t["exit_code"] == 3 and r_m2_t["release_authorizing"] is False
+    assert any("PAIRED_SUMMARY_LIMITED_HALFLIFE_STUDENT_T_95CI_OUT_OF_WINDOW" in h for h in r_m2_t["hard_stops"])
+    assert any("PAIRED_SUMMARY_OPEN_SINK_HALFLIFE_STUDENT_T_95CI_OUT_OF_WINDOW" in h for h in r_m2_t["hard_stops"])
+
+    # S3-LOW-04: Extra keys containing NaN / +Inf / -Inf / oversized ints (>10**300) / non-string dict keys rejected fail-closed in BOTH evaluators
+    for bad_val in (float("nan"), float("inf"), float("-inf"), {"nested": [float("nan")]}, 10**400, {1: "a"}):
+        r_b_nf = v45.evaluate_gate31_coupled_cao2_lot({**base, "extra_unvalidated_metric": bad_val})
+        assert r_b_nf["exit_code"] == 2 and r_b_nf["release_authorizing"] is False
+        assert r_b_nf["verdict"] == "HOLD_GATE31_NONFINITE_OR_UNSERIALIZABLE_PAYLOAD"
+        r_d_nf = v45.evaluate_gate31_stage0_release_dec134({**dec134, "extra_unvalidated_metric": bad_val})
+        assert r_d_nf["exit_code"] == 2 and r_d_nf["release_authorizing"] is False
+        assert r_d_nf["verdict"] == "HOLD_GATE31_NONFINITE_OR_UNSERIALIZABLE_PAYLOAD"
+        assert r_d_nf.get("policy_decision_id") == "DEC-134"

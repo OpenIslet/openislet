@@ -1,0 +1,986 @@
+{
+  "schema_version": "stage0_master_gate_topology_v0.9.1",
+  "decision_id": "DEC-150",
+  "governance_mode": {
+    "mode": "READ_ONLY_SHADOW_MODE",
+    "release_authorizing": false,
+    "authority_scope": "SHADOW_DIAGNOSTIC_ONLY",
+    "live_odds_delta_pp": 0.0,
+    "core_3design_baseline_locked_pct": 50.7782,
+    "core_3design_baseline_modular_pct": 54.1163,
+    "wetlab_contract_path": "scripts/wetlab_contract.py",
+    "wetlab_contract_sha256_pin": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
+    "layer1_2160_stack_canonical_digest_pin": "b312c63a4bbd8026e62fcd08cbda4cb09614a8d802a82198b49f8ce366b57254",
+    "pareto_json_sha256_pin": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
+    "canonical_arm_manifest_path": "data/protocols/wave6_canonical_arm_manifest.json",
+    "promotion_to_release_authority_requirements": [
+      "100% deterministic replay parity across positive, negative, duplicate, reordered, cross-lot, and interrupted release bundles for all 6 canonical arms (A, B, X, Y, D, Z).",
+      "Authenticated wet-lab LIMS/custody source-bound receipts (ARCHIVE_AUTH_VERIFIED) replacing synthetic fixtures.",
+      "Explicit maintainer and wet-lab lead sign-off via a dedicated DEC-151+ cutover decision."
+    ]
+  },
+  "release_wide_registry_invariants": {
+    "stage0_companion_gate_count": 18,
+    "frozen_core_gate_count": 2,
+    "total_registered_gates": 20,
+    "graveyard_grid_entries_exact": 10,
+    "graveyard_off_grid_guardrails_exact": 27,
+    "graveyard_total_rules_exact": 37,
+    "canonical_arms": [
+      "A",
+      "B",
+      "X",
+      "Y",
+      "D",
+      "Z"
+    ],
+    "universal_trackb_atg_firewall_gates": [
+      "GATE-30",
+      "GATE-32",
+      "GATE-45"
+    ],
+    "safecell_2_0_canonical_architecture": "TBP::iCasp9 + B2M-/- CDK1::HSV-TK",
+    "legacy_only_gates": [
+      "GATE-33"
+    ]
+  },
+  "envelope_families": {
+    "v2_round5_unified": {
+      "description": "Producer-owned Wave-6/GATE-45 unified evidence record with archive_sha256, canonical_arm_manifest_sha256, construct_manifest_sha256, evidence_tier, authority_scope, and trusted_evidence_store authentication.",
+      "canonical_key_aliases": {
+        "gate36_live_gate32_debris_recall_record": "live_gate32_debris_recall_record"
+      },
+      "digest_fields": [
+        "archive_sha256",
+        "source_observation_sha256",
+        "enrollment_roster_sha256"
+      ]
+    },
+    "wave7_receipt_sha256": {
+      "description": "Wave-7 (Gates 40-43) receipt-bound JSON records carrying receipt_sha256, portable_payload_sha256, and strict release_authorizing=False offline bounds pending live ledger authentication.",
+      "digest_fields": [
+        "receipt_sha256",
+        "portable_payload_sha256"
+      ]
+    },
+    "companion_dict": {
+      "description": "Standalone companion evaluators (Gates 0V, 28, 30, 31, 32, 33, 38, 39, 44) normalized via lossless adapter fields without scope promotion.",
+      "canonical_key_aliases": {
+        "five_transgene_joint": "joint",
+        "cuff_humoral_and_safety_status": "single_stratum_status",
+        "cuff_humoral_and_hepatocyte_gate_status": "single_stratum_status"
+      },
+      "digest_fields": [
+        "observation_sha256",
+        "source_observation_sha256",
+        "lot_bundle_sha256"
+      ]
+    },
+    "frozen_wetlab_contract": {
+      "description": "Frozen 0-byte untouched v0.9.0 LIMS contract (scripts/wetlab_contract.py, SHA 6bb39555...) governing GATE-5 (OQ-012 rare escape) and GENOMIC-QC-GY006.",
+      "digest_fields": [
+        "wetlab_contract_sha256"
+      ]
+    }
+  },
+  "scope_non_promotion_rules": {
+    "allowed_clinical_release_scopes": [
+      "CLINICAL_LOT_RELEASE",
+      "COUPLED_GATE31_AND_GATE44_RELEASE"
+    ],
+    "non_release_authorizing_scopes": [
+      "SHADOW_DIAGNOSTIC_ONLY",
+      "DIAGNOSTIC_TRACE_ONLY",
+      "SYNTHETIC_SELF_TEST",
+      "LEGACY_V080_COMPARATOR_ONLY",
+      "BANK_QUALIFICATION_ONLY",
+      "COMPONENT_QUALIFICATION_ONLY",
+      "COMPANION_JOINT_COVERAGE_CHECK",
+      "COMPANION_CUFF_STRATUM_COVERAGE",
+      "PORTFOLIO_STRATIFICATION_ONLY",
+      "RESEARCH_PILOT_AND_GUARDRAIL"
+    ],
+    "forbid_scope_promotion": true,
+    "forbid_synthetic_fixture_as_clinical_release": true
+  },
+  "gates": [
+    {
+      "gate_id": "GATE-5",
+      "gate_class": "FROZEN_CORE",
+      "canonical_name": "OQ-012 Rare-Escape Whole-Product Suicide-Switch Gate (k=0, n_eff>=299,573,228, eta>=0.30, U95<=1e-8)",
+      "source_iip": "CORE_BLUEPRINT_SEC7",
+      "decision_id": "DEC-136",
+      "doc_path": "docs/STAGE-0-EXECUTION-PLAYBOOK.md",
+      "verifier_script": "scripts/wetlab_contract.py",
+      "side_contract_path": "data/protocols/wetlab_endpoint_contract_v0.9.0.json",
+      "envelope_family": "frozen_wetlab_contract",
+      "authority_scope": "CLINICAL_LOT_RELEASE",
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": [
+        "GATE-34",
+        "GATE-37"
+      ]
+    },
+    {
+      "gate_id": "GENOMIC-QC-GY006",
+      "gate_class": "FROZEN_CORE",
+      "canonical_name": "GY-006 Chromosomal Integrity, Structural Variant & Off-Target Genomic QC",
+      "source_iip": "CORE_GY006",
+      "decision_id": "DEC-101",
+      "doc_path": "docs/STAGE-0-EXECUTION-PLAYBOOK.md",
+      "verifier_script": "scripts/wetlab_contract.py",
+      "side_contract_path": "data/protocols/wetlab_endpoint_contract_v0.9.0.json",
+      "envelope_family": "frozen_wetlab_contract",
+      "authority_scope": "BANK_QUALIFICATION_ONLY",
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": [
+        "GATE-34",
+        "GATE-37"
+      ]
+    },
+    {
+      "gate_id": "GATE-0V",
+      "gate_class": "STAGE0_COMPANION",
+      "canonical_name": "Whole-Graft Viral Safety, Stress-State AP1903 Erasure (GY-030 5-Lineage), Composite Dual-Evaluator Release & NW-08 Calibration",
+      "source_iip": "IIP-0043",
+      "decision_id": "DEC-122",
+      "doc_path": "docs/GATE-0V-WHOLEGRAFT-PROTOCOL.md",
+      "verifier_script": "scripts/verify_iip0043_wholegraft_gate0v_and_calibration.py",
+      "side_contract_path": "data/protocols/gate0v_governed_trust_config.json",
+      "envelope_family": "companion_dict",
+      "authority_scope": "CLINICAL_LOT_RELEASE",
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": [
+        "GATE-34",
+        "GATE-35",
+        "GATE-37"
+      ]
+    },
+    {
+      "gate_id": "GATE-28",
+      "gate_class": "STAGE0_COMPANION",
+      "canonical_name": "Clinical H1 Safety Companion (BPR-19/BPR-06), Core A/B/X Mode-B CIITA Exon 5 CD64t + IL1RN & Siglec-7/-9 Comparator",
+      "source_iip": "IIP-0041",
+      "decision_id": "DEC-120",
+      "doc_path": "docs/GATE-28-ABX-CD64T-IL1RN-AND-H1-PROTOCOL.md",
+      "verifier_script": "scripts/verify_iip0041_clinical_h1_cd64t_siglec.py",
+      "side_contract_path": "data/protocols/iip0041_abx_cd64t_il1rn_side_contract_v0.8.0.json",
+      "envelope_family": "companion_dict",
+      "authority_scope": "COMPONENT_QUALIFICATION_ONLY",
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": [
+        "GATE-30"
+      ]
+    },
+    {
+      "gate_id": "GATE-30",
+      "gate_class": "STAGE0_COMPANION",
+      "canonical_name": "Master 2^20 Portfolio Crosswalk & Locked Policy Option 1 Contingency Gates (Track-B ATG Cross-Reactivity)",
+      "source_iip": "IIP-0042",
+      "decision_id": "DEC-121",
+      "doc_path": "docs/GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md",
+      "verifier_script": "scripts/verify_iip0042_master_multilayer_portfolio_crosswalk.py",
+      "side_contract_path": "data/protocols/iip0042_portfolio_and_trackb_side_contract_v0.8.0.json",
+      "envelope_family": "companion_dict",
+      "authority_scope": "PORTFOLIO_STRATIFICATION_ONLY",
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": [
+        "GATE-32",
+        "GATE-37",
+        "GATE-45"
+      ]
+    },
+    {
+      "gate_id": "GATE-31",
+      "gate_class": "STAGE0_COMPANION",
+      "canonical_name": "Coupled PDMS-CaO2 Bead-Size, Release Half-Life, Planar P04040 Catalase Barrier, Anti-Lag O2 & Open-Sink Qualification",
+      "source_iip": "IIP-0045",
+      "decision_id": "DEC-125",
+      "doc_path": "docs/GATE-31-CAO2-BEAD-HALFLIFE-BARRIER-COUPLED-PROTOCOL.md",
+      "verifier_script": "scripts/verify_iip0045_cao2_coupled_gate31.py",
+      "side_contract_path": "data/protocols/iip0045_cao2_coupled_gate31_side_contract_v0.8.0.json",
+      "envelope_family": "companion_dict",
+      "authority_scope": "COMPONENT_QUALIFICATION_ONLY",
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": [
+        "GATE-44"
+      ]
+    },
+    {
+      "gate_id": "GATE-32",
+      "gate_class": "STAGE0_COMPANION",
+      "canonical_name": "Islet-SHIELD Two-Sided Epitope/HLA Coverage Sensitivity & Fail-Closed Whole-Debris Recall Gate (Part A + Part B Deconvolution)",
+      "source_iip": "IIP-0050",
+      "decision_id": "DEC-130",
+      "doc_path": "docs/GATE-32-ISLET-SHIELD-EPITOPE-COVERAGE-AND-DEBRIS-RECALL-PROTOCOL.md",
+      "verifier_script": "scripts/verify_iip0050_islet_shield_coverage_and_debris_gate.py",
+      "side_contract_path": "data/protocols/iip0050_islet_shield_coverage_and_debris_gate_side_contract_v0.8.0.json",
+      "envelope_family": "companion_dict",
+      "authority_scope": "COMPONENT_QUALIFICATION_ONLY",
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": [
+        "GATE-45"
+      ]
+    },
+    {
+      "gate_id": "GATE-33",
+      "gate_class": "STAGE0_COMPANION",
+      "canonical_name": "Legacy v0.8.0 hTMPK-F105Y / AZT Clinical PK, Intracellular AZT-MP/TP & Clonogenic Dynamic-Range Comparator (FORBIDDEN on Wave-6+ Arms)",
+      "source_iip": "IIP-0051",
+      "decision_id": "DEC-131",
+      "doc_path": "docs/GATE-33-HTMPK-AZT-CLINICAL-PK-AND-CLONOGENIC-PROTOCOL.md",
+      "verifier_script": "scripts/verify_iip0051_htmpk_azt_switch_gate.py",
+      "side_contract_path": "data/protocols/iip0051_htmpk_azt_switch_gate33_side_contract_v0.8.0.json",
+      "envelope_family": "companion_dict",
+      "authority_scope": "LEGACY_V080_COMPARATOR_ONLY",
+      "legacy_only": true,
+      "forbidden_on_wave6_plus": true,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": []
+    },
+    {
+      "gate_id": "GATE-34",
+      "gate_class": "STAGE0_COMPANION",
+      "canonical_name": "v0.9.0 Genomic Hygiene, SafeCell-2.0 (TBP::iCasp9 + B2M-/- CDK1::HSV-TK), cHS4/CBX3 Barrier, TM-mini-FH-mono-v2 + CD59 & 6-Arm Orthogonality",
+      "source_iip": "IIP-0055",
+      "decision_id": "DEC-136",
+      "doc_path": "docs/GATE-34-V090-HYGIENE-SAFECELL-MINIFH-ORTHOGONALITY-PROTOCOL.md",
+      "verifier_script": "scripts/verify_iip0055_hygiene_safecell_minifh_orthogonality.py",
+      "side_contract_path": "data/protocols/iip0055_v090_hygiene_safecell_orthogonality_side_contract_v0.9.0.json",
+      "envelope_family": "v2_round5_unified",
+      "authority_scope": "CLINICAL_LOT_RELEASE",
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [
+        "GATE-33"
+      ],
+      "feeds_downstream": [
+        "GATE-35",
+        "GATE-36",
+        "GATE-37"
+      ]
+    },
+    {
+      "gate_id": "GATE-35",
+      "gate_class": "STAGE0_COMPANION",
+      "canonical_name": "Visceral Route-4 Omentum Candidate, Demotion of R4-SARS-Free Backup & H4-6 Ex-Vivo Metabolic Preconditioning",
+      "source_iip": "IIP-0056",
+      "decision_id": "DEC-137",
+      "doc_path": "docs/GATE-35-ROUTE4-OMENTUM-AND-EXVIVO-REST-PROTOCOL.md",
+      "verifier_script": "scripts/verify_iip0056_route4_omentum_and_exvivo_rest.py",
+      "side_contract_path": "data/protocols/iip0056_route4_omentum_exvivo_side_contract_v0.9.0.json",
+      "envelope_family": "v2_round5_unified",
+      "authority_scope": "CLINICAL_LOT_RELEASE",
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": [
+        "GATE-37"
+      ]
+    },
+    {
+      "gate_id": "GATE-36",
+      "gate_class": "STAGE0_COMPANION",
+      "canonical_name": "Foundry v2.0 Islet-SHIELD (GATE-45 Co-Required), Pre-Transplant InvVax, PE2max INS p.Leu82Ile & Pruned Cuff v2.0 (GATE-39 Co-Required + free_thiol_um)",
+      "source_iip": "IIP-0057",
+      "decision_id": "DEC-138",
+      "doc_path": "docs/GATE-36-FOUNDRY-V2-SHIELD-INVVAX-INSL82I-CUFFV2-PROTOCOL.md",
+      "verifier_script": "scripts/verify_iip0057_foundry_v2_shield_invvax_insl82i_cuffv2.py",
+      "side_contract_path": "data/protocols/iip0057_foundry_v2_h3_side_contract_v0.9.0.json",
+      "envelope_family": "v2_round5_unified",
+      "authority_scope": "CLINICAL_LOT_RELEASE",
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": [
+        "GATE-37",
+        "GATE-42"
+      ]
+    },
+    {
+      "gate_id": "GATE-37",
+      "gate_class": "STAGE0_COMPANION",
+      "canonical_name": "Foundry v2.0 Two-Stage Islet-SORT v2.0, 6th Arm Z-EnSC & Master Wave-6 2^20 / 2^24 Portfolio Crosswalk",
+      "source_iip": "IIP-0058",
+      "decision_id": "DEC-139",
+      "doc_path": "docs/GATE-37-ARMZ-ENSC-ISLETSORT-V2-AND-2P24-PORTFOLIO-PROTOCOL.md",
+      "verifier_script": "scripts/verify_iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio.py",
+      "side_contract_path": "data/protocols/iip0058_armz_ensc_sortv2_portfolio_side_contract_v0.9.0.json",
+      "envelope_family": "v2_round5_unified",
+      "authority_scope": "PORTFOLIO_STRATIFICATION_ONLY",
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": []
+    },
+    {
+      "gate_id": "GATE-38",
+      "gate_class": "STAGE0_COMPANION",
+      "canonical_name": "Five-Transgene 72-h Hypoxic ISR Joint Coverage (Exact Clopper-Pearson + Donor Clustering + f_ISR L95 >= 0.50 + iCasp8 + Hour-0 CD47 Ceiling)",
+      "source_iip": "IIP-0059",
+      "decision_id": "DEC-140",
+      "doc_path": "docs/GATE-38-FIVE-TRANSGENE-JOINT-COVERAGE-AND-DEPENDENCE-PROTOCOL.md",
+      "verifier_script": "scripts/verify_iip0059_five_transgene_joint_coverage_gate.py",
+      "side_contract_path": "data/protocols/iip0059_five_transgene_joint_coverage_side_contract_v0.9.0.json",
+      "envelope_family": "companion_dict",
+      "authority_scope": "CLINICAL_LOT_RELEASE",
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "upstream_blueprint_gate_provenance": "Amends and supersedes Gate 0A five-transgene 72-h hypoxic ISR expression check (independent of GATE-5 / OQ-012 suicide-switch rare-escape gate, which remains separately required).",
+      "feeds_downstream": [
+        "GATE-34",
+        "GATE-37"
+      ]
+    },
+    {
+      "gate_id": "GATE-39",
+      "gate_class": "STAGE0_COMPANION",
+      "canonical_name": "Cuff Humoral Multi-Stratum Coverage, Design-A Zero-Cuff Firewall, Primed-Serum Disambiguation & DAY28 Companion Adjudication",
+      "source_iip": "IIP-0060",
+      "decision_id": "DEC-141",
+      "doc_path": "docs/GATE-39-CUFF-HUMORAL-STRATUM-COVERAGE-AND-OMISSION-PROTOCOL.md",
+      "verifier_script": "scripts/verify_iip0060_cuff_stratum_coverage_gate.py",
+      "side_contract_path": "data/protocols/iip0060_cuff_stratum_coverage_side_contract_v0.9.0.json",
+      "envelope_family": "companion_dict",
+      "authority_scope": "COMPONENT_QUALIFICATION_ONLY",
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": [
+        "GATE-36",
+        "GATE-42"
+      ]
+    },
+    {
+      "gate_id": "GATE-40",
+      "gate_class": "STAGE0_COMPANION",
+      "canonical_name": "Optional Non-Design-A 14-Day Local Pirfenidone Anti-Fibrotic Coating Feasibility Protocol (H4; Route-1 CaO2 Delegated to GATE-44)",
+      "source_iip": "IIP-0062",
+      "decision_id": "DEC-143",
+      "doc_path": "docs/GATE-40-PIRFENIDONE-LOCAL-ANTIFBR-H4-PROTOCOL.md",
+      "verifier_script": "scripts/verify_wave7_cellgemma_2p24_rebase.py",
+      "side_contract_path": null,
+      "envelope_family": "wave7_receipt_sha256",
+      "authority_scope": "COMPONENT_QUALIFICATION_ONLY",
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": [
+        "GATE-42"
+      ]
+    },
+    {
+      "gate_id": "GATE-41",
+      "gate_class": "STAGE0_COMPANION",
+      "canonical_name": "Optional Non-Design-A 10-Day Local Deucravacitinib (TYK2) IBMIR & NK Shield Protocol",
+      "source_iip": "IIP-0063",
+      "decision_id": "DEC-144",
+      "doc_path": "docs/GATE-41-DEUCRAVACITINIB-LOCAL-TYK2-IBMIR-NK-PROTOCOL.md",
+      "verifier_script": "scripts/verify_wave7_cellgemma_2p24_rebase.py",
+      "side_contract_path": null,
+      "envelope_family": "wave7_receipt_sha256",
+      "authority_scope": "COMPONENT_QUALIFICATION_ONLY",
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": [
+        "GATE-42"
+      ]
+    },
+    {
+      "gate_id": "GATE-42",
+      "gate_class": "STAGE0_COMPANION",
+      "canonical_name": "100% Drug-Free Stage-0 Transient Comparator Protocol for GY-032 (IIP-0049 H3 Channel-C Bystander Apoptosis; Consumes GATE-45 + GATE-39)",
+      "source_iip": "IIP-0064",
+      "decision_id": "DEC-145",
+      "doc_path": "docs/GATE-42-GY032-CHANNEL-C-BYSTANDER-SCREEN-PROTOCOL.md",
+      "verifier_script": "scripts/verify_wave7_cellgemma_2p24_rebase.py",
+      "side_contract_path": null,
+      "envelope_family": "wave7_receipt_sha256",
+      "authority_scope": "COMPONENT_QUALIFICATION_ONLY",
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": []
+    },
+    {
+      "gate_id": "GATE-43",
+      "gate_class": "STAGE0_COMPANION",
+      "canonical_name": "Revocable Precautionary WARN Guardrails (GY-037), Matched 24-Hour T3 Pilot & Exploratory iEC F3 Protocol",
+      "source_iip": "IIP-0065",
+      "decision_id": "DEC-146",
+      "doc_path": "docs/GATE-43-CELLGEMMA-WARN-GUARDRAILS-AND-PILOTS-PROTOCOL.md",
+      "verifier_script": "scripts/verify_wave7_cellgemma_2p24_rebase.py",
+      "side_contract_path": null,
+      "envelope_family": "wave7_receipt_sha256",
+      "authority_scope": "RESEARCH_PILOT_AND_GUARDRAIL",
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": []
+    },
+    {
+      "gate_id": "GATE-44",
+      "gate_class": "STAGE0_COMPANION",
+      "canonical_name": "Time-Resolved Whole-Assembly pO2 Excursion Cadence, Conservative Integration, Trace Source & Worst-Face Coordinate Gate (Wraps GATE-31/P05)",
+      "source_iip": "IIP-0067",
+      "decision_id": "DEC-148",
+      "doc_path": "docs/GATE-44-PO2-EXCURSION-CADENCE-AND-TRACE-PROTOCOL.md",
+      "verifier_script": "scripts/verify_iip0067_po2_excursion_cadence_gate.py",
+      "side_contract_path": "data/protocols/iip0067_po2_excursion_cadence_side_contract_v0.9.0.json",
+      "envelope_family": "companion_dict",
+      "authority_scope": "CLINICAL_LOT_RELEASE",
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [
+        "GATE-31"
+      ],
+      "feeds_downstream": [
+        "GATE-40"
+      ]
+    },
+    {
+      "gate_id": "GATE-45",
+      "gate_class": "STAGE0_COMPANION",
+      "canonical_name": "Gate 32 Part A Operational Unblocked Definition, Stratified On-Target Clopper-Pearson Adjudication, Enrollment Roster Binding & Source-Bound GATE-36 Bridge",
+      "source_iip": "IIP-0068",
+      "decision_id": "DEC-149",
+      "doc_path": "docs/GATE-45-GATE32-PARTA-STRATIFIED-PANEL-AND-GATE36-BRIDGE-PROTOCOL.md",
+      "verifier_script": "scripts/verify_iip0068_gate32_parta_stratified_and_gate36_bridge.py",
+      "side_contract_path": "data/protocols/iip0068_gate32_parta_stratified_and_gate36_bridge_side_contract_v0.9.0.json",
+      "envelope_family": "v2_round5_unified",
+      "authority_scope": "CLINICAL_LOT_RELEASE",
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [
+        "GATE-32"
+      ],
+      "feeds_downstream": [
+        "GATE-36",
+        "GATE-42"
+      ]
+    }
+  ],
+  "wrapped_gate_requirements": [
+    {
+      "legacy_gate": "GATE-31",
+      "required_wrapper_gate": "GATE-44",
+      "rule": "Route-1 CaO2 release requires GATE-44 with GATE-31 co-check executed and passed (gate31_co_check_executed=True / run_gate31_co_check=True) and unified P05/G31/G44 lot binding; legacy scalar GATE-31 alone or GATE-44 DIAGNOSTIC_TRACE_ONLY cannot authorize release."
+    },
+    {
+      "legacy_gate": "GATE-32",
+      "required_wrapper_gate": "GATE-45",
+      "rule": "SHIELD clinical qualification requires GATE-45 stratified Part A (part_a_on_target_unblocked_u95 <= 0.30, producer_gate_id == GATE-45) plus enrollment_roster_sha256 and source_observation_sha256; unstratified GATE-32 alone cannot authorize GATE-36 or GATE-42."
+    },
+    {
+      "legacy_gate": "GATE-33",
+      "required_wrapper_gate": "GATE-34",
+      "rule": "GATE-33 (hTMPK/AZT) is strictly LEGACY_V080_COMPARATOR_ONLY and forbidden on all Wave-6+ arms; Wave-6+ SafeCell-2.0 qualification requires GATE-34 (TBP::iCasp9 + B2M-/- CDK1::HSV-TK)."
+    }
+  ],
+  "arm_applicability_matrix": {
+    "A": {
+      "product_id": "ISLET1_DESIGN_A_V080_REF",
+      "v090_hygiene_candidate_id": "ISLET1_DESIGN_A_V090_TBP_CANDIDATE",
+      "v090_candidate_extra_gates": [
+        "GATE-34"
+      ],
+      "allowed_routes": [
+        "R1",
+        "R2"
+      ],
+      "home_route": "R1",
+      "wave6_plus_arm": false,
+      "design_a_zero_drug_zero_additional_biologic_firewall": true,
+      "live_odds_spillover_pp": 0.0,
+      "required_base_gates": [
+        "GATE-5",
+        "GENOMIC-QC-GY006",
+        "GATE-0V",
+        "GATE-28",
+        "GATE-30",
+        "GATE-38"
+      ],
+      "route_conditional_gates": {
+        "R1": [
+          "GATE-31",
+          "GATE-44"
+        ],
+        "R2": []
+      },
+      "optional_module_gates": {},
+      "forbidden_modules": [
+        "SHIELD",
+        "INVVAX",
+        "CUFF_V2",
+        "SA_FASL",
+        "ADIPOQ_HEXAFASL",
+        "EXVIVO_REST",
+        "INS_L82I",
+        "PIRFENIDONE_H4",
+        "DEUCRAVACITINIB_TYK2",
+        "GY032_CHANNEL_C"
+      ],
+      "forbidden_gates": [
+        "GATE-32",
+        "GATE-33",
+        "GATE-35",
+        "GATE-36",
+        "GATE-37",
+        "GATE-39",
+        "GATE-40",
+        "GATE-41",
+        "GATE-42",
+        "GATE-43",
+        "GATE-45"
+      ]
+    },
+    "B": {
+      "product_id": "ISLET1_DESIGN_B_V090",
+      "allowed_routes": [
+        "R1",
+        "R2"
+      ],
+      "home_route": "R2",
+      "wave6_plus_arm": true,
+      "required_base_gates": [
+        "GATE-5",
+        "GENOMIC-QC-GY006",
+        "GATE-0V",
+        "GATE-28",
+        "GATE-30",
+        "GATE-34",
+        "GATE-38"
+      ],
+      "route_conditional_gates": {
+        "R1": [],
+        "R2": []
+      },
+      "optional_module_gates": {
+        "SHIELD": [
+          "GATE-32",
+          "GATE-45",
+          "GATE-36"
+        ],
+        "CUFF_V2": [
+          "GATE-39",
+          "GATE-36"
+        ],
+        "INVVAX": [
+          "GATE-36"
+        ],
+        "INS_L82I": [
+          "GATE-36"
+        ],
+        "EXVIVO_REST": [
+          "GATE-35"
+        ],
+        "PIRFENIDONE_H4": [
+          "GATE-40"
+        ],
+        "DEUCRAVACITINIB_TYK2": [
+          "GATE-41"
+        ],
+        "GY032_CHANNEL_C": [
+          "GATE-42"
+        ]
+      },
+      "forbidden_modules": [
+        "ADIPOQ_HEXAFASL"
+      ],
+      "forbidden_gates": [
+        "GATE-33"
+      ]
+    },
+    "X": {
+      "product_id": "ISLET1_DESIGN_X_V090",
+      "allowed_routes": [
+        "R1",
+        "R2"
+      ],
+      "home_route": "R1",
+      "wave6_plus_arm": true,
+      "required_base_gates": [
+        "GATE-5",
+        "GENOMIC-QC-GY006",
+        "GATE-0V",
+        "GATE-28",
+        "GATE-30",
+        "GATE-34",
+        "GATE-38"
+      ],
+      "route_conditional_gates": {
+        "R1": [
+          "GATE-31",
+          "GATE-44"
+        ],
+        "R2": []
+      },
+      "optional_module_gates": {
+        "SHIELD": [
+          "GATE-32",
+          "GATE-45",
+          "GATE-36"
+        ],
+        "CUFF_V2": [
+          "GATE-39",
+          "GATE-36"
+        ],
+        "INVVAX": [
+          "GATE-36"
+        ],
+        "INS_L82I": [
+          "GATE-36"
+        ],
+        "EXVIVO_REST": [
+          "GATE-35"
+        ],
+        "PIRFENIDONE_H4": [
+          "GATE-40"
+        ],
+        "DEUCRAVACITINIB_TYK2": [
+          "GATE-41"
+        ],
+        "GY032_CHANNEL_C": [
+          "GATE-42"
+        ]
+      },
+      "forbidden_modules": [
+        "ADIPOQ_HEXAFASL"
+      ],
+      "forbidden_gates": [
+        "GATE-33"
+      ]
+    },
+    "Y": {
+      "product_id": "ISLET1_DESIGN_Y_V3",
+      "allowed_routes": [
+        "R3P",
+        "R4"
+      ],
+      "home_route": "R3P",
+      "wave6_plus_arm": true,
+      "required_base_gates": [
+        "GATE-5",
+        "GENOMIC-QC-GY006",
+        "GATE-0V",
+        "GATE-30",
+        "GATE-34",
+        "GATE-38"
+      ],
+      "route_conditional_gates": {
+        "R3P": [],
+        "R4": [
+          "GATE-35"
+        ]
+      },
+      "optional_module_gates": {
+        "SHIELD": [
+          "GATE-32",
+          "GATE-45",
+          "GATE-36"
+        ],
+        "CUFF_V2": [
+          "GATE-39",
+          "GATE-36"
+        ],
+        "INVVAX": [
+          "GATE-36"
+        ],
+        "INS_L82I": [
+          "GATE-36"
+        ],
+        "EXVIVO_REST": [
+          "GATE-35"
+        ],
+        "PIRFENIDONE_H4": [
+          "GATE-40"
+        ],
+        "DEUCRAVACITINIB_TYK2": [
+          "GATE-41"
+        ],
+        "GY032_CHANNEL_C": [
+          "GATE-42"
+        ]
+      },
+      "forbidden_modules": [
+        "ADIPOQ_HEXAFASL"
+      ],
+      "forbidden_gates": [
+        "GATE-33"
+      ]
+    },
+    "D": {
+      "product_id": "ISLET1_DESIGN_D1B_LEAN_K2",
+      "allowed_routes": [
+        "R3P",
+        "R4"
+      ],
+      "home_route": "R4",
+      "wave6_plus_arm": true,
+      "autologous_debris_scope_caveat": "REM-28: GATE-32/GATE-45 whole-debris recall assays use allogeneic B2M-/- CIITA-/- SC-islet debris; autologous native-HLA Design D requires dedicated autologous-debris comparator qualification before claiming SHIELD Channel-A credit.",
+      "required_base_gates": [
+        "GATE-5",
+        "GENOMIC-QC-GY006",
+        "GATE-0V",
+        "GATE-30",
+        "GATE-34",
+        "GATE-38"
+      ],
+      "route_conditional_gates": {
+        "R3P": [],
+        "R4": [
+          "GATE-35"
+        ]
+      },
+      "optional_module_gates": {
+        "SHIELD": [
+          "GATE-32",
+          "GATE-45",
+          "GATE-36"
+        ],
+        "CUFF_V2": [
+          "GATE-39",
+          "GATE-36"
+        ],
+        "INVVAX": [
+          "GATE-36"
+        ],
+        "INS_L82I": [
+          "GATE-36"
+        ],
+        "EXVIVO_REST": [
+          "GATE-35"
+        ],
+        "PIRFENIDONE_H4": [
+          "GATE-40"
+        ],
+        "DEUCRAVACITINIB_TYK2": [
+          "GATE-41"
+        ],
+        "GY032_CHANNEL_C": [
+          "GATE-42"
+        ]
+      },
+      "forbidden_modules": [
+        "ADIPOQ_HEXAFASL"
+      ],
+      "forbidden_gates": [
+        "GATE-33"
+      ]
+    },
+    "Z": {
+      "product_id": "ISLET1_ARM_Z_ENSC_V090",
+      "allowed_routes": [
+        "R3P",
+        "R4"
+      ],
+      "home_route": "R4",
+      "wave6_plus_arm": true,
+      "required_base_gates": [
+        "GATE-5",
+        "GENOMIC-QC-GY006",
+        "GATE-0V",
+        "GATE-30",
+        "GATE-34",
+        "GATE-37",
+        "GATE-38"
+      ],
+      "route_conditional_gates": {
+        "R3P": [],
+        "R4": [
+          "GATE-35"
+        ]
+      },
+      "optional_module_gates": {
+        "SHIELD": [
+          "GATE-32",
+          "GATE-45",
+          "GATE-36"
+        ],
+        "CUFF_V2": [
+          "GATE-39",
+          "GATE-36"
+        ],
+        "INVVAX": [
+          "GATE-36"
+        ],
+        "INS_L82I": [
+          "GATE-36"
+        ],
+        "EXVIVO_REST": [
+          "GATE-35"
+        ],
+        "PIRFENIDONE_H4": [
+          "GATE-40"
+        ],
+        "DEUCRAVACITINIB_TYK2": [
+          "GATE-41"
+        ],
+        "GY032_CHANNEL_C": [
+          "GATE-42"
+        ]
+      },
+      "forbidden_modules": [
+        "ADIPOQ_HEXAFASL"
+      ],
+      "forbidden_gates": [
+        "GATE-33"
+      ]
+    }
+  },
+  "provenance_linked_comparator_notes": [
+    {
+      "iip_id": "IIP-0046",
+      "decision_id": "DEC-126",
+      "title": "FCMR Non-Executable Pre-Screen Kill Switch (C3b/C5b-9 -> Ki-67 -> FADD-siRNA) & Locus-3 Beta-Cell Proliferation Safety Gate",
+      "execution_status": "HELD_NON_EXECUTABLE_COMPARATOR_NOTE",
+      "anchor_artifact": "data/protocols/stage0_decision_tree_v1.json",
+      "anchor_key": "fcmr_pre_screen_proliferation_and_ceg_fixes_iip_0046",
+      "test_suite": "tests/test_iip0046_fcmr_proliferation_and_ceg_fixes.py",
+      "safety_referrals": [
+        "OQ-012 (n_eff >= 299,573,228)",
+        "GY-024 (138.3 IU Gate 0S stored insulin)"
+      ],
+      "live_odds_delta_pp": 0.0
+    },
+    {
+      "iip_id": "IIP-0054",
+      "decision_id": "DEC-135",
+      "title": "Pre-Differentiation 5% O2 Hypoxia Priming Comparator Qualification Note",
+      "execution_status": "PROSE_COMPARATOR_NOTE_PENDING_STAGE0_BENCH",
+      "anchor_artifact": "docs/PREDIFF-HYPOXIA-PRIMING-QUALIFICATION-NOTE.md",
+      "anchor_key": null,
+      "test_suite": "tests/test_iip0054_prediff_hypoxia_priming_note.py",
+      "safety_referrals": [
+        "Stage-0 ex-vivo respirometry / OCR & GSIS comparator against standard 21% O2 control"
+      ],
+      "live_odds_delta_pp": 0.0
+    },
+    {
+      "iip_id": "IIP-0037",
+      "decision_id": "DEC-117",
+      "title": "SERPINB9 Redox Sensitivity & Suicide-Switch Orthogonality Qualification Note",
+      "execution_status": "QUALIFICATION_NOTE_REFERENCED_BY_GATE34",
+      "anchor_artifact": "docs/SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md",
+      "anchor_key": null,
+      "test_suite": null,
+      "safety_referrals": [
+        "GATE-34 SERPINB9 redox & AP1903/GCV orthogonality"
+      ],
+      "live_odds_delta_pp": 0.0
+    },
+    {
+      "iip_id": "IIP-0047",
+      "decision_id": "DEC-127",
+      "title": "CD47 Surface Density Ceiling & Hypoxic TSP1 Qualification Note",
+      "execution_status": "ENFORCED_NUMERICALLY_BY_GATE38",
+      "anchor_artifact": "docs/CD47-DENSITY-CEILING-AND-HYPOXIC-TSP1-QUALIFICATION-NOTE.md",
+      "anchor_key": null,
+      "test_suite": "tests/test_iip0047_cd47_qualification_note.py",
+      "safety_referrals": [
+        "GATE-38 numeric Hour-0 CD47 ceiling check (<= 385,784 mol/cell without explicit TSP1-cleared escalation)"
+      ],
+      "live_odds_delta_pp": 0.0
+    },
+    {
+      "iip_id": "IIP-0049",
+      "decision_id": "DEC-129",
+      "title": "TNF-alpha + IFN-gamma STAT1/BIM Intrinsic Apoptosis Qualification Note (GY-032)",
+      "execution_status": "WIRED_TO_EXECUTABLE_GATE42",
+      "anchor_artifact": "docs/TNFA-IFNG-INTRINSIC-APOPTOSIS-QUALIFICATION-NOTE.md",
+      "anchor_key": null,
+      "test_suite": "tests/test_iip0049_tnfa_ifng_intrinsic_apoptosis.py",
+      "safety_referrals": [
+        "GATE-42 Channel-C transient bystander apoptosis screen"
+      ],
+      "live_odds_delta_pp": 0.0
+    }
+  ],
+  "community_iip_provenance_registry": {
+    "merged_count": 26,
+    "declined_count": 4,
+    "merged_iips": [
+      "IIP-0002",
+      "IIP-0003",
+      "IIP-0007",
+      "IIP-0008",
+      "IIP-0009",
+      "IIP-0010",
+      "IIP-0027",
+      "IIP-0036",
+      "IIP-0037",
+      "IIP-0038",
+      "IIP-0039",
+      "IIP-0040",
+      "IIP-0045",
+      "IIP-0046",
+      "IIP-0047",
+      "IIP-0048",
+      "IIP-0049",
+      "IIP-0050",
+      "IIP-0051",
+      "IIP-0054",
+      "IIP-0059",
+      "IIP-0060",
+      "IIP-0061",
+      "IIP-0066",
+      "IIP-0067",
+      "IIP-0068"
+    ],
+    "note": "Exact 26 merged community IIPs audited in DEC-150 (0002, 0003, 0007-0010, 0027, 0036-0040, 0045-0051, 0054, 0059-0061, 0066-0068); internal Wave-4/5/6/7 architectural programs (IIP-0033..0035, 0041..0044, 0055..0058, 0062..0065) are tracked directly in gates[] and release receipts.",
+    "declined_iips": [
+      {
+        "iip_id": "IIP-0013",
+        "disposition": "DECLINED_NOT_TAKEN_UP_LOCAL_THBD_ALREADY_COVERED"
+      },
+      {
+        "iip_id": "IIP-0014",
+        "disposition": "DECLINED_ALREADY_COVERED_BY_IIP0010"
+      },
+      {
+        "iip_id": "IIP-0052",
+        "disposition": "DECLINED_NOT_TAKEN_UP_EXISTING_SERPINB9_AND_IIP0037"
+      },
+      {
+        "iip_id": "IIP-0053",
+        "disposition": "DECLINED_ALREADY_COVERED_BY_IIP0050"
+      }
+    ]
+  }
+}

@@ -69,7 +69,14 @@ def _is_strict_int(val: Any) -> bool:
 
 
 def _is_finite_real(val: Any) -> bool:
-    return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(float(val))
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        return False
+    if isinstance(val, int) and abs(val) > 10 ** 300:
+        return False
+    try:
+        return math.isfinite(float(val))
+    except (OverflowError, ValueError, TypeError):
+        return False
 
 
 def _strict_parse_json(raw: str) -> Any:
@@ -89,6 +96,21 @@ def _strict_parse_json(raw: str) -> Any:
 
 def _sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _is_valid_hex64(val: Any) -> bool:
+    return (
+        isinstance(val, str)
+        and len(val) == 64
+        and all(c in "0123456789abcdef" for c in val)
+        and val != ("0" * 64)
+    )
+
+
+def _canonical_json_sha256(obj: Any) -> str:
+    return hashlib.sha256(
+        json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+    ).hexdigest()
 
 
 def clopper_pearson_one_sided_95_logspace(k: int, n: int) -> Tuple[float, float]:
@@ -269,6 +291,7 @@ def evaluate_gate45_stratified_debris_and_bridge(
     ) -> Dict[str, Any]:
         return {
             "gate_id": GATE_ID,
+            "producer_gate_id": GATE_ID,
             "contribution_id": CONTRIBUTION_ID,
             "decision_id": DECISION_ID,
             "verdict": verdict,
@@ -290,6 +313,95 @@ def evaluate_gate45_stratified_debris_and_bridge(
             ["Observation payload must be a JSON object."],
             {},
         )
+
+    # REM-10: Source-bind raw observation SHA-256 and optional assay_identity before downstream export
+    try:
+        source_observation_sha256 = _canonical_json_sha256(observation)
+    except Exception as exc:
+        return _emit(
+            "HOLD_INVALID_OR_MISSING_INPUT",
+            2,
+            0.0,
+            False,
+            [f"Unable to canonicalize observation payload: {exc}"],
+            {},
+        )
+
+    source_assay_identity: Optional[Dict[str, str]] = None
+    raw_ident = observation.get("assay_identity")
+    if raw_ident is not None:
+        if not isinstance(raw_ident, Mapping):
+            return _emit(
+                "HOLD_INVALID_OR_MISSING_INPUT",
+                2,
+                0.0,
+                False,
+                ["assay_identity must be a JSON object when provided."],
+                {"source_observation_sha256": source_observation_sha256},
+            )
+        ident_clean: Dict[str, str] = {}
+        for fld in (
+            "record_id",
+            "product_id",
+            "lot_id",
+            "bank_id",
+            "bank_origin",
+            "construct_manifest_sha256",
+            "canonical_arm_manifest_sha256",
+            "evidence_tier",
+        ):
+            if fld in raw_ident and raw_ident[fld] is not None:
+                v = raw_ident[fld]
+                if not isinstance(v, str) or not v.strip():
+                    return _emit(
+                        "HOLD_INVALID_OR_MISSING_INPUT",
+                        2,
+                        0.0,
+                        False,
+                        [f"assay_identity.{fld} must be a non-empty string."],
+                        {"source_observation_sha256": source_observation_sha256},
+                    )
+                if v != v.strip():
+                    return _emit(
+                        "HOLD_INVALID_OR_MISSING_INPUT",
+                        2,
+                        0.0,
+                        False,
+                        [f"assay_identity.{fld} contains leading/trailing whitespace: {v!r}."],
+                        {"source_observation_sha256": source_observation_sha256},
+                    )
+                if fld.endswith("_sha256") and not _is_valid_hex64(v):
+                    return _emit(
+                        "HOLD_INVALID_OR_MISSING_INPUT",
+                        2,
+                        0.0,
+                        False,
+                        [f"assay_identity.{fld} must be a valid non-zero 64-hex SHA-256."],
+                        {"source_observation_sha256": source_observation_sha256},
+                    )
+                ident_clean[fld] = v
+        if "evidence_tier" in ident_clean and ident_clean["evidence_tier"] not in (
+            "AUTHENTICATED_ARCHIVED_WETLAB",
+            "SYNTHETIC_FIXTURE",
+        ):
+            return _emit(
+                "HOLD_INVALID_OR_MISSING_INPUT",
+                2,
+                0.0,
+                False,
+                [f"Invalid assay_identity.evidence_tier={ident_clean['evidence_tier']!r}."],
+                {"source_observation_sha256": source_observation_sha256},
+            )
+        if ident_clean.get("product_id", "").strip().upper() in ("ISLET1_DESIGN_A_V080_REF", "ISLET1_DESIGN_A_V090_TBP_CANDIDATE"):
+            return _emit(
+                "HOLD_INVALID_OR_MISSING_INPUT",
+                2,
+                0.0,
+                False,
+                [f"Design A firewall violation: SHIELD assay_identity.product_id={ident_clean['product_id']!r} is forbidden (REM-30)."],
+                {"source_observation_sha256": source_observation_sha256},
+            )
+        source_assay_identity = ident_clean
 
     # Pre-check per-group AND total n_lines_tested sanity cap BEFORE calling g32 (prevents math.comb OverflowError on n_total >= 1029!)
     max_lines_cap = int(req_a.get("max_lines_per_group_sanity_cap", 500))
@@ -364,6 +476,8 @@ def evaluate_gate45_stratified_debris_and_bridge(
     min_on_mean = float(req_a["on_target_group_min_mean_suppression_pct"])
     dr_dp_max_mean = float(req_a["dr_dp_offtarget_max_mean_suppression_pct"])
     dr_dp_max_line = float(req_a["dr_dp_offtarget_max_single_line_suppression_pct"])
+    offtarget_flare_floor = float(req_a.get("offtarget_min_single_line_flare_floor_pct", -20.0))
+    guarded_offtarget_groups = set(req_a.get("clonal_offtarget_specificity_guard_groups", OFF_TARGET_GROUPS))
     off_si_min = float(req_a["off_target_control_baseline_validity"]["min_baseline_stimulation_index"])
     off_ifng_min = float(req_a["off_target_control_baseline_validity"]["min_baseline_net_ifng_pg_ml"])
 
@@ -465,14 +579,22 @@ def evaluate_gate45_stratified_debris_and_bridge(
                 size_reasons.append(f"{g_name}: off-target control n_lines_tested={recomp_n} < required {min_off_grp}")
             n_off_total += recomp_n
             k_off_unblocked += recomp_k
-            # Clonal DR/DP specificity guard: selective DQ blocker cannot suppress isolated HLA-DR/HLA-DP clones
-            if g_name in CLONAL_DR_DP_GROUPS:
+            # REM-07: Guard ALL 3 off-target specificity groups (nontarget_dq + HLA-DR + HLA-DP) against
+            # pan-DQ / pan-MHC-II suppression AND against exacerbated autoimmune flare (< -20%)!
+            if g_name in guarded_offtarget_groups:
                 max_line_val = max(vals) if vals is not None else recomp_mean
+                min_line_val = min(vals) if vals is not None else recomp_mean
                 if recomp_mean >= dr_dp_max_mean - FLOAT_EPS or max_line_val >= dr_dp_max_line - FLOAT_EPS:
                     off_nonspec_reasons.append(
-                        f"{g_name}: clonal HLA-DR/DP specificity control unexpectedly suppressed "
+                        f"{g_name}: clonal off-target specificity control unexpectedly suppressed "
                         f"(mean={recomp_mean:.2f}% >= {dr_dp_max_mean:.1f}% or max line={max_line_val:.2f}% >= {dr_dp_max_line:.1f}%; "
-                        "indicates non-specific pan-MHC-II broadening or APC/T-cell toxicity per GY-010/GY-026/GY-029)"
+                        "indicates non-specific pan-DQ / pan-MHC-II broadening or APC/T-cell toxicity per GY-010/GY-026/GY-029)"
+                    )
+                if min_line_val < offtarget_flare_floor - FLOAT_EPS:
+                    off_nonspec_reasons.append(
+                        f"{g_name}: clonal off-target specificity control exhibits exacerbated autoimmune flare "
+                        f"(min line={min_line_val:.2f}% < {offtarget_flare_floor:.1f}% floor; "
+                        "rejects off-target agonist/cytokine-flare activity)."
                     )
 
         per_group_audit[g_name] = {
@@ -524,7 +646,16 @@ def evaluate_gate45_stratified_debris_and_bridge(
     else:
         panel_name = unrel_ctrl.get("antigen_panel")
         donor_rows = unrel_ctrl.get("donor_retained_recall_fracs")
+        donor_baselines = unrel_ctrl.get("donor_baseline_responsiveness")
         forbidden_tokens = [t.upper() for t in req_u.get("forbidden_class_i_only_panel_tokens", ["CEF", "CEF23", "CLASS_I", "MHC_I", "CD8", "CD8_ONLY"])]
+        allowed_panels = {
+            re.sub(r"[\s\-+/]+", "_", str(p).strip().upper())
+            for p in req_u.get("required_mhc_class_ii_cd4_antigen_panels", [])
+        }
+        enforce_allowlist = bool(req_u.get("enforce_strict_class_ii_panel_allowlist", True))
+        min_unrel_si = float(req_u.get("min_unrelated_baseline_stimulation_index", 2.0))
+        min_unrel_ifng = float(req_u.get("min_unrelated_baseline_net_ifng_pg_ml", 50.0))
+
         if not isinstance(panel_name, str) or not panel_name.strip():
             unrel_missing_reasons.append("unrelated_recall_control.antigen_panel must be a non-empty string.")
         else:
@@ -535,6 +666,38 @@ def evaluate_gate45_stratified_debris_and_bridge(
                     f"unrelated_recall_control.antigen_panel={panel_name!r} uses a forbidden MHC Class I / CD8+ token; "
                     "must use an MHC Class II-restricted CD4+ recall antigen (e.g. tetanus toxoid or influenza HA Class-II pool)."
                 )
+            elif enforce_allowlist and allowed_panels and p_norm not in allowed_panels:
+                unrel_missing_reasons.append(
+                    f"unrelated_recall_control.antigen_panel={panel_name!r} is not in the governed MHC Class II CD4+ allowlist "
+                    f"{sorted(allowed_panels)} (blocks unvalidated / Class-I HLA-A2 epitopes)."
+                )
+
+        # REM-07: Require positive untreated baseline responsiveness (SI >= 2.0 & net IFN-g >= 50 pg/mL) on unrelated recall panel
+        if not isinstance(donor_baselines, Mapping):
+            unrel_missing_reasons.append(
+                "Missing mandatory unrelated_recall_control.donor_baseline_responsiveness map "
+                "(requires per-donor untreated baseline_stimulation_index >= 2.0 and baseline_net_ifng_pg_ml >= 50.0)."
+            )
+        else:
+            missing_base_donors = sorted(valid_part_b_donor_ids - set(donor_baselines.keys()))
+            if missing_base_donors:
+                unrel_missing_reasons.append(
+                    f"unrelated_recall_control.donor_baseline_responsiveness omits valid Part B donors {missing_base_donors}."
+                )
+            for did in sorted(valid_part_b_donor_ids):
+                brow = donor_baselines.get(did)
+                if not isinstance(brow, Mapping):
+                    unrel_missing_reasons.append(
+                        f"unrelated_recall_control.donor_baseline_responsiveness[{did!r}] must be an object."
+                    )
+                    continue
+                u_si = brow.get("baseline_stimulation_index")
+                u_ifng = brow.get("baseline_net_ifng_pg_ml")
+                if not _is_finite_real(u_si) or float(u_si) < min_unrel_si or not _is_finite_real(u_ifng) or float(u_ifng) < min_unrel_ifng:
+                    unrel_missing_reasons.append(
+                        f"unrelated_recall_control donor {did!r} fails positive baseline responsiveness "
+                        f"(SI={u_si!r} < {min_unrel_si} or net IFN-g={u_ifng!r} < {min_unrel_ifng} pg/mL)."
+                    )
 
         if not isinstance(donor_rows, Mapping):
             unrel_missing_reasons.append("unrelated_recall_control.donor_retained_recall_fracs must be a donor_id -> float map.")
@@ -603,6 +766,8 @@ def evaluate_gate45_stratified_debris_and_bridge(
 
     derived: Dict[str, Any] = {
         **g32_derived,
+        "source_observation_sha256": source_observation_sha256,
+        "source_assay_identity": source_assay_identity,
         "part_a_operational_unblocked_cutoff_pct": cutoff,
         "part_a_on_target_lines_total": n_on_total,
         "part_a_on_target_unblocked_lines": k_on_unblocked,
@@ -656,6 +821,12 @@ def evaluate_gate45_stratified_debris_and_bridge(
     if g32_res["verdict"] == "HOLD_INSUFFICIENT_BASELINE_RECALL":
         return _emit("HOLD_INSUFFICIENT_BASELINE_RECALL", 2, 0.0, False, list(g32_res.get("reasons") or []), derived, g32_res)
 
+    if g32_res["verdict"] in (
+        "HOLD_SHIELD_EXACERBATED_DEBRIS_FLARE",
+        "HOLD_SHIELD_CYTOTOXIC_BELOW_PAN_CLASS_II_FLOOR",
+    ):
+        return _emit(g32_res["verdict"], 2, 0.0, False, list(g32_res.get("reasons") or []), derived, g32_res)
+
     if unrel_missing_reasons:
         return _emit("HOLD_DEC149_MISSING_UNRELATED_RECALL_CONTROL", 2, 0.0, False, unrel_missing_reasons, derived, g32_res)
 
@@ -699,26 +870,25 @@ def evaluate_gate45_stratified_debris_and_bridge(
 def export_gate36_live_gate32_record(
     gate45_result: Dict[str, Any],
     *,
-    record_id: str = "REC-GATE32-LIVE-BRIDGE-001",
-    product_id: str = "ISLET1_FOUNDRY_V2_SHIELD_FC_V090",
-    lot_id: str = "LOT-W6-SHIELD-001",
-    bank_id: str = "BANK-W6-SHIELD-001",
-    bank_origin: str = "allogeneic_hiPSC",
-    construct_manifest_sha256: str = "",
+    record_id: Optional[str] = None,
+    product_id: Optional[str] = None,
+    lot_id: Optional[str] = None,
+    bank_id: Optional[str] = None,
+    bank_origin: Optional[str] = None,
+    construct_manifest_sha256: Optional[str] = None,
     canonical_arm_manifest_sha256: Optional[str] = None,
-    evidence_tier: str = "AUTHENTICATED_ARCHIVED_WETLAB",
+    evidence_tier: Optional[str] = None,
     allow_incomplete_hold: bool = False,
 ) -> Optional[Dict[str, Any]]:
     """
     Canonical producer -> consumer adapter translating a real GATE-45 / GATE-32 output
-    into a complete, canonically sealed 14+5-field `v2_round5_unified` Gate 36
+    into a complete, canonically sealed v2_round5_unified Gate 36
     `live_gate32_debris_recall_record` consumed directly by
     `verify_iip0057_foundry_v2_shield_invvax_insl82i_cuffv2.evaluate_gate34_shield_sel`.
 
-    When an assay-validity HOLD leaves any of the 3 required Gate 36 quantitative/bool
-    metrics as None (e.g. HOLD_INSUFFICIENT_BASELINE_RECALL or missing unrelated control),
-    returns None by default (unless allow_incomplete_hold=True) so Gate 36 cleanly stays
-    in HOLD_MISSING_LIVE_GATE32_WHOLE_DEBRIS_RECALL instead of issuing a spurious FAIL.
+    REM-10: Source-binds lot/product/bank/tier identity & observation_sha256 + enrollment_roster_sha256
+    (no hardcoded LOT-W6-SHIELD-001 or AUTHENTICATED_ARCHIVED_WETLAB defaults; conflicting overrides fail closed).
+    REM-22: SYNTHETIC_FIXTURE failed/held verdicts NEVER stamp decision="SYNTHETIC_SELF_TEST_PASS".
     """
     g36 = _load_gate36_module()
     derived = gate45_result.get("derived_summary") or {}
@@ -731,14 +901,80 @@ def export_gate36_live_gate32_record(
     if not allow_incomplete_hold and (l95_val is None or resid_val is None or unrel_val is None):
         return None
 
-    if evidence_tier == "SYNTHETIC_FIXTURE":
-        g36_decision = "SYNTHETIC_SELF_TEST_PASS"
-        g36_verdict = (
-            "PASS_DEBRIS_RECALL_FULL_CREDIT"
-            if verdict == "PASS_GATE_45_STRATIFIED_DEBRIS_RECALL_AND_BRIDGE"
-            else verdict
+    obs_sha = derived.get("source_observation_sha256")
+    roster_sha = derived.get("enrollment_roster_sha256")
+    if not _is_valid_hex64(obs_sha):
+        raise ValueError("Missing or invalid source_observation_sha256 in gate45_result.derived_summary.")
+    if not _is_valid_hex64(roster_sha):
+        raise ValueError("Missing or invalid enrollment_roster_sha256 in gate45_result.derived_summary.")
+
+    src_ident = derived.get("source_assay_identity")
+    if not isinstance(src_ident, Mapping) or len(src_ident) == 0:
+        raise ValueError(
+            "Missing mandatory intake-bound source_assay_identity in gate45_result.derived_summary "
+            "(REM-10 / ASTRA-01: detached late lot/product/tier attachment at export is prohibited; "
+            "bind observation.assay_identity BEFORE calling evaluate_gate45_stratified_debris_and_bridge)."
         )
-        authority_scope = "SYNTHETIC_SELF_TEST"
+    src_ident_map = dict(src_ident)
+
+    def _resolve_bound(
+        field_name: str,
+        arg_val: Optional[str],
+        fallback: Optional[str] = None,
+        *,
+        require_at_intake: bool = True,
+    ) -> str:
+        src_val = src_ident_map.get(field_name)
+        if require_at_intake and (not isinstance(src_val, str) or not src_val.strip()):
+            raise ValueError(
+                f"Missing mandatory intake-bound observation.assay_identity.{field_name!r} "
+                "(detached late attachment via exporter kwargs is prohibited under REM-10 / ASTRA-01)."
+            )
+        if src_val is not None and arg_val is not None and arg_val.strip() != src_val.strip():
+            raise ValueError(
+                f"Source-bound identity conflict on {field_name}: caller passed {arg_val!r} "
+                f"but assay_identity binds {src_val!r} (lot/product/tier laundering blocked)."
+            )
+        chosen = src_val if src_val is not None else (arg_val if arg_val is not None else fallback)
+        if not isinstance(chosen, str) or not chosen.strip():
+            raise ValueError(
+                f"Missing mandatory source-bound identity field {field_name!r} "
+                "(must be provided via observation.assay_identity; hardcoded defaults prohibited)."
+            )
+        return chosen.strip()
+
+    eff_record_id = _resolve_bound(
+        "record_id", record_id, fallback=f"REC-GATE45-{obs_sha[:12].upper()}", require_at_intake=False
+    )
+    eff_product_id = _resolve_bound("product_id", product_id)
+    if eff_product_id.strip().upper() in ("ISLET1_DESIGN_A_V080_REF", "ISLET1_DESIGN_A_V090_TBP_CANDIDATE"):
+        raise ValueError(f"Design A firewall violation: cannot export SHIELD record for {eff_product_id!r}.")
+    eff_lot_id = _resolve_bound("lot_id", lot_id)
+    eff_bank_id = _resolve_bound("bank_id", bank_id)
+    eff_bank_origin = _resolve_bound("bank_origin", bank_origin)
+    eff_construct_sha = _resolve_bound("construct_manifest_sha256", construct_manifest_sha256)
+    eff_arm_manifest_sha = _resolve_bound(
+        "canonical_arm_manifest_sha256",
+        canonical_arm_manifest_sha256,
+        fallback=g36.EXPECTED_ARM_MANIFEST_SHA256,
+        require_at_intake=False,
+    )
+    eff_tier = _resolve_bound("evidence_tier", evidence_tier)
+    if eff_tier not in ("AUTHENTICATED_ARCHIVED_WETLAB", "SYNTHETIC_FIXTURE"):
+        raise ValueError(f"Unsupported evidence_tier={eff_tier!r}")
+    if not _is_valid_hex64(eff_construct_sha):
+        raise ValueError(f"Invalid construct_manifest_sha256={eff_construct_sha!r}")
+
+    if eff_tier == "SYNTHETIC_FIXTURE":
+        if verdict == "PASS_GATE_45_STRATIFIED_DEBRIS_RECALL_AND_BRIDGE":
+            g36_decision = "SYNTHETIC_SELF_TEST_PASS"
+            g36_verdict = "PASS_DEBRIS_RECALL_FULL_CREDIT"
+            authority_scope = "SYNTHETIC_SELF_TEST"
+        else:
+            # REM-22: Never stamp SYNTHETIC_SELF_TEST_PASS on failed/held synthetic verdicts!
+            g36_decision = verdict
+            g36_verdict = verdict
+            authority_scope = "REJECTED_OR_HELD"
         bank_qualified = False
         promotion_authorized = False
     elif verdict == "PASS_GATE_45_STRATIFIED_DEBRIS_RECALL_AND_BRIDGE":
@@ -760,16 +996,33 @@ def export_gate36_live_gate32_record(
         bank_qualified = False
         promotion_authorized = False
 
+    if gate45_result.get("trackb_atg_triggered") is not False:
+        raise ValueError(
+            "Track-B ATG firewall violation: cannot export GATE-36 record unless "
+            f"gate45_result['trackb_atg_triggered'] is False (got {gate45_result.get('trackb_atg_triggered')!r})."
+        )
+    if "trackb_atg_triggered" in derived and derived["trackb_atg_triggered"] is not False:
+        raise ValueError(
+            "Track-B ATG firewall violation: cannot export GATE-36 record when "
+            f"derived_summary['trackb_atg_triggered'] is {derived['trackb_atg_triggered']!r}."
+        )
+    g32_base_res = gate45_result.get("gate32_base_result")
+    if isinstance(g32_base_res, Mapping) and "trackb_atg_triggered" in g32_base_res and g32_base_res["trackb_atg_triggered"] is not False:
+        raise ValueError(
+            "Track-B ATG firewall violation: cannot export GATE-36 record when "
+            f"gate32_base_result['trackb_atg_triggered'] is {g32_base_res['trackb_atg_triggered']!r}."
+        )
+
     rec: Dict[str, Any] = {
-        "record_id": record_id,
+        "record_id": eff_record_id,
         "gate_source": "GATE-32",
-        "product_id": product_id,
-        "lot_id": lot_id,
-        "bank_id": bank_id,
-        "bank_origin": bank_origin,
-        "canonical_arm_manifest_sha256": canonical_arm_manifest_sha256 or g36.EXPECTED_ARM_MANIFEST_SHA256,
-        "construct_manifest_sha256": construct_manifest_sha256 or g36.EXPECTED_FASTA_SHA256,
-        "evidence_tier": evidence_tier,
+        "product_id": eff_product_id,
+        "lot_id": eff_lot_id,
+        "bank_id": eff_bank_id,
+        "bank_origin": eff_bank_origin,
+        "canonical_arm_manifest_sha256": eff_arm_manifest_sha,
+        "construct_manifest_sha256": eff_construct_sha,
+        "evidence_tier": eff_tier,
         "decision": g36_decision,
         "authority_scope": authority_scope,
         "bank_qualified": bank_qualified,
@@ -780,6 +1033,8 @@ def export_gate36_live_gate32_record(
         "unrelated_recall_preserved": unrel_val,
         "part_a_on_target_unblocked_u95": derived.get("part_a_on_target_unblocked_u95"),
         "part_a_off_target_unblocked_u95_non_adjudicating": derived.get("part_a_off_target_unblocked_u95_non_adjudicating"),
+        "source_observation_sha256": obs_sha,
+        "enrollment_roster_sha256": roster_sha,
         "channel_a_credit_cap_f": gate45_result.get("channel_a_credit_cap_f"),
         "trackb_atg_triggered": gate45_result.get("trackb_atg_triggered"),
         "producer_gate_id": GATE_ID,
@@ -793,10 +1048,13 @@ def build_reference_passing_gate45_observation(
     shield_ifng: float = 80.0,
     n_low_baseline: int = 0,
     unrelated_retained_frac: float = 0.94,
+    assay_identity: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Any]:
     """Reference observation clearing Gate 32, Gate 45, and end-to-end Gate 36 live bridge."""
     g32 = _load_gate32_module()
     base = g32._build_valid_gate32_observation(shield_ifng=shield_ifng, n_low_baseline=n_low_baseline)
+    if assay_identity is not None:
+        base["assay_identity"] = copy.deepcopy(assay_identity)
     base["part_a_tcr_panel_whole_debris"]["control_groups"] = {
         "on_target_dq25_hip11": {
             "n_lines_tested": 3,
@@ -848,11 +1106,17 @@ def build_reference_passing_gate45_observation(
         },
     }
     donor_map = {}
+    donor_base_map = {}
     for idx, d in enumerate(base["part_b_six_arm_deconvolution"]["donors"]):
         donor_map[d["donor_id"]] = round(unrelated_retained_frac + 0.01 * ((idx % 3) - 1), 4)
+        donor_base_map[d["donor_id"]] = {
+            "baseline_stimulation_index": 6.0,
+            "baseline_net_ifng_pg_ml": 280.0,
+        }
     base["unrelated_recall_control"] = {
         "antigen_panel": "TETANUS_TOXOID_CLASS_II_CD4_RECALL",
         "donor_retained_recall_fracs": donor_map,
+        "donor_baseline_responsiveness": donor_base_map,
     }
     return base
 
@@ -1149,11 +1413,35 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
         "bank_origin": sh_base["live_gate32_debris_recall_record"]["bank_origin"],
         "construct_manifest_sha256": sh_base["live_gate32_debris_recall_record"]["construct_manifest_sha256"],
         "canonical_arm_manifest_sha256": sh_base["live_gate32_debris_recall_record"]["canonical_arm_manifest_sha256"],
+        "evidence_tier": "AUTHENTICATED_ARCHIVED_WETLAB",
     }
+    syn_meta = {**base_meta, "evidence_tier": "SYNTHETIC_FIXTURE"}
 
-    # T19: End-to-end Gate 36 PASS from real GATE-45 PASS output (all 14+5 fields sealed & verified!)
+    # Source-bound intake runs for bridge tests (REM-10 / ASTRA-01: identity bound BEFORE evaluation!)
+    r1_bound = evaluate_gate45_stratified_debris_and_bridge(
+        build_reference_passing_gate45_observation(assay_identity=base_meta), side_contract
+    )
+    r15_part_bound = evaluate_gate45_stratified_debris_and_bridge(
+        build_reference_passing_gate45_observation(shield_ifng=310.0, assay_identity=base_meta), side_contract
+    )
+    r14_low_bound = evaluate_gate45_stratified_debris_and_bridge(
+        build_reference_passing_gate45_observation(unrelated_retained_frac=0.55, assay_identity=base_meta), side_contract
+    )
+    obs_esc_bound = build_reference_passing_gate45_observation(assay_identity=base_meta)
+    obs_esc_bound["part_a_tcr_panel_whole_debris"]["control_groups"]["on_target_dq25_hip11"].update(
+        {"n_lines_tested": 3, "k_lines_unblocked": 1, "mean_suppression_pct": 80.0, "line_suppression_pcts": [60.0, 90.0, 90.0]}
+    )
+    r3_bound = evaluate_gate45_stratified_debris_and_bridge(obs_esc_bound, side_contract)
+    r1_syn_bound = evaluate_gate45_stratified_debris_and_bridge(
+        build_reference_passing_gate45_observation(assay_identity=syn_meta), side_contract
+    )
+    obs_esc_syn = copy.deepcopy(obs_esc_bound)
+    obs_esc_syn["assay_identity"] = copy.deepcopy(syn_meta)
+    r3_syn_bound = evaluate_gate45_stratified_debris_and_bridge(obs_esc_syn, side_contract)
+
+    # T19: End-to-end Gate 36 PASS from real source-bound GATE-45 PASS output (all 14+5+provenance fields sealed & verified!)
     sh_pass = copy.deepcopy(sh_base)
-    rec_pass = export_gate36_live_gate32_record(r1, **base_meta)
+    rec_pass = export_gate36_live_gate32_record(r1_bound)
     sh_pass["live_gate32_debris_recall_record"] = rec_pass
     st_pass = g36.build_trusted_store_for_obs(sh_pass, store_key_mode="both")
     g36_pass = g36.evaluate_gate34_shield_sel(sh_pass, arm_manifest, trusted_evidence_store=st_pass)
@@ -1165,9 +1453,9 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
         f"g36_decision={g36_pass['decision']}, promo={g36_pass['promotion_authorized']}",
     )
 
-    # T20: End-to-end Gate 36 HOLD on real GATE-45 partial epitope coverage output
+    # T20: End-to-end Gate 36 HOLD on real source-bound GATE-45 partial epitope coverage output
     sh_part = copy.deepcopy(sh_base)
-    rec_part = export_gate36_live_gate32_record(r15_part, **base_meta)
+    rec_part = export_gate36_live_gate32_record(r15_part_bound)
     sh_part["live_gate32_debris_recall_record"] = rec_part
     st_part = g36.build_trusted_store_for_obs(sh_part, store_key_mode="both")
     g36_part = g36.evaluate_gate34_shield_sel(sh_part, arm_manifest, trusted_evidence_store=st_part)
@@ -1180,9 +1468,9 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
         f"g36_decision={g36_part['decision']}",
     )
 
-    # T21: End-to-end Gate 36 FAIL on real GATE-45 unrelated_recall_preserved=False output
+    # T21: End-to-end Gate 36 FAIL on real source-bound GATE-45 unrelated_recall_preserved=False output
     sh_badu = copy.deepcopy(sh_base)
-    rec_badu = export_gate36_live_gate32_record(r14_low, **base_meta)
+    rec_badu = export_gate36_live_gate32_record(r14_low_bound)
     sh_badu["live_gate32_debris_recall_record"] = rec_badu
     st_badu = g36.build_trusted_store_for_obs(sh_badu, store_key_mode="both")
     g36_badu = g36.evaluate_gate34_shield_sel(sh_badu, arm_manifest, trusted_evidence_store=st_badu)
@@ -1195,9 +1483,9 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
         f"g36_decision={g36_badu['decision']}",
     )
 
-    # T22: End-to-end Gate 36 rejects real GATE-45 Part A on-target escape HOLD output
+    # T22: End-to-end Gate 36 rejects real source-bound GATE-45 Part A on-target escape HOLD output
     sh_esc = copy.deepcopy(sh_base)
-    rec_esc = export_gate36_live_gate32_record(r3, **base_meta)
+    rec_esc = export_gate36_live_gate32_record(r3_bound)
     sh_esc["live_gate32_debris_recall_record"] = rec_esc
     st_esc = g36.build_trusted_store_for_obs(sh_esc, store_key_mode="both")
     g36_esc = g36.evaluate_gate34_shield_sel(sh_esc, arm_manifest, trusted_evidence_store=st_esc)
@@ -1211,8 +1499,8 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
     )
 
     # T23: Incomplete assay-validity HOLDs (r15_lowb, r14_miss) return None from exporter -> Gate 36 stays clean HOLD!
-    rec_inc_lowb = export_gate36_live_gate32_record(r15_lowb, **base_meta)
-    rec_inc_miss = export_gate36_live_gate32_record(r14_miss, **base_meta)
+    rec_inc_lowb = export_gate36_live_gate32_record(r15_lowb)
+    rec_inc_miss = export_gate36_live_gate32_record(r14_miss)
     sh_inc = copy.deepcopy(sh_base)
     sh_inc.pop("live_gate32_debris_recall_record")
     st_inc = g36.build_trusted_store_for_obs(sh_inc, store_key_mode="both")
@@ -1226,8 +1514,8 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
         f"inc_lowb={rec_inc_lowb}, inc_miss={rec_inc_miss}, g36={g36_inc['decision']}",
     )
 
-    # T24: SYNTHETIC_FIXTURE evidence tier emits coherent authority tuple passing Gate 36 coherence check!
-    rec_syn = export_gate36_live_gate32_record(r1, evidence_tier="SYNTHETIC_FIXTURE", **base_meta)
+    # T24: SYNTHETIC_FIXTURE evidence tier emits coherent authority tuple on PASS AND rejects failed verdicts (REM-22)!
+    rec_syn = export_gate36_live_gate32_record(r1_syn_bound)
     syn_fails: List[str] = []
     syn_incoh = g36._check_authority_tuple_coherence(
         rec_syn,
@@ -1250,6 +1538,104 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
     # T26: Universal POLICY_OPTION_1 anti-ATG invariant across every evaluated GATE-45 run
     all_runs = [r1, r2, r3, r4, r5, r6, r6b, r7k, r7m, r8a, r8b, r9_pan, r10_cef, r11_ch, r12_gh, r13_in, r14_miss, r14_low, r15_part, r15_lowb, r16_b1, r16_b2, r18_huge]
     _rec("T26_universal_trackb_atg_triggered_false_firewall", all(r["trackb_atg_triggered"] is False for r in all_runs), f"checked={len(all_runs)}_runs")
+
+    # T27 (REM-07): Pan-DQ broadening suppressing nontarget_dq_cpep_or_insa is blocked!
+    obs_pandq = build_reference_passing_gate45_observation()
+    obs_pandq["part_a_tcr_panel_whole_debris"]["control_groups"]["nontarget_dq_cpep_or_insa"].update({
+        "n_lines_tested": 2, "k_lines_unblocked": 0, "mean_suppression_pct": 92.0, "line_suppression_pcts": [90.0, 94.0],
+    })
+    r27 = evaluate_gate45_stratified_debris_and_bridge(obs_pandq, side_contract)
+    _rec(
+        "T27_rem07_nontarget_dq_pan_dq_suppression_blocked",
+        r27["exit_code"] == 2 and r27["verdict"] == "HOLD_DEC149_PART_A_OFFTARGET_NONSPECIFIC_SUPPRESSION" and r27["trackb_atg_triggered"] is False,
+        r27["verdict"],
+    )
+
+    # T28 (REM-07): Off-target exacerbated autoimmune flare (< -20%) is blocked!
+    obs_oflare = build_reference_passing_gate45_observation()
+    obs_oflare["part_a_tcr_panel_whole_debris"]["control_groups"]["hla_dr_islet_hip_or_drb4"].update({
+        "n_lines_tested": 2, "k_lines_unblocked": 2, "mean_suppression_pct": -15.0, "line_suppression_pcts": [-35.0, 5.0],
+    })
+    r28 = evaluate_gate45_stratified_debris_and_bridge(obs_oflare, side_contract)
+    _rec(
+        "T28_rem07_offtarget_flare_below_neg20_blocked",
+        r28["exit_code"] == 2 and r28["verdict"] == "HOLD_DEC149_PART_A_OFFTARGET_NONSPECIFIC_SUPPRESSION" and r28["trackb_atg_triggered"] is False,
+        r28["verdict"],
+    )
+
+    # T29 (REM-07): Strict Class-II panel allowlist blocks CMV HLA-A2 8mer AND dead unrelated baseline blocked!
+    obs_a2 = build_reference_passing_gate45_observation()
+    obs_a2["unrelated_recall_control"]["antigen_panel"] = "CMV_PP65_HLA_A2_NLVPMVATV_8MER"
+    r29a = evaluate_gate45_stratified_debris_and_bridge(obs_a2, side_contract)
+    obs_dead_u = build_reference_passing_gate45_observation()
+    obs_dead_u["unrelated_recall_control"]["donor_baseline_responsiveness"]["T1D_DEBRIS_DONOR_01"]["baseline_stimulation_index"] = 1.1
+    r29b = evaluate_gate45_stratified_debris_and_bridge(obs_dead_u, side_contract)
+    _rec(
+        "T29_rem07_strict_class_ii_allowlist_and_unrelated_baseline_enforced",
+        r29a["verdict"] == "HOLD_DEC149_MISSING_UNRELATED_RECALL_CONTROL"
+        and r29b["verdict"] == "HOLD_DEC149_MISSING_UNRELATED_RECALL_CONTROL",
+        f"a2={r29a['verdict']}, dead_u={r29b['verdict']}",
+    )
+
+    # T30 (REM-10 / ASTRA-01): Source-bound identity blocks lot laundering, detached late sealing, Design-A SHIELD, & defaults!
+    obs_bound = build_reference_passing_gate45_observation(assay_identity=base_meta)
+    r30 = evaluate_gate45_stratified_debris_and_bridge(obs_bound, side_contract)
+    launder_blocked = False
+    try:
+        export_gate36_live_gate32_record(r30, lot_id="LAUNDERED_DIFFERENT_LOT_999")
+    except ValueError:
+        launder_blocked = True
+    detached_late_blocked = False
+    try:
+        # Exact ASTRA-01 exploit: r1 had NO assay_identity at intake; late kwargs MUST fail closed!
+        export_gate36_live_gate32_record(r1, **base_meta)
+    except ValueError:
+        detached_late_blocked = True
+    no_default_blocked = False
+    try:
+        export_gate36_live_gate32_record(r1)
+    except ValueError:
+        no_default_blocked = True
+    da_obs = build_reference_passing_gate45_observation(assay_identity={**base_meta, "product_id": "ISLET1_DESIGN_A_V080_REF"})
+    da_blocked = evaluate_gate45_stratified_debris_and_bridge(da_obs, side_contract)["verdict"] == "HOLD_INVALID_OR_MISSING_INPUT"
+    rec_bound_ok = export_gate36_live_gate32_record(r30)
+    _rec(
+        "T30_rem10_source_bound_identity_blocks_laundering_and_defaults",
+        launder_blocked and detached_late_blocked and no_default_blocked and da_blocked and rec_bound_ok is not None and rec_bound_ok["lot_id"] == base_meta["lot_id"],
+        f"launder={launder_blocked}, detached_late={detached_late_blocked}, no_default={no_default_blocked}, da={da_blocked}",
+    )
+
+    # T31 (REM-22): SYNTHETIC_FIXTURE failed/held verdict NEVER stamps SYNTHETIC_SELF_TEST_PASS!
+    rec_syn_fail = export_gate36_live_gate32_record(r3_syn_bound)
+    _rec(
+        "T31_rem22_synthetic_failed_verdict_never_stamped_pass",
+        rec_syn_fail is not None
+        and rec_syn_fail["decision"] == "HOLD_DEC149_PART_A_ONTARGET_ESCAPE_BOUND_EXCEEDED"
+        and rec_syn_fail["authority_scope"] == "REJECTED_OR_HELD",
+        f"decision={rec_syn_fail['decision'] if rec_syn_fail else None}",
+    )
+
+    # T32 (REM-08): Gate 36 rejects spoofed legacy GATE-32 record with part_a U95 > 0.30 or producer_gate_id != GATE-45!
+    sh_leg = copy.deepcopy(sh_base)
+    g32_leg = copy.deepcopy(sh_leg["live_gate32_debris_recall_record"])
+    g32_leg["producer_gate_id"] = "GATE-32-LEGACY"
+    sh_leg["live_gate32_debris_recall_record"] = g36.seal_evidence_record(g32_leg)
+    st_leg = g36.build_trusted_store_for_obs(sh_leg, store_key_mode="both")
+    r32_leg = g36.evaluate_gate34_shield_sel(sh_leg, arm_manifest, trusted_evidence_store=st_leg)
+    sh_u95 = copy.deepcopy(sh_base)
+    g32_u95 = copy.deepcopy(sh_u95["live_gate32_debris_recall_record"])
+    g32_u95["part_a_on_target_unblocked_u95"] = 0.4291
+    sh_u95["live_gate32_debris_recall_record"] = g36.seal_evidence_record(g32_u95)
+    st_u95 = g36.build_trusted_store_for_obs(sh_u95, store_key_mode="both")
+    r32_u95 = g36.evaluate_gate34_shield_sel(sh_u95, arm_manifest, trusted_evidence_store=st_u95)
+    _rec(
+        "T32_rem08_gate36_enforces_gate45_producer_and_parta_u95",
+        r32_leg["verdict"] == "FAIL"
+        and any("LIVE_GATE32_PRODUCER_GATE_NOT_GATE45_FAIL" in x for x in r32_leg["reasons"])
+        and r32_u95["verdict"] == "FAIL"
+        and any("LIVE_GATE32_PART_A_ONTARGET_U95_GT_0P30_FAIL" in x for x in r32_u95["reasons"]),
+        f"leg={r32_leg['verdict']}, u95={r32_u95['verdict']}",
+    )
 
     return results
 
@@ -1277,8 +1663,9 @@ def build_receipt(side_contract: Dict[str, Any]) -> Dict[str, Any]:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="GATE-45 (IIP-0068 / DEC-149) Stratified Gate 32 Part A & Gate 36 Bridge Verifier")
     parser.add_argument("--evaluate-assay", type=Path, default=None, help="Evaluate a Gate 32/45 JSON observation (exit 0/2)")
-    parser.add_argument("--emit-gate36-record", action="store_true", help="Include sealed v2_round5_unified Gate 36 live_gate32_debris_recall_record in JSON output")
+    parser.add_argument("--emit-gate36-record", action="store_true", help="Include sealed v2_round5_unified Gate 36 live_gate32_debris_recall_record in JSON output (requires observation.assay_identity)")
     parser.add_argument("--write-receipt", action="store_true", help="Write pinned verification receipt JSON")
+    parser.add_argument("--check", action="store_true", help="Verify on-disk verification receipt is byte-identical (fail-closed)")
     args = parser.parse_args(argv)
 
     side_contract = json.loads(SIDE_CONTRACT_PATH.read_text(encoding="utf-8"))
@@ -1304,13 +1691,32 @@ def main(argv: Optional[List[str]] = None) -> int:
             return 2
         res = evaluate_gate45_stratified_debris_and_bridge(parsed, side_contract)
         if args.emit_gate36_record:
-            res["gate36_live_gate32_debris_recall_record"] = export_gate36_live_gate32_record(res)
+            try:
+                rec = export_gate36_live_gate32_record(res)
+            except ValueError as exc:
+                res["verdict"] = "HOLD_INVALID_OR_MISSING_INPUT"
+                res["exit_code"] = 2
+                res["channel_a_credit_cap_f"] = 0.0
+                res["trackb_retirement_authorized"] = False
+                res["reasons"] = list(dict.fromkeys(list(res.get("reasons") or []) + [f"Gate 36 bridge identity error: {exc}"]))
+                print(json.dumps(res, indent=2))
+                return 2
+            res["live_gate32_debris_recall_record"] = rec
+            res["gate36_live_gate32_debris_recall_record"] = rec
         print(json.dumps(res, indent=2))
         return int(res["exit_code"])
 
     receipt = build_receipt(side_contract)
+    rendered = json.dumps(receipt, indent=2) + "\n"
     if args.write_receipt:
-        DEFAULT_RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+        DEFAULT_RECEIPT_PATH.write_text(rendered, encoding="utf-8")
+    if args.check:
+        if not DEFAULT_RECEIPT_PATH.is_file():
+            print(f"FAIL: Missing receipt {DEFAULT_RECEIPT_PATH}", file=sys.stderr)
+            return 1
+        if DEFAULT_RECEIPT_PATH.read_text(encoding="utf-8") != rendered:
+            print(f"FAIL: On-disk receipt {DEFAULT_RECEIPT_PATH.name} does not match recomputed output", file=sys.stderr)
+            return 1
     print(
         f"{'PASS' if receipt['overall_status'] == 'PASSED' else 'FAIL'}: "
         f"{GATE_ID} ({CONTRIBUTION_ID} / {DECISION_ID}) "

@@ -64,6 +64,11 @@ if str(SCRIPTS_DIR) not in sys.path:
 import rank_islet1_stacks as rank_mod  # noqa: E402
 import run_layer4_tissue_and_metabolic_twin as l4  # noqa: E402
 
+
+def _require(cond: bool, msg: str = "IIP-0033 invariant failed") -> None:
+    if not cond:
+        raise RuntimeError(msg)
+
 DEFAULT_OUT_PATH = ROOT / "data" / "extracted" / "iip0033_bilayer_and_respirometry_verification_v0.8.0.json"
 
 # Canonical OpenIslet Layer-4 physical constants
@@ -85,7 +90,7 @@ VOL_500K_CM3 = DOSE_IEQ * VOL_IEQ                     # 0.883573 cm^3
 def _stable_mass_balance_err(raw_err: float) -> float:
     """Assert strict < 1e-10 mass-balance conservation while clamping sub-1e-10 BLAS/NumPy ULP noise for byte-exact cross-runtime --check."""
     err = abs(float(raw_err))
-    assert math.isfinite(err) and err < 1e-10, f"Mass balance residual exceeded 1e-10: {raw_err!r}"
+    _require((math.isfinite(err) and err < 1e-10), f"Mass balance residual exceeded 1e-10: {raw_err!r}")
     return 0.0 if err < 1e-10 else round(err, 10)
 
 
@@ -402,7 +407,7 @@ def _type7_quantile(vals: Sequence[float], p: float) -> float:
     """Exact pure-Python Hyndman-Fan Type 7 linear quantile (matches numpy.quantile(..., method='linear'))."""
     s = sorted(float(x) for x in vals)
     n = len(s)
-    assert n >= 1
+    _require(n >= 1, 'IIP-0033 invariant failed at line 405')
     if n == 1:
         return s[0]
     idx = p * (n - 1)
@@ -433,10 +438,8 @@ def verify_type7_finite_sample_cubic_mean_bounds() -> Dict[str, Any]:
             b = compute_type7_finite_sample_cubic_mean_bounds_iip0033(
                 d_min=d_min, p05=p05, p95=p95, d_max=d_max, sample_n=n
             )
-            assert b["feasible"] is True
-            assert b["d_rms3_lb"] - 1e-9 <= d_rms3 <= b["d_rms3_ub"] + 1e-9, (
-                f"Finite-sample Type-7 bound failed at N={n}: {b['d_rms3_lb']} <= {d_rms3} <= {b['d_rms3_ub']}"
-            )
+            _require(b["feasible"] is True, 'IIP-0033 invariant failed at line 436')
+            _require((b["d_rms3_lb"] - 1e-9 <= d_rms3 <= b["d_rms3_ub"] + 1e-9), f"Finite-sample Type-7 bound failed at N={n}: {b['d_rms3_lb']} <= {d_rms3} <= {b['d_rms3_ub']}")
             checked_cases += 1
 
     # Explicit N = 18 counterexample (17x10 + 1x300): exact joint constraints force unique vector (lb == ub == 114.4954 um)
@@ -448,19 +451,19 @@ def verify_type7_finite_sample_cubic_mean_bounds() -> Dict[str, Any]:
         d_min=10.0, p05=p05_18, p95=p95_18, d_max=300.0, sample_n=18
     )
     asymp_ub_18 = (0.05 * (p05_18 ** 3) + 0.90 * (p95_18 ** 3) + 0.05 * (300.0 ** 3)) ** (1.0 / 3.0)
-    assert abs(p05_18 - 10.0) < 1e-12 and abs(p95_18 - 53.5) < 1e-12
-    assert d_rms3_18 > asymp_ub_18  # proves why N-aware bound is required for small finite N
-    assert b_18["feasible"] is True
-    assert abs(b_18["d_rms3_lb"] - d_rms3_18) < 1e-9 and abs(b_18["d_rms3_ub"] - d_rms3_18) < 1e-9
+    _require(abs(p05_18 - 10.0) < 1e-12 and abs(p95_18 - 53.5) < 1e-12, 'IIP-0033 invariant failed at line 451')
+    _require(d_rms3_18 > asymp_ub_18, 'IIP-0033 invariant failed at line 452')  # proves why N-aware bound is required for small finite N
+    _require(b_18["feasible"] is True, 'IIP-0033 invariant failed at line 453')
+    _require(abs(b_18["d_rms3_lb"] - d_rms3_18) < 1e-9 and abs(b_18["d_rms3_ub"] - d_rms3_18) < 1e-9, 'IIP-0033 invariant failed at line 454')
 
     # Explicit N = 200 pinned-extremum counterexample (min=p05=p95=58, max=70, claimed d_rms3=58.001 < exact lb=58.0732)
     b_200_pin = compute_type7_finite_sample_cubic_mean_bounds_iip0033(
         d_min=58.0, p05=58.0, p95=58.0, d_max=70.0, sample_n=200
     )
     exact_200_lb = ((199.0 * (58.0 ** 3) + 1.0 * (70.0 ** 3)) / 200.0) ** (1.0 / 3.0)
-    assert b_200_pin["feasible"] is True
-    assert abs(b_200_pin["d_rms3_lb"] - exact_200_lb) < 1e-9
-    assert b_200_pin["d_rms3_lb"] > 58.001
+    _require(b_200_pin["feasible"] is True, 'IIP-0033 invariant failed at line 461')
+    _require(abs(b_200_pin["d_rms3_lb"] - exact_200_lb) < 1e-9, 'IIP-0033 invariant failed at line 462')
+    _require(b_200_pin["d_rms3_lb"] > 58.001, 'IIP-0033 invariant failed at line 463')
 
     # Explicit N = 200 joint-constraint counterexample (min=58, p05=p95=65, max=68 -> x[9..190]=65, exact lb=64.7323, ub=65.1098)
     b_200_joint = compute_type7_finite_sample_cubic_mean_bounds_iip0033(
@@ -468,10 +471,10 @@ def verify_type7_finite_sample_cubic_mean_bounds() -> Dict[str, Any]:
     )
     exact_200_joint_lb = ((9.0 * (58.0 ** 3) + 190.0 * (65.0 ** 3) + (68.0 ** 3)) / 200.0) ** (1.0 / 3.0)
     exact_200_joint_ub = (((58.0 ** 3) + 190.0 * (65.0 ** 3) + 9.0 * (68.0 ** 3)) / 200.0) ** (1.0 / 3.0)
-    assert b_200_joint["feasible"] is True
-    assert abs(b_200_joint["d_rms3_lb"] - exact_200_joint_lb) < 1e-9
-    assert abs(b_200_joint["d_rms3_ub"] - exact_200_joint_ub) < 1e-9
-    assert 64.71 < b_200_joint["d_rms3_lb"] - 1e-9 and b_200_joint["d_rms3_lb"] <= 64.74 <= b_200_joint["d_rms3_ub"]
+    _require(b_200_joint["feasible"] is True, 'IIP-0033 invariant failed at line 471')
+    _require(abs(b_200_joint["d_rms3_lb"] - exact_200_joint_lb) < 1e-9, 'IIP-0033 invariant failed at line 472')
+    _require(abs(b_200_joint["d_rms3_ub"] - exact_200_joint_ub) < 1e-9, 'IIP-0033 invariant failed at line 473')
+    _require(64.71 < b_200_joint["d_rms3_lb"] - 1e-9 and b_200_joint["d_rms3_lb"] <= 64.74 <= b_200_joint["d_rms3_ub"], 'IIP-0033 invariant failed at line 474')
 
     return {
         "n_range_verified": [2, 500],
@@ -547,7 +550,7 @@ def solve_design_z_supercell_fixed_pitch(
 ) -> Dict[str, Any]:
     """Fixed-pitch (p = 104.1604 um for 65 um @ 1,500 IEQ/cm^2) 2x2 or 1x1 supercell 3D FVM."""
     n_side = int(round(math.sqrt(len(top_diams_um))))
-    assert len(top_diams_um) == n_side * n_side and len(bot_diams_um) == n_side * n_side
+    _require(len(top_diams_um) == n_side * n_side and len(bot_diams_um) == n_side * n_side, 'IIP-0033 invariant failed at line 550')
     r_nom_cm = 0.5 * nominal_d_um * 1e-4
     v_nom = (4.0 / 3.0) * math.pi * (r_nom_cm ** 3)
     n_layer_nom = 0.5 * ((nominal_loading_ieq_cm2 * VOL_IEQ) / v_nom)
@@ -587,7 +590,7 @@ def solve_design_z_supercell_fixed_pitch(
             v_true = (4.0 / 3.0) * math.pi * (r_cm ** 3)
             tot_vol += v_true
             msk = (pdist(X, cx) ** 2 + pdist(Y, cy) ** 2 + (Z - z_sign * z_c_cm) ** 2) <= (r_cm ** 2)
-            assert not np.any(in_any & msk), f"Overlap in {label}"
+            _require((not np.any(in_any & msk)), f"Overlap in {label}")
             in_any |= msk
             v_vox = float(np.sum(msk)) * dv
             vmax[msk] = (VMAX_PURE * ocr_mult) * (v_true / v_vox)
@@ -655,7 +658,7 @@ def solve_route1_supercell_fixed_pitch(
 ) -> Dict[str, Any]:
     """Fixed-pitch (p = 104.1604 um) supercell 3D FVM for chronic vascularized Route 1 pouch (k_perf=0.1358 s^-1, zero active CaO2 source)."""
     n_side = int(round(math.sqrt(len(top_diams_um))))
-    assert len(top_diams_um) == n_side * n_side and len(bot_diams_um) == n_side * n_side
+    _require(len(top_diams_um) == n_side * n_side and len(bot_diams_um) == n_side * n_side, 'IIP-0033 invariant failed at line 658')
     r_nom_cm = 0.5 * nominal_d_um * 1e-4
     v_nom = (4.0 / 3.0) * math.pi * (r_nom_cm ** 3)
     n_face_nom = 0.5 * ((nominal_loading_ieq_cm2 * VOL_IEQ) / v_nom)
@@ -697,7 +700,7 @@ def solve_route1_supercell_fixed_pitch(
             v_true = (4.0 / 3.0) * math.pi * (r_cm ** 3)
             tot_vol += v_true
             msk = (pdist(X, cx) ** 2 + pdist(Y, cy) ** 2 + (Z - z_sign * z_c_cm) ** 2) <= (r_cm ** 2)
-            assert not np.any(in_sph & msk), f"Overlap in {label}"
+            _require((not np.any(in_sph & msk)), f"Overlap in {label}")
             in_sph |= msk
             v_vox = float(np.sum(msk)) * dv
             vmax[msk] = (VMAX_PURE * ocr_mult) * (v_true / v_vox)
@@ -835,8 +838,8 @@ def solve_3d_preperf_microtrack_fvm(
             centers.append((f"ring_{k}", 0.75 * l_x_cm, r_off_cm * math.cos(ang), r_off_cm * math.sin(ang)))
         for tag, xc, yc, zc in centers:
             msk = (pdist_x(X, xc) ** 2 + (Y - yc) ** 2 + (Z - zc) ** 2) <= (r_cl_cm ** 2)
-            assert not np.any(in_any_cl & msk), f"Strict non-overlap violation in {label} ({tag})"
-            assert np.all(in_lumen[msk]), f"Sphere protruded outside lumen in {label} ({tag})"
+            _require((not np.any(in_any_cl & msk)), f"Strict non-overlap violation in {label} ({tag})")
+            _require((np.all(in_lumen[msk])), f"Sphere protruded outside lumen in {label} ({tag})")
             in_any_cl |= msk
             v_vox = float(np.sum(msk)) * dv
             vmax[msk] = (VMAX_PURE * ocr_mult * gsis_mult) * (v_cl / v_vox)
@@ -927,24 +930,24 @@ def verify_respirometry_contract() -> Dict[str, Any]:
         }
 
     # Exact assertions locking all published Agilent hardware specifications
-    assert static_regimes["governing_minus10pct_14p94uL_krbh_1p27"]["max_ieq_5pct_gsis_1p5x_ge25"] == 9
-    assert static_regimes["governing_minus10pct_14p94uL_krbh_1p27"]["max_ieq_21pct_fccp_2p5x_ge120"] == 16
-    assert abs(static_regimes["governing_minus10pct_14p94uL_krbh_1p27"]["pred_16_ieq_21pct_fccp2p5_mmhg"] - 120.61) <= 0.01
-    assert static_regimes["screen_displaced_14p00uL_krbh_1p27"]["max_ieq_21pct_fccp_2p5x_ge120"] == 15
-    assert static_regimes["agilent_xf24_faq_9p87uL_krbh_1p27"]["max_ieq_5pct_gsis_1p5x_ge25"] == 6
-    assert static_regimes["agilent_xf24_faq_9p87uL_krbh_1p27"]["max_ieq_21pct_fccp_2p5x_ge120"] == 10
-    assert static_regimes["agilent_xf24_faq_9p87uL_krbh_1p27"]["pred_9_ieq_5pct_gsis1p5_mmhg"] == 20.96
-    assert static_regimes["agilent_xf24_faq_9p87uL_krbh_1p27"]["pred_16_ieq_21pct_fccp2p5_mmhg"] == 105.84
+    _require(static_regimes["governing_minus10pct_14p94uL_krbh_1p27"]["max_ieq_5pct_gsis_1p5x_ge25"] == 9, 'IIP-0033 invariant failed at line 930')
+    _require(static_regimes["governing_minus10pct_14p94uL_krbh_1p27"]["max_ieq_21pct_fccp_2p5x_ge120"] == 16, 'IIP-0033 invariant failed at line 931')
+    _require(abs(static_regimes["governing_minus10pct_14p94uL_krbh_1p27"]["pred_16_ieq_21pct_fccp2p5_mmhg"] - 120.61) <= 0.01, 'IIP-0033 invariant failed at line 932')
+    _require(static_regimes["screen_displaced_14p00uL_krbh_1p27"]["max_ieq_21pct_fccp_2p5x_ge120"] == 15, 'IIP-0033 invariant failed at line 933')
+    _require(static_regimes["agilent_xf24_faq_9p87uL_krbh_1p27"]["max_ieq_5pct_gsis_1p5x_ge25"] == 6, 'IIP-0033 invariant failed at line 934')
+    _require(static_regimes["agilent_xf24_faq_9p87uL_krbh_1p27"]["max_ieq_21pct_fccp_2p5x_ge120"] == 10, 'IIP-0033 invariant failed at line 935')
+    _require(static_regimes["agilent_xf24_faq_9p87uL_krbh_1p27"]["pred_9_ieq_5pct_gsis1p5_mmhg"] == 20.96, 'IIP-0033 invariant failed at line 936')
+    _require(static_regimes["agilent_xf24_faq_9p87uL_krbh_1p27"]["pred_16_ieq_21pct_fccp2p5_mmhg"] == 105.84, 'IIP-0033 invariant failed at line 937')
 
     # Primary flow-through perifusion modeled on Sweet 2008 methodological precedent
     ft_lead = compute_sweet2008_flow_through_po2_out_iip0033(
         n_ieq=200.0, flow_uL_min=200.0, alpha_mol_cm3_mmhg=ALPHA_KRBH, ocr_whole_prep_pmol_min_ieq=ocr_whole_pmol
     )
-    assert ft_lead["p_out_5pct_basal_1p0x_mmhg"] == 32.07
-    assert ft_lead["p_out_5pct_gsis_1p5x_mmhg"] == 30.28
-    assert ft_lead["p_out_5pct_gsis_2p0x_mmhg"] == 28.49
-    assert ft_lead["p_out_5pct_fccp_2p5x_mmhg"] == 26.70
-    assert ft_lead["all_4_states_ge_25mmhg"] is True and ft_lead["passes_primary_spec"] is True
+    _require(ft_lead["p_out_5pct_basal_1p0x_mmhg"] == 32.07, 'IIP-0033 invariant failed at line 943')
+    _require(ft_lead["p_out_5pct_gsis_1p5x_mmhg"] == 30.28, 'IIP-0033 invariant failed at line 944')
+    _require(ft_lead["p_out_5pct_gsis_2p0x_mmhg"] == 28.49, 'IIP-0033 invariant failed at line 945')
+    _require(ft_lead["p_out_5pct_fccp_2p5x_mmhg"] == 26.70, 'IIP-0033 invariant failed at line 946')
+    _require(ft_lead["all_4_states_ge_25mmhg"] is True and ft_lead["passes_primary_spec"] is True, 'IIP-0033 invariant failed at line 947')
 
     return {
         "capture_screen_pore_size_um": 125.0,
@@ -964,7 +967,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
     d_comp_68 = (2.0 * (65.0 ** 3) - (68.0 ** 3)) ** (1.0 / 3.0)
     d_comp_70 = (2.0 * (65.0 ** 3) - (70.0 ** 3)) ** (1.0 / 3.0)
     fixed_pitch_um = math.sqrt(1.0 / (0.5 * 1500.0 * VOL_IEQ / ((4.0 / 3.0) * math.pi * (32.5e-4 ** 3)))) * 1e4
-    assert abs(fixed_pitch_um - 104.1604) < 1e-4
+    _require(abs(fixed_pitch_um - 104.1604) < 1e-4, 'IIP-0033 invariant failed at line 967')
 
     # Verify GY-027 monolayer fixed-pitch vs re-derived 75 um packing gap
     mono_p65_um = math.sqrt(1.0 / (1500.0 * VOL_IEQ / ((4.0 / 3.0) * math.pi * (32.5e-4 ** 3)))) * 1e4
@@ -976,8 +979,8 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
         "mono_75um_rederived_pitch_um": round(mono_p75_um, 4),
         "mono_75um_rederived_gap_um": round(mono_p75_um - 75.0, 2),
     }
-    assert gy027_packing_check["mono_75um_under_fixed_65um_pitch_gap_um"] == -1.35
-    assert gy027_packing_check["mono_75um_rederived_gap_um"] == 16.29
+    _require(gy027_packing_check["mono_75um_under_fixed_65um_pitch_gap_um"] == -1.35, 'IIP-0033 invariant failed at line 979')
+    _require(gy027_packing_check["mono_75um_rederived_gap_um"] == 16.29, 'IIP-0033 invariant failed at line 980')
 
     pass_runs: List[Dict[str, Any]] = []
     hold_runs: List[Dict[str, Any]] = []
@@ -992,7 +995,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             bed_po2_mmhg=30.0, standoff_um=15.0, standoff_d_factor=1.0,
             d_gel_cm2_s=D_GEL_CHRON, k_perf_s_inv=K_PERF_CHRON, nx_tot=nx_t, nz=nz_dz,
         )
-        assert r_z30["passes_15_and_5"]
+        _require(r_z30["passes_15_and_5"], 'IIP-0033 invariant failed at line 995')
         pass_runs.append(r_z30)
 
         r_z35 = solve_design_z_supercell_fixed_pitch(
@@ -1003,7 +1006,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             bed_po2_mmhg=35.0, standoff_um=15.0, standoff_d_factor=1.0 / 3.0,
             d_gel_cm2_s=D_GEL_CHRON, k_perf_s_inv=K_PERF_CHRON, nx_tot=nx_t, nz=nz_dz,
         )
-        assert r_z35["passes_15_and_5"]
+        _require(r_z35["passes_15_and_5"], 'IIP-0033 invariant failed at line 1006')
         pass_runs.append(r_z35)
 
         r_r1n = solve_route1_supercell_fixed_pitch(
@@ -1012,7 +1015,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             bot_diams_um=[65.0, 65.0, 65.0, 65.0],
             slab_um=390.0, ocr_mult=1.097, standoff_phys_um=15.0, nx_tot=nx_t, nz=nz_r1,
         )
-        assert r_r1n["passes_15_and_5"]
+        _require(r_r1n["passes_15_and_5"], 'IIP-0033 invariant failed at line 1015')
         pass_runs.append(r_r1n)
 
         r_r1s2 = solve_route1_supercell_fixed_pitch(
@@ -1021,7 +1024,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             bot_diams_um=[65.0, 65.0, 65.0, 65.0],
             slab_um=390.0, staggered=False, ocr_mult=1.097 * 1.10, standoff_phys_um=16.5, nx_tot=nx_t, nz=nz_r1,
         )
-        assert r_r1s2["passes_15_and_5"]
+        _require(r_r1s2["passes_15_and_5"], 'IIP-0033 invariant failed at line 1024')
         pass_runs.append(r_r1s2)
 
         r_r1n_stag = solve_route1_supercell_fixed_pitch(
@@ -1030,7 +1033,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             bot_diams_um=[65.0, 65.0, 65.0, 65.0],
             slab_um=390.0, staggered=True, ocr_mult=1.097, standoff_phys_um=15.0, nx_tot=nx_t, nz=nz_r1,
         )
-        assert r_r1n_stag["passes_15_and_5"]
+        _require(r_r1n_stag["passes_15_and_5"], 'IIP-0033 invariant failed at line 1033')
         pass_runs.append(r_r1n_stag)
 
         r_r1s2_stag = solve_route1_supercell_fixed_pitch(
@@ -1039,7 +1042,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             bot_diams_um=[65.0, 65.0, 65.0, 65.0],
             slab_um=390.0, staggered=True, ocr_mult=1.097 * 1.10, standoff_phys_um=16.5, nx_tot=nx_t, nz=nz_r1,
         )
-        assert r_r1s2_stag["passes_15_and_5"]
+        _require(r_r1s2_stag["passes_15_and_5"], 'IIP-0033 invariant failed at line 1042')
         pass_runs.append(r_r1s2_stag)
 
         r_350n = solve_route1_supercell_fixed_pitch(
@@ -1048,7 +1051,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             bot_diams_um=[65.0, 65.0, 65.0, 65.0],
             slab_um=350.0, staggered=False, ocr_mult=1.097, standoff_phys_um=15.0, nx_tot=nx_t, nz=70,
         )
-        assert r_350n["passes_15_and_5"]
+        _require(r_350n["passes_15_and_5"], 'IIP-0033 invariant failed at line 1051')
         pass_runs.append(r_350n)
 
         r_350n_stag = solve_route1_supercell_fixed_pitch(
@@ -1057,7 +1060,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             bot_diams_um=[65.0, 65.0, 65.0, 65.0],
             slab_um=350.0, staggered=True, ocr_mult=1.097, standoff_phys_um=15.0, nx_tot=nx_t, nz=70,
         )
-        assert r_350n_stag["passes_15_and_5"]
+        _require(r_350n_stag["passes_15_and_5"], 'IIP-0033 invariant failed at line 1060')
         pass_runs.append(r_350n_stag)
 
         r_350_pure = solve_route1_supercell_fixed_pitch(
@@ -1066,7 +1069,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             bot_diams_um=[65.0, 65.0, 65.0, 65.0],
             slab_um=350.0, staggered=False, ocr_mult=1.097 * 1.10, standoff_phys_um=15.0, nx_tot=nx_t, nz=70,
         )
-        assert r_350_pure["passes_15_and_5"]
+        _require(r_350_pure["passes_15_and_5"], 'IIP-0033 invariant failed at line 1069')
         pass_runs.append(r_350_pure)
 
         r_350_pure_stag = solve_route1_supercell_fixed_pitch(
@@ -1075,7 +1078,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             bot_diams_um=[65.0, 65.0, 65.0, 65.0],
             slab_um=350.0, staggered=True, ocr_mult=1.097 * 1.10, standoff_phys_um=15.0, nx_tot=nx_t, nz=70,
         )
-        assert r_350_pure_stag["passes_15_and_5"]
+        _require(r_350_pure_stag["passes_15_and_5"], 'IIP-0033 invariant failed at line 1078')
         pass_runs.append(r_350_pure_stag)
 
         r_p70_pure = solve_route1_supercell_fixed_pitch(
@@ -1084,7 +1087,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             bot_diams_um=[65.0, 65.0, 65.0, 65.0],
             slab_um=390.0, staggered=False, ocr_mult=1.097 * 1.10, standoff_phys_um=15.0, nx_tot=nx_t, nz=nz_r1,
         )
-        assert r_p70_pure["passes_15_and_5"]
+        _require(r_p70_pure["passes_15_and_5"], 'IIP-0033 invariant failed at line 1087')
         pass_runs.append(r_p70_pure)
 
         r_p70_pure_stag = solve_route1_supercell_fixed_pitch(
@@ -1093,7 +1096,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             bot_diams_um=[65.0, 65.0, 65.0, 65.0],
             slab_um=390.0, staggered=True, ocr_mult=1.097 * 1.10, standoff_phys_um=15.0, nx_tot=nx_t, nz=nz_r1,
         )
-        assert r_p70_pure_stag["passes_15_and_5"]
+        _require(r_p70_pure_stag["passes_15_and_5"], 'IIP-0033 invariant failed at line 1096')
         pass_runs.append(r_p70_pure_stag)
 
         h_350s = solve_route1_supercell_fixed_pitch(
@@ -1108,7 +1111,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             bot_diams_um=[65.0, 65.0, 65.0, 65.0],
             slab_um=350.0, staggered=True, ocr_mult=1.097 * 1.10, standoff_phys_um=16.5, nx_tot=nx_t, nz=70,
         )
-        assert not h_350s["passes_15_and_5"] and not h_350s_stag["passes_15_and_5"]
+        _require(not h_350s["passes_15_and_5"] and not h_350s_stag["passes_15_and_5"], 'IIP-0033 invariant failed at line 1111')
         hold_runs.extend([h_350s, h_350s_stag])
 
         h_p70 = solve_route1_supercell_fixed_pitch(
@@ -1123,7 +1126,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             bot_diams_um=[65.0, 65.0, 65.0, 65.0],
             slab_um=390.0, staggered=True, ocr_mult=1.097 * 1.10, standoff_phys_um=16.5, nx_tot=nx_t, nz=nz_r1,
         )
-        assert not h_p70["passes_15_and_5"] and not h_p70_stag["passes_15_and_5"]
+        _require(not h_p70["passes_15_and_5"] and not h_p70_stag["passes_15_and_5"], 'IIP-0033 invariant failed at line 1126')
         hold_runs.extend([h_p70, h_p70_stag])
 
         h_160e = solve_design_z_supercell_fixed_pitch(
@@ -1134,7 +1137,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             d_gel_cm2_s=D_GEL_CHRON, k_perf_s_inv=K_PERF_CHRON, nominal_d_um=70.0,
             nx_tot=nx_t, nz=nz_160,
         )
-        assert not h_160e["passes_15_and_5"]
+        _require(not h_160e["passes_15_and_5"], 'IIP-0033 invariant failed at line 1137')
         hold_runs.append(h_160e)
 
         h_160m = solve_design_z_supercell_fixed_pitch(
@@ -1145,7 +1148,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             d_gel_cm2_s=D_GEL_CHRON, k_perf_s_inv=K_PERF_CHRON, nominal_d_um=65.0,
             nx_tot=nx_t, nz=nz_160,
         )
-        assert not h_160m["passes_15_and_5"]
+        _require(not h_160m["passes_15_and_5"], 'IIP-0033 invariant failed at line 1148')
         hold_runs.append(h_160m)
 
         h_160c = solve_design_z_supercell_fixed_pitch(
@@ -1157,7 +1160,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             ocr_mult=3.1464 / (VOL_IEQ * VMAX_PURE * 60.0 * 1e12), stromal_ocr_mult=1.097,
             nx_tot=nx_t, nz=nz_160,
         )
-        assert not h_160c["passes_15_and_5"]
+        _require(not h_160c["passes_15_and_5"], 'IIP-0033 invariant failed at line 1160')
         hold_runs.append(h_160c)
 
     # Mold overload without d_rms3 <= 65.0 um cap (68 um uniform = 1,717.4 IEQ/cm^2)
@@ -1172,7 +1175,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
         top_diams_um=[68.0], bot_diams_um=[68.0], slab_um=390.0,
         ocr_mult=1.097 * 1.10, standoff_phys_um=16.5, nx_tot=60, nz=78,
     )
-    assert not h_ov_z["passes_15_and_5"] and not h_ov_r1["passes_15_and_5"]
+    _require(not h_ov_z["passes_15_and_5"] and not h_ov_r1["passes_15_and_5"], 'IIP-0033 invariant failed at line 1175')
     hold_runs.extend([h_ov_z, h_ov_r1])
 
     # Explicit Day-0 Avascular (k_perf = 0, D_gel_acute) separation (40 mmHg is a conservative Stage-0 policy floor; 38 mmHg passes)
@@ -1188,8 +1191,8 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             bed_po2_mmhg=bed, standoff_um=15.0, standoff_d_factor=1.0,
             d_gel_cm2_s=D_GEL_ACUTE, k_perf_s_inv=0.0, ocr_mult=ocr_m, nx_tot=60, nz=42,
         ))
-    assert not avascular_runs[0]["passes_15_and_5"]
-    assert avascular_runs[1]["passes_15_and_5"] and avascular_runs[2]["passes_15_and_5"] and avascular_runs[3]["passes_15_and_5"]
+    _require(not avascular_runs[0]["passes_15_and_5"], 'IIP-0033 invariant failed at line 1191')
+    _require(avascular_runs[1]["passes_15_and_5"] and avascular_runs[2]["passes_15_and_5"] and avascular_runs[3]["passes_15_and_5"], 'IIP-0033 invariant failed at line 1192')
 
     # Spatial counterexamples proving aggregate lot histograms (p05>=58, d_rms3<=65, p95<=68, d_max<=70, <=1500 IEQ/cm^2)
     # are NECESSARY-NOT-SUFFICIENT for Route 1 chronic vascularized +10% OCR qualification, mandating worst-location stress pO2 >= 15.0 mmHg
@@ -1224,10 +1227,10 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             top_diams_um=[68.0] * 4, bot_diams_um=[d_comp_68_uneven] * 4,
             slab_um=390.0, staggered=True, ocr_mult=1.097 * 1.10, standoff_phys_um=16.5, nx_tot=nx_t, nz=nz_r1,
         )
-        assert not c_un_aligned_pure["passes_15_and_5"]
-        assert not c_un_coupled["passes_15_and_5"]
-        assert not c_un_stag_pure["passes_15_and_5"]
-        assert not c_un_stag_coupled["passes_15_and_5"]
+        _require(not c_un_aligned_pure["passes_15_and_5"], 'IIP-0033 invariant failed at line 1227')
+        _require(not c_un_coupled["passes_15_and_5"], 'IIP-0033 invariant failed at line 1228')
+        _require(not c_un_stag_pure["passes_15_and_5"], 'IIP-0033 invariant failed at line 1229')
+        _require(not c_un_stag_coupled["passes_15_and_5"], 'IIP-0033 invariant failed at line 1230')
         spatial_counterexamples.extend([c_un_aligned_pure, c_un_coupled, c_un_stag_pure, c_un_stag_coupled])
 
         # Identical-histogram redistributed 8-site controls (2x68 + 2x61.692 diagonally spaced per layer -> PASS >= 15.0 mmHg!)
@@ -1255,8 +1258,8 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             bot_diams_um=[68.0, d_comp_68_uneven, d_comp_68_uneven, 68.0],
             slab_um=390.0, staggered=True, ocr_mult=1.097 * 1.10, standoff_phys_um=16.5, nx_tot=nx_t, nz=nz_r1,
         )
-        assert c_red_pure_aligned["passes_15_and_5"] and c_red_pure_stag["passes_15_and_5"]
-        assert c_red_aligned["passes_15_and_5"] and c_red_stag["passes_15_and_5"]
+        _require(c_red_pure_aligned["passes_15_and_5"] and c_red_pure_stag["passes_15_and_5"], 'IIP-0033 invariant failed at line 1258')
+        _require(c_red_aligned["passes_15_and_5"] and c_red_stag["passes_15_and_5"], 'IIP-0033 invariant failed at line 1259')
         redistributed_8site_controls.extend([c_red_pure_aligned, c_red_pure_stag, c_red_aligned, c_red_stag])
 
     # 32-site (4x4 per layer) supercell across staggered meshes + nx=80 aligned/pure checks:
@@ -1266,7 +1269,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
             top_diams_um=top_32, bot_diams_um=bot_32,
             slab_um=390.0, staggered=True, ocr_mult=1.097 * 1.10, standoff_phys_um=16.5, nx_tot=nx_t, nz=nz_r1,
         )
-        assert not c_32_stag_m["passes_15_and_5"]
+        _require(not c_32_stag_m["passes_15_and_5"], 'IIP-0033 invariant failed at line 1269')
         spatial_counterexamples.append(c_32_stag_m)
 
     c_32_aligned = solve_route1_supercell_fixed_pitch(
@@ -1279,8 +1282,8 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
         top_diams_um=top_32, bot_diams_um=bot_32,
         slab_um=390.0, staggered=False, ocr_mult=1.097 * 1.10, standoff_phys_um=15.0, nx_tot=80, nz=78,
     )
-    assert not c_32_aligned["passes_15_and_5"]
-    assert not c_32_pure["passes_15_and_5"]
+    _require(not c_32_aligned["passes_15_and_5"], 'IIP-0033 invariant failed at line 1282')
+    _require(not c_32_pure["passes_15_and_5"], 'IIP-0033 invariant failed at line 1283')
     spatial_counterexamples.extend([c_32_aligned, c_32_pure])
 
     # Axial-grid refinement audit for the marginal 32-site pure +10% OCR case (nz = 78, 117, 156 at nx = 80):
@@ -1294,7 +1297,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
         top_diams_um=top_32, bot_diams_um=bot_32,
         slab_um=390.0, staggered=False, ocr_mult=1.097 * 1.10, standoff_phys_um=15.0, nx_tot=80, nz=156,
     )
-    assert c_32_pure_nz117["passes_15_and_5"] and c_32_pure_nz156["passes_15_and_5"]
+    _require(c_32_pure_nz117["passes_15_and_5"] and c_32_pure_nz156["passes_15_and_5"], 'IIP-0033 invariant failed at line 1297')
     axial_refinement_32site_pure_plus10 = [c_32_pure, c_32_pure_nz117, c_32_pure_nz156]
 
     # Route 2 Design Z 140 um staggered check on both uneven counterexample distributions
@@ -1310,7 +1313,7 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
         slab_h_um=140.0, z_c_um=27.5, staggered=True,
         bed_po2_mmhg=30.0, standoff_um=15.0, standoff_d_factor=1.0, nx_tot=80, nz=28,
     )
-    assert c_z_un["passes_15_and_5"] and c_z_32["passes_15_and_5"]
+    _require(c_z_un["passes_15_and_5"] and c_z_32["passes_15_and_5"], 'IIP-0033 invariant failed at line 1313')
 
     _seg_pure_nx40 = next(
         r for r in spatial_counterexamples if r["label"] == "COUNTEREXAMPLE_Uneven2x2_R1_390_Aligned_PurePlus10_15p0um_nx40"
@@ -1326,8 +1329,8 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
         (r for r in redistributed_8site_controls if r["label"].endswith("_Staggered_PurePlus10_15p0um_nx80")),
         redistributed_8site_controls[1],
     )
-    assert abs(_seg_pure_nx40["worst_face_mmhg"] - 14.2990) < 1e-3
-    assert abs(_red_pure_nx40["worst_face_mmhg"] - 15.7151) < 1e-3
+    _require(abs(_seg_pure_nx40["worst_face_mmhg"] - 14.2990) < 1e-3, 'IIP-0033 invariant failed at line 1329')
+    _require(abs(_red_pure_nx40["worst_face_mmhg"] - 15.7151) < 1e-3, 'IIP-0033 invariant failed at line 1330')
     _d0_30 = avascular_runs[0]
     _d0_38 = avascular_runs[1]
     _d0_40_1x = avascular_runs[2]
@@ -1385,7 +1388,7 @@ def verify_cylindrical_traps() -> Dict[str, Any]:
         r_lumen_um=500.0, tissue_bridge_um=500.0, phi_lumen=0.15,
         bed_po2_mmhg=35.0, k_perf_wall_s_inv=25.0, nx_cross=40,
     )
-    assert r500["core_min_mmhg"] == 0.0 and r500["worst_face_mmhg"] == 0.0
+    _require(r500["core_min_mmhg"] == 0.0 and r500["worst_face_mmhg"] == 0.0, 'IIP-0033 invariant failed at line 1388')
 
     r120_15 = solve_3d_preperf_microtrack_fvm(
         label="GY028_Cylindrical_R120um_30umDenseThrombus_Stroma15",
@@ -1399,8 +1402,8 @@ def verify_cylindrical_traps() -> Dict[str, Any]:
         bed_po2_mmhg=35.0, sleeve_um=30.0, sleeve_d_factor=0.5,
         k_perf_wall_s_inv=25.0, k_perf_lumen_s_inv=0.0, stromal_frac=0.25, nx_cross=40,
     )
-    assert abs(r120_15["core_min_mmhg"] - 1.4106) < 0.01
-    assert abs(r120_25["core_min_mmhg"] - 0.5908) < 0.01
+    _require(abs(r120_15["core_min_mmhg"] - 1.4106) < 0.01, 'IIP-0033 invariant failed at line 1402')
+    _require(abs(r120_25["core_min_mmhg"] - 0.5908) < 0.01, 'IIP-0033 invariant failed at line 1403')
 
     mech = []
     for r_um, bridge_um, phi in [(100.0, 150.0, 0.15), (120.0, 160.0, 0.15)]:
@@ -1450,9 +1453,9 @@ def verify_live_oq016_baseline() -> Dict[str, Any]:
     pa0 = [float(h["one_design_design_a"]) for h in hurdles]
     pb0 = [float(h["one_design_design_b"]) for h in hurdles]
     px0 = [float(h["one_design_design_x"]) for h in hurdles]
-    assert pa0 == ref_tree["recovered_marginals_check"]["design_a"]
-    assert pb0 == ref_tree["recovered_marginals_check"]["design_b"]
-    assert px0 == ref_tree["recovered_marginals_check"]["design_x"]
+    _require(pa0 == ref_tree["recovered_marginals_check"]["design_a"], 'IIP-0033 invariant failed at line 1453')
+    _require(pb0 == ref_tree["recovered_marginals_check"]["design_b"], 'IIP-0033 invariant failed at line 1454')
+    _require(px0 == ref_tree["recovered_marginals_check"]["design_x"], 'IIP-0033 invariant failed at line 1455')
     c0 = [0.88, 0.87, 0.89, 0.85]
     recomputed_tree = rank_mod.compute_common_shock_2pow12_portfolio_tree(pa0, pb0, px0, c0)
     recomputed_lck = float(recomputed_tree["locked_2route_shared_ax_pouch_exact"])
@@ -1469,7 +1472,7 @@ def verify_live_oq016_baseline() -> Dict[str, Any]:
     combos_post = rank_mod.run_combinatorial_multi_gate_search(rank_mod.build_target_evidence_profiles(studies_all, omics))
     combos_pre = rank_mod.run_combinatorial_multi_gate_search(rank_mod.build_target_evidence_profiles(studies_pre, omics))
 
-    assert len(combos_post) == len(combos_pre) == len(committed_stacks) == 2160
+    _require(len(combos_post) == len(combos_pre) == len(committed_stacks) == 2160, 'IIP-0033 invariant failed at line 1472')
     mutated_vs_pre = sum(1 for a, b in zip(combos_post, combos_pre) if a != b)
     mutated_vs_committed = sum(
         1
@@ -1494,11 +1497,11 @@ def verify_live_oq016_baseline() -> Dict[str, Any]:
         6,
     )
 
-    assert mutated_vs_pre == 0 and mutated_vs_committed == 0
-    assert abs(100.0 * lck - 50.778198) < 1e-4
-    assert abs(100.0 * mod - 54.116275) < 1e-4
-    assert abs(100.0 * ceil - 57.917640) < 1e-4
-    assert computed_delta_pp == 0.0
+    _require(mutated_vs_pre == 0 and mutated_vs_committed == 0, 'IIP-0033 invariant failed at line 1497')
+    _require(abs(100.0 * lck - 50.778198) < 1e-4, 'IIP-0033 invariant failed at line 1498')
+    _require(abs(100.0 * mod - 54.116275) < 1e-4, 'IIP-0033 invariant failed at line 1499')
+    _require(abs(100.0 * ceil - 57.917640) < 1e-4, 'IIP-0033 invariant failed at line 1500')
+    _require(computed_delta_pp == 0.0, 'IIP-0033 invariant failed at line 1501')
     return {
         "live_locked_pct": round(100.0 * lck, 6),
         "live_modular_pct": round(100.0 * mod, 6),
@@ -1549,10 +1552,36 @@ def main() -> None:
     elif args.check:
         if not args.out.is_file():
             raise SystemExit(f"Missing verification artifact: {args.out}")
-        existing = args.out.read_text(encoding="utf-8")
-        if existing != serialized:
-            raise SystemExit(f"Artifact drift detected vs {args.out} (computed SHA-256: {digest})")
-        print(f"Verified exact match against {args.out} (SHA-256: {digest}) — PASS.")
+        existing_raw = args.out.read_text(encoding="utf-8")
+        if existing_raw == serialized:
+            print(f"Verified exact match against {args.out} (SHA-256: {digest}) — PASS.")
+            return
+        # REM-14: Decouple --check from additive live corpus study count growth (589 -> 642+) while enforcing
+        # exact parity on ALL physics, respirometry, GY-028, and 2,160-stack Layer-1 baseline fields AND
+        # proving exact 6-study IIP-0033 delta (post - pre == 6) and monotonic live corpus size (post >= disk_post).
+        existing_obj = json.loads(existing_raw)
+        fresh_obj = json.loads(serialized)
+        ex_oq = existing_obj.get("oq016_live_baseline_parity", {})
+        fr_oq = fresh_obj.get("oq016_live_baseline_parity", {})
+        if (
+            isinstance(ex_oq, dict)
+            and isinstance(fr_oq, dict)
+            and fr_oq.get("post_iip0033_studies_count", -1) - fr_oq.get("pre_iip0033_studies_count", -1) == 6
+            and fr_oq.get("post_iip0033_studies_count", -1) >= ex_oq.get("post_iip0033_studies_count", 0)
+        ):
+            ex_norm = json.loads(existing_raw)
+            fr_norm = json.loads(serialized)
+            for k in ("pre_iip0033_studies_count", "post_iip0033_studies_count"):
+                ex_norm["oq016_live_baseline_parity"].pop(k, None)
+                fr_norm["oq016_live_baseline_parity"].pop(k, None)
+            if ex_norm == fr_norm:
+                print(
+                    f"Verified exact physics & Layer-1 parity against {args.out} "
+                    f"(live corpus={fr_oq['post_iip0033_studies_count']} vs historical pin={ex_oq['post_iip0033_studies_count']}; "
+                    f"IIP-0033 6-study delta verified, 0 mutated stacks) — PASS."
+                )
+                return
+        raise SystemExit(f"Artifact drift detected vs {args.out} (computed SHA-256: {digest})")
     else:
         print(f"IIP-0033 deterministic replay passed (SHA-256: {digest}; meshes={payload['mesh_schedule']}).")
 

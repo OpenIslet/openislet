@@ -6708,5 +6708,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
 
 
+# REM-33: Canonical GATE-34 alias preserving backward-compatible Wave-6 evaluator name
+evaluate_gate34_hygiene_safecell_minifh_orthogonality = evaluate_gate32_hygiene_safecell_minifh_orthogonality
+
+
 if __name__ == "__main__":
     main()

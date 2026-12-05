@@ -55,17 +55,43 @@
     "reconciliation_note": "Preserves scripts/ingest_wetlab_results.py's per-lineage non-pooling ValueError intact; Gate 39 reconciles independently ingested single-stratum batch receipts bound to identical lot_id and assembled_device_lot_scope (LOT_SCOPE / ASSEMBLED_DEVICE_LOT_SCOPE) without ever pooling donor statistics across strata.",
     "streptavidin_bearing_cuff_arms": [
       "SA_FASL_SA_THBD_PEG_MICROGEL_CUFF",
-      "SA_THBD_PLUS_SA_FHL1_PEG_MICROGEL_CUFF"
+      "SA_THBD_PLUS_SA_FHL1_PEG_MICROGEL_CUFF",
+      "CANONICAL_SA_BIOTIN_PEG4MAL_BASELINE"
     ],
     "streptavidin_free_cuff_arms": [
-      "DPR_HYDROLYZED_CFH_THBD_H1A_ADIPOQ_HEXAFASL",
       "CUFF_V2_ACELLULAR_SCR1_THBD_CD200",
+      "DPR_HYDROLYZED_CFH_THBD_T0_TNC_FASL",
+      "DPR_HYDROLYZED_CFH_THBD_FASL_FREE",
       "ZWITTERIONIC_ALGINATE_PEG_FREE_CUFF"
     ],
+    "permanently_retired_cuff_arms": [
+      "DPR_HYDROLYZED_CFH_THBD_H1A_ADIPOQ_HEXAFASL"
+    ],
+    "cuff_arm_canonical_aliases": {
+      "CANONICAL_SA_BIOTIN_PEG4MAL_BASELINE": "SA_FASL_SA_THBD_PEG_MICROGEL_CUFF"
+    },
+    "wetlab_contract_status_keys": [
+      "single_stratum_status",
+      "cuff_humoral_and_safety_status",
+      "cuff_humoral_and_hepatocyte_gate_status"
+    ],
+    "day28_n6_to_11_companion_adjudication_policy": "Zero-LIMS-Touch companion adjudication: when frozen scripts/wetlab_contract.py (L5307) emits HOLD_CUFF_ANTI_PEG_OR_DAY28_ANTI_SA_HUMORAL_COMPLEMENT_OR_COFACTOR_FAILED solely because 6 <= n < 12 on DAY28_SA_FASL_PRIMED_SERA, Gate 39 verifies 0 failing donors AND all quantitative complement/cofactor/hydrolysis/hepatocyte safety bounds (U95/L95) from wetlab_contract.py:5289-5320 before clearing with explicit U95 disclosure.",
     "design_a_cuff_v2_prohibited": true,
+    "design_a_all_protein_cuffs_prohibited": true,
     "design_a_product_ids": [
       "ISLET1_DESIGN_A_V080_REF",
       "ISLET1_DESIGN_A_V090_TBP_CANDIDATE"
+    ],
+    "allowed_canonical_product_ids": [
+      "ISLET1_DESIGN_A_V080_REF",
+      "ISLET1_DESIGN_A_V090_TBP_CANDIDATE",
+      "ISLET1_DESIGN_B_V080_CORE",
+      "ISLET1_DESIGN_B_V090",
+      "ISLET1_DESIGN_X_V080_REF",
+      "ISLET1_DESIGN_X_V090",
+      "ISLET1_DESIGN_Y_V3",
+      "ISLET1_DESIGN_D1B_LEAN_K2",
+      "ISLET1_ARM_Z_ENSC_V090"
     ],
     "non_cuff_lot_disposition": "NOT_APPLICABLE_NON_CUFF_LOT",
     "omission_bypass_disposition": "HOLD_CUFF_OMISSION_BYPASS_BLOCKED"

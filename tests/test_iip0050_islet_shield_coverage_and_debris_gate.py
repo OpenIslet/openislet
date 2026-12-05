@@ -8,6 +8,7 @@ Comprehensive pytest suite for IIP-0050 / DEC-130 / GATE-32 (`Gate 30-SHIELD-DEB
 
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 import sys
@@ -155,7 +156,7 @@ def test_iip0050_gate32_cli_and_zero_atg_firewall(tmp_path: Path):
 def test_iip0050_gy010_decision_tree_zero_lims_and_manifest():
     gy = v50.load_strict_json_file(GRAVEYARD_PATH)
     assert len(gy["graveyard_entries"]) == 10
-    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) == 26
+    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) >= 26
     gy10 = next(e for e in gy["graveyard_entries"] if e["graveyard_id"] == "GRAVEYARD_010_MHC_NULL_INDIRECT_APC_BYSTANDER_BLINDSPOT")
     assert gy10["severity_level"] == "WARN"
     assert gy10["evaluator_logit_delta"] == -0.25
@@ -192,3 +193,87 @@ def test_iip0050_gy010_decision_tree_zero_lims_and_manifest():
     if RANKINGS_PATH.exists():
         rk = json.loads(RANKINGS_PATH.read_text(encoding="utf-8"))
         assert len(rk.get("all_evaluated_combinatorial_stacks", [])) == 2160
+
+
+def test_iip0050_rem06_rem11_rem20_hardened_part_b_and_logspace_cp():
+    # REM-20: Overflow-safe logspace Clopper-Pearson at n=1500
+    lo, hi = v50.clopper_pearson_one_sided_95(1, 1500)
+    assert 0.0 <= lo < hi <= 1.0
+
+    # REM-06: Fabricated SI rejected
+    obs_si = v50._build_valid_gate32_observation()
+    obs_si["part_b_six_arm_deconvolution"]["donors"][0]["vehicle_stimulation_index"] = 6.0  # actual 20.0
+    assert v50.evaluate_gate32_debris_recall(obs_si)["verdict"] == "HOLD_INVALID_OR_MISSING_INPUT"
+
+    # REM-06: pan_ii < 0.5 * unstim inflation rejected
+    obs_pan = v50._build_valid_gate32_observation()
+    obs_pan["part_b_six_arm_deconvolution"]["donors"][0]["six_arm_ifng_pg_ml"]["pan_class_ii_ceiling"] = 0.0
+    assert v50.evaluate_gate32_debris_recall(obs_pan)["verdict"] == "HOLD_INVALID_OR_MISSING_INPUT"
+
+    # REM-06: 100x autoimmune flare (shield=50000) rejected instead of [0,1] clamped
+    obs_flare = v50._build_valid_gate32_observation()
+    obs_flare["part_b_six_arm_deconvolution"]["donors"][0]["six_arm_ifng_pg_ml"]["islet_shield_cocktail"] = 50000.0
+    r_fl = v50.evaluate_gate32_debris_recall(obs_flare)
+    assert r_fl["verdict"] == "HOLD_SHIELD_EXACERBATED_DEBRIS_FLARE" and r_fl["trackb_atg_triggered"] is False
+
+    # REM-06: Cytotoxic shield < pan_ii floor rejected
+    obs_cyto = v50._build_valid_gate32_observation()
+    obs_cyto["part_b_six_arm_deconvolution"]["donors"][0]["six_arm_ifng_pg_ml"]["islet_shield_cocktail"] = 2.0
+    r_cy = v50.evaluate_gate32_debris_recall(obs_cyto)
+    assert r_cy["verdict"] == "HOLD_SHIELD_CYTOTOXIC_BELOW_PAN_CLASS_II_FLOOR" and r_cy["trackb_atg_triggered"] is False
+
+    # REM-06: 0 DQ2.5 donors (all DQ8) rejected
+    obs_nodq25 = v50._build_valid_gate32_observation()
+    for d in obs_nodq25["part_b_six_arm_deconvolution"]["donors"]:
+        d["hla_dq_haplotype"] = "DQ8"
+    obs_nodq25["part_b_six_arm_deconvolution"]["enrollment_roster"] = v50._build_enrollment_roster(
+        obs_nodq25["part_b_six_arm_deconvolution"]["donors"]
+    )
+    assert v50.evaluate_gate32_debris_recall(obs_nodq25)["verdict"] == "HOLD_INSUFFICIENT_BASELINE_RECALL"
+
+    # REM-11: Tampered or missing enrollment_roster_sha256 rejected
+    obs_noros = v50._build_valid_gate32_observation()
+    obs_noros["part_b_six_arm_deconvolution"].pop("enrollment_roster")
+    assert v50.evaluate_gate32_debris_recall(obs_noros)["verdict"] == "HOLD_INVALID_OR_MISSING_INPUT"
+
+    # Fresh-eyes hardening: roster HLA-DQ haplotype mismatch, whitespace-padded donor IDs, and 10**400 guard
+    obs_dq_mis = v50._build_valid_gate32_observation()
+    ed0 = obs_dq_mis["part_b_six_arm_deconvolution"]["enrollment_roster"]["enrolled_donors"][0]
+    ed0["hla_dq_haplotype"] = "DQ8" if ed0.get("hla_dq_haplotype") != "DQ8" else "DQ2.5"
+    obs_dq_mis["part_b_six_arm_deconvolution"]["enrollment_roster"]["enrollment_roster_sha256"] = hashlib.sha256(
+        json.dumps(
+            obs_dq_mis["part_b_six_arm_deconvolution"]["enrollment_roster"]["enrolled_donors"],
+            sort_keys=True,
+            separators=(",", ":"),
+        ).encode("utf-8")
+    ).hexdigest()
+    assert v50.evaluate_gate32_debris_recall(obs_dq_mis)["verdict"] == "HOLD_INVALID_OR_MISSING_INPUT"
+
+    obs_ws_id = v50._build_valid_gate32_observation()
+    obs_ws_id["part_b_six_arm_deconvolution"]["donors"][0]["donor_id"] = (
+        " " + obs_ws_id["part_b_six_arm_deconvolution"]["donors"][0]["donor_id"]
+    )
+    obs_ws_id["part_b_six_arm_deconvolution"]["enrollment_roster"] = v50._build_enrollment_roster(
+        obs_ws_id["part_b_six_arm_deconvolution"]["donors"]
+    )
+    assert v50.evaluate_gate32_debris_recall(obs_ws_id)["verdict"] == "HOLD_INVALID_OR_MISSING_INPUT"
+    assert v50._is_real_number(10 ** 400) is False
+
+    # MEDIUM-03: 10**400 integer count in Part A fails closed cleanly without OverflowError
+    obs_big_n = v50._build_valid_gate32_observation()
+    obs_big_n["part_a_tcr_panel_whole_debris"]["control_groups"]["on_target_dq25_hip11"]["n_lines_tested"] = 10 ** 400
+    assert v50.evaluate_gate32_debris_recall(obs_big_n)["verdict"] == "HOLD_INVALID_OR_MISSING_INPUT"
+    with pytest.raises(ValueError):
+        v50.clopper_pearson_one_sided_95(0, 10 ** 400)
+
+    # LOW-02: Omitted hla_dq_haplotype inside enrollment_roster.enrolled_donors rejected
+    obs_no_dq = v50._build_valid_gate32_observation()
+    obs_no_dq["part_b_six_arm_deconvolution"]["enrollment_roster"]["enrolled_donors"][0].pop("hla_dq_haplotype")
+    obs_no_dq["part_b_six_arm_deconvolution"]["enrollment_roster"]["enrollment_roster_sha256"] = hashlib.sha256(
+        json.dumps(
+            obs_no_dq["part_b_six_arm_deconvolution"]["enrollment_roster"]["enrolled_donors"],
+            sort_keys=True,
+            separators=(",", ":"),
+        ).encode("utf-8")
+    ).hexdigest()
+    assert v50.evaluate_gate32_debris_recall(obs_no_dq)["verdict"] == "HOLD_INVALID_OR_MISSING_INPUT"

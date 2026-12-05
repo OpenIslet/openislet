@@ -80,6 +80,32 @@
       "audit_gap_note": "Layer-2 atlas records dimensionless normoxic/hypoxic iCasp9 monomer fractions (1.0, 0.5188, 0.30) without an Hour-0 uM concentration prior; Gate 38 requires an explicit Hour-0 dimerizable uM calibration chain before crediting the 5th axis."
     }
   },
+  "autologous_axis_specifications": {
+    "iCasp8": {
+      "threshold": 0.05,
+      "unit": "dimerizable_uM",
+      "t_half_h": 24.0,
+      "existing_72h_p10_endpoint": null,
+      "calibration_chain": "intracellular_iCasp8_plus_AP1903_dimerizable_uM_baseline_calibration",
+      "hour0_prior_recorded_in_layer2": false,
+      "scope_note": "Explicit autologous Design D (ISLET1_DESIGN_D1B_LEAN_K2, chr7:ACTB_iCasp8) threshold and Hour-0/72-h dimerizable uM calibration specification (REM-03)."
+    }
+  },
+  "statistical_inference_and_clustering_policy": {
+    "min_independent_biological_replicate_donors": 3,
+    "min_cells_per_donor_replicate": 200,
+    "min_total_cells_tested": 1000,
+    "cell_level_interval_method": "exact_one_sided_95pct_clopper_pearson_lower_bound",
+    "donor_cluster_interval_method": "one_sided_95pct_student_t_lower_bound_across_donor_proportions",
+    "authoritative_lower95_rule": "min(clopper_pearson_l95_cells, donor_cluster_t_l95[, wald_l95_if_supplied]) >= 0.90",
+    "f_isr_lower95_floor": 0.50,
+    "f_isr_physical_upper_ceiling": 2.0,
+    "cd47_hour0_unqualified_escalation_ceiling": 385784.0,
+    "wetlab_contract_five_transgene_alias_keys": [
+      "obs_hypoxic_72h_five_transgene_joint_above_threshold_fraction",
+      "obs_hypoxic_72h_five_transgene_joint_above_threshold_se"
+    ]
+  },
   "f_isr_floor_reconciliation": {
     "contract_registered_floor": 0.50,
     "atlas_clearing_trajectory_range": [0.75, 0.85],

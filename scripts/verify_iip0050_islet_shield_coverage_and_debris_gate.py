@@ -71,10 +71,10 @@ IIP0044_SUMMARY_REL = "data/extracted/iip0044_tier1_metrics_cleanroom_summary_v0
 IIP0044_SIDE_CONTRACT_REL = "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json"
 
 FROZEN_SHA256_PINS: Dict[str, str] = {
-    "scripts/wetlab_contract.py": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+    "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
     "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
     "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f",
-    "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json": "458a67aee973579d1091e50e97c31bbb356072ff9f4b21ab6184bc403d19f51e",
+    "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json": "200adc3881c3f870905e4a184954742b3f784620d623ba36bd18cac27e5fe417",
     "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
 }
 EXPECTED_PLAYBOOK_SEC4120_SHA256 = "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8"
@@ -215,17 +215,26 @@ def _student_t_95_one_sided(df: int) -> float:
 
 
 def _binom_cdf_le(n: int, k: int, p: float) -> float:
+    """Overflow-safe log-space binomial CDF P(X <= k | n, p) via math.lgamma (REM-20)."""
     if p <= 0.0:
         return 1.0
     if p >= 1.0:
         return 1.0 if k >= n else 0.0
-    acc = 0.0
-    for i in range(0, min(k, n) + 1):
-        acc += math.comb(n, i) * (p ** i) * ((1.0 - p) ** (n - i))
+    lp = math.log(p)
+    lq = math.log1p(-p)
+    lg_n1 = math.lgamma(n + 1)
+    hi = min(k, n)
+    log_terms = [
+        lg_n1 - math.lgamma(i + 1) - math.lgamma(n - i + 1) + i * lp + (n - i) * lq
+        for i in range(0, hi + 1)
+    ]
+    m = max(log_terms)
+    acc = math.exp(m) * sum(math.exp(lt - m) for lt in log_terms)
     return min(1.0, max(0.0, acc))
 
 
 def _binom_sf_ge(n: int, k: int, p: float) -> float:
+    """Overflow-safe log-space binomial SF P(X >= k | n, p) via math.lgamma (REM-20)."""
     if k <= 0:
         return 1.0
     if k > n:
@@ -234,15 +243,30 @@ def _binom_sf_ge(n: int, k: int, p: float) -> float:
         return 0.0
     if p >= 1.0:
         return 1.0
-    acc = 0.0
-    for i in range(k, n + 1):
-        acc += math.comb(n, i) * (p ** i) * ((1.0 - p) ** (n - i))
+    lp = math.log(p)
+    lq = math.log1p(-p)
+    lg_n1 = math.lgamma(n + 1)
+    log_terms = [
+        lg_n1 - math.lgamma(i + 1) - math.lgamma(n - i + 1) + i * lp + (n - i) * lq
+        for i in range(k, n + 1)
+    ]
+    m = max(log_terms)
+    acc = math.exp(m) * sum(math.exp(lt - m) for lt in log_terms)
     return min(1.0, max(0.0, acc))
 
 
 def clopper_pearson_one_sided_95(k_obs: int, n_tot: int, alpha: float = 0.05) -> Tuple[float, float]:
     """Return exact one-sided 95% (L95, U95) binomial proportion bounds in [0, 1]."""
-    if n_tot <= 0 or k_obs < 0 or k_obs > n_tot:
+    if (
+        isinstance(n_tot, bool)
+        or isinstance(k_obs, bool)
+        or not isinstance(n_tot, int)
+        or not isinstance(k_obs, int)
+        or n_tot <= 0
+        or n_tot > 10 ** 6
+        or k_obs < 0
+        or k_obs > n_tot
+    ):
         raise ValueError(f"Invalid binomial counts k={k_obs}, n={n_tot}")
     if k_obs == 0:
         lo = 0.0
@@ -270,7 +294,14 @@ def clopper_pearson_one_sided_95(k_obs: int, n_tot: int, alpha: float = 0.05) ->
 
 
 def _is_real_number(val: Any) -> bool:
-    return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(float(val))
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        return False
+    if isinstance(val, int) and abs(val) > 10 ** 300:
+        return False
+    try:
+        return math.isfinite(float(val))
+    except (OverflowError, ValueError, TypeError):
+        return False
 
 
 def _is_strict_int(val: Any) -> bool:
@@ -620,7 +651,14 @@ def evaluate_gate32_debris_recall(observation: Mapping[str, Any]) -> Dict[str, A
         n_lines = g_obj.get("n_lines_tested")
         k_unb = g_obj.get("k_lines_unblocked")
         supp_pct = g_obj.get("mean_suppression_pct")
-        if not _is_strict_int(n_lines) or not _is_strict_int(k_unb) or n_lines <= 0 or k_unb < 0 or k_unb > n_lines:
+        if (
+            not _is_strict_int(n_lines)
+            or not _is_strict_int(k_unb)
+            or n_lines <= 0
+            or n_lines > 500
+            or k_unb < 0
+            or k_unb > n_lines
+        ):
             reasons.append(f"Part A group {g_name} has invalid integer counts (n={n_lines!r}, k_unblocked={k_unb!r}).")
             return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
         if not _is_real_number(supp_pct) or float(supp_pct) < -50.0 or float(supp_pct) > 100.0:
@@ -649,6 +687,71 @@ def evaluate_gate32_debris_recall(observation: Mapping[str, Any]) -> Dict[str, A
         reasons.append(f"Part B requires >= 9 rostered confirmatory T1D donors, got {len(donors) if isinstance(donors, list) else 0}.")
         return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
 
+    # REM-11 / ASTRA-03: Mandatory pre-enrolled donor ledger (enrollment_roster_sha256) preventing silent donor omission
+    roster_obj = part_b.get("enrollment_roster")
+    if not isinstance(roster_obj, Mapping):
+        reasons.append(
+            "Part B missing mandatory enrollment_roster object binding pre-enrolled confirmatory donors "
+            "(enrollment_roster_sha256 + per-donor disposition required under REM-11 / ASTRA-03)."
+        )
+        return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
+    roster_sha = roster_obj.get("enrollment_roster_sha256")
+    enrolled_list = roster_obj.get("enrolled_donors")
+    if (
+        not isinstance(roster_sha, str)
+        or len(roster_sha) != 64
+        or not all(c in "0123456789abcdefABCDEF" for c in roster_sha)
+        or not isinstance(enrolled_list, list)
+        or len(enrolled_list) < 9
+    ):
+        reasons.append("Part B enrollment_roster requires valid 64-hex enrollment_roster_sha256 and >= 9 enrolled_donors.")
+        return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
+
+    try:
+        expected_roster_sha = hashlib.sha256(
+            json.dumps(enrolled_list, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+        ).hexdigest()
+    except (TypeError, ValueError) as exc:
+        reasons.append(f"Part B enrollment_roster contains non-JSON/non-finite data: {exc}.")
+        return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
+    if roster_sha.lower() != expected_roster_sha:
+        reasons.append(
+            f"Part B enrollment_roster_sha256 mismatch: declared={roster_sha!r} != recomputed={expected_roster_sha!r}."
+        )
+        return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
+
+    allowed_disp = frozenset({"INCLUDED_IN_ASSAY", "EXCLUDED_PRE_ASSAY", "MISSING_SAMPLE"})
+    enrolled_seen: set[str] = set()
+    enrolled_included_ids: set[str] = set()
+    enrolled_dq_by_id: Dict[str, str] = {}
+    enrolled_excluded_or_missing: List[str] = []
+    for r_idx, erow in enumerate(enrolled_list):
+        if not isinstance(erow, Mapping):
+            reasons.append(f"Part B enrollment_roster.enrolled_donors[{r_idx}] must be an object.")
+            return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
+        edid = erow.get("donor_id")
+        edisp = erow.get("disposition")
+        if not isinstance(edid, str) or not edid.strip() or edid != edid.strip() or edid.strip() in enrolled_seen:
+            reasons.append(f"Part B enrollment_roster duplicate, whitespace-padded, or invalid donor_id={edid!r}.")
+            return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
+        edq = erow.get("hla_dq_haplotype")
+        if edq not in QUALIFYING_DQ_ALLELES:
+            reasons.append(f"Part B enrollment_roster donor {edid} missing or invalid hla_dq_haplotype={edq!r}.")
+            return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
+        enrolled_dq_by_id[edid] = edq
+        if edisp not in allowed_disp:
+            reasons.append(f"Part B enrollment_roster donor {edid} has invalid disposition={edisp!r}.")
+            return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
+        if edisp != "INCLUDED_IN_ASSAY":
+            ereas = erow.get("exclusion_reason")
+            if not isinstance(ereas, str) or not ereas.strip():
+                reasons.append(f"Part B enrollment_roster donor {edid} with disposition={edisp} missing exclusion_reason.")
+                return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
+            enrolled_excluded_or_missing.append(edid)
+        else:
+            enrolled_included_ids.add(edid)
+        enrolled_seen.add(edid)
+
     seen_ids: set[str] = set()
     valid_f_vals: List[float] = []
     valid_dr_resid: List[float] = []
@@ -656,14 +759,18 @@ def evaluate_gate32_debris_recall(observation: Mapping[str, Any]) -> Dict[str, A
     valid_nontarget_dq_resid: List[float] = []
     valid_combined_resid: List[float] = []
     invalid_baseline_donor_ids: List[str] = []
+    valid_dq25_count = 0
+    valid_dq8_count = 0
+    flare_donor_ids: List[str] = []
+    cytotoxic_donor_ids: List[str] = []
 
     for idx, d in enumerate(donors):
         if not isinstance(d, Mapping):
             reasons.append(f"Part B donor[{idx}] must be an object.")
             return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
         did = d.get("donor_id")
-        if not isinstance(did, str) or not did.strip() or did in seen_ids:
-            reasons.append(f"Part B donor[{idx}] has missing or duplicate donor_id={did!r}.")
+        if not isinstance(did, str) or not did.strip() or did != did.strip() or did.strip() in seen_ids:
+            reasons.append(f"Part B donor[{idx}] has missing, whitespace-padded, or duplicate donor_id={did!r}.")
             return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
         seen_ids.add(did)
 
@@ -674,6 +781,11 @@ def evaluate_gate32_debris_recall(observation: Mapping[str, Any]) -> Dict[str, A
             reasons.append(
                 f"Donor {did} fails mandatory HLA-DQ + linked HLA-DR/DP typing "
                 f"(dq={dq_type!r}, dr={dr_type!r}, dp_typed={dp_type!r})."
+            )
+            return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
+        if did in enrolled_dq_by_id and enrolled_dq_by_id[did] != dq_type:
+            reasons.append(
+                f"Donor {did} hla_dq_haplotype={dq_type!r} contradicts pre-enrolled roster hla_dq_haplotype={enrolled_dq_by_id[did]!r}."
             )
             return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
 
@@ -693,12 +805,20 @@ def evaluate_gate32_debris_recall(observation: Mapping[str, Any]) -> Dict[str, A
 
         veh_si = d.get("vehicle_stimulation_index")
         unstim_ifng = d.get("unstimulated_ifng_pg_ml")
-        if not _is_real_number(veh_si) or float(veh_si) < 0.0 or not _is_real_number(unstim_ifng) or float(unstim_ifng) < 0.0:
-            reasons.append(f"Donor {did} missing valid vehicle_stimulation_index or unstimulated_ifng_pg_ml.")
+        if not _is_real_number(veh_si) or float(veh_si) < 0.0 or not _is_real_number(unstim_ifng) or float(unstim_ifng) <= 0.0:
+            reasons.append(f"Donor {did} missing valid vehicle_stimulation_index or strictly positive unstimulated_ifng_pg_ml.")
             return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
 
         veh = float(arms["no_block_vehicle"])
         unstim = float(unstim_ifng)
+        # REM-06: Recompute SI directly from veh/unstim and reject fabricated vehicle_stimulation_index
+        recomputed_si = veh / unstim
+        if abs(float(veh_si) - recomputed_si) > max(0.10, 0.05 * recomputed_si):
+            reasons.append(
+                f"Donor {did} declared vehicle_stimulation_index={float(veh_si):.3f} contradicts recomputed veh/unstim={recomputed_si:.3f}."
+            )
+            return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
+
         net_veh = veh - unstim
         pan_ii = float(arms["pan_class_ii_ceiling"])
         shield = float(arms["islet_shield_cocktail"])
@@ -706,43 +826,122 @@ def evaluate_gate32_debris_recall(observation: Mapping[str, Any]) -> Dict[str, A
         s_dr = float(arms["cocktail_plus_pan_dr_l243"])
         s_dp = float(arms["cocktail_plus_pan_dp_b7_21"])
 
-        # Baseline recall validity floor (guards against PMID:27920090 PBMC false-clean results)
-        denom = veh - pan_ii
+        # REM-06: Reject unphysical pan_ii << unstim inflation (prevents 1918% pan_ii_supp_pct artifact)
+        if pan_ii < 0.5 * unstim:
+            reasons.append(
+                f"Donor {did} pan_class_ii_ceiling={pan_ii:.2f} < 0.5*unstimulated ({0.5*unstim:.2f}); "
+                "unphysical baseline suppression below background invalidates deconvolution."
+            )
+            return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
+
+        # Physical baseline normalization over veh - max(pan_ii, unstim) (guarantees pan_ii_supp_pct <= 100%)
+        effective_floor = max(pan_ii, unstim)
+        denom = veh - effective_floor
         pan_ii_supp_pct = 100.0 * (denom / net_veh) if net_veh > 0.0 else 0.0
-        if float(veh_si) < 2.0 or net_veh < 50.0 or denom <= 0.0 or pan_ii_supp_pct < 70.0:
+        if recomputed_si < 2.0 or net_veh < 50.0 or denom <= 0.0 or pan_ii_supp_pct < 70.0:
             invalid_baseline_donor_ids.append(did)
             continue
 
-        f_donor = max(0.0, min(1.0, (veh - shield) / denom))
-        # Attributable residual class-II fractions rescued by adding pan-DQ / pan-DR / pan-DP on top of SHIELD
+        # REM-06: Reject per-donor exacerbated autoimmune flare (shield > 1.2 * veh; never mask by [0, 1] clamping!)
+        if shield > 1.20 * veh:
+            flare_donor_ids.append(did)
+
+        # REM-06: Reject cytotoxic suppression significantly below pan-class-II/unstimulated floor
+        is_cytotoxic_shield = shield < effective_floor - max(10.0, 0.20 * effective_floor)
+        if is_cytotoxic_shield:
+            cytotoxic_donor_ids.append(did)
+
+        # REM-06: Physically bound deconvolution arms (+SPV-L3 / +L243 / +B7/21 cannot exceed 1.25*shield+20 or drop cytotoxically below floor)
+        for arm_lbl, arm_val in (
+            ("cocktail_plus_pan_dq_spv_l3", s_dq),
+            ("cocktail_plus_pan_dr_l243", s_dr),
+            ("cocktail_plus_pan_dp_b7_21", s_dp),
+        ):
+            if arm_val > 1.25 * max(shield, veh) + 20.0 or (not is_cytotoxic_shield and arm_val > 1.25 * shield + 20.0):
+                reasons.append(
+                    f"Donor {did} deconvolution arm {arm_lbl}={arm_val:.2f} exceeds physical upper bound relative to shield={shield:.2f}."
+                )
+                return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
+            if not is_cytotoxic_shield and arm_val < effective_floor - max(15.0, 0.25 * effective_floor):
+                reasons.append(
+                    f"Donor {did} deconvolution arm {arm_lbl}={arm_val:.2f} drops cytotoxically below effective class-II floor={effective_floor:.2f}."
+                )
+                return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
+
+        # Unclamped raw suppression (allow negative values on flare/no-blockade to surface cleanly instead of masking!)
+        f_donor = min(1.0, (veh - shield) / denom)
         r_dq = max(0.0, min(1.0, (shield - s_dq) / denom))
         r_dr = max(0.0, min(1.0, (shield - s_dr) / denom))
         r_dp = max(0.0, min(1.0, (shield - s_dp) / denom))
-        r_comb = max(0.0, min(1.0, (shield - pan_ii) / denom))
+        r_comb = max(0.0, min(1.0, (shield - effective_floor) / denom))
 
         valid_f_vals.append(f_donor)
         valid_nontarget_dq_resid.append(r_dq)
         valid_dr_resid.append(r_dr)
         valid_dp_resid.append(r_dp)
         valid_combined_resid.append(r_comb)
+        if dq_type == "DQ2.5":
+            valid_dq25_count += 1
+        elif dq_type in ("DQ8", "DQ8-trans"):
+            valid_dq8_count += 1
 
+    # Reconcile submitted Part B donors 1:1 with pre-enrolled ledger INCLUDED_IN_ASSAY set
+    if seen_ids != enrolled_included_ids:
+        reasons.append(
+            f"Part B submitted donors {sorted(seen_ids)} do not match enrollment_roster INCLUDED_IN_ASSAY set {sorted(enrolled_included_ids)}."
+        )
+        return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
+    if len(enrolled_included_ids) / len(enrolled_list) < 0.50:
+        reasons.append(
+            f"Part B enrollment inclusion rate {len(enrolled_included_ids)}/{len(enrolled_list)} < 50% (excessive pre-assay attrition)."
+        )
+        return _result("HOLD_INSUFFICIENT_BASELINE_RECALL", 2, 0.0, False, {})
+
+    valid_frac = len(valid_f_vals) / len(donors)
     derived: Dict[str, Any] = {
         "part_a_panel_total_lines": n_panel_total,
         "part_a_panel_unblocked_lines": k_unblocked_total,
         "part_a_panel_unblocked_fraction": round(k_unblocked_total / n_panel_total, 4),
         "part_a_panel_unblocked_clopper_pearson_u95": round(panel_unblocked_u95, 4),
         "part_a_on_target_min_suppression_pct": round(on_target_min_supp or 0.0, 2),
+        "part_b_enrolled_donors_total": len(enrolled_list),
+        "part_b_enrolled_excluded_or_missing_ids": enrolled_excluded_or_missing,
+        "enrollment_roster_sha256": roster_sha.lower(),
         "part_b_rostered_donors": len(donors),
         "part_b_valid_baseline_recall_donors": len(valid_f_vals),
+        "part_b_valid_baseline_recall_fraction": round(valid_frac, 4),
+        "part_b_valid_dq25_donors": valid_dq25_count,
+        "part_b_valid_dq8_donors": valid_dq8_count,
         "part_b_invalid_baseline_recall_donor_ids": invalid_baseline_donor_ids,
+        "part_b_flare_donor_ids": flare_donor_ids,
+        "part_b_cytotoxic_donor_ids": cytotoxic_donor_ids,
+        "autologous_design_d_debris_scope_caveat": (
+            "Part A/B uses B2M-/- CIITA-/- allogeneic SC-islet debris; autologous Design D "
+            "(ISLET1_DESIGN_D1B_LEAN_K2) retains native self-HLA Class I/II and requires paired "
+            "native-HLA autologous debris bridging before full Channel-A extrapolation (REM-28)."
+        ),
     }
 
-    # Fail-closed baseline recall validity floor BEFORE reading suppression
-    if len(valid_f_vals) < 6:
+    if flare_donor_ids:
         reasons.append(
-            f"Only {len(valid_f_vals)}/{len(donors)} rostered donors cleared the pre-registered untreated "
-            "vehicle whole-debris recall validity floor (SI >= 2.0, net IFN-gamma >= 50 pg/mL, pan-class-II "
-            "ceiling >= 70%; minimum 6 valid donors required to prevent PBMC false-clean passes per PMID:27920090)."
+            f"Exacerbated autoimmune recall flare (shield > 1.20x vehicle) detected in donors {flare_donor_ids}; "
+            "clamping flare masking is prohibited (Track-B ATG NOT triggered)."
+        )
+        return _result("HOLD_SHIELD_EXACERBATED_DEBRIS_FLARE", 2, 0.0, False, derived)
+
+    if cytotoxic_donor_ids:
+        reasons.append(
+            f"Cytotoxic suppression significantly below pan-class-II/unstimulated floor detected in donors {cytotoxic_donor_ids}; "
+            "indicates non-specific APC/T-cell toxicity rather than selective MHC-II blockade (Track-B ATG NOT triggered)."
+        )
+        return _result("HOLD_SHIELD_CYTOTOXIC_BELOW_PAN_CLASS_II_FLOOR", 2, 0.0, False, derived)
+
+    # Fail-closed baseline recall validity floor BEFORE reading suppression (Policy Default #6: >=6 valid, >=50%, >=3 DQ2.5, >=3 DQ8)
+    if len(valid_f_vals) < 6 or valid_frac < 0.50 or valid_dq25_count < 3 or valid_dq8_count < 3:
+        reasons.append(
+            f"Cohort failed baseline validity/stratification floor: {len(valid_f_vals)}/{len(donors)} valid "
+            f"({100.0 * valid_frac:.1f}%, require >= 6 and >= 50%), valid DQ2.5={valid_dq25_count} (require >= 3), "
+            f"valid DQ8={valid_dq8_count} (require >= 3) to prevent PBMC false-clean passes per PMID:27920090."
         )
         return _result("HOLD_INSUFFICIENT_BASELINE_RECALL", 2, 0.0, False, derived)
 
@@ -799,8 +998,8 @@ def _build_donor(
     idx: int,
     *,
     veh: float = 500.0,
-    unstim: float = 10.0,
-    veh_si: float = 6.0,
+    unstim: float = 25.0,
+    veh_si: Optional[float] = None,
     shield: float = 80.0,
     s_dq: float = 65.0,
     s_dr: float = 55.0,
@@ -810,13 +1009,14 @@ def _build_donor(
     dr: str = "DR4",
     dp_typed: bool = True,
 ) -> Dict[str, Any]:
+    si_val = round(veh / unstim, 4) if (veh_si is None and unstim > 0.0) else (veh_si if veh_si is not None else 0.0)
     return {
         "donor_id": f"T1D_DEBRIS_DONOR_{idx:02d}",
         "hla_dq_haplotype": dq,
         "hla_dr_haplotype": dr,
         "hla_dp_typed": dp_typed,
         "unstimulated_ifng_pg_ml": unstim,
-        "vehicle_stimulation_index": veh_si,
+        "vehicle_stimulation_index": si_val,
         "six_arm_ifng_pg_ml": {
             "no_block_vehicle": veh,
             "islet_shield_cocktail": shield,
@@ -828,6 +1028,26 @@ def _build_donor(
     }
 
 
+def _build_enrollment_roster(donors: List[Dict[str, Any]], extra_excluded: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
+    enrolled = [
+        {
+            "donor_id": d["donor_id"],
+            "hla_dq_haplotype": d["hla_dq_haplotype"],
+            "disposition": "INCLUDED_IN_ASSAY",
+        }
+        for d in donors
+    ]
+    if extra_excluded:
+        enrolled.extend(extra_excluded)
+    roster_sha = hashlib.sha256(
+        json.dumps(enrolled, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    return {
+        "enrollment_roster_sha256": roster_sha,
+        "enrolled_donors": enrolled,
+    }
+
+
 def _build_valid_gate32_observation(
     *,
     shield_ifng: float = 80.0,
@@ -836,19 +1056,38 @@ def _build_valid_gate32_observation(
 ) -> Dict[str, Any]:
     donors = []
     for i in range(1, 10):
+        dq_i = "DQ2.5" if i % 2 == 0 else "DQ8"
+        dr_i = "DR3" if i % 2 == 0 else "DR4"
         if i <= n_low_baseline:
-            donors.append(_build_donor(i, veh=25.0, unstim=10.0, veh_si=1.2, shield=20.0, pan_ii=15.0))
+            donors.append(
+                _build_donor(
+                    i,
+                    veh=25.0,
+                    unstim=20.0,
+                    veh_si=1.25,
+                    shield=22.0,
+                    s_dq=20.0,
+                    s_dr=20.0,
+                    s_dp=20.0,
+                    pan_ii=20.0,
+                    dq=dq_i,
+                    dr=dr_i,
+                )
+            )
         else:
+            veh_i = 500.0 + 10.0 * (i % 3)
+            sh_i = shield_ifng + 2.0 * (i % 3)
             donors.append(_build_donor(
                 i,
-                veh=500.0 + 10.0 * (i % 3),
-                shield=shield_ifng + 2.0 * (i % 3),
-                s_dq=max(30.0, shield_ifng - 15.0),
-                s_dr=max(30.0, shield_ifng - 25.0),
-                s_dp=max(30.0, shield_ifng - 10.0),
+                veh=veh_i,
+                unstim=25.0,
+                shield=sh_i,
+                s_dq=max(30.0, sh_i - 15.0),
+                s_dr=max(30.0, sh_i - 25.0),
+                s_dp=max(30.0, sh_i - 10.0),
                 pan_ii=30.0,
-                dq="DQ2.5" if i % 2 == 0 else "DQ8",
-                dr="DR3" if i % 2 == 0 else "DR4",
+                dq=dq_i,
+                dr=dr_i,
             ))
     return {
         "part_a_tcr_panel_whole_debris": {
@@ -864,6 +1103,7 @@ def _build_valid_gate32_observation(
         },
         "part_b_six_arm_deconvolution": {
             "antigen_format": "WHOLE_DISPERSED_B2M_KO_CIITA_KO_SC_ISLET_DEBRIS",
+            "enrollment_roster": _build_enrollment_roster(donors),
             "donors": donors,
         },
     }

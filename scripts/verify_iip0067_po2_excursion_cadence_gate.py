@@ -38,8 +38,44 @@ Z_95_TWO_SIDED = 1.96
 FLOAT_EPS = 1e-9
 
 
+MAX_PHYSICAL_PO2_MMHG = 200.0
+MIN_MEASURED_OPTODE_U95_MMHG = 0.05
+MAX_MEASURED_OPTODE_U95_MMHG = 50.0
+
+
 def _is_finite_real(val: Any) -> bool:
-    return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(float(val))
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        return False
+    if isinstance(val, int) and abs(val) > 10 ** 300:
+        return False
+    try:
+        return math.isfinite(float(val))
+    except (OverflowError, ValueError, TypeError):
+        return False
+
+
+def _validate_strict_finite_json(obj: Any, path: str = "payload") -> None:
+    if obj is None or isinstance(obj, (bool, str)):
+        return
+    if isinstance(obj, int):
+        if abs(obj) > 10 ** 300:
+            raise ValueError(f"{path}: integer magnitude exceeds safe finite JSON range")
+        return
+    if isinstance(obj, float):
+        if not math.isfinite(obj):
+            raise ValueError(f"{path}: non-finite float ({obj!r}) rejected")
+        return
+    if isinstance(obj, (list, tuple)):
+        for idx, item in enumerate(obj):
+            _validate_strict_finite_json(item, f"{path}[{idx}]")
+        return
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if not isinstance(k, str):
+                raise ValueError(f"{path}: non-string dict key {k!r}")
+            _validate_strict_finite_json(v, f"{path}.{k}")
+        return
+    raise ValueError(f"{path}: unsupported JSON value type {type(obj).__name__}")
 
 
 def _ceil_4(val: float) -> float:
@@ -113,8 +149,11 @@ def compute_po2_trace_excursion_metrics(
     for idx, (t_raw, p_raw) in enumerate(zip(times_h, po2_mmhg)):
         if not _is_finite_real(t_raw):
             return {"valid": False, "error": f"Non-finite or boolean timestamp at index {idx}: {t_raw!r}"}
-        if not _is_finite_real(p_raw) or float(p_raw) < 0.0:
-            return {"valid": False, "error": f"Invalid or negative pO2 at index {idx}: {p_raw!r}"}
+        if not _is_finite_real(p_raw) or float(p_raw) < 0.0 or float(p_raw) > MAX_PHYSICAL_PO2_MMHG:
+            return {
+                "valid": False,
+                "error": f"Invalid, negative, or unphysical pO2 (> {MAX_PHYSICAL_PO2_MMHG:.1f} mmHg) at index {idx}: {p_raw!r}",
+            }
         t_f = float(t_raw)
         if t_f < 0.0:
             return {"valid": False, "error": f"Negative post-implant timestamp at index {idx}: {t_f}"}
@@ -249,27 +288,70 @@ def evaluate_gate44_po2_excursion_cadence(
             "diagnostics": {},
         }
 
+    # Unconditionally reject non-finite (NaN/±Inf), oversized ints (>10**300), non-string dict keys, or unserializable payload values (incl. non-CaO2 routes & extra keys)
+    try:
+        _validate_strict_finite_json(payload, "payload")
+        json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+    except (TypeError, ValueError) as exc:
+        return {
+            "gate_id": GATE_ID,
+            "contribution_id": CONTRIBUTION_ID,
+            "decision_id": DECISION_ID,
+            "verdict": "HOLD_DEC148_NONFINITE_OR_UNSERIALIZABLE_PAYLOAD",
+            "exit_code": 2,
+            "applicable": True,
+            "component_scope": "REJECTED_OR_HELD",
+            "gate31_co_check_executed": False,
+            "release_authorizing": False,
+            "hard_stops": [],
+            "holds": [f"HOLD_DEC148_NONFINITE_OR_UNSERIALIZABLE_PAYLOAD:{exc}"],
+            "diagnostics": {},
+        }
+
     scope = side_contract["applicable_product_scope"]
     applicable_designs = set(scope["applicable_designs"])
     applicable_routes = set(scope["applicable_routes"])
     excluded_designs = set(scope["excluded_non_cao2_designs"])
-
-    design = str(payload.get("design_family") or "").strip().upper()
-    route = str(payload.get("product_route_id") or "").strip().upper()
-
-    is_explicit_non_cao2_route = (
-        not route.startswith("ROUTE1")
-        and not route.startswith("ROUTE_1")
-        and (
-            route.startswith("ZERO_CAO2")
-            or route.startswith("ROUTE2_")
-            or route.startswith("ROUTE_2_")
-            or route.startswith("ROUTE3P_")
-            or route.startswith("ROUTE_3P_")
-            or route.startswith("ROUTE4_")
-            or route.startswith("ROUTE_4_")
+    canonical_non_cao2_ax_routes = set(
+        scope.get(
+            "canonical_non_cao2_routes_for_applicable_designs",
+            [
+                "ROUTE2_ZERO_CAO2_PASSIVE",
+                "ROUTE_2_ZERO_CAO2_PASSIVE",
+                "ROUTE2_ZERO_CAO2_DESIGN_A",
+                "ROUTE2_ZERO_CAO2_DESIGN_X",
+            ],
         )
     )
+
+    # S3-LOW-06: Reject leading/trailing whitespace on design_family and product_route_id unconditionally (even under run_gate31_co_check=False)
+    raw_design = payload.get("design_family")
+    raw_route = payload.get("product_route_id")
+    ws_errors: List[str] = []
+    if isinstance(raw_design, str) and raw_design != raw_design.strip():
+        ws_errors.append(f"HOLD_DEC148_WHITESPACE_PADDED_DESIGN_FAMILY: design_family={raw_design!r}")
+    if isinstance(raw_route, str) and raw_route != raw_route.strip():
+        ws_errors.append(f"HOLD_DEC148_WHITESPACE_PADDED_PRODUCT_ROUTE_ID: product_route_id={raw_route!r}")
+    if ws_errors:
+        return {
+            "gate_id": GATE_ID,
+            "contribution_id": CONTRIBUTION_ID,
+            "decision_id": DECISION_ID,
+            "verdict": ws_errors[0].split(":")[0],
+            "exit_code": 2,
+            "applicable": True,
+            "component_scope": "REJECTED_OR_HELD",
+            "gate31_co_check_executed": False,
+            "release_authorizing": False,
+            "hard_stops": [],
+            "holds": ws_errors,
+            "diagnostics": {"design_family": raw_design, "product_route_id": raw_route},
+        }
+    design = raw_design.upper() if isinstance(raw_design, str) else ""
+    route = raw_route.upper() if isinstance(raw_route, str) else ""
+
+    # REM-18: Canonical non-CaO2 route allowlist only (never accept spoofed ROUTE4_FAKE_BYPASS on Design A!)
+    is_explicit_non_cao2_route = route in canonical_non_cao2_ax_routes
     if design in excluded_designs and route not in applicable_routes and not (
         "CAO2" in route and "ZERO_CAO2" not in route and "NON_CAO2" not in route
     ):
@@ -280,6 +362,8 @@ def evaluate_gate44_po2_excursion_cadence(
             "verdict": "NOT_APPLICABLE_NON_CAO2_ROUTE",
             "exit_code": 0,
             "applicable": False,
+            "component_scope": "NOT_APPLICABLE_NON_CAO2_ROUTE",
+            "gate31_co_check_executed": False,
             "release_authorizing": None,
             "hard_stops": [],
             "holds": [],
@@ -297,6 +381,8 @@ def evaluate_gate44_po2_excursion_cadence(
             "verdict": "NOT_APPLICABLE_NON_CAO2_ROUTE",
             "exit_code": 0,
             "applicable": False,
+            "component_scope": "NOT_APPLICABLE_NON_CAO2_ROUTE",
+            "gate31_co_check_executed": False,
             "release_authorizing": None,
             "hard_stops": [],
             "holds": [],
@@ -315,6 +401,8 @@ def evaluate_gate44_po2_excursion_cadence(
             "verdict": "HOLD_DEC148_UNDECLARED_DESIGN_OR_ROUTE",
             "exit_code": 2,
             "applicable": True,
+            "component_scope": "REJECTED_OR_HELD",
+            "gate31_co_check_executed": False,
             "release_authorizing": False,
             "hard_stops": [],
             "holds": [f"HOLD_DEC148_UNDECLARED_DESIGN_OR_ROUTE: design_family={design!r}, product_route_id={route!r}"],
@@ -331,9 +419,11 @@ def evaluate_gate44_po2_excursion_cadence(
     }
 
     # Optional co-enforcement of Gate 31 (DEC-134) so one command checks both
+    gate31_co_check_passed = False
     if run_gate31_co_check:
         g31_mod = _load_gate31_module()
         g31_res = g31_mod.evaluate_gate31_stage0_release_dec134(payload)
+        gate31_co_check_passed = bool(g31_res.get("exit_code") == 0 and g31_res.get("release_authorizing") is True)
         diag["gate31_dec134_co_check"] = {
             "verdict": g31_res.get("verdict"),
             "exit_code": g31_res.get("exit_code"),
@@ -343,15 +433,80 @@ def evaluate_gate44_po2_excursion_cadence(
         }
         hard_stops.extend(g31_res.get("hard_stops", []))
         holds.extend(g31_res.get("holds", []))
+    else:
+        diag["gate31_dec134_co_check"] = {
+            "executed": False,
+            "note": "Gate 31 DEC-134 co-check skipped; result is strictly DIAGNOSTIC_TRACE_ONLY (release_authorizing=False).",
+        }
+
+    # REM-05 / ASTRA-02 / LOW-08 / S2-LOW-05 / S2-LOW-03: Bind lot/product/P05/observation provenance strictly (no silent strip or None bypass)
+    obs_sha256: Optional[str] = None
+    try:
+        obs_sha256 = hashlib.sha256(
+            json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+        ).hexdigest()
+    except (TypeError, ValueError) as exc:
+        obs_sha256 = None
+        holds.append(f"HOLD_DEC148_NONFINITE_OR_UNSERIALIZABLE_PAYLOAD:{exc}")
+
+    raw_parent_lot = payload.get("lot_id")
+    if isinstance(raw_parent_lot, str) and raw_parent_lot != raw_parent_lot.strip():
+        hard_stops.append(f"FAIL_DEC148_LOT_ID_WHITESPACE_PADDED:lot_id={raw_parent_lot!r}")
+    parent_lot_norm = raw_parent_lot.strip() if isinstance(raw_parent_lot, str) else ""
+
+    default_pid_by_design = {"A": "ISLET1_DESIGN_A_V080_REF", "X": "ISLET1_DESIGN_X_V090"}
+    allowed_pids_by_design = {
+        "A": frozenset({"ISLET1_DESIGN_A_V080_REF", "ISLET1_DESIGN_A_V090_TBP_CANDIDATE"}),
+        "X": frozenset({"ISLET1_DESIGN_X_V090", "ISLET1_DESIGN_X_V080_REF"}),
+    }
+    if "product_id" in payload:
+        raw_pid = payload["product_id"]
+        if not isinstance(raw_pid, str) or not raw_pid.strip():
+            hard_stops.append(f"FAIL_DEC148_INVALID_PRODUCT_ID:product_id={raw_pid!r}")
+            resolved_product_id = default_pid_by_design.get(str(design), "")
+        elif raw_pid != raw_pid.strip():
+            hard_stops.append(f"FAIL_DEC148_PRODUCT_ID_WHITESPACE_PADDED:product_id={raw_pid!r}")
+            resolved_product_id = raw_pid.strip()
+        elif str(design) in allowed_pids_by_design and raw_pid not in allowed_pids_by_design[str(design)]:
+            hard_stops.append(f"FAIL_DEC148_DESIGN_PRODUCT_MISMATCH:design={design!r},product_id={raw_pid!r}")
+            resolved_product_id = raw_pid
+        else:
+            resolved_product_id = raw_pid
+    else:
+        resolved_product_id = default_pid_by_design.get(str(design), "")
+
+    p05_lot_bound = parent_lot_norm
+    if "p05_lot_id" in payload:
+        raw_p05_lot = payload["p05_lot_id"]
+        if not isinstance(raw_p05_lot, str) or not raw_p05_lot.strip():
+            hard_stops.append(f"FAIL_DEC148_P05_LOT_ID_MISMATCH:p05={raw_p05_lot!r},parent={parent_lot_norm!r}")
+        elif raw_p05_lot != raw_p05_lot.strip():
+            hard_stops.append(f"FAIL_DEC148_P05_LOT_ID_WHITESPACE_PADDED:p05={raw_p05_lot!r}")
+        elif parent_lot_norm and raw_p05_lot != parent_lot_norm:
+            hard_stops.append(f"FAIL_DEC148_P05_LOT_ID_MISMATCH:p05={raw_p05_lot!r},parent={parent_lot_norm!r}")
+        else:
+            p05_lot_bound = raw_p05_lot
+    if "obs_p05_microbead_volume_d99_um" in payload:
+        p05_d99 = payload["obs_p05_microbead_volume_d99_um"]
+        g31_d99 = payload.get("obs_microbead_volume_d99_um")
+        if not _is_finite_real(p05_d99) or float(p05_d99) <= 0.0 or float(p05_d99) > 50.0:
+            hard_stops.append(f"FAIL_DEC148_INVALID_OR_EXCEEDED_P05_MICROBEAD_D99:{p05_d99!r}")
+        elif _is_finite_real(g31_d99) and abs(float(p05_d99) - float(g31_d99)) > 1e-3:
+            hard_stops.append(
+                f"FAIL_DEC148_P05_G31_D99_MISMATCH:p05={float(p05_d99):.4f},g31={float(g31_d99):.4f}"
+            )
 
     # 1. Require po2_trace object
     trace = payload.get("po2_trace")
     if not isinstance(trace, dict):
         holds.append("HOLD_DEC148_PO2_TRACE_MISSING_OR_MALFORMED: missing required po2_trace object")
     else:
-        # 2. Same-lot binding
-        parent_lot = str(payload.get("lot_id") or "").strip()
-        trace_lot = str(trace.get("lot_id") or "").strip()
+        # 2. Same-lot binding (reject whitespace padding on lot_id and po2_trace.lot_id)
+        raw_trace_lot = trace.get("lot_id")
+        if isinstance(raw_trace_lot, str) and raw_trace_lot != raw_trace_lot.strip():
+            hard_stops.append(f"FAIL_DEC148_TRACE_LOT_ID_WHITESPACE_PADDED:trace_lot_id={raw_trace_lot!r}")
+        parent_lot = raw_parent_lot.strip() if isinstance(raw_parent_lot, str) else ""
+        trace_lot = raw_trace_lot.strip() if isinstance(raw_trace_lot, str) else ""
         if not parent_lot or not trace_lot:
             holds.append("HOLD_DEC148_PO2_TRACE_MISSING_LOT_ID: both lot_id and po2_trace.lot_id are required")
         elif parent_lot != trace_lot:
@@ -416,16 +571,73 @@ def evaluate_gate44_po2_excursion_cadence(
         else:
             if site_cls == "MULTI_SITE_TISSUE_BAND_WORST_FACE_MIN_TRACE":
                 n_sens = trace.get("multi_site_sensor_count")
-                if not isinstance(n_sens, int) or isinstance(n_sens, bool) or n_sens < int(coord_pol["multi_site_min_sensor_count"]):
+                min_sens = int(coord_pol["multi_site_min_sensor_count"])
+                if not isinstance(n_sens, int) or isinstance(n_sens, bool) or n_sens < min_sens:
                     holds.append(
                         f"HOLD_DEC148_PO2_MEASUREMENT_SITE_NON_WORST_FACE:multi_site_sensor_count={n_sens!r} "
-                        f"< {coord_pol['multi_site_min_sensor_count']}"
+                        f"< {min_sens}"
                     )
                 if trace.get("multi_site_aggregation") != "POINTWISE_MIN_ACROSS_SENSORS":
                     holds.append(
                         f"HOLD_DEC148_PO2_MEASUREMENT_SITE_NON_WORST_FACE:multi_site_aggregation="
                         f"{trace.get('multi_site_aggregation')!r} (GY-020 prohibits spatial averaging)"
                     )
+                # REM-18: Reject pre-aggregated multi-site traces without individual sensor trace provenance
+                raw_sens = trace.get("multi_site_sensor_traces")
+                raw_times = trace.get("times_h")
+                raw_po2 = trace.get("po2_mmhg")
+                if (
+                    not isinstance(raw_sens, list)
+                    or not isinstance(n_sens, int)
+                    or isinstance(n_sens, bool)
+                    or len(raw_sens) != n_sens
+                    or len(raw_sens) < min_sens
+                ):
+                    holds.append(
+                        "HOLD_DEC148_MULTISITE_RAW_SENSOR_TRACES_MISSING:MULTI_SITE_TISSUE_BAND_WORST_FACE_MIN_TRACE "
+                        "requires raw per-sensor multi_site_sensor_traces matching multi_site_sensor_count (pre-aggregated traces prohibited)."
+                    )
+                elif isinstance(raw_times, list) and isinstance(raw_po2, list) and len(raw_times) == len(raw_po2) and len(raw_times) >= 2:
+                    seen_sids: set[str] = set()
+                    sens_vecs: List[List[float]] = []
+                    sens_ok = True
+                    for s_idx, srow in enumerate(raw_sens):
+                        if not isinstance(srow, dict):
+                            sens_ok = False
+                            break
+                        sid = srow.get("sensor_id")
+                        sz = srow.get("z_um")
+                        sp = srow.get("po2_mmhg")
+                        if (
+                            not isinstance(sid, str)
+                            or not sid.strip()
+                            or sid != sid.strip()
+                            or sid in seen_sids
+                            or not _is_finite_real(sz)
+                            or (z_bounds is not None and not (float(z_bounds[0]) - FLOAT_EPS <= abs(float(sz)) <= float(z_bounds[1]) + FLOAT_EPS))
+                            or not isinstance(sp, list)
+                            or len(sp) != len(raw_times)
+                            or not all(_is_finite_real(v) and 0.0 <= float(v) <= MAX_PHYSICAL_PO2_MMHG for v in sp)
+                        ):
+                            sens_ok = False
+                            break
+                        seen_sids.add(sid)
+                        sens_vecs.append([float(v) for v in sp])
+                    if not sens_ok:
+                        holds.append(
+                            "HOLD_DEC148_MULTISITE_RAW_SENSOR_TRACES_INVALID:each sensor requires unique sensor_id, in-envelope z_um, and valid po2_mmhg vector."
+                        )
+                    else:
+                        for t_i in range(len(raw_po2)):
+                            if not _is_finite_real(raw_po2[t_i]):
+                                sens_ok = False
+                                break
+                            expected_min = min(vec[t_i] for vec in sens_vecs)
+                            if abs(float(raw_po2[t_i]) - expected_min) > 1e-4:
+                                holds.append(
+                                    f"HOLD_DEC148_MULTISITE_POINTWISE_MIN_MISMATCH:idx={t_i},submitted={float(raw_po2[t_i]):.4f},recomputed_min={expected_min:.4f}"
+                                )
+                                break
             if z_bounds is None or not _is_finite_real(z_coord):
                 holds.append(
                     f"HOLD_DEC148_PO2_MEASUREMENT_SITE_NON_WORST_FACE:slab_mode={slab_mode!r},z_um={z_coord!r}"
@@ -462,16 +674,24 @@ def evaluate_gate44_po2_excursion_cadence(
                     f"HOLD_DEC148_PO2_TRACE_SPAN_LT_72H:start={metrics['trace_start_h']:.3f},end={metrics['trace_end_h']:.3f}"
                 )
 
-            # Prevent zero-uncertainty gaming on release-authorizing physical optode traces
+            # Prevent zero- or sub-instrument-floor uncertainty gaming (e.g. u95=1e-5) on measured physical optode traces
+            min_optode_u95 = float(req.get("min_measured_optode_u95_mmhg", MIN_MEASURED_OPTODE_U95_MMHG))
+            max_optode_u95 = float(req.get("max_measured_optode_u95_mmhg", MAX_MEASURED_OPTODE_U95_MMHG))
             if (
                 req.get("require_strictly_positive_uncertainty_on_measured_release", True)
                 and src_cls in set(req["release_authorizing_trace_source_classes"])
-                and metrics["min_u95_mmhg"] <= 0.0
             ):
-                holds.append(
-                    "HOLD_DEC148_MEASURED_TRACE_ZERO_UNCERTAINTY:"
-                    "MEASURED_WHOLE_ASSEMBLY_OPTODE_TRACE requires strictly positive sensor_po2_u95_mmhg or per-sample po2_se_mmhg > 0"
-                )
+                if metrics["min_u95_mmhg"] <= 0.0:
+                    holds.append(
+                        "HOLD_DEC148_MEASURED_TRACE_ZERO_UNCERTAINTY:"
+                        "MEASURED_WHOLE_ASSEMBLY_OPTODE_TRACE requires strictly positive sensor_po2_u95_mmhg or per-sample po2_se_mmhg > 0"
+                    )
+                elif metrics["min_u95_mmhg"] < min_optode_u95 - FLOAT_EPS or metrics["max_u95_mmhg"] > max_optode_u95 + FLOAT_EPS:
+                    holds.append(
+                        f"HOLD_DEC148_MEASURED_TRACE_UNREALISTIC_UNCERTAINTY:"
+                        f"min_u95={metrics['min_u95_mmhg']:.6f},max_u95={metrics['max_u95_mmhg']:.6f} "
+                        f"outside physical optode calibration envelope [{min_optode_u95:.2f}, {max_optode_u95:.1f}] mmHg"
+                    )
 
             # Uniform cadence check: max inter-sample gap <= 1.0 h
             max_gap = float(metrics["max_intersample_gap_h"])
@@ -546,14 +766,25 @@ def evaluate_gate44_po2_excursion_cadence(
     hard_stops = list(dict.fromkeys(hard_stops))
     holds = list(dict.fromkeys(holds))
 
+    common_meta: Dict[str, Any] = {}
+    if parent_lot_norm:
+        common_meta["lot_id"] = parent_lot_norm
+    if resolved_product_id:
+        common_meta["product_id"] = resolved_product_id
+    if obs_sha256 is not None:
+        common_meta["observation_sha256"] = obs_sha256
+
     if hard_stops:
         return {
             "gate_id": GATE_ID,
             "contribution_id": CONTRIBUTION_ID,
             "decision_id": DECISION_ID,
+            **common_meta,
             "verdict": "FAIL_HARD_STOP_GATE_44_PO2_EXCURSION_OR_FLOOR",
             "exit_code": 3,
             "applicable": True,
+            "component_scope": "COUPLED_GATE31_AND_GATE44_RELEASE" if run_gate31_co_check else "DIAGNOSTIC_TRACE_ONLY",
+            "gate31_co_check_executed": bool(run_gate31_co_check),
             "release_authorizing": False,
             "hard_stops": hard_stops,
             "holds": holds,
@@ -564,22 +795,48 @@ def evaluate_gate44_po2_excursion_cadence(
             "gate_id": GATE_ID,
             "contribution_id": CONTRIBUTION_ID,
             "decision_id": DECISION_ID,
+            **common_meta,
             "verdict": holds[0].split(":")[0],
             "exit_code": 2,
             "applicable": True,
+            "component_scope": "COUPLED_GATE31_AND_GATE44_RELEASE" if run_gate31_co_check else "DIAGNOSTIC_TRACE_ONLY",
+            "gate31_co_check_executed": bool(run_gate31_co_check),
             "release_authorizing": False,
             "hard_stops": [],
             "holds": holds,
+            "diagnostics": diag,
+        }
+    # REM-05 / ASTRA-02: Skipping Gate-31 co-check MUST NEVER return release_authorizing=True!
+    if not run_gate31_co_check:
+        return {
+            "gate_id": GATE_ID,
+            "contribution_id": CONTRIBUTION_ID,
+            "decision_id": DECISION_ID,
+            **common_meta,
+            "verdict": "PASS_GATE_44_DIAGNOSTIC_TRACE_ONLY",
+            "exit_code": 0,
+            "applicable": True,
+            "component_scope": "DIAGNOSTIC_TRACE_ONLY",
+            "gate31_co_check_executed": False,
+            "release_authorizing": False,
+            "hard_stops": [],
+            "holds": [],
             "diagnostics": diag,
         }
     return {
         "gate_id": GATE_ID,
         "contribution_id": CONTRIBUTION_ID,
         "decision_id": DECISION_ID,
+        **common_meta,
         "verdict": "PASS_GATE_44_PO2_EXCURSION_CADENCE",
         "exit_code": 0,
         "applicable": True,
-        "release_authorizing": True,
+        "component_scope": "COUPLED_GATE31_AND_GATE44_RELEASE",
+        "gate31_co_check_executed": True,
+        "gate31_co_check_passed": gate31_co_check_passed,
+        "release_authorizing": bool(gate31_co_check_passed),
+        "p05_lot_id": p05_lot_bound,
+        "gate31_lot_id": parent_lot_norm,
         "hard_stops": [],
         "holds": [],
         "diagnostics": diag,
@@ -671,6 +928,14 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
     daily_64_80 = dict(base)
     daily_64_80["obs_cao2_release_half_life_h"] = 64.0
     daily_64_80["obs_hour0_to_24h_o2_delivery_ratio"] = 0.80
+    daily_64_80["obs_paired_blocks"] = [
+        {"limited_h": 62.0, "open_sink_h": 44.5},
+        {"limited_h": 63.2, "open_sink_h": 45.8},
+        {"limited_h": 64.0, "open_sink_h": 46.4},
+        {"limited_h": 64.5, "open_sink_h": 47.0},
+        {"limited_h": 65.1, "open_sink_h": 47.4},
+        {"limited_h": 65.2, "open_sink_h": 47.9},
+    ]
     daily_64_80["obs_po2_below_15mmhg_cumulative_h"] = 0.0
     daily_64_80["obs_po2_min_mmhg"] = 15.0156
     daily_64_80["po2_trace"] = {
@@ -839,7 +1104,8 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
         r14["verdict"],
     )
 
-    # T15: Multi-site sensor mode passes with >= 3 sensors & pointwise min, fails on spatial mean
+    # T15: Multi-site sensor mode passes with >= 3 raw per-sensor traces & pointwise min, fails on spatial mean
+    ms_ps = list(base["po2_trace"]["po2_mmhg"])
     ms_pass_lot = dict(
         base,
         po2_trace={
@@ -848,6 +1114,11 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
             "multi_site_sensor_count": 3,
             "multi_site_aggregation": "POINTWISE_MIN_ACROSS_SENSORS",
             "measurement_coordinate_z_um": 92.5,
+            "multi_site_sensor_traces": [
+                {"sensor_id": "OPT-S1", "z_um": -92.5, "po2_mmhg": ms_ps},
+                {"sensor_id": "OPT-S2", "z_um": 92.5, "po2_mmhg": [round(p + 0.4, 4) for p in ms_ps]},
+                {"sensor_id": "OPT-S3", "z_um": -95.0, "po2_mmhg": [round(p + 0.8, 4) for p in ms_ps]},
+            ],
         },
     )
     ms_mean_lot = dict(ms_pass_lot, po2_trace={**ms_pass_lot["po2_trace"], "multi_site_aggregation": "SPATIAL_MEAN"})
@@ -1018,6 +1289,64 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
         f"spoof={r25a['verdict']}, contra={r25b['verdict']}",
     )
 
+    # T26 (REM-05 / ASTRA-02): Skipping Gate-31 co-check forces release_authorizing=False & DIAGNOSTIC_TRACE_ONLY even on lethal lot
+    lethal_lot = dict(base, catalase_uniprot_accession="BOVINE_P00432", obs_islet_plane_h2o2_max_uM=50.0)
+    r26_co = evaluate_gate44_po2_excursion_cadence(lethal_lot, side_contract, run_gate31_co_check=True)
+    r26_skip = evaluate_gate44_po2_excursion_cadence(lethal_lot, side_contract, run_gate31_co_check=False)
+    _rec(
+        "T26_skip_gate31_co_check_never_release_authorizing",
+        r26_co["exit_code"] == 3
+        and r26_co["release_authorizing"] is False
+        and r26_skip["release_authorizing"] is False
+        and r26_skip["component_scope"] == "DIAGNOSTIC_TRACE_ONLY"
+        and r26_skip["verdict"] == "PASS_GATE_44_DIAGNOSTIC_TRACE_ONLY",
+        f"co={r26_co['verdict']}, skip={r26_skip['verdict']} auth={r26_skip['release_authorizing']}",
+    )
+
+    # T27 (REM-18): Wave-6 Design D returns NOT_APPLICABLE, while Design A + spoofed ROUTE4_FAKE_BYPASS is HELD
+    r27_d = evaluate_gate44_po2_excursion_cadence({"design_family": "D", "product_route_id": "ROUTE4_OMENTAL_FOLD_BACK"}, side_contract)
+    r27_a_spoof = evaluate_gate44_po2_excursion_cadence({"design_family": "A", "product_route_id": "ROUTE4_FAKE_BYPASS"}, side_contract)
+    _rec(
+        "T27_wave6_design_d_excluded_and_design_a_route4_spoof_blocked",
+        r27_d["verdict"] == "NOT_APPLICABLE_NON_CAO2_ROUTE"
+        and r27_a_spoof["exit_code"] == 2
+        and r27_a_spoof["verdict"] == "HOLD_DEC148_UNDECLARED_DESIGN_OR_ROUTE",
+        f"D={r27_d['verdict']}, A_spoof={r27_a_spoof['verdict']}",
+    )
+
+    # T28 (REM-18): Unphysical pO2=5000 mmHg and sub-instrument optode u95=1e-5 both blocked
+    hi_ps = list(base["po2_trace"]["po2_mmhg"])
+    hi_ps[10] = 5000.0
+    r28_po2 = evaluate_gate44_po2_excursion_cadence({**base, "po2_trace": {**base["po2_trace"], "po2_mmhg": hi_ps}}, side_contract)
+    r28_u95 = evaluate_gate44_po2_excursion_cadence(
+        {**base, "obs_po2_min_mmhg": 16.65, "po2_trace": {**base["po2_trace"], "sensor_po2_u95_mmhg": 1e-5}}, side_contract
+    )
+    _rec(
+        "T28_unphysical_po2_5000_and_u95_1e_5_blocked",
+        r28_po2["exit_code"] == 2
+        and r28_u95["exit_code"] == 2
+        and any("UNREALISTIC_UNCERTAINTY" in h for h in r28_u95["holds"]),
+        f"po2={r28_po2['verdict']}, u95={r28_u95['verdict']}",
+    )
+
+    # T29 (REM-18): Pre-aggregated MULTI_SITE trace lacking raw per-sensor traces is blocked
+    ms_preagg = dict(ms_pass_lot, po2_trace={k: v for k, v in ms_pass_lot["po2_trace"].items() if k != "multi_site_sensor_traces"})
+    r29 = evaluate_gate44_po2_excursion_cadence(ms_preagg, side_contract)
+    _rec(
+        "T29_preaggregated_multisite_trace_blocked",
+        r29["exit_code"] == 2 and any("MULTISITE_RAW_SENSOR_TRACES_MISSING" in h for h in r29["holds"]),
+        r29["verdict"],
+    )
+
+    # T30 (REM-05): P05 / G31 / G44 lot or d99 mismatch triggers hard stop
+    r30_lot = evaluate_gate44_po2_excursion_cadence({**base, "p05_lot_id": "LOT-OTHER-P05"}, side_contract)
+    r30_d99 = evaluate_gate44_po2_excursion_cadence({**base, "obs_p05_microbead_volume_d99_um": 49.0}, side_contract)
+    _rec(
+        "T30_p05_g31_g44_binding_mismatch_hard_stop",
+        r30_lot["exit_code"] == 3 and r30_d99["exit_code"] == 3,
+        f"lot={r30_lot['verdict']}, d99={r30_d99['verdict']}",
+    )
+
     return results
 
 
@@ -1045,8 +1374,9 @@ def build_receipt(side_contract: Dict[str, Any]) -> Dict[str, Any]:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="GATE-44 (IIP-0067 / DEC-148) pO2 Excursion Cadence Verifier")
     parser.add_argument("--evaluate-lot", type=Path, default=None, help="Evaluate a JSON lot payload (exit 0/2/3)")
-    parser.add_argument("--no-gate31-co-check", action="store_true", help="Skip co-invoking Gate 31 DEC-134 adjudicator")
+    parser.add_argument("--no-gate31-co-check", action="store_true", help="Skip co-invoking Gate 31 DEC-134 adjudicator (diagnostic trace only; release_authorizing=False)")
     parser.add_argument("--write-receipt", action="store_true", help="Write pinned verification receipt JSON")
+    parser.add_argument("--check", action="store_true", help="Verify committed receipt matches live self-tests and side contract SHA")
     args = parser.parse_args(argv)
 
     side_contract = json.loads(SIDE_CONTRACT_PATH.read_text(encoding="utf-8"))
@@ -1079,6 +1409,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     receipt = build_receipt(side_contract)
     if args.write_receipt:
         DEFAULT_RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    if args.check:
+        if not DEFAULT_RECEIPT_PATH.exists():
+            print(f"FAIL: missing receipt {DEFAULT_RECEIPT_PATH}", file=sys.stderr)
+            return 1
+        committed = json.loads(DEFAULT_RECEIPT_PATH.read_text(encoding="utf-8"))
+        if committed != receipt:
+            print("FAIL: committed GATE-44 receipt drifts from live verifier output.", file=sys.stderr)
+            return 1
     print(
         f"{'PASS' if receipt['overall_status'] == 'PASSED' else 'FAIL'}: "
         f"{GATE_ID} ({CONTRIBUTION_ID} / {DECISION_ID}) "

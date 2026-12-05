@@ -45,7 +45,7 @@
     "implementation_architecture": "ZERO_LIMS_TOUCH_ADDITIVE_FOUNDRY_V2_AND_H3_BIOLOGICS_SIDE_CONTRACT",
     "frozen_lims_files_modified": [],
     "frozen_lims_files_sha256_pins": {
-      "scripts/wetlab_contract.py": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+      "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
       "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
       "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f"
     },

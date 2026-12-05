@@ -4,7 +4,7 @@
 - **Status:** Held Stage-0 Feasibility Comparator (`release_authorizing = False`; `live_ledger_authenticated = False`; offline pass verdict `PASS_STAGE0_OFFLINE_VERIFIED_PENDING_LIVE_LEDGER`; `+0.00 pp` live wet-lab credit today)
 - **Epistemic Evidence Tier:** `cellgemma_e4b_in_silico_prior` (Step-0 falsifying `G1` checks failed on BOTH preregistered tracks — locked hard stop; CellGemma outputs used isotope-stripped protio SMILES without establishing protio/deuterated potency equivalence and serve solely as retrospective watch-item generators)
 - **Pinned Immutable Technical Dossier (`v0.9.0`):** `docs/IIP_DRAFT_B_DEUCRAVACITINIB_LOCAL_TYK2_IBMIR_NK.md` (`sha256: e4ca18d3cb006e154d0daaf5b756351c9968e0a315d98034a14b7d5331a0038a`)
-- **Zero-GPU Provenance & Verifiers:** `data/extracted/cellgemma_islet_v0_1_receipt.json` (`portable_payload_sha256: ba72c6eb81f29be7ab1f0b2ef17ca6397eb342f1a2788913475919f48f89e2ab`), `scripts/verify_cellgemma_islet_v0_1.py` (`10/10` PASS), `data/extracted/wave7_cellgemma_iip0062_0065_2p24_portfolio_v0.9.0.json` (`portable_payload_sha256: 318d8e5d41fef65332b8d765d0e8ec6245672e1137c82dfbfda4e2af442aca86`), `scripts/verify_wave7_cellgemma_2p24_rebase.py` (`796/796` gate self-tests PASS)
+- **Zero-GPU Provenance & Verifiers:** `data/extracted/cellgemma_islet_v0_1_receipt.json` (`portable_payload_sha256: ba72c6eb81f29be7ab1f0b2ef17ca6397eb342f1a2788913475919f48f89e2ab`), `scripts/verify_cellgemma_islet_v0_1.py` (`10/10` PASS), `data/extracted/wave7_cellgemma_iip0062_0065_2p24_portfolio_v0.9.0.json` (`portable_payload_sha256: fa7be2f561f0fbce2b5ba15a54510a7037e5d1c3db69cb9a04b7c47f01cf8908`), `scripts/verify_wave7_cellgemma_2p24_rebase.py` (`802/802` gate self-tests PASS)
 
 ---
 

@@ -3483,7 +3483,7 @@ def simulate_10000_patient_global_population_trial(
                 if has_t2_g:
                     pe_cnt += 1
                 allele_sum += int(reg_g["editing_complexity_and_manufacturing_accounting_v80_009"]["tyk2_alleles_requiring_prime_edit_count"])
-                p_g = float(evaluate_regimen_survival_probability(pt_g, reg_g))
+                p_g = float(evaluate_regimen_survival_probability(pt_g, reg_g, loading_area_mode="legacy_fixed_200cm2"))
                 surv_vec.append(p_g)
                 disc_vec.append(
                     p_g * engineering_complexity_discount(

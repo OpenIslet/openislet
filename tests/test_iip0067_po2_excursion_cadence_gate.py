@@ -44,8 +44,8 @@ def test_01_verifier_self_tests_and_receipt_parity() -> None:
     disk_receipt = json.loads(RECEIPT_PATH.read_text(encoding="utf-8"))
 
     assert live_receipt["overall_status"] == "PASSED"
-    assert live_receipt["self_tests_total"] == 25
-    assert live_receipt["self_tests_passed"] == 25
+    assert live_receipt["self_tests_total"] == 30
+    assert live_receipt["self_tests_passed"] == 30
     assert live_receipt["live_odds_delta_pp"] == 0.0
     assert live_receipt["zero_lims_touch_wetlab_contract_not_imported"] is True
     assert live_receipt == disk_receipt
@@ -53,18 +53,18 @@ def test_01_verifier_self_tests_and_receipt_parity() -> None:
 
 def test_02_determinism_under_minus_B_and_minus_O_B() -> None:
     p1 = subprocess.run(
-        [sys.executable, "-B", str(VERIFIER_PATH)],
+        [sys.executable, "-B", str(VERIFIER_PATH), "--check"],
         capture_output=True,
         text=True,
         check=True,
     )
     p2 = subprocess.run(
-        [sys.executable, "-O", "-B", str(VERIFIER_PATH)],
+        [sys.executable, "-O", "-B", str(VERIFIER_PATH), "--check"],
         capture_output=True,
         text=True,
         check=True,
     )
-    assert "PASS: GATE-44 (IIP-0067 / DEC-148) self_tests=25/25" in p1.stdout
+    assert "PASS: GATE-44 (IIP-0067 / DEC-148) self_tests=30/30" in p1.stdout
     assert p1.stdout == p2.stdout
 
 
@@ -91,6 +91,14 @@ def test_03_cli_evaluate_lot_exit_codes_and_strict_json_rejection(tmp_path: Path
     coarse_lot = dict(passing_lot)
     coarse_lot["obs_cao2_release_half_life_h"] = 64.0
     coarse_lot["obs_hour0_to_24h_o2_delivery_ratio"] = 0.80
+    coarse_lot["obs_paired_blocks"] = [
+        {"limited_h": 62.0, "open_sink_h": 44.5},
+        {"limited_h": 63.2, "open_sink_h": 45.8},
+        {"limited_h": 64.0, "open_sink_h": 46.4},
+        {"limited_h": 64.5, "open_sink_h": 47.0},
+        {"limited_h": 65.1, "open_sink_h": 47.4},
+        {"limited_h": 65.2, "open_sink_h": 47.9},
+    ]
     coarse_lot["obs_po2_below_15mmhg_cumulative_h"] = 0.0
     coarse_lot["obs_po2_min_mmhg"] = 15.0156
     coarse_lot["po2_trace"] = {
@@ -175,6 +183,23 @@ def test_03_cli_evaluate_lot_exit_codes_and_strict_json_rejection(tmp_path: Path
     assert out_b["applicable"] is False
     assert sc["live_odds_delta_pp"] == 0.0
 
+    # REM-05 / ASTRA-02 CLI check: --no-gate31-co-check on lethal lot MUST return release_authorizing=False & DIAGNOSTIC_TRACE_ONLY
+    p_lethal = tmp_path / "lethal_lot.json"
+    p_lethal.write_text(
+        json.dumps({**passing_lot, "catalase_uniprot_accession": "BOVINE_P00432", "obs_islet_plane_h2o2_max_uM": 50.0}),
+        encoding="utf-8",
+    )
+    r_diag = subprocess.run(
+        [sys.executable, "-B", str(VERIFIER_PATH), "--evaluate-lot", str(p_lethal), "--no-gate31-co-check"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    out_diag = json.loads(r_diag.stdout)
+    assert out_diag["release_authorizing"] is False
+    assert out_diag["component_scope"] == "DIAGNOSTIC_TRACE_ONLY"
+    assert out_diag["verdict"] == "PASS_GATE_44_DIAGNOSTIC_TRACE_ONLY"
+
 
 def test_04_graveyard_37_rules_preserved_and_gy031_amended_in_place() -> None:
     gy = json.loads(GRAVEYARD_PATH.read_text(encoding="utf-8"))
@@ -224,3 +249,112 @@ def test_05_docs_blueprint_decisions_and_manifest_pinning() -> None:
         assert rel in pinned_map, f"Missing manifest pin: {rel}"
         actual_sha = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
         assert pinned_map[rel]["sha256"] == actual_sha, f"SHA mismatch in manifest for {rel}"
+
+
+def test_06_red_team_p05_d99_hardstop_and_overflow_guard() -> None:
+    mod = _load_verifier()
+    assert mod._is_finite_real(10 ** 400) is False
+    obs = mod.build_reference_passing_gate44_lot()
+    obs.pop("obs_microbead_volume_d99_um", None)
+    obs["obs_p05_microbead_volume_d99_um"] = 500.0
+    res = mod.evaluate_gate44_po2_excursion_cadence(obs, run_gate31_co_check=False)
+    assert res["exit_code"] != 0
+    assert res["release_authorizing"] is False
+    assert any("50" in h or "d99" in h.lower() for h in res["hard_stops"])
+
+    # LOW-08: Reject leading/trailing whitespace on p05_lot_id rather than silently stripping
+    obs_ws = mod.build_reference_passing_gate44_lot()
+    obs_ws["p05_lot_id"] = f" {obs_ws['lot_id']} "
+    res_ws = mod.evaluate_gate44_po2_excursion_cadence(obs_ws, run_gate31_co_check=True)
+    assert res_ws["exit_code"] != 0
+    assert res_ws["release_authorizing"] is False
+    assert any("FAIL_DEC148_P05_LOT_ID_WHITESPACE_PADDED" in h for h in res_ws["hard_stops"])
+
+
+def test_07_stage2_redteam_s2_high04_low03_and_low05() -> None:
+    """S2-HIGH-04 burst-masking co-check failure, S2-LOW-05 whitespace/None guards, and S2-LOW-03 raw topology interop."""
+    mod = _load_verifier()
+    obs = mod.build_reference_passing_gate44_lot()
+
+    # S2-HIGH-04: 5/6 blocks bursting at 10.0 h / 23.5 h + 1 outlier 286.0 h / 161.5 h fails GATE-44 co-check
+    burst_obs = dict(obs)
+    burst_obs["obs_paired_blocks"] = [{"limited_h": 10.0, "open_sink_h": 23.5} for _ in range(5)] + [
+        {"limited_h": 286.0, "open_sink_h": 161.5}
+    ]
+    res_burst = mod.evaluate_gate44_po2_excursion_cadence(burst_obs, run_gate31_co_check=True)
+    assert res_burst["exit_code"] == 3
+    assert res_burst["release_authorizing"] is False
+    assert any("PAIRED_BLOCKS_LIMITED_HALFLIFE_95CI_OUT_OF_WINDOW" in h for h in res_burst["hard_stops"])
+    assert any("PAIRED_BLOCKS_REPORTED_LIMITED_SE_NARROWER_THAN_RAW_BLOCKS" in h for h in res_burst["hard_stops"])
+
+    # S2-LOW-05: Reject whitespace-padded lot_id, po2_trace.lot_id, multi_site sensor_id, and explicit None on p05 fields
+    obs_ws_lot = dict(obs, lot_id=f" {obs['lot_id']} ")
+    r_ws_lot = mod.evaluate_gate44_po2_excursion_cadence(obs_ws_lot, run_gate31_co_check=False)
+    assert r_ws_lot["exit_code"] == 3 and any("FAIL_DEC148_LOT_ID_WHITESPACE_PADDED" in h for h in r_ws_lot["hard_stops"])
+
+    obs_ws_trace = dict(obs, po2_trace={**obs["po2_trace"], "lot_id": f" {obs['lot_id']} "})
+    r_ws_trace = mod.evaluate_gate44_po2_excursion_cadence(obs_ws_trace, run_gate31_co_check=False)
+    assert r_ws_trace["exit_code"] == 3 and any("FAIL_DEC148_TRACE_LOT_ID_WHITESPACE_PADDED" in h for h in r_ws_trace["hard_stops"])
+
+    obs_none_p05 = dict(obs, p05_lot_id=None, obs_p05_microbead_volume_d99_um=None)
+    r_none_p05 = mod.evaluate_gate44_po2_excursion_cadence(obs_none_p05, run_gate31_co_check=False)
+    assert r_none_p05["exit_code"] == 3
+    assert any("FAIL_DEC148_P05_LOT_ID_MISMATCH" in h for h in r_none_p05["hard_stops"])
+    assert any("FAIL_DEC148_INVALID_OR_EXCEEDED_P05_MICROBEAD_D99" in h for h in r_none_p05["hard_stops"])
+
+    ps = obs["po2_trace"]["po2_mmhg"]
+    obs_ms_ws = dict(
+        obs,
+        po2_trace={
+            **obs["po2_trace"],
+            "measurement_site_class": "MULTI_SITE_TISSUE_BAND_WORST_FACE_MIN_TRACE",
+            "multi_site_sensor_count": 3,
+            "multi_site_aggregation": "POINTWISE_MIN_ACROSS_SENSORS",
+            "multi_site_sensor_traces": [
+                {"sensor_id": " S1 ", "z_um": -97.5, "po2_mmhg": list(ps)},
+                {"sensor_id": "S2", "z_um": -95.0, "po2_mmhg": [p + 0.5 for p in ps]},
+                {"sensor_id": "S3", "z_um": 96.0, "po2_mmhg": [p + 1.0 for p in ps]},
+            ],
+        },
+    )
+    r_ms_ws = mod.evaluate_gate44_po2_excursion_cadence(obs_ms_ws, run_gate31_co_check=False)
+    assert r_ms_ws["exit_code"] == 2 and any("HOLD_DEC148_MULTISITE_RAW_SENSOR_TRACES_INVALID" in h for h in r_ms_ws["holds"])
+
+    # S2-LOW-03: Raw GATE-44 output carries top-level lot_id, product_id, observation_sha256 for direct adapt_gate_envelope interop
+    res_raw = mod.evaluate_gate44_po2_excursion_cadence(obs, run_gate31_co_check=True)
+    assert res_raw["lot_id"] == obs["lot_id"]
+    assert res_raw["product_id"] == "ISLET1_DESIGN_X_V090"
+    assert isinstance(res_raw["observation_sha256"], str) and len(res_raw["observation_sha256"]) == 64
+
+    # Cross-design product_id mismatch & non-finite extra payload rejected (never silently dropped)
+    r_cross_pid = mod.evaluate_gate44_po2_excursion_cadence({**obs, "design_family": "A", "product_id": "ISLET1_DESIGN_X_V090"})
+    assert r_cross_pid["exit_code"] == 3 and any("FAIL_DEC148_DESIGN_PRODUCT_MISMATCH" in h for h in r_cross_pid["hard_stops"])
+    r_extra_nan = mod.evaluate_gate44_po2_excursion_cadence({**obs, "extra_unvalidated_metric": float("nan")})
+    assert r_extra_nan["exit_code"] == 2 and any("HOLD_DEC148_NONFINITE_OR_UNSERIALIZABLE_PAYLOAD" in h for h in r_extra_nan["holds"])
+
+    # S3-LOW-06: Leading/trailing whitespace on design_family and product_route_id rejected unconditionally (incl. run_gate31_co_check=False)
+    for co_flag in (True, False):
+        r_ws_des = mod.evaluate_gate44_po2_excursion_cadence({**obs, "design_family": " X "}, run_gate31_co_check=co_flag)
+        assert r_ws_des["exit_code"] == 2 and r_ws_des["release_authorizing"] is False
+        assert r_ws_des["verdict"] == "HOLD_DEC148_WHITESPACE_PADDED_DESIGN_FAMILY"
+        r_ws_rt = mod.evaluate_gate44_po2_excursion_cadence(
+            {**obs, "product_route_id": f" {obs['product_route_id']} "}, run_gate31_co_check=co_flag
+        )
+        assert r_ws_rt["exit_code"] == 2 and r_ws_rt["release_authorizing"] is False
+        assert r_ws_rt["verdict"] == "HOLD_DEC148_WHITESPACE_PADDED_PRODUCT_ROUTE_ID"
+    r_ws_b = mod.evaluate_gate44_po2_excursion_cadence(
+        {"design_family": " B ", "product_route_id": "ROUTE2_ZERO_CAO2_DESIGN_B"}, run_gate31_co_check=False
+    )
+    assert r_ws_b["exit_code"] == 2 and r_ws_b["verdict"] == "HOLD_DEC148_WHITESPACE_PADDED_DESIGN_FAMILY"
+
+    # Non-CaO2 route with NaN extra key AND applicable route with oversized int (10**400) or non-string dict keys rejected fail-closed
+    r_noncao2_nan = mod.evaluate_gate44_po2_excursion_cadence(
+        {"design_family": "B", "product_route_id": "ROUTE2_ZERO_CAO2_DESIGN_B", "extra": float("nan")},
+        run_gate31_co_check=False,
+    )
+    assert r_noncao2_nan["exit_code"] == 2 and r_noncao2_nan["release_authorizing"] is False
+    assert r_noncao2_nan["verdict"] == "HOLD_DEC148_NONFINITE_OR_UNSERIALIZABLE_PAYLOAD"
+    for bad_extra in (10**400, {1: "a"}):
+        r_bad_ex = mod.evaluate_gate44_po2_excursion_cadence({**obs, "extra": bad_extra}, run_gate31_co_check=True)
+        assert r_bad_ex["exit_code"] == 2 and r_bad_ex["release_authorizing"] is False
+        assert r_bad_ex["verdict"] == "HOLD_DEC148_NONFINITE_OR_UNSERIALIZABLE_PAYLOAD"

@@ -17,9 +17,9 @@
       "scripts/ingest_wetlab_results.py",
       "data/protocols/wetlab_endpoint_contract_v0.8.0.json",
       "data/protocols/wetlab_endpoint_contract_v0.9.0.json",
-      "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json",
-      "scripts/verify_iip0057_foundry_v2_shield_invvax_insl82i_cuffv2.py"
+      "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json"
     ],
+    "direct_gate36_bridge_enforced": true,
     "preserved_graveyard_rule_count": 37,
     "adds_new_graveyard_rule": false
   },
@@ -30,19 +30,20 @@
       "Test 2A (secondary)"
     ],
     "channel_a_credit_designs": [
-      "A",
       "B",
       "X",
       "Y",
-      "D"
+      "D",
+      "Z"
     ],
     "trackb_retirement_designs": [
       "B",
       "X",
       "Y",
-      "D"
+      "D",
+      "Z"
     ],
-    "design_a_drug_free_firewall": "Design A remains unconditionally excluded from Track-B ATG induction.",
+    "design_a_drug_free_firewall": "Design A remains unconditionally excluded from SHIELD Channel-A credit and Track-B ATG induction (matching wave6_canonical_arm_manifest.json: shield_eligible=false).",
     "never_triggers_trackb_atg_policy": "Preserves Gate 32's POLICY_OPTION_1 firewall identically: GATE-45 NEVER emits a Track-B-ATG-triggering FAIL verdict (trackb_atg_triggered = false universally across every passing, held, and invalid state)."
   },
   "verified_audit_and_scientific_adjudication": {
@@ -87,6 +88,11 @@
       "hla_dr_islet_hip_or_drb4",
       "hla_dp_islet_proinsulin"
     ],
+    "clonal_offtarget_specificity_guard_groups": [
+      "nontarget_dq_cpep_or_insa",
+      "hla_dr_islet_hip_or_drb4",
+      "hla_dp_islet_proinsulin"
+    ],
     "clonal_dr_dp_specificity_guard_groups": [
       "hla_dr_islet_hip_or_drb4",
       "hla_dp_islet_proinsulin"
@@ -102,6 +108,7 @@
     "min_off_target_lines_total": 6,
     "dr_dp_offtarget_max_mean_suppression_pct": 50.0,
     "dr_dp_offtarget_max_single_line_suppression_pct": 70.0,
+    "offtarget_min_single_line_flare_floor_pct": -20.0,
     "off_target_control_baseline_validity": {
       "min_baseline_stimulation_index": 2.0,
       "min_baseline_net_ifng_pg_ml": 50.0,
@@ -135,6 +142,9 @@
     "cap_donor_retained_recall_at_1p0_for_l95": true,
     "min_per_donor_retained_recall_floor": 0.5,
     "min_unrelated_recall_retained_l95": 0.8,
+    "min_unrelated_baseline_stimulation_index": 2.0,
+    "min_unrelated_baseline_net_ifng_pg_ml": 50.0,
+    "enforce_strict_class_ii_panel_allowlist": true,
     "gate36_target_fields": [
       "record_id",
       "gate_source",

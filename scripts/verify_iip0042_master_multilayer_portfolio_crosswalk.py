@@ -1477,6 +1477,7 @@ def evaluate_gate30_atg_xreact(observation: dict[str, Any]) -> dict[str, Any]:
     """
     if not isinstance(observation, dict):
         raise ValueError("Gate 30-ATG-XREACT observation must be a JSON object")
+    assert_strictly_finite_json(observation, "gate30_atg_xreact_observation")
 
     reasons: list[str] = []
     worst_state = "PASS"
@@ -15540,6 +15541,11 @@ def main() -> None:
         help="Optional output receipt path (defaults to data/extracted/iip0042_master_multilayer_portfolio_crosswalk_v0.8.0.json)",
     )
     parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Read-only verification mode (equivalent to --check-portable in installed checkouts).",
+    )
+    parser.add_argument(
         "--check-portable",
         action="store_true",
         help=(
@@ -15556,16 +15562,29 @@ def main() -> None:
 
     openislet_root = resolve_openislet_root(args.repo_root)
     ct_dir = Path(args.cross_track_dir) if args.cross_track_dir else None
+    # REM-21: Auto-enable standalone mode when running from an installed OpenIslet checkout (scripts/)
+    # where private staging EXP-028/EXP-029 directories are absent and neither --cross-track-dir nor
+    # --expected-exp028/029-sha256 was requested.
+    effective_standalone = bool(args.standalone) or (
+        ct_dir is None
+        and args.expected_exp028_sha256 is None
+        and args.expected_exp029_sha256 is None
+        and ART_DIR.name == "scripts"
+        and not (EXP_ROOT / "EXP-028-clinical-h1-reanchor-abx-cd64t-cr1-il1rn-siglec" / "artifacts-carbon" / "exp028_verification_receipt.json").is_file()
+    )
+    check_mode = bool(args.check_portable or args.check)
     if args.out:
         out_path = Path(args.out).expanduser().resolve()
-    elif args.check_portable and args.repo_root is not None:
+    elif check_mode and args.repo_root is not None:
+        out_path = openislet_root / "data" / "extracted" / "iip0042_master_multilayer_portfolio_crosswalk_v0.8.0.json"
+    elif ART_DIR.name == "scripts":
         out_path = openislet_root / "data" / "extracted" / "iip0042_master_multilayer_portfolio_crosswalk_v0.8.0.json"
     else:
         out_path = RECEIPT_PATH
 
     receipt = run_all(
         openislet_root,
-        standalone=args.standalone,
+        standalone=effective_standalone,
         cross_track_dir=ct_dir,
         expected_shipped_sha256=args.expected_shipped_sha256,
         expected_exp028_sha256=args.expected_exp028_sha256,
@@ -15607,7 +15626,7 @@ def main() -> None:
     out_str = json.dumps(receipt, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     assert_public_hygiene_clean(out_str, out_path.name)
 
-    if args.check_portable:
+    if check_mode:
         fresh_portable_sha = verify_portable_receipt_file(out_path, receipt)
         print(
             f"PASS (--check-portable cross-build semantic match ignoring runtime_environment.python_version): "
@@ -15619,7 +15638,7 @@ def main() -> None:
     out_path.write_text(out_str, encoding="utf-8")
 
     p = receipt["parity_verification"]
-    if args.standalone:
+    if effective_standalone:
         print(
             f"=== STANDALONE PARITY PASS: 24/24 LIVE IIP-0035 EXACT (4-dp display) | "
             f"L0-raw-err={p['l0_live_unrounded_max_abs_err']:.2e} | "

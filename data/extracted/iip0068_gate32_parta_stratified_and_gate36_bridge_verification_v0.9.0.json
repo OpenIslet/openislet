@@ -4,11 +4,11 @@
   "contribution_id": "IIP-0068",
   "decision_id": "DEC-149",
   "overall_status": "PASSED",
-  "self_tests_passed": 26,
-  "self_tests_total": 26,
+  "self_tests_passed": 32,
+  "self_tests_total": 32,
   "live_odds_delta_pp": 0.0,
   "zero_lims_touch_wetlab_contract_not_imported": true,
-  "side_contract_sha256": "eb6ec336a25164df1674a13ab8cd776968295688ef068c2e6607310445009ca3",
+  "side_contract_sha256": "4078b1b035e967710fa06ce09746faebd601ad82a12b54eb497b347c3d7bbd7a",
   "self_tests": [
     {
       "test": "T01_selective_reference_passes_with_unblocked_offtarget_controls",
@@ -139,6 +139,36 @@
       "test": "T26_universal_trackb_atg_triggered_false_firewall",
       "passed": true,
       "detail": "checked=23_runs"
+    },
+    {
+      "test": "T27_rem07_nontarget_dq_pan_dq_suppression_blocked",
+      "passed": true,
+      "detail": "HOLD_DEC149_PART_A_OFFTARGET_NONSPECIFIC_SUPPRESSION"
+    },
+    {
+      "test": "T28_rem07_offtarget_flare_below_neg20_blocked",
+      "passed": true,
+      "detail": "HOLD_DEC149_PART_A_OFFTARGET_NONSPECIFIC_SUPPRESSION"
+    },
+    {
+      "test": "T29_rem07_strict_class_ii_allowlist_and_unrelated_baseline_enforced",
+      "passed": true,
+      "detail": "a2=HOLD_DEC149_MISSING_UNRELATED_RECALL_CONTROL, dead_u=HOLD_DEC149_MISSING_UNRELATED_RECALL_CONTROL"
+    },
+    {
+      "test": "T30_rem10_source_bound_identity_blocks_laundering_and_defaults",
+      "passed": true,
+      "detail": "launder=True, detached_late=True, no_default=True, da=True"
+    },
+    {
+      "test": "T31_rem22_synthetic_failed_verdict_never_stamped_pass",
+      "passed": true,
+      "detail": "decision=HOLD_DEC149_PART_A_ONTARGET_ESCAPE_BOUND_EXCEEDED"
+    },
+    {
+      "test": "T32_rem08_gate36_enforces_gate45_producer_and_parta_u95",
+      "passed": true,
+      "detail": "leg=FAIL, u95=FAIL"
     }
   ]
 }

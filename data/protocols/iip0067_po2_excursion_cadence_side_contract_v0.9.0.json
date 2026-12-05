@@ -34,8 +34,15 @@
     "excluded_non_cao2_designs": [
       "B",
       "Y",
+      "D",
       "D1",
       "Z"
+    ],
+    "canonical_non_cao2_routes_for_applicable_designs": [
+      "ROUTE2_ZERO_CAO2_PASSIVE",
+      "ROUTE_2_ZERO_CAO2_PASSIVE",
+      "ROUTE2_ZERO_CAO2_DESIGN_A",
+      "ROUTE2_ZERO_CAO2_DESIGN_X"
     ],
     "non_cao2_disposition": "NOT_APPLICABLE_NON_CAO2_ROUTE"
   },
@@ -98,6 +105,9 @@
       "declared_max_intersample_gap_h"
     ],
     "require_strictly_positive_uncertainty_on_measured_release": true,
+    "min_measured_optode_u95_mmhg": 0.05,
+    "max_measured_optode_u95_mmhg": 50.0,
+    "max_physical_po2_mmhg": 200.0,
     "preferred_measurement_mode": "Continuous phosphorescence micro-optode logging (e.g., 1-5 min cadence) across >= 0-72 h (extending up to 336 h if post-bridge surveillance is recorded).",
     "allowed_integration_methods": [
       "PIECEWISE_LINEAR_CROSSING_WITH_CONSERVATIVE_INTERVAL_UNION_UPPER_BOUND"

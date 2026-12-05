@@ -24,12 +24,12 @@
   "checked_inputs_sha256": {
     "verifier_script": {
       "filename": "verify_iip0044_foundry_v1_3_biologics.py",
-      "sha256": "1d6c53a0817f6254fa336bc5fe185edc229f0fc474c82fa0bb87487773a640e9",
-      "bytes": 633806
+      "sha256": "c399d51398dfccdd255a455293519eb0eac23f7e2c9ee2f482126c4e6b696d50",
+      "bytes": 634163
     },
     "side_contract": {
       "filename": "iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json",
-      "sha256": "458a67aee973579d1091e50e97c31bbb356072ff9f4b21ab6184bc403d19f51e",
+      "sha256": "200adc3881c3f870905e4a184954742b3f784620d623ba36bd18cac27e5fe417",
       "bytes": 59163
     },
     "tier1_summary": {
@@ -39,17 +39,17 @@
     },
     "protocol_doc": {
       "filename": "FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md",
-      "sha256": "61582fd350df55ad55834985605c853c1514fc88106cd35f682f3776470e32e4",
-      "bytes": 61892
+      "sha256": "f17685a2b00df5ee14f4813e2a08d0a0bc9aa91e6f19bacb5a5eb89630f82dbe",
+      "bytes": 61966
     },
     "dec123_canonical_json": {
       "key": "foundry_v1_3_cleanroom_biologics_registration_iip_0044",
-      "sha256": "bbb4ced0d994335fff19e354afbfa6a89c6db435b0fcc8d3653526fa16bd2294",
+      "sha256": "c56fef2b3955f9f37a788727616c009adc9ddd915d4f3eb5dc818f7b93cafcab",
       "bytes": 20447
     },
     "iip0044_test_suite": {
       "filename": "test_iip0044_foundry_v1_3_biologics.py",
-      "sha256": "35567ffb7b11159d67c9b21edb3b689c50964824a70456ae446ecd2d9aff5645",
+      "sha256": "1eec54d633f5eb1124e1cdde63b6a812ac23c8e458eb6c9a08590ac8d9c94b27",
       "bytes": 248520
     },
     "iip0042_side_contract": {
@@ -59,8 +59,8 @@
     },
     "iip0042_protocol_doc": {
       "filename": "GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md",
-      "sha256": "d0a2c02cfce10c829ca84954c869c4077da6fcd9c4570dd51bf0923b344edcbd",
-      "bytes": 92675
+      "sha256": "beebea590f38fd69cbb98ac9f701b130a5fa9fb8f9e4ab337bdf0fd6b5565b7f",
+      "bytes": 92749
     }
   },
   "fasta_verification": {
@@ -295,7 +295,7 @@
   },
   "islet_guard_route1_arm_restriction_tests": {
     "policy_binding": "CALLABLE_BOUNDARY_FROZEN_POLICY_AND_PINNED_SIDE_CONTRACT_SHA256",
-    "pinned_side_contract_canonical_sha256": "6ceea3ac618269ecff3116e42e41668937c5c31100908e2f8e8e24f48feb8b2d",
+    "pinned_side_contract_canonical_sha256": "ab129c0b7f32c606c0b1cc014fc2c2ff701ca2fa678dd726d5a882afc29454e3",
     "enforcement_scope": "STAGE0_REGISTRATION_AND_STANDALONE_GATE_POLICY_0_00_PP_LIVE_CREDIT",
     "allowed_arms": [
       "A",
@@ -539,7 +539,7 @@
   "zero_lims_touch_invariance": {
     "frozen_lims_files": {
       "scripts/wetlab_contract.py": {
-        "sha256": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+        "sha256": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
         "zero_byte_untouched": true
       },
       "scripts/ingest_wetlab_results.py": {

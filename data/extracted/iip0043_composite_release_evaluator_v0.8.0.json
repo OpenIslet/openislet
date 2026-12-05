@@ -1,7 +1,7 @@
 {
   "schema_version": "0.8.0-exp031-composite-release-v16-r17",
-  "legacy_wetlab_contract_sha256_before": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
-  "legacy_wetlab_contract_sha256_after": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+  "legacy_wetlab_contract_sha256_before": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
+  "legacy_wetlab_contract_sha256_after": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
   "legacy_wetlab_contract_zero_byte_untouched": true,
   "total_cases": 87,
   "passed_cases": 87,

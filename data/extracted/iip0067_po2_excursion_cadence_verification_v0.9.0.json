@@ -4,11 +4,11 @@
   "contribution_id": "IIP-0067",
   "decision_id": "DEC-148",
   "overall_status": "PASSED",
-  "self_tests_passed": 25,
-  "self_tests_total": 25,
+  "self_tests_passed": 30,
+  "self_tests_total": 30,
   "live_odds_delta_pp": 0.0,
   "zero_lims_touch_wetlab_contract_not_imported": true,
-  "side_contract_sha256": "2430b2c0a44985d5c0559f3e7ed4a6710acdf9c2fc570860bbb9a67abf9eda50",
+  "side_contract_sha256": "cb9db61d8ed9c144309b9f3f740b2c1d1ec3a56ca62b0621ccab44e3e8c3726c",
   "fvm_decimation_summary": {
     "published_json_granularity": "data/extracted/iip0045_cao2_coupled_gate31_verification_v0.8.0.json stores 6 discrete sampled hours (0, 12, 18, 24, 36, 60 h) per BPR-14 branch rather than a 73-point hourly vector; maintainer ran the exact 3D FVM solver directly across the full 0-72 h bridge to pin crossings to 1.0 h precision.",
     "corner_68h_att0p70_60h_branch": {
@@ -170,6 +170,31 @@
       "test": "T25_contradictory_route_and_spoof_scope_blocked",
       "passed": true,
       "detail": "spoof=HOLD_DEC148_UNDECLARED_DESIGN_OR_ROUTE, contra=HOLD_DEC148_UNDECLARED_DESIGN_OR_ROUTE"
+    },
+    {
+      "test": "T26_skip_gate31_co_check_never_release_authorizing",
+      "passed": true,
+      "detail": "co=FAIL_HARD_STOP_GATE_44_PO2_EXCURSION_OR_FLOOR, skip=PASS_GATE_44_DIAGNOSTIC_TRACE_ONLY auth=False"
+    },
+    {
+      "test": "T27_wave6_design_d_excluded_and_design_a_route4_spoof_blocked",
+      "passed": true,
+      "detail": "D=NOT_APPLICABLE_NON_CAO2_ROUTE, A_spoof=HOLD_DEC148_UNDECLARED_DESIGN_OR_ROUTE"
+    },
+    {
+      "test": "T28_unphysical_po2_5000_and_u95_1e_5_blocked",
+      "passed": true,
+      "detail": "po2=HOLD_DEC148_PO2_TRACE_MISSING_OR_MALFORMED, u95=HOLD_DEC148_MEASURED_TRACE_UNREALISTIC_UNCERTAINTY"
+    },
+    {
+      "test": "T29_preaggregated_multisite_trace_blocked",
+      "passed": true,
+      "detail": "HOLD_DEC148_MULTISITE_RAW_SENSOR_TRACES_MISSING"
+    },
+    {
+      "test": "T30_p05_g31_g44_binding_mismatch_hard_stop",
+      "passed": true,
+      "detail": "lot=FAIL_HARD_STOP_GATE_44_PO2_EXCURSION_OR_FLOOR, d99=FAIL_HARD_STOP_GATE_44_PO2_EXCURSION_OR_FLOOR"
     }
   ]
 }

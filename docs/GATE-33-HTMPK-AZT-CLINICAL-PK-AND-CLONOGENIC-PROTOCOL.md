@@ -19,10 +19,12 @@ HIP-Core executes all 36 coded rows, including all 11 repeat/bridge/lead rows, a
 
 Native EEF1A1 core: 230 bp, 19 CpG dinucleotides, 3 exact/RC donor occurrences; these are native CpG-containing promoter sequences.
 
-Release manifest: `1,740` pinned files. Machine facts: `data/extracted/documentation_facts_v0.8.0.json`. These facts supersede stale numeric summaries in explicitly historical rationale sections. Outward rankings remain unfrozen (`outward_rankings_frozen: false`); no exact product has passed physical qualification.
+Release manifest: `1,744` pinned files. Machine facts: `data/extracted/documentation_facts_v0.8.0.json`. These facts supersede stale numeric summaries in explicitly historical rationale sections. Outward rankings remain unfrozen (`outward_rankings_frozen: false`); no exact product has passed physical qualification.
 
 <!-- OPENISLET_GENERATED_FACTS_END -->
 
+> **Lifecycle Status (`REM-12`): `LEGACY_V080_COMPARATOR_ONLY` — FORBIDDEN ON WAVE-6+ ARMS.** Under Wave-6 (`IIP-0055` / `DEC-136` / `GATE-34`), `hTMPK-F105Y` was retired on all Wave-6+ arms due to the `RYAFSGVAY` HLA-A*24:02 neoepitope and replaced by canonical **`TBP::iCasp9 + B2M-/- CDK1::HSV-TK`** (`GATE-34`). `GATE-33` remains executable solely as a hardened legacy `v0.8.0` comparator verifier and hard-rejects any Wave-6+ product/arm ID (`FAIL_GATE33_RETIRED_ON_WAVE6_PLUS_ARMS`).
+>
 > **Zero-LIMS-Touch Standalone Companion Document (`IIP-0051` / `DEC-131`, `Gate 33-HTMPK-AZT-PK`)** — installed at `docs/GATE-33-HTMPK-AZT-CLINICAL-PK-AND-CLONOGENIC-PROTOCOL.md`.
 > Preserves `scripts/wetlab_contract.py`, `scripts/ingest_wetlab_results.py`, `data/protocols/wetlab_endpoint_contract_v0.8.0.json`, `docs/STAGE-0-EXECUTION-PLAYBOOK.md` `§4.1.19`/`§4.1.20` canonical bodies (`e3fb5ec7...`), `data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json` (`460ebc19...`, formally refreshed under `DEC-132` from superseded pre-`IIP-0039` baseline `591ddeb9...`), and all construct FASTAs **0-byte invariant**, with **`+0.00 pp`** live headline odds impact. Applies strictly to staged **Design Y-FullStack v2** (`Y-09`, `R3P-05`, `chr13 CLYBL::CDK1p::hTMPK-F105Y`) and **Autologous D1b-Auto-C v2 / Design D** (`D1-04`, `chr13 CLYBL` tandem `404-bp` insulated `CDK1_300::hTMPK-F105Y`), both currently `execution_supported = false`; core **Designs A, B, and X** carry no `chr13` `AZT` switch.
 

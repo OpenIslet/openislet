@@ -806,6 +806,10 @@ def _generate_release_manifest() -> None:
         "docs/GATE-45-GATE32-PARTA-STRATIFIED-PANEL-AND-GATE36-BRIDGE-PROTOCOL.md",
         "scripts/verify_iip0068_gate32_parta_stratified_and_gate36_bridge.py",
         "tests/test_iip0068_gate32_parta_stratified_and_gate36_bridge.py",
+        "data/protocols/stage0_master_gate_topology_v0.9.1.json",
+        "data/extracted/stage0_master_gate_topology_verification_v0.9.1.json",
+        "scripts/verify_stage0_master_gate_topology.py",
+        "tests/test_stage0_master_gate_topology.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:

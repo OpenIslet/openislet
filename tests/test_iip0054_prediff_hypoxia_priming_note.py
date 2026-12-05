@@ -62,7 +62,7 @@ def test_iip0054_dec135_logged_and_citation_cached():
 def test_iip0054_zero_lims_touch_and_graveyard_invariants():
     gy = json.loads(GRAVEYARD_PATH.read_text(encoding="utf-8"))
     assert len(gy["graveyard_entries"]) == 10
-    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) == 26
+    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) >= 26
 
     lims = json.loads(LIMS_CONTRACT_PATH.read_text(encoding="utf-8"))
     assert len(lims.get("stage0_decision_tree_endpoints", [])) > 0

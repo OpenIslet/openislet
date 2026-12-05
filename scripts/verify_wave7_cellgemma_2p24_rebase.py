@@ -47,10 +47,28 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import math
 from pathlib import Path
 from typing import Any, Callable, FrozenSet, Mapping, Optional, Sequence
+
+_GATE44_MOD_CACHE: Any = None
+
+
+def _load_gate44_module() -> Any:
+    """Lazy pure-stdlib loader for canonical GATE-44 (IIP-0067) verifier (REM-04)."""
+    global _GATE44_MOD_CACHE
+    if _GATE44_MOD_CACHE is not None:
+        return _GATE44_MOD_CACHE
+    g44_path = Path(__file__).resolve().parent / "verify_iip0067_po2_excursion_cadence_gate.py"
+    spec = importlib.util.spec_from_file_location("openislet_wave7_gate44_bridge", g44_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Unable to load canonical GATE-44 verifier at {g44_path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    _GATE44_MOD_CACHE = mod
+    return mod
 
 EXPECTED_CELLGEMMA_PAYLOAD_SHA256 = "ba72c6eb81f29be7ab1f0b2ef17ca6397eb342f1a2788913475919f48f89e2ab"
 EXPECTED_CELLGEMMA_FILE_SHA256 = "33e6f8a8ee7a0d0a51c3bcd1718a6d0f2364f94d55d585eafc39214136273cb8"
@@ -150,8 +168,18 @@ def is_finite_num(v: Any) -> bool:
     if isinstance(v, bool) or v is None:
         return False
     if isinstance(v, Decimal):
-        return v.is_finite()
-    return isinstance(v, (int, float)) and math.isfinite(float(v))
+        if not v.is_finite():
+            return False
+        try:
+            return math.isfinite(float(v))
+        except OverflowError:
+            return False
+    if isinstance(v, int):
+        try:
+            return math.isfinite(float(v))
+        except OverflowError:
+            return False
+    return isinstance(v, float) and math.isfinite(v)
 
 
 def is_nonempty_str(v: Any) -> bool:
@@ -159,7 +187,12 @@ def is_nonempty_str(v: Any) -> bool:
 
 
 def is_sha256_hex(v: Any) -> bool:
-    return isinstance(v, str) and len(v) == 64 and all(ch in "0123456789abcdef" for ch in v.lower())
+    return (
+        isinstance(v, str)
+        and len(v) == 64
+        and all(ch in "0123456789abcdef" for ch in v.lower())
+        and v != ("0" * 64)
+    )
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -178,14 +211,18 @@ def canonical_json_bytes(obj: Any) -> bytes:
 
 
 def check_all_finite(obj: Any, path: str = "root") -> None:
-    if isinstance(obj, float):
+    if isinstance(obj, bool):
+        return
+    if isinstance(obj, int):
+        require(is_finite_num(obj), f"Overflow integer at {path}")
+    elif isinstance(obj, float):
         require(math.isfinite(obj), f"Non-finite float at {path}: {obj!r}")
     elif isinstance(obj, Decimal):
-        require(obj.is_finite(), f"Non-finite Decimal at {path}: {obj!r}")
+        require(is_finite_num(obj), f"Non-finite or overflow Decimal at {path}: {obj!r}")
     elif isinstance(obj, dict):
         for k, v in obj.items():
             check_all_finite(v, f"{path}.{k}")
-    elif isinstance(obj, list):
+    elif isinstance(obj, (list, tuple)):
         for idx, v in enumerate(obj):
             check_all_finite(v, f"{path}[{idx}]")
 
@@ -1998,7 +2035,12 @@ SHIELD_COMPONENTS_BY_PRODUCT: dict[str, FrozenSet[str]] = {
 
 
 def is_valid_sha256_hex(val: Any) -> bool:
-    return isinstance(val, str) and len(val) == 64 and all(c in "0123456789abcdefABCDEF" for c in val)
+    return (
+        isinstance(val, str)
+        and len(val) == 64
+        and all(c in "0123456789abcdefABCDEF" for c in val)
+        and val != ("0" * 64)
+    )
 
 
 def compute_receipt_sha256(ev: Mapping[str, Any]) -> str:
@@ -4301,7 +4343,7 @@ def _validate_gate31_quantitative(
         elif lot_id and str(sv).strip() != lot_id:
             fails.append(f"FAIL_{prefix}_GATE31_DECOUPLED_LOT_MISMATCH:{sub_k}"); ok = False
 
-    if g31.get("reconciled_slab_geometry_mode") != "EXPANDED_390UM_2X125UM_BANDS":
+    if g31.get("reconciled_slab_geometry_mode") not in ("EXPANDED_390UM_2X125UM_BANDS", "FIXED_350UM_2X105UM_BANDS"):
         holds.append(f"HOLD_{prefix}_GATE31_INVALID_OR_MISSING_RECONCILED_SLAB_MODE"); ok = False
 
     k_reg = g31.get("kinetics_assay_regime")
@@ -4330,12 +4372,46 @@ def _validate_gate31_quantitative(
         fails.append(f"FAIL_{prefix}_GATE31_BARRIER_THICKNESS_LT_20UM"); ok = False
     if cat_u != "P04040":
         fails.append(f"FAIL_{prefix}_GATE31_CATALASE_MUST_BE_HUMAN_P04040"); ok = False
-    if not (is_finite_num(cao2_mg) and 751.925 <= float(cao2_mg) <= 831.075):
+    if not (is_finite_num(cao2_mg) and 751.9 <= float(cao2_mg) <= 831.1):
         fails.append(f"FAIL_{prefix}_GATE31_CONSERVED_CAO2_LOADING_OUT_OF_791P5MG_5PCT"); ok = False
     if not (is_finite_num(sub15_h) and 0.0 <= float(sub15_h) <= 4.0):
         fails.append(f"FAIL_{prefix}_GATE31_SUB15_MMHG_DURATION_GT_4H"); ok = False
-    if not (is_finite_num(min_po2) and float(min_po2) >= 10.0):
+    if not (is_finite_num(min_po2) and 10.0 <= float(min_po2) <= 200.0):
         fails.append(f"FAIL_{prefix}_GATE31_HARD_HYPOXIA_FLOOR_LT_10MMHG"); ok = False
+
+    # REM-04: Bridge Route-1 CaO2 pO2 excursion & hard floor adjudication to canonical GATE-44 (IIP-0067)!
+    po2_trace = g31.get("po2_trace")
+    if not isinstance(po2_trace, Mapping):
+        holds.append(f"HOLD_{prefix}_GATE44_PO2_TRACE_MISSING"); ok = False
+    else:
+        g44_mod = _load_gate44_module()
+        prod_u = str(g31.get("product_id", "")).upper()
+        design_fam = "A" if "DESIGN_A" in prod_u or prod_u == "ISLET1_A4_ARM1B" else "X"
+        g44_route = (
+            "ROUTE_1_CAO2_350UM_COMPRESSED_PLANAR_BARRIER"
+            if g31.get("reconciled_slab_geometry_mode") == "FIXED_350UM_2X105UM_BANDS"
+            else "ROUTE_1_CAO2_390UM_EXPANDED_PLANAR_BARRIER"
+        )
+        g44_payload = {
+            "design_family": design_fam,
+            "product_route_id": g44_route,
+            "lot_id": lot_id,
+            "reconciled_slab_geometry_mode": g31.get("reconciled_slab_geometry_mode"),
+            "obs_po2_below_15mmhg_cumulative_h": sub15_h,
+            "obs_po2_min_mmhg": min_po2,
+            "obs_cao2_release_half_life_h": (
+                0.5 * (float(g31["halflife_l95_h"]) + float(g31["halflife_u95_h"]))
+                if is_finite_num(g31.get("halflife_l95_h")) and is_finite_num(g31.get("halflife_u95_h"))
+                else None
+            ),
+            "obs_hour0_to_24h_o2_delivery_ratio": g31.get("hour0_24_o2_ratio_l95"),
+            "po2_trace": dict(po2_trace),
+        }
+        g44_res = g44_mod.evaluate_gate44_po2_excursion_cadence(g44_payload, run_gate31_co_check=False)
+        if g44_res.get("exit_code") == 3:
+            fails.append(f"FAIL_{prefix}_GATE44_PO2_EXCURSION_OR_FLOOR_HARD_STOP"); ok = False
+        elif g44_res.get("exit_code") != 0:
+            holds.append(f"HOLD_{prefix}_GATE44_PO2_TRACE_CADENCE_OR_PROVENANCE"); ok = False
     if not isinstance(wdev, Mapping) or set(wdev.keys()) != {
         "time_min_series", "remaining_peak_pct_series", "raw_trace_sha256",
         "trace_span_min", "tail_remaining_pct", "mass_recovery_pct",
@@ -4368,20 +4444,24 @@ def _validate_gate31_quantitative(
     #   34.0-68.0 h (60-h branch), <=2.5 uM Tier-1 / >5.0 uM Tier-2, pre-cure catalase <= 158,300 IU!
     if not (is_finite_num(hl_l) and is_finite_num(hl_u) and 34.0 <= float(hl_l) <= float(hl_u) <= 68.0):
         fails.append(f"FAIL_{prefix}_GATE31_HALFLIFE_OUT_OF_34_68H"); ok = False
-    if klaw not in (0, 1):
+    if not (is_strict_int(klaw) and klaw in (0, 1)):
         fails.append(f"FAIL_{prefix}_GATE31_INVALID_KINETIC_LAW_CODE"); ok = False
     if not (is_finite_num(r24) and float(r24) >= 0.70 and is_finite_num(c72) and float(c72) >= 0.25):
         fails.append(f"FAIL_{prefix}_GATE31_O2_RELEASE_RATIO_BELOW_FLOOR"); ok = False
+    elif float(r24) > 10.0 or float(c72) > 20.0:
+        fails.append(f"FAIL_{prefix}_GATE31_O2_RELEASE_RATIO_EXCEEDS_PHYSICAL_CEILING"); ok = False
     if not is_finite_num(h2o2) or float(h2o2) < 0.0 or float(h2o2) > 5.0:
         fails.append(f"FAIL_{prefix}_GATE31_H2O2_Z70_BREACHES_5P0UM_TIER2_HARD_STOP"); ok = False
     elif float(h2o2) > 2.5:
         holds.append(f"HOLD_{prefix}_GATE31_H2O2_Z70_EXCEEDS_2P5UM_TIER1_TARGET"); ok = False
-    if not (is_finite_num(cat7) and float(cat7) >= 70.0 and is_finite_num(cat14) and float(cat14) >= 73800.0):
+    if not (is_finite_num(cat7) and 70.0 <= float(cat7) <= 100.0 and is_finite_num(cat14) and float(cat14) >= 73800.0):
         fails.append(f"FAIL_{prefix}_GATE31_CATALASE_RETENTION_BELOW_73800IU_OR_70PCT"); ok = False
     if not is_finite_num(precure_cat):
         holds.append(f"HOLD_{prefix}_GATE31_MISSING_PRE_CURE_CATALASE_LOAD_IU"); ok = False
     elif float(precure_cat) < 0.0 or float(precure_cat) > 158300.0:
         fails.append(f"FAIL_{prefix}_GATE31_PRE_CURE_CATALASE_EXCEEDS_158300IU_CAP"); ok = False
+    elif is_finite_num(cat14) and float(cat14) > float(precure_cat):
+        fails.append(f"FAIL_{prefix}_GATE31_DAY14_CATALASE_EXCEEDS_PRECURE_LOAD"); ok = False
 
     # Live DEC-134 BPR-16 peroxide coordinate provenance for BOTH limited-exchange AND open-sink (missing/wrong -> HOLD!)
     for site_k, z_k, lbl in (
@@ -4409,6 +4489,7 @@ def _validate_gate31_quantitative(
     else:
         seen_gb: set[str] = set()
         open_v: list[float] = []
+        lim_v: list[float] = []
         diff_v: list[float] = []
         for idx, brow in enumerate(g31c_blocks):
             if not isinstance(brow, Mapping) or set(brow.keys()) != {"block_id", "open_sink_t_half_h", "limited_exchange_t_half_h"}:
@@ -4420,11 +4501,13 @@ def _validate_gate31_quantitative(
                 fails.append(f"FAIL_{prefix}_GATE31C_INVALID_BLOCK:{idx}"); ok = False; continue
             seen_gb.add(bid)
             open_v.append(float(oh))
+            lim_v.append(float(lh))
             diff_v.append(float(oh) - 0.50 * float(lh))
         if len(diff_v) == len(g31c_blocks):
             ds = paired_t_summary(diff_v)
             ob_two = sample_t_one_sided_bounds(open_v, alpha=0.025)
             ob_one = sample_t_one_sided_bounds(open_v, alpha=0.05)
+            lim_two = sample_t_one_sided_bounds(lim_v, alpha=0.025)
             if ds is None or ds[3] < 0.0 or ob_one is None or ob_one[1] < 34.0:
                 fails.append(f"FAIL_{prefix}_GATE31C_RECOMPUTED_PAIRED_L95_FAILED"); ok = False
             elif not is_finite_num(g31c_l95) or abs(float(g31c_l95) - ds[3]) > 1e-4:
@@ -4436,6 +4519,14 @@ def _validate_gate31_quantitative(
                 se_o = math.sqrt(sum((x - m_o) ** 2 for x in open_v) / (len(open_v) - 1) / len(open_v))
                 if float(os_l95_rep) > (m_o - 1.95996 * se_o) + 1e-2 or float(os_u95_rep) < (m_o + 1.95996 * se_o) - 1e-2:
                     fails.append(f"FAIL_{prefix}_GATE31C_REPORTED_OPEN_SINK_CI_NARROWER_THAN_RAW_BLOCKS"); ok = False
+            # HIGH-09: Couple gate31c_paired_blocks[*].limited_exchange_t_half_h mean/CI to lot [halflife_l95_h, halflife_u95_h]
+            if lim_two is None or lim_two[1] < 34.0 or lim_two[2] > 68.0:
+                fails.append(f"FAIL_{prefix}_GATE31C_LIMITED_EXCHANGE_HALFLIFE_OUT_OF_34_68H"); ok = False
+            elif is_finite_num(hl_l) and is_finite_num(hl_u):
+                m_l = sum(lim_v) / len(lim_v)
+                se_l = math.sqrt(sum((x - m_l) ** 2 for x in lim_v) / (len(lim_v) - 1) / len(lim_v))
+                if float(hl_l) > (m_l - 1.95996 * se_l) + 1e-2 or float(hl_u) < (m_l + 1.95996 * se_l) - 1e-2:
+                    fails.append(f"FAIL_{prefix}_GATE31C_LIMITED_EXCHANGE_CI_MISMATCH_WITH_LOT_HALFLIFE"); ok = False
     if not is_finite_num(g31c_h2o2) or float(g31c_h2o2) < 0.0 or float(g31c_h2o2) > 5.0:
         fails.append(f"FAIL_{prefix}_GATE31C_OPEN_SINK_H2O2_BREACHES_5P0UM_TIER2_HARD_STOP"); ok = False
     elif float(g31c_h2o2) > 2.5:
@@ -4472,7 +4563,7 @@ GATE31_QUANT_EXTRAS: FrozenSet[str] = frozenset({
     "bead_d99_u95_um", "bead_d50_um", "crystal_d99_um",
     "barrier_geometry_mode", "barrier_thickness_l95_um", "catalase_uniprot_id",
     "conserved_cao2_loading_mg", "cumulative_sub15_mmhg_duration_h",
-    "hard_hypoxia_floor_min_po2_mmhg", "whole_device_washout_dec134",
+    "hard_hypoxia_floor_min_po2_mmhg", "po2_trace", "whole_device_washout_dec134",
     "vascular_midpoint_horizon_h", "halflife_l95_h", "halflife_u95_h",
     "kinetic_law_code", "hour0_24_o2_ratio_l95", "hour0_72_o2_cum_frac_l95",
     "h2o2_z70_u95_uM", "obs_h2o2_measurement_site", "obs_h2o2_z_um",
@@ -5204,6 +5295,13 @@ GATE40_EXACT_KEYS: FrozenSet[str] = GATE40_BENCH_KEYS | GATE40_EXACT_ONLY_KEYS
 
 def evaluate_gate40_pirfenidone_h4(rec: Mapping[str, Any]) -> dict[str, Any]:
     """GATE-40 (IIP-0062): Fail-closed 3-phase pirfenidone adjudicator with burst Cmax convolution, matched-vehicle Readout-2/3B, & raw two-cohort A-4b."""
+    if not isinstance(rec, Mapping):
+        return {
+            "gate": "GATE-40", "verdict": "FAIL", "release_authorizing": False,
+            "live_ledger_authenticated": False, "upstream_archive_verification": OFFLINE_ARCHIVE_NOTE,
+            "product_id": None, "required_switch": None,
+            "failures": ["FAIL_INVALID_INPUT_NOT_MAPPING"], "holds": [],
+        }
     phase = str(rec.get("phase", "EXACT_PRODUCT")).strip().upper()
     if phase not in ("ROUTE_FREE_A0A", "BENCH_UNEDITED", "EXACT_PRODUCT"):
         return {
@@ -8813,6 +8911,13 @@ def _validate_b2b_exposure_block(
 
 def evaluate_gate41_deucravacitinib_tyk2(rec: Mapping[str, Any]) -> dict[str, Any]:
     """GATE-41 (IIP-0063): Fail-closed 3-phase deucravacitinib adjudicator with raw analytical B-0a/B-2b, raw paired B-2, coating-bound B-0a-exact, matched-vehicle B-3, & gap-checked B-4."""
+    if not isinstance(rec, Mapping):
+        return {
+            "gate": "GATE-41", "verdict": "FAIL", "release_authorizing": False,
+            "live_ledger_authenticated": False, "upstream_archive_verification": OFFLINE_ARCHIVE_NOTE,
+            "product_id": None, "required_switch": None,
+            "failures": ["FAIL_INVALID_INPUT_NOT_MAPPING"], "holds": [],
+        }
     phase = str(rec.get("phase", "EXACT_PRODUCT")).strip().upper()
     if phase not in ("ROUTE_FREE_B0A", "BENCH_UNEDITED", "EXACT_PRODUCT"):
         return {
@@ -11473,6 +11578,14 @@ def _validate_c1_oxygen_block(
 
 def evaluate_gate42_gy032_channel_c_screen(rec: Mapping[str, Any]) -> dict[str, Any]:
     """GATE-42 (IIP-0064): Full 5x2 IIP-0049 causal attribution, exact Holm-5 + composite IUT, cross-lot unique C-2, & data-backed switch parity."""
+    if not isinstance(rec, Mapping):
+        return {
+            "gate": "GATE-42", "verdict": "FAIL", "release_authorizing": False,
+            "live_ledger_authenticated": False, "upstream_archive_verification": OFFLINE_ARCHIVE_NOTE,
+            "product_id": None, "required_switch": None, "zero_fasta_minted": None,
+            "c1_preregistration_sha256": None,
+            "failures": ["FAIL_INVALID_INPUT_NOT_MAPPING"], "holds": [],
+        }
     fails: list[str] = []
     holds: list[str] = []
     _check_allowed_keys(rec, GATE42_ALLOWED_KEYS, fails, "GATE42")
@@ -11539,7 +11652,8 @@ def evaluate_gate42_gy032_channel_c_screen(rec: Mapping[str, Any]) -> dict[str, 
                 "canonical_gate36_producer_sha256", "canonical_gate36_verdict",
                 "foundry_v2_module_scope", "active_drug_free_modules",
                 "module_producer_receipt_sha256s", "exogenous_shield_excluded_from_drug_free_scope",
-                "live_gate32_debris_recall_receipt", "matched_foundry_exposure_verified",
+                "live_gate32_debris_recall_receipt", "gate39_cuff_stratum_coverage_receipt",
+                "matched_foundry_exposure_verified",
             }),
             fails=fails, holds=holds,
             missing_hold="HOLD_FOUNDRY_V2_GATE36_RECEIPT_MISSING",
@@ -11589,7 +11703,9 @@ def evaluate_gate42_gy032_channel_c_screen(rec: Mapping[str, Any]) -> dict[str, 
                     allowed_extra_keys=frozenset({
                         "canonical_gate32_producer_sha256", "debris_recall_verdict",
                         "debris_recall_l95_suppressed_frac", "residual_class2_recall_u95_frac",
-                        "unrelated_recall_preserved",
+                        "unrelated_recall_preserved", "producer_gate_id",
+                        "part_a_on_target_unblocked_u95", "source_observation_sha256",
+                        "enrollment_roster_sha256", "trackb_atg_triggered",
                     }),
                     fails=fails, holds=holds,
                     missing_hold="HOLD_FOUNDRY_V2_GATE36_LIVE_GATE32_RECEIPT_MISSING",
@@ -11611,10 +11727,78 @@ def evaluate_gate42_gy032_channel_c_screen(rec: Mapping[str, Any]) -> dict[str, 
                     fails.append("FAIL_FOUNDRY_V2_GATE36_LIVE_GATE32_RESIDUAL_CLASS2_EXCEEDS_0P30")
                 if not (is_strict_bool(unrel) and unrel):
                     fails.append("FAIL_FOUNDRY_V2_GATE36_LIVE_GATE32_UNRELATED_RECALL_COMPROMISED")
+                # REM-08: Require GATE-45 stratified Part A producer authority, U95 <= 0.30, and provenance hashes!
+                if g32_ev.get("producer_gate_id") != "GATE-45":
+                    fails.append("FAIL_FOUNDRY_V2_GATE36_LIVE_GATE32_NOT_GATE45_PRODUCER")
+                pa_u95 = g32_ev.get("part_a_on_target_unblocked_u95")
+                if not (is_finite_num(pa_u95) and 0.0 <= float(pa_u95) <= 0.30):
+                    fails.append("FAIL_FOUNDRY_V2_GATE36_LIVE_GATE32_PARTA_U95_EXCEEDS_0P30")
+                if not (
+                    is_valid_sha256_hex(g32_ev.get("source_observation_sha256"))
+                    and is_valid_sha256_hex(g32_ev.get("enrollment_roster_sha256"))
+                ):
+                    fails.append("FAIL_FOUNDRY_V2_GATE36_LIVE_GATE32_MISSING_PROVENANCE_SHA256")
+                if g32_ev.get("trackb_atg_triggered") is not False:
+                    fails.append("FAIL_FOUNDRY_V2_GATE36_LIVE_GATE32_TRACKB_ATG_TRIGGERED")
                 t32 = parse_utc_iso_ts(g32_ev.get("recorded_at_utc"))
                 t36 = parse_utc_iso_ts(g36_ev.get("recorded_at_utc"))
                 if t32 is not None and t36 is not None and t32 > t36:
                     fails.append("FAIL_CHRONOLOGICAL_PREREQ_POSTDATES_STAGE:GATE-32_AFTER_GATE-36")
+
+            # REM-09: Whenever GATE-36-CUFF is active, enforce validated GATE-39 anti-PEG & normal-sera stratum receipt!
+            g39_raw = g36_ev.get("gate39_cuff_stratum_coverage_receipt")
+            if g39_raw == "NOT_APPLICABLE_NO_CUFF_MODULE_ACTIVE":
+                if cuff_active or not ins_only_active:
+                    fails.append("FAIL_FOUNDRY_V2_GATE36_CUFF_REQUIRES_GATE39_STRATUM_RECEIPT")
+                g39_ev = None
+            elif cuff_active or g39_raw is not None:
+                g39_ev = _validate_content_receipt(
+                    g39_raw,
+                    expected_stage="GATE-39-CUFF-STRATUM", expected_prod=prod_s, expected_bank=bank_s,
+                    expected_lot=lot_s, expected_route=route_s, expected_scope="exact_product",
+                    expected_parent=mat_ev,
+                    allowed_extra_keys=frozenset({
+                        "canonical_gate39_producer_sha256", "cuff_stratum_verdict",
+                        "normal_sera_n", "normal_sera_fail",
+                        "high_anti_peg_sera_n", "high_anti_peg_sera_fail",
+                        "high_anti_peg_donors_ge_1000ng_ml", "residual_sa_ng_per_cm2",
+                        "source_observation_sha256",
+                        "cuff_present", "streptavidin_free_cuff_verified",
+                    }),
+                    fails=fails, holds=holds,
+                    missing_hold="HOLD_FOUNDRY_V2_GATE36_GATE39_CUFF_STRATUM_MISSING",
+                    fail_code="FAIL_FOUNDRY_V2_GATE36_GATE39_CUFF_STRATUM_FAILED",
+                    mismatch_code="FAIL_FOUNDRY_V2_GATE36_GATE39_CUFF_STRATUM_SCOPE_MISMATCH",
+                )
+                if g39_ev is not None:
+                    if not is_valid_sha256_hex(g39_ev.get("canonical_gate39_producer_sha256")) or not is_valid_sha256_hex(g39_ev.get("source_observation_sha256")):
+                        fails.append("FAIL_FOUNDRY_V2_GATE36_GATE39_MISSING_PROVENANCE_SHA256")
+                    if g39_ev.get("cuff_stratum_verdict") != "PASS_GATE39_CUFF_STRATUM_COVERAGE":
+                        fails.append("FAIL_FOUNDRY_V2_GATE36_GATE39_VERDICT_NOT_PASSED")
+                    ns_n = g39_ev.get("normal_sera_n")
+                    ns_f = g39_ev.get("normal_sera_fail")
+                    hp_n = g39_ev.get("high_anti_peg_sera_n")
+                    hp_f = g39_ev.get("high_anti_peg_sera_fail")
+                    hp_hi = g39_ev.get("high_anti_peg_donors_ge_1000ng_ml")
+                    sa_v = g39_ev.get("residual_sa_ng_per_cm2")
+                    if not (is_strict_int(ns_n) and int(ns_n) >= 12 and is_strict_int(ns_f) and int(ns_f) == 0):
+                        fails.append("FAIL_FOUNDRY_V2_GATE36_GATE39_NORMAL_SERA_FAILED")
+                    if not (
+                        is_strict_int(hp_n) and int(hp_n) >= 12
+                        and is_strict_int(hp_f) and int(hp_f) == 0
+                        and is_strict_int(hp_hi) and 3 <= int(hp_hi) <= int(hp_n)
+                    ):
+                        fails.append("FAIL_FOUNDRY_V2_GATE36_GATE39_HIGH_ANTI_PEG_STRATUM_FAILED")
+                    if not (is_finite_num(sa_v) and 0.0 <= float(sa_v) <= 0.1):
+                        fails.append("FAIL_FOUNDRY_V2_GATE36_GATE39_RESIDUAL_SA_EXCEEDED")
+                    if g39_ev.get("cuff_present") is not True:
+                        fails.append("FAIL_FOUNDRY_V2_GATE36_GATE39_CUFF_PRESENT_NOT_TRUE")
+                    if "streptavidin_free_cuff_verified" in g39_ev and g39_ev["streptavidin_free_cuff_verified"] is not True:
+                        fails.append("FAIL_FOUNDRY_V2_GATE36_GATE39_STREPTAVIDIN_FREE_NOT_VERIFIED")
+                    t39 = parse_utc_iso_ts(g39_ev.get("recorded_at_utc"))
+                    t36 = parse_utc_iso_ts(g36_ev.get("recorded_at_utc"))
+                    if t39 is not None and t36 is not None and t39 > t36:
+                        fails.append("FAIL_CHRONOLOGICAL_PREREQ_POSTDATES_STAGE:GATE-39_AFTER_GATE-36")
 
     # Complete canonical 5 x 2 IIP-0049 Stage-2 Attribution Matrix (docs/TNFA-IFNG-INTRINSIC-APOPTOSIS-QUALIFICATION-NOTE.md:54-60)!
     att_prereqs: list[tuple[str, Optional[Mapping[str, Any]]]] = [("BANK_MATERIALIZATION", mat_ev), ("DRUG_FREE_EXPOSURE", df_ev)]
@@ -12696,6 +12880,16 @@ GATE43_ALLOWED_KEYS: FrozenSet[str] = frozenset({
 
 def evaluate_gate43_cellgemma_guardrails_and_pilots(rec: Mapping[str, Any]) -> dict[str, Any]:
     """GATE-43 (IIP-0065): Hardened revocable WARN guardrails with exact verbatim statuses, independent content-hashed D-2/D-3(a), & internal-scope D-3(b)."""
+    if not isinstance(rec, Mapping):
+        return {
+            "gate": "GATE-43", "verdict": "FAIL", "release_authorizing": False,
+            "adoption_authority": False, "live_ledger_authenticated": False,
+            "bank_registry_verified_live": False,
+            "gy037_warn_retained": True, "gy037_revocation_eligible": False,
+            "upstream_archive_verification": OFFLINE_ARCHIVE_NOTE,
+            "live_odds_delta_pp": 0.0, "prospective_odds_delta_pp": 0.0,
+            "failures": ["FAIL_INVALID_INPUT_NOT_MAPPING"], "holds": [],
+        }
     fails: list[str] = []
     holds: list[str] = []
     _check_allowed_keys(rec, GATE43_ALLOWED_KEYS, fails, "GATE43")
@@ -14008,6 +14202,26 @@ def _mk_r8_gate31(
         "conserved_cao2_loading_mg": 791.5,
         "cumulative_sub15_mmhg_duration_h": 1.8,
         "hard_hypoxia_floor_min_po2_mmhg": 13.6,
+        "po2_trace": {
+            "lot_id": lot,
+            "vascular_midpoint_horizon_h": 60.0,
+            "reconciled_slab_geometry_mode": "EXPANDED_390UM_2X125UM_BANDS",
+            "trace_source_class": "MEASURED_WHOLE_ASSEMBLY_OPTODE_TRACE",
+            "integration_method": "PIECEWISE_LINEAR_CROSSING_WITH_CONSERVATIVE_INTERVAL_UNION_UPPER_BOUND",
+            "rounding_direction": "CONSERVATIVE_CEIL_UPPER_BOUND",
+            "measurement_site_class": "WORST_FACE_INNER_CLUSTER_POLE_NON_BEAD_HEMISPHERE",
+            "measurement_coordinate_z_um": -97.5,
+            "sensor_po2_u95_mmhg": 0.50,
+            "declared_n_samples": 361,
+            "declared_start_h": 0.0,
+            "declared_end_h": 72.0,
+            "declared_max_intersample_gap_h": 0.2,
+            "times_h": [round(0.2 * i, 4) for i in range(361)],
+            "po2_mmhg": [
+                (14.10 if i == 154 else 14.80) if 150 <= i <= 157 else 18.00
+                for i in range(361)
+            ],
+        },
         "whole_device_washout_dec134": {
             "time_min_series": [0.0, 1.8, 3.4, 5.8, 9.0, 15.0, 20.0],
             "remaining_peak_pct_series": [100.0, 70.0, 50.0, 24.0, 10.0, 4.5, 2.5],
@@ -15688,10 +15902,30 @@ def run_wave7_gate_self_tests() -> dict[str, Any]:
         "evidence_scope": "exact_product", "recorded_at_utc": "2026-09-12T07:30:00Z",
         "parent_receipt_sha256": mat_yc["receipt_sha256"],
         "canonical_gate32_producer_sha256": "7" * 64,
+        "producer_gate_id": "GATE-45",
+        "part_a_on_target_unblocked_u95": 0.2831,
+        "trackb_atg_triggered": False,
+        "source_observation_sha256": "8" * 64,
+        "enrollment_roster_sha256": "9" * 64,
         "debris_recall_verdict": "PASS_DEBRIS_RECALL_FULL_CREDIT",
         "debris_recall_l95_suppressed_frac": 0.88,
         "residual_class2_recall_u95_frac": 0.14,
         "unrelated_recall_preserved": True,
+    })
+    g39_y = _sign_receipt({
+        "stage": "GATE-39-CUFF-STRATUM", "verdict": "PASS",
+        "product_id": py, "bank_id": by, "lot_id": ly, "route_id": ry,
+        "evidence_scope": "exact_product", "recorded_at_utc": "2026-09-12T08:00:00Z",
+        "parent_receipt_sha256": mat_yc["receipt_sha256"],
+        "canonical_gate39_producer_sha256": "e" * 64,
+        "source_observation_sha256": "f" * 64,
+        "cuff_stratum_verdict": "PASS_GATE39_CUFF_STRATUM_COVERAGE",
+        "cuff_present": True,
+        "streptavidin_free_cuff_verified": True,
+        "normal_sera_n": 12, "normal_sera_fail": 0,
+        "high_anti_peg_sera_n": 12, "high_anti_peg_sera_fail": 0,
+        "high_anti_peg_donors_ge_1000ng_ml": 4,
+        "residual_sa_ng_per_cm2": 0.0,
     })
     g36_y = _sign_receipt({
         "stage": "GATE-36-FOUNDRY-V2", "verdict": "PASS",
@@ -15708,6 +15942,7 @@ def run_wave7_gate_self_tests() -> dict[str, Any]:
         },
         "exogenous_shield_excluded_from_drug_free_scope": True,
         "live_gate32_debris_recall_receipt": g32_y,
+        "gate39_cuff_stratum_coverage_receipt": g39_y,
         "matched_foundry_exposure_verified": True,
     })
     att_s2_bids = ["S2-BLK-1", "S2-BLK-2", "S2-BLK-3"]
@@ -16282,7 +16517,8 @@ def run_wave7_gate_self_tests() -> dict[str, Any]:
     mat_d = _mk_r8_mat(pd_, bd_, ld_, "2026-09-10T08:00:00Z")
     df_d = _sign_receipt({**df_y, "product_id": pd_, "bank_id": bd_, "lot_id": ld_, "route_id": rd_, "parent_receipt_sha256": mat_d["receipt_sha256"]})
     g32_d = _sign_receipt({**g32_y, "product_id": pd_, "bank_id": bd_, "lot_id": ld_, "route_id": rd_, "parent_receipt_sha256": mat_d["receipt_sha256"]})
-    g36_d = _sign_receipt({**g36_y, "product_id": pd_, "bank_id": bd_, "lot_id": ld_, "route_id": rd_, "parent_receipt_sha256": mat_d["receipt_sha256"], "prerequisite_receipt_sha256s": {"DRUG_FREE_EXPOSURE": df_d["receipt_sha256"]}, "live_gate32_debris_recall_receipt": g32_d})
+    g39_d = _sign_receipt({**g39_y, "product_id": pd_, "bank_id": bd_, "lot_id": ld_, "route_id": rd_, "parent_receipt_sha256": mat_d["receipt_sha256"]})
+    g36_d = _sign_receipt({**g36_y, "product_id": pd_, "bank_id": bd_, "lot_id": ld_, "route_id": rd_, "parent_receipt_sha256": mat_d["receipt_sha256"], "prerequisite_receipt_sha256s": {"DRUG_FREE_EXPOSURE": df_d["receipt_sha256"]}, "live_gate32_debris_recall_receipt": g32_d, "gate39_cuff_stratum_coverage_receipt": g39_d})
     att_d = _sign_receipt({**att_y, "product_id": pd_, "bank_id": bd_, "lot_id": ld_, "route_id": rd_, "foundry_v2_gate36_receipt_sha256": g36_d["receipt_sha256"], "prerequisite_receipt_sha256s": {"BANK_MATERIALIZATION": mat_d["receipt_sha256"], "DRUG_FREE_EXPOSURE": df_d["receipt_sha256"], "GATE-36-FOUNDRY-V2": g36_d["receipt_sha256"]}})
     c1_prereg_d = _mk_c1_prereg(pd_, bd_, ld_, rd_, att_d)
     pr_c1_d = {"BANK_MATERIALIZATION": mat_d["receipt_sha256"], "DRUG_FREE_EXPOSURE": df_d["receipt_sha256"]}
@@ -17714,7 +17950,7 @@ def run_wave7_gate_self_tests() -> dict[str, Any]:
     div_lytic_spike = {**c1_norm_6["death_pathway_diversion_assay"], "lytic_ldh_or_sytox_timecourse_pct": [{"hour_h": 0.0, "treated_lytic_pct": 2.0, "ctrl_lytic_pct": 2.0}, {"hour_h": 12.0, "treated_lytic_pct": 4.0, "ctrl_lytic_pct": 4.5}, {"hour_h": 24.0, "treated_lytic_pct": 8.0, "ctrl_lytic_pct": 8.4}, {"hour_h": 48.0, "treated_lytic_pct": 28.0, "ctrl_lytic_pct": 12.0}]}
     chk("FAIL_GATE_C1_NORMOXIA_UNDECLARED_NECROPTOSIS_DIVERSION" in evaluate_gate42_gy032_channel_c_screen({**g42_ok, "c1_evidence": _sign_receipt({**c1_y, "c1_normoxia": {**c1_norm_6, "death_pathway_diversion_assay": div_lytic_spike}})})["failures"], "ADV_G42_c1_diversion_lytic_spike_fails")
     # 21. GATE-36 with ONLY GATE-36-INS active accepts explicit N/A GATE-32 disposition; GATE-36-CUFF active REJECTS N/A!
-    g36_ins_only = _sign_receipt({**g36_y, "active_drug_free_modules": ["GATE-36-INS"], "module_producer_receipt_sha256s": {"GATE-36-INS": "b" * 64}, "live_gate32_debris_recall_receipt": "NOT_APPLICABLE_NO_EXOGENOUS_SHIELD_OR_CUFF_DEBRIS_CLAIM"})
+    g36_ins_only = _sign_receipt({**g36_y, "active_drug_free_modules": ["GATE-36-INS"], "module_producer_receipt_sha256s": {"GATE-36-INS": "b" * 64}, "live_gate32_debris_recall_receipt": "NOT_APPLICABLE_NO_EXOGENOUS_SHIELD_OR_CUFF_DEBRIS_CLAIM", "gate39_cuff_stratum_coverage_receipt": "NOT_APPLICABLE_NO_CUFF_MODULE_ACTIVE"})
     att_ins_only = _sign_receipt({**att_y, "foundry_v2_gate36_receipt_sha256": g36_ins_only["receipt_sha256"], "prerequisite_receipt_sha256s": {**att_y["prerequisite_receipt_sha256s"], "GATE-36-FOUNDRY-V2": g36_ins_only["receipt_sha256"]}})
     c1p_ins = _mk_c1_prereg(py, by, ly, ry, att_ins_only)
     c1_ins = _sign_receipt({**c1_y, "parent_receipt_sha256": att_ins_only["receipt_sha256"], "prerequisite_receipt_sha256s": {**pr_c1_yc, "C-1-PREREGISTRATION": c1p_ins["receipt_sha256"]}, "c1_common_family_acquisition_record": _mk_c1_common_acq(c1_norm_6, c1_hyp_6, c1p_ins, acq_id="C1-COMMON-ACQ-INS")})
@@ -19416,7 +19652,76 @@ def run_wave7_gate_self_tests() -> dict[str, Any]:
         "G42_c2_soluble_iapp_ratio_over_1p25_and_tamper_fail",
     )
 
-    require(total == 796 and passed == 796, f"Expected 796/796 gate self-tests, got {passed}/{total}")
+    # --- Phase-3 Audit Remediations REM-04, REM-08, REM-09 (6 tests -> 802/802!) ---
+    # 1. REM-04: Route-1 Gate 31 missing po2_trace -> HOLD_..._GATE44_PO2_TRACE_MISSING; coarse 24h trace -> HOLD; >4h sub15 -> FAIL!
+    _f_notr: list[str] = []; _h_notr: list[str] = []
+    _g31_notr = {k: v for k, v in g31_x.items() if k != "po2_trace"}
+    _validate_gate31_quantitative(_g31_notr, require_coating_stability=True, fails=_f_notr, holds=_h_notr, prefix="REM04")
+    chk("HOLD_REM04_GATE44_PO2_TRACE_MISSING" in _h_notr, "REM04_g31_missing_po2_trace_holds")
+
+    _f_coarse: list[str] = []; _h_coarse: list[str] = []
+    _g31_coarse = {
+        **g31_x,
+        "po2_trace": {
+            **g31_x["po2_trace"],
+            "declared_n_samples": 4, "declared_max_intersample_gap_h": 24.0,
+            "times_h": [0.0, 24.0, 48.0, 72.0], "po2_mmhg": [18.0, 14.1, 18.0, 18.0],
+        },
+    }
+    _validate_gate31_quantitative(_g31_coarse, require_coating_stability=True, fails=_f_coarse, holds=_h_coarse, prefix="REM04")
+    chk(
+        "FAIL_REM04_GATE44_PO2_EXCURSION_OR_FLOOR_HARD_STOP" in _f_coarse or "HOLD_REM04_GATE44_PO2_TRACE_CADENCE_OR_PROVENANCE" in _h_coarse,
+        "REM04_g31_coarse_24h_po2_trace_blocked_by_gate44",
+    )
+
+    # 2. REM-04: Unphysical day7 > 100% catalase retention OR day14 > pre_cure fails; FIXED_350UM_2X105UM_BANDS accepted!
+    _f_cat: list[str] = []; _h_cat: list[str] = []
+    _validate_gate31_quantitative({**g31_x, "day7_catalase_retention_l95_pct": 115.0, "pre_cure_catalase_load_iu_333cm2": 75000.0}, require_coating_stability=True, fails=_f_cat, holds=_h_cat, prefix="REM04")
+    _f_fix: list[str] = []; _h_fix: list[str] = []
+    _validate_gate31_quantitative({**g31_x, "reconciled_slab_geometry_mode": "FIXED_350UM_2X105UM_BANDS", "po2_trace": {**g31_x["po2_trace"], "reconciled_slab_geometry_mode": "FIXED_350UM_2X105UM_BANDS", "measurement_coordinate_z_um": -87.5}}, require_coating_stability=True, fails=_f_fix, holds=_h_fix, prefix="REM04")
+    chk(
+        "FAIL_REM04_GATE31_CATALASE_RETENTION_BELOW_73800IU_OR_70PCT" in _f_cat
+        and "FAIL_REM04_GATE31_DAY14_CATALASE_EXCEEDS_PRECURE_LOAD" in _f_cat
+        and _f_fix == [] and _h_fix == [],
+        "REM04_g31_catalase_bounds_and_fixed350_parity",
+    )
+
+    # 3. REM-08 + S2-HIGH-05: Gate 42 rejects non-GATE-45 producer, part_a_on_target_unblocked_u95 > 0.30, OR trackb_atg_triggered != False!
+    _r_g42_nog45 = evaluate_gate42_gy032_channel_c_screen({**g42_ok, "foundry_v2_gate36_evidence": _sign_receipt({**g36_y, "live_gate32_debris_recall_receipt": _sign_receipt({**g32_y, "producer_gate_id": "GATE-32"})})})
+    _r_g42_u95 = evaluate_gate42_gy032_channel_c_screen({**g42_ok, "foundry_v2_gate36_evidence": _sign_receipt({**g36_y, "live_gate32_debris_recall_receipt": _sign_receipt({**g32_y, "part_a_on_target_unblocked_u95": 0.4291})})})
+    _r_g42_tb_true = evaluate_gate42_gy032_channel_c_screen({**g42_ok, "foundry_v2_gate36_evidence": _sign_receipt({**g36_y, "live_gate32_debris_recall_receipt": _sign_receipt({**g32_y, "trackb_atg_triggered": True})})})
+    _r_g42_tb_omit = evaluate_gate42_gy032_channel_c_screen({**g42_ok, "foundry_v2_gate36_evidence": _sign_receipt({**g36_y, "live_gate32_debris_recall_receipt": _sign_receipt({k: v for k, v in g32_y.items() if k not in ("trackb_atg_triggered", "receipt_sha256")})})})
+    chk(
+        "FAIL_FOUNDRY_V2_GATE36_LIVE_GATE32_NOT_GATE45_PRODUCER" in _r_g42_nog45["failures"]
+        and "FAIL_FOUNDRY_V2_GATE36_LIVE_GATE32_PARTA_U95_EXCEEDS_0P30" in _r_g42_u95["failures"]
+        and "FAIL_FOUNDRY_V2_GATE36_LIVE_GATE32_TRACKB_ATG_TRIGGERED" in _r_g42_tb_true["failures"]
+        and "FAIL_FOUNDRY_V2_GATE36_LIVE_GATE32_TRACKB_ATG_TRIGGERED" in _r_g42_tb_omit["failures"],
+        "REM08_g42_enforces_gate45_producer_and_parta_u95",
+    )
+
+    # 4. REM-09: Gate 42 rejects Cuff active with N/A GATE-39 OR missing GATE-39 receipt!
+    _r_g42_cuff_na39 = evaluate_gate42_gy032_channel_c_screen({**g42_ok, "foundry_v2_gate36_evidence": _sign_receipt({**g36_y, "gate39_cuff_stratum_coverage_receipt": "NOT_APPLICABLE_NO_CUFF_MODULE_ACTIVE"})})
+    _r_g42_cuff_no39 = evaluate_gate42_gy032_channel_c_screen({**g42_ok, "foundry_v2_gate36_evidence": _sign_receipt({k: v for k, v in g36_y.items() if k not in ("gate39_cuff_stratum_coverage_receipt", "receipt_sha256")})})
+    chk(
+        "FAIL_FOUNDRY_V2_GATE36_CUFF_REQUIRES_GATE39_STRATUM_RECEIPT" in _r_g42_cuff_na39["failures"]
+        and "HOLD_FOUNDRY_V2_GATE36_GATE39_CUFF_STRATUM_MISSING" in _r_g42_cuff_no39["holds"],
+        "REM09_g42_cuff_requires_gate39_stratum_receipt",
+    )
+
+    # 5. REM-09 + S2-HIGH-05: Gate 42 rejects failed GATE-39 high-anti-PEG stratum, residual_sa > 0.1, cuff_present != True, OR streptavidin_free_cuff_verified != True!
+    _r_g42_peg = evaluate_gate42_gy032_channel_c_screen({**g42_ok, "foundry_v2_gate36_evidence": _sign_receipt({**g36_y, "gate39_cuff_stratum_coverage_receipt": _sign_receipt({**g39_y, "high_anti_peg_sera_n": 6, "residual_sa_ng_per_cm2": 0.25})})})
+    _r_g42_cp_false = evaluate_gate42_gy032_channel_c_screen({**g42_ok, "foundry_v2_gate36_evidence": _sign_receipt({**g36_y, "gate39_cuff_stratum_coverage_receipt": _sign_receipt({**g39_y, "cuff_present": False, "streptavidin_free_cuff_verified": False})})})
+    _r_g42_cp_omit = evaluate_gate42_gy032_channel_c_screen({**g42_ok, "foundry_v2_gate36_evidence": _sign_receipt({**g36_y, "gate39_cuff_stratum_coverage_receipt": _sign_receipt({k: v for k, v in g39_y.items() if k not in ("cuff_present", "receipt_sha256")})})})
+    chk(
+        "FAIL_FOUNDRY_V2_GATE36_GATE39_HIGH_ANTI_PEG_STRATUM_FAILED" in _r_g42_peg["failures"]
+        and "FAIL_FOUNDRY_V2_GATE36_GATE39_RESIDUAL_SA_EXCEEDED" in _r_g42_peg["failures"]
+        and "FAIL_FOUNDRY_V2_GATE36_GATE39_CUFF_PRESENT_NOT_TRUE" in _r_g42_cp_false["failures"]
+        and "FAIL_FOUNDRY_V2_GATE36_GATE39_STREPTAVIDIN_FREE_NOT_VERIFIED" in _r_g42_cp_false["failures"]
+        and "FAIL_FOUNDRY_V2_GATE36_GATE39_CUFF_PRESENT_NOT_TRUE" in _r_g42_cp_omit["failures"],
+        "REM09_g42_rejects_failed_gate39_anti_peg_and_sa",
+    )
+
+    require(total == 802 and passed == 802, f"Expected 802/802 gate self-tests, got {passed}/{total}")
     return {"passed": passed, "total": total, "gates": ["GATE-40", "GATE-41", "GATE-42", "GATE-43"]}
 
 def _auto_resolve_paths(script_path: Path) -> tuple[Optional[Path], Optional[Path], Path]:

@@ -3524,3 +3524,256 @@ def test_24_mercodia_10_1113_01_insulin_elisa_rejected_for_c_peptide() -> None:
     sc_mercodia = sc["executable_gate_34_subgates"]["Gate_34_INS_L82I_ELISA_PE2MAX"]["governed_kit_catalog_allowlist"]["Mercodia"]
     assert "MERCODIA-10-1113-01" not in sc_mercodia
     assert "MERCODIA-10-1136-01" in sc_mercodia
+
+
+def test_25_rem08_rem09_rem28_rem33_gate45_gate39_free_thiol_and_canonical_aliases() -> None:
+    """Phase-3 Audit Remediations REM-08, REM-09, REM-10, REM-13, REM-28, REM-33 on GATE-36."""
+    mod = _load_verifier()
+    arm_manifest, _ = mod.load_and_verify_arm_manifest(ARM_MANIFEST_PATH)
+
+    # REM-13: wetlab_contract.py pin updated to canonical v0.9.0 DEC-136 digest
+    assert mod.FROZEN_LIMS_SHA256["scripts/wetlab_contract.py"] == (
+        "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2"
+    )
+
+    # REM-33: Canonical GATE-36 evaluator aliases exported cleanly
+    assert mod.evaluate_gate36_shield_sel is mod.evaluate_gate34_shield_sel
+    assert mod.evaluate_gate36_ins_l82i is mod.evaluate_gate34_ins_l82i_elisa_pe2max
+    assert mod.evaluate_gate36_cuff_v2 is mod.evaluate_gate34_cuff_v2
+    assert mod.evaluate_gate36_invvax is mod.evaluate_gate34_invvax_recall
+
+    # REM-08 & REM-10: SHIELD requires producer_gate_id == GATE-45, part_a_on_target_unblocked_u95 <= 0.30, & provenance hashes
+    sh_ok, st_ok = mod.make_authenticated_gate34_fixture_and_store("shield", arm_manifest=arm_manifest, store_key_mode="both")
+    assert mod.evaluate_gate36_shield_sel(sh_ok, arm_manifest, trusted_evidence_store=st_ok)["promotion_authorized"] is True
+    for bad_upd, exp_substr in (
+        ({"producer_gate_id": "GATE-32"}, "LIVE_GATE32_PRODUCER_GATE_NOT_GATE45_FAIL"),
+        ({"part_a_on_target_unblocked_u95": 0.4291}, "LIVE_GATE32_PART_A_ONTARGET_U95_GT_0P30_FAIL"),
+        ({"source_observation_sha256": "0" * 64}, "LIVE_GATE32_INVALID_SOURCE_OBSERVATION_SHA256_FAIL"),
+        ({"enrollment_roster_sha256": "not-a-sha"}, "LIVE_GATE32_INVALID_ENROLLMENT_ROSTER_SHA256_FAIL"),
+    ):
+        o = copy.deepcopy(sh_ok)
+        g = copy.deepcopy(o["live_gate32_debris_recall_record"])
+        g.update(bad_upd)
+        o["live_gate32_debris_recall_record"] = mod.seal_evidence_record(g)
+        st = mod.build_trusted_store_for_obs(o, store_key_mode="both")
+        r = mod.evaluate_gate36_shield_sel(o, arm_manifest, trusted_evidence_store=st)
+        assert r["verdict"] == "FAIL" and r["promotion_authorized"] is False
+        assert any(exp_substr in x for x in r["reasons"]), r["reasons"]
+
+    # REM-09 & REM-28: Cuff v2.0 requires authenticated GATE-39 anti-PEG strata AND enforces free_thiol_um bounds
+    cf_ok, cf_st = mod.make_authenticated_gate34_fixture_and_store("cuff", arm_manifest=arm_manifest, store_key_mode="both")
+    assert mod.evaluate_gate36_cuff_v2(cf_ok, arm_manifest, trusted_evidence_store=cf_st)["promotion_authorized"] is True
+
+    # Missing GATE-39 -> HOLD_MISSING_GATE39_CUFF_STRATUM_COVERAGE
+    cf_miss = copy.deepcopy(cf_ok)
+    cf_miss.pop("gate39_cuff_stratum_coverage_record")
+    r_miss = mod.evaluate_gate36_cuff_v2(cf_miss, arm_manifest, trusted_evidence_store=cf_st)
+    assert r_miss["verdict"] == "HOLD" and "HOLD_MISSING_GATE39_CUFF_STRATUM_COVERAGE" in r_miss["reasons"]
+
+    # Anti-PEG stratum failures -> FAIL
+    for bad_g39, exp_substr in (
+        ({"high_anti_peg_sera_n": 6}, "GATE39_HIGH_ANTI_PEG_SERA_N_LT_12_FAIL"),
+        ({"high_anti_peg_sera_fail": 1}, "GATE39_HIGH_ANTI_PEG_SERA_FAIL_NONZERO"),
+        ({"high_anti_peg_donors_ge_1000ng_ml": 2}, "GATE39_HIGH_ANTI_PEG_DONORS_GE_1000_LT_3_FAIL"),
+        ({"residual_sa_ng_per_cm2": 0.25}, "GATE39_RESIDUAL_SA_GT_0P1_NG_CM2_FAIL"),
+        ({"lot_id": "OTHER_LOT"}, "GATE39_CUFF_STRATUM_COVERAGE_RECORD_CROSS_LOT_MISMATCH"),
+    ):
+        o = copy.deepcopy(cf_ok)
+        g = copy.deepcopy(o["gate39_cuff_stratum_coverage_record"])
+        g.update(bad_g39)
+        o["gate39_cuff_stratum_coverage_record"] = mod.seal_evidence_record(g)
+        st = mod.build_trusted_store_for_obs(o, store_key_mode="both")
+        r = mod.evaluate_gate36_cuff_v2(o, arm_manifest, trusted_evidence_store=st)
+        assert r["verdict"] == "FAIL" and r["promotion_authorized"] is False
+        assert any(exp_substr in x for x in r["reasons"]), r["reasons"]
+
+    # REM-28: free_thiol_um > 5.0 -> FAIL; 1.0 < free_thiol_um <= 5.0 -> HOLD
+    cf_ft_hold = _reseal_current_assay(mod, {**cf_ok, "free_thiol_um": 2.5}, {"free_thiol_um": 2.5})
+    r_fth = mod.evaluate_gate36_cuff_v2(cf_ft_hold, arm_manifest, trusted_evidence_store=mod.build_trusted_store_for_obs(cf_ft_hold, store_key_mode="both"))
+    assert r_fth["verdict"] == "HOLD" and any("FREE_THIOL_UM_INTERMEDIATE" in x for x in r_fth["reasons"])
+
+    cf_ft_fail = _reseal_current_assay(mod, {**cf_ok, "free_thiol_um": 8.0}, {"free_thiol_um": 8.0})
+    r_ftf = mod.evaluate_gate36_cuff_v2(cf_ft_fail, arm_manifest, trusted_evidence_store=mod.build_trusted_store_for_obs(cf_ft_fail, store_key_mode="both"))
+    assert r_ftf["verdict"] == "FAIL" and any("FREE_THIOL_UM_FAIL" in x for x in r_ftf["reasons"])
+
+
+def test_26_stage1_redteam_high01_trackb_firewall_and_high15_gate39_cuff_flags() -> None:
+    """HIGH-01 (mandatory trackb_atg_triggered is False) & HIGH-15 (GATE-39 cuff_present / streptavidin_free_cuff_verified)."""
+    mod = _load_verifier()
+    arm_manifest, _ = mod.load_and_verify_arm_manifest(ARM_MANIFEST_PATH)
+
+    # HIGH-01: trackb_atg_triggered=True -> FAIL; omitted -> HOLD (missing_fields)
+    sh_ok, _ = mod.make_authenticated_gate34_fixture_and_store("shield", arm_manifest=arm_manifest, store_key_mode="both")
+
+    sh_tb_true = copy.deepcopy(sh_ok)
+    g32_t = copy.deepcopy(sh_tb_true["live_gate32_debris_recall_record"])
+    g32_t["trackb_atg_triggered"] = True
+    sh_tb_true["live_gate32_debris_recall_record"] = mod.seal_evidence_record(g32_t)
+    r_tb_t = mod.evaluate_gate36_shield_sel(
+        sh_tb_true, arm_manifest, trusted_evidence_store=mod.build_trusted_store_for_obs(sh_tb_true, store_key_mode="both")
+    )
+    assert r_tb_t["verdict"] == "FAIL" and r_tb_t["promotion_authorized"] is False
+    assert any("LIVE_GATE32_TRACKB_ATG_TRIGGERED_FAIL" in x for x in r_tb_t["reasons"])
+
+    sh_tb_omit = copy.deepcopy(sh_ok)
+    g32_o = copy.deepcopy(sh_tb_omit["live_gate32_debris_recall_record"])
+    g32_o.pop("trackb_atg_triggered", None)
+    sh_tb_omit["live_gate32_debris_recall_record"] = mod.seal_evidence_record(g32_o)
+    r_tb_o = mod.evaluate_gate36_shield_sel(
+        sh_tb_omit, arm_manifest, trusted_evidence_store=mod.build_trusted_store_for_obs(sh_tb_omit, store_key_mode="both")
+    )
+    assert r_tb_o["verdict"] == "HOLD" and r_tb_o["promotion_authorized"] is False
+    assert "live_gate32_debris_recall_record.trackb_atg_triggered" in r_tb_o["missing_fields"]
+
+    # HIGH-15: cuff_present=False / None and streptavidin_free_cuff_verified=False / None -> FAIL
+    cf_ok, _ = mod.make_authenticated_gate34_fixture_and_store("cuff", arm_manifest=arm_manifest, store_key_mode="both")
+    for bad_upd, exp_substr in (
+        ({"cuff_present": False}, "GATE39_CUFF_PRESENT_NOT_TRUE_FAIL"),
+        ({"cuff_present": None}, "GATE39_CUFF_PRESENT_NOT_TRUE_FAIL"),
+        ({"streptavidin_free_cuff_verified": False}, "GATE39_STREPTAVIDIN_FREE_CUFF_VERIFIED_FALSE_FAIL"),
+        ({"streptavidin_free_cuff_verified": None}, "GATE39_STREPTAVIDIN_FREE_CUFF_VERIFIED_FALSE_FAIL"),
+    ):
+        o = copy.deepcopy(cf_ok)
+        g = copy.deepcopy(o["gate39_cuff_stratum_coverage_record"])
+        g.update(bad_upd)
+        o["gate39_cuff_stratum_coverage_record"] = mod.seal_evidence_record(g)
+        st = mod.build_trusted_store_for_obs(o, store_key_mode="both")
+        r = mod.evaluate_gate36_cuff_v2(o, arm_manifest, trusted_evidence_store=st)
+        assert r["verdict"] == "FAIL" and r["promotion_authorized"] is False, f"{bad_upd}: {r}"
+        assert any(exp_substr in x for x in r["reasons"]), r["reasons"]
+
+    # Declared cuff_present=True and streptavidin_free_cuff_verified=True still passes cleanly
+    o_ok = copy.deepcopy(cf_ok)
+    g_ok = copy.deepcopy(o_ok["gate39_cuff_stratum_coverage_record"])
+    g_ok.update({"cuff_present": True, "streptavidin_free_cuff_verified": True})
+    o_ok["gate39_cuff_stratum_coverage_record"] = mod.seal_evidence_record(g_ok)
+    r_ok = mod.evaluate_gate36_cuff_v2(
+        o_ok, arm_manifest, trusted_evidence_store=mod.build_trusted_store_for_obs(o_ok, store_key_mode="both")
+    )
+    assert r_ok["promotion_authorized"] is True
+
+
+def test_27_stage2_redteam_s2_high03_gate39_non_promotion_and_low01_whitespace() -> None:
+    """S2-HIGH-03: DEC-150 non-promotion alignment on gate39_cuff_stratum_coverage_record; S2-LOW-01: reject whitespace-padded strings."""
+    mod = _load_verifier()
+    arm_manifest, _ = mod.load_and_verify_arm_manifest(ARM_MANIFEST_PATH)
+
+    # Default authenticated Cuff fixture aligns with DEC-150 non-promotion
+    cf_ok, cf_st = mod.make_authenticated_gate34_fixture_and_store("cuff", arm_manifest=arm_manifest, store_key_mode="both")
+    g39_def = cf_ok["gate39_cuff_stratum_coverage_record"]
+    assert g39_def["authority_scope"] == "COMPONENT_QUALIFICATION_ONLY"
+    assert g39_def["promotion_authorized"] is False
+    assert g39_def["cuff_present"] is True
+    assert mod.evaluate_gate36_cuff_v2(cf_ok, arm_manifest, trusted_evidence_store=cf_st)["promotion_authorized"] is True
+
+    # COMPANION_CUFF_STRATUM_COVERAGE with promotion_authorized=False and release_authorizing=False also passes cleanly
+    o_comp = copy.deepcopy(cf_ok)
+    g_comp = copy.deepcopy(o_comp["gate39_cuff_stratum_coverage_record"])
+    g_comp["authority_scope"] = "COMPANION_CUFF_STRATUM_COVERAGE"
+    g_comp["release_authorizing"] = False
+    o_comp["gate39_cuff_stratum_coverage_record"] = mod.seal_evidence_record(g_comp)
+    assert mod.evaluate_gate36_cuff_v2(
+        o_comp, arm_manifest, trusted_evidence_store=mod.build_trusted_store_for_obs(o_comp, store_key_mode="both")
+    )["promotion_authorized"] is True
+
+    # Self-promoted GATE-39 (CLINICAL_LOT_RELEASE, promotion_authorized=True, or release_authorizing=True) MUST FAIL
+    for bad_promo in (
+        {"authority_scope": "CLINICAL_LOT_RELEASE", "bank_qualified": True, "promotion_authorized": True},
+        {"authority_scope": "COMPONENT_QUALIFICATION_ONLY", "promotion_authorized": True},
+        {"authority_scope": "COMPONENT_QUALIFICATION_ONLY", "release_authorizing": True},
+    ):
+        o_bad = copy.deepcopy(cf_ok)
+        g_bad = copy.deepcopy(o_bad["gate39_cuff_stratum_coverage_record"])
+        g_bad.update(bad_promo)
+        o_bad["gate39_cuff_stratum_coverage_record"] = mod.seal_evidence_record(g_bad)
+        r_bad = mod.evaluate_gate36_cuff_v2(
+            o_bad, arm_manifest, trusted_evidence_store=mod.build_trusted_store_for_obs(o_bad, store_key_mode="both")
+        )
+        assert r_bad["verdict"] == "FAIL" and r_bad["promotion_authorized"] is False, (bad_promo, r_bad)
+
+    # Omitted cuff_present -> HOLD (mandatory field)
+    o_omit_cp = copy.deepcopy(cf_ok)
+    g_omit_cp = copy.deepcopy(o_omit_cp["gate39_cuff_stratum_coverage_record"])
+    g_omit_cp.pop("cuff_present", None)
+    o_omit_cp["gate39_cuff_stratum_coverage_record"] = mod.seal_evidence_record(g_omit_cp)
+    r_omit_cp = mod.evaluate_gate36_cuff_v2(
+        o_omit_cp, arm_manifest, trusted_evidence_store=mod.build_trusted_store_for_obs(o_omit_cp, store_key_mode="both")
+    )
+    assert r_omit_cp["verdict"] == "HOLD" and "gate39_cuff_stratum_coverage_record.cuff_present" in r_omit_cp["missing_fields"]
+
+    # S2-LOW-01: Leading/trailing whitespace rejected on producer_gate_id, source_observation_sha256, enrollment_roster_sha256, cuff_stratum_verdict
+    sh_ok, _ = mod.make_authenticated_gate34_fixture_and_store("shield", arm_manifest=arm_manifest, store_key_mode="both")
+    for fld in ("producer_gate_id", "source_observation_sha256", "enrollment_roster_sha256"):
+        o_ws = copy.deepcopy(sh_ok)
+        g_ws = copy.deepcopy(o_ws["live_gate32_debris_recall_record"])
+        g_ws[fld] = f" {g_ws[fld]} "
+        o_ws["live_gate32_debris_recall_record"] = mod.seal_evidence_record(g_ws)
+        r_ws = mod.evaluate_gate36_shield_sel(
+            o_ws, arm_manifest, trusted_evidence_store=mod.build_trusted_store_for_obs(o_ws, store_key_mode="both")
+        )
+        assert r_ws["verdict"] == "FAIL" and r_ws["promotion_authorized"] is False, (fld, r_ws)
+
+    for fld in ("cuff_stratum_verdict", "source_observation_sha256"):
+        o_ws = copy.deepcopy(cf_ok)
+        g_ws = copy.deepcopy(o_ws["gate39_cuff_stratum_coverage_record"])
+        g_ws[fld] = f" {g_ws[fld]} "
+        o_ws["gate39_cuff_stratum_coverage_record"] = mod.seal_evidence_record(g_ws)
+        r_ws = mod.evaluate_gate36_cuff_v2(
+            o_ws, arm_manifest, trusted_evidence_store=mod.build_trusted_store_for_obs(o_ws, store_key_mode="both")
+        )
+        assert r_ws["verdict"] == "FAIL" and r_ws["promotion_authorized"] is False, (fld, r_ws)
+
+    # S3-LOW-01: Reject leading/trailing whitespace on parent lot_id, bank_id, construct_manifest_sha256 & nested v2 records
+    for fld in ("lot_id", "bank_id", "construct_manifest_sha256"):
+        o_pws = copy.deepcopy(sh_ok)
+        o_pws[fld] = f" {o_pws[fld]} "
+        r_pws = mod.evaluate_gate36_shield_sel(
+            o_pws, arm_manifest, trusted_evidence_store=mod.build_trusted_store_for_obs(sh_ok, store_key_mode="both")
+        )
+        assert r_pws["verdict"] == "FAIL" and r_pws["promotion_authorized"] is False, (fld, r_pws)
+        assert any("leading/trailing whitespace" in x for x in r_pws["reasons"]), r_pws["reasons"]
+
+        o_rws = copy.deepcopy(sh_ok)
+        up_r = copy.deepcopy(o_rws["upstream_lot_evidence_record"])
+        up_r[fld] = f" {up_r[fld]} "
+        o_rws["upstream_lot_evidence_record"] = mod.seal_evidence_record(up_r)
+        r_rws = mod.evaluate_gate36_shield_sel(
+            o_rws, arm_manifest, trusted_evidence_store=mod.build_trusted_store_for_obs(o_rws, store_key_mode="both")
+        )
+        assert r_rws["verdict"] == "FAIL" and r_rws["promotion_authorized"] is False, (fld, r_rws)
+        assert any("leading/trailing whitespace" in x for x in r_rws["reasons"]), r_rws["reasons"]
+
+    # S3-LOW-05: Reject bank_qualified=True on non-promoting COMPONENT_QUALIFICATION_ONLY / COMPANION_CUFF_STRATUM_COVERAGE GATE-39 records
+    for non_promo_scope in ("COMPONENT_QUALIFICATION_ONLY", "COMPANION_CUFF_STRATUM_COVERAGE"):
+        o_bq = copy.deepcopy(cf_ok)
+        g_bq = copy.deepcopy(o_bq["gate39_cuff_stratum_coverage_record"])
+        g_bq["authority_scope"] = non_promo_scope
+        g_bq["bank_qualified"] = True
+        g_bq["promotion_authorized"] = False
+        o_bq["gate39_cuff_stratum_coverage_record"] = mod.seal_evidence_record(g_bq)
+        r_bq = mod.evaluate_gate36_cuff_v2(
+            o_bq, arm_manifest, trusted_evidence_store=mod.build_trusted_store_for_obs(o_bq, store_key_mode="both")
+        )
+        assert r_bq["verdict"] == "FAIL" and r_bq["promotion_authorized"] is False, (non_promo_scope, r_bq)
+        assert any("CANNOT_QUALIFY_BANK" in x or "INCOHERENT_AUTHORITY_TUPLE" in x for x in r_bq["reasons"]), r_bq["reasons"]
+
+    # S3-LOW-01 deepening: Whitespace-padded manifest_sha256, canonical_arm_manifest_sha256, target_arm_id, qualification_scope, and editor_class fail closed without uncaught RuntimeError
+    sh_store = mod.build_trusted_store_for_obs(sh_ok, store_key_mode="both")
+    for k_ws, v_ws in (
+        ("manifest_sha256", f" {sh_ok['manifest_sha256']} "),
+        ("canonical_arm_manifest_sha256", f" {mod.EXPECTED_ARM_MANIFEST_SHA256} "),
+        ("target_arm_id", f" {sh_ok['target_arm_id']} "),
+        ("qualification_scope", " VALID_SCOPE "),
+    ):
+        o_mws = copy.deepcopy(sh_ok)
+        o_mws[k_ws] = v_ws
+        r_mws = mod.evaluate_gate36_shield_sel(o_mws, arm_manifest, trusted_evidence_store=sh_store)
+        assert r_mws["verdict"] == "FAIL" and r_mws["promotion_authorized"] is False, (k_ws, r_mws)
+        assert any("leading/trailing whitespace" in x for x in r_mws["reasons"]), r_mws["reasons"]
+
+    ins_ok, ins_store = mod.make_authenticated_gate34_fixture_and_store("ins", arm_manifest=arm_manifest, store_key_mode="both")
+    o_ews = copy.deepcopy(ins_ok)
+    o_ews["editor_class"] = f" {o_ews['editor_class']} "
+    r_ews = mod.evaluate_gate36_ins_l82i(o_ews, arm_manifest, trusted_evidence_store=ins_store)
+    assert r_ews["verdict"] == "FAIL" and r_ews["promotion_authorized"] is False, r_ews
+    assert any("leading/trailing whitespace" in x for x in r_ews["reasons"]), r_ews["reasons"]

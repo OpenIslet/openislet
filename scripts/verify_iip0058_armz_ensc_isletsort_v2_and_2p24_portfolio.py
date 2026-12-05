@@ -12028,5 +12028,12 @@ def main() -> None:
     )
 
 
+# REM-33: Canonical GATE-37 aliases preserving backward-compatible Wave-6 evaluator names
+evaluate_gate37_sort_gp2 = evaluate_gate35_sort_gp2
+evaluate_gate37_sort_itga1_ridge = evaluate_gate35_sort_itga1_ridge
+evaluate_gate37_ensc_p19_singlepass = evaluate_gate35_ensc_p19_singlepass
+evaluate_gate37_gins_oq018_reserve = evaluate_gate35_gins_oq018_reserve
+
+
 if __name__ == "__main__":
     main()

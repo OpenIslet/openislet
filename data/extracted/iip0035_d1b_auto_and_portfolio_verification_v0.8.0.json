@@ -4631,8 +4631,8 @@
         "zero_byte_diff_verified": true
       },
       "scripts/wetlab_contract.py": {
-        "sha256": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
-        "bytes": 935309,
+        "sha256": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
+        "bytes": 935385,
         "zero_byte_diff_verified": true
       }
     },

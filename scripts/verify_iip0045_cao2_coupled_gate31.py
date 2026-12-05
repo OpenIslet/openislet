@@ -129,7 +129,7 @@ GRAVEYARD_REL = "data/graveyard/idea_graveyard_v0.5.json"
 PLAYBOOK_REL = "docs/STAGE-0-EXECUTION-PLAYBOOK.md"
 
 FROZEN_LIMS_SHA256: Dict[str, str] = {
-    "scripts/wetlab_contract.py": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+    "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
     "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
     "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f",
 }
@@ -142,7 +142,7 @@ ALLOWED_CAO2_ROUTES = frozenset({
     "ROUTE_1_CAO2_350UM_COMPRESSED_PLANAR_BARRIER",
 })
 ALLOWED_CAO2_DESIGNS = frozenset({"A", "X"})
-EXCLUDED_NON_CAO2_DESIGNS = frozenset({"B", "Y", "D1", "Z"})
+EXCLUDED_NON_CAO2_DESIGNS = frozenset({"B", "Y", "D", "D1", "Z"})
 
 ALLOWED_BARRIER_MODES = frozenset({"PLANAR_CO_CAST_LAMINA_FACE_HYDROGEL_FILM"})
 FORBIDDEN_BARRIER_MODES = frozenset({
@@ -196,7 +196,38 @@ def sha256_file(path: Path) -> str:
 
 
 def _is_finite_real(val: Any) -> bool:
-    return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(float(val))
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        return False
+    if isinstance(val, int) and abs(val) > 10 ** 300:
+        return False
+    try:
+        return math.isfinite(float(val))
+    except (OverflowError, ValueError, TypeError):
+        return False
+
+
+def _validate_strict_finite_json(obj: Any, path: str = "payload") -> None:
+    if obj is None or isinstance(obj, (bool, str)):
+        return
+    if isinstance(obj, int):
+        if abs(obj) > 10 ** 300:
+            raise ValueError(f"{path}: integer magnitude exceeds safe finite JSON range")
+        return
+    if isinstance(obj, float):
+        if not math.isfinite(obj):
+            raise ValueError(f"{path}: non-finite float ({obj!r}) rejected")
+        return
+    if isinstance(obj, (list, tuple)):
+        for idx, item in enumerate(obj):
+            _validate_strict_finite_json(item, f"{path}[{idx}]")
+        return
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if not isinstance(k, str):
+                raise ValueError(f"{path}: non-string dict key {k!r}")
+            _validate_strict_finite_json(v, f"{path}.{k}")
+        return
+    raise ValueError(f"{path}: unsupported JSON value type {type(obj).__name__}")
 
 
 def _extract_playbook_sec4120_sha256(repo_root: Path) -> str:
@@ -617,6 +648,7 @@ def evaluate_gate31c_paired_ratio_contrast_bpr17(
     os_th_se: Optional[float],
     ratio_threshold: float = 0.50,
     confidence_mode: str = "two_sided_95",
+    t_half_upper_limit: Optional[float] = None,
 ) -> Dict[str, Any]:
     """
     Propagate uncertainty from BOTH open-sink numerator and limited-exchange denominator
@@ -671,13 +703,28 @@ def evaluate_gate31c_paired_ratio_contrast_bpr17(
                 return {"mode": "PAIRED_BLOCKS_INVALID", "clears_95pct_two_sided": False, "holds": holds_out}
             lv = blk.get("limited_h")
             ov = blk.get("open_sink_h")
-            if not _is_finite_real(lv) or not _is_finite_real(ov) or float(lv) <= 0.0 or float(ov) <= 0.0:
+            if not _is_finite_real(lv) or not _is_finite_real(ov) or not (0.0 < float(lv) <= 500.0) or not (0.0 < float(ov) <= 500.0):
                 holds_out.append(f"INVALID_PAIRED_BLOCK_VALUE_AT_{idx}")
                 return {"mode": "PAIRED_BLOCKS_INVALID", "clears_95pct_two_sided": False, "holds": holds_out}
             lim_vals.append(float(lv))
             op_vals.append(float(ov))
         arr_l = np.asarray(lim_vals, dtype=float)
         arr_o = np.asarray(op_vals, dtype=float)
+        # REM-17: Coupled block-to-summary parity — reject uncoupled obs_paired_blocks divorced from lot half-life means
+        mean_l = float(np.mean(arr_l))
+        mean_o = float(np.mean(arr_o))
+        if abs(mean_l - th_m) > max(0.5, 0.05 * th_m) or abs(mean_o - os_th_m) > max(0.5, 0.05 * os_th_m):
+            holds_out.append(
+                f"UNCOUPLED_OBS_PAIRED_BLOCKS_SUMMARY_MISMATCH:blocks_lim_mean={mean_l:.3f}_vs_{th_m:.3f},blocks_open_mean={mean_o:.3f}_vs_{os_th_m:.3f}"
+            )
+            return {
+                "mode": "PAIRED_BLOCKS_UNCOUPLED_MISMATCH",
+                "n_blocks": len(lim_vals),
+                "clears_95pct_two_sided": False,
+                "clears_95pct_one_sided": False,
+                "hard_stops": [],
+                "holds": holds_out,
+            }
         diffs = arr_o - ratio_threshold * arr_l
         n_blk = len(diffs)
         df = n_blk - 1
@@ -688,15 +735,49 @@ def evaluate_gate31c_paired_ratio_contrast_bpr17(
         t_one = _student_t_ppf_exact(0.95, df)
         d_l95_two = d_mean - t_two * d_se
         d_l95_one = d_mean - t_one * d_se
+
+        # S2-HIGH-04: Mirror verify_wave7:4512-4527 — recompute raw block SE & Student-t 95% CIs on BOTH limited_h and open_sink_h
+        # Closes burst-masking (e.g. 5/6 blocks bursting at 10 h + 1 outlier) & fabricated caller SE narrower than raw blocks
+        eff_upper = t_half_upper_limit
+        if eff_upper is None:
+            raw_t50 = payload.get("vascular_midpoint_horizon_h")
+            eff_upper = 68.0 if (_is_finite_real(raw_t50) and float(raw_t50) == 60.0) else 87.0
+        se_l = float(np.std(arr_l, ddof=1)) / math.sqrt(n_blk)
+        se_o = float(np.std(arr_o, ddof=1)) / math.sqrt(n_blk)
+        lim_l95 = mean_l - t_two * se_l
+        lim_u95 = mean_l + t_two * se_l
+        open_l95 = mean_o - t_two * se_o
+        open_u95 = mean_o + t_two * se_o
+        hard_stops_out: List[str] = []
+        if lim_l95 < 34.0 or lim_u95 > eff_upper:
+            hard_stops_out.append(
+                f"PAIRED_BLOCKS_LIMITED_HALFLIFE_95CI_OUT_OF_WINDOW:ci=[{lim_l95:.4f},{lim_u95:.4f}],window=[34.0,{eff_upper:.1f}]"
+            )
+        if open_l95 < 34.0 or open_u95 > eff_upper:
+            hard_stops_out.append(
+                f"PAIRED_BLOCKS_OPEN_SINK_HALFLIFE_95CI_OUT_OF_WINDOW:ci=[{open_l95:.4f},{open_u95:.4f}],window=[34.0,{eff_upper:.1f}]"
+            )
+        if th_se + 1e-6 < se_l:
+            hard_stops_out.append(
+                f"PAIRED_BLOCKS_REPORTED_LIMITED_SE_NARROWER_THAN_RAW_BLOCKS:reported_se={th_se:.4f}<raw_se={se_l:.4f}"
+            )
+        if os_th_se + 1e-6 < se_o:
+            hard_stops_out.append(
+                f"PAIRED_BLOCKS_REPORTED_OPEN_SINK_SE_NARROWER_THAN_RAW_BLOCKS:reported_se={os_th_se:.4f}<raw_se={se_o:.4f}"
+            )
+
         corr = (
             float(np.corrcoef(arr_l, arr_o)[0, 1])
             if (np.std(arr_l, ddof=1) > 0.0 and np.std(arr_o, ddof=1) > 0.0)
             else None
         )
-        clears_two = bool(d_l95_two >= 0.0)
-        clears_one = bool(d_l95_one >= 0.0)
+        raw_bounds_ok = len(hard_stops_out) == 0
+        clears_two = bool(d_l95_two >= 0.0 and raw_bounds_ok)
+        clears_one = bool(d_l95_one >= 0.0 and raw_bounds_ok)
         clears = clears_one if confidence_mode == "one_sided_95" else clears_two
-        if not clears:
+        if not raw_bounds_ok:
+            holds_out.extend(hard_stops_out)
+        if not (d_l95_one >= 0.0 if confidence_mode == "one_sided_95" else d_l95_two >= 0.0):
             if confidence_mode == "one_sided_95":
                 holds_out.append(
                     f"DEC134_OPEN_SINK_PAIRED_CONTRAST_ONE_SIDED_L95_BELOW_ZERO:d_mean={d_mean:.4f}h,d_se={d_se:.4f}h,l95_one={d_l95_one:.4f}h,df={df}"
@@ -710,6 +791,10 @@ def evaluate_gate31c_paired_ratio_contrast_bpr17(
             "n_blocks": n_blk,
             "df": df,
             "paired_correlation": round(corr, 6) if corr is not None else None,
+            "raw_limited_se_h": round(se_l, 6),
+            "raw_limited_95ci_h": [round(lim_l95, 6), round(lim_u95, 6)],
+            "raw_open_sink_se_h": round(se_o, 6),
+            "raw_open_sink_95ci_h": [round(open_l95, 6), round(open_u95, 6)],
             "contrast_mean_h": round(d_mean, 6),
             "contrast_se_h": round(d_se, 6),
             "contrast_l95_two_sided_h": round(d_l95_two, 6),
@@ -717,6 +802,7 @@ def evaluate_gate31c_paired_ratio_contrast_bpr17(
             "legacy_numerator_only_ratio_diagnostic": round(legacy_shortcut_ratio, 6),
             "clears_95pct_two_sided": clears_two,
             "clears_95pct_one_sided": clears_one,
+            "hard_stops": hard_stops_out,
             "holds": holds_out,
         }
 
@@ -729,9 +815,19 @@ def evaluate_gate31c_paired_ratio_contrast_bpr17(
         if not has_corr or not _is_finite_real(raw_r) or not (-1.0 <= float(raw_r) <= 1.0):
             holds_out.append(f"INVALID_OR_MISSING_PAIRED_CORRELATION:{raw_r!r}")
             return {"mode": "PAIRED_SUMMARY_INVALID", "clears_95pct_two_sided": False, "holds": holds_out}
+        if abs(float(raw_r)) > 0.99:
+            holds_out.append(
+                f"GATE31C_MODE2_DEGENERATE_CORRELATION_REQUIRES_RAW_BLOCKS:r={float(raw_r):.4f}"
+            )
+            return {"mode": "PAIRED_SUMMARY_GAMING_BLOCKED", "clears_95pct_two_sided": False, "clears_95pct_one_sided": False, "holds": holds_out}
         if not has_n or not isinstance(raw_n, int) or isinstance(raw_n, bool) or raw_n < 2:
             holds_out.append(f"INVALID_OR_MISSING_PAIRED_BLOCKS_N:{raw_n!r}")
             return {"mode": "PAIRED_SUMMARY_INVALID", "clears_95pct_two_sided": False, "holds": holds_out}
+        if raw_n > 64:
+            holds_out.append(
+                f"GATE31C_MODE2_N_EXCEEDS_BENCH_CAP_REQUIRES_RAW_BLOCKS:n={raw_n}>64"
+            )
+            return {"mode": "PAIRED_SUMMARY_GAMING_BLOCKED", "clears_95pct_two_sided": False, "clears_95pct_one_sided": False, "holds": holds_out}
         r_val = float(raw_r)
         df = raw_n - 1
         d_mean = os_th_m - ratio_threshold * th_m
@@ -741,10 +837,30 @@ def evaluate_gate31c_paired_ratio_contrast_bpr17(
         t_one = _student_t_ppf_exact(0.95, df)
         d_l95_two = d_mean - t_two * d_se
         d_l95_one = d_mean - t_one * d_se
-        clears_two = bool(d_l95_two >= 0.0)
-        clears_one = bool(d_l95_one >= 0.0)
-        clears = clears_one if confidence_mode == "one_sided_95" else clears_two
-        if not clears:
+
+        eff_upper_m2 = t_half_upper_limit
+        if eff_upper_m2 is None:
+            raw_t50_m2 = payload.get("vascular_midpoint_horizon_h")
+            eff_upper_m2 = 68.0 if (_is_finite_real(raw_t50_m2) and float(raw_t50_m2) == 60.0) else 87.0
+        lim_l95_t = th_m - t_two * th_se
+        lim_u95_t = th_m + t_two * th_se
+        open_l95_t = os_th_m - t_two * os_th_se
+        open_u95_t = os_th_m + t_two * os_th_se
+        hard_stops_m2: List[str] = []
+        if lim_l95_t < 34.0 or lim_u95_t > eff_upper_m2:
+            hard_stops_m2.append(
+                f"PAIRED_SUMMARY_LIMITED_HALFLIFE_STUDENT_T_95CI_OUT_OF_WINDOW:ci=[{lim_l95_t:.4f},{lim_u95_t:.4f}],window=[34.0,{eff_upper_m2:.1f}],df={df}"
+            )
+        if open_l95_t < 34.0 or open_u95_t > eff_upper_m2:
+            hard_stops_m2.append(
+                f"PAIRED_SUMMARY_OPEN_SINK_HALFLIFE_STUDENT_T_95CI_OUT_OF_WINDOW:ci=[{open_l95_t:.4f},{open_u95_t:.4f}],window=[34.0,{eff_upper_m2:.1f}],df={df}"
+            )
+        m2_bounds_ok = len(hard_stops_m2) == 0
+        clears_two = bool(d_l95_two >= 0.0 and m2_bounds_ok)
+        clears_one = bool(d_l95_one >= 0.0 and m2_bounds_ok)
+        if not m2_bounds_ok:
+            holds_out.extend(hard_stops_m2)
+        if not (d_l95_one >= 0.0 if confidence_mode == "one_sided_95" else d_l95_two >= 0.0):
             if confidence_mode == "one_sided_95":
                 holds_out.append(
                     f"DEC134_OPEN_SINK_PAIRED_CONTRAST_ONE_SIDED_L95_BELOW_ZERO:d_mean={d_mean:.4f}h,d_se={d_se:.4f}h,l95_one={d_l95_one:.4f}h,r={r_val:.3f},df={df}"
@@ -765,6 +881,7 @@ def evaluate_gate31c_paired_ratio_contrast_bpr17(
             "legacy_numerator_only_ratio_diagnostic": round(legacy_shortcut_ratio, 6),
             "clears_95pct_two_sided": clears_two,
             "clears_95pct_one_sided": clears_one,
+            "hard_stops": hard_stops_m2,
             "holds": holds_out,
         }
 
@@ -817,6 +934,23 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
             "diagnostics": {},
         }
 
+    # S3-LOW-04: Reject non-finite (NaN/±Inf), oversized ints (>10**300), non-string dict keys, or unserializable values anywhere in payload (incl. extra keys)
+    try:
+        _validate_strict_finite_json(payload, "payload")
+        json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+    except (TypeError, ValueError) as exc:
+        return {
+            "gate_id": GATE_ID,
+            "contribution_id": CONTRIBUTION_ID,
+            "decision_id": DECISION_ID,
+            "verdict": "HOLD_GATE31_NONFINITE_OR_UNSERIALIZABLE_PAYLOAD",
+            "exit_code": 2,
+            "release_authorizing": False,
+            "hard_stops": [],
+            "holds": [f"HOLD_GATE31_NONFINITE_OR_UNSERIALIZABLE_PAYLOAD:{exc}"],
+            "diagnostics": {},
+        }
+
     # --- 1. Gate 31-Scope (Strictly CaO2-bearing Route 1 in Designs A & X; exclude Design B / Z / Y / D1) ---
     design = payload.get("design_family")
     route = payload.get("product_route_id")
@@ -845,6 +979,8 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
     }
     if not isinstance(lot_id, str) or not lot_id.strip():
         holds.append("MISSING_OR_INVALID_LOT_ID")
+    elif lot_id != lot_id.strip():
+        hard_stops.append(f"WHITESPACE_PADDED_LOT_ID_REJECTED:lot_id={lot_id!r}")
     else:
         for k, v in sub_lot_ids.items():
             if not isinstance(v, str) or not v.strip():
@@ -870,31 +1006,59 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
         else:
             holds.append("MISSING_CATALASE_UNIPROT_ACCESSION")
 
-    d99_m, _, d99_u95, err = _extract_ci(payload, "obs_microbead_volume_d99_um", "obs_microbead_volume_d99_se")
+    d99_m, d99_l95, d99_u95, err = _extract_ci(payload, "obs_microbead_volume_d99_um", "obs_microbead_volume_d99_se")
     if err:
         holds.append(err)
-    elif d99_u95 is not None and d99_u95 > 50.0:
-        hard_stops.append(f"MICROBEAD_D99_EXCEEDS_50UM:u95={d99_u95:.4f}")
+    elif d99_m is not None and d99_u95 is not None:
+        if d99_m <= 0.0 or (d99_l95 is not None and d99_l95 <= 0.0):
+            hard_stops.append(f"INVALID_NONPOSITIVE_MICROBEAD_D99:mean={d99_m:.4f},l95={d99_l95:.4f}")
+        elif d99_u95 > 50.0:
+            hard_stops.append(f"MICROBEAD_D99_EXCEEDS_50UM:u95={d99_u95:.4f}")
 
     d50_m, d50_l95, _, err = _extract_ci(payload, "obs_microbead_volume_d50_um", "obs_microbead_volume_d50_se")
     if err:
         holds.append(err)
+    elif d50_m is not None and d50_l95 is not None:
+        if d50_m <= 0.0 or d50_l95 <= 0.0:
+            hard_stops.append(f"INVALID_NONPOSITIVE_MICROBEAD_D50:mean={d50_m:.4f},l95={d50_l95:.4f}")
+        if d99_m is not None and d50_m > d99_m:
+            hard_stops.append(f"INVERTED_MICROBEAD_PSD_D50_GT_D99:d50={d50_m:.4f}>d99={d99_m:.4f}")
 
-    crys_m, _, crys_u95, err = _extract_ci(payload, "obs_cao2_crystal_d99_um", "obs_cao2_crystal_d99_se")
+    crys_m, crys_l95, crys_u95, err = _extract_ci(payload, "obs_cao2_crystal_d99_um", "obs_cao2_crystal_d99_se")
     if err:
         holds.append(err)
-    elif crys_u95 is not None and d50_l95 is not None and crys_u95 >= d50_l95:
-        hard_stops.append(
-            f"CAO2_CRYSTAL_D99_NOT_ENCAPSULATED_IN_BEAD_D50:crystal_u95={crys_u95:.4f}>=bead_d50_l95={d50_l95:.4f}"
-        )
+    elif crys_m is not None and crys_u95 is not None:
+        if crys_m <= 0.0 or (crys_l95 is not None and crys_l95 < 0.0):
+            hard_stops.append(f"INVALID_NONPOSITIVE_CAO2_CRYSTAL_D99:mean={crys_m:.4f},l95={crys_l95:.4f}")
+        elif d50_l95 is not None and crys_u95 >= d50_l95:
+            hard_stops.append(
+                f"CAO2_CRYSTAL_D99_NOT_ENCAPSULATED_IN_BEAD_D50:crystal_u95={crys_u95:.4f}>=bead_d50_l95={d50_l95:.4f}"
+            )
+
+    # REM-05 / ASTRA-02 / S2-LOW-05: Optional P05 <-> GATE-31 lot & measurement binding parity (reject explicit None)
+    if "obs_p05_microbead_volume_d99_um" in payload:
+        p05_d99 = payload["obs_p05_microbead_volume_d99_um"]
+        if not _is_finite_real(p05_d99) or float(p05_d99) <= 0.0:
+            hard_stops.append(f"INVALID_P05_MICROBEAD_D99:{p05_d99!r}")
+        elif d99_m is not None and abs(float(p05_d99) - d99_m) > 1e-3:
+            hard_stops.append(f"P05_GATE31_MICROBEAD_D99_MISMATCH:p05={float(p05_d99):.4f}!=g31={d99_m:.4f}")
+    if "p05_lot_id" in payload:
+        p05_lot = payload["p05_lot_id"]
+        if not isinstance(p05_lot, str) or not p05_lot.strip():
+            hard_stops.append(f"DECOUPLED_P05_LOT_MISMATCH:p05_lot_id={p05_lot!r}!=lot_id={lot_id!r}")
+        elif p05_lot != p05_lot.strip():
+            hard_stops.append(f"DECOUPLED_P05_LOT_WHITESPACE_PADDED:p05_lot_id={p05_lot!r}")
+        elif isinstance(lot_id, str) and p05_lot != lot_id.strip():
+            hard_stops.append(f"DECOUPLED_P05_LOT_MISMATCH:p05_lot_id={p05_lot!r}!=lot_id={lot_id!r}")
 
     film_m, film_l95, _, err = _extract_ci(
         payload, "obs_planar_barrier_film_um_per_face", "obs_planar_barrier_film_se_um"
     )
     if err:
         holds.append(err)
-    elif film_l95 is not None and film_l95 < 20.0:
-        hard_stops.append(f"PLANAR_BARRIER_FILM_LT_20UM:l95={film_l95:.4f}")
+    elif film_m is not None and film_l95 is not None:
+        if film_m <= 0.0 or film_l95 < 20.0:
+            hard_stops.append(f"PLANAR_BARRIER_FILM_LT_20UM:mean={film_m:.4f},l95={film_l95:.4f}")
 
     # --- 4. Gate 31-B: Same-Lot Conserved Inventory, t_1/2, Kinetic Law, Anti-Lag O2, H2O2 & Catalase ---
     inv_mg = payload.get("conserved_patient_cao2_inventory_mg")
@@ -924,8 +1088,7 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
     th_m, th_l95, th_u95, err = _extract_ci(payload, "obs_cao2_release_half_life_h", "obs_cao2_release_half_life_se_h")
     if err:
         holds.append(err)
-    else:
-        assert th_l95 is not None and th_u95 is not None
+    elif th_l95 is not None and th_u95 is not None:
         if th_l95 < 34.0:
             hard_stops.append(f"CAO2_HALFLIFE_BURST_BELOW_34H_FLOOR:l95={th_l95:.4f}")
         if t50_valid and t_half_upper_limit is not None and t50_horizon is not None:
@@ -949,12 +1112,14 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
     elif kl_code == 2:
         holds.append("GINSTLING_BROUNSHTEIN_REQUIRES_S9_ESCALATION_AND_60H_RESCUE")
 
-    # Third coupling: anti-lag Hour 0-24 O2 delivery & 0-72 h cumulative O2 yield
+    # Third coupling: anti-lag Hour 0-24 O2 delivery & 0-72 h cumulative O2 yield (LOW-05 upper physical ceilings)
     o2_24_m, o2_24_l95, _, err = _extract_ci(
         payload, "obs_hour0_to_24h_o2_delivery_ratio", "obs_hour0_to_24h_o2_delivery_ratio_se"
     )
     if err:
         holds.append(err)
+    elif o2_24_m is not None and o2_24_m > 10.0:
+        hard_stops.append(f"UNPHYSICAL_EARLY_O2_DELIVERY_RATIO_EXCEEDS_CEILING:mean={o2_24_m:.4f}>10.0")
     elif o2_24_l95 is not None and o2_24_l95 < 0.70:
         hard_stops.append(f"BARRIER_INDUCED_EARLY_O2_LAG_BELOW_0P70_FLOOR:l95={o2_24_l95:.4f}")
 
@@ -963,14 +1128,18 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
     )
     if err:
         holds.append(err)
+    elif o2_72_m is not None and o2_72_m > 20.0:
+        hard_stops.append(f"UNPHYSICAL_CUMULATIVE_72H_O2_DEMAND_FRACTION_EXCEEDS_CEILING:mean={o2_72_m:.4f}>20.0")
     elif o2_72_l95 is not None and o2_72_l95 < 0.25:
         hard_stops.append(f"CUMULATIVE_72H_O2_DELIVERY_BELOW_0P25_FLOOR:l95={o2_72_l95:.4f}")
 
     h2o2_m, _, h2o2_u95, err = _extract_ci(payload, "obs_islet_plane_h2o2_max_uM", "obs_islet_plane_h2o2_max_se_uM")
     if err:
         holds.append(err)
-    elif h2o2_u95 is not None:
-        if h2o2_u95 > 5.0:
+    elif h2o2_m is not None and h2o2_u95 is not None:
+        if h2o2_m < 0.0:
+            hard_stops.append(f"INVALID_NEGATIVE_ISLET_PLANE_H2O2:mean={h2o2_m:.4f}")
+        elif h2o2_u95 > 5.0:
             hard_stops.append(f"ISLET_PLANE_H2O2_BREACHES_5P0UM_TIER2_HARD_STOP:u95={h2o2_u95:.4f}")
         elif h2o2_u95 > 2.5:
             holds.append(f"ISLET_PLANE_H2O2_EXCEEDS_2P5UM_TIER1_TARGET:u95={h2o2_u95:.4f}")
@@ -978,22 +1147,32 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
     d7_m, d7_l95, _, err = _extract_ci(payload, "obs_day7_catalase_retention_pct", "obs_day7_catalase_retention_se_pct")
     if err:
         holds.append(err)
-    elif d7_l95 is not None and d7_l95 < 70.0:
-        hard_stops.append(f"DAY7_CATALASE_RETENTION_BELOW_70PCT:l95={d7_l95:.4f}")
+    elif d7_m is not None and d7_l95 is not None:
+        if d7_m < 0.0 or d7_m > 100.0:
+            hard_stops.append(f"INVALID_DAY7_CATALASE_RETENTION_OUT_OF_0_100PCT:mean={d7_m:.4f}")
+        elif d7_l95 < 70.0:
+            hard_stops.append(f"DAY7_CATALASE_RETENTION_BELOW_70PCT:l95={d7_l95:.4f}")
 
     d14_m, d14_l95, _, err = _extract_ci(
         payload, "obs_day14_retained_catalase_iu_333cm2", "obs_day14_retained_catalase_se_iu"
     )
     if err:
         holds.append(err)
-    elif d14_l95 is not None and d14_l95 < 73800.0:
-        hard_stops.append(f"DAY14_RETAINED_CATALASE_BELOW_73800IU:l95={d14_l95:.2f}")
+    elif d14_m is not None and d14_l95 is not None:
+        if d14_m < 0.0:
+            hard_stops.append(f"INVALID_NEGATIVE_DAY14_CATALASE:mean={d14_m:.2f}")
+        elif d14_l95 < 73800.0:
+            hard_stops.append(f"DAY14_RETAINED_CATALASE_BELOW_73800IU:l95={d14_l95:.2f}")
 
     precure_iu = payload.get("pre_cure_catalase_load_iu_333cm2")
     if not _is_finite_real(precure_iu):
         holds.append("MISSING_OR_INVALID_PRE_CURE_CATALASE_LOAD_IU")
+    elif float(precure_iu) <= 0.0:
+        hard_stops.append(f"INVALID_NONPOSITIVE_PRE_CURE_CATALASE_LOAD_IU:val={float(precure_iu):.1f}")
     elif float(precure_iu) > 158300.0:
         hard_stops.append(f"PRE_CURE_CATALASE_EXCEEDS_158300IU_CAP:val={float(precure_iu):.1f}")
+    elif d14_m is not None and float(precure_iu) < d14_m:
+        hard_stops.append(f"PRE_CURE_CATALASE_LT_DAY14_RETAINED:pre_cure={float(precure_iu):.1f}<day14={d14_m:.1f}")
 
     # --- 5. Gate 31-C: Sealed-Chamber vs Dynamic Open-Sink Physiological Transfer ---
     assay_regime = payload.get("kinetics_assay_regime")
@@ -1010,8 +1189,7 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
     paired_contrast_eval: Dict[str, Any] = {}
     if err:
         holds.append(err)
-    else:
-        assert os_th_l95 is not None and os_th_u95 is not None
+    elif os_th_l95 is not None and os_th_u95 is not None:
         if os_th_l95 < 34.0:
             hard_stops.append(f"OPEN_SINK_HALFLIFE_BURST_BELOW_34H_FLOOR:l95={os_th_l95:.4f}")
         if t50_valid and t_half_upper_limit is not None:
@@ -1026,7 +1204,9 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
             os_th_m=os_th_m,
             os_th_se=os_th_se_val,
             ratio_threshold=0.50,
+            t_half_upper_limit=t_half_upper_limit if t50_valid else 87.0,
         )
+        hard_stops.extend(paired_contrast_eval.get("hard_stops", []))
         holds.extend(paired_contrast_eval.get("holds", []))
 
     os_h2_m, _, os_h2_u95, err = _extract_ci(
@@ -1034,8 +1214,10 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
     )
     if err:
         holds.append(err)
-    elif os_h2_u95 is not None:
-        if os_h2_u95 > 5.0:
+    elif os_h2_m is not None and os_h2_u95 is not None:
+        if os_h2_m < 0.0:
+            hard_stops.append(f"INVALID_NEGATIVE_OPEN_SINK_H2O2:mean={os_h2_m:.4f}")
+        elif os_h2_u95 > 5.0:
             hard_stops.append(f"OPEN_SINK_H2O2_BREACHES_5P0UM_TIER2_HARD_STOP:u95={os_h2_u95:.4f}")
         elif os_h2_u95 > 2.5:
             holds.append(f"OPEN_SINK_H2O2_EXCEEDS_2P5UM_TIER1_TARGET:u95={os_h2_u95:.4f}")
@@ -1189,7 +1371,10 @@ def evaluate_gate31_stage0_release_dec134(payload: Any) -> Dict[str, Any]:
         return res
 
     base = evaluate_gate31_coupled_cao2_lot(payload)
-    if base["verdict"] == "HOLD_GATE31_OUT_OF_SCOPE_NON_CAO2_ROUTE":
+    if base["verdict"] in (
+        "HOLD_GATE31_OUT_OF_SCOPE_NON_CAO2_ROUTE",
+        "HOLD_GATE31_NONFINITE_OR_UNSERIALIZABLE_PAYLOAD",
+    ):
         base["policy_decision_id"] = "DEC-134"
         return base
 
@@ -1238,6 +1423,7 @@ def evaluate_gate31_stage0_release_dec134(payload: Any) -> Dict[str, Any]:
         os_th_se=os_se,
         ratio_threshold=0.50,
         confidence_mode="one_sided_95",
+        t_half_upper_limit=68.0 if (_is_finite_real(raw_t50) and float(raw_t50) == 60.0) else 87.0,
     )
     if dec134_g31c.get("mode") not in ("PAIRED_BLOCKS_STUDENT_T", "PAIRED_SUMMARY_STUDENT_T"):
         holds.append(f"DEC134_GATE31C_REQUIRES_PAIRED_BLOCKS_N_GE_6:mode={dec134_g31c.get('mode')}")
@@ -1245,7 +1431,12 @@ def evaluate_gate31_stage0_release_dec134(payload: Any) -> Dict[str, Any]:
         n_blk = int(dec134_g31c.get("n_blocks", 0))
         if n_blk < 6:
             holds.append(f"DEC134_GATE31C_REQUIRES_PAIRED_BLOCKS_N_GE_6:n_blocks={n_blk}")
-        holds.extend(dec134_g31c.get("holds", []))
+        for hs in dec134_g31c.get("hard_stops", []):
+            if hs not in hard_stops:
+                hard_stops.append(hs)
+        for hh in dec134_g31c.get("holds", []):
+            if hh not in holds:
+                holds.append(hh)
 
     diag["dec134_stage0_bench_policy"] = {
         "policy_decision_id": "DEC-134",

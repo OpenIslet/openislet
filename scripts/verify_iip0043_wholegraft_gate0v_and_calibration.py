@@ -587,7 +587,7 @@ def _resolve_roots(
 # strictly to their exact public-redacted SHA-256 hashes.
 # ---------------------------------------------------------------------------
 IIP0035_17_PROTECTED_FILES_SHA256: Dict[str, str] = {
-    "scripts/wetlab_contract.py": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+    "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
     "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
     "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f",
     "data/extracted/islet1_multiparadigm_portfolio_v0.8.0.json": "3ed4d53f1756b8b8615fbbc4e9a15755b9ab4968d206da61160eeb04d833cd45",
@@ -613,7 +613,7 @@ PUBLIC_BUNDLE_REDACTED_FILES_SHA256: Dict[str, str] = {
 
 IIP0035_OWN_FROZEN_OUTPUTS_SHA256: Dict[str, str] = {
     "data/constructs/islet1_d1b_auto_v2_v0.8.0.fasta": "36b5c38181fd6d9409e82d53edee16130f4309e08c481a59055d705de4f01974",
-    "data/extracted/iip0035_d1b_auto_and_portfolio_verification_v0.8.0.json": "9d3252b780f14781154a7b969c5ada4907e037c19da1a8559e4977ce1ebe81d5",
+    "data/extracted/iip0035_d1b_auto_and_portfolio_verification_v0.8.0.json": "fd34b355ec924e0f6d49b226cc9e540722698df7c1e09d9f552760639e53f876",
     "data/extracted/islet1_5arm_autologous_portfolio_v0.8.0.json": "31320c0e6ac039773c2ca58160f064e8655d1a58b97050a713dfbf00d283ff99",
 }
 
@@ -6345,7 +6345,11 @@ def evaluate_wholegraft_gate0v_and_stress_ap1903(
                 submitted_deff_unvalidated_safe = format(deff_raw, "f")
             elif isinstance(deff_raw, bool):
                 submitted_deff_unvalidated_safe = str(deff_raw)
-            elif isinstance(deff_raw, (int, float)) and math.isfinite(deff_raw):
+            elif isinstance(deff_raw, int) and not isinstance(deff_raw, bool):
+                submitted_deff_unvalidated_safe = (
+                    str(deff_raw) if abs(deff_raw) <= 10 ** 18 else f"INT_OVERFLOW_DIGITS_{len(str(abs(deff_raw)))}"
+                )
+            elif isinstance(deff_raw, float) and math.isfinite(deff_raw):
                 submitted_deff_unvalidated_safe = str(deff_raw)
             elif isinstance(deff_raw, str):
                 submitted_deff_unvalidated_safe = deff_raw

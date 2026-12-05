@@ -3706,6 +3706,22 @@ def validate_study_semantics(doc: dict[str, Any], dossier: dict[str, Any] | None
     }
     for arm in doc.get("arms", []):
         aid = arm.get("arm_id")
+        # REM-25: Right-censored arms with >50% survival at follow-up have undefined/unreached median survival
+        qr = arm.get("quantitative_readouts")
+        if isinstance(qr, dict):
+            med_surv = qr.get("in_vivo_graft_survival_days_median")
+            pct_end = qr.get("pct_graft_surviving_at_end_of_followup")
+            if (
+                med_surv is not None
+                and pct_end is not None
+                and not isinstance(pct_end, bool)
+                and isinstance(pct_end, (int, float))
+                and float(pct_end) > 50.0
+            ):
+                raise ValueError(
+                    f"{aid}: right-censored arm with pct_graft_surviving_at_end_of_followup={pct_end}% > 50% "
+                    f"has unreached Kaplan-Meier median survival; in_vivo_graft_survival_days_median must be null (got {med_surv!r})."
+                )
         arm_n = arm.get("sample_size_n")
         if arm_n is not None:
             if not isinstance(arm_n, (int, float)) or isinstance(arm_n, bool) or arm_n <= 0 or arm_n > 100000:

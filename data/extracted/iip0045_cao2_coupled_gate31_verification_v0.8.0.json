@@ -7,12 +7,12 @@
   "generated_date": "2026-12-01",
   "live_odds_delta_pp": 0.0,
   "side_contract_path": "data/protocols/iip0045_cao2_coupled_gate31_side_contract_v0.8.0.json",
-  "side_contract_sha256": "7a63a81eab14f6cdcdd78317dc3e0736afb667f4bc275469d36caa80fa283cfb",
+  "side_contract_sha256": "a94883501e433591b88caa896cd1f3d79a5c156f86ca5bb7473da225ba342944",
   "zero_lims_touch_invariance": {
     "wetlab_contract_not_imported": true,
     "frozen_lims_files": {
       "scripts/wetlab_contract.py": {
-        "sha256": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+        "sha256": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
         "matches_pin": true
       },
       "scripts/ingest_wetlab_results.py": {
@@ -143,7 +143,7 @@
       "nx_lateral": 36,
       "nz_vertical": 78
     },
-    "max_relative_mass_balance_error": 8.109543025572238e-12,
+    "max_relative_mass_balance_error": 8.109543025572236e-12,
     "hour0_burst_h2o2_100pct_catalase_sweep": [
       {
         "t_half_h": 4.0,
@@ -169,7 +169,7 @@
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": false,
         "passes_po2_worst_face_15mmhg": true,
         "h2o2_rel_mass_balance_error": 0.0,
-        "o2_rel_mass_balance_error": 1.0153919276481441e-15
+        "o2_rel_mass_balance_error": 1.3140366122505395e-15
       },
       {
         "t_half_h": 8.0,
@@ -194,8 +194,8 @@
         "passes_first_tissue_cell_h2o2_tier1_2p5uM": false,
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": false,
         "passes_po2_worst_face_15mmhg": true,
-        "h2o2_rel_mass_balance_error": 1.6901043141920983e-16,
-        "o2_rel_mass_balance_error": 8.354451109625873e-16
+        "h2o2_rel_mass_balance_error": 0.0,
+        "o2_rel_mass_balance_error": 8.354451109625871e-16
       },
       {
         "t_half_h": 12.0,
@@ -221,7 +221,7 @@
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": false,
         "passes_po2_worst_face_15mmhg": true,
         "h2o2_rel_mass_balance_error": 1.2675782356440737e-16,
-        "o2_rel_mass_balance_error": 8.346920490569319e-16
+        "o2_rel_mass_balance_error": 7.154503277630843e-16
       },
       {
         "t_half_h": 18.0,
@@ -247,7 +247,7 @@
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
         "passes_po2_worst_face_15mmhg": true,
         "h2o2_rel_mass_balance_error": 1.9013673534661105e-16,
-        "o2_rel_mass_balance_error": 4.733487388610761e-15
+        "o2_rel_mass_balance_error": 4.822798471414737e-15
       },
       {
         "t_half_h": 24.0,
@@ -272,7 +272,7 @@
         "passes_first_tissue_cell_h2o2_tier1_2p5uM": false,
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
         "passes_po2_worst_face_15mmhg": true,
-        "h2o2_rel_mass_balance_error": 2.5351564712881473e-16,
+        "h2o2_rel_mass_balance_error": 1.2675782356440737e-16,
         "o2_rel_mass_balance_error": 1.1892220496117673e-15
       },
       {
@@ -298,8 +298,8 @@
         "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
         "passes_po2_worst_face_15mmhg": true,
-        "h2o2_rel_mass_balance_error": 1.795735833829105e-16,
-        "o2_rel_mass_balance_error": 9.1538161527525e-16
+        "h2o2_rel_mass_balance_error": 0.0,
+        "o2_rel_mass_balance_error": 1.2205088203670002e-15
       },
       {
         "t_half_h": 68.0,
@@ -324,8 +324,8 @@
         "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
         "passes_po2_worst_face_15mmhg": true,
-        "h2o2_rel_mass_balance_error": 6.081259401262264e-12,
-        "o2_rel_mass_balance_error": 4.298159086062714e-15
+        "h2o2_rel_mass_balance_error": 6.081438974845645e-12,
+        "o2_rel_mass_balance_error": 4.451664767707812e-15
       },
       {
         "t_half_h": 87.0,
@@ -351,7 +351,7 @@
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
         "passes_po2_worst_face_15mmhg": true,
         "h2o2_rel_mass_balance_error": 2.9042514864157834e-12,
-        "o2_rel_mass_balance_error": 9.846663622635891e-14
+        "o2_rel_mass_balance_error": 9.86204903454626e-14
       }
     ],
     "hour0_burst_h2o2_50pct_catalase_washout_sweep": [
@@ -378,8 +378,8 @@
         "passes_first_tissue_cell_h2o2_tier1_2p5uM": false,
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": false,
         "passes_po2_worst_face_15mmhg": true,
-        "h2o2_rel_mass_balance_error": 2.5351564712881473e-16,
-        "o2_rel_mass_balance_error": 6.603702152963242e-16
+        "h2o2_rel_mass_balance_error": 1.2675782356440737e-16,
+        "o2_rel_mass_balance_error": 6.003365593602948e-16
       },
       {
         "t_half_h": 18.0,
@@ -404,8 +404,8 @@
         "passes_first_tissue_cell_h2o2_tier1_2p5uM": false,
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": false,
         "passes_po2_worst_face_15mmhg": true,
-        "h2o2_rel_mass_balance_error": 1.9013673534661105e-16,
-        "o2_rel_mass_balance_error": 6.924477397391753e-15
+        "h2o2_rel_mass_balance_error": 0.0,
+        "o2_rel_mass_balance_error": 7.10433395316816e-15
       },
       {
         "t_half_h": 24.0,
@@ -430,8 +430,8 @@
         "passes_first_tissue_cell_h2o2_tier1_2p5uM": false,
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": false,
         "passes_po2_worst_face_15mmhg": true,
-        "h2o2_rel_mass_balance_error": 0.0,
-        "o2_rel_mass_balance_error": 1.1974270912906707e-16
+        "h2o2_rel_mass_balance_error": 1.2675782356440737e-16,
+        "o2_rel_mass_balance_error": 0.0
       },
       {
         "t_half_h": 34.0,
@@ -456,8 +456,8 @@
         "passes_first_tissue_cell_h2o2_tier1_2p5uM": false,
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
         "passes_po2_worst_face_15mmhg": true,
-        "h2o2_rel_mass_balance_error": 1.795735833829105e-16,
-        "o2_rel_mass_balance_error": 1.830800212884402e-15
+        "h2o2_rel_mass_balance_error": 5.387207501487314e-16,
+        "o2_rel_mass_balance_error": 1.6782335284773689e-15
       },
       {
         "t_half_h": 68.0,
@@ -482,7 +482,7 @@
         "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
         "passes_po2_worst_face_15mmhg": true,
-        "h2o2_rel_mass_balance_error": 8.109543025572238e-12,
+        "h2o2_rel_mass_balance_error": 8.109543025572236e-12,
         "o2_rel_mass_balance_error": 6.754488720629792e-15
       }
     ],
@@ -510,8 +510,8 @@
         "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
         "passes_po2_worst_face_15mmhg": true,
-        "h2o2_rel_mass_balance_error": 2.6714912686916354e-12,
-        "o2_rel_mass_balance_error": 6.845945616504977e-14
+        "h2o2_rel_mass_balance_error": 2.6716107771137827e-12,
+        "o2_rel_mass_balance_error": 6.861329763957798e-14
       },
       {
         "t_half_h": 12.0,
@@ -536,8 +536,8 @@
         "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
         "passes_po2_worst_face_15mmhg": true,
-        "h2o2_rel_mass_balance_error": 0.0,
-        "o2_rel_mass_balance_error": 1.98347868282171e-15
+        "h2o2_rel_mass_balance_error": 1.792626332216808e-16,
+        "o2_rel_mass_balance_error": 1.678328116233755e-15
       },
       {
         "t_half_h": 24.0,
@@ -563,7 +563,7 @@
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
         "passes_po2_worst_face_15mmhg": true,
         "h2o2_rel_mass_balance_error": 0.0,
-        "o2_rel_mass_balance_error": 3.208596874481026e-15
+        "o2_rel_mass_balance_error": 3.361387201837265e-15
       },
       {
         "t_half_h": 34.0,
@@ -588,8 +588,8 @@
         "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
         "passes_po2_worst_face_15mmhg": true,
-        "h2o2_rel_mass_balance_error": 1.2959291972961346e-16,
-        "o2_rel_mass_balance_error": 3.213863118936804e-15
+        "h2o2_rel_mass_balance_error": 1.2959291972961348e-16,
+        "o2_rel_mass_balance_error": 3.060822018035051e-15
       },
       {
         "t_half_h": 68.0,
@@ -614,7 +614,7 @@
         "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
         "passes_po2_worst_face_15mmhg": true,
-        "h2o2_rel_mass_balance_error": 3.6330296883877334e-12,
+        "h2o2_rel_mass_balance_error": 3.632598212177711e-12,
         "o2_rel_mass_balance_error": 2.951219062010735e-14
       },
       {
@@ -640,8 +640,8 @@
         "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
         "passes_po2_worst_face_15mmhg": true,
-        "h2o2_rel_mass_balance_error": 1.9563388308862393e-12,
-        "o2_rel_mass_balance_error": 1.4365706670008096e-13
+        "h2o2_rel_mass_balance_error": 1.9566040072780906e-12,
+        "o2_rel_mass_balance_error": 1.4350309342387507e-13
       }
     ],
     "third_coupling_barrier_o2_lag_attenuation_t18h_sweep": [
@@ -668,7 +668,7 @@
         "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
         "passes_po2_worst_face_15mmhg": true,
-        "h2o2_rel_mass_balance_error": 3.6330296883877334e-12,
+        "h2o2_rel_mass_balance_error": 3.632598212177711e-12,
         "o2_rel_mass_balance_error": 2.951219062010735e-14
       },
       {
@@ -694,7 +694,7 @@
         "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
         "passes_po2_worst_face_15mmhg": true,
-        "h2o2_rel_mass_balance_error": 2.2309858153505787e-12,
+        "h2o2_rel_mass_balance_error": 2.231366529653539e-12,
         "o2_rel_mass_balance_error": 1.1097486256511586e-13
       },
       {
@@ -720,7 +720,7 @@
         "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
         "passes_po2_worst_face_15mmhg": true,
-        "h2o2_rel_mass_balance_error": 1.2465039510251256e-12,
+        "h2o2_rel_mass_balance_error": 1.2463498523786893e-12,
         "o2_rel_mass_balance_error": 4.0713423972219827e-13
       },
       {
@@ -799,7 +799,7 @@
         "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
         "passes_po2_worst_face_15mmhg": false,
         "h2o2_rel_mass_balance_error": 0.0,
-        "o2_rel_mass_balance_error": 1.5611853365432962e-15
+        "o2_rel_mass_balance_error": 1.4050668028889664e-15
       }
     ],
     "third_coupling_t18h_scope_note": "Conditional on vascular_midpoint_horizon_h=36.0 at t=18.0 h; does NOT qualify the permitted 60 h delayed vascular branch (see bpr14_time_by_vascular_timing_by_delivery_matrix).",
@@ -830,7 +830,7 @@
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": true,
           "h2o2_rel_mass_balance_error": 2.086131971528326e-12,
-          "o2_rel_mass_balance_error": 2.511875646321422e-13
+          "o2_rel_mass_balance_error": 2.5103355631538435e-13
         },
         {
           "t_half_h": 68.0,
@@ -855,7 +855,7 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": true,
-          "h2o2_rel_mass_balance_error": 1.4804395736319865e-12,
+          "h2o2_rel_mass_balance_error": 1.4802946172456523e-12,
           "o2_rel_mass_balance_error": 4.4145023798911924e-13
         },
         {
@@ -881,7 +881,7 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": true,
-          "h2o2_rel_mass_balance_error": 1.2465039510251256e-12,
+          "h2o2_rel_mass_balance_error": 1.2463498523786893e-12,
           "o2_rel_mass_balance_error": 4.0713423972219827e-13
         },
         {
@@ -907,8 +907,8 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": true,
-          "h2o2_rel_mass_balance_error": 1.0492510881741122e-12,
-          "o2_rel_mass_balance_error": 2.379746180285127e-13
+          "h2o2_rel_mass_balance_error": 1.0494149056742173e-12,
+          "o2_rel_mass_balance_error": 2.378204893898932e-13
         },
         {
           "t_half_h": 68.0,
@@ -933,8 +933,8 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": true,
-          "h2o2_rel_mass_balance_error": 7.429376955356271e-13,
-          "o2_rel_mass_balance_error": 1.7392601160436812e-14
+          "h2o2_rel_mass_balance_error": 7.429376955356269e-13,
+          "o2_rel_mass_balance_error": 1.754651798486546e-14
         }
       ],
       "branch_60h_delivery_0p70_t_half_68h": [
@@ -962,7 +962,7 @@
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": true,
           "h2o2_rel_mass_balance_error": 2.086131971528326e-12,
-          "o2_rel_mass_balance_error": 2.511875646321422e-13
+          "o2_rel_mass_balance_error": 2.5103355631538435e-13
         },
         {
           "t_half_h": 68.0,
@@ -987,8 +987,8 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": false,
-          "h2o2_rel_mass_balance_error": 1.4804395736319865e-12,
-          "o2_rel_mass_balance_error": 7.098947117996058e-13
+          "h2o2_rel_mass_balance_error": 1.4804395736319867e-12,
+          "o2_rel_mass_balance_error": 7.097405209412652e-13
         },
         {
           "t_half_h": 68.0,
@@ -1013,8 +1013,8 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": false,
-          "h2o2_rel_mass_balance_error": 1.2461957537322527e-12,
-          "o2_rel_mass_balance_error": 1.061698101469217e-12
+          "h2o2_rel_mass_balance_error": 1.2460416550858163e-12,
+          "o2_rel_mass_balance_error": 1.0615438297311366e-12
         },
         {
           "t_half_h": 68.0,
@@ -1039,8 +1039,8 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": false,
-          "h2o2_rel_mass_balance_error": 1.0494149056742175e-12,
-          "o2_rel_mass_balance_error": 1.5108974832649553e-12
+          "h2o2_rel_mass_balance_error": 1.0495787231743227e-12,
+          "o2_rel_mass_balance_error": 1.5105887903477492e-12
         },
         {
           "t_half_h": 68.0,
@@ -1065,8 +1065,8 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": false,
-          "h2o2_rel_mass_balance_error": 7.433079610205688e-13,
-          "o2_rel_mass_balance_error": 2.1001961072083916e-12
+          "h2o2_rel_mass_balance_error": 7.434930937630396e-13,
+          "o2_rel_mass_balance_error": 2.0997327605161115e-12
         },
         {
           "t_half_h": 68.0,
@@ -1091,8 +1091,8 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": true,
-          "h2o2_rel_mass_balance_error": 3.7204533441128916e-13,
-          "o2_rel_mass_balance_error": 5.531356518278042e-14
+          "h2o2_rel_mass_balance_error": 3.721635566338539e-13,
+          "o2_rel_mass_balance_error": 5.5159488399541475e-14
         }
       ],
       "branch_60h_delivery_1p00_t_half_68h_passing_control": [
@@ -1119,8 +1119,8 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": true,
-          "h2o2_rel_mass_balance_error": 6.081259401262264e-12,
-          "o2_rel_mass_balance_error": 4.298159086062714e-15
+          "h2o2_rel_mass_balance_error": 6.081438974845645e-12,
+          "o2_rel_mass_balance_error": 4.451664767707812e-15
         },
         {
           "t_half_h": 68.0,
@@ -1145,8 +1145,8 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": true,
-          "h2o2_rel_mass_balance_error": 4.314887760735201e-12,
-          "o2_rel_mass_balance_error": 3.919005021835255e-14
+          "h2o2_rel_mass_balance_error": 4.3146848217943325e-12,
+          "o2_rel_mass_balance_error": 3.9036363746908034e-14
         },
         {
           "t_half_h": 68.0,
@@ -1171,8 +1171,8 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": true,
-          "h2o2_rel_mass_balance_error": 3.632813950282722e-12,
-          "o2_rel_mass_balance_error": 5.950985481574053e-14
+          "h2o2_rel_mass_balance_error": 3.6330296883877334e-12,
+          "o2_rel_mass_balance_error": 5.981739928507253e-14
         },
         {
           "t_half_h": 68.0,
@@ -1197,8 +1197,8 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": true,
-          "h2o2_rel_mass_balance_error": 3.0588822707152384e-12,
-          "o2_rel_mass_balance_error": 1.0308261257995488e-13
+          "h2o2_rel_mass_balance_error": 3.0589969429653124e-12,
+          "o2_rel_mass_balance_error": 1.027749032886714e-13
         },
         {
           "t_half_h": 68.0,
@@ -1223,7 +1223,7 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": true,
-          "h2o2_rel_mass_balance_error": 2.167441582477785e-12,
+          "h2o2_rel_mass_balance_error": 2.1673119895580556e-12,
           "o2_rel_mass_balance_error": 1.9387366362996686e-13
         },
         {
@@ -1249,8 +1249,8 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": true,
-          "h2o2_rel_mass_balance_error": 1.0849253364767718e-12,
-          "o2_rel_mass_balance_error": 1.1691613522491931e-14
+          "h2o2_rel_mass_balance_error": 1.0852563586999527e-12,
+          "o2_rel_mass_balance_error": 1.1845450542524721e-14
         }
       ],
       "interior_gate31_passing_controls": {
@@ -1277,7 +1277,7 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": false,
-          "h2o2_rel_mass_balance_error": 1.2426911410208196e-12,
+          "h2o2_rel_mass_balance_error": 1.2425351416307846e-12,
           "o2_rel_mass_balance_error": 7.256686104541859e-13
         },
         "t_half_64h_att_0p80_t36h_on_36h_branch": {
@@ -1303,7 +1303,7 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": true,
-          "h2o2_rel_mass_balance_error": 1.2420671434606788e-12,
+          "h2o2_rel_mass_balance_error": 1.2419111440706437e-12,
           "o2_rel_mass_balance_error": 7.53581192574567e-15
         },
         "t_half_58h_att_0p80_t36h_on_60h_branch_passing_control": {
@@ -1329,7 +1329,7 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": true,
-          "h2o2_rel_mass_balance_error": 1.4791444819511291e-12,
+          "h2o2_rel_mass_balance_error": 1.4789972887496216e-12,
           "o2_rel_mass_balance_error": 4.862151284262648e-13
         }
       },
@@ -1372,7 +1372,7 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": true,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": true,
-          "h2o2_rel_mass_balance_error": 8.109543025572238e-12,
+          "h2o2_rel_mass_balance_error": 8.109543025572236e-12,
           "o2_rel_mass_balance_error": 6.754488720629792e-15
         },
         {
@@ -1398,8 +1398,8 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": false,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": true,
-          "h2o2_rel_mass_balance_error": 1.795735833829105e-16,
-          "o2_rel_mass_balance_error": 1.830800212884402e-15
+          "h2o2_rel_mass_balance_error": 5.387207501487314e-16,
+          "o2_rel_mass_balance_error": 1.6782335284773689e-15
         },
         {
           "t_half_h": 36.0,
@@ -1450,7 +1450,7 @@
           "passes_first_tissue_cell_h2o2_tier1_2p5uM": false,
           "passes_first_tissue_cell_h2o2_tier2_5p0uM": true,
           "passes_po2_worst_face_15mmhg": true,
-          "h2o2_rel_mass_balance_error": 2.5351564712881473e-16,
+          "h2o2_rel_mass_balance_error": 1.2675782356440737e-16,
           "o2_rel_mass_balance_error": 1.1892220496117673e-15
         }
       ]
@@ -1607,6 +1607,16 @@
           "n_blocks": 6,
           "df": 5,
           "paired_correlation": 0.993361,
+          "raw_limited_se_h": 0.501332,
+          "raw_limited_95ci_h": [
+            54.711286,
+            57.288714
+          ],
+          "raw_open_sink_se_h": 0.500666,
+          "raw_open_sink_95ci_h": [
+            45.212997,
+            47.787003
+          ],
           "contrast_mean_h": 18.5,
           "contrast_se_h": 0.253311,
           "contrast_l95_two_sided_h": 17.848842,
@@ -1614,6 +1624,7 @@
           "legacy_numerator_only_ratio_diagnostic": 0.767358,
           "clears_95pct_two_sided": true,
           "clears_95pct_one_sided": true,
+          "hard_stops": [],
           "holds": []
         },
         "dec134_stage0_bench_policy": {
@@ -1629,6 +1640,16 @@
             "n_blocks": 6,
             "df": 5,
             "paired_correlation": 0.993361,
+            "raw_limited_se_h": 0.501332,
+            "raw_limited_95ci_h": [
+              54.711286,
+              57.288714
+            ],
+            "raw_open_sink_se_h": 0.500666,
+            "raw_open_sink_95ci_h": [
+              45.212997,
+              47.787003
+            ],
             "contrast_mean_h": 18.5,
             "contrast_se_h": 0.253311,
             "contrast_l95_two_sided_h": 17.848842,
@@ -1636,6 +1657,7 @@
             "legacy_numerator_only_ratio_diagnostic": 0.767358,
             "clears_95pct_two_sided": true,
             "clears_95pct_one_sided": true,
+            "hard_stops": [],
             "holds": []
           },
           "dec134_legacy_36h_default_physical_lots_count": 0

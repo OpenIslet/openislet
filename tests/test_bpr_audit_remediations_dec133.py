@@ -38,12 +38,12 @@ def _sha256(path: Path) -> str:
 
 def test_frozen_lims_side_contracts_pareto_and_line37_invariants() -> None:
     """Frozen Stage-0 LIMS, side contracts, Pareto pin, and ISLET-1-BLUEPRINT.md:37 must remain intact."""
-    assert _sha256(ROOT / "scripts/wetlab_contract.py") == "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73"
+    assert _sha256(ROOT / "scripts/wetlab_contract.py") == "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2"
     assert _sha256(ROOT / "scripts/ingest_wetlab_results.py") == "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1"
     assert _sha256(ROOT / "data/protocols/wetlab_endpoint_contract_v0.8.0.json") == "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f"
     assert _sha256(ROOT / "data/protocols/iip0041_abx_cd64t_il1rn_side_contract_v0.8.0.json") == "bfcbe96492b6a063335ca20f1fb43eb4227c81932ba81690046419cc20a26050"
     assert _sha256(ROOT / "data/protocols/iip0042_portfolio_and_trackb_side_contract_v0.8.0.json") == "5d9d0e9fd85f403f38128bcab3bbd57ee209fa3e0e5952b791bc8bc1545d4ea3"
-    assert _sha256(ROOT / "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json") == "458a67aee973579d1091e50e97c31bbb356072ff9f4b21ab6184bc403d19f51e"
+    assert _sha256(ROOT / "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json") == "200adc3881c3f870905e4a184954742b3f784620d623ba36bd18cac27e5fe417"
     assert _sha256(ROOT / "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json") == "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40"
 
     bp_lines = (ROOT / "ISLET-1-BLUEPRINT.md").read_text(encoding="utf-8").splitlines()

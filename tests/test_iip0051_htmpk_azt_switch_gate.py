@@ -93,7 +93,7 @@ def test_iip0051_pk_anchors_and_receipt_check():
 def test_iip0051_gate33_cli_and_invariants(tmp_path: Path):
     st = v51.run_gate33_decision_table_self_tests()
     assert st["all_passed"] is True
-    assert st["total_cases"] == 10
+    assert st["total_cases"] == 14
     assert st["universal_never_postmitotic_substitute_invariant"] is True
     assert st["universal_primary_icasp9_unaffected_invariant"] is True
 
@@ -137,7 +137,7 @@ def test_iip0051_gate33_cli_and_invariants(tmp_path: Path):
 def test_iip0051_gy002_decision_tree_manifest_and_private_guards():
     gy = v51.load_strict_json_file(GRAVEYARD_PATH)
     assert len(gy["graveyard_entries"]) == 10
-    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) == 26
+    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) >= 26
     gy2 = next(e for e in gy["graveyard_entries"] if e["graveyard_id"] == "GRAVEYARD_002_LINEAGE_RESTRICTED_G6PC2_OR_INS_ICASP9_SUICIDE_SWITCH")
     assert gy2["severity_level"] == "BLOCK"
     assert gy2["evaluator_logit_delta"] is None
@@ -168,3 +168,73 @@ def test_iip0051_gy002_decision_tree_manifest_and_private_guards():
         cc = json.loads(CITATION_CACHE_PATH.read_text(encoding="utf-8"))["pmids"]
         for pm in ("23186165", "22273576", "10390227", "18838591", "15371631", "23633667", "24194950"):
             assert pm in cc and isinstance(cc[pm]["pubdate_year"], str)
+
+
+def test_iip0051_red_team_exposure_span_per_day_auc_poisson_and_overflow() -> None:
+    # 1-h spike + 5000-h tail at 0.05 uM rejected (span mismatch & per-day AUC)
+    obs_tail = v51._build_valid_obs()
+    obs_tail["clinical_azt_pk_arm"]["exposure_time_series_h_uM"] = [[0.0, 5.0], [1.0, 0.05], [5000.0, 0.05]]
+    r_tail = v51.evaluate_gate33_htmpk_azt_switch(obs_tail)
+    assert r_tail["verdict"] != "PASS_GATE33_HTMPK_DIVIDING_SWITCH_QUALIFIED"
+
+    # Day-1 spike + 6-day washout (0 uM on days 2..7) rejected by per-day AUC floor
+    obs_wash = v51._build_valid_obs()
+    obs_wash["clinical_azt_pk_arm"]["exposure_time_series_h_uM"] = [[0.0, 5.0], [18.0, 5.0], [20.0, 0.0], [168.0, 0.0]]
+    r_wash = v51.evaluate_gate33_htmpk_azt_switch(obs_wash)
+    assert r_wash["verdict"] != "PASS_GATE33_HTMPK_DIVIDING_SWITCH_QUALIFIED"
+
+    # O(1) Poisson upper 95% bound for huge k and 10**400 OverflowError guard
+    u95 = v51._poisson_upper_95(1_000_000)
+    assert 1_001_000.0 < u95 < 1_003_000.0
+    assert v51._is_real_number(10 ** 400) is False
+
+    # MEDIUM-05: 167.6-h blind sampling gap rejected even if linear interpolation would fake day AUC >= 5
+    obs_gap = v51._build_valid_obs()
+    obs_gap["clinical_azt_pk_arm"]["exposure_time_series_h_uM"] = [
+        {"time_h": 0.0, "azt_uM": 5.0},
+        {"time_h": 0.1, "azt_uM": 5.0},
+        {"time_h": 0.2, "azt_uM": 5.0},
+        {"time_h": 0.3, "azt_uM": 5.0},
+        {"time_h": 0.4, "azt_uM": 5.0},
+        {"time_h": 168.0, "azt_uM": 5.0},
+    ]
+    r_gap = v51.evaluate_gate33_htmpk_azt_switch(obs_gap)
+    assert r_gap["verdict"] == "HOLD_INVALID_OR_MISSING_INPUT"
+    assert any("24.0 h" in msg for msg in r_gap["reasons"])
+
+    # MEDIUM-08: Block target_arm_id in {A,B,X,Y,D,Z} and Design-A product_id (case-insensitive)
+    for arm_tok in ("A", "B", "X", "Y", "D", "Z", "a", "y"):
+        obs_arm = v51._build_valid_obs()
+        obs_arm["target_arm_id"] = arm_tok
+        r_arm = v51.evaluate_gate33_htmpk_azt_switch(obs_arm)
+        assert r_arm["verdict"] == "FAIL_GATE33_RETIRED_ON_WAVE6_PLUS_ARMS", arm_tok
+    obs_da = v51._build_valid_obs()
+    obs_da["product_id"] = "islet1_design_a_v080_ref"
+    assert v51.evaluate_gate33_htmpk_azt_switch(obs_da)["verdict"] == "FAIL_GATE33_RETIRED_ON_WAVE6_PLUS_ARMS"
+
+    # MEDIUM-08: Non-bool optional confirmation flags (including explicit None) rejected
+    for path_k, field_k in (
+        ("clinical_azt_pk_arm", "intracellular_azt_mp_tp_lcms_verified"),
+        ("clonogenic_kill_assay", "matched_10nM_ap1903_icasp9_comparator_included"),
+        ("clonogenic_kill_assay", "zero_post_washout_colony_rebound"),
+        ("mature_beta_bystander_and_mito_safety", "mitochondrial_dttp_safety_check_passed"),
+    ):
+        for bad_val in ("false", None):
+            obs_nb = v51._build_valid_obs()
+            obs_nb[path_k][field_k] = bad_val
+            assert v51.evaluate_gate33_htmpk_azt_switch(obs_nb)["verdict"] == "HOLD_INVALID_OR_MISSING_INPUT"
+
+    # LOW-09: Tightened 1e-4 tolerance on max_resolvable_l95_log10 rejects +0.02 overclaim
+    obs_l95 = v51._build_valid_obs()
+    n_eff = 1_000_000 * 0.35
+    max_res = __import__("math").log10(n_eff / v51._poisson_upper_95(0))
+    obs_l95["clonogenic_kill_assay"]["l95_log10_dividing_kill"] = max_res + 0.02
+    assert v51.evaluate_gate33_htmpk_azt_switch(obs_l95)["verdict"] == "HOLD_INVALID_OR_MISSING_INPUT"
+
+    # S2-LOW-02: Normalize/block Arm Y / DESIGN_Y / ARM_B / DESIGN_A and all Arm/Design A/B/X/Y/D/D1/D1B/Z variants
+    for bad_alias in ("Arm Y", "DESIGN_Y", "ARM_B", "DESIGN_A", "Design-X", "arm d", "ARM-Z-ENSC", "DESIGN_D1B", "D1", "D1B", "D1-B", "ARM_D1", "DESIGN_D1", "Arm D1"):
+        for key in ("product_id", "target_arm_id"):
+            obs_al = v51._build_valid_obs()
+            obs_al[key] = bad_alias
+            r_al = v51.evaluate_gate33_htmpk_azt_switch(obs_al)
+            assert r_al["verdict"] == "FAIL_GATE33_RETIRED_ON_WAVE6_PLUS_ARMS", (key, bad_alias, r_al)

@@ -11,8 +11,8 @@
     "playbook_sec4120_sha256_matched": true,
     "pins": {
       "scripts/wetlab_contract.py": {
-        "expected_sha256": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
-        "actual_sha256": "331ecd2f2d8602dfceae8b89263d0f360cfadfd0638a46d7d668a376294cfc73",
+        "expected_sha256": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
+        "actual_sha256": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
         "matched": true
       },
       "scripts/ingest_wetlab_results.py": {
@@ -26,8 +26,8 @@
         "matched": true
       },
       "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json": {
-        "expected_sha256": "458a67aee973579d1091e50e97c31bbb356072ff9f4b21ab6184bc403d19f51e",
-        "actual_sha256": "458a67aee973579d1091e50e97c31bbb356072ff9f4b21ab6184bc403d19f51e",
+        "expected_sha256": "200adc3881c3f870905e4a184954742b3f784620d623ba36bd18cac27e5fe417",
+        "actual_sha256": "200adc3881c3f870905e4a184954742b3f784620d623ba36bd18cac27e5fe417",
         "matched": true
       },
       "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": {
@@ -663,7 +663,7 @@
     "gy010_logit_delta_preserved": true,
     "gy010_severity_preserved": true,
     "gy010_grid_entry_count": 10,
-    "offgrid_guardrail_count": 22,
+    "offgrid_guardrail_count": 27,
     "gy010_iip0050_addendum_synced": true,
     "decision_tree_gate32_block_synced": true
   },

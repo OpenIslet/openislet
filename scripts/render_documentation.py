@@ -23,6 +23,13 @@ RENDER_EXEMPT_DOCS = frozenset({
     'CD47-DENSITY-CEILING-AND-HYPOXIC-TSP1-QUALIFICATION-NOTE.md',
     'TNFA-IFNG-INTRINSIC-APOPTOSIS-QUALIFICATION-NOTE.md',
     'PREDIFF-HYPOXIA-PRIMING-QUALIFICATION-NOTE.md',
+    'FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md',
+    'GATE-0V-WHOLEGRAFT-PROTOCOL.md',
+    'GATE-28-ABX-CD64T-IL1RN-AND-H1-PROTOCOL.md',
+    'GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md',
+    'GATE-31-CAO2-BEAD-HALFLIFE-BARRIER-COUPLED-PROTOCOL.md',
+    'GATE-32-ISLET-SHIELD-EPITOPE-COVERAGE-AND-DEBRIS-RECALL-PROTOCOL.md',
+    'GATE-33-HTMPK-AZT-CLINICAL-PK-AND-CLONOGENIC-PROTOCOL.md',
     'GATE-34-V090-HYGIENE-SAFECELL-MINIFH-ORTHOGONALITY-PROTOCOL.md',
     'GATE-35-ROUTE4-OMENTUM-AND-EXVIVO-REST-PROTOCOL.md',
     'GATE-36-FOUNDRY-V2-SHIELD-INVVAX-INSL82I-CUFFV2-PROTOCOL.md',
@@ -719,10 +726,19 @@ def _write_documentation_locked(root,manifest_pin_count,render,lease=None,rollba
         doc_candidates = [root/'README.md', root/'CLAUDE.md', root/'ISLET-1-BLUEPRINT.md', *sorted((root/'docs').glob('*.md'))]
         for path in [p for p in doc_candidates if p.exists()]:
             if path.name in RENDER_EXEMPT_DOCS:
+                # REM-29: README.md syncs manifest pinned-file/atomic-effect counts for CHK-16;
+                # exempt protocol docs carrying a legacy GENERATED_FACTS header refresh ONLY that
+                # machine block (leaving 100% of authored body prose untouched); all other exempt
+                # protocol/decision/note docs remain strictly 0-byte untouched.
                 text=_read_regular(path).decode('utf-8')
-                text=re.sub(r'[\d,]+(?= atomic effects)',f"{facts['corpus']['atomic_effects']:,}",text)
-                text=re.sub(r'`[\d,]+`(?= pinned files)', '`'+f"{manifest_pin_count:,}"+'`', text)
-                prepared[path]=text
+                if path.name == 'README.md':
+                    text=re.sub(r'[\d,]+(?= atomic effects)',f"{facts['corpus']['atomic_effects']:,}",text)
+                    text=re.sub(r'`[\d,]+`(?= pinned files)', '`'+f"{manifest_pin_count:,}"+'`', text)
+                    prepared[path]=text
+                elif START in text and END in text:
+                    updated=re.sub(re.escape(START)+r'.*?'+re.escape(END),lambda _m: facts_block(facts),text,count=1,flags=re.S)
+                    if updated!=text:
+                        prepared[path]=updated
                 continue
             text=_read_regular(path).decode('utf-8')
             prepared[path]=render_text(text,facts,path.name)

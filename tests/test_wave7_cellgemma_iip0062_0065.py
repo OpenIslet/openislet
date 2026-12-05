@@ -46,7 +46,7 @@ def test_wave7_rebase_verifier_cli_and_optimized_mode():
         data = json.loads(res.stdout)
         assert data["status"] == "PASS"
         if w6_path.is_file():
-            assert data["portable_payload_sha256"] == "318d8e5d41fef65332b8d765d0e8ec6245672e1137c82dfbfda4e2af442aca86"
+            assert data["portable_payload_sha256"] == "fa7be2f561f0fbce2b5ba15a54510a7037e5d1c3db69cb9a04b7c47f01cf8908"
         assert data["iip_ids"] == ["IIP-0062", "IIP-0063", "IIP-0064", "IIP-0065"]
         assert data["gate_ids"] == ["GATE-40", "GATE-41", "GATE-42", "GATE-43"]
         assert data["wave6_6arm_baseline_modular_pct"] == 71.7864
@@ -64,15 +64,15 @@ def test_wave7_rebase_verifier_cli_and_optimized_mode():
         assert data["uncoated_xdz_spillover_pp"] == 0.0
         assert data["uncoated_b_r1_spillover_pp"] == 0.0
         assert data["uncoated_r1_and_r4_drift_pp"] == 0.0
-        assert data["gate_self_tests"]["passed"] == 796
-        assert data["gate_self_tests"]["total"] == 796
+        assert data["gate_self_tests"]["passed"] == 802
+        assert data["gate_self_tests"]["total"] == 802
         assert data["gate_self_tests"]["gates"] == ["GATE-40", "GATE-41", "GATE-42", "GATE-43"]
 
 
 def test_wave7_652_gate_self_tests_and_zero_spillover_firewall():
     mod, _ = _load_wave7_module()
     gt = mod.run_wave7_gate_self_tests()
-    assert gt["passed"] == 796 and gt["total"] == 796
+    assert gt["passed"] == 802 and gt["total"] == 802
     cw = mod.build_wave7_crosswalk()
     p25 = cw["primary_6arm_2p24_rebased"]["phi_0p25_central"]
     base = p25["WAVE6_6ARM_BASELINE"]
@@ -193,3 +193,76 @@ def test_wave7_readout2_live_wetlab_contract_parity():
     )
     assert "HOLD_PAR_READOUT2_O2_40_DEGENERATE_ZERO_VARIANCE_UNESTIMABLE" in h_zv
     assert "FAIL_PAR_READOUT2_O2_40_GATE0M_SHUTOFF_T90_U95_GT_3MIN_FAILED" in f_zv
+
+
+def test_stage1_redteam_high09_medium03_medium07_medium12_low05() -> None:
+    mod, _ = _load_wave7_module()
+
+    # MEDIUM-03: 10**400 OverflowError guard in is_finite_num
+    assert mod.is_finite_num(10 ** 400) is False
+    assert mod.is_finite_num(-(10 ** 400)) is False
+    assert mod.is_finite_num(True) is False
+    assert mod.is_finite_num(42.5) is True
+
+    # MEDIUM-07: Reject '0'*64 in both is_sha256_hex and is_valid_sha256_hex
+    assert mod.is_sha256_hex("0" * 64) is False
+    assert mod.is_valid_sha256_hex("0" * 64) is False
+    assert mod.is_sha256_hex("a" * 64) is True
+    assert mod.is_valid_sha256_hex("A" * 64) is True
+
+    # MEDIUM-12: Non-Mapping inputs to evaluate_gate40..43 return structured FAIL dicts without crashing
+    for fn, exp_gate in (
+        (mod.evaluate_gate40_pirfenidone_h4, "GATE-40"),
+        (mod.evaluate_gate41_deucravacitinib_tyk2, "GATE-41"),
+        (mod.evaluate_gate42_gy032_channel_c_screen, "GATE-42"),
+        (mod.evaluate_gate43_cellgemma_guardrails_and_pilots, "GATE-43"),
+    ):
+        for bad in (None, [], "not-a-dict", 123):
+            out = fn(bad)  # type: ignore[arg-type]
+            assert out["gate"] == exp_gate
+            assert out["verdict"] == "FAIL"
+            assert out["release_authorizing"] is False
+            assert "FAIL_INVALID_INPUT_NOT_MAPPING" in out["failures"]
+
+    # HIGH-09 + MEDIUM-12 (bool kinetic_law_code) + LOW-05 (O2 upper ceilings) in _validate_gate31_quantitative
+    g31_ref = mod._mk_r8_gate31("ISLET1_DESIGN_X_V090", "MCB-X-01", "LOT-RT-W7")
+
+    # HIGH-09: Spoofed low limited_exchange_t_half_h (gaming open_sink - 0.5*limited) uncoupled from lot [52.08, 59.92]
+    g31_spoof_lim = dict(g31_ref)
+    g31_spoof_lim["gate31c_paired_blocks"] = [
+        {"block_id": f"G31-B{i+1}", "open_sink_t_half_h": 45.0 + 0.5 * i, "limited_exchange_t_half_h": 40.0 + 0.2 * i}
+        for i in range(6)
+    ]
+    g31_spoof_lim["gate31c_open_minus_half_limited_l95_h"] = round(
+        mod.paired_t_summary([b["open_sink_t_half_h"] - 0.50 * b["limited_exchange_t_half_h"] for b in g31_spoof_lim["gate31c_paired_blocks"]])[3],
+        8,
+    )
+    f_h09: list[str] = []
+    h_h09: list[str] = []
+    mod._validate_gate31_quantitative(g31_spoof_lim, fails=f_h09, holds=h_h09, prefix="R1", require_coating_stability=False)
+    assert "FAIL_R1_GATE31C_LIMITED_EXCHANGE_CI_MISMATCH_WITH_LOT_HALFLIFE" in f_h09
+
+    # MEDIUM-12: kinetic_law_code=True / False rejected
+    f_kl: list[str] = []
+    h_kl: list[str] = []
+    mod._validate_gate31_quantitative({**g31_ref, "kinetic_law_code": True}, fails=f_kl, holds=h_kl, prefix="R1", require_coating_stability=False)
+    assert "FAIL_R1_GATE31_INVALID_KINETIC_LAW_CODE" in f_kl
+
+    # LOW-05: Unphysical O2 delivery ratio / 72h demand fraction rejected
+    f_o2: list[str] = []
+    h_o2: list[str] = []
+    mod._validate_gate31_quantitative({**g31_ref, "hour0_24_o2_ratio_l95": 50.0}, fails=f_o2, holds=h_o2, prefix="R1", require_coating_stability=False)
+    assert "FAIL_R1_GATE31_O2_RELEASE_RATIO_EXCEEDS_PHYSICAL_CEILING" in f_o2
+
+    # Stage-2 regression: Decimal('1e400') overflows float64 and must return False in is_finite_num
+    from decimal import Decimal as _Decimal
+    assert mod.is_finite_num(_Decimal("1e400")) is False
+    assert mod.is_finite_num(_Decimal("123.45")) is True
+
+    # S2-LOW-04: check_all_finite recurses into tuples as well as lists and dicts
+    import pytest as _pytest
+    with _pytest.raises(RuntimeError, match="Non-finite float"):
+        mod.check_all_finite({"nested": (1.0, (2.0, float("nan")))})
+    with _pytest.raises(RuntimeError, match="Overflow integer"):
+        mod.check_all_finite((1, 10 ** 400))
+    mod.check_all_finite((1.0, (2, "ok", [3.5])))

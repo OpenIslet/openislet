@@ -26,19 +26,20 @@ def _sha256(path: Path) -> str:
 
 
 def test_iip0059_verifier_passes_all_self_tests_and_matches_receipt():
-    proc = subprocess.run(
-        [sys.executable, "-B", str(VERIFIER_PATH)],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    assert "PASS: GATE-38 (IIP-0059 / DEC-140) self_tests=11/11" in proc.stdout
+    for flags in (["-B"], ["-O", "-B"]):
+        proc = subprocess.run(
+            [sys.executable, *flags, str(VERIFIER_PATH), "--check"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        assert "PASS: GATE-38 (IIP-0059 / DEC-140) self_tests=20/20" in proc.stdout
 
     receipt = json.loads(RECEIPT_PATH.read_text(encoding="utf-8"))
     assert receipt["overall_status"] == "PASSED"
-    assert receipt["self_tests_passed"] == 11
-    assert receipt["self_tests_total"] == 11
+    assert receipt["self_tests_passed"] == 20
+    assert receipt["self_tests_total"] == 20
     assert receipt["live_odds_delta_pp"] == 0.0
     assert receipt["side_contract_sha256"] == _sha256(SIDE_CONTRACT_PATH)
 
@@ -53,6 +54,61 @@ def test_iip0059_side_contract_matches_wave6_arm_manifest():
     assert sc["arm_scoping_table"]["ISLET1_DESIGN_D1B_LEAN_K2"]["active_axes"] == ["PDL1", "SERPINB9", "iCasp8"]
     assert sc["arm_scoping_table"]["ISLET1_ARM_Z_ENSC_V090"]["scope"] == "FULL_5_TRANSGENE"
     assert sc["mathematical_reconciliation"]["blind_p02_cd47_escalation_prohibited"] is True
+    assert "iCasp8" in sc["autologous_axis_specifications"]
+    assert sc["autologous_axis_specifications"]["iCasp8"]["threshold"] == 0.05
+
+
+def test_iip0059_cli_evaluate_lot_mode(tmp_path):
+    lot_file = tmp_path / "bad_lot.json"
+    lot_file.write_text(
+        json.dumps(
+            {
+                "product_id": "ISLET1_DESIGN_A_V080_REF",
+                "obs_hour0_cd47_mean_molecules_per_cell": 500000.0,
+            }
+        ),
+        encoding="utf-8",
+    )
+    proc = subprocess.run(
+        [sys.executable, "-B", str(VERIFIER_PATH), "--evaluate-lot", str(lot_file)],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert proc.returncode == 2
+    out = json.loads(proc.stdout)
+    assert out["pass"] is False
+    assert out["verdict"] == "BLOCK_GY018_CD47_HOUR0_CEILING_UNQUALIFIED"
+
+    # CLI must reject duplicate JSON keys strictly
+    dup_file = tmp_path / "dup.json"
+    dup_file.write_text('{"product_id": "ISLET1_DESIGN_A_V080_REF", "product_id": "ISLET1_DESIGN_B_V090"}', encoding="utf-8")
+    proc_dup = subprocess.run(
+        [sys.executable, "-O", "-B", str(VERIFIER_PATH), "--evaluate-lot", str(dup_file)],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert proc_dup.returncode != 0
+
+    # Zero-SHA CD47 qualification, conflicting joint SE keys, and 10**400 guard
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from scripts import verify_iip0059_five_transgene_joint_coverage_gate as v59
+
+    assert v59._is_strict_finite_real(10 ** 400) is False
+    assert v59._is_sha256_hex("0" * 64) is False
+    side38 = json.loads((ROOT / "data/protocols/iip0059_five_transgene_joint_coverage_side_contract_v0.9.0.json").read_text(encoding="utf-8"))
+    res_se = v59.evaluate_gate38_lot(
+        {
+            "product_id": "ISLET1_DESIGN_Y_V3",
+            "obs_hypoxic_72h_five_transgene_joint_above_threshold_se": 0.01,
+            "obs_hypoxic_72h_joint_above_threshold_se": 0.02,
+        },
+        side38,
+    )
+    assert res_se["pass"] is False
+    assert any("FAIL_CONFLICTING_JOINT_SE_KEYS" in r for r in res_se["reasons"])
 
 
 def test_iip0059_protocol_anchors_and_zero_lims_invariants():
@@ -80,7 +136,10 @@ def test_iip0059_protocol_anchors_and_zero_lims_invariants():
         assert tok in text, f"Missing anchor {tok!r} in GATE-38 protocol"
 
     gy = json.loads(GRAVEYARD_PATH.read_text(encoding="utf-8"))
-    assert len(gy["graveyard_entries"]) + len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) == 36
+    # Historical DEC-140 baseline had 36 rules (10 grid + 26 off-grid); allow additive post-DEC-140 growth while asserting zero removals
+    assert len(gy["graveyard_entries"]) == 10
+    assert len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) >= 26
+    assert len(gy["graveyard_entries"]) + len(gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]) >= 36
 
     if DECISIONS_PATH.exists():
         pdl = DECISIONS_PATH.read_text(encoding="utf-8")
@@ -100,3 +159,83 @@ def test_iip0059_manifest_pins_all_five_artifacts():
         "tests/test_iip0059_five_transgene_joint_coverage_gate.py",
     ]:
         assert rel in arts, f"Manifest missing {rel}"
+
+
+def test_iip0059_low04_nonbool_blind_flag_and_cd47_physical_ceiling():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("openislet_v59_low04", VERIFIER_PATH)
+    assert spec is not None and spec.loader is not None
+    v59 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(v59)
+    sc = json.loads(SIDE_CONTRACT_PATH.read_text(encoding="utf-8"))
+    base_rec = {
+        "product_id": "ISLET1_DESIGN_Y_V3",
+        "obs_hypoxic_72h_stress_o2_regime": "1PCT_O2_72H_HYPOXIC_ISR",
+        "obs_hypoxic_72h_marginal_stress_o2_regime": "1PCT_O2_72H_HYPOXIC_ISR",
+        "obs_hour0_cd47_mean_molecules_per_cell": 250_000.0,
+        "blind_p02_cd47_escalation_requested": "true",
+    }
+    res_nb = v59.evaluate_gate38_lot(base_rec, sc)
+    assert res_nb["pass"] is False
+    assert any("HOLD_INVALID_BLIND_P02_CD47_FLAG" in r for r in res_nb["reasons"])
+
+    res_int = v59.evaluate_gate38_lot({**base_rec, "blind_p02_cd47_escalation_requested": 1}, sc)
+    assert res_int["pass"] is False
+    assert any("HOLD_INVALID_BLIND_P02_CD47_FLAG" in r for r in res_int["reasons"])
+
+    res_none = v59.evaluate_gate38_lot({**base_rec, "blind_p02_cd47_escalation_requested": None}, sc)
+    assert res_none["pass"] is False
+    assert any("HOLD_INVALID_BLIND_P02_CD47_FLAG" in r for r in res_none["reasons"])
+
+    rec_huge = {
+        **base_rec,
+        "blind_p02_cd47_escalation_requested": False,
+        "obs_hour0_cd47_mean_molecules_per_cell": 1e12,
+        "hypoxic_tsp1_upr_ceiling_qualification": {
+            "qualified": True,
+            "tsp1_upr_assay_viability_pct": 94.0,
+            "assay_receipt_sha256": "a" * 64,
+        },
+    }
+    res_huge = v59.evaluate_gate38_lot(rec_huge, sc)
+    assert res_huge["pass"] is False
+    assert any("HOLD_UNPHYSICAL_HOUR0_CD47_DENSITY" in r for r in res_huge["reasons"])
+
+    # S2-LOW-06: Reject whitespace-padded donor_id and explicit None on obs_hypoxic_72h_joint_above_threshold_se
+    allowed_regime = sc["stress_regime_matching_rule"]["allowed_matched_regimes"][0]
+    full_pass = {
+        "product_id": "ISLET1_DESIGN_Y_V3",
+        "obs_hypoxic_72h_stress_o2_regime": allowed_regime,
+        "obs_hypoxic_72h_marginal_stress_o2_regime": allowed_regime,
+        "obs_hour0_cd47_mean_molecules_per_cell": 250_000.0,
+        "obs_hypoxic_15mmhg_f_isr_translation_ratio": 0.80,
+        "obs_hypoxic_15mmhg_f_isr_translation_ratio_se": 0.03,
+        "obs_hypoxic_72h_calibration_chains_verified": {ax: True for ax in sc["arm_scoping_table"]["ISLET1_DESIGN_Y_V3"]["active_axes"]},
+        "obs_hypoxic_72h_per_axis_marginals_above_threshold": {ax: 0.99 for ax in sc["arm_scoping_table"]["ISLET1_DESIGN_Y_V3"]["active_axes"]},
+        "obs_hypoxic_72h_sigma_ln_by_axis": {ax: 0.25 for ax in sc["arm_scoping_table"]["ISLET1_DESIGN_Y_V3"]["active_axes"]},
+        "obs_hypoxic_72h_biological_replicate_donors": [
+            {"donor_id": "DON-1", "n_cells": 500, "k_passing": 485},
+            {"donor_id": "DON-2", "n_cells": 500, "k_passing": 486},
+            {"donor_id": "DON-3", "n_cells": 500, "k_passing": 484},
+        ],
+    }
+    assert v59.evaluate_gate38_lot(full_pass, sc)["pass"] is True
+
+    res_ws_donor = v59.evaluate_gate38_lot(
+        {
+            **full_pass,
+            "obs_hypoxic_72h_biological_replicate_donors": [
+                {"donor_id": " DON-1 ", "n_cells": 500, "k_passing": 485},
+                {"donor_id": "DON-2", "n_cells": 500, "k_passing": 486},
+                {"donor_id": "DON-3", "n_cells": 500, "k_passing": 484},
+            ],
+        },
+        sc,
+    )
+    assert res_ws_donor["pass"] is False
+    assert any("HOLD_MALFORMED_DONOR_REPLICATE_WHITESPACE" in r for r in res_ws_donor["reasons"])
+
+    for se_k in ("obs_hypoxic_72h_joint_above_threshold_se", "obs_hypoxic_72h_five_transgene_joint_above_threshold_se"):
+        res_none_se = v59.evaluate_gate38_lot({**full_pass, se_k: None}, sc)
+        assert res_none_se["pass"] is False
+        assert any("HOLD_INVALID_EXTERNAL_SE" in r for r in res_none_se["reasons"]), (se_k, res_none_se)
