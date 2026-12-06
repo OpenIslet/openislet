@@ -1,0 +1,1083 @@
+{
+  "ast_hygiene": {
+    "ast_assert_count": 0,
+    "bare_except_count": 0,
+    "spec_from_file_location_count": 0,
+    "tempfile_import_count": 0,
+    "zero_assert_fail_closed_verified": true,
+    "zero_disk_io_check_mode_verified": true
+  },
+  "booking_a_invariance": {
+    "core_3arm_locked_exact_pct": 50.778198035232116,
+    "core_3arm_locked_pct": 50.7782,
+    "core_3arm_modular_exact_pct": 54.116275172928866,
+    "core_3arm_modular_pct": 54.1163,
+    "design_a_firewall_global_pass": true,
+    "design_a_leak_pp": 0.0,
+    "design_a_marginals": [
+      0.88,
+      0.78,
+      0.57,
+      0.69
+    ],
+    "design_a_recomputed_standalone_pct": 26.9961,
+    "design_a_standalone_pct": 26.9961,
+    "gate28a_h1_allo_locked_pct": 88.0,
+    "shared_phase1_receipt_parity": {
+      "live_baseline_parity_verified": true,
+      "parity_scope_note": "Track-1 baseline and Design-A invariance are verified directly against the pinned shared Phase-1 receipt canonical digest and live_baseline_parity entries; Track-1 portfolio model recomputation is owned by verify_phase1_megawave_2p24.py.",
+      "recomputed_file_sha256": "00632b86f0f4b183f52a657668358cce3310889ff92084cf38a6a05806b6af3c",
+      "recomputed_portable_payload_sha256": "b50d6c6ff524ce9c271307979a0ffac3801aad0ba5938c9c3cfb562fe9b0e454",
+      "source_schema_version": "openislet_phase1_megawave_w8_w9_receipt_v1.5.0",
+      "tristate_hold_aware_2304state_ev_verified": true,
+      "zero_disk_io_check_mode_verified": true
+    },
+    "track1_delta_from_iip0069_pp": 0.0,
+    "track1_delta_verified_zero_pp": true,
+    "wave7_192state_ev_exact_pct": 64.43720559711178,
+    "wave7_192state_ev_pct": 64.4372,
+    "wave7_6arm_ceiling_exact_pct": 76.73453639845971,
+    "wave7_6arm_ceiling_pct": 76.7345,
+    "wave7_6arm_locked_exact_pct": 72.4179690072291,
+    "wave7_6arm_locked_pct": 72.418,
+    "wave7_6arm_modular_exact_pct": 73.52394775071282,
+    "wave7_6arm_modular_pct": 73.5239
+  },
+  "citation_provenance_tiers": {
+    "external_bibliographic_pmids_pending_frozen_ingestion": [
+      "17490628",
+      "18337601",
+      "18593896",
+      "22045598",
+      "22862941",
+      "25926330",
+      "26905198",
+      "27641646",
+      "27641649",
+      "28867344",
+      "29563915",
+      "30833470",
+      "33334893",
+      "36395757",
+      "40739342"
+    ],
+    "frozen_shared_pubmed_excluded_pmids": [
+      "32201714"
+    ],
+    "frozen_shared_pubmed_positive_pmids": [
+      "23666011",
+      "30853558",
+      "31748525",
+      "34363254"
+    ],
+    "live_openislet_additional_pmids": [
+      "37264229",
+      "35953586"
+    ],
+    "total_frozen_shared_title_records": 4,
+    "total_positive_references": 21
+  },
+  "document_and_fto_audit": {
+    "booking_a_and_design_a_invariance_text_verified": true,
+    "canonical_patent_token_boundary_extraction_verified": true,
+    "documentary_terminology_checks_passed": 27,
+    "drug_exclusion_prose_check_scope": "pattern_based_heuristic_lint_supplementing_structured_policy_firewall",
+    "exact_brush_table_fullmatch_verified": true,
+    "exact_track2_table_fullmatch_verified": true,
+    "exact_unique_15_docket_ids_verified": true,
+    "legal_claim_chart_verification_performed": false,
+    "normative_pirfenidone_and_bms_contradiction_guard_verified": true,
+    "per_row_docket_patent_and_assignee_binding_verified": true,
+    "provisional_docket_dispositions_verified": true,
+    "public_export_hygiene_zero_leaks_verified": true,
+    "terminology_check_scope_note": "Documentary boundary-checked canonical patent token extraction, per-row FTO-01..15 patent+assignee binding, pattern-based heuristic pirfenidone/deucravacitinib prose lint (supplementing the structured JSON policy firewall), and table-format parity checks only; per-family, per-jurisdiction patent FTO clearance requires executed written counsel claim charts and license grants under GATE-46-FTO-LEGAL (not simulated offline).",
+    "uirf_11814526_not_shaoyi_jiang_verified": true,
+    "zero_bms_deucravacitinib_in_track2_verified": true,
+    "zero_crosslinked_zwitterionic_hydrogel_in_track2_spec": true,
+    "zero_graveyard_id_collision_verified": true
+  },
+  "fail_closed_self_tests": {
+    "cases": [
+      {
+        "description": "Clean D-Open lead (ACTB::iCasp8) policy+HLA pre-check -> non-authorizing",
+        "passed_assertion": true,
+        "test_id": "T01",
+        "verdict": "STAGE0_POLICY_AND_HLA_PRECHECK_NON_AUTHORIZING"
+      },
+      {
+        "description": "Clean D-Open comparator (TBP::iCasp9) with matching TBP loci -> non-authorizing",
+        "passed_assertion": true,
+        "test_id": "T02",
+        "verdict": "STAGE0_POLICY_AND_HLA_PRECHECK_NON_AUTHORIZING"
+      },
+      {
+        "description": "D-Open comparator construct paired with lead ACTB::iCasp8 loci rejected -> FAIL_GATE46_CONSTRUCT_VARIANT_LOCI_MISMATCH",
+        "passed_assertion": true,
+        "test_id": "T03",
+        "verdict": "FAIL_GATE46_CONSTRUCT_VARIANT_LOCI_MISMATCH"
+      },
+      {
+        "description": "Reject all 5 Design A aliases in product_id",
+        "passed_assertion": true,
+        "test_id": "T04",
+        "verdict": "FAIL_GATE46_DESIGN_A_FIREWALL_VIOLATION"
+      },
+      {
+        "description": "BLK-07: Reject BMS Deucravacitinib on Track 2",
+        "passed_assertion": true,
+        "test_id": "T05",
+        "verdict": "FAIL_TRACK2_BMS_DEUCRAVACITINIB_FORBIDDEN"
+      },
+      {
+        "description": "BLK-07: Reject GATE-41 Track-1 cold-storage fallback on Track 2",
+        "passed_assertion": true,
+        "test_id": "T06",
+        "verdict": "FAIL_TRACK2_BMS_DEUCRAVACITINIB_FORBIDDEN"
+      },
+      {
+        "description": "BLK-07: Reject retired pirfenidone coating on Track 2",
+        "passed_assertion": true,
+        "test_id": "T07",
+        "verdict": "FAIL_GATE46_RETIRED_DRUG_COATING_FORBIDDEN"
+      },
+      {
+        "description": "BLK-01: Reject CSL040 sCR1_v2",
+        "passed_assertion": true,
+        "test_id": "T08",
+        "verdict": "FAIL_GATE46_BLK01_CSL040_OR_HIC_FORBIDDEN"
+      },
+      {
+        "description": "BLK-01: Reject CSL HIC purification",
+        "passed_assertion": true,
+        "test_id": "T09",
+        "verdict": "FAIL_GATE46_BLK01_CSL040_OR_HIC_FORBIDDEN"
+      },
+      {
+        "description": "BLK-02: Reject huEGFRt/IgG1-ADCC switch on SERPINB9 cells",
+        "passed_assertion": true,
+        "test_id": "T10",
+        "verdict": "FAIL_GATE46_BLK02_SERPINB9_ADCC_ANTAGONISM_FORBIDDEN"
+      },
+      {
+        "description": "BLK-07: Reject TMTD-alginate spheres (GY-040)",
+        "passed_assertion": true,
+        "test_id": "T11",
+        "verdict": "FAIL_GATE46_BLK07_GY040_TMTD_SPHERES_FORBIDDEN"
+      },
+      {
+        "description": "BLK-07: Hold un-cleared CCL22 activation",
+        "passed_assertion": true,
+        "test_id": "T12",
+        "verdict": "HOLD_GATE46_CCL22_COUNSEL_CLEARANCE_REQUIRED"
+      },
+      {
+        "description": "BLK-05: Reject 35 U.S.C. 287(c) product exemption",
+        "passed_assertion": true,
+        "test_id": "T13",
+        "verdict": "FAIL_GATE46_BLK05_SEC287C_OR_IIP0064_STACK_FORBIDDEN"
+      },
+      {
+        "description": "BLK-06: Hard-hold allogeneic O-Haplo on Route 4",
+        "passed_assertion": true,
+        "test_id": "T14",
+        "verdict": "HOLD_R4_ALLO_AWAITING_PATENT_CLEAN_SMALL_MOLECULE_2ND_SWITCH"
+      },
+      {
+        "description": "BLK-06: Reject retired SP-3C HLA-C*07:02",
+        "passed_assertion": true,
+        "test_id": "T15",
+        "verdict": "FAIL_GATE46_BLK06_RETIRED_ALLELE_OR_SWITCH_FORBIDDEN"
+      },
+      {
+        "description": "Governed HLA-C -> KIR: reject O-Haplo C1 allele HLA-C*01:02 mislabeled C2",
+        "passed_assertion": true,
+        "test_id": "T16",
+        "verdict": "FAIL_GATE46_HLA_CONTEXT_MISMATCH"
+      },
+      {
+        "description": "Governed HLA-C -> KIR: reject unmapped O-Haplo HLA-C*99:01 & NONE_AUTOLOGOUS on allogeneic arms",
+        "passed_assertion": true,
+        "test_id": "T17",
+        "verdict": "FAIL_GATE46_HLA_CONTEXT_MISMATCH"
+      },
+      {
+        "description": "Clean O-Haplo (C*04:01 C2), X-Open (C*01:02 C1), & O-Null policy+HLA pre-checks pass non-authorizing",
+        "passed_assertion": true,
+        "test_id": "T18",
+        "verdict": "STAGE0_POLICY_AND_HLA_PRECHECK_NON_AUTHORIZING"
+      },
+      {
+        "description": "Clean linear brush 3.00 um @ 0.80 Pw -> non-authorizing physics pre-check",
+        "passed_assertion": true,
+        "test_id": "T19",
+        "verdict": "STAGE0_POLYMER_PHYSICS_PRECHECK_NON_AUTHORIZING"
+      },
+      {
+        "description": "Clean linear brush 3.50 um @ 0.80 Pw (exact cap) -> non-authorizing physics pre-check",
+        "passed_assertion": true,
+        "test_id": "T20",
+        "verdict": "STAGE0_POLYMER_PHYSICS_PRECHECK_NON_AUTHORIZING"
+      },
+      {
+        "description": "Clean linear brush 3.44 um @ 0.75 Pw -> non-authorizing physics pre-check",
+        "passed_assertion": true,
+        "test_id": "T21",
+        "verdict": "STAGE0_POLYMER_PHYSICS_PRECHECK_NON_AUTHORIZING"
+      },
+      {
+        "description": "Reject 3.50 um @ 0.75 Pw exceeding 0.65 mmHg diagnostic baseline cap",
+        "passed_assertion": true,
+        "test_id": "T22",
+        "verdict": "FAIL_GATE46_O2_TRANSPORT_ENVELOPE_BREACH"
+      },
+      {
+        "description": "EXACT DECIMAL: All 30 raw-JSON sites 3.50000000000000001 um (Bonferroni) -> FAIL_GATE46_BRUSH_THICKNESS_EXCEEDED",
+        "passed_assertion": true,
+        "test_id": "T23",
+        "verdict": "FAIL_GATE46_BRUSH_THICKNESS_EXCEEDED"
+      },
+      {
+        "description": "EXACT DECIMAL: All 30 raw-JSON sites 3.50000000000000001 um (Bootstrap) -> FAIL_GATE46_BRUSH_THICKNESS_EXCEEDED",
+        "passed_assertion": true,
+        "test_id": "T24",
+        "verdict": "FAIL_GATE46_BRUSH_THICKNESS_EXCEEDED"
+      },
+      {
+        "description": "EXACT DECIMAL: bare_pore=17.0 - 2*3.50000000000000001 = 9.99999999999999998 < 10.0 -> FAIL_GATE46_BILATERAL_PORE_CONSTRICTION",
+        "passed_assertion": true,
+        "test_id": "T25",
+        "verdict": "FAIL_GATE46_BILATERAL_PORE_CONSTRICTION"
+      },
+      {
+        "description": "EXACT DECIMAL: 11/11 sub-binary64 raw-JSON polymer/face/loading breaches rejected with zero slack",
+        "passed_assertion": true,
+        "test_id": "T26",
+        "verdict": "CAUGHT_ALL_11_SUB_FLOAT64_PROBES"
+      },
+      {
+        "description": "Per-lot anti-dilution: evaluated lot 4.0 um masked by 2.6 um lots (Bonferroni) -> FAIL_GATE46_BRUSH_THICKNESS_EXCEEDED",
+        "passed_assertion": true,
+        "test_id": "T27",
+        "verdict": "FAIL_GATE46_BRUSH_THICKNESS_EXCEEDED"
+      },
+      {
+        "description": "Per-lot anti-dilution: evaluated lot 4.0 um masked by 2.6 um lots (Bootstrap) -> FAIL_GATE46_BRUSH_THICKNESS_EXCEEDED",
+        "passed_assertion": true,
+        "test_id": "T28",
+        "verdict": "FAIL_GATE46_BRUSH_THICKNESS_EXCEEDED"
+      },
+      {
+        "description": "Per-face anti-dilution: single face 3.60 um masked by opposite face 2.60 um -> FAIL_GATE46_BRUSH_THICKNESS_EXCEEDED",
+        "passed_assertion": true,
+        "test_id": "T29",
+        "verdict": "FAIL_GATE46_BRUSH_THICKNESS_EXCEEDED"
+      },
+      {
+        "description": "Permutation-invariant 50-digit Decimal bootstrap: reversed site list bit-identical & passes non-authorizing",
+        "passed_assertion": true,
+        "test_id": "T30",
+        "verdict": "STAGE0_POLYMER_PHYSICS_PRECHECK_NON_AUTHORIZING"
+      },
+      {
+        "description": "Explicit DIFFUSIVITY_TIMES_PARTITION (0.80*0.80=0.64 -> 0.6635 > 0.65) -> FAIL_GATE46_O2_TRANSPORT_ENVELOPE_BREACH",
+        "passed_assertion": true,
+        "test_id": "T31",
+        "verdict": "FAIL_GATE46_O2_TRANSPORT_ENVELOPE_BREACH"
+      },
+      {
+        "description": "DIRECT_EFFECTIVE_PERMEABILITY with stray K_O2 (no double-multiply) -> FAIL_INCONSISTENT_PERMEABILITY_REPRESENTATION",
+        "passed_assertion": true,
+        "test_id": "T32",
+        "verdict": "FAIL_INCONSISTENT_PERMEABILITY_REPRESENTATION"
+      },
+      {
+        "description": "UIRF US 11,814,526 B2: reject cross-linked zwitterionic hydrogel",
+        "passed_assertion": true,
+        "test_id": "T33",
+        "verdict": "FAIL_UIRF_11814526_CROSSLINKED_HYDROGEL_FORBIDDEN"
+      },
+      {
+        "description": "Cornell US 12,559,867: reject zwitterionic-backbone structural fiber",
+        "passed_assertion": true,
+        "test_id": "T34",
+        "verdict": "FAIL_CORNELL_12559867_ZWITTERIONIC_STRUCTURAL_FIBER_FORBIDDEN"
+      },
+      {
+        "description": "Reject physically impossible coated pO2=150 mmHg against 40 mmHg exterior bed",
+        "passed_assertion": true,
+        "test_id": "T35",
+        "verdict": "FAIL_GATE46_INVALID_OXYGEN_ASSAY_CONDITION"
+      },
+      {
+        "description": "Reject inconsistent OCR multiplier vs measured OCR",
+        "passed_assertion": true,
+        "test_id": "T36",
+        "verdict": "FAIL_INCONSISTENT_OCR_MULTIPLIER"
+      },
+      {
+        "description": "Strict JSON parser rejects conflicting top-level duplicate keys -> FAIL_GATE46_DUPLICATE_OR_MALFORMED_JSON",
+        "passed_assertion": true,
+        "test_id": "T37",
+        "verdict": "FAIL_GATE46_DUPLICATE_OR_MALFORMED_JSON"
+      },
+      {
+        "description": "Strict JSON parser rejects nested duplicate keys in polymer JSON -> FAIL_GATE46_DUPLICATE_OR_MALFORMED_JSON",
+        "passed_assertion": true,
+        "test_id": "T38",
+        "verdict": "FAIL_GATE46_DUPLICATE_OR_MALFORMED_JSON"
+      },
+      {
+        "description": "Verified-domain Student-t: df=61 (3.500324>3.50), df=1 alpha=1e-6 Cauchy rel_err<1e-9, & out-of-domain tails (incl. 1e-13) rejected",
+        "passed_assertion": true,
+        "test_id": "T39",
+        "verdict": "VERIFIED_DOMAIN_STUDENT_T_PASS"
+      },
+      {
+        "description": "Pinned live owning-gate verifier fails closed on missing openislet_root",
+        "passed_assertion": true,
+        "test_id": "T40",
+        "verdict": "FAIL_GATE46_UNVERIFIED_OWNING_GATE_SHA256"
+      },
+      {
+        "description": "8/8 exact normalized Markdown table & docket mutations caught fail-closed",
+        "passed_assertion": true,
+        "test_id": "T41",
+        "verdict": "CAUGHT_ALL_8_TABLE_MUTATIONS"
+      },
+      {
+        "description": "Raw-byte CRLF rejection & tampered shared Phase-1 receipt fail-closed",
+        "passed_assertion": true,
+        "test_id": "T42",
+        "verdict": "CAUGHT_CRLF_AND_PHASE1_TAMPER"
+      },
+      {
+        "description": "GRCh38 cytogenetics: O-Null requires separate chr15:B2M_KO + chr16:CIITA_KO (reject merged chr15:B2M_KO_CIITA_KO)",
+        "passed_assertion": true,
+        "test_id": "T43",
+        "verdict": "FAIL_GATE46_CONSTRUCT_VARIANT_LOCI_MISMATCH"
+      },
+      {
+        "description": "Physical upper bounds: bare_pore_aperture_l95_um > 100.0 um (100.00000000000000001, 10000.0, 1e50) -> FAIL_GATE46_BARE_PORE_OUT_OF_PHYSICAL_BOUNDS (100.0 inclusive passes) & loading=1e50 -> FAIL_GATE46_INVALID_OXYGEN_ASSAY_CONDITION",
+        "passed_assertion": true,
+        "test_id": "T44",
+        "verdict": "CAUGHT_PHYSICAL_UPPER_BOUND_BREACHES"
+      },
+      {
+        "description": "Closed Track-2 fallback allowlist rejects B-4/GATE-41 B-4/OFFGRID_GUARD_029, GATE-40_PIRFENIDONE, & unrecognized/padded IDs while allowing canonical Track-2 drug-free IDs",
+        "passed_assertion": true,
+        "test_id": "T45",
+        "verdict": "CLOSED_FALLBACK_ALLOWLIST_VERIFIED"
+      },
+      {
+        "description": "Exact rational Fraction equivalence across product-mode (d*k) vs direct-mode (60-digit razor edges, Bonferroni+Bootstrap), 30-digit bath/temp edges, & Student-t verified df in [1, 100_000]",
+        "passed_assertion": true,
+        "test_id": "T46",
+        "verdict": "EXACT_RATIONAL_EQUIVALENCE_AND_DF_DOMAIN_VERIFIED"
+      },
+      {
+        "description": "Typed fail-closed handling for array/dict product_id (0 TypeError), negative demand rejected before OCR reconciliation, & exact zero-slack min(coated)==worst_face",
+        "passed_assertion": true,
+        "test_id": "T47",
+        "verdict": "TYPED_DOMAIN_AND_EXACT_MIN_O2_VERIFIED"
+      },
+      {
+        "description": "Documentary guards catch Iowa<->Cornell per-row docket cell swaps and contradictory pirfenidone re-admission sentences",
+        "passed_assertion": true,
+        "test_id": "T48",
+        "verdict": "DOCKET_ROW_BINDING_AND_DRUG_CONTRADICTION_VERIFIED"
+      },
+      {
+        "description": "Distinct read-only --verify-live-owners --openislet-root CLI interface exposed separately from offline receipt commands",
+        "passed_assertion": true,
+        "test_id": "T49",
+        "verdict": "DISTINCT_LIVE_OWNER_CLI_VERIFIED"
+      },
+      {
+        "description": "Active CCL22 with bare boolean ccl22_counsel_clearance_verified=True returns HOLD_CCL22_ACTIVE_COUNSEL_EVIDENCE_REQUIRED (counsel_clearance_provenance_verified=False)",
+        "passed_assertion": true,
+        "test_id": "T50",
+        "verdict": "HOLD_CCL22_ACTIVE_COUNSEL_EVIDENCE_REQUIRED"
+      },
+      {
+        "description": "Canonical patent-ID boundary extraction rejects US 8,048,9990 / US 12,559,8670 near-matches and pattern-based lint catches elliptical pirfenidone/deucravacitinib admissions",
+        "passed_assertion": true,
+        "test_id": "T51",
+        "verdict": "CANONICAL_PATENT_BOUNDARY_AND_ELLIPTICAL_LINT_VERIFIED"
+      },
+      {
+        "description": "Bootstrap-mode worst_face_o2 & worst_lot_o2 rank by active unrounded paired bootstrap bound (selects 4.4979 um over 4.2987 um despite higher marginal t ratio 4.7199 um)",
+        "passed_assertion": true,
+        "test_id": "T52",
+        "verdict": "ACTIVE_UNROUNDED_WORST_RANKING_VERIFIED"
+      },
+      {
+        "description": "FTO-13 dependency tagging (exact 4 +PD-L1 O-Null rows), paired FTO-13-excluded Track-2C replay (-1.3079..-2.4236 pp; 63.4301%->61.8007%), & FTO-13 docket regression guard",
+        "passed_assertion": true,
+        "test_id": "T53",
+        "verdict": "FTO13_ALIGNMENT_AND_PAIRED_EXCLUSION_VERIFIED"
+      },
+      {
+        "description": "Exact analytical conjunction ceiling at 0.75 Pw (Fraction 272415/79094 = 3.44419298556... um): 3.443 & 3.44419298556 pass, 3.44419298557 fails (3.44 um is rounded 2-decimal display target)",
+        "passed_assertion": true,
+        "test_id": "T54",
+        "verdict": "EXACT_0P75_ANALYTICAL_CEILING_VERIFIED"
+      }
+    ],
+    "passed_tests": 54,
+    "total_tests": 54
+  },
+  "governance_ids": {
+    "decision_id": "DEC-151",
+    "gate_id": "GATE-46",
+    "graveyard_ids_allocated": [],
+    "iip_id": "IIP-0069",
+    "native_block_rules": [
+      "GATE-46-BLK-01",
+      "GATE-46-BLK-02",
+      "GATE-46-BLK-03",
+      "GATE-46-BLK-04",
+      "GATE-46-BLK-05",
+      "GATE-46-BLK-06",
+      "GATE-46-BLK-07"
+    ],
+    "sub_gates": [
+      "GATE-46-FTO",
+      "GATE-46-DOPEN",
+      "GATE-46-OHAPLO",
+      "GATE-46-CUFF-OPEN",
+      "GATE-46-CRISPR-OPEN"
+    ]
+  },
+  "linear_zwitterionic_brush_biophysics": {
+    "constants": {
+      "alpha_o2_mol_cm3_mmhg": 1.27e-09,
+      "d_o2_water_cm2_s": 2.75e-05,
+      "dp_per_um_weq_mmhg": 0.14154259,
+      "exact_conjunction_h_max_at_0p75_pw_um": 3.44419298556,
+      "exact_conjunction_h_max_at_0p75_pw_um_fraction": "272415/79094",
+      "exact_conjunction_h_weq_max_at_0p65_mmhg_um": 4.59225731408,
+      "exact_conjunction_h_weq_max_at_0p65_mmhg_um_fraction": "181610/39547",
+      "planar_face_ieq_cm2": 750.0,
+      "q_ieq_1p097x_pmol_min": 4.3383,
+      "q_ieq_pmol_min": 3.9547,
+      "q_ieq_whole_prep_pmol_min": 4.5479,
+      "rounded_2dec_display_target_at_0p75_pw_um": 3.44
+    },
+    "illustrative_partition_sensitivity_d0p80_kO2_0p80": {
+      "diffusivity_ratio_d_over_dw": 0.8,
+      "dp_o2_1p097x_pure_mmhg": 0.7278,
+      "dp_o2_mmhg": 0.6635,
+      "dp_o2_whole_prep_mmhg": 0.763,
+      "effective_relative_permeability_p_over_pw": 0.64,
+      "h_um": 3.0,
+      "h_weq_um": 4.6875,
+      "input_mode": "DIFFUSIVITY_TIMES_PARTITION",
+      "oxygen_partition_coeff_k_o2": 0.8,
+      "passes_dp_o2_baseline_le_0p65": false,
+      "passes_gate_a0b_le_5p00": true,
+      "passes_h_weq_le_4p67": false,
+      "passes_thickness_le_3p50": true,
+      "planar_fickian_diagnostic_only": true
+    },
+    "operating_points": {
+      "conservative_cap_3p44um_0p75Pw": {
+        "dp_o2_1p097x_pure_mmhg": 0.7122,
+        "dp_o2_mmhg": 0.6492,
+        "dp_o2_whole_prep_mmhg": 0.7466,
+        "effective_relative_permeability_p_over_pw": 0.75,
+        "h_um": 3.44,
+        "h_weq_um": 4.5867,
+        "passes_dp_o2_baseline_le_0p65": true,
+        "passes_gate_a0b_le_5p00": true,
+        "passes_h_weq_le_4p67": true,
+        "passes_thickness_le_3p50": true,
+        "planar_fickian_diagnostic_only": true
+      },
+      "conservative_stress_3p50um_0p75Pw": {
+        "dp_o2_1p097x_pure_mmhg": 0.7246,
+        "dp_o2_mmhg": 0.6605,
+        "dp_o2_whole_prep_mmhg": 0.7596,
+        "effective_relative_permeability_p_over_pw": 0.75,
+        "h_um": 3.5,
+        "h_weq_um": 4.6667,
+        "passes_dp_o2_baseline_le_0p65": false,
+        "passes_gate_a0b_le_5p00": true,
+        "passes_h_weq_le_4p67": true,
+        "passes_thickness_le_3p50": true,
+        "planar_fickian_diagnostic_only": true
+      },
+      "max_spec_3p50um_0p80Pw": {
+        "dp_o2_1p097x_pure_mmhg": 0.6793,
+        "dp_o2_mmhg": 0.6192,
+        "dp_o2_whole_prep_mmhg": 0.7121,
+        "effective_relative_permeability_p_over_pw": 0.8,
+        "h_um": 3.5,
+        "h_weq_um": 4.375,
+        "passes_dp_o2_baseline_le_0p65": true,
+        "passes_gate_a0b_le_5p00": true,
+        "passes_h_weq_le_4p67": true,
+        "passes_thickness_le_3p50": true,
+        "planar_fickian_diagnostic_only": true
+      },
+      "nominal_3p00um_0p80Pw": {
+        "dp_o2_1p097x_pure_mmhg": 0.5823,
+        "dp_o2_mmhg": 0.5308,
+        "dp_o2_whole_prep_mmhg": 0.6104,
+        "effective_relative_permeability_p_over_pw": 0.8,
+        "h_um": 3.0,
+        "h_weq_um": 3.75,
+        "passes_dp_o2_baseline_le_0p65": true,
+        "passes_gate_a0b_le_5p00": true,
+        "passes_h_weq_le_4p67": true,
+        "passes_thickness_le_3p50": true,
+        "planar_fickian_diagnostic_only": true
+      },
+      "rejected_5p00um_0p75Pw": {
+        "dp_o2_1p097x_pure_mmhg": 1.0351,
+        "dp_o2_mmhg": 0.9436,
+        "dp_o2_whole_prep_mmhg": 1.0852,
+        "effective_relative_permeability_p_over_pw": 0.75,
+        "h_um": 5.0,
+        "h_weq_um": 6.6667,
+        "passes_dp_o2_baseline_le_0p65": false,
+        "passes_gate_a0b_le_5p00": false,
+        "passes_h_weq_le_4p67": false,
+        "passes_thickness_le_3p50": false,
+        "planar_fickian_diagnostic_only": true
+      },
+      "retired_pirfenidone_10p0um_0p40Pw": {
+        "dp_o2_1p097x_pure_mmhg": 3.8818,
+        "dp_o2_mmhg": 3.5386,
+        "dp_o2_whole_prep_mmhg": 4.0693,
+        "effective_relative_permeability_p_over_pw": 0.4,
+        "h_um": 10.0,
+        "h_weq_um": 25.0,
+        "passes_dp_o2_baseline_le_0p65": false,
+        "passes_gate_a0b_le_5p00": false,
+        "passes_h_weq_le_4p67": false,
+        "passes_thickness_le_3p50": false,
+        "planar_fickian_diagnostic_only": true
+      },
+      "unmitigated_fbr_100p0um_0p30Pw": {
+        "dp_o2_1p097x_pure_mmhg": 51.7574,
+        "dp_o2_mmhg": 47.1809,
+        "dp_o2_whole_prep_mmhg": 54.2579,
+        "effective_relative_permeability_p_over_pw": 0.3,
+        "h_um": 100.0,
+        "h_weq_um": 333.3333,
+        "passes_dp_o2_baseline_le_0p65": false,
+        "passes_gate_a0b_le_5p00": false,
+        "passes_h_weq_le_4p67": false,
+        "passes_thickness_le_3p50": false,
+        "planar_fickian_diagnostic_only": true
+      }
+    },
+    "ratio_fbr_100um_vs_nominal_brush": 88.89,
+    "ratio_pirfenidone_vs_nominal_brush": 6.67,
+    "transport_model_scope_note": "Planar Fickian calculation is a nominal, assumption-dependent Stage-0 diagnostic transport screen only using ONE unambiguous effective relative oxygen permeability P_rel = P_eff / P_w (DIRECT_EFFECTIVE_PERMEABILITY or exact rational DIFFUSIVITY_TIMES_PARTITION K_O2 * [D/Dw], never double-multiplied) evaluated with lossless rational Fraction arithmetic (supported measured-input precision up to 120 significant decimal digits, |exp| <= 100; 50-digit outward isqrt-ceiling SE bounds; verified Student-t domain df in [1, 100_000], alpha in [1e-6, 0.25]). At P_L975 = 0.75 Pw, the enforced analytical conjunction ceiling is exact Fraction(272415, 79094) = 3.44419298556... um (h_weq <= Fraction(181610, 39547) = 4.59225731408... um); 3.44 um / 4.59 um are rounded 2-decimal conservative display targets. Bonferroni Student-t and paired empirical bootstrap bounds target the fixed-tested-lots / fixed-tested-sites mean estimand under i.i.d. regular/unimodal site assumptions and do NOT guarantee finite-sample population-wide 95% coverage against rare localized low-permeability defect subpopulations (e.g., 5% defect patches). Physical qualification requires Stage-0 multi-lot measurements including bare pore in [17.0, 100.0] um, consistent derived OCR, and coated worst-face pO2 >= 15.0 mmHg."
+  },
+  "live_ledger_authenticated": false,
+  "normative_doc_sha256": {
+    "GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md": "a789337035bf34bcb01bf6e9ecb77c5bdade7450fcdc387e4576f5c2f0566e53",
+    "IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md": "a0de8dad471ac475d4feaa82a25c6f4a7ab0a0fcfe64257d330dae0bb362afe4"
+  },
+  "pinned_live_owning_gate_files": {
+    "data/protocols/iip0060_cuff_stratum_coverage_side_contract_v0.9.0.json": "e75d73f005345c32a516957be88f657445947f91b58e64466c4d9b425eb483aa",
+    "data/protocols/iip0068_gate32_parta_stratified_and_gate36_bridge_side_contract_v0.9.0.json": "4078b1b035e967710fa06ce09746faebd601ad82a12b54eb497b347c3d7bbd7a",
+    "scripts/verify_iip0050_islet_shield_coverage_and_debris_gate.py": "ea6d4b36b8ba37b6120c14580c00dddd393fbe72085506235b2f32a6870f3a87",
+    "scripts/verify_iip0060_cuff_stratum_coverage_gate.py": "42d336ac35f5f9da15aaca08ece77ba7f0442d6fb1ff2f33943068d0ee7acffb",
+    "scripts/verify_iip0068_gate32_parta_stratified_and_gate36_bridge.py": "ebdc92833b4028b1c9d6e43c9b730baabd2f6ab1a5e21a82e9959439336d202f"
+  },
+  "portable_payload_sha256": "a6cddf9caeaf1ec32e6daee5eff92972ff6ef5eba34959253dfcb7f0d9eac61e",
+  "pre_lab_verifier_scope": {
+    "closed_track2_fallback_allowlist": [
+      "TRACK2_FACTOR_H_C4BP_CUFF_BACKUP",
+      "TRACK2_LINEAR_BRUSH_REOPTIMIZATION",
+      "TRACK2_PORE_GEOMETRY_REOPTIMIZATION"
+    ],
+    "diagnostic_statistical_scope": "Nominal, assumption-dependent Stage-0 diagnostic bounds targeting the fixed-tested-lots / fixed-tested-sites mean estimand under i.i.d. regular/unimodal site assumptions; finite n=30 sampling does NOT guarantee population-wide 95% coverage against rare localized low-permeability defect patches.",
+    "duplicate_json_key_rejection_enabled": true,
+    "exact_decimal_polymer_operands_preserved": true,
+    "gate39_track2_product_and_cuff_registration_status": {
+      "current_pinned_gate39_verdict_for_proposed_track2_products": "HOLD_UNDECLARED_PRODUCT_ID",
+      "currently_registered_in_pinned_gate39_contract": false,
+      "deferred_prerequisite": "Future governed GATE-39 contract amendment registering Track-2 product IDs and Cuff v2.0 Open arms prior to Stage-0 cuff assay adjudication; --verify-live-owners verifies owner file SHA-256 identity only.",
+      "pinned_gate39_side_contract": "data/protocols/iip0060_cuff_stratum_coverage_side_contract_v0.9.0.json",
+      "unregistered_track2_cuff_ids": [
+        "CUFF_V2_OPEN_ACELLULAR_SCR1FL_THBD_CD200",
+        "CUFF_V2_OPEN_FACTOR_H_C4BP_BACKUP"
+      ],
+      "unregistered_track2_product_ids": [
+        "ISLET1_OPEN_DOPEN_V1",
+        "ISLET1_OPEN_OHAPLO_V1",
+        "ISLET1_OPEN_ONULL_V1",
+        "ISLET1_OPEN_XOPEN_V1"
+      ]
+    },
+    "legal_fto_clearance_deferred_to": "Post-counsel per-family, per-jurisdiction executed claim charts & license grants (GATE-46-FTO-LEGAL)",
+    "live_owner_verification_interface": {
+      "cli_command": "PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error verify_iip0069_open_track_fto.py --verify-live-owners --openislet-root <path>",
+      "ordinary_receipt_commands_read_live_repo": false,
+      "python_callable": "verify_pinned_live_owning_gate_pins(openislet_root)",
+      "reads_per_pinned_file": 1,
+      "release_authorizing": false,
+      "verification_scope": "Pinned owner file SHA-256 identity only (does not register Track-2 product IDs or Cuff v2.0 Open arms)",
+      "zero_disk_io": true
+    },
+    "local_gate39_or_gate45_proxy_implemented": false,
+    "offline_legal_fto_simulator_implemented": false,
+    "offline_wetlab_cohort_simulator_implemented": false,
+    "physical_lot_cohort_qualification_deferred_to": "Post-data Stage-0 wet-lab LIMS/QA qualification",
+    "scope_summary": "Stage-0 pre-lab deterministic biophysics, portfolio probability, Track-2 policy firewall, variant-specific construct-loci, governed 22-allele HLA-C->KIR mapping, documentary terminology/table consistency, and read-once SHA-256 live owning-gate pin verifier.",
+    "sole_binding_gate39_owner": "scripts/verify_iip0060_cuff_stratum_coverage_gate.py",
+    "sole_binding_gate45_gate32_owners": [
+      "scripts/verify_iip0068_gate32_parta_stratified_and_gate36_bridge.py",
+      "scripts/verify_iip0050_islet_shield_coverage_and_debris_gate.py"
+    ],
+    "student_t_verified_alpha_domain": [
+      1e-06,
+      0.25
+    ],
+    "student_t_verified_df_domain": [
+      1,
+      100000
+    ],
+    "supported_exact_input_precision": {
+      "arithmetic": "exact_rational_Fraction_with_50digit_outward_isqrt_SE",
+      "max_abs_decimal_exponent": 100,
+      "max_significant_decimal_digits": 120
+    }
+  },
+  "release_authorizing": false,
+  "schema_version": "iip0069_open_track_fto_receipt_v2.0.0",
+  "track2_exact_2p4n_portfolio": {
+    "ancestry_patient_cure": {
+      "T2A-2_by_ancestry_pct": {
+        "AA": 44.13,
+        "JP": 44.88,
+        "UK": 45.36,
+        "US": 44.19
+      },
+      "T2A-4_by_ancestry_pct": {
+        "AA": 50.51,
+        "JP": 51.16,
+        "UK": 51.58,
+        "US": 50.57
+      },
+      "T2B-1_DX_matched_pct": 51.34,
+      "T2B-1_US_overlap_sensitivity_fO0p13_fX0p90": {
+        "complete_nesting_pct": 50.6965,
+        "independent_overlap_pct": 50.7271,
+        "minimum_frechet_overlap_pct": 50.9315
+      },
+      "T2B-1_upper_90pct_bundle_pct": 51.39,
+      "T2B-2_DX_matched_pct": 57.09,
+      "T2B-2_US_overlap_sensitivity_fO0p13_fX0p90": {
+        "complete_nesting_pct": 56.473,
+        "independent_overlap_pct": 56.5025,
+        "minimum_frechet_overlap_pct": 56.7002
+      },
+      "T2B-2_upper_90pct_bundle_pct": 56.89,
+      "T2C-2_x_eligible_vs_noX_pct": {
+        "no_x_universal_fto13_excluded_pct": 57.9137,
+        "no_x_universal_pct": 59.8592,
+        "x_eligible_fto13_excluded_pct": 59.5131,
+        "x_eligible_pct": 60.821
+      },
+      "T2C-3_x_eligible_vs_noX_pct": {
+        "no_x_universal_fto13_excluded_pct": 59.8083,
+        "no_x_universal_pct": 62.2319,
+        "x_eligible_fto13_excluded_pct": 61.8007,
+        "x_eligible_pct": 63.4301
+      },
+      "epistemic_note": "Conditional modeled scenarios only (NOT clinical coverage or completed FTO clearance). PMID:30853558 >90% coverage was modeled for 12 HLA-A/B-KO HLA-C-retained + HLA-II-KO lines, not measured for SP-1C-restricted X-Open. X-eligible Track 2C totals are exposed separately from independent no-X universal totals, and the four conditional +Salk PD-L1 O-Null rows (T2C-2-noX 59.8592%, T2C-2 60.8210%, T2C-3-noX 62.2319%, T2C-3 63.4301%, carrying separate pending FTO-13 CRISPR Tx/ViaCyte B2M+PD-L1 dependency) are reported alongside paired FTO-13-excluded comparisons keeping O-Null PD-L1-free (57.9137%, 59.5131%, 59.8083%, 61.8007%; -1.3079 to -2.4236 pp). Documentary and accounting dependency disclosure only; establishes no legal conclusion regarding infringement, expiry, licensing, or formal clearance.",
+      "fto_13_b2m_pdl1_sensitivity": {
+        "affected_conditional_scenarios": [
+          "T2C-2-noX",
+          "T2C-2",
+          "T2C-3-noX",
+          "T2C-3"
+        ],
+        "docket_id": "FTO-13",
+        "max_abs_delta_pp": 2.4236,
+        "min_abs_delta_pp": 1.3079,
+        "paired_deltas_phi_0p50": {
+          "T2C-2": {
+            "delta_pp": -1.3079,
+            "fto13_excluded_modular_pct": 59.5131,
+            "with_fto13_onull_pdl1_modular_pct": 60.821
+          },
+          "T2C-2-noX": {
+            "delta_pp": -1.9455,
+            "fto13_excluded_modular_pct": 57.9137,
+            "with_fto13_onull_pdl1_modular_pct": 59.8592
+          },
+          "T2C-3": {
+            "delta_pp": -1.6294,
+            "fto13_excluded_modular_pct": 61.8007,
+            "with_fto13_onull_pdl1_modular_pct": 63.4301
+          },
+          "T2C-3-noX": {
+            "delta_pp": -2.4236,
+            "fto13_excluded_modular_pct": 59.8083,
+            "with_fto13_onull_pdl1_modular_pct": 62.2319
+          }
+        },
+        "top_no_x_fto13_excluded_pct": 59.8083,
+        "top_no_x_with_fto13_pct": 62.2319,
+        "top_x_eligible_fto13_excluded_pct": 61.8007,
+        "top_x_eligible_with_fto13_pct": 63.4301
+      },
+      "salk_pdl1_lift_on_dopen_pp": 6.44
+    },
+    "scenarios": {
+      "T2A-1": {
+        "label": "D-Open Only (PD-L1-free)",
+        "pending_fto_13_b2m_pdl1_dependency": false,
+        "phi_0p25": {
+          "locked_pct": 39.0374,
+          "modular_pct": 43.7687,
+          "strassen_max_pct": 48.7968,
+          "strassen_min_pct": 38.4926
+        },
+        "phi_0p50": {
+          "locked_pct": 39.0374,
+          "modular_pct": 43.7687,
+          "strassen_max_pct": 48.7968,
+          "strassen_min_pct": 38.4926
+        },
+        "phi_0p75": {
+          "locked_pct": 39.0374,
+          "modular_pct": 43.7687,
+          "strassen_max_pct": 48.7968,
+          "strassen_min_pct": 38.4926
+        },
+        "requires_x_eligibility": false
+      },
+      "T2A-2": {
+        "label": "D-Open + O-Haplo (PD-L1-free)",
+        "pending_fto_13_b2m_pdl1_dependency": false,
+        "phi_0p25": {
+          "locked_pct": 45.1036,
+          "modular_pct": 48.3587,
+          "strassen_max_pct": 55.1718,
+          "strassen_min_pct": 38.4926
+        },
+        "phi_0p50": {
+          "locked_pct": 43.9497,
+          "modular_pct": 47.0252,
+          "strassen_max_pct": 53.3198,
+          "strassen_min_pct": 38.4926
+        },
+        "phi_0p75": {
+          "locked_pct": 42.7441,
+          "modular_pct": 45.6319,
+          "strassen_max_pct": 51.3847,
+          "strassen_min_pct": 38.4926
+        },
+        "requires_x_eligibility": false
+      },
+      "T2A-3": {
+        "label": "D-Open + Acad Salk PD-L1",
+        "pending_fto_13_b2m_pdl1_dependency": false,
+        "phi_0p25": {
+          "locked_pct": 44.7782,
+          "modular_pct": 50.2053,
+          "strassen_max_pct": 55.9728,
+          "strassen_min_pct": 45.6686
+        },
+        "phi_0p50": {
+          "locked_pct": 44.7782,
+          "modular_pct": 50.2053,
+          "strassen_max_pct": 55.9728,
+          "strassen_min_pct": 45.6686
+        },
+        "phi_0p75": {
+          "locked_pct": 44.7782,
+          "modular_pct": 50.2053,
+          "strassen_max_pct": 55.9728,
+          "strassen_min_pct": 45.6686
+        },
+        "requires_x_eligibility": false
+      },
+      "T2A-4": {
+        "label": "D+Salk + O-Haplo+Salk",
+        "pending_fto_13_b2m_pdl1_dependency": false,
+        "phi_0p25": {
+          "locked_pct": 50.5291,
+          "modular_pct": 54.1284,
+          "strassen_max_pct": 61.4216,
+          "strassen_min_pct": 45.6686
+        },
+        "phi_0p50": {
+          "locked_pct": 49.5666,
+          "modular_pct": 53.0161,
+          "strassen_max_pct": 59.8767,
+          "strassen_min_pct": 45.6686
+        },
+        "phi_0p75": {
+          "locked_pct": 48.5681,
+          "modular_pct": 51.8622,
+          "strassen_max_pct": 58.2741,
+          "strassen_min_pct": 45.6686
+        },
+        "requires_x_eligibility": false
+      },
+      "T2B-1": {
+        "label": "D + O + X-Open (PD-L1-free)",
+        "pending_fto_13_b2m_pdl1_dependency": false,
+        "phi_0p25": {
+          "locked_pct": 54.0229,
+          "modular_pct": 55.282,
+          "strassen_max_pct": 64.7874,
+          "strassen_min_pct": 38.4926
+        },
+        "phi_0p50": {
+          "locked_pct": 51.206,
+          "modular_pct": 52.2423,
+          "strassen_max_pct": 60.5657,
+          "strassen_min_pct": 38.4926
+        },
+        "phi_0p75": {
+          "locked_pct": 48.3885,
+          "modular_pct": 49.2134,
+          "strassen_max_pct": 56.3589,
+          "strassen_min_pct": 38.4926
+        },
+        "requires_x_eligibility": true
+      },
+      "T2B-2": {
+        "label": "D + O + X-Open (+Salk PD-L1)",
+        "pending_fto_13_b2m_pdl1_dependency": false,
+        "phi_0p25": {
+          "locked_pct": 58.8148,
+          "modular_pct": 59.9802,
+          "strassen_max_pct": 69.5491,
+          "strassen_min_pct": 45.6686
+        },
+        "phi_0p50": {
+          "locked_pct": 56.6246,
+          "modular_pct": 57.6306,
+          "strassen_max_pct": 66.2857,
+          "strassen_min_pct": 45.6686
+        },
+        "phi_0p75": {
+          "locked_pct": 54.4443,
+          "modular_pct": 55.3008,
+          "strassen_max_pct": 63.0499,
+          "strassen_min_pct": 45.6686
+        },
+        "requires_x_eligibility": true
+      },
+      "T2C-1": {
+        "label": "Post-2033 D + O-Null (PD-L1-free, no-X, FTO-13-free)",
+        "pending_fto_13_b2m_pdl1_dependency": false,
+        "phi_0p25": {
+          "locked_pct": 54.3426,
+          "modular_pct": 55.7763,
+          "strassen_max_pct": 65.474,
+          "strassen_min_pct": 38.4926
+        },
+        "phi_0p50": {
+          "locked_pct": 52.8261,
+          "modular_pct": 54.0237,
+          "strassen_max_pct": 63.0399,
+          "strassen_min_pct": 38.4926
+        },
+        "phi_0p75": {
+          "locked_pct": 51.3096,
+          "modular_pct": 52.2712,
+          "strassen_max_pct": 60.6059,
+          "strassen_min_pct": 38.4926
+        },
+        "requires_x_eligibility": false
+      },
+      "T2C-2": {
+        "label": "Post-2033 D + X + O-Null (+Salk incl. O-Null, R3P, X-eligible, pending FTO-13)",
+        "pending_fto_13_b2m_pdl1_dependency": true,
+        "phi_0p25": {
+          "locked_pct": 61.8006,
+          "modular_pct": 62.4851,
+          "strassen_max_pct": 73.0281,
+          "strassen_min_pct": 45.6686
+        },
+        "phi_0p50": {
+          "locked_pct": 60.1403,
+          "modular_pct": 60.821,
+          "strassen_max_pct": 70.7169,
+          "strassen_min_pct": 45.6686
+        },
+        "phi_0p75": {
+          "locked_pct": 58.5392,
+          "modular_pct": 59.2308,
+          "strassen_max_pct": 68.5082,
+          "strassen_min_pct": 45.6686
+        },
+        "requires_x_eligibility": true
+      },
+      "T2C-2-noFTO13": {
+        "label": "Post-2033 D+Salk + X+Salk + O-Null (O-Null PD-L1-free, R3P, X-eligible, FTO-13-excl)",
+        "pending_fto_13_b2m_pdl1_dependency": false,
+        "phi_0p25": {
+          "locked_pct": 60.8522,
+          "modular_pct": 61.6356,
+          "strassen_max_pct": 71.8482,
+          "strassen_min_pct": 45.6686
+        },
+        "phi_0p50": {
+          "locked_pct": 58.767,
+          "modular_pct": 59.5131,
+          "strassen_max_pct": 68.9003,
+          "strassen_min_pct": 45.6686
+        },
+        "phi_0p75": {
+          "locked_pct": 56.737,
+          "modular_pct": 57.461,
+          "strassen_max_pct": 66.0502,
+          "strassen_min_pct": 45.6686
+        },
+        "requires_x_eligibility": true
+      },
+      "T2C-2-noX": {
+        "label": "Post-2033 D + O-Null (+Salk incl. O-Null, R3P, no-X, pending FTO-13)",
+        "pending_fto_13_b2m_pdl1_dependency": true,
+        "phi_0p25": {
+          "locked_pct": 59.6853,
+          "modular_pct": 60.9639,
+          "strassen_max_pct": 70.9154,
+          "strassen_min_pct": 45.6686
+        },
+        "phi_0p50": {
+          "locked_pct": 58.7294,
+          "modular_pct": 59.8592,
+          "strassen_max_pct": 69.3811,
+          "strassen_min_pct": 45.6686
+        },
+        "phi_0p75": {
+          "locked_pct": 57.7734,
+          "modular_pct": 58.7545,
+          "strassen_max_pct": 67.8467,
+          "strassen_min_pct": 45.6686
+        },
+        "requires_x_eligibility": false
+      },
+      "T2C-2-noX-noFTO13": {
+        "label": "Post-2033 D+Salk + O-Null (O-Null PD-L1-free, R3P, no-X, FTO-13-excl)",
+        "pending_fto_13_b2m_pdl1_dependency": false,
+        "phi_0p25": {
+          "locked_pct": 57.535,
+          "modular_pct": 59.2678,
+          "strassen_max_pct": 68.5597,
+          "strassen_min_pct": 45.6686
+        },
+        "phi_0p50": {
+          "locked_pct": 56.3633,
+          "modular_pct": 57.9137,
+          "strassen_max_pct": 66.679,
+          "strassen_min_pct": 45.6686
+        },
+        "phi_0p75": {
+          "locked_pct": 55.1915,
+          "modular_pct": 56.5597,
+          "strassen_max_pct": 64.7983,
+          "strassen_min_pct": 45.6686
+        },
+        "requires_x_eligibility": false
+      },
+      "T2C-3": {
+        "label": "Post-2035 D + X + O-Null (+Salk incl. O-Null + R4, X-eligible, pending FTO-13)",
+        "pending_fto_13_b2m_pdl1_dependency": true,
+        "phi_0p25": {
+          "locked_pct": 63.1338,
+          "modular_pct": 65.5032,
+          "strassen_max_pct": 73.0281,
+          "strassen_min_pct": 62.7239
+        },
+        "phi_0p50": {
+          "locked_pct": 61.4223,
+          "modular_pct": 63.4301,
+          "strassen_max_pct": 70.7169,
+          "strassen_min_pct": 60.4127
+        },
+        "phi_0p75": {
+          "locked_pct": 59.7747,
+          "modular_pct": 61.449,
+          "strassen_max_pct": 68.5082,
+          "strassen_min_pct": 58.204
+        },
+        "requires_x_eligibility": true
+      },
+      "T2C-3-noFTO13": {
+        "label": "Post-2035 D+Salk + X+Salk + O-Null (O-Null PD-L1-free, +R4, X-eligible, FTO-13-excl)",
+        "pending_fto_13_b2m_pdl1_dependency": false,
+        "phi_0p25": {
+          "locked_pct": 61.9818,
+          "modular_pct": 64.4449,
+          "strassen_max_pct": 71.8482,
+          "strassen_min_pct": 61.5441
+        },
+        "phi_0p50": {
+          "locked_pct": 59.8124,
+          "modular_pct": 61.8007,
+          "strassen_max_pct": 68.9003,
+          "strassen_min_pct": 58.5962
+        },
+        "phi_0p75": {
+          "locked_pct": 57.7038,
+          "modular_pct": 59.2443,
+          "strassen_max_pct": 66.0502,
+          "strassen_min_pct": 55.746
+        },
+        "requires_x_eligibility": true
+      },
+      "T2C-3-noX": {
+        "label": "Post-2035 D + O-Null (+Salk incl. O-Null + R4, no-X, pending FTO-13)",
+        "pending_fto_13_b2m_pdl1_dependency": true,
+        "phi_0p25": {
+          "locked_pct": 56.7323,
+          "modular_pct": 63.6082,
+          "strassen_max_pct": 70.9154,
+          "strassen_min_pct": 60.6112
+        },
+        "phi_0p50": {
+          "locked_pct": 55.5049,
+          "modular_pct": 62.2319,
+          "strassen_max_pct": 69.3811,
+          "strassen_min_pct": 59.0769
+        },
+        "phi_0p75": {
+          "locked_pct": 54.2774,
+          "modular_pct": 60.8557,
+          "strassen_max_pct": 67.8467,
+          "strassen_min_pct": 57.5426
+        },
+        "requires_x_eligibility": false
+      },
+      "T2C-3-noX-noFTO13": {
+        "label": "Post-2035 D+Salk + O-Null (O-Null PD-L1-free, +R4, no-X, FTO-13-excl)",
+        "pending_fto_13_b2m_pdl1_dependency": false,
+        "phi_0p25": {
+          "locked_pct": 54.8478,
+          "modular_pct": 61.4952,
+          "strassen_max_pct": 68.5597,
+          "strassen_min_pct": 58.2555
+        },
+        "phi_0p50": {
+          "locked_pct": 53.3432,
+          "modular_pct": 59.8083,
+          "strassen_max_pct": 66.679,
+          "strassen_min_pct": 56.3748
+        },
+        "phi_0p75": {
+          "locked_pct": 51.8387,
+          "modular_pct": 58.1214,
+          "strassen_max_pct": 64.7983,
+          "strassen_min_pct": 54.4942
+        },
+        "requires_x_eligibility": false
+      }
+    }
+  },
+  "verifier_version": "2.0.0",
+  "zero_disk_io_check_mode_verified": true
+}

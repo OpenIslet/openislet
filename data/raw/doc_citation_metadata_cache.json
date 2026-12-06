@@ -1,7 +1,7 @@
 {
  "_meta": {
   "purpose": "offline snapshot for tests/test_citations_resolve.py; bibliographic facts only (first author, year, journal, title)",
-  "retrieved": "2026-12-04",
+  "retrieved": "2026-12-07",
   "source": "NCBI E-utilities esummary (db=pubmed)"
  },
  "pmids": {
@@ -677,6 +677,12 @@
    "pubdate_year": "2008",
    "title": "CD94-NKG2A recognition of human leukocyte antigen (HLA)-E bound to an HLA class I leader sequence."
   },
+  "18337601": {
+   "first_author": "Chung CH",
+   "journal": "N Engl J Med",
+   "pubdate_year": "2008",
+   "title": "Cetuximab-induced anaphylaxis and IgE specific for galactose-alpha-1,3-galactose."
+  },
   "18339401": {
    "first_author": "Hoare HL",
    "journal": "J Mol Biol",
@@ -706,6 +712,12 @@
    "journal": "Mol Immunol",
    "pubdate_year": "2008",
    "title": "Interaction of human PD-L1 and B7-1."
+  },
+  "18593896": {
+   "first_author": "Dechant M",
+   "journal": "Cancer Res",
+   "pubdate_year": "2008",
+   "title": "Complement-dependent tumor cell lysis triggered by combinations of epidermal growth factor receptor antibodies."
   },
   "18657508": {
    "first_author": "Hatherley D",
@@ -826,6 +838,12 @@
    "journal": "Diabetes",
    "pubdate_year": "2009",
    "title": "Enterovirus infection, CXC chemokine ligand 10 (CXCL10), and CXCR3 circuit: a mechanism of accelerated beta-cell failure in fulminant type 1 diabetes."
+  },
+  "19793443": {
+   "first_author": "Zhang Z",
+   "journal": "J Biomater Sci Polym Ed",
+   "pubdate_year": "2009",
+   "title": "Zwitterionic hydrogels: an in vivo implantation study."
   },
   "19807200": {
    "first_author": "Higbee RG",
@@ -1043,6 +1061,12 @@
    "pubdate_year": "2011",
    "title": "A local glucose-and oxygen concentration-based insulin secretion model for pancreatic islets."
   },
+  "21737880": {
+   "first_author": "Montane J",
+   "journal": "J Clin Invest",
+   "pubdate_year": "2011",
+   "title": "Prevention of murine autoimmune diabetes by CCL22-mediated Treg recruitment to the pancreatic islets."
+  },
   "21743387": {
    "first_author": "Tran TH",
    "journal": "Transplantation",
@@ -1097,6 +1121,12 @@
    "pubdate_year": "2011",
    "title": "Cytokines tumor necrosis factor-α and interferon-γ induce pancreatic β-cell apoptosis through STAT1-mediated Bim protein activation."
   },
+  "21961048": {
+   "first_author": "Sankar KS",
+   "journal": "PLoS One",
+   "pubdate_year": "2011",
+   "title": "Culturing pancreatic islets in microfluidic flow enhances morphology of the associated endothelial cells."
+  },
   "21964334": {
    "first_author": "Shukla S",
    "journal": "Nature",
@@ -1114,6 +1144,12 @@
    "journal": "Hum Mol Genet",
    "pubdate_year": "2012",
    "title": "Long-range DNA looping and gene expression analyses identify DEXI as an autoimmune disease candidate gene."
+  },
+  "22045598": {
+   "first_author": "Gourraud PA",
+   "journal": "Stem Cells",
+   "pubdate_year": "2012",
+   "title": "The role of human leukocyte antigen matching in the development of multiethnic \"haplobank\" of induced pluripotent stem cell lines."
   },
   "22047558": {
    "first_author": "Di Stasi A",
@@ -1331,6 +1367,12 @@
    "pubdate_year": "2013",
    "title": "Harnessing autophagy for cell fate control gene therapy."
   },
+  "23666011": {
+   "first_author": "Zhang L",
+   "journal": "Nat Biotechnol",
+   "pubdate_year": "2013",
+   "title": "Zwitterionic hydrogels implanted in mice resist the foreign-body reaction."
+  },
   "23698740": {
    "first_author": "Arber C",
    "journal": "Gene Ther",
@@ -1384,6 +1426,12 @@
    "journal": "Mol Metab",
    "pubdate_year": "2012",
    "title": "TOSO promotes β-cell proliferation and protects from apoptosis"
+  },
+  "24056576": {
+   "first_author": "Silva PN",
+   "journal": "Lab Chip",
+   "pubdate_year": "2013",
+   "title": "A microfluidic device designed to induce media flow throughout pancreatic islets while limiting shear-induced damage."
   },
   "24065585": {
    "first_author": "Markov DA",
@@ -1673,6 +1721,12 @@
    "pubdate_year": "2015",
    "title": "A prevascularized subcutaneous device-less site for islet and cellular transplantation."
   },
+  "25926330": {
+   "first_author": "Pappas DJ",
+   "journal": "Stem Cells Transl Med",
+   "pubdate_year": "2015",
+   "title": "Proceedings: human leukocyte antigen haplo-homozygous induced pluripotent stem cell haplobank modeled after the california population: evaluating matching in a multiethnic and admixed population."
+  },
   "25985456": {
    "first_author": "Veiseh O",
    "journal": "Nat Mater",
@@ -1745,6 +1799,12 @@
    "pubdate_year": "2015",
    "title": "HLA-E regulates NKG2C+ natural killer cell function through presentation of a restricted peptide repertoire."
   },
+  "26423995": {
+   "first_author": "Montane J",
+   "journal": "Cell Transplant",
+   "pubdate_year": "2015",
+   "title": "CCL22 Prevents Rejection of Mouse Islet Allografts and Induces Donor-Specific Tolerance."
+  },
   "2642862": {
    "first_author": "Sutherland DE",
    "journal": "Diabetes",
@@ -1805,6 +1865,18 @@
    "pubdate_year": "2016",
    "title": "Optimized sgRNA design to maximize activity and minimize off-target effects of CRISPR-Cas9."
   },
+  "26807527": {
+   "first_author": "Vegas AJ",
+   "journal": "Nat Biotechnol",
+   "pubdate_year": "2016",
+   "title": "Combinatorial hydrogel library enables identification of materials that mitigate the foreign body response in primates."
+  },
+  "26808346": {
+   "first_author": "Vegas AJ",
+   "journal": "Nat Med",
+   "pubdate_year": "2016",
+   "title": "Long-term glycemic control using polymer-encapsulated human stem cell-derived beta cells in immune-competent mice."
+  },
   "26816383": {
    "first_author": "Weingarten-Gabbay S",
    "journal": "Science",
@@ -1822,6 +1894,12 @@
    "journal": "Panminerva Med",
    "pubdate_year": "2016",
    "title": "Effect of oxygen supply on the size of implantable islet-containing encapsulation devices."
+  },
+  "26905198": {
+   "first_author": "Kawamura T",
+   "journal": "Stem Cell Reports",
+   "pubdate_year": "2016",
+   "title": "Cardiomyocytes Derived from MHC-Homozygous Induced Pluripotent Stem Cells Exhibit Reduced Allogeneic Immunogenicity in MHC-Matched Non-human Primates."
   },
   "26912858": {
    "first_author": "Delong T",
@@ -1871,6 +1949,12 @@
    "pubdate_year": "2016",
    "title": "Natural underlying mtDNA heteroplasmy as a potential source of intra-person hiPSC variability."
   },
+  "27489241": {
+   "first_author": "Allez M",
+   "journal": "Gut",
+   "pubdate_year": "2017",
+   "title": "Anti-NKG2D monoclonal antibody (NNC0142-0002) in active Crohn's disease: a randomised controlled trial."
+  },
   "27578889": {
    "first_author": "Schlothauer T",
    "journal": "Protein Eng Des Sel",
@@ -1882,6 +1966,18 @@
    "journal": "Mol Ther Methods Clin Dev",
    "pubdate_year": "2016",
    "title": "Multiple mechanisms determine the sensitivity of human-induced pluripotent stem cells to the inducible caspase-9 safety switch."
+  },
+  "27641646": {
+   "first_author": "Sugita S",
+   "journal": "Stem Cell Reports",
+   "pubdate_year": "2016",
+   "title": "Lack of T Cell Response to iPSC-Derived Retinal Pigment Epithelial Cells from HLA Homozygous Donors."
+  },
+  "27641649": {
+   "first_author": "Sugita S",
+   "journal": "Stem Cell Reports",
+   "pubdate_year": "2016",
+   "title": "Successful Transplantation of Retinal Pigment Epithelial Cells from MHC Homozygote iPSCs in MHC-Matched Models."
   },
   "27667365": {
    "first_author": "Baron M",
@@ -1954,6 +2050,12 @@
    "journal": "Sci Immunol",
    "pubdate_year": "2016",
    "title": "Donor exosomes rather than passenger leukocytes initiate alloreactive T cell responses after transplantation."
+  },
+  "27976536": {
+   "first_author": "Yesilyurt V",
+   "journal": "Adv Healthc Mater",
+   "pubdate_year": "2017",
+   "title": "A Facile and Versatile Method to Endow Biomaterial Devices with Zwitterionic Surface Coatings."
   },
   "27989715": {
    "first_author": "Patel S",
@@ -2146,6 +2248,18 @@
    "journal": "Cell metabolism",
    "pubdate_year": "2018",
    "title": "The Pericyte of the Pancreatic Islet Regulates Capillary Diameter and Local Blood Flow."
+  },
+  "29563915": {
+   "first_author": "Jacquet M",
+   "journal": "Front Immunol",
+   "pubdate_year": "2018",
+   "title": "C1q and Mannose-Binding Lectin Interact with CR1 in the Same Region on CCP24-25 Modules."
+  },
+  "29625991": {
+   "first_author": "Aguayo-Mazzucato C",
+   "journal": "Diabetes",
+   "pubdate_year": "2018",
+   "title": "T3 Induces Both Markers of Maturation and Aging in Pancreatic β-Cells."
   },
   "29632329": {
    "first_author": "Hammer Q",
@@ -2351,6 +2465,12 @@
    "pubdate_year": "2019",
    "title": "Targeting insulin to the liver corrects defects in glucose metabolism caused by peripheral insulin delivery."
   },
+  "30833470": {
+   "first_author": "Russell MA",
+   "journal": "Diabetes",
+   "pubdate_year": "2019",
+   "title": "HLA Class II Antigen Processing and Presentation Pathway Components Demonstrated by Transcriptome and Protein Analyses of Islet β-Cells From Donors With Type 1 Diabetes."
+  },
   "30833751": {
    "first_author": "Logtenberg MEW",
    "journal": "Nat Med",
@@ -2543,6 +2663,12 @@
    "pubdate_year": "2019",
    "title": "Type I Diabetes Delays Perfusion and Engraftment of 3D Constructs by Impinging on Angiogenesis; Which can be Rescued by Hepatocyte Growth Factor Supplementation."
   },
+  "31748525": {
+   "first_author": "Liu Q",
+   "journal": "Nat Commun",
+   "pubdate_year": "2019",
+   "title": "Zwitterionically modified alginates mitigate cellular overgrowth for cell encapsulation."
+  },
   "31753960": {
    "first_author": "Battaglia M",
    "journal": "Diabetes Care",
@@ -2603,6 +2729,12 @@
    "pubdate_year": "2020",
    "title": "Studies of insulin and proinsulin in pancreas and serum support the existence of aetiopathological endotypes of type 1 diabetes associated with age at diagnosis."
   },
+  "32201714": {
+   "first_author": "Fisher JD",
+   "journal": "Sci Adv",
+   "pubdate_year": "2020",
+   "title": "In situ recruitment of regulatory T cells promotes donor-specific tolerance in vascularized composite allotransplantation."
+  },
   "32217751": {
    "first_author": "Walton RT",
    "journal": "Science",
@@ -2614,6 +2746,12 @@
    "journal": "Diabetes",
    "pubdate_year": "2020",
    "title": "Hybrid Insulin Peptides Are Recognized by Human T Cells in the Context of DRB1*04:01."
+  },
+  "32402282": {
+   "first_author": "Davis JC",
+   "journal": "Cell Rep",
+   "pubdate_year": "2020",
+   "title": "Glucose Response by Stem Cell-Derived β Cells In Vitro Is Inhibited by a Bottleneck in Glycolysis."
   },
   "32432213": {
    "first_author": "Menegaz D",
@@ -2729,6 +2867,18 @@
    "pubdate_year": "2021",
    "title": "Improvement of islet transplantation by the fusion of islet cells with functional blood vessels."
   },
+  "33147484": {
+   "first_author": "Lewandowski SL",
+   "journal": "Cell Metab",
+   "pubdate_year": "2020",
+   "title": "Pyruvate Kinase Controls Signal Strength in the Insulin Secretory Pathway."
+  },
+  "33147485": {
+   "first_author": "Abulizi A",
+   "journal": "Cell Metab",
+   "pubdate_year": "2020",
+   "title": "Multi-Tissue Acceleration of the Mitochondrial Phosphoenolpyruvate Cycle Improves Whole-Body Metabolic Health."
+  },
   "33151102": {
    "first_author": "Cepeda JR",
    "journal": "MAbs",
@@ -2752,6 +2902,12 @@
    "journal": "Xenotransplantation",
    "pubdate_year": "2021",
    "title": "Selection of a novel AAV2/TNFAIP3 vector for local suppression of islet xenograft inflammation."
+  },
+  "33334893": {
+   "first_author": "Wymann S",
+   "journal": "J Biol Chem",
+   "pubdate_year": "2021",
+   "title": "A novel soluble complement receptor 1 fragment with enhanced therapeutic potential."
   },
   "33416832": {
    "first_author": "Deuse T",
@@ -2902,6 +3058,18 @@
    "journal": "STAR Protoc",
    "pubdate_year": "2021",
    "title": "Retrieval and purification of human β cells from stem cell-derived islet engrafted mice."
+  },
+  "34359073": {
+   "first_author": "Alves da Silva PH",
+   "journal": "Blood",
+   "pubdate_year": "2022",
+   "title": "MICA/B antibody induces macrophage-mediated immunity against acute myeloid leukemia."
+  },
+  "34363254": {
+   "first_author": "Liu Q",
+   "journal": "Adv Mater",
+   "pubdate_year": "2021",
+   "title": "A Zwitterionic Polyurethane Nanoporous Device with Low Foreign-Body Response for Islet Encapsulation."
   },
   "34380648": {
    "first_author": "Nilsson PH",
@@ -3179,6 +3347,12 @@
    "pubdate_year": "2022",
    "title": "Substantial somatic genomic variation and selection for BCOR mutations in human induced pluripotent stem cells."
   },
+  "35997256": {
+   "first_author": "Foster HR",
+   "journal": "Elife",
+   "pubdate_year": "2022",
+   "title": "β-cell deletion of the PKm1 and PKm2 isoforms of pyruvate kinase in mice reveals their essential role as nutrient sensors for the K(ATP) channel."
+  },
   "36008610": {
    "first_author": "Shy BR",
    "journal": "Nat Biotechnol",
@@ -3226,6 +3400,12 @@
    "journal": "Nat Biotechnol",
    "pubdate_year": "2023",
    "title": "Evolution of an adenine base editor into a small, efficient cytosine base editor with low off-target activity."
+  },
+  "36395757": {
+   "first_author": "Yoshida S",
+   "journal": "Med",
+   "pubdate_year": "2023",
+   "title": "A clinical-grade HLA haplobank of human induced pluripotent stem cells matching approximately 40% of the Japanese population."
   },
   "36443294": {
    "first_author": "Zhang JY",
@@ -3304,6 +3484,12 @@
    "journal": "Diabetes Care",
    "pubdate_year": "2023",
    "title": "Abatacept for Delay of Type 1 Diabetes Progression in Stage 1 Relatives at Risk: A Randomized, Double-Masked, Controlled Trial."
+  },
+  "36925691": {
+   "first_author": "Santandreu AG",
+   "journal": "Bioeng Transl Med",
+   "pubdate_year": "2023",
+   "title": "Characterization of human islet function in a convection-driven intravascular bioartificial pancreas."
   },
   "36944335": {
    "first_author": "Liuyang S",
@@ -3394,6 +3580,12 @@
    "journal": "Cell Transplant",
    "pubdate_year": "2023",
    "title": "Beneficial Effects of Two Marine Oxygen Carriers, M101 and M201, on Human Islet Quality in Hypoxic Culture Conditions."
+  },
+  "37327334": {
+   "first_author": "Doloff JC",
+   "journal": "Sci Adv",
+   "pubdate_year": "2023",
+   "title": "Identification of a humanized mouse model for functional testing of immune-mediated biomaterial foreign body response."
   },
   "37329900": {
    "first_author": "Murray JA",
@@ -3515,6 +3707,12 @@
    "pubdate_year": "2024",
    "title": "Individualised neoantigen therapy mRNA-4157 (V940) plus pembrolizumab versus pembrolizumab monotherapy in resected melanoma (KEYNOTE-942): a randomised, phase 2b study."
   },
+  "38324483": {
+   "first_author": "Harrison SA",
+   "journal": "N Engl J Med",
+   "pubdate_year": "2024",
+   "title": "A Phase 3, Randomized, Controlled Trial of Resmetirom in NASH with Liver Fibrosis."
+  },
   "38343991": {
    "first_author": "Tomioka D",
    "journal": "ACS Omega",
@@ -3574,6 +3772,12 @@
    "journal": "Clin Immunol",
    "pubdate_year": "2024",
    "title": "A bispecific antibody targeting HLA-DQ2.5-gluten peptides potently blocks gluten-specific T cells induced by gluten ingestion in patients with celiac disease."
+  },
+  "38771485": {
+   "first_author": "Keam SJ",
+   "journal": "Drugs",
+   "pubdate_year": "2024",
+   "title": "Resmetirom: First Approval."
   },
   "38786078": {
    "first_author": "Daliri K",
@@ -3653,6 +3857,12 @@
    "pubdate_year": "2024",
    "title": "Bridge RNAs direct programmable recombination of target and donor DNA."
   },
+  "38933536": {
+   "first_author": "Wang C",
+   "journal": "Front Bioeng Biotechnol",
+   "pubdate_year": "2024",
+   "title": "Cell identity dynamics and insight into insulin secretagogues when employing stem cell-derived islets for disease modeling."
+  },
   "38956087": {
    "first_author": "Maestas MM",
    "journal": "Nature communications",
@@ -3664,6 +3874,12 @@
    "journal": "Stem Cell Reports",
    "pubdate_year": "2024",
    "title": "Feeder-free culture of human pluripotent stem cells drives MDM4-mediated gain of chromosome 1q."
+  },
+  "38972625": {
+   "first_author": "Zhou X",
+   "journal": "Acta Biomater",
+   "pubdate_year": "2024",
+   "title": "An elastomer with in situ generated pure zwitterionic surfaces for fibrosis-resistant implants."
   },
   "38975343": {
    "first_author": "Bode K",
@@ -3737,6 +3953,12 @@
    "pubdate_year": "2024",
    "title": "Nonclinical evaluations of deucravacitinib and Janus kinase inhibitors in homeostatic and inflammatory pathways."
   },
+  "39428045": {
+   "first_author": "Ratziu V",
+   "journal": "J Hepatol",
+   "pubdate_year": "2025",
+   "title": "Thyroid hormone receptor-β analogues for the treatment of metabolic dysfunction-associated steatohepatitis (MASH)."
+  },
   "39508879": {
    "first_author": "Rao C",
    "journal": "Diabetologia",
@@ -3791,6 +4013,12 @@
    "pubdate_year": "2025",
    "title": "SARS-CoV-2 Spike S1 Subunit Triggers Pericyte and Microvascular Dysfunction in Human Pancreatic Islets."
   },
+  "39722171": {
+   "first_author": "Jeang WJ",
+   "journal": "Adv Mater",
+   "pubdate_year": "2025",
+   "title": "Antifouling Immunomodulatory Copolymer Architectures That Inhibit the Fibrosis of Implants."
+  },
   "39742289": {
    "first_author": "Tang KT",
    "journal": "Mediators Inflamm",
@@ -3810,6 +4038,12 @@
    "pmid": "39758817",
    "pubdate_year": "2025",
    "title": "The HIP mouse and all of its organs are completely invisible to allogeneic immune cells."
+  },
+  "39769266": {
+   "first_author": "Novick D",
+   "journal": "Int J Mol Sci",
+   "pubdate_year": "2024",
+   "title": "IL-18 and IL-18BP: A Unique Dyad in Health and Disease."
   },
   "39824805": {
    "first_author": "Carré A",
@@ -3889,6 +4123,12 @@
    "pubdate_year": "2025",
    "title": "Latent EBV enhances the efficacy of anti-CD3 mAb in Type 1 diabetes."
   },
+  "40501998": {
+   "first_author": "Jin E",
+   "journal": "bioRxiv",
+   "pubdate_year": "2025",
+   "title": "Amino acid sensing by the α-cell mitochondrial phosphoenolpyruvate cycle regulates intracellular Ca²⁺ levels without impacting glucagon secretion."
+  },
   "40514008": {
    "first_author": "Hang Y",
    "journal": "Mol Metab",
@@ -3937,6 +4177,12 @@
    "pubdate_year": "2025",
    "title": "Micropocket-Based Differentiation System to Streamline and Scale Stem Cell-Derived Pancreatic Islet Production."
   },
+  "40739342": {
+   "first_author": "Ruffolo JA",
+   "journal": "Nature",
+   "pubdate_year": "2025",
+   "title": "Design of highly functional genome editors by modelling CRISPR-Cas sequences."
+  },
   "40757665": {
    "first_author": "Carlsson PO",
    "journal": "N Engl J Med",
@@ -3978,6 +4224,12 @@
    "journal": "bioRxiv",
    "pubdate_year": "2025",
    "title": "Human Stem Cell-Derived β-cells Expressing An Optimized CD155 Reduce Cytotoxic Immune Cell Function for Application in Type 1 Diabetes."
+  },
+  "40871077": {
+   "first_author": "Kobyra JA",
+   "journal": "Pharmaceutics",
+   "pubdate_year": "2025",
+   "title": "Encapsulation of Therapeutic, Low-Molecular-Weight Chemokines Using a Single Emulsion, Microfluidic, Continuous Manufacturing Process."
   },
   "40896833": {
    "first_author": "Walters K",
@@ -4194,6 +4446,12 @@
    "journal": "Cell",
    "pubdate_year": "2026",
    "title": "p53 safeguards chemical reprogramming of human somatic cells toward pluripotency."
+  },
+  "41999749": {
+   "first_author": "Pimenta R",
+   "journal": "Cell Rep Med",
+   "pubdate_year": "2026",
+   "title": "A MICA/B GAALIE-mutant antibody elicits potent natural killer cell-driven immunity in solid and hematologic malignancy models."
   },
   "42020736": {
    "first_author": "Shi YJ",

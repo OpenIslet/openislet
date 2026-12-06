@@ -46,7 +46,7 @@ def test_wave7_rebase_verifier_cli_and_optimized_mode():
         data = json.loads(res.stdout)
         assert data["status"] == "PASS"
         if w6_path.is_file():
-            assert data["portable_payload_sha256"] == "fa7be2f561f0fbce2b5ba15a54510a7037e5d1c3db69cb9a04b7c47f01cf8908"
+            assert data["portable_payload_sha256"] == "9ebcfe86f9a48cc4f62914736a3cb6bf002824d7d93e047d7c09640e9c21838d"
         assert data["iip_ids"] == ["IIP-0062", "IIP-0063", "IIP-0064", "IIP-0065"]
         assert data["gate_ids"] == ["GATE-40", "GATE-41", "GATE-42", "GATE-43"]
         assert data["wave6_6arm_baseline_modular_pct"] == 71.7864

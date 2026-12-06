@@ -1,0 +1,741 @@
+{
+  "all_checks_passed": true,
+  "biophysics_verification": {
+    "fbr_collagen_100um_030Prel": {
+      "d_rel": 0.3,
+      "dp_o2_mmhg": 47.180864,
+      "h_um": 100.0,
+      "h_weq_um": 333.333333,
+      "p_rel": 0.3,
+      "q_pmol_min_ieq": 3.9547
+    },
+    "fbr_collagen_50um_035Prel": {
+      "d_rel": 0.35,
+      "dp_o2_mmhg": 20.22037,
+      "h_um": 50.0,
+      "h_weq_um": 142.857143,
+      "p_rel": 0.35,
+      "q_pmol_min_ieq": 3.9547
+    },
+    "il18bp_open_sink_full_4corner_modeled_plasma_envelope": {
+      "10nM_20Ld": {
+        "c_sys_ng_ml": 2171.4286,
+        "c_sys_nm": 57.1429,
+        "load_21d_mg": 199.5,
+        "release_mg_day": 7.6
+      },
+      "10nM_5Ld": {
+        "c_sys_ng_ml": 542.8571,
+        "c_sys_nm": 14.2857,
+        "load_21d_mg": 49.875,
+        "release_mg_day": 1.9
+      },
+      "25nM_20Ld_joint_upper_corner": {
+        "c_sys_ng_ml": 5428.5714,
+        "c_sys_nm": 142.8571,
+        "load_21d_mg": 498.75,
+        "release_mg_day": 19.0
+      },
+      "25nM_5Ld": {
+        "c_sys_ng_ml": 1357.1429,
+        "c_sys_nm": 35.7143,
+        "load_21d_mg": 124.6875,
+        "release_mg_day": 4.75
+      }
+    },
+    "islet_shield_n4_selectivity_cliff": {
+      "cmax_nm": 611.3188,
+      "n4_per_arm_ro_cap_pct": 1.4304,
+      "n4_req_off_target_kd_l95_um": 42.1263,
+      "pan_allele_5nm_ro_pct": 99.1887,
+      "total_apc_ro_cap_pct": 5.6
+    },
+    "linear_zwit_brush_3p0um_075Prel_baseline": {
+      "d_rel": 0.75,
+      "dp_o2_mmhg": 0.56617,
+      "h_um": 3.0,
+      "h_weq_um": 4.0,
+      "p_rel": 0.75,
+      "q_pmol_min_ieq": 3.9547
+    },
+    "linear_zwit_brush_3p0um_080Prel_baseline": {
+      "d_rel": 0.8,
+      "dp_o2_mmhg": 0.530785,
+      "h_um": 3.0,
+      "h_weq_um": 3.75,
+      "p_rel": 0.8,
+      "q_pmol_min_ieq": 3.9547
+    },
+    "linear_zwit_brush_3p5um_075Prel_1p097x_ocr": {
+      "d_rel": 0.75,
+      "dp_o2_mmhg": 0.724604,
+      "h_um": 3.5,
+      "h_weq_um": 4.666667,
+      "p_rel": 0.75,
+      "q_pmol_min_ieq": 4.338306
+    },
+    "linear_zwit_brush_3p5um_075Prel_baseline": {
+      "d_rel": 0.75,
+      "dp_o2_mmhg": 0.660532,
+      "h_um": 3.5,
+      "h_weq_um": 4.666667,
+      "p_rel": 0.75,
+      "q_pmol_min_ieq": 3.9547
+    },
+    "linear_zwit_brush_3p5um_075Prel_whole_prep_ocr": {
+      "d_rel": 0.75,
+      "dp_o2_mmhg": 0.759611,
+      "h_um": 3.5,
+      "h_weq_um": 4.666667,
+      "p_rel": 0.75,
+      "q_pmol_min_ieq": 4.5479
+    },
+    "linear_zwit_brush_3p5um_080Prel_1p097x_ocr": {
+      "d_rel": 0.8,
+      "dp_o2_mmhg": 0.679316,
+      "h_um": 3.5,
+      "h_weq_um": 4.375,
+      "p_rel": 0.8,
+      "q_pmol_min_ieq": 4.338306
+    },
+    "linear_zwit_brush_3p5um_080Prel_baseline": {
+      "d_rel": 0.8,
+      "dp_o2_mmhg": 0.619249,
+      "h_um": 3.5,
+      "h_weq_um": 4.375,
+      "p_rel": 0.8,
+      "q_pmol_min_ieq": 3.9547
+    },
+    "linear_zwit_brush_3p5um_080Prel_whole_prep_ocr": {
+      "d_rel": 0.8,
+      "dp_o2_mmhg": 0.712135,
+      "h_um": 3.5,
+      "h_weq_um": 4.375,
+      "p_rel": 0.8,
+      "q_pmol_min_ieq": 4.5479
+    },
+    "ocr_denominator_caps_pmol_min_ieq": {
+      "PURE_ENDOCRINE_1P097X_LOT_CAP": 4.338306,
+      "PURE_ENDOCRINE_BASELINE": 3.9547,
+      "WHOLE_PREP": 4.5479
+    },
+    "plga_to_3p0um_brush_o2_barrier_ratio": 6.666664,
+    "rejected_film_5p0um_075Prel": {
+      "d_rel": 0.75,
+      "dp_o2_mmhg": 0.943617,
+      "h_um": 5.0,
+      "h_weq_um": 6.666667,
+      "p_rel": 0.75,
+      "q_pmol_min_ieq": 3.9547
+    },
+    "retired_pirfenidone_plga_10p0um_040Prel": {
+      "d_rel": 0.4,
+      "dp_o2_mmhg": 3.538565,
+      "h_um": 10.0,
+      "h_weq_um": 25.0,
+      "p_rel": 0.4,
+      "q_pmol_min_ieq": 3.9547
+    },
+    "tmtd_1p5mm_sphere_catch22": {
+      "10_ieq_per_sphere": {
+        "dp_o2_mmhg": 13.7666,
+        "ieq_per_sphere": 10.0,
+        "implant_vol_ml": 147.2622,
+        "n_spheres": 50000.0,
+        "p_core_mmhg": 26.2334,
+        "passes_hypoxia_ge_15mmhg": true,
+        "passes_surgical_vol_le_50ml": false
+      },
+      "1_ieq_per_sphere": {
+        "dp_o2_mmhg": 1.3767,
+        "ieq_per_sphere": 1.0,
+        "implant_vol_ml": 1472.6216,
+        "n_spheres": 500000.0,
+        "p_core_mmhg": 38.6233,
+        "passes_hypoxia_ge_15mmhg": true,
+        "passes_surgical_vol_le_50ml": false
+      },
+      "20_ieq_per_sphere": {
+        "dp_o2_mmhg": 27.5332,
+        "ieq_per_sphere": 20.0,
+        "implant_vol_ml": 73.6311,
+        "n_spheres": 25000.0,
+        "p_core_mmhg": 12.4668,
+        "passes_hypoxia_ge_15mmhg": false,
+        "passes_surgical_vol_le_50ml": false
+      },
+      "2_ieq_per_sphere": {
+        "dp_o2_mmhg": 2.7533,
+        "ieq_per_sphere": 2.0,
+        "implant_vol_ml": 736.3108,
+        "n_spheres": 250000.0,
+        "p_core_mmhg": 37.2467,
+        "passes_hypoxia_ge_15mmhg": true,
+        "passes_surgical_vol_le_50ml": false
+      },
+      "5_ieq_per_sphere": {
+        "dp_o2_mmhg": 6.8833,
+        "ieq_per_sphere": 5.0,
+        "implant_vol_ml": 294.5243,
+        "n_spheres": 100000.0,
+        "p_core_mmhg": 33.1167,
+        "passes_hypoxia_ge_15mmhg": true,
+        "passes_surgical_vol_le_50ml": false
+      }
+    },
+    "tmtd_engineering_volume_cutoff_ml": 50.0,
+    "tmtd_max_normoxic_ieq_per_sphere": 18.1599,
+    "tmtd_min_normoxic_implant_vol_ml": 81.0921
+  },
+  "booking_a_portfolio_verification": {
+    "channel_a_dc3_hold_ccl22_retire_l82i_om50_pp": -0.291601,
+    "channel_a_dc3_hold_ccl22_retire_l82i_om75_pp": -0.145801,
+    "channel_a_dc3_retire_l82i_only_om50_pp": -0.106382,
+    "core_3arm_baseline_locked_pct": 50.7782,
+    "core_3arm_baseline_modular_pct": 54.1163,
+    "design_a_coated_route_leak_pp": 0.0,
+    "design_a_standalone_pct": 26.9961,
+    "design_d_cuff_citation_boundary": "Wymann (PMID:38844131) and Ruthsatz (PMID:39647511) support mechanistic CR1/complement plausibility only without calibrating H2=0.92->0.93; Gou et al. (PMID:41543848) is excluded as cellular hCD64 porcine aortic endothelium xenograft background.",
+    "design_d_dc2u_synthetic_bump": 0.0,
+    "design_d_h2_0p93_epistemic_classification": "UNCALIBRATED_CONDITIONAL_ENGINEERING_SENSITIVITY_NOT_EMPIRICALLY_CALIBRATED",
+    "design_d_h2_native_cap": 0.93,
+    "joint_hypothetical_sens_h1_94_970_ccl22_held_modular_pct": 77.6733,
+    "joint_hypothetical_sens_h1_94_970_plus_2xccl22_modular_pct": 78.0268,
+    "joint_hypothetical_sens_h1_94_970_plus_r4_ccl22_held_modular_pct": 78.6506,
+    "joint_hypothetical_sens_h1_94_970_plus_r4_plus_2xccl22_modular_pct": 79.0077,
+    "joint_hypothetical_sens_h1_94_970_plus_r4_plus_2xccl22_route_ceiling_pct": 82.0519,
+    "live_staged_headline_delta_pp": 0.0,
+    "live_staged_locked_pct": 72.418,
+    "live_staged_modeled_ceiling_pct": 76.7345,
+    "live_staged_modular_headline_pct": 73.5239,
+    "primary_drug_free_arch1_design_d_h2_0p92_held_ceiling_pct": 76.1402,
+    "primary_drug_free_arch1_design_d_h2_0p92_held_locked_pct": 72.0408,
+    "primary_drug_free_arch1_design_d_h2_0p92_held_modular_pct": 73.1988,
+    "primary_drug_free_arch1_design_d_h2_0p92_held_pure_mw_band_pct": [
+      72.8552,
+      73.6561
+    ],
+    "primary_drug_free_arch1_design_d_h2_0p92_held_route_ceiling_pct": 76.4739,
+    "primary_drug_free_strict_gate28a_design_d_h2_0p92_held_ceiling_pct": 75.9461,
+    "primary_drug_free_strict_gate28a_design_d_h2_0p92_held_locked_pct": 71.9012,
+    "primary_drug_free_strict_gate28a_design_d_h2_0p92_held_modular_pct": 73.0498,
+    "primary_drug_free_strict_gate28a_design_d_h2_0p92_held_pure_mw_band_pct": [
+      72.764,
+      73.3666
+    ],
+    "primary_drug_free_strict_gate28a_design_d_h2_0p92_held_route_ceiling_pct": 76.2789,
+    "primary_live_gate28a_regulated_88_to_90_only_design_d_h2_0p92_delta_vs_strict_pp": 1.0027,
+    "primary_live_gate28a_regulated_88_to_90_only_design_d_h2_0p92_held_ceiling_pct": 76.9459,
+    "primary_live_gate28a_regulated_88_to_90_only_design_d_h2_0p92_held_locked_pct": 72.9348,
+    "primary_live_gate28a_regulated_88_to_90_only_design_d_h2_0p92_held_modular_pct": 74.0524,
+    "primary_live_gate28a_regulated_88_to_90_only_design_d_h2_0p92_held_route_ceiling_pct": 77.2831,
+    "primary_policy_aligned_design_d_h2_0p92_held_fixed_source": "LIVE_REPLAYED_VIA_SHA256_PINNED_VERIFY_PHASE1_MEGAWAVE_2P24_EVAL_MEGAWAVE_STATE_MW_C5_DIMBIR_OFF",
+    "uncalibrated_conditional_design_d_h2_0p93_sensitivity_arch1_locked_pct": 72.0946,
+    "uncalibrated_conditional_design_d_h2_0p93_sensitivity_arch1_modular_pct": 73.2546,
+    "uncalibrated_conditional_design_d_h2_0p93_sensitivity_arch1_pure_mw_band_pct": [
+      72.8882,
+      73.7131
+    ],
+    "uncalibrated_conditional_design_d_h2_0p93_sensitivity_gate28a_88_to_90_modular_pct": 74.1087,
+    "uncalibrated_conditional_design_d_h2_0p93_sensitivity_strict_gate28a_locked_pct": 71.9554,
+    "uncalibrated_conditional_design_d_h2_0p93_sensitivity_strict_gate28a_modular_pct": 73.1058,
+    "uncalibrated_conditional_design_d_h2_0p93_sensitivity_strict_gate28a_pure_mw_band_pct": [
+      72.7971,
+      73.424
+    ],
+    "uncalibrated_conditional_design_d_h2_0p93_vs_0p92_delta_arch1_pp": 0.0559,
+    "uncalibrated_conditional_design_d_h2_0p93_vs_0p92_delta_gate28a_90_pp": 0.0563,
+    "uncalibrated_conditional_design_d_h2_0p93_vs_0p92_delta_strict_pp": 0.056,
+    "website_booking_a_parsed_json_verification": {
+      "parsed_asset_scope_verified": true,
+      "parsed_changelog_clause_count": 5,
+      "parsed_changelog_complete_sentence_verified": true,
+      "parsed_changelog_semantics_verified": true,
+      "parsed_core_caveat_verified": true,
+      "parsed_graveyard_card_spec_verified": true,
+      "parsed_hero_tiles_count": 4,
+      "parsed_hero_title_subtitle_verified": true,
+      "parsed_json_key_count": 30,
+      "parsed_json_sha256": "8a762e441fc323d17dfaca80adb5379daf046d3f004cb185ced7bc3d1b8c2c58",
+      "parsed_notes_bullets_count": 4,
+      "parsed_notes_canonical_verified": true,
+      "parsed_starter_pack_bullets_count": 5,
+      "parsed_starter_pack_canonical_verified": true
+    }
+  },
+  "canonical_gate41_9_receipt_chain": [
+    "B-0a",
+    "B-0b",
+    "B-1",
+    "B-2",
+    "B-2b-bench",
+    "B-0a-exact",
+    "B-2b-exact",
+    "B-3",
+    "B-4"
+  ],
+  "contribution_id": "IIP-0072",
+  "decision_id": "DEC-154",
+  "delta_k_chromosomal_edits": -1,
+  "graveyard_card_id": "GY-040",
+  "graveyard_gy040_schema_parity": {
+    "evidence_basis_class": "direct_in_silico_krogh_fick_transport_mass_balance_and_preliminary_fto_scoping",
+    "gy040_canonical_row_sha256": "a22e20dfd0968fb6e09420082bfa02c71d394df327e431ee593e1b8349b7436d",
+    "live_offgrid_guardrails_min_27_verified": true,
+    "pmid_count": 14,
+    "required_common_keys_matched": [
+      "cheapest_falsification_assay",
+      "contribution_id",
+      "curation_status",
+      "evidence_basis_class",
+      "graveyard_card_id",
+      "guardrail_id",
+      "pmids",
+      "severity_level",
+      "status",
+      "summary"
+    ],
+    "severity_level": "BLOCK",
+    "zero_id_collision_verified": true
+  },
+  "guardrail_id": "OFFGRID_GUARD_029_TMTD_1P5MM_SPHERE_KROGH_VOLUME_CATCH22_CROSSLINKED_ZWIT_FTO_AND_COLD_STORAGE_GATE41_BOUNDARY",
+  "hygiene_and_code_integrity": {
+    "ast_assert_nodes": 0,
+    "ast_bare_except_nodes": 0,
+    "ast_unhooked_json_loads_nodes": 0,
+    "consistent_bank_id_across_linked_articles_verified": true,
+    "exact_rational_fraction_derived_hard_limits_verified": true,
+    "fixed_lot_anova_homogeneity_and_per_lot_consistency_verified": true,
+    "gy040_canonical_row_sha256": "a22e20dfd0968fb6e09420082bfa02c71d394df327e431ee593e1b8349b7436d",
+    "in_memory_installed_merged_graveyard_parity_verified": true,
+    "in_memory_raw_byte_crlf_rejection_verified": true,
+    "in_memory_website_json_and_unique_tile_mutation_guards_verified": true,
+    "live_gate41_lexical_root_and_descendant_contained_read_once_exec_verified": true,
+    "mandatory_computed_or_measured_o2_regime_guard_verified": true,
+    "per_lot_observed_conditions_and_matched_controls_verified": true,
+    "public_export_hygiene_zero_internal_names": true,
+    "public_export_hygiene_zero_private_paths": true,
+    "same_article_po2_trace_min_parity_verified": true,
+    "scale_invariant_approximate_welch_fieller_verified": true,
+    "strict_duplicate_key_lossless_decimal_json_verified": true,
+    "submission_markdown_sha256s": {
+      "DEC_154_ENTRY.md": "0524603505a5ecbb3b6ce55b1f85f1efbd20e6a2233cfddb79d2b8bd7227e921",
+      "IIP_0072_SIMPLIFICATION_LINEAR_ZWIT_BRUSH_AND_DESIGN_D_IBMIR.md": "3508cdf4764077fdeee5ebe04cfd7182c6d5c0026775533e397ae2f90edaaa9a",
+      "WEBSITE_BOOKING_A_DELTA_SPEC.md": "fa5fabf380e6a9eaec2b3c94c41b1afb3c72debdac659de32118a667d5b99576"
+    },
+    "zero_disk_io_check_mode_verified": true,
+    "zero_unauthorized_gate_ids": true
+  },
+  "linked_fto_gate_id": "GATE-46-FTO",
+  "live_gate41_loader_guarantee": "LEXICAL_ROOT_AND_DESCENDANT_NO_SYMLINK_CONTAINMENT_READ_ONCE_VERIFIED_BYTES_EXEC",
+  "new_gate_ids_created": 0,
+  "partial_screen_scope": {
+    "delegated_to_external_owning_protocols_not_adjudicated_here": [
+      "sampled_lot_population_release_inference_requiring_multi_lot_gmp_replication",
+      "readout2_two_pulse_gsis_and_rule_s8_owned_by_live_wetlab_contract_py",
+      "in_vitro_3d_plvap_iec_sprouting_raw_imaging_and_morphology",
+      "unit_level_islet_recovery_and_iso10993_ftir_nmr_analytical_dossiers",
+      "canonical_gate41_9_receipt_adjudication_owned_by_live_verify_wave7_cellgemma_2p24_rebase_py",
+      "phase_a_and_phase_b_written_patent_counsel_fto_under_gate46_fto"
+    ],
+    "enforced_here": [
+      "hard_structural_gy040_and_design_a_firewall",
+      "exact_rational_biophysics_pore_hweq_ocr_crosslinker_and_mandatory_o2",
+      "per_lot_observed_physical_conditions_ocr_denominator_and_same_article_po2_trace_min_parity",
+      "globally_unique_validated_animal_id_across_arms_and_1_to_1_matched_control_bijection",
+      "fixed_tested_lots_pilot_in_vivo_ni_with_anova_homogeneity_and_per_lot_consistency_outcome_diagnostics",
+      "consistent_bank_id_and_lot_lineage_bridge_across_linked_articles",
+      "track1_only_gate41_routing_and_lexical_symlink_free_sha256_pinned_live_gate41_boundary",
+      "strict_duplicate_key_rejecting_lossless_decimal_json_parsing"
+    ],
+    "inference_target": "FIXED_TESTED_LOTS_STAGE0_PILOT_UNIQUE_ANIMAL_ID_WITH_OUTCOME_DIAGNOSTICS",
+    "ratio_interval_method": "SCALE_INVARIANT_APPROXIMATE_WELCH_FIELLER_WITH_EXACT_IBETA_STUDENT_T",
+    "screen_kind": "PARTIAL_STAGE0_BIOPHYSICS_AND_FIXED_LOT_PILOT_PRECHECK_NON_AUTHORIZING"
+  },
+  "pilot_statistical_design": {
+    "alpha_per_endpoint_max": 0.0125,
+    "alpha_per_endpoint_min": 1e-12,
+    "assay_reportable_positive_min": 1e-12,
+    "biological_unit_identity_enforcement": "One-animal-per-pouch independence is enforced structurally by study design and globally unique validated animal_id across all brush and bare-comparator rows; one-way ANOVA homogeneity (raw unrounded p >= 0.10) and per-lot margin consistency are outcome diagnostics rather than mathematical proof of independence.",
+    "calibrated_0p0125_nominal_4ep_fwer_pct": 4.907,
+    "co_primary_dossier_endpoints_count": 4,
+    "coverage_caveat": "Welch-Fieller ratio intervals are approximate under unequal variances with estimated Welch degrees of freedom; Bonferroni FWER <= 5.0% holds conditionally on valid component tests under the fixed-tested-lots pilot design.",
+    "in_vivo_endpoints_enforced_in_partial_screen": [
+      "collagen_um",
+      "alpha_sma_ratio",
+      "perfused_mvd_ratio",
+      "retention_28d_pct",
+      "delamination_events"
+    ],
+    "inference_target": "FIXED_TESTED_LOTS_STAGE0_PILOT_UNIQUE_ANIMAL_ID_WITH_OUTCOME_DIAGNOSTICS",
+    "inter_lot_homogeneity_f_test_p_min": 0.1,
+    "min_independent_lots_both_arms": 2,
+    "min_independent_units_per_lot_both_arms": 4,
+    "population_sampled_lot_release_note": "Formal population sampled-lot release inference requires multi-lot GMP replication under owning Stage-0/GMP qualification protocols.",
+    "ratio_estimand_method": "SCALE_INVARIANT_OVERFLOW_SAFE_APPROXIMATE_TWO_SAMPLE_WELCH_FIELLER_EXACT_IBETA_STUDENT_T",
+    "uncalibrated_0p05_nominal_4ep_fwer_pct": 18.5494
+  },
+  "pinned_live_gate41_script_sha256": "dec2b98b1ad53212ad9f75ee366ccf7ed6ff62483981ba95a432d23fc96f1d23",
+  "policy_evaluator_self_tests": {
+    "all_passed": true,
+    "offline_precheck_permanently_non_authorizing": true,
+    "passed_cases": 146,
+    "total_cases": 146,
+    "zero_fake_test_doubles": true
+  },
+  "portable_payload_sha256": "788efc1de04aba0aaabb004a36a660b59096a922990279e4d5cc84bc359f60bd",
+  "schema_version": "openislet_iip0072_verification_receipt_v1.6.0",
+  "stage0_ev_verification": {
+    "design_d_h2_0p92_held_fixed_live_replayed_ev_comparison": {
+      "Optimistic_Sensitivity_Upper_p_hold_0p00": {
+        "Arch1_CCL22_Held": {
+          "delta_vs_w7_192st_pp": 0.0284,
+          "modular_pct": 66.3328
+        },
+        "Strict_Gate28A_CCL22_Held": {
+          "delta_vs_w7_192st_pp": -0.0025,
+          "modular_pct": 66.3019
+        }
+      },
+      "Wave7_Parity_Honest_Central": {
+        "Arch1_CCL22_Held": {
+          "delta_vs_mw_c5b_weighted_p0_pp": -0.0122,
+          "p_hold_0p00_modular_pct": 64.3206,
+          "p_hold_0p50_modular_pct": 64.2195,
+          "p_hold_1p00_modular_pct": 64.1183,
+          "retired_gate40_counterfactual_3072st_modular_pct": 64.5285
+        },
+        "Strict_Gate28A_CCL22_Held": {
+          "delta_vs_mw_c5b_weighted_p0_pp": -0.0122,
+          "p_hold_0p00_modular_pct": 64.3117,
+          "p_hold_0p50_modular_pct": 64.2105,
+          "p_hold_1p00_modular_pct": 64.1094,
+          "retired_gate40_counterfactual_3072st_modular_pct": 64.5195
+        }
+      },
+      "p5b_weight": 0.0
+    },
+    "ev_includes_conditional_mw_c5b_design_d_h2_0p93_branch": true,
+    "live_wave7_192state_ev_pct": {
+      "Central": 64.4372,
+      "Conservative": 62.6874,
+      "Upper": 66.3044
+    },
+    "mw_c5b_scenario_prior_weights": {
+      "Optimistic_Sensitivity": {
+        "Central": 0.55,
+        "Conservative": 0.45,
+        "Upper": 0.65
+      },
+      "Wave7_Parity_Honest": {
+        "Central": 0.45,
+        "Conservative": 0.35,
+        "Upper": 0.55
+      },
+      "Wave7_Parity_Strict_p5b_0p35": {
+        "Central": 0.35,
+        "Conservative": 0.25,
+        "Upper": 0.45
+      }
+    },
+    "retired_gate40_counterfactual_3072st_central": {
+      "Arch1_CCL22_Held": {
+        "delta_vs_w7_pp": 0.1035,
+        "modular_pct": 64.5408
+      },
+      "Strict_Gate28A_CCL22_Held": {
+        "delta_vs_w7_pp": 0.0946,
+        "modular_pct": 64.5318
+      }
+    },
+    "tristate_hold_aware_2304state_ev": {
+      "Optimistic_Sensitivity": {
+        "Arch1_CCL22_Held": {
+          "Central": {
+            "p_hold_0p00_all_nonpass_eligible_upper_sensitivity": {
+              "delta_vs_w7_192st_pp": 0.0821,
+              "modular_pct": 64.5193
+            },
+            "p_hold_0p25": {
+              "delta_vs_w7_192st_pp": 0.0471,
+              "modular_pct": 64.4843
+            },
+            "p_hold_0p50": {
+              "delta_vs_w7_192st_pp": 0.0121,
+              "modular_pct": 64.4493
+            },
+            "p_hold_0p75": {
+              "delta_vs_w7_192st_pp": -0.0229,
+              "modular_pct": 64.4143
+            },
+            "p_hold_1p00_no_fallback_credit_endpoint": {
+              "delta_vs_w7_192st_pp": -0.0579,
+              "modular_pct": 64.3793
+            }
+          },
+          "Conservative": {
+            "p_hold_0p00_all_nonpass_eligible_upper_sensitivity": {
+              "delta_vs_w7_192st_pp": 0.1266,
+              "modular_pct": 62.814
+            },
+            "p_hold_0p25": {
+              "delta_vs_w7_192st_pp": 0.095,
+              "modular_pct": 62.7824
+            },
+            "p_hold_0p50": {
+              "delta_vs_w7_192st_pp": 0.0634,
+              "modular_pct": 62.7508
+            },
+            "p_hold_0p75": {
+              "delta_vs_w7_192st_pp": 0.0318,
+              "modular_pct": 62.7193
+            },
+            "p_hold_1p00_no_fallback_credit_endpoint": {
+              "delta_vs_w7_192st_pp": 0.0002,
+              "modular_pct": 62.6877
+            }
+          },
+          "Upper": {
+            "p_hold_0p00_all_nonpass_eligible_upper_sensitivity": {
+              "delta_vs_w7_192st_pp": 0.0503,
+              "modular_pct": 66.3546
+            },
+            "p_hold_0p25": {
+              "delta_vs_w7_192st_pp": 0.017,
+              "modular_pct": 66.3214
+            },
+            "p_hold_0p50": {
+              "delta_vs_w7_192st_pp": -0.0163,
+              "modular_pct": 66.2881
+            },
+            "p_hold_0p75": {
+              "delta_vs_w7_192st_pp": -0.0496,
+              "modular_pct": 66.2548
+            },
+            "p_hold_1p00_no_fallback_credit_endpoint": {
+              "delta_vs_w7_192st_pp": -0.0829,
+              "modular_pct": 66.2215
+            }
+          }
+        },
+        "Strict_Gate28A_CCL22_Held": {
+          "Central": {
+            "p_hold_0p00_all_nonpass_eligible_upper_sensitivity": {
+              "delta_vs_w7_192st_pp": 0.0693,
+              "modular_pct": 64.5065
+            },
+            "p_hold_0p25": {
+              "delta_vs_w7_192st_pp": 0.0343,
+              "modular_pct": 64.4715
+            },
+            "p_hold_0p50": {
+              "delta_vs_w7_192st_pp": -0.0007,
+              "modular_pct": 64.4365
+            },
+            "p_hold_0p75": {
+              "delta_vs_w7_192st_pp": -0.0357,
+              "modular_pct": 64.4015
+            },
+            "p_hold_1p00_no_fallback_credit_endpoint": {
+              "delta_vs_w7_192st_pp": -0.0707,
+              "modular_pct": 64.3665
+            }
+          },
+          "Conservative": {
+            "p_hold_0p00_all_nonpass_eligible_upper_sensitivity": {
+              "delta_vs_w7_192st_pp": 0.1228,
+              "modular_pct": 62.8103
+            },
+            "p_hold_0p25": {
+              "delta_vs_w7_192st_pp": 0.0912,
+              "modular_pct": 62.7787
+            },
+            "p_hold_0p50": {
+              "delta_vs_w7_192st_pp": 0.0597,
+              "modular_pct": 62.7471
+            },
+            "p_hold_0p75": {
+              "delta_vs_w7_192st_pp": 0.0281,
+              "modular_pct": 62.7155
+            },
+            "p_hold_1p00_no_fallback_credit_endpoint": {
+              "delta_vs_w7_192st_pp": -0.0035,
+              "modular_pct": 62.6839
+            }
+          },
+          "Upper": {
+            "p_hold_0p00_all_nonpass_eligible_upper_sensitivity": {
+              "delta_vs_w7_192st_pp": 0.0194,
+              "modular_pct": 66.3238
+            },
+            "p_hold_0p25": {
+              "delta_vs_w7_192st_pp": -0.0139,
+              "modular_pct": 66.2905
+            },
+            "p_hold_0p50": {
+              "delta_vs_w7_192st_pp": -0.0472,
+              "modular_pct": 66.2572
+            },
+            "p_hold_0p75": {
+              "delta_vs_w7_192st_pp": -0.0805,
+              "modular_pct": 66.2239
+            },
+            "p_hold_1p00_no_fallback_credit_endpoint": {
+              "delta_vs_w7_192st_pp": -0.1138,
+              "modular_pct": 66.1906
+            }
+          }
+        }
+      },
+      "Wave7_Parity_Honest": {
+        "Arch1_CCL22_Held": {
+          "Central": {
+            "p_hold_0p00_all_nonpass_eligible_upper_sensitivity": {
+              "delta_vs_w7_192st_pp": -0.1043,
+              "modular_pct": 64.3329
+            },
+            "p_hold_0p25": {
+              "delta_vs_w7_192st_pp": -0.1549,
+              "modular_pct": 64.2823
+            },
+            "p_hold_0p50": {
+              "delta_vs_w7_192st_pp": -0.2055,
+              "modular_pct": 64.2317
+            },
+            "p_hold_0p75": {
+              "delta_vs_w7_192st_pp": -0.2561,
+              "modular_pct": 64.1811
+            },
+            "p_hold_1p00_no_fallback_credit_endpoint": {
+              "delta_vs_w7_192st_pp": -0.3067,
+              "modular_pct": 64.1306
+            }
+          },
+          "Conservative": {
+            "p_hold_0p00_all_nonpass_eligible_upper_sensitivity": {
+              "delta_vs_w7_192st_pp": -0.0697,
+              "modular_pct": 62.6178
+            },
+            "p_hold_0p25": {
+              "delta_vs_w7_192st_pp": -0.1128,
+              "modular_pct": 62.5747
+            },
+            "p_hold_0p50": {
+              "delta_vs_w7_192st_pp": -0.1559,
+              "modular_pct": 62.5316
+            },
+            "p_hold_0p75": {
+              "delta_vs_w7_192st_pp": -0.1989,
+              "modular_pct": 62.4885
+            },
+            "p_hold_1p00_no_fallback_credit_endpoint": {
+              "delta_vs_w7_192st_pp": -0.242,
+              "modular_pct": 62.4454
+            }
+          },
+          "Upper": {
+            "p_hold_0p00_all_nonpass_eligible_upper_sensitivity": {
+              "delta_vs_w7_192st_pp": -0.127,
+              "modular_pct": 66.1774
+            },
+            "p_hold_0p25": {
+              "delta_vs_w7_192st_pp": -0.1794,
+              "modular_pct": 66.125
+            },
+            "p_hold_0p50": {
+              "delta_vs_w7_192st_pp": -0.2318,
+              "modular_pct": 66.0726
+            },
+            "p_hold_0p75": {
+              "delta_vs_w7_192st_pp": -0.2841,
+              "modular_pct": 66.0203
+            },
+            "p_hold_1p00_no_fallback_credit_endpoint": {
+              "delta_vs_w7_192st_pp": -0.3365,
+              "modular_pct": 65.9679
+            }
+          }
+        },
+        "Strict_Gate28A_CCL22_Held": {
+          "Central": {
+            "p_hold_0p00_all_nonpass_eligible_upper_sensitivity": {
+              "delta_vs_w7_192st_pp": -0.1133,
+              "modular_pct": 64.3239
+            },
+            "p_hold_0p25": {
+              "delta_vs_w7_192st_pp": -0.1639,
+              "modular_pct": 64.2733
+            },
+            "p_hold_0p50": {
+              "delta_vs_w7_192st_pp": -0.2144,
+              "modular_pct": 64.2228
+            },
+            "p_hold_0p75": {
+              "delta_vs_w7_192st_pp": -0.265,
+              "modular_pct": 64.1722
+            },
+            "p_hold_1p00_no_fallback_credit_endpoint": {
+              "delta_vs_w7_192st_pp": -0.3156,
+              "modular_pct": 64.1216
+            }
+          },
+          "Conservative": {
+            "p_hold_0p00_all_nonpass_eligible_upper_sensitivity": {
+              "delta_vs_w7_192st_pp": -0.0723,
+              "modular_pct": 62.6151
+            },
+            "p_hold_0p25": {
+              "delta_vs_w7_192st_pp": -0.1154,
+              "modular_pct": 62.572
+            },
+            "p_hold_0p50": {
+              "delta_vs_w7_192st_pp": -0.1585,
+              "modular_pct": 62.5289
+            },
+            "p_hold_0p75": {
+              "delta_vs_w7_192st_pp": -0.2016,
+              "modular_pct": 62.4858
+            },
+            "p_hold_1p00_no_fallback_credit_endpoint": {
+              "delta_vs_w7_192st_pp": -0.2447,
+              "modular_pct": 62.4427
+            }
+          },
+          "Upper": {
+            "p_hold_0p00_all_nonpass_eligible_upper_sensitivity": {
+              "delta_vs_w7_192st_pp": -0.1484,
+              "modular_pct": 66.156
+            },
+            "p_hold_0p25": {
+              "delta_vs_w7_192st_pp": -0.2008,
+              "modular_pct": 66.1036
+            },
+            "p_hold_0p50": {
+              "delta_vs_w7_192st_pp": -0.2531,
+              "modular_pct": 66.0512
+            },
+            "p_hold_0p75": {
+              "delta_vs_w7_192st_pp": -0.3055,
+              "modular_pct": 65.9989
+            },
+            "p_hold_1p00_no_fallback_credit_endpoint": {
+              "delta_vs_w7_192st_pp": -0.3579,
+              "modular_pct": 65.9465
+            }
+          }
+        }
+      }
+    }
+  },
+  "strict_gate42_uncoated_only_enforced": true,
+  "upstream_phase1_receipt_pins": {
+    "all_15_phase1_flags_verified": true,
+    "allow_c_on_passive_zwit_overlay_operative_default": false,
+    "file_sha256": "00632b86f0f4b183f52a657668358cce3310889ff92084cf38a6a05806b6af3c",
+    "live_design_d_h2_0p92_held_fixed_replay_verified": true,
+    "live_evaluator_receipt_parity_max_abs_err_le_1e_12": true,
+    "pinned_phase1_script_sha256": "d884276e3073e374d1dd6b05aa2173849bc09d199a7631becd90edcc3aedde03",
+    "portable_payload_sha256": "b50d6c6ff524ce9c271307979a0ffac3801aad0ba5938c9c3cfb562fe9b0e454",
+    "schema_version": "openislet_phase1_megawave_w8_w9_receipt_v1.5.0"
+  }
+}

@@ -1,0 +1,1175 @@
+{
+  "all_checks_passed": true,
+  "amended_gate_id": "GATE-43",
+  "contribution_id": "IIP-0071",
+  "decision_id": "DEC-153",
+  "delta_b_base_edits": 0,
+  "delta_k_chromosomal_edits": 0,
+  "governance_booking": "BOOKING_A_PATH1_STRICT_GATE28A",
+  "layout_invariant_receipt": true,
+  "new_gate_ids_minted": 0,
+  "new_graveyard_ids_minted": 0,
+  "pinned_base_gate43_protocol_sha256": "32e3c976870d6cbc0237b37628b45a0f8fde8de3cdf6c321c5a24031f3293e31",
+  "pinned_folded_gate43_protocol_sha256": "c8301eb3d6a7523a557dc9c4b9dd07616339099fdb815d6778433701d8413d87",
+  "pinned_gate43_amendment_bundle_sha256": "aa48f9664abcb1896b545c03a65fdd7e1700db89e9a3e280711ef47d7a080c37",
+  "pinned_live_gate43_script_sha256": "dec2b98b1ad53212ad9f75ee366ccf7ed6ff62483981ba95a432d23fc96f1d23",
+  "portable_payload_sha256": "735accc1bf6aa11446ad62fd0720cde5985f72a0afe715db258b952274a576d3",
+  "rejected_candidates": [
+    "CD24",
+    "CD24_KI",
+    "MGL-3196",
+    "RESMETIROM",
+    "RNLS",
+    "RNLS_KO",
+    "ST6GAL1",
+    "TXNIP",
+    "TXNIP_KO"
+  ],
+  "schema_version": "openislet_iip0071_gate43_maturation_comparators_v14.0.0",
+  "section_a_second_pulse_biophysics": {
+    "applied_as_assay_acceptance_gate": false,
+    "estimand_distinction_note": "Intrinsic net2/net1 cutoffs (0.5665518 at tau=3 min; 0.6863751 at tau=4 min) differ from the corresponding carryover-contaminated observed ratios at modeled SI2=2.0 (0.3689088 and 0.4306517) because High1 carryover raises Low2 more than High2. Both are reported strictly as illustrative model sensitivities; assay acceptance rests strictly on measured SI1, SI2, Peak1/Basal1, KCl, Gate 0M, Fieller, and Gate Resp-1 OCR.",
+    "gate_resp1_ocr_guardrails": {
+      "max_lot_ocr_ratio_and_u95": 1.097,
+      "min_snr_over_0p20_mmhg_noise": 5.0,
+      "pure_endocrine_cap_pmol_min_ieq": 3.9547,
+      "se_floor": 0.015,
+      "u95_hard_fail_ceiling": 1.5,
+      "whole_prep_cap_pmol_min_ieq": 4.5479,
+      "worst_face_o2_floor_mmhg": 15.0
+    },
+    "illustrative_model_sensitivity_only": true,
+    "min_net2_over_net1_for_si2_ge_2": {
+      "tau_2min": {
+        "corresponding_observed_net2_over_net1_7dp": 0.303516,
+        "corresponding_observed_net2_over_net1_at_si2_2": 0.303515999,
+        "min_intrinsic_net2_over_net1_7dp": 0.4367203,
+        "min_intrinsic_net2_over_net1_display_3dp": 0.437,
+        "min_intrinsic_net2_over_net1_exact": 0.4367202818316886,
+        "modeled_h2_obs_at_si2_2": 23.674248,
+        "modeled_l2_obs_at_si2_2": 11.837124,
+        "si2_at_display_3dp_intrinsic": 2.0009216,
+        "si2_at_exact_intrinsic_threshold": 2.0,
+        "si2_at_minus_0p005_intrinsic": 1.983526,
+        "t50_min_2dp": 1.39,
+        "t50_min_exact": 1.386294,
+        "tau_min": 2.0
+      },
+      "tau_3min": {
+        "corresponding_observed_net2_over_net1_7dp": 0.3689088,
+        "corresponding_observed_net2_over_net1_at_si2_2": 0.3689088209,
+        "min_intrinsic_net2_over_net1_7dp": 0.5665518,
+        "min_intrinsic_net2_over_net1_display_3dp": 0.567,
+        "min_intrinsic_net2_over_net1_exact": 0.5665518256477786,
+        "modeled_h2_obs_at_si2_2": 28.774888,
+        "modeled_l2_obs_at_si2_2": 14.387444,
+        "si2_at_display_3dp_intrinsic": 2.0012149,
+        "si2_at_exact_intrinsic_threshold": 2.0,
+        "si2_at_minus_0p005_intrinsic": 1.986447,
+        "t50_min_2dp": 2.08,
+        "t50_min_exact": 2.079442,
+        "tau_min": 3.0
+      },
+      "tau_4min": {
+        "corresponding_observed_net2_over_net1_7dp": 0.4306517,
+        "corresponding_observed_net2_over_net1_at_si2_2": 0.430651678,
+        "min_intrinsic_net2_over_net1_7dp": 0.6863751,
+        "min_intrinsic_net2_over_net1_display_3dp": 0.686,
+        "min_intrinsic_net2_over_net1_exact": 0.6863750888936935,
+        "modeled_h2_obs_at_si2_2": 33.590831,
+        "modeled_l2_obs_at_si2_2": 16.795415,
+        "si2_at_display_3dp_intrinsic": 1.999129,
+        "si2_at_exact_intrinsic_threshold": 2.0,
+        "si2_at_minus_0p005_intrinsic": 1.98839,
+        "t50_min_2dp": 2.77,
+        "t50_min_exact": 2.772589,
+        "tau_min": 4.0
+      },
+      "tau_5min": {
+        "corresponding_observed_net2_over_net1_7dp": 0.4869941,
+        "corresponding_observed_net2_over_net1_at_si2_2": 0.4869940541,
+        "min_intrinsic_net2_over_net1_7dp": 0.7915129,
+        "min_intrinsic_net2_over_net1_display_3dp": 0.792,
+        "min_intrinsic_net2_over_net1_exact": 0.7915129014105903,
+        "modeled_h2_obs_at_si2_2": 37.985536,
+        "modeled_l2_obs_at_si2_2": 18.992768,
+        "si2_at_display_3dp_intrinsic": 2.0010002,
+        "si2_at_exact_intrinsic_threshold": 2.0,
+        "si2_at_minus_0p005_intrinsic": 1.989733,
+        "t50_min_2dp": 3.47,
+        "t50_min_exact": 3.465736,
+        "tau_min": 5.0
+      }
+    },
+    "model_sensitivity_role": "ILLUSTRATIVE_MODEL_SENSITIVITY_ONLY_NOT_ASSAY_ACCEPTANCE_GATE",
+    "reference_parameters": {
+      "L2_base": 6.64,
+      "T_H2_min": 20.0,
+      "T_L2_min": 15.0,
+      "age1w3_net2_over_net1": 0.78,
+      "net1": 39.0,
+      "target1_net2_over_net1": 0.188462
+    },
+    "si2_sweep_matrix": {
+      "0.1885": {
+        "tau_0m": 2.107154,
+        "tau_1m": 1.514232,
+        "tau_2m": 1.182184,
+        "tau_3m": 0.975216,
+        "tau_4m": 0.843903,
+        "tau_5m": 0.761765
+      },
+      "0.3500": {
+        "tau_0m": 3.055723,
+        "tau_1m": 2.195888,
+        "tau_2m": 1.714281,
+        "tau_3m": 1.412994,
+        "tau_4m": 1.218916,
+        "tau_5m": 1.093392
+      },
+      "0.5000": {
+        "tau_0m": 3.936747,
+        "tau_1m": 2.829005,
+        "tau_2m": 2.208489,
+        "tau_3m": 1.819598,
+        "tau_4m": 1.567225,
+        "tau_5m": 1.401404
+      },
+      "0.6500": {
+        "tau_0m": 4.817771,
+        "tau_1m": 3.462122,
+        "tau_2m": 2.702697,
+        "tau_3m": 2.226203,
+        "tau_4m": 1.915535,
+        "tau_5m": 1.709416
+      },
+      "0.7800": {
+        "tau_0m": 5.581325,
+        "tau_1m": 4.010823,
+        "tau_2m": 3.13101,
+        "tau_3m": 2.578593,
+        "tau_4m": 2.217403,
+        "tau_5m": 1.976359
+      }
+    },
+    "verified": true
+  },
+  "section_b2_cli_and_installed_layout_tests": {
+    "cases": [
+      {
+        "case": "CLI01_in_memory_raw_byte_crlf_rejected",
+        "ok": true
+      },
+      {
+        "case": "CLI02_check_and_write_mutually_exclusive",
+        "ok": true
+      },
+      {
+        "case": "CLI03_unfolded_baseline_layout_fails_installed_check",
+        "ok": true
+      },
+      {
+        "case": "CLI04a_keyword_only_dummy_gate43_fails_installed_check",
+        "ok": true
+      },
+      {
+        "case": "CLI04b_first_author_only_bibliography_stub_fails_installed_check",
+        "ok": true
+      },
+      {
+        "case": "CLI04c_missing_corpus_manifest_rows_fails_installed_check",
+        "ok": true
+      },
+      {
+        "case": "CLI04d_complete_folded_installed_layout_and_tamper_verified",
+        "ok": true
+      },
+      {
+        "case": "CLI04e_closed_corpus_schema_and_duplicate_key_rejected",
+        "ok": true
+      },
+      {
+        "case": "CLI05_pinned_live_gate43_sha256_and_no_fallback_root",
+        "ok": true
+      }
+    ],
+    "in_memory_zero_disk_io": true,
+    "tests_passed": 9,
+    "tests_total": 9,
+    "verified": true
+  },
+  "section_b_gate43_amendment_adjudicator_tests": {
+    "cases": [
+      {
+        "case": "T01_pure_legacy_gate43_exact_contract_preserved",
+        "ok": true,
+        "verdict": "PASS_DESCRIPTIVE_PILOT_ZERO_ODDS_GY037_WARN_RETAINED"
+      },
+      {
+        "case": "T02_disabled_new_modes_without_legacy_evidence_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T03_offline_gc1_plus_chronic_tepp46_partial_descriptive_screen",
+        "ok": true,
+        "verdict": "PARTIAL_DESCRIPTIVE_SCREEN_NON_AUTHORIZING"
+      },
+      {
+        "case": "T04_resolved_in_memory_archive_d2_descriptive_pass",
+        "ok": true,
+        "verdict": "DESCRIPTIVE_SCREEN_PASS_NON_AUTHORIZING"
+      },
+      {
+        "case": "T05_resolved_archive_o2_clock_mismatch_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T06_offline_gc1_plus_wy14643_exploratory_partial_screen",
+        "ok": true,
+        "verdict": "PARTIAL_DESCRIPTIVE_SCREEN_NON_AUTHORIZING"
+      },
+      {
+        "case": "T07_unavailable_live_gate43_returns_hold",
+        "ok": true,
+        "verdict": "HOLD"
+      },
+      {
+        "case": "T08_legacy_gate43_failure_propagates",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T09_unauthorized_injected_legacy_evaluator_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T10_test_double_returning_none_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T11_test_double_unapproved_verdict_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T12_d1_arm_c_skipped_interior_point_contradictory_perfusate_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T13_d1_arm_c_stabilized_basal1_60x_arm_a_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T14_d1_arm_c_stabilized_basal1_3x_arm_a_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T15_d1_arm_c_quantified_0p8nm_t3_contamination_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T16_d1_arm_c_media_changes_clustered_2_seconds_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T17_d1_arm_c_missing_clocks_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T18_d1_arm_c_missing_chemistry_sample_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T19_d1_arm_c_placeholder_trace_digest_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T20_d1_arm_c_t3_lloq_0p90nm_exceeds_live_0p50nm_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T21_d1_arm_c_high2_preceding_high1_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T22_d1_arm_c_unrelated_plate_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T23_d1_arm_c_substituted_arm_a_denominator_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T24_d1_arm_c_missing_longitudinal_history_hold",
+        "ok": true,
+        "verdict": "HOLD"
+      },
+      {
+        "case": "T25_arm_c_24h_swap_locks_senescence_not_interpretable",
+        "ok": true,
+        "verdict": "PARTIAL_DESCRIPTIVE_SCREEN_NON_AUTHORIZING"
+      },
+      {
+        "case": "T26_arm_c_stage7_initiation_lt_7d_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T27_d1_arm_c_array_exposure_mode_no_typeerror",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T28_d2_media_dict_product_id_no_typeerror",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T29_observed_net2_0p45_with_si2_ge_2_not_gated_by_intrinsic_0p567",
+        "ok": true,
+        "verdict": "PARTIAL_DESCRIPTIVE_SCREEN_NON_AUTHORIZING"
+      },
+      {
+        "case": "T30_forbid_arm_c_keys_when_not_attempted",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T31_explicit_null_arm_c_status_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T32_d2_media_copied_40mmhg_into_100mmhg_same_lot_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T33_d2_media_repeated_washout_injection_id_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T34_d2_media_inconsistent_washout_lloq_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T35_d2_media_ocr_unrelated_exposure_run_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T36_d2_media_ocr_repeated_specimen_across_lots_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T37_d2_media_ocr_qc_controls_failed_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T38_d2_media_point_ratio_0p06882_fieller_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T39_d2_media_1e160_overflow_block_rejected_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T40_d2_media_washout_lloq_10nm_exceeds_5nm_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T41_d2_media_washout_future_2045_date_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T42_d2_media_washout_after_assay_start_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T43_d2_media_shared_washout_chromatogram_across_lots_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T44_d2_media_six_rows_same_block_id_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T45_d2_media_copied_40mmhg_series_only_across_lots_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T46_d2_media_stabilized_basal1_over_peak1_gt_0p15_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T47_d2_media_f_gsis_2_impossible_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T48_d2_media_sphericity_2_impossible_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T49_d2_media_negative_dp90_impossible_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T50_d2_media_non_canonical_product_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T51_zero_variance_blocks_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T52_raw_recomputed_si1_2p5_below_3p0_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T53_raw_recomputed_si2_below_2p0_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T54_raw_recomputed_gate0m_t90_gt_3p0_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T55_raw_recomputed_gate0m_glucagon_below_2p0_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T56_gate_resp1_pure_ocr_exceeds_3p9547_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T57_gate_resp1_whole_ocr_exceeds_4p5479_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T58_gate_resp1_ratio_exceeds_1p097_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T59_gate_resp1_u95_gt_1p097_hold_derating",
+        "ok": true,
+        "verdict": "HOLD"
+      },
+      {
+        "case": "T60_gate_resp1_identical_specimen_id_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T61_d2_media_copied_ocr_replicates_only_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T62_acute_tepp46_disallowed_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T63_wy14643_non_exploratory_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T64_wy14643_prelab_credit_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T65_gy024_alk5i_continued_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T66_reject_resmetirom_arm_c",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T67_reject_rnls_ko",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T68_reject_txnip_ko",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T69_reject_st6gal1",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T70_reject_cd24_ki",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T71_nan_injection_clean_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T72_unreferred_ki67_elevation_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T73_d1_arm_c_empty_archive_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T74_resolved_archive_numeric_contradiction_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T75_cross_o2_copied_treated_with_tweaked_ctrl_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T76_d2_archive_summary_only_without_chronological_traces_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T77a_d2_archive_missing_washout_chromatogram_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T77b_d2_archive_missing_oxygen_trace_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T78a_d2_administered_conc_out_of_bounds_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T78b_d2_media_identity_unsupported_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T79a_d1_complete_archive_6_of_6_descriptive_pass",
+        "ok": true,
+        "verdict": "DESCRIPTIVE_SCREEN_PASS_NON_AUTHORIZING"
+      },
+      {
+        "case": "T79b_d1_missing_gsis_archive_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T80_d1_archive_chem_bloq_disagreement_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T81_resp1_control_53p55pct_cv_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T82_resp1_moderate_ctrl_cv_pushes_fieller_u95_above_1p097_hold",
+        "ok": true,
+        "verdict": "HOLD"
+      },
+      {
+        "case": "T83a_d1_low1_gt_2x_with_passing_basal1_emits_low1_not_basal1",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T83b_d1_low1_gt_1p25x_with_passing_basal1_emits_low1_hold_not_basal1",
+        "ok": true,
+        "verdict": "HOLD"
+      },
+      {
+        "case": "T84a_d1_t3_exact_equality_at_lloq_passes_inclusive_rule",
+        "ok": true,
+        "verdict": "DESCRIPTIVE_SCREEN_PASS_NON_AUTHORIZING"
+      },
+      {
+        "case": "T84b_d1_t3_0p21_above_lloq_fails",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T84c_d1_t3_non_bloq_below_lloq_fails",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T85_combined_d1_plus_d2_complete_54_artifact_archive_pass",
+        "ok": true,
+        "verdict": "DESCRIPTIVE_SCREEN_PASS_NON_AUTHORIZING"
+      },
+      {
+        "case": "T86_d2_archive_high1_peak_at_20min_rejects_submitted_5p15min_peak",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T87_d2_archive_stepdown_rebound_0p1000005_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T88_d2_archive_glucagon_trace_conflict_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T89a_d2_washout_archive_conflicting_media_identity_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T89b_d2_swapped_bank_and_matched_control_against_unchanged_archive_fail",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T90a_d1_t3_0p2000005_signed_and_archive_fails_despite_0p20_summary",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T90b_d1_t3_0p2000005_submitted_fails_zero_slack",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T90c_d1_t3_0p1999995_non_bloq_fails_zero_slack",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T91_d2_oxygen_archive_14p9999999_fails_zero_slack",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T92_d1_missing_endpoint_chem_exposes_unresolved_role_and_resolved_false",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T93_d2_missing_washout_exposes_unresolved_role_and_resolved_false",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T94a_d2_derived_archive_t90_u95_gt_3_rejects_passing_submitted_summary",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T94b_d2_exact_rational_rebound_1e_minus_30_above_0p10_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T95a_d2_replicated_glucagon_trace_across_18_blocks_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T95b_d2_reused_component_specimen_id_across_blocks_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T96_d2_washout_archive_post_assay_acquisition_time_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T97a_d2_high2_span_0p0001min_fails_phase_coverage",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T97b_d2_matched_control_timing_shift_5min_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T98_duplicate_key_archive_json_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T99a_d2_copied_ctrl_ocr_vector_into_same_lot_treated_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T99b_d2_physically_valid_ratio_1p0_distinct_ocr_replicates_passes",
+        "ok": true,
+        "verdict": "DESCRIPTIVE_SCREEN_PASS_NON_AUTHORIZING"
+      },
+      {
+        "case": "T100_d2_isolated_ctrl_stepdown_shift_4min_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T101a_d2_high2_glucose_14p99999999999999999_sub64_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T101b_d2_glucagon_high_glucose_14p99999999999999999_sub64_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T101c_d2_low2_glucose_3p50000000000000001_sub64_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T102a_d2_clustered_glucagon_15p00_15p05_25p00_archive_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T102b_d2_mild_asymmetric_glucagon_duration_weighted_below_2x_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T103a_d2_oxygen_trace_shifted_0p66ms_burst_at_minus_10000min_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T103b_d2_oxygen_trace_wrong_stratum_100mmhg_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T103c_d2_oxygen_trace_clustered_burst_plus_trailing_endpoint_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T104a_d2_two_point_glucagon_0_5_and_15_20_full_36block_archive_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T104b_d2_glucagon_unanchored_far_earlier_stimulus_onset_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T105a_d2_oxygen_trace_post_acquisition_sample_125530_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T105b_d2_oxygen_trace_early_acquisition_before_declared_end_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T106a_d2_matched_two_point_high2_190min_sparse_extension_full_36block_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T106b_d2_three_plus_point_high2_30min_exceeds_protocol_max_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T106c_d2_valid_65min_perifusion_vs_55min_oxygen_window_unaligned_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T106d_d1_two_point_high2_190min_sparse_extension_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T107a_utc_parser_1_to_6_fractional_digits_portable_exact_boundary_pass",
+        "ok": true,
+        "verdict": "DESCRIPTIVE_SCREEN_PASS_NON_AUTHORIZING"
+      },
+      {
+        "case": "T107b_d2_oxygen_900ns_submicrosecond_7digit_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T107b_d2_oxygen_900ns_submicrosecond_9digit_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T107c_d2_oxygen_1us_early_acquisition_exact_boundary_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T108a_d2_stepdown_lopsided_0p825_5p90_cadence_full_36block_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T108b_d2_stepdown_late_start_5p25min_full_36block_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T108c_d2_stepdown_pre_observation_t90_at_4p50min_undershoot_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T109a_d2_uneven_high1_arithmetic_si1_gt3_vs_trapezoidal_lt3_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T109b_d2_uneven_high1_inflated_arithmetic_summary_rejected_against_trapezoidal_archive",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T110a_d1_low_signal_4e8_copied_arm_a_1p6e7_fails_relative_reconciliation",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T110b_d1_low_signal_4e8_exact_owner_arm_a_scale_invariant_pass",
+        "ok": true,
+        "verdict": "DESCRIPTIVE_SCREEN_PASS_NON_AUTHORIZING"
+      },
+      {
+        "case": "T110c_d1_low_signal_exact_live_owner_denominator_beats_0p5ppm_copy_drift",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T111_d2_chronic_tepp46_6d_minus_50ms_fails_exact_timedelta",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T112_d2_o2_metadata_40p000001_plus_1e39_exact_fraction_fails_closed",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T113_d2_archive_extreme_pos_exp_returns_typed_json_invalid",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T113_d2_archive_extreme_neg_exp_returns_typed_json_invalid",
+        "ok": true,
+        "verdict": "FAIL"
+      },
+      {
+        "case": "T113_d2_archive_deep_nesting_1200_returns_typed_json_invalid",
+        "ok": true,
+        "verdict": "FAIL"
+      }
+    ],
+    "live_gate43_adapter_verified": true,
+    "tests_passed": 146,
+    "tests_total": 146,
+    "verified": true
+  },
+  "section_c_literature_and_bibliography_verification": {
+    "barsby_2022_first_author_36136756_verified": true,
+    "fulltext_claim_checks": {
+      "38933536_chronic_6day_tepp46_confirmed": true,
+      "40501998_preprint_acute_tepp46_alpha_ca2_confirmed": true,
+      "41372150_wy14643_p0p057_one_tailed_ns_confirmed": true,
+      "41423449_acute_tepp46_ns_and_chronic_maturation_confirmed": true
+    },
+    "records": {
+      "27798614": {
+        "doi": "10.1038/nm.4203",
+        "first_author_prefix": "Babon JA",
+        "pmid": "27798614",
+        "role": "Bibliography hygiene patch (4 cached repo PMIDs #2/4)",
+        "year": "2016"
+      },
+      "29625991": {
+        "doi": "10.2337/db18-0030",
+        "first_author_prefix": "Aguayo-Mazzucato",
+        "pmid": "29625991",
+        "role": "Check D-1 Arm C selective THRB agonist GC-1 (sobetirome)",
+        "year": "2018"
+      },
+      "31068696": {
+        "doi": "10.1038/s41586-019-1168-5",
+        "first_author_prefix": "Veres A",
+        "pmid": "31068696",
+        "role": "Second-pulse reference traces (target1 / age1w3)",
+        "year": "2019"
+      },
+      "35241836": {
+        "doi": "10.1038/s41587-022-01219-z",
+        "first_author_prefix": "Balboa D",
+        "pmid": "35241836",
+        "role": "Bibliography hygiene patch & Stage-7 anchor (#3/4)",
+        "year": "2022"
+      },
+      "36136756": {
+        "doi": "10.1016/j.xpro.2022.101711",
+        "first_author_prefix": "Barsby T",
+        "pmid": "36136756",
+        "role": "Bibliography hygiene patch & explicit Barsby et al. 2022 1st-author lock (#4/4)",
+        "year": "2022"
+      },
+      "38933536": {
+        "doi": "10.3389/fbioe.2024.1392575",
+        "first_author_prefix": "Wang C",
+        "pmid": "38933536",
+        "role": "Check D-2 chronic 6-day TEPP-46 SC-islet maturation anchor",
+        "year": "2024"
+      },
+      "40501998": {
+        "doi": "10.1101/2025.05.26.656009",
+        "first_author_prefix": "Jin E",
+        "pmid": "40501998",
+        "role": "Preprint rationale for pre-assay TEPP-46 washout & Gate 0M glucagon check",
+        "year": "2025"
+      },
+      "41372150": {
+        "doi": "10.1038/s41467-025-66022-1",
+        "first_author_prefix": "Lietzke AC",
+        "pmid": "41372150",
+        "role": "Check D-2 exploratory WY14643 comparator (P=0.057 1-tailed NS)",
+        "year": "2025"
+      },
+      "41423449": {
+        "doi": "10.1038/s41467-025-67635-2",
+        "first_author_prefix": "Lin H",
+        "pmid": "41423449",
+        "role": "Check D-2 PEP checkpoint & acute-vs-chronic TEPP-46 distinction",
+        "year": "2025"
+      },
+      "41993948": {
+        "doi": "10.1155/term/5557686",
+        "first_author_prefix": "Abdulhadi R",
+        "pmid": "41993948",
+        "role": "Bibliography hygiene patch (4 cached repo PMIDs #1/4)",
+        "year": "2026"
+      }
+    },
+    "verified": true,
+    "verified_pmid_count": 10
+  },
+  "section_d_gate28a_and_portfolio_parity": {
+    "core_3arm_baseline_locked_pct": 50.7782,
+    "core_3arm_baseline_modular_pct": 54.1163,
+    "design_a_leak_pp": 0.0,
+    "design_a_standalone_pct": 26.9961,
+    "iip0071_prelab_track1_delta_pp": 0.0,
+    "live_wave7_192state_ev_pct": 64.4372,
+    "live_wave7_ceiling_pct": 76.7345,
+    "live_wave7_headline_modular_pct": 73.5239,
+    "live_wave7_locked_pct": 72.418,
+    "live_wave7_route_level_ceiling_pct": 77.0698,
+    "operative_gate42_allow_c_on_passive_zwit_overlay": false,
+    "operative_section5_evs_wave7_parity_honest_central": {
+      "clean_zero_drug_768state_no_fallback_credit_pct": [
+        64.1216,
+        64.1306
+      ],
+      "policy_aligned_gate41_fallback_1536state_all_nonpass_eligible_upper_sensitivity_pct": [
+        64.3239,
+        64.3329
+      ],
+      "retired_gate40_counterfactual_3072state_not_active_booking_a_pct": [
+        64.5318,
+        64.5408
+      ],
+      "tristate_hold_aware_2304state_sweep_strict_vs_arch1_pct": {
+        "p_hold_0p00_upper_sensitivity": [
+          64.3239,
+          64.3329
+        ],
+        "p_hold_0p25": [
+          64.2733,
+          64.2823
+        ],
+        "p_hold_0p50": [
+          64.2228,
+          64.2317
+        ],
+        "p_hold_0p75": [
+          64.1722,
+          64.1811
+        ],
+        "p_hold_1p00_no_fallback_credit": [
+          64.1216,
+          64.1306
+        ]
+      }
+    },
+    "primary_booking_a_strict_gate42_design_d_h2_0p92_held_fixed": {
+      "Arch1_H1_88_Locked_CCL22_Held_DesignD_H2_0p92_ceiling_pct": 76.1402,
+      "Arch1_H1_88_Locked_CCL22_Held_DesignD_H2_0p92_locked_pct": 72.0408,
+      "Arch1_H1_88_Locked_CCL22_Held_DesignD_H2_0p92_modular_pct": 73.1988,
+      "Strict_Gate28A_CCL22_Held_DesignD_H2_0p92_ceiling_pct": 75.9461,
+      "Strict_Gate28A_CCL22_Held_DesignD_H2_0p92_locked_pct": 71.9012,
+      "Strict_Gate28A_CCL22_Held_DesignD_H2_0p92_modular_pct": 73.0498,
+      "design_d_h2_held_fixed": 0.92,
+      "live_gate28a_regulated_non_a_90_only_design_d_h2_0p92_ceiling_pct": 76.9459,
+      "live_gate28a_regulated_non_a_90_only_design_d_h2_0p92_delta_vs_bg_pp": 1.0026,
+      "live_gate28a_regulated_non_a_90_only_design_d_h2_0p92_locked_pct": 72.9348,
+      "live_gate28a_regulated_non_a_90_only_design_d_h2_0p92_modular_pct": 74.0524,
+      "phase1_evaluator_sha256": "d884276e3073e374d1dd6b05aa2173849bc09d199a7631becd90edcc3aedde03",
+      "provenance": "replayed_from_sha_pinned_phase1_evaluator_mw_c5_dimbir_on_false"
+    },
+    "section4_joint_hypothetical_multi_assumption_sensitivities_not_gate28a": {
+      "Joint_Hypothetical_Sensitivity_H1_93_965_Plus_2xCCL22_StrictG42": {
+        "ceiling_route_level_pct": 80.5333,
+        "locked_pct": 76.0879,
+        "modular_pct": 77.2622,
+        "owning_gates": [
+          "Hypothetical multi-assumption sensitivity (NOT Gate 28-A; activates held 2x CCL22 module)"
+        ]
+      },
+      "Joint_Hypothetical_Sensitivity_H1_94_970_CCL22_Held_StrictG42": {
+        "ceiling_route_level_pct": 80.9344,
+        "locked_pct": 76.4923,
+        "modular_pct": 77.6733,
+        "owning_gates": [
+          "Hypothetical post-Gate-28A multi-hurdle/universal-dependence sensitivity; NOT authorized by live Gate 28-A (which caps at 90% clinical anchor)"
+        ]
+      },
+      "Joint_Hypothetical_Sensitivity_H1_94_970_Plus_2xCCL22_StrictG42": {
+        "ceiling_route_level_pct": 81.2154,
+        "locked_pct": 76.8535,
+        "modular_pct": 78.0268,
+        "owning_gates": [
+          "Hypothetical multi-assumption sensitivity (NOT Gate 28-A; activates held 2x CCL22 module)"
+        ]
+      },
+      "Joint_Hypothetical_Sensitivity_H1_94_970_Plus_R4_Omentum_CCL22_Held_StrictG42": {
+        "ceiling_route_level_pct": 81.768,
+        "locked_pct": 77.7311,
+        "modular_pct": 78.6506,
+        "owning_gates": [
+          "Hypothetical multi-gate sensitivity spanning beyond live Gate 28-A + separate Route-4 omentum gates"
+        ]
+      },
+      "Joint_Hypothetical_Sensitivity_H1_94_970_Plus_R4_Omentum_Plus_2xCCL22_StrictG42": {
+        "ceiling_route_level_pct": 82.0519,
+        "locked_pct": 78.0954,
+        "modular_pct": 79.0077,
+        "owning_gates": [
+          "Hypothetical multi-assumption sensitivity spanning beyond live Gate 28-A + Route-4 omentum + held 2x CCL22"
+        ]
+      },
+      "Joint_Hypothetical_Sensitivity_H1_95_975_Plus_2xCCL22_StrictG42": {
+        "ceiling_route_level_pct": 81.8953,
+        "locked_pct": 77.6177,
+        "modular_pct": 78.7898,
+        "owning_gates": [
+          "Hypothetical multi-assumption sensitivity (NOT Gate 28-A; activates held 2x CCL22 module)"
+        ]
+      }
+    },
+    "section4_uncalibrated_conditional_h2_0p93_background_single_hurdle_tests": {
+      "background_hurdle_log_share_route_level_pct": [
+        39.68,
+        21.03,
+        20.56,
+        18.72
+      ],
+      "background_label": "Strict_Gate28A_CCL22_Held_Native_d93_CENTRAL_uncalibrated_conditional_design_d_h2_0p93_sensitivity",
+      "background_modular_pct": 73.1058,
+      "h2_alone_modular_pct": 74.9645,
+      "h3_alone_modular_pct": 75.3791,
+      "h4_r4_omentum_alone_modular_pct": 74.0288,
+      "live_gate28a_regulated_non_a_90_only_paired_with_uncalibrated_h2_0p93_delta_vs_bg_pp": 1.0029,
+      "live_gate28a_regulated_non_a_90_only_paired_with_uncalibrated_h2_0p93_modular_pct": 74.1087
+    },
+    "strict_gate28a_h1_allo_locked_pct": 88.0,
+    "uncalibrated_conditional_design_d_h2_0p93_sensitivity_from_phase1_receipt": {
+      "Arch1_H1_88_Locked_CCL22_Held_Native_d93_delta_vs_h2_0p92_pp": 0.0558,
+      "Arch1_H1_88_Locked_CCL22_Held_Native_d93_locked_pct": 72.0946,
+      "Arch1_H1_88_Locked_CCL22_Held_Native_d93_modular_pct": 73.2546,
+      "Strict_Gate28A_CCL22_Held_Native_d93_delta_vs_h2_0p92_pp": 0.056,
+      "Strict_Gate28A_CCL22_Held_Native_d93_locked_pct": 71.9554,
+      "Strict_Gate28A_CCL22_Held_Native_d93_modular_pct": 73.1058,
+      "design_d_h2_uncalibrated_conditional_sensitivity": 0.93,
+      "provenance": "transcribed_from_phase1_megawave_receipt_v1.5.0_mw_c5_dimbir_on_true"
+    },
+    "upstream_phase1_portable_payload_sha256": "b50d6c6ff524ce9c271307979a0ffac3801aad0ba5938c9c3cfb562fe9b0e454",
+    "upstream_phase1_schema_version": "openislet_phase1_megawave_w8_w9_receipt_v1.5.0",
+    "verified": true
+  },
+  "section_e_ast_and_public_export_hygiene": {
+    "public_export_internal_personas_found": 0,
+    "public_export_private_paths_found": 0,
+    "verified": true,
+    "verifier_ast_assert_nodes": 0,
+    "verifier_bare_except_nodes": 0,
+    "verifier_read_text_calls": 0,
+    "verifier_tempfile_imports": 0
+  },
+  "zero_disk_io_check_mode_verified": true
+}

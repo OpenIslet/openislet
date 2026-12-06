@@ -213,7 +213,7 @@
   "shipped_baselines": {
     "L0_core_3arm": {
       "name": "L0_core_3arm",
-      "locked_exact": 50.7781980352321,
+      "locked_exact": 50.778198035232116,
       "modular_exact": 54.116275172928866,
       "locked_pct": 50.7782,
       "modular_pct": 54.1163
@@ -337,10 +337,10 @@
       "design_a_4_marginals_exact": [
         0.88,
         0.7799999999999999,
-        0.57,
+        0.5699999999999998,
         0.69
       ],
-      "design_a_standalone_exact": 0.26996111999999994,
+      "design_a_standalone_exact": 0.26996111999999983,
       "design_a_d_h2_joint_4cell_exact": [
         0.05942954159592542,
         0.16057045840407455,
@@ -358,8 +358,8 @@
         77.294
       ],
       "sharp_h23_lp_exact": [
-        64.04418396593316,
-        77.40942806416896
+        64.04418396593317,
+        77.40942806416894
       ],
       "sharp_h23_lp_pct": [
         64.0442,
@@ -414,10 +414,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
+          0.5699999999999998,
           0.69
         ],
-        "design_a_standalone_exact": 0.26996111999999994,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
           0.16057045840407455,
@@ -435,8 +435,8 @@
           77.294
         ],
         "sharp_h23_lp_exact": [
-          64.04418396593316,
-          77.40942806416896
+          64.04418396593317,
+          77.40942806416894
         ],
         "sharp_h23_lp_pct": [
           64.0442,
@@ -495,11 +495,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
           0.69
         ],
-        "design_a_standalone_exact": 0.26996111999999994,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
           0.16057045840407452,
@@ -569,11 +569,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
           0.69
         ],
-        "design_a_standalone_exact": 0.26996111999999994,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
           0.16057045840407452,
@@ -643,11 +643,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
-          0.6899999999999998
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
           0.16057045840407452,
@@ -717,11 +717,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
-          0.6899999999999998
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
           0.16057045840407452,
@@ -791,11 +791,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
           0.6899999999999998
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
           0.16057045840407452,
@@ -865,11 +865,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
-          0.6899999999999998
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
           0.16057045840407452,
@@ -939,11 +939,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
-          0.6899999999999998
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
           0.16057045840407455,
@@ -1013,11 +1013,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
           0.69
         ],
-        "design_a_standalone_exact": 0.26996111999999994,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592541,
           0.16057045840407452,
@@ -1087,13 +1087,13 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
-          0.6899999999999998
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
-          0.059429541595925436,
+          0.05942954159592544,
           0.16057045840407455,
           0.02057045840407457,
           0.7594295415959254
@@ -1161,11 +1161,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
           0.69
         ],
-        "design_a_standalone_exact": 0.26996111999999994,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592543,
           0.16057045840407452,
@@ -1193,7 +1193,7 @@
       },
       "IIP0063_B_DEUCRAVACITINIB_FIXED_CEIL_CENTRAL": {
         "name": "IIP0063_B_DEUCRAVACITINIB_FIXED_CEIL_CENTRAL",
-        "locked_exact": 70.76814247580617,
+        "locked_exact": 70.7681424758062,
         "modular_exact": 71.86485242442585,
         "ceiling_exact": 74.62723453271462,
         "locked_pct": 70.7681,
@@ -1235,14 +1235,14 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
           0.6899999999999998
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
-          0.1605704584040745,
+          0.16057045840407452,
           0.02057045840407457,
           0.7594295415959252
         ],
@@ -1250,7 +1250,7 @@
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
           66.75708763672293,
-          77.4184123425209
+          77.41841234252088
         ],
         "strassen_h123_h4_pct": [
           66.7571,
@@ -1258,7 +1258,7 @@
         ],
         "delta_modular_vs_wave6_exact_pp": 0.07840279707409081,
         "delta_modular_vs_wave6_pct_pp": 0.0784,
-        "delta_locked_vs_wave6_exact_pp": 0.17225941284098667,
+        "delta_locked_vs_wave6_exact_pp": 0.1722594128410151,
         "delta_locked_vs_wave6_pct_pp": 0.1723,
         "design_a_firewall_verified": true,
         "uncoated_xdz_spillover_pp": 0.0,
@@ -1275,7 +1275,7 @@
         "ceiling_pct": 74.6272,
         "no_coated_routes_modular_exact": 71.760587587082,
         "no_coated_routes_modular_pct": 71.7606,
-        "coated_only_by_modular_exact": 57.75181217218288,
+        "coated_only_by_modular_exact": 57.75181217218287,
         "coated_only_by_modular_pct": 57.7518,
         "uncoated_xdz_only_modular_exact": 70.23631440749443,
         "uncoated_xdz_only_modular_pct": 70.2363,
@@ -1311,9 +1311,9 @@
           0.88,
           0.7799999999999999,
           0.57,
-          0.6899999999999998
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999994,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592543,
           0.16057045840407455,
@@ -1413,12 +1413,12 @@
       "IIP0064_C_GY032_CHANNEL_C_CEIL_LIFT_CENTRAL": {
         "name": "IIP0064_C_GY032_CHANNEL_C_CEIL_LIFT_CENTRAL",
         "locked_exact": 71.10588082414736,
-        "modular_exact": 72.30111630007463,
+        "modular_exact": 72.30111630007464,
         "ceiling_exact": 75.48170573270882,
         "locked_pct": 71.1059,
         "modular_pct": 72.3011,
         "ceiling_pct": 75.4817,
-        "no_coated_routes_modular_exact": 72.30111630007463,
+        "no_coated_routes_modular_exact": 72.30111630007464,
         "no_coated_routes_modular_pct": 72.3011,
         "coated_only_by_modular_exact": 0.0,
         "coated_only_by_modular_pct": 0.0,
@@ -1475,7 +1475,7 @@
           67.303,
           77.8442
         ],
-        "delta_modular_vs_wave6_exact_pp": 0.5146666727228677,
+        "delta_modular_vs_wave6_exact_pp": 0.5146666727228819,
         "delta_modular_vs_wave6_pct_pp": 0.5147,
         "delta_locked_vs_wave6_exact_pp": 0.5099977611821771,
         "delta_locked_vs_wave6_pct_pp": 0.51,
@@ -1495,7 +1495,7 @@
         "coated_only_by_modular_pct": 0.0,
         "uncoated_xdz_only_modular_exact": 70.97205977542156,
         "uncoated_xdz_only_modular_pct": 70.9721,
-        "uncoated_b_r1_marginal_exact": 36.136657919999976,
+        "uncoated_b_r1_marginal_exact": 36.13665791999998,
         "uncoated_b_r1_marginal_pct": 36.1367,
         "uncoated_r1_and_r4_joint_exact": 58.730499131616696,
         "uncoated_r1_and_r4_joint_pct": 58.7305,
@@ -1526,7 +1526,7 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
+          0.5700000000000001,
           0.69
         ],
         "design_a_standalone_exact": 0.26996111999999994,
@@ -1540,7 +1540,7 @@
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
           67.52009397228638,
-          78.06676567306418
+          78.0667656730642
         ],
         "strassen_h123_h4_pct": [
           67.5201,
@@ -1625,7 +1625,7 @@
       },
       "IIP0064_C_GY032_CHANNEL_C_FIXED_CEIL_CENTRAL": {
         "name": "IIP0064_C_GY032_CHANNEL_C_FIXED_CEIL_CENTRAL",
-        "locked_exact": 70.73753412730458,
+        "locked_exact": 70.73753412730457,
         "modular_exact": 71.90572026648468,
         "ceiling_exact": 74.95863978207102,
         "locked_pct": 70.7375,
@@ -1681,7 +1681,7 @@
         "design_a_only_coated_route_modular_mass_pp": 0.0,
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
-          66.96638821894162,
+          66.9663882189416,
           77.4043146534095
         ],
         "strassen_h123_h4_pct": [
@@ -1690,7 +1690,7 @@
         ],
         "delta_modular_vs_wave6_exact_pp": 0.11927063913292102,
         "delta_modular_vs_wave6_pct_pp": 0.1193,
-        "delta_locked_vs_wave6_exact_pp": 0.1416510643393991,
+        "delta_locked_vs_wave6_exact_pp": 0.1416510643393849,
         "delta_locked_vs_wave6_pct_pp": 0.1417,
         "design_a_firewall_verified": true
       },
@@ -1708,7 +1708,7 @@
         "coated_only_by_modular_pct": 0.0,
         "uncoated_xdz_only_modular_exact": 70.5319372371425,
         "uncoated_xdz_only_modular_pct": 70.5319,
-        "uncoated_b_r1_marginal_exact": 36.13665792,
+        "uncoated_b_r1_marginal_exact": 36.13665792000001,
         "uncoated_b_r1_marginal_pct": 36.1367,
         "uncoated_r1_and_r4_joint_exact": 58.730499131616696,
         "uncoated_r1_and_r4_joint_pct": 58.7305,
@@ -1810,10 +1810,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
+          0.5699999999999998,
           0.69
         ],
-        "design_a_standalone_exact": 0.26996111999999994,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
           0.16057045840407455,
@@ -1831,8 +1831,8 @@
           77.294
         ],
         "sharp_h23_lp_exact": [
-          64.04418396593316,
-          77.40942806416896
+          64.04418396593317,
+          77.40942806416894
         ],
         "sharp_h23_lp_pct": [
           64.0442,
@@ -1891,11 +1891,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
           0.6899999999999998
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
           0.16057045840407455,
@@ -1913,8 +1913,8 @@
           77.8858
         ],
         "sharp_h23_lp_exact": [
-          65.1046149142465,
-          78.50913573308416
+          65.10461491424651,
+          78.50913573308415
         ],
         "sharp_h23_lp_pct": [
           65.1046,
@@ -1970,7 +1970,7 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.5700000000000001,
           0.69
         ],
@@ -2013,11 +2013,11 @@
         "locked_pct": 72.9777,
         "modular_pct": 74.0671,
         "ceiling_pct": 77.3717,
-        "no_coated_routes_modular_exact": 72.48386011156225,
+        "no_coated_routes_modular_exact": 72.48386011156224,
         "no_coated_routes_modular_pct": 72.4839,
         "coated_only_by_modular_exact": 59.52609844035042,
         "coated_only_by_modular_pct": 59.5261,
-        "uncoated_xdz_only_modular_exact": 70.97205977542158,
+        "uncoated_xdz_only_modular_exact": 70.9720597754216,
         "uncoated_xdz_only_modular_pct": 70.9721,
         "uncoated_b_r1_marginal_exact": 36.13665792,
         "uncoated_b_r1_marginal_pct": 36.1367,
@@ -2049,13 +2049,13 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
-          0.57,
+          0.7799999999999998,
+          0.5699999999999998,
           0.69
         ],
-        "design_a_standalone_exact": 0.26996111999999994,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
-          0.059429541595925436,
+          0.05942954159592544,
           0.16057045840407455,
           0.02057045840407457,
           0.7594295415959254
@@ -2063,16 +2063,16 @@
         "design_a_only_coated_route_modular_mass_pp": 0.0,
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
-          67.52009397228635,
-          78.59461511269896
+          67.52009397228636,
+          78.59461511269899
         ],
         "strassen_h123_h4_pct": [
           67.5201,
           78.5946
         ],
         "sharp_h23_lp_exact": [
-          66.06191702915831,
-          79.45220418413385
+          66.06191702915825,
+          79.45220418413378
         ],
         "sharp_h23_lp_pct": [
           66.0619,
@@ -2128,11 +2128,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
-          0.6899999999999998
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592543,
           0.16057045840407452,
@@ -2142,7 +2142,7 @@
         "design_a_only_coated_route_modular_mass_pp": 0.0,
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
-          66.88845580022937,
+          66.88845580022938,
           77.44531897647242
         ],
         "strassen_h123_h4_pct": [
@@ -2157,19 +2157,19 @@
       },
       "COMBINED_ABC_OMEGA_0P50_FIXED_CEIL_CENTRAL": {
         "name": "COMBINED_ABC_OMEGA_0P50_FIXED_CEIL_CENTRAL",
-        "locked_exact": 70.95935836874938,
-        "modular_exact": 72.00397811081801,
+        "locked_exact": 70.95935836874936,
+        "modular_exact": 72.003978110818,
         "ceiling_exact": 74.62723453271462,
         "locked_pct": 70.9594,
         "modular_pct": 72.004,
         "ceiling_pct": 74.6272,
         "no_coated_routes_modular_exact": 71.88277091622624,
         "no_coated_routes_modular_pct": 71.8828,
-        "coated_only_by_modular_exact": 58.29072686865248,
+        "coated_only_by_modular_exact": 58.29072686865246,
         "coated_only_by_modular_pct": 58.2907,
-        "uncoated_xdz_only_modular_exact": 70.45189427500884,
+        "uncoated_xdz_only_modular_exact": 70.45189427500883,
         "uncoated_xdz_only_modular_pct": 70.4519,
-        "uncoated_b_r1_marginal_exact": 35.948830720000004,
+        "uncoated_b_r1_marginal_exact": 35.94883071999999,
         "uncoated_b_r1_marginal_pct": 35.9488,
         "uncoated_r1_and_r4_joint_exact": 58.730499131616696,
         "uncoated_r1_and_r4_joint_pct": 58.7305,
@@ -2199,30 +2199,30 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
           0.69
         ],
-        "design_a_standalone_exact": 0.26996111999999994,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
-          0.1605704584040745,
+          0.16057045840407452,
           0.02057045840407457,
           0.7594295415959252
         ],
         "design_a_only_coated_route_modular_mass_pp": 0.0,
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
-          66.96638821894166,
-          77.52597363197354
+          66.96638821894163,
+          77.52597363197356
         ],
         "strassen_h123_h4_pct": [
           66.9664,
           77.526
         ],
-        "delta_modular_vs_wave6_exact_pp": 0.21752848346625342,
+        "delta_modular_vs_wave6_exact_pp": 0.2175284834662392,
         "delta_modular_vs_wave6_pct_pp": 0.2175,
-        "delta_locked_vs_wave6_exact_pp": 0.36347530578419196,
+        "delta_locked_vs_wave6_exact_pp": 0.36347530578417775,
         "delta_locked_vs_wave6_pct_pp": 0.3635,
         "design_a_firewall_verified": true
       },
@@ -2234,13 +2234,13 @@
         "locked_pct": 71.0797,
         "modular_pct": 72.0879,
         "ceiling_pct": 74.6272,
-        "no_coated_routes_modular_exact": 71.92796120638054,
+        "no_coated_routes_modular_exact": 71.92796120638056,
         "no_coated_routes_modular_pct": 71.928,
         "coated_only_by_modular_exact": 58.83006254810708,
         "coated_only_by_modular_pct": 58.8301,
         "uncoated_xdz_only_modular_exact": 70.5319372371426,
         "uncoated_xdz_only_modular_pct": 70.5319,
-        "uncoated_b_r1_marginal_exact": 36.13665792,
+        "uncoated_b_r1_marginal_exact": 36.13665791999999,
         "uncoated_b_r1_marginal_pct": 36.1367,
         "uncoated_r1_and_r4_joint_exact": 58.730499131616696,
         "uncoated_r1_and_r4_joint_pct": 58.7305,
@@ -2313,7 +2313,7 @@
         "coated_only_by_modular_pct": 0.0,
         "uncoated_xdz_only_modular_exact": 68.90928423332036,
         "uncoated_xdz_only_modular_pct": 68.9093,
-        "uncoated_b_r1_marginal_exact": 35.46048,
+        "uncoated_b_r1_marginal_exact": 35.46047999999999,
         "uncoated_b_r1_marginal_pct": 35.4605,
         "uncoated_r1_and_r4_joint_exact": 59.181919504643965,
         "uncoated_r1_and_r4_joint_pct": 59.1819,
@@ -2344,10 +2344,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.5699999999999998,
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.063490662139219,
           0.15650933786078094,
@@ -2418,10 +2418,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.5699999999999998,
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.063490662139219,
           0.15650933786078092,
@@ -2432,7 +2432,7 @@
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
           65.40185186139718,
-          76.05264637224114
+          76.05264637224111
         ],
         "strassen_h123_h4_pct": [
           65.4019,
@@ -2449,19 +2449,19 @@
       },
       "IIP0062_A_PIRFENIDONE_CEIL_LIFT_CENTRAL": {
         "name": "IIP0062_A_PIRFENIDONE_CEIL_LIFT_CENTRAL",
-        "locked_exact": 69.73418809012378,
-        "modular_exact": 70.8057783271164,
+        "locked_exact": 69.73418809012377,
+        "modular_exact": 70.80577832711639,
         "ceiling_exact": 74.64626062640953,
         "locked_pct": 69.7342,
         "modular_pct": 70.8058,
         "ceiling_pct": 74.6463,
-        "no_coated_routes_modular_exact": 70.01090121229743,
+        "no_coated_routes_modular_exact": 70.01090121229741,
         "no_coated_routes_modular_pct": 70.0109,
         "coated_only_by_modular_exact": 56.57475456756929,
         "coated_only_by_modular_pct": 56.5748,
-        "uncoated_xdz_only_modular_exact": 68.90928423332034,
+        "uncoated_xdz_only_modular_exact": 68.90928423332032,
         "uncoated_xdz_only_modular_pct": 68.9093,
-        "uncoated_b_r1_marginal_exact": 35.46048,
+        "uncoated_b_r1_marginal_exact": 35.46047999999999,
         "uncoated_b_r1_marginal_pct": 35.4605,
         "uncoated_r1_and_r4_joint_exact": 59.18191950464396,
         "uncoated_r1_and_r4_joint_pct": 59.1819,
@@ -2492,10 +2492,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.5699999999999998,
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.063490662139219,
           0.15650933786078092,
@@ -2512,9 +2512,9 @@
           65.4019,
           76.0526
         ],
-        "delta_modular_vs_wave6_exact_pp": 0.7799836083992346,
+        "delta_modular_vs_wave6_exact_pp": 0.7799836083992204,
         "delta_modular_vs_wave6_pct_pp": 0.78,
-        "delta_locked_vs_wave6_exact_pp": 0.821692552756673,
+        "delta_locked_vs_wave6_exact_pp": 0.8216925527566588,
         "delta_locked_vs_wave6_pct_pp": 0.8217,
         "design_a_firewall_verified": true,
         "uncoated_xdz_spillover_pp": 0.0,
@@ -2529,13 +2529,13 @@
         "locked_pct": 69.9409,
         "modular_pct": 71.005,
         "ceiling_pct": 74.8949,
-        "no_coated_routes_modular_exact": 70.01090121229747,
+        "no_coated_routes_modular_exact": 70.01090121229745,
         "no_coated_routes_modular_pct": 70.0109,
         "coated_only_by_modular_exact": 56.98173065797969,
         "coated_only_by_modular_pct": 56.9817,
         "uncoated_xdz_only_modular_exact": 68.90928423332039,
         "uncoated_xdz_only_modular_pct": 68.9093,
-        "uncoated_b_r1_marginal_exact": 35.46048000000002,
+        "uncoated_b_r1_marginal_exact": 35.46048000000001,
         "uncoated_b_r1_marginal_pct": 35.4605,
         "uncoated_r1_and_r4_joint_exact": 59.181919504643965,
         "uncoated_r1_and_r4_joint_pct": 59.1819,
@@ -2566,10 +2566,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.5699999999999998,
+          0.6899999999999997
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.2699611199999998,
         "design_a_d_h2_joint_4cell_exact": [
           0.063490662139219,
           0.15650933786078092,
@@ -2607,9 +2607,9 @@
         "no_coated_routes_modular_pct": 70.0109,
         "coated_only_by_modular_exact": 55.87139249018398,
         "coated_only_by_modular_pct": 55.8714,
-        "uncoated_xdz_only_modular_exact": 68.9092842333204,
+        "uncoated_xdz_only_modular_exact": 68.90928423332039,
         "uncoated_xdz_only_modular_pct": 68.9093,
-        "uncoated_b_r1_marginal_exact": 35.46047999999998,
+        "uncoated_b_r1_marginal_exact": 35.460479999999976,
         "uncoated_b_r1_marginal_pct": 35.4605,
         "uncoated_r1_and_r4_joint_exact": 59.181919504643965,
         "uncoated_r1_and_r4_joint_pct": 59.1819,
@@ -2640,10 +2640,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.5699999999999998,
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.063490662139219,
           0.15650933786078092,
@@ -2671,13 +2671,13 @@
       },
       "IIP0062_A_PIRFENIDONE_FIXED_CEIL_CENTRAL": {
         "name": "IIP0062_A_PIRFENIDONE_FIXED_CEIL_CENTRAL",
-        "locked_exact": 68.97457539010264,
+        "locked_exact": 68.97457539010263,
         "modular_exact": 70.03256015591279,
         "ceiling_exact": 73.65155633375454,
         "locked_pct": 68.9746,
         "modular_pct": 70.0326,
         "ceiling_pct": 73.6516,
-        "no_coated_routes_modular_exact": 70.01090121229747,
+        "no_coated_routes_modular_exact": 70.01090121229745,
         "no_coated_routes_modular_pct": 70.0109,
         "coated_only_by_modular_exact": 56.17792517984274,
         "coated_only_by_modular_pct": 56.1779,
@@ -2714,10 +2714,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.5699999999999998,
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.063490662139219,
           0.15650933786078092,
@@ -2736,7 +2736,7 @@
         ],
         "delta_modular_vs_wave6_exact_pp": 0.006765437195625168,
         "delta_modular_vs_wave6_pct_pp": 0.0068,
-        "delta_locked_vs_wave6_exact_pp": 0.06207985273553618,
+        "delta_locked_vs_wave6_exact_pp": 0.06207985273552197,
         "delta_locked_vs_wave6_pct_pp": 0.0621,
         "design_a_firewall_verified": true,
         "uncoated_xdz_spillover_pp": 0.0,
@@ -2746,7 +2746,7 @@
       "IIP0062_A_PIRFENIDONE_FIXED_CEIL_HIGH": {
         "name": "IIP0062_A_PIRFENIDONE_FIXED_CEIL_HIGH",
         "locked_exact": 68.99123686550864,
-        "modular_exact": 70.03846714053516,
+        "modular_exact": 70.03846714053515,
         "ceiling_exact": 73.65155633375454,
         "locked_pct": 68.9912,
         "modular_pct": 70.0385,
@@ -2788,10 +2788,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.5699999999999998,
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.063490662139219,
           0.15650933786078092,
@@ -2808,7 +2808,7 @@
           65.4019,
           76.0526
         ],
-        "delta_modular_vs_wave6_exact_pp": 0.012672421817995883,
+        "delta_modular_vs_wave6_exact_pp": 0.012672421817981672,
         "delta_modular_vs_wave6_pct_pp": 0.0127,
         "delta_locked_vs_wave6_exact_pp": 0.07874132814153256,
         "delta_locked_vs_wave6_pct_pp": 0.0787,
@@ -2825,9 +2825,9 @@
         "locked_pct": 69.4582,
         "modular_pct": 70.5356,
         "ceiling_pct": 74.2857,
-        "no_coated_routes_modular_exact": 70.0109012122975,
+        "no_coated_routes_modular_exact": 70.01090121229748,
         "no_coated_routes_modular_pct": 70.0109,
-        "coated_only_by_modular_exact": 55.864987094866535,
+        "coated_only_by_modular_exact": 55.86498709486653,
         "coated_only_by_modular_pct": 55.865,
         "uncoated_xdz_only_modular_exact": 68.9092842333204,
         "uncoated_xdz_only_modular_pct": 68.9093,
@@ -2862,10 +2862,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.5699999999999998,
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.063490662139219,
           0.15650933786078092,
@@ -2876,7 +2876,7 @@
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
           65.40185186139719,
-          76.31374008632444
+          76.31374008632443
         ],
         "strassen_h123_h4_pct": [
           65.4019,
@@ -2899,7 +2899,7 @@
         "locked_pct": 69.7134,
         "modular_pct": 70.78,
         "ceiling_pct": 74.5787,
-        "no_coated_routes_modular_exact": 70.01090121229744,
+        "no_coated_routes_modular_exact": 70.01090121229743,
         "no_coated_routes_modular_pct": 70.0109,
         "coated_only_by_modular_exact": 56.27300694423134,
         "coated_only_by_modular_pct": 56.273,
@@ -2936,10 +2936,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.5699999999999998,
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.063490662139219,
           0.15650933786078094,
@@ -2950,7 +2950,7 @@
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
           65.40185186139718,
-          76.44422930278472
+          76.44422930278469
         ],
         "strassen_h123_h4_pct": [
           65.4019,
@@ -2968,7 +2968,7 @@
       "IIP0063_B_DEUCRAVACITINIB_CEIL_LIFT_HIGH": {
         "name": "IIP0063_B_DEUCRAVACITINIB_CEIL_LIFT_HIGH",
         "locked_exact": 69.97007349727652,
-        "modular_exact": 71.02581516757613,
+        "modular_exact": 71.02581516757611,
         "ceiling_exact": 74.87230892329829,
         "locked_pct": 69.9701,
         "modular_pct": 71.0258,
@@ -3010,10 +3010,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.5699999999999998,
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.06349066213921901,
           0.15650933786078092,
@@ -3030,7 +3030,7 @@
           65.4019,
           76.5747
         ],
-        "delta_modular_vs_wave6_exact_pp": 1.0000204488589617,
+        "delta_modular_vs_wave6_exact_pp": 1.0000204488589475,
         "delta_modular_vs_wave6_pct_pp": 1.0,
         "delta_locked_vs_wave6_exact_pp": 1.057577959909409,
         "delta_locked_vs_wave6_pct_pp": 1.0576,
@@ -3042,7 +3042,7 @@
       "IIP0063_B_DEUCRAVACITINIB_FIXED_CEIL_LOW": {
         "name": "IIP0063_B_DEUCRAVACITINIB_FIXED_CEIL_LOW",
         "locked_exact": 69.02181659016433,
-        "modular_exact": 70.0770756344272,
+        "modular_exact": 70.07707563442717,
         "ceiling_exact": 73.65155633375454,
         "locked_pct": 69.0218,
         "modular_pct": 70.0771,
@@ -3084,10 +3084,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.5699999999999998,
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.06349066213921899,
           0.15650933786078094,
@@ -3098,13 +3098,13 @@
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
           65.40185186139718,
-          76.13056870766538
+          76.13056870766536
         ],
         "strassen_h123_h4_pct": [
           65.4019,
           76.1306
         ],
-        "delta_modular_vs_wave6_exact_pp": 0.05128091571003779,
+        "delta_modular_vs_wave6_exact_pp": 0.05128091571000937,
         "delta_modular_vs_wave6_pct_pp": 0.0513,
         "delta_locked_vs_wave6_exact_pp": 0.10932105279722748,
         "delta_locked_vs_wave6_pct_pp": 0.1093,
@@ -3126,6 +3126,80 @@
         "coated_only_by_modular_exact": 56.03918596988029,
         "coated_only_by_modular_pct": 56.0392,
         "uncoated_xdz_only_modular_exact": 68.90928423332032,
+        "uncoated_xdz_only_modular_pct": 68.9093,
+        "uncoated_b_r1_marginal_exact": 35.46047999999998,
+        "uncoated_b_r1_marginal_pct": 35.4605,
+        "uncoated_r1_and_r4_joint_exact": 59.181919504643965,
+        "uncoated_r1_and_r4_joint_pct": 59.1819,
+        "hurdle_caps_exact_pct": [
+          89.83891891891892,
+          94.03045966865005,
+          94.19999999999999,
+          92.55458742563823
+        ],
+        "hurdle_caps_pct": [
+          89.8389,
+          94.0305,
+          94.2,
+          92.5546
+        ],
+        "hurdle_any_success_exact_pct": [
+          89.83891891891892,
+          94.03045966865005,
+          92.29056219762208,
+          92.55458742563823
+        ],
+        "hurdle_any_success_pct": [
+          89.8389,
+          94.0305,
+          92.2906,
+          92.5546
+        ],
+        "design_a_4_marginals_exact": [
+          0.88,
+          0.7799999999999999,
+          0.5699999999999998,
+          0.69
+        ],
+        "design_a_standalone_exact": 0.26996111999999983,
+        "design_a_d_h2_joint_4cell_exact": [
+          0.06349066213921899,
+          0.15650933786078092,
+          0.016509337860780987,
+          0.7634906621392189
+        ],
+        "design_a_only_coated_route_modular_mass_pp": 0.0,
+        "non_eligible_product_coated_route_modular_leak_pp": 0.0,
+        "strassen_h123_h4_exact": [
+          65.40185186139715,
+          76.1691660689464
+        ],
+        "strassen_h123_h4_pct": [
+          65.4019,
+          76.1692
+        ],
+        "delta_modular_vs_wave6_exact_pp": 0.08484893752499545,
+        "delta_modular_vs_wave6_pct_pp": 0.0848,
+        "delta_locked_vs_wave6_exact_pp": 0.16430988727748286,
+        "delta_locked_vs_wave6_pct_pp": 0.1643,
+        "design_a_firewall_verified": true,
+        "uncoated_xdz_spillover_pp": 0.0,
+        "uncoated_b_r1_spillover_pp": 0.0,
+        "uncoated_r1_and_r4_drift_pp": 0.0
+      },
+      "IIP0063_B_DEUCRAVACITINIB_FIXED_CEIL_HIGH": {
+        "name": "IIP0063_B_DEUCRAVACITINIB_FIXED_CEIL_HIGH",
+        "locked_exact": 69.13200440726355,
+        "modular_exact": 70.144524515138,
+        "ceiling_exact": 73.65155633375454,
+        "locked_pct": 69.132,
+        "modular_pct": 70.1445,
+        "ceiling_pct": 73.6516,
+        "no_coated_routes_modular_exact": 70.01090121229738,
+        "no_coated_routes_modular_pct": 70.0109,
+        "coated_only_by_modular_exact": 56.37369602839595,
+        "coated_only_by_modular_pct": 56.3737,
+        "uncoated_xdz_only_modular_exact": 68.9092842333203,
         "uncoated_xdz_only_modular_pct": 68.9093,
         "uncoated_b_r1_marginal_exact": 35.46047999999999,
         "uncoated_b_r1_marginal_pct": 35.4605,
@@ -3158,84 +3232,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.5699999999999998,
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
-        "design_a_d_h2_joint_4cell_exact": [
-          0.06349066213921899,
-          0.15650933786078092,
-          0.016509337860780987,
-          0.7634906621392189
-        ],
-        "design_a_only_coated_route_modular_mass_pp": 0.0,
-        "non_eligible_product_coated_route_modular_leak_pp": 0.0,
-        "strassen_h123_h4_exact": [
-          65.40185186139715,
-          76.16916606894641
-        ],
-        "strassen_h123_h4_pct": [
-          65.4019,
-          76.1692
-        ],
-        "delta_modular_vs_wave6_exact_pp": 0.08484893752499545,
-        "delta_modular_vs_wave6_pct_pp": 0.0848,
-        "delta_locked_vs_wave6_exact_pp": 0.16430988727748286,
-        "delta_locked_vs_wave6_pct_pp": 0.1643,
-        "design_a_firewall_verified": true,
-        "uncoated_xdz_spillover_pp": 0.0,
-        "uncoated_b_r1_spillover_pp": 0.0,
-        "uncoated_r1_and_r4_drift_pp": 0.0
-      },
-      "IIP0063_B_DEUCRAVACITINIB_FIXED_CEIL_HIGH": {
-        "name": "IIP0063_B_DEUCRAVACITINIB_FIXED_CEIL_HIGH",
-        "locked_exact": 69.13200440726357,
-        "modular_exact": 70.144524515138,
-        "ceiling_exact": 73.65155633375454,
-        "locked_pct": 69.132,
-        "modular_pct": 70.1445,
-        "ceiling_pct": 73.6516,
-        "no_coated_routes_modular_exact": 70.01090121229738,
-        "no_coated_routes_modular_pct": 70.0109,
-        "coated_only_by_modular_exact": 56.37369602839595,
-        "coated_only_by_modular_pct": 56.3737,
-        "uncoated_xdz_only_modular_exact": 68.9092842333203,
-        "uncoated_xdz_only_modular_pct": 68.9093,
-        "uncoated_b_r1_marginal_exact": 35.46048,
-        "uncoated_b_r1_marginal_pct": 35.4605,
-        "uncoated_r1_and_r4_joint_exact": 59.181919504643965,
-        "uncoated_r1_and_r4_joint_pct": 59.1819,
-        "hurdle_caps_exact_pct": [
-          89.83891891891892,
-          94.03045966865005,
-          94.19999999999999,
-          92.55458742563823
-        ],
-        "hurdle_caps_pct": [
-          89.8389,
-          94.0305,
-          94.2,
-          92.5546
-        ],
-        "hurdle_any_success_exact_pct": [
-          89.83891891891892,
-          94.03045966865005,
-          92.29056219762208,
-          92.55458742563823
-        ],
-        "hurdle_any_success_pct": [
-          89.8389,
-          94.0305,
-          92.2906,
-          92.5546
-        ],
-        "design_a_4_marginals_exact": [
-          0.88,
-          0.7799999999999999,
-          0.57,
-          0.6899999999999998
-        ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.06349066213921899,
           0.1565093378607809,
@@ -3245,8 +3245,8 @@
         "design_a_only_coated_route_modular_mass_pp": 0.0,
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
-          65.40185186139713,
-          76.20752089260672
+          65.40185186139715,
+          76.20752089260671
         ],
         "strassen_h123_h4_pct": [
           65.4019,
@@ -3254,7 +3254,7 @@
         ],
         "delta_modular_vs_wave6_exact_pp": 0.11872979642083692,
         "delta_modular_vs_wave6_pct_pp": 0.1187,
-        "delta_locked_vs_wave6_exact_pp": 0.21950886989645824,
+        "delta_locked_vs_wave6_exact_pp": 0.21950886989644403,
         "delta_locked_vs_wave6_pct_pp": 0.2195,
         "design_a_firewall_verified": true,
         "uncoated_xdz_spillover_pp": 0.0,
@@ -3306,10 +3306,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.5700000000000001,
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999994,
         "design_a_d_h2_joint_4cell_exact": [
           0.063490662139219,
           0.15650933786078094,
@@ -3334,19 +3334,19 @@
       },
       "IIP0064_C_GY032_CHANNEL_C_CEIL_LIFT_CENTRAL": {
         "name": "IIP0064_C_GY032_CHANNEL_C_CEIL_LIFT_CENTRAL",
-        "locked_exact": 69.41467116895812,
-        "modular_exact": 70.53256762968219,
+        "locked_exact": 69.41467116895814,
+        "modular_exact": 70.53256762968222,
         "ceiling_exact": 74.53551404692037,
         "locked_pct": 69.4147,
         "modular_pct": 70.5326,
         "ceiling_pct": 74.5355,
-        "no_coated_routes_modular_exact": 70.53256762968219,
+        "no_coated_routes_modular_exact": 70.53256762968222,
         "no_coated_routes_modular_pct": 70.5326,
         "coated_only_by_modular_exact": 0.0,
         "coated_only_by_modular_pct": 0.0,
         "uncoated_xdz_only_modular_exact": 69.42617205207524,
         "uncoated_xdz_only_modular_pct": 69.4262,
-        "uncoated_b_r1_marginal_exact": 35.94883072,
+        "uncoated_b_r1_marginal_exact": 35.948830720000004,
         "uncoated_b_r1_marginal_pct": 35.9488,
         "uncoated_r1_and_r4_joint_exact": 59.181919504643965,
         "uncoated_r1_and_r4_joint_pct": 59.1819,
@@ -3377,10 +3377,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.5700000000000001,
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999994,
         "design_a_d_h2_joint_4cell_exact": [
           0.063490662139219,
           0.15650933786078094,
@@ -3390,16 +3390,16 @@
         "design_a_only_coated_route_modular_mass_pp": 0.0,
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
-          65.94380754842601,
-          76.5981355362654
+          65.94380754842602,
+          76.59813553626542
         ],
         "strassen_h123_h4_pct": [
           65.9438,
           76.5981
         ],
-        "delta_modular_vs_wave6_exact_pp": 0.5067729109650259,
+        "delta_modular_vs_wave6_exact_pp": 0.5067729109650543,
         "delta_modular_vs_wave6_pct_pp": 0.5068,
-        "delta_locked_vs_wave6_exact_pp": 0.5021756315910153,
+        "delta_locked_vs_wave6_exact_pp": 0.5021756315910295,
         "delta_locked_vs_wave6_pct_pp": 0.5022,
         "design_a_firewall_verified": true
       },
@@ -3436,7 +3436,7 @@
         "hurdle_any_success_exact_pct": [
           89.83891891891892,
           94.03045966865005,
-          93.21067500287982,
+          93.21067500287981,
           92.55458742563823
         ],
         "hurdle_any_success_pct": [
@@ -3448,10 +3448,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.5700000000000001,
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999994,
         "design_a_d_h2_joint_4cell_exact": [
           0.063490662139219,
           0.15650933786078094,
@@ -3461,8 +3461,8 @@
         "design_a_only_coated_route_modular_mass_pp": 0.0,
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
-          66.15793911056876,
-          76.81633008856303
+          66.15793911056878,
+          76.81633008856302
         ],
         "strassen_h123_h4_pct": [
           66.1579,
@@ -3520,9 +3520,9 @@
           0.88,
           0.7799999999999999,
           0.57,
-          0.6899999999999998
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999994,
         "design_a_d_h2_joint_4cell_exact": [
           0.063490662139219,
           0.15650933786078094,
@@ -3578,7 +3578,7 @@
         "hurdle_any_success_exact_pct": [
           89.83891891891892,
           94.03045966865005,
-          92.44457267012213,
+          92.44457267012211,
           92.55458742563823
         ],
         "hurdle_any_success_pct": [
@@ -3591,7 +3591,7 @@
           0.88,
           0.7799999999999999,
           0.5699999999999998,
-          0.6899999999999998
+          0.69
         ],
         "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
@@ -3603,7 +3603,7 @@
         "design_a_only_coated_route_modular_mass_pp": 0.0,
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
-          65.64739724593473,
+          65.64739724593471,
           76.22952137237034
         ],
         "strassen_h123_h4_pct": [
@@ -3662,9 +3662,9 @@
           0.88,
           0.7799999999999999,
           0.57,
-          0.6899999999999998
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999994,
         "design_a_d_h2_joint_4cell_exact": [
           0.063490662139219,
           0.15650933786078094,
@@ -3701,7 +3701,7 @@
         "coated_only_by_modular_pct": 0.0,
         "uncoated_xdz_only_modular_exact": 68.90928423332036,
         "uncoated_xdz_only_modular_pct": 68.9093,
-        "uncoated_b_r1_marginal_exact": 35.46048,
+        "uncoated_b_r1_marginal_exact": 35.46047999999999,
         "uncoated_b_r1_marginal_pct": 35.4605,
         "uncoated_r1_and_r4_joint_exact": 59.181919504643965,
         "uncoated_r1_and_r4_joint_pct": 59.1819,
@@ -3732,10 +3732,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.5699999999999998,
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.063490662139219,
           0.15650933786078094,
@@ -3842,11 +3842,11 @@
         "ceiling_pct": 75.7439,
         "no_coated_routes_modular_exact": 70.51811686187537,
         "no_coated_routes_modular_pct": 70.5181,
-        "coated_only_by_modular_exact": 57.3836955452706,
+        "coated_only_by_modular_exact": 57.383695545270584,
         "coated_only_by_modular_pct": 57.3837,
         "uncoated_xdz_only_modular_exact": 69.42617205207526,
         "uncoated_xdz_only_modular_pct": 69.4262,
-        "uncoated_b_r1_marginal_exact": 35.94883072000003,
+        "uncoated_b_r1_marginal_exact": 35.948830720000025,
         "uncoated_b_r1_marginal_pct": 35.9488,
         "uncoated_r1_and_r4_joint_exact": 59.181919504643965,
         "uncoated_r1_and_r4_joint_pct": 59.1819,
@@ -3877,10 +3877,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.5700000000000001,
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999994,
         "design_a_d_h2_joint_4cell_exact": [
           0.063490662139219,
           0.15650933786078094,
@@ -3890,8 +3890,8 @@
         "design_a_only_coated_route_modular_mass_pp": 0.0,
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
-          65.94380754842601,
-          76.98957660471052
+          65.94380754842602,
+          76.98957660471054
         ],
         "strassen_h123_h4_pct": [
           65.9438,
@@ -3911,9 +3911,9 @@
         "locked_pct": 71.3094,
         "modular_pct": 72.3457,
         "ceiling_pct": 76.376,
-        "no_coated_routes_modular_exact": 70.7205662130697,
+        "no_coated_routes_modular_exact": 70.72056621306967,
         "no_coated_routes_modular_pct": 70.7206,
-        "coated_only_by_modular_exact": 58.04422745108893,
+        "coated_only_by_modular_exact": 58.044227451088915,
         "coated_only_by_modular_pct": 58.0442,
         "uncoated_xdz_only_modular_exact": 69.63049494092166,
         "uncoated_xdz_only_modular_pct": 69.6305,
@@ -3936,7 +3936,7 @@
         "hurdle_any_success_exact_pct": [
           89.83891891891892,
           94.63045966865005,
-          93.21067500287982,
+          93.21067500287981,
           94.43935305063823
         ],
         "hurdle_any_success_pct": [
@@ -3948,10 +3948,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.5700000000000001,
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999994,
         "design_a_d_h2_joint_4cell_exact": [
           0.06349066213921901,
           0.15650933786078092,
@@ -3961,8 +3961,8 @@
         "design_a_only_coated_route_modular_mass_pp": 0.0,
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
-          66.15793911056876,
-          77.33814861550748
+          66.15793911056878,
+          77.33814861550746
         ],
         "strassen_h123_h4_pct": [
           66.1579,
@@ -4020,9 +4020,9 @@
           0.88,
           0.7799999999999999,
           0.57,
-          0.6899999999999998
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999994,
         "design_a_d_h2_joint_4cell_exact": [
           0.06349066213921899,
           0.15650933786078094,
@@ -4053,13 +4053,13 @@
         "locked_pct": 69.3171,
         "modular_pct": 70.3056,
         "ceiling_pct": 73.6516,
-        "no_coated_routes_modular_exact": 70.18969279558384,
+        "no_coated_routes_modular_exact": 70.18969279558382,
         "no_coated_routes_modular_pct": 70.1897,
         "coated_only_by_modular_exact": 56.879548960467396,
         "coated_only_by_modular_pct": 56.8795,
         "uncoated_xdz_only_modular_exact": 69.15222810642202,
         "uncoated_xdz_only_modular_pct": 69.1522,
-        "uncoated_b_r1_marginal_exact": 35.948830719999975,
+        "uncoated_b_r1_marginal_exact": 35.94883071999998,
         "uncoated_b_r1_marginal_pct": 35.9488,
         "uncoated_r1_and_r4_joint_exact": 59.181919504643965,
         "uncoated_r1_and_r4_joint_pct": 59.1819,
@@ -4078,7 +4078,7 @@
         "hurdle_any_success_exact_pct": [
           89.83891891891892,
           94.03045966865005,
-          92.44457267012213,
+          92.44457267012211,
           92.55458742563823
         ],
         "hurdle_any_success_pct": [
@@ -4091,7 +4091,7 @@
           0.88,
           0.7799999999999999,
           0.5699999999999998,
-          0.6899999999999998
+          0.69
         ],
         "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
@@ -4104,7 +4104,7 @@
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
           65.64739724593471,
-          76.3437518129199
+          76.34375181291988
         ],
         "strassen_h123_h4_pct": [
           65.6474,
@@ -4161,10 +4161,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.5699999999999998,
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.06349066213921899,
           0.1565093378607809,
@@ -4236,11 +4236,11 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
+            0.7799999999999998,
             0.57,
             0.69
           ],
-          "design_a_standalone_exact": 0.26996111999999994,
+          "design_a_standalone_exact": 0.26996111999999983,
           "design_a_d_h2_joint_4cell_exact": [
             0.05942954159592542,
             0.16057045840407452,
@@ -4310,11 +4310,11 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
+            0.7799999999999998,
             0.57,
             0.69
           ],
-          "design_a_standalone_exact": 0.26996111999999994,
+          "design_a_standalone_exact": 0.26996111999999983,
           "design_a_d_h2_joint_4cell_exact": [
             0.05942954159592542,
             0.16057045840407452,
@@ -4384,11 +4384,11 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
+            0.7799999999999998,
             0.57,
             0.69
           ],
-          "design_a_standalone_exact": 0.26996111999999994,
+          "design_a_standalone_exact": 0.26996111999999983,
           "design_a_d_h2_joint_4cell_exact": [
             0.05942954159592542,
             0.16057045840407452,
@@ -4461,11 +4461,11 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
+            0.7799999999999998,
             0.57,
             0.69
           ],
-          "design_a_standalone_exact": 0.26996111999999994,
+          "design_a_standalone_exact": 0.26996111999999983,
           "design_a_d_h2_joint_4cell_exact": [
             0.05942954159592541,
             0.16057045840407452,
@@ -4535,11 +4535,11 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
+            0.7799999999999998,
             0.57,
             0.69
           ],
-          "design_a_standalone_exact": 0.26996111999999994,
+          "design_a_standalone_exact": 0.26996111999999983,
           "design_a_d_h2_joint_4cell_exact": [
             0.05942954159592541,
             0.16057045840407452,
@@ -4609,11 +4609,11 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
+            0.7799999999999998,
             0.57,
             0.69
           ],
-          "design_a_standalone_exact": 0.26996111999999994,
+          "design_a_standalone_exact": 0.26996111999999983,
           "design_a_d_h2_joint_4cell_exact": [
             0.05942954159592541,
             0.16057045840407452,
@@ -4686,11 +4686,11 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
+            0.7799999999999998,
             0.57,
             0.69
           ],
-          "design_a_standalone_exact": 0.26996111999999994,
+          "design_a_standalone_exact": 0.26996111999999983,
           "design_a_d_h2_joint_4cell_exact": [
             0.05942954159592541,
             0.16057045840407452,
@@ -4760,11 +4760,11 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
+            0.7799999999999998,
             0.57,
             0.69
           ],
-          "design_a_standalone_exact": 0.26996111999999994,
+          "design_a_standalone_exact": 0.26996111999999983,
           "design_a_d_h2_joint_4cell_exact": [
             0.05942954159592541,
             0.16057045840407452,
@@ -4834,11 +4834,11 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
+            0.7799999999999998,
             0.57,
             0.69
           ],
-          "design_a_standalone_exact": 0.26996111999999994,
+          "design_a_standalone_exact": 0.26996111999999983,
           "design_a_d_h2_joint_4cell_exact": [
             0.05942954159592541,
             0.16057045840407452,
@@ -4849,7 +4849,7 @@
           "non_eligible_product_coated_route_modular_leak_pp": 0.0,
           "strassen_h123_h4_exact": [
             66.75708763672287,
-            77.69024212680975
+            77.69024212680974
           ],
           "strassen_h123_h4_pct": [
             66.7571,
@@ -4912,11 +4912,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
-          0.6899999999999998
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592543,
           0.16057045840407452,
@@ -4986,11 +4986,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
           0.6899999999999998
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592543,
           0.16057045840407452,
@@ -5057,14 +5057,14 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
           0.69
         ],
-        "design_a_standalone_exact": 0.26996111999999994,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
-          0.1605704584040745,
+          0.16057045840407452,
           0.02057045840407457,
           0.7594295415959252
         ],
@@ -5072,7 +5072,7 @@
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
           66.75708763672291,
-          77.41841234252087
+          77.41841234252088
         ],
         "strassen_h123_h4_pct": [
           66.7571,
@@ -5095,7 +5095,7 @@
         "locked_pct": 72.2343,
         "modular_pct": 73.3177,
         "ceiling_pct": 76.3705,
-        "no_coated_routes_modular_exact": 72.27599405659646,
+        "no_coated_routes_modular_exact": 72.27599405659647,
         "no_coated_routes_modular_pct": 72.276,
         "coated_only_by_modular_exact": 58.81028435204148,
         "coated_only_by_modular_pct": 58.8103,
@@ -5131,14 +5131,14 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.5700000000000001,
           0.69
         ],
         "design_a_standalone_exact": 0.26996111999999994,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
-          0.1605704584040745,
+          0.16057045840407452,
           0.02057045840407457,
           0.7594295415959252
         ],
@@ -5146,7 +5146,7 @@
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
           67.30303060604659,
-          77.96826436090699
+          77.968264360907
         ],
         "strassen_h123_h4_pct": [
           67.303,
@@ -5204,9 +5204,9 @@
           0.88,
           0.7799999999999999,
           0.57,
-          0.6899999999999998
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999994,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592543,
           0.16057045840407455,
@@ -5217,7 +5217,7 @@
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
           66.75708763672287,
-          77.459172731101
+          77.45917273110102
         ],
         "strassen_h123_h4_pct": [
           66.7571,
@@ -5234,15 +5234,15 @@
       },
       "COMBINED_ABC_HIGH": {
         "name": "SENS_ABC_H2_CEIL_HELD_HIGH",
-        "locked_exact": 72.7302335992404,
-        "modular_exact": 73.78973637772688,
+        "locked_exact": 72.73023359924042,
+        "modular_exact": 73.78973637772687,
         "ceiling_exact": 76.88311928463494,
         "locked_pct": 72.7302,
         "modular_pct": 73.7897,
         "ceiling_pct": 76.8831,
         "no_coated_routes_modular_exact": 72.48386011156218,
         "no_coated_routes_modular_pct": 72.4839,
-        "coated_only_by_modular_exact": 59.48326480662678,
+        "coated_only_by_modular_exact": 59.48326480662679,
         "coated_only_by_modular_pct": 59.4833,
         "uncoated_xdz_only_modular_exact": 70.97205977542149,
         "uncoated_xdz_only_modular_pct": 70.9721,
@@ -5277,10 +5277,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
+          0.5699999999999998,
           0.69
         ],
-        "design_a_standalone_exact": 0.26996111999999994,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592543,
           0.16057045840407455,
@@ -5290,16 +5290,16 @@
         "design_a_only_coated_route_modular_mass_pp": 0.0,
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
-          67.52009397228636,
+          67.52009397228638,
           78.2314269945929
         ],
         "strassen_h123_h4_pct": [
           67.5201,
           78.2314
         ],
-        "delta_modular_vs_wave6_exact_pp": 2.003286750375125,
+        "delta_modular_vs_wave6_exact_pp": 2.0032867503751106,
         "delta_modular_vs_wave6_pct_pp": 2.0033,
-        "delta_locked_vs_wave6_exact_pp": 2.134350536275221,
+        "delta_locked_vs_wave6_exact_pp": 2.1343505362752353,
         "delta_locked_vs_wave6_pct_pp": 2.1344,
         "design_a_firewall_verified": true
       }
@@ -5419,7 +5419,7 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.5761866666666666,
           0.6899999999999998
         ],
@@ -5490,10 +5490,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.5800533333333332,
+          0.5800533333333333,
           0.69
         ],
-        "design_a_standalone_exact": 0.27472253951999986,
+        "design_a_standalone_exact": 0.2747225395199999,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
           0.16057045840407455,
@@ -5559,11 +5559,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.5800533333333333,
           0.69
         ],
-        "design_a_standalone_exact": 0.2747225395199999,
+        "design_a_standalone_exact": 0.27472253951999986,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592541,
           0.16057045840407452,
@@ -5699,13 +5699,13 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.58392,
           0.69
         ],
-        "design_a_standalone_exact": 0.27655385471999994,
+        "design_a_standalone_exact": 0.2765538547199999,
         "design_a_d_h2_joint_4cell_exact": [
-          0.059429541595925436,
+          0.05942954159592544,
           0.16057045840407455,
           0.02057045840407457,
           0.7594295415959254
@@ -5713,7 +5713,7 @@
         "design_a_only_coated_route_modular_mass_pp": 0.0,
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "strassen_h123_h4_exact": [
-          67.52202109139718,
+          67.52202109139715,
           78.6003151434482
         ],
         "strassen_h123_h4_pct": [
@@ -5772,10 +5772,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.5699999999999998,
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
           0.16057045840407455,
@@ -5856,12 +5856,12 @@
       "COMBINED_ABC_CL_CENTRAL": {
         "name": "SENS_R3P_DIRECT_ARMZ_CENTRAL",
         "locked_exact": 68.82722103130784,
-        "modular_exact": 69.64210182021378,
+        "modular_exact": 69.6421018202138,
         "ceiling_exact": 73.78522375738234,
         "locked_pct": 68.8272,
         "modular_pct": 69.6421,
         "ceiling_pct": 73.7852,
-        "no_coated_routes_modular_exact": 67.70491309938114,
+        "no_coated_routes_modular_exact": 67.70491309938116,
         "no_coated_routes_modular_pct": 67.7049,
         "coated_only_by_modular_exact": 58.38286966193973,
         "coated_only_by_modular_pct": 58.3829,
@@ -5899,7 +5899,7 @@
           0.88,
           0.7799999999999999,
           0.5700000000000001,
-          0.6899999999999998
+          0.69
         ],
         "design_a_standalone_exact": 0.26996111999999994,
         "design_a_d_h2_joint_4cell_exact": [
@@ -5910,7 +5910,7 @@
         ],
         "design_a_only_coated_route_modular_mass_pp": 0.0,
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
-        "delta_modular_vs_wave6_exact_pp": 2.940036577221008,
+        "delta_modular_vs_wave6_exact_pp": 2.940036577221022,
         "delta_modular_vs_wave6_pct_pp": 2.94,
         "delta_locked_vs_wave6_exact_pp": 2.7922530202217217,
         "delta_locked_vs_wave6_pct_pp": 2.7923,
@@ -5924,13 +5924,13 @@
         "locked_pct": 69.6336,
         "modular_pct": 70.5009,
         "ceiling_pct": 74.6556,
-        "no_coated_routes_modular_exact": 68.06126015555137,
+        "no_coated_routes_modular_exact": 68.06126015555138,
         "no_coated_routes_modular_pct": 68.0613,
-        "coated_only_by_modular_exact": 59.10432077073331,
+        "coated_only_by_modular_exact": 59.104320770733324,
         "coated_only_by_modular_pct": 59.1043,
-        "uncoated_xdz_only_modular_exact": 65.99628045978912,
+        "uncoated_xdz_only_modular_exact": 65.99628045978913,
         "uncoated_xdz_only_modular_pct": 65.9963,
-        "uncoated_b_r1_marginal_exact": 36.136657919999976,
+        "uncoated_b_r1_marginal_exact": 36.13665791999999,
         "uncoated_b_r1_marginal_pct": 36.1367,
         "uncoated_r1_and_r4_joint_exact": 0.0,
         "uncoated_r1_and_r4_joint_pct": 0.0,
@@ -5960,9 +5960,9 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
-          0.57,
-          0.6899999999999998
+          0.78,
+          0.5699999999999998,
+          0.69
         ],
         "design_a_standalone_exact": 0.2699611199999999,
         "design_a_d_h2_joint_4cell_exact": [
@@ -6026,11 +6026,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
           0.6899999999999998
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
           0.16057045840407455,
@@ -6089,7 +6089,7 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.5700000000000001,
           0.69
         ],
@@ -6110,19 +6110,19 @@
       },
       "COMBINED_ABC_CL_HIGH": {
         "name": "SENS_C_ON_COATED_CF_HIGH",
-        "locked_exact": 72.99861983383278,
-        "modular_exact": 74.08715892654804,
+        "locked_exact": 72.99861983383279,
+        "modular_exact": 74.08715892654803,
         "ceiling_exact": 77.37173556669838,
         "locked_pct": 72.9986,
         "modular_pct": 74.0872,
         "ceiling_pct": 77.3717,
-        "no_coated_routes_modular_exact": 72.48386011156235,
+        "no_coated_routes_modular_exact": 72.48386011156236,
         "no_coated_routes_modular_pct": 72.4839,
-        "coated_only_by_modular_exact": 60.21251637208196,
+        "coated_only_by_modular_exact": 60.21251637208197,
         "coated_only_by_modular_pct": 60.2125,
         "uncoated_xdz_only_modular_exact": 70.9720597754216,
         "uncoated_xdz_only_modular_pct": 70.9721,
-        "uncoated_b_r1_marginal_exact": 36.136657920000005,
+        "uncoated_b_r1_marginal_exact": 36.13665792000001,
         "uncoated_b_r1_marginal_pct": 36.1367,
         "uncoated_r1_and_r4_joint_exact": 58.730499131616696,
         "uncoated_r1_and_r4_joint_pct": 58.7305,
@@ -6152,22 +6152,22 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
-          0.57,
+          0.7799999999999998,
+          0.5700000000000001,
           0.69
         ],
         "design_a_standalone_exact": 0.26996111999999994,
         "design_a_d_h2_joint_4cell_exact": [
-          0.059429541595925436,
+          0.05942954159592544,
           0.16057045840407455,
           0.02057045840407457,
           0.7594295415959254
         ],
         "design_a_only_coated_route_modular_mass_pp": 0.0,
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
-        "delta_modular_vs_wave6_exact_pp": 2.300709299196285,
+        "delta_modular_vs_wave6_exact_pp": 2.3007092991962708,
         "delta_modular_vs_wave6_pct_pp": 2.3007,
-        "delta_locked_vs_wave6_exact_pp": 2.402736770867591,
+        "delta_locked_vs_wave6_exact_pp": 2.4027367708676053,
         "delta_locked_vs_wave6_pct_pp": 2.4027,
         "design_a_firewall_verified": true
       }
@@ -6220,9 +6220,9 @@
           0.88,
           0.7799999999999999,
           0.57,
-          0.6899999999999998
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999994,
         "design_a_d_h2_joint_4cell_exact": [
           0.059429541595925436,
           0.16057045840407452,
@@ -6302,17 +6302,17 @@
       },
       "COMBINED_ABC_CL_HIGH": {
         "name": "SENS_R4_VEHICLE_GATED_CF_HIGH",
-        "locked_exact": 74.49387868414749,
-        "modular_exact": 75.41699262682887,
+        "locked_exact": 74.49387868414748,
+        "modular_exact": 75.41699262682886,
         "ceiling_exact": 78.73193492261855,
         "locked_pct": 74.4939,
         "modular_pct": 75.417,
         "ceiling_pct": 78.7319,
         "no_coated_routes_modular_exact": 73.83491787242866,
         "no_coated_routes_modular_pct": 73.8349,
-        "coated_only_by_modular_exact": 59.933029327813216,
+        "coated_only_by_modular_exact": 59.9330293278132,
         "coated_only_by_modular_pct": 59.933,
-        "uncoated_xdz_only_modular_exact": 72.3459102186987,
+        "uncoated_xdz_only_modular_exact": 72.34591021869872,
         "uncoated_xdz_only_modular_pct": 72.3459,
         "uncoated_b_r1_marginal_exact": 36.13665791999998,
         "uncoated_b_r1_marginal_pct": 36.1367,
@@ -6344,11 +6344,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
-          0.57,
+          0.78,
+          0.5699999999999998,
           0.69
         ],
-        "design_a_standalone_exact": 0.26996111999999994,
+        "design_a_standalone_exact": 0.2699611199999999,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
           0.16057045840407455,
@@ -6357,9 +6357,9 @@
         ],
         "design_a_only_coated_route_modular_mass_pp": 0.0,
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
-        "delta_modular_vs_wave6_exact_pp": 3.6305429994771146,
+        "delta_modular_vs_wave6_exact_pp": 3.6305429994771004,
         "delta_modular_vs_wave6_pct_pp": 3.6305,
-        "delta_locked_vs_wave6_exact_pp": 3.8979956211823037,
+        "delta_locked_vs_wave6_exact_pp": 3.8979956211822895,
         "delta_locked_vs_wave6_pct_pp": 3.898,
         "design_a_firewall_verified": true
       }
@@ -6481,10 +6481,10 @@
         "design_a_4_marginals_exact": [
           0.88,
           0.7799999999999999,
-          0.57,
+          0.5700000000000001,
           0.6899999999999998
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999994,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
           0.16057045840407455,
@@ -6545,9 +6545,9 @@
           0.88,
           0.7799999999999999,
           0.57,
-          0.6899999999999998
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999994,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592543,
           0.16057045840407458,
@@ -6564,7 +6564,7 @@
       },
       "COMBINED_ABC_CEIL_LIFT_CENTRAL": {
         "name": "W7_5ARM_ABC_CL_CENTRAL",
-        "locked_exact": 70.39047292935791,
+        "locked_exact": 70.39047292935793,
         "modular_exact": 71.89483215417944,
         "ceiling_exact": 75.06473154235582,
         "locked_pct": 70.3905,
@@ -6572,11 +6572,11 @@
         "ceiling_pct": 75.0647,
         "no_coated_routes_modular_exact": 70.63202604952808,
         "no_coated_routes_modular_pct": 70.632,
-        "coated_only_by_modular_exact": 58.84024391942325,
+        "coated_only_by_modular_exact": 58.840243919423266,
         "coated_only_by_modular_pct": 58.8402,
         "uncoated_xdz_only_modular_exact": 65.9528989427373,
         "uncoated_xdz_only_modular_pct": 65.9529,
-        "uncoated_b_r1_marginal_exact": 35.94883072,
+        "uncoated_b_r1_marginal_exact": 35.948830720000004,
         "uncoated_b_r1_marginal_pct": 35.9488,
         "uncoated_r1_and_r4_joint_exact": 58.730499131616696,
         "uncoated_r1_and_r4_joint_pct": 58.7305,
@@ -6621,7 +6621,7 @@
         "non_eligible_product_coated_route_modular_leak_pp": 0.0,
         "delta_modular_vs_wave6_exact_pp": 1.7356184027512427,
         "delta_modular_vs_wave6_pct_pp": 1.7356,
-        "delta_locked_vs_wave6_exact_pp": 1.929000931769906,
+        "delta_locked_vs_wave6_exact_pp": 1.9290009317699202,
         "delta_locked_vs_wave6_pct_pp": 1.929,
         "design_a_firewall_verified": true
       },
@@ -6861,11 +6861,11 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
+            0.7799999999999998,
             0.57,
-            0.69
+            0.6899999999999998
           ],
-          "design_a_standalone_exact": 0.26996111999999994,
+          "design_a_standalone_exact": 0.26996111999999983,
           "design_a_d_h2_joint_4cell_exact": [
             0.05942954159592542,
             0.16057045840407455,
@@ -6932,11 +6932,11 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
+            0.7799999999999998,
             0.5700000000000001,
-            0.69
+            0.6899999999999997
           ],
-          "design_a_standalone_exact": 0.26996111999999994,
+          "design_a_standalone_exact": 0.26996111999999983,
           "design_a_d_h2_joint_4cell_exact": [
             0.05942954159592541,
             0.16057045840407452,
@@ -6947,7 +6947,7 @@
           "non_eligible_product_coated_route_modular_leak_pp": 0.0,
           "strassen_h123_h4_exact": [
             67.30303060604659,
-            78.24024669856846
+            78.24024669856847
           ],
           "strassen_h123_h4_pct": [
             67.303,
@@ -6962,12 +6962,12 @@
         "omega_0p0_HIGH": {
           "name": "omega_0p0_HIGH",
           "locked_exact": 73.19291010026629,
-          "modular_exact": 74.27472311637838,
+          "modular_exact": 74.2747231163784,
           "ceiling_exact": 77.63340471508506,
           "locked_pct": 73.1929,
           "modular_pct": 74.2747,
           "ceiling_pct": 77.6334,
-          "no_coated_routes_modular_exact": 72.48386011156228,
+          "no_coated_routes_modular_exact": 72.4838601115623,
           "no_coated_routes_modular_pct": 72.4839,
           "coated_only_by_modular_exact": 59.94982349203567,
           "coated_only_by_modular_pct": 59.9498,
@@ -7003,13 +7003,13 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
-            0.57,
+            0.7799999999999998,
+            0.5699999999999998,
             0.6899999999999998
           ],
-          "design_a_standalone_exact": 0.2699611199999999,
+          "design_a_standalone_exact": 0.2699611199999998,
           "design_a_d_h2_joint_4cell_exact": [
-            0.059429541595925436,
+            0.05942954159592544,
             0.16057045840407455,
             0.02057045840407457,
             0.7594295415959254
@@ -7017,14 +7017,14 @@
           "design_a_only_coated_route_modular_mass_pp": 0.0,
           "non_eligible_product_coated_route_modular_leak_pp": 0.0,
           "strassen_h123_h4_exact": [
-            67.52009397228633,
-            78.59461511269896
+            67.52009397228636,
+            78.59461511269899
           ],
           "strassen_h123_h4_pct": [
             67.5201,
             78.5946
           ],
-          "delta_modular_vs_wave6_exact_pp": 2.488273489026625,
+          "delta_modular_vs_wave6_exact_pp": 2.488273489026639,
           "delta_modular_vs_wave6_pct_pp": 2.4883,
           "delta_locked_vs_wave6_exact_pp": 2.5970270373011033,
           "delta_locked_vs_wave6_pct_pp": 2.597,
@@ -7074,11 +7074,11 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
+            0.7799999999999998,
             0.57,
-            0.6899999999999998
+            0.69
           ],
-          "design_a_standalone_exact": 0.2699611199999999,
+          "design_a_standalone_exact": 0.26996111999999983,
           "design_a_d_h2_joint_4cell_exact": [
             0.05942954159592542,
             0.16057045840407455,
@@ -7089,7 +7089,7 @@
           "non_eligible_product_coated_route_modular_leak_pp": 0.0,
           "strassen_h123_h4_exact": [
             67.08597284131153,
-            77.88578881265464
+            77.88578881265462
           ],
           "strassen_h123_h4_pct": [
             67.086,
@@ -7113,9 +7113,9 @@
           "no_coated_routes_modular_pct": 72.276,
           "coated_only_by_modular_exact": 59.00843587917098,
           "coated_only_by_modular_pct": 59.0084,
-          "uncoated_xdz_only_modular_exact": 70.7627798496119,
+          "uncoated_xdz_only_modular_exact": 70.76277984961189,
           "uncoated_xdz_only_modular_pct": 70.7628,
-          "uncoated_b_r1_marginal_exact": 35.948830719999975,
+          "uncoated_b_r1_marginal_exact": 35.94883071999998,
           "uncoated_b_r1_marginal_pct": 35.9488,
           "uncoated_r1_and_r4_joint_exact": 58.730499131616696,
           "uncoated_r1_and_r4_joint_pct": 58.7305,
@@ -7145,11 +7145,11 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
+            0.7799999999999998,
             0.5700000000000001,
-            0.69
+            0.6899999999999998
           ],
-          "design_a_standalone_exact": 0.26996111999999994,
+          "design_a_standalone_exact": 0.2699611199999999,
           "design_a_d_h2_joint_4cell_exact": [
             0.05942954159592541,
             0.16057045840407452,
@@ -7174,15 +7174,15 @@
         },
         "omega_0p25_HIGH": {
           "name": "omega_0p25_HIGH",
-          "locked_exact": 73.08527784236364,
-          "modular_exact": 74.17091547041937,
+          "locked_exact": 73.08527784236367,
+          "modular_exact": 74.1709154704194,
           "ceiling_exact": 77.50257014089172,
           "locked_pct": 73.0853,
           "modular_pct": 74.1709,
           "ceiling_pct": 77.5026,
           "no_coated_routes_modular_exact": 72.48386011156236,
           "no_coated_routes_modular_pct": 72.4839,
-          "coated_only_by_modular_exact": 59.738152775230034,
+          "coated_only_by_modular_exact": 59.73815277523005,
           "coated_only_by_modular_pct": 59.7382,
           "uncoated_xdz_only_modular_exact": 70.97205977542164,
           "uncoated_xdz_only_modular_pct": 70.9721,
@@ -7216,13 +7216,13 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
-            0.57,
-            0.6899999999999998
+            0.7799999999999998,
+            0.5699999999999998,
+            0.69
           ],
-          "design_a_standalone_exact": 0.2699611199999999,
+          "design_a_standalone_exact": 0.26996111999999983,
           "design_a_d_h2_joint_4cell_exact": [
-            0.059429541595925436,
+            0.05942954159592544,
             0.16057045840407455,
             0.02057045840407457,
             0.7594295415959254
@@ -7230,16 +7230,16 @@
           "design_a_only_coated_route_modular_mass_pp": 0.0,
           "non_eligible_product_coated_route_modular_leak_pp": 0.0,
           "strassen_h123_h4_exact": [
-            67.52009397228633,
-            78.59461511269899
+            67.52009397228636,
+            78.59461511269897
           ],
           "strassen_h123_h4_pct": [
             67.5201,
             78.5946
           ],
-          "delta_modular_vs_wave6_exact_pp": 2.384465843067616,
+          "delta_modular_vs_wave6_exact_pp": 2.3844658430676446,
           "delta_modular_vs_wave6_pct_pp": 2.3845,
-          "delta_locked_vs_wave6_exact_pp": 2.4893947793984523,
+          "delta_locked_vs_wave6_exact_pp": 2.4893947793984808,
           "delta_locked_vs_wave6_pct_pp": 2.4894,
           "design_a_firewall_verified": true
         },
@@ -7287,11 +7287,11 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
+            0.7799999999999998,
             0.57,
             0.6899999999999998
           ],
-          "design_a_standalone_exact": 0.2699611199999999,
+          "design_a_standalone_exact": 0.26996111999999983,
           "design_a_d_h2_joint_4cell_exact": [
             0.05942954159592542,
             0.16057045840407455,
@@ -7358,7 +7358,7 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
+            0.7799999999999998,
             0.5700000000000001,
             0.69
           ],
@@ -7393,11 +7393,11 @@
           "locked_pct": 72.9777,
           "modular_pct": 74.0671,
           "ceiling_pct": 77.3717,
-          "no_coated_routes_modular_exact": 72.48386011156225,
+          "no_coated_routes_modular_exact": 72.48386011156224,
           "no_coated_routes_modular_pct": 72.4839,
           "coated_only_by_modular_exact": 59.52609844035042,
           "coated_only_by_modular_pct": 59.5261,
-          "uncoated_xdz_only_modular_exact": 70.97205977542158,
+          "uncoated_xdz_only_modular_exact": 70.9720597754216,
           "uncoated_xdz_only_modular_pct": 70.9721,
           "uncoated_b_r1_marginal_exact": 36.13665792,
           "uncoated_b_r1_marginal_pct": 36.1367,
@@ -7429,13 +7429,13 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
-            0.57,
+            0.7799999999999998,
+            0.5699999999999998,
             0.69
           ],
-          "design_a_standalone_exact": 0.26996111999999994,
+          "design_a_standalone_exact": 0.26996111999999983,
           "design_a_d_h2_joint_4cell_exact": [
-            0.059429541595925436,
+            0.05942954159592544,
             0.16057045840407455,
             0.02057045840407457,
             0.7594295415959254
@@ -7443,8 +7443,8 @@
           "design_a_only_coated_route_modular_mass_pp": 0.0,
           "non_eligible_product_coated_route_modular_leak_pp": 0.0,
           "strassen_h123_h4_exact": [
-            67.52009397228635,
-            78.59461511269896
+            67.52009397228636,
+            78.59461511269899
           ],
           "strassen_h123_h4_pct": [
             67.5201,
@@ -7500,11 +7500,11 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
+            0.7799999999999998,
             0.57,
-            0.6899999999999998
+            0.69
           ],
-          "design_a_standalone_exact": 0.2699611199999999,
+          "design_a_standalone_exact": 0.26996111999999983,
           "design_a_d_h2_joint_4cell_exact": [
             0.05942954159592542,
             0.16057045840407455,
@@ -7571,9 +7571,9 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
+            0.7799999999999998,
             0.5700000000000001,
-            0.6899999999999998
+            0.69
           ],
           "design_a_standalone_exact": 0.26996111999999994,
           "design_a_d_h2_joint_4cell_exact": [
@@ -7606,13 +7606,13 @@
           "locked_pct": 72.8701,
           "modular_pct": 73.9634,
           "ceiling_pct": 77.2409,
-          "no_coated_routes_modular_exact": 72.48386011156244,
+          "no_coated_routes_modular_exact": 72.48386011156242,
           "no_coated_routes_modular_pct": 72.4839,
           "coated_only_by_modular_exact": 59.31365878370995,
           "coated_only_by_modular_pct": 59.3137,
-          "uncoated_xdz_only_modular_exact": 70.97205977542166,
+          "uncoated_xdz_only_modular_exact": 70.97205977542164,
           "uncoated_xdz_only_modular_pct": 70.9721,
-          "uncoated_b_r1_marginal_exact": 36.13665791999998,
+          "uncoated_b_r1_marginal_exact": 36.136657919999976,
           "uncoated_b_r1_marginal_pct": 36.1367,
           "uncoated_r1_and_r4_joint_exact": 58.73049913161671,
           "uncoated_r1_and_r4_joint_pct": 58.7305,
@@ -7642,13 +7642,13 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
-            0.57,
-            0.6899999999999998
+            0.7799999999999998,
+            0.5699999999999998,
+            0.69
           ],
-          "design_a_standalone_exact": 0.2699611199999999,
+          "design_a_standalone_exact": 0.26996111999999983,
           "design_a_d_h2_joint_4cell_exact": [
-            0.059429541595925436,
+            0.05942954159592544,
             0.16057045840407455,
             0.02057045840407457,
             0.7594295415959254
@@ -7656,7 +7656,7 @@
           "design_a_only_coated_route_modular_mass_pp": 0.0,
           "non_eligible_product_coated_route_modular_leak_pp": 0.0,
           "strassen_h123_h4_exact": [
-            67.52009397228633,
+            67.52009397228636,
             78.59461511269896
           ],
           "strassen_h123_h4_pct": [
@@ -7713,11 +7713,11 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
+            0.7799999999999998,
             0.57,
             0.69
           ],
-          "design_a_standalone_exact": 0.26996111999999994,
+          "design_a_standalone_exact": 0.26996111999999983,
           "design_a_d_h2_joint_4cell_exact": [
             0.05942954159592542,
             0.16057045840407455,
@@ -7743,7 +7743,7 @@
         "omega_1p0_CENTRAL": {
           "name": "omega_1p0_CENTRAL",
           "locked_exact": 72.24034192926713,
-          "modular_exact": 73.35212733498751,
+          "modular_exact": 73.35212733498753,
           "ceiling_exact": 76.51665306807351,
           "locked_pct": 72.2403,
           "modular_pct": 73.3521,
@@ -7784,7 +7784,7 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
+            0.7799999999999998,
             0.5700000000000001,
             0.69
           ],
@@ -7805,7 +7805,7 @@
             67.303,
             78.2402
           ],
-          "delta_modular_vs_wave6_exact_pp": 1.565677707635757,
+          "delta_modular_vs_wave6_exact_pp": 1.5656777076357713,
           "delta_modular_vs_wave6_pct_pp": 1.5657,
           "delta_locked_vs_wave6_exact_pp": 1.644458866301946,
           "delta_locked_vs_wave6_pct_pp": 1.6445,
@@ -7813,15 +7813,15 @@
         },
         "omega_1p0_HIGH": {
           "name": "omega_1p0_HIGH",
-          "locked_exact": 72.76248792830691,
+          "locked_exact": 72.76248792830692,
           "modular_exact": 73.85966748381378,
           "ceiling_exact": 77.11006641831169,
           "locked_pct": 72.7625,
           "modular_pct": 73.8597,
           "ceiling_pct": 77.1101,
-          "no_coated_routes_modular_exact": 72.48386011156236,
+          "no_coated_routes_modular_exact": 72.48386011156235,
           "no_coated_routes_modular_pct": 72.4839,
-          "coated_only_by_modular_exact": 59.10083147041296,
+          "coated_only_by_modular_exact": 59.10083147041297,
           "coated_only_by_modular_pct": 59.1008,
           "uncoated_xdz_only_modular_exact": 70.97205977542164,
           "uncoated_xdz_only_modular_pct": 70.9721,
@@ -7855,13 +7855,13 @@
           ],
           "design_a_4_marginals_exact": [
             0.88,
-            0.7799999999999999,
-            0.57,
-            0.6899999999999998
+            0.7799999999999998,
+            0.5699999999999998,
+            0.69
           ],
-          "design_a_standalone_exact": 0.2699611199999999,
+          "design_a_standalone_exact": 0.26996111999999983,
           "design_a_d_h2_joint_4cell_exact": [
-            0.059429541595925436,
+            0.05942954159592544,
             0.16057045840407455,
             0.02057045840407457,
             0.7594295415959254
@@ -7869,8 +7869,8 @@
           "design_a_only_coated_route_modular_mass_pp": 0.0,
           "non_eligible_product_coated_route_modular_leak_pp": 0.0,
           "strassen_h123_h4_exact": [
-            67.52009397228633,
-            78.59461511269896
+            67.52009397228636,
+            78.59461511269897
           ],
           "strassen_h123_h4_pct": [
             67.5201,
@@ -7878,7 +7878,7 @@
           ],
           "delta_modular_vs_wave6_exact_pp": 2.0732178564620227,
           "delta_modular_vs_wave6_pct_pp": 2.0732,
-          "delta_locked_vs_wave6_exact_pp": 2.166604865341725,
+          "delta_locked_vs_wave6_exact_pp": 2.166604865341739,
           "delta_locked_vs_wave6_pct_pp": 2.1666,
           "design_a_firewall_verified": true
         }
@@ -7957,19 +7957,19 @@
         },
         "omega_0p0_CENTRAL": {
           "name": "omega_0p0_CENTRAL",
-          "locked_exact": 70.93188490739435,
+          "locked_exact": 70.93188490739436,
           "modular_exact": 71.97677180298766,
           "ceiling_exact": 75.96089973528248,
           "locked_pct": 70.9319,
           "modular_pct": 71.9768,
           "ceiling_pct": 75.9609,
-          "no_coated_routes_modular_exact": 70.51811686187538,
+          "no_coated_routes_modular_exact": 70.5181168618754,
           "no_coated_routes_modular_pct": 70.5181,
-          "coated_only_by_modular_exact": 57.713528352431695,
+          "coated_only_by_modular_exact": 57.71352835243169,
           "coated_only_by_modular_pct": 57.7135,
-          "uncoated_xdz_only_modular_exact": 69.42617205207527,
+          "uncoated_xdz_only_modular_exact": 69.42617205207529,
           "uncoated_xdz_only_modular_pct": 69.4262,
-          "uncoated_b_r1_marginal_exact": 35.94883072000001,
+          "uncoated_b_r1_marginal_exact": 35.948830720000004,
           "uncoated_b_r1_marginal_pct": 35.9488,
           "uncoated_r1_and_r4_joint_exact": 59.181919504643965,
           "uncoated_r1_and_r4_joint_pct": 59.1819,
@@ -8000,10 +8000,10 @@
           "design_a_4_marginals_exact": [
             0.88,
             0.7799999999999999,
-            0.57,
-            0.6899999999999998
+            0.5700000000000001,
+            0.69
           ],
-          "design_a_standalone_exact": 0.2699611199999999,
+          "design_a_standalone_exact": 0.26996111999999994,
           "design_a_d_h2_joint_4cell_exact": [
             0.063490662139219,
             0.15650933786078094,
@@ -8022,13 +8022,13 @@
           ],
           "delta_modular_vs_wave6_exact_pp": 1.950977084270491,
           "delta_modular_vs_wave6_pct_pp": 1.951,
-          "delta_locked_vs_wave6_exact_pp": 2.019389370027241,
+          "delta_locked_vs_wave6_exact_pp": 2.0193893700272554,
           "delta_locked_vs_wave6_pct_pp": 2.0194,
           "design_a_firewall_verified": true
         },
         "omega_0p0_HIGH": {
           "name": "omega_0p0_HIGH",
-          "locked_exact": 71.52952341761953,
+          "locked_exact": 71.52952341761952,
           "modular_exact": 72.55898861771225,
           "ceiling_exact": 76.63661316131095,
           "locked_pct": 71.5295,
@@ -8059,7 +8059,7 @@
           "hurdle_any_success_exact_pct": [
             89.83891891891892,
             94.63045966865005,
-            93.21067500287982,
+            93.21067500287981,
             94.76161867563823
           ],
           "hurdle_any_success_pct": [
@@ -8071,10 +8071,10 @@
           "design_a_4_marginals_exact": [
             0.88,
             0.7799999999999999,
-            0.57,
-            0.6899999999999998
+            0.5700000000000001,
+            0.69
           ],
-          "design_a_standalone_exact": 0.2699611199999999,
+          "design_a_standalone_exact": 0.26996111999999994,
           "design_a_d_h2_joint_4cell_exact": [
             0.06349066213921901,
             0.15650933786078092,
@@ -8093,7 +8093,7 @@
           ],
           "delta_modular_vs_wave6_exact_pp": 2.53319389899508,
           "delta_modular_vs_wave6_pct_pp": 2.5332,
-          "delta_locked_vs_wave6_exact_pp": 2.6170278802524223,
+          "delta_locked_vs_wave6_exact_pp": 2.617027880252408,
           "delta_locked_vs_wave6_pct_pp": 2.617,
           "design_a_firewall_verified": true
         },
@@ -8143,9 +8143,9 @@
             0.88,
             0.7799999999999999,
             0.57,
-            0.6899999999999998
+            0.69
           ],
-          "design_a_standalone_exact": 0.2699611199999999,
+          "design_a_standalone_exact": 0.26996111999999994,
           "design_a_d_h2_joint_4cell_exact": [
             0.063490662139219,
             0.15650933786078092,
@@ -8170,19 +8170,19 @@
         },
         "omega_0p25_CENTRAL": {
           "name": "omega_0p25_CENTRAL",
-          "locked_exact": 70.84089157940545,
-          "modular_exact": 71.88832898046202,
+          "locked_exact": 70.84089157940546,
+          "modular_exact": 71.888328980462,
           "ceiling_exact": 75.85239303518708,
           "locked_pct": 70.8409,
           "modular_pct": 71.8883,
           "ceiling_pct": 75.8524,
-          "no_coated_routes_modular_exact": 70.51811686187541,
+          "no_coated_routes_modular_exact": 70.51811686187543,
           "no_coated_routes_modular_pct": 70.5181,
-          "coated_only_by_modular_exact": 57.548686570336436,
+          "coated_only_by_modular_exact": 57.54868657033643,
           "coated_only_by_modular_pct": 57.5487,
-          "uncoated_xdz_only_modular_exact": 69.4261720520753,
+          "uncoated_xdz_only_modular_exact": 69.42617205207532,
           "uncoated_xdz_only_modular_pct": 69.4262,
-          "uncoated_b_r1_marginal_exact": 35.948830719999975,
+          "uncoated_b_r1_marginal_exact": 35.94883071999996,
           "uncoated_b_r1_marginal_pct": 35.9488,
           "uncoated_r1_and_r4_joint_exact": 59.181919504643965,
           "uncoated_r1_and_r4_joint_pct": 59.1819,
@@ -8213,10 +8213,10 @@
           "design_a_4_marginals_exact": [
             0.88,
             0.7799999999999999,
-            0.57,
+            0.5700000000000001,
             0.6899999999999998
           ],
-          "design_a_standalone_exact": 0.2699611199999999,
+          "design_a_standalone_exact": 0.26996111999999994,
           "design_a_d_h2_joint_4cell_exact": [
             0.063490662139219,
             0.15650933786078094,
@@ -8233,16 +8233,16 @@
             65.9438,
             76.9896
           ],
-          "delta_modular_vs_wave6_exact_pp": 1.8625342617448553,
+          "delta_modular_vs_wave6_exact_pp": 1.862534261744841,
           "delta_modular_vs_wave6_pct_pp": 1.8625,
-          "delta_locked_vs_wave6_exact_pp": 1.9283960420383437,
+          "delta_locked_vs_wave6_exact_pp": 1.928396042038358,
           "delta_locked_vs_wave6_pct_pp": 1.9284,
           "design_a_firewall_verified": true
         },
         "omega_0p25_HIGH": {
           "name": "omega_0p25_HIGH",
           "locked_exact": 71.41946061212239,
-          "modular_exact": 72.4523382168111,
+          "modular_exact": 72.45233821681109,
           "ceiling_exact": 76.50630013804542,
           "locked_pct": 71.4195,
           "modular_pct": 72.4523,
@@ -8251,7 +8251,7 @@
           "no_coated_routes_modular_pct": 70.7206,
           "coated_only_by_modular_exact": 58.25343439134482,
           "coated_only_by_modular_pct": 58.2534,
-          "uncoated_xdz_only_modular_exact": 69.63049494092186,
+          "uncoated_xdz_only_modular_exact": 69.63049494092185,
           "uncoated_xdz_only_modular_pct": 69.6305,
           "uncoated_b_r1_marginal_exact": 36.13665791999998,
           "uncoated_b_r1_marginal_pct": 36.1367,
@@ -8272,7 +8272,7 @@
           "hurdle_any_success_exact_pct": [
             89.83891891891892,
             94.63045966865005,
-            93.21067500287982,
+            93.21067500287981,
             94.60048586313825
           ],
           "hurdle_any_success_pct": [
@@ -8284,10 +8284,10 @@
           "design_a_4_marginals_exact": [
             0.88,
             0.7799999999999999,
-            0.57,
-            0.6899999999999998
+            0.5700000000000001,
+            0.69
           ],
-          "design_a_standalone_exact": 0.2699611199999999,
+          "design_a_standalone_exact": 0.26996111999999994,
           "design_a_d_h2_joint_4cell_exact": [
             0.06349066213921901,
             0.15650933786078092,
@@ -8297,14 +8297,14 @@
           "design_a_only_coated_route_modular_mass_pp": 0.0,
           "non_eligible_product_coated_route_modular_leak_pp": 0.0,
           "strassen_h123_h4_exact": [
-            66.15793911056875,
-            77.33814861550749
+            66.15793911056878,
+            77.33814861550748
           ],
           "strassen_h123_h4_pct": [
             66.1579,
             77.3381
           ],
-          "delta_modular_vs_wave6_exact_pp": 2.4265434980939347,
+          "delta_modular_vs_wave6_exact_pp": 2.4265434980939204,
           "delta_modular_vs_wave6_pct_pp": 2.4265,
           "delta_locked_vs_wave6_exact_pp": 2.5069650747552856,
           "delta_locked_vs_wave6_pct_pp": 2.507,
@@ -8391,11 +8391,11 @@
           "ceiling_pct": 75.7439,
           "no_coated_routes_modular_exact": 70.51811686187537,
           "no_coated_routes_modular_pct": 70.5181,
-          "coated_only_by_modular_exact": 57.3836955452706,
+          "coated_only_by_modular_exact": 57.383695545270584,
           "coated_only_by_modular_pct": 57.3837,
           "uncoated_xdz_only_modular_exact": 69.42617205207526,
           "uncoated_xdz_only_modular_pct": 69.4262,
-          "uncoated_b_r1_marginal_exact": 35.94883072000003,
+          "uncoated_b_r1_marginal_exact": 35.948830720000025,
           "uncoated_b_r1_marginal_pct": 35.9488,
           "uncoated_r1_and_r4_joint_exact": 59.181919504643965,
           "uncoated_r1_and_r4_joint_pct": 59.1819,
@@ -8426,10 +8426,10 @@
           "design_a_4_marginals_exact": [
             0.88,
             0.7799999999999999,
-            0.57,
-            0.6899999999999998
+            0.5700000000000001,
+            0.69
           ],
-          "design_a_standalone_exact": 0.2699611199999999,
+          "design_a_standalone_exact": 0.26996111999999994,
           "design_a_d_h2_joint_4cell_exact": [
             0.063490662139219,
             0.15650933786078094,
@@ -8439,8 +8439,8 @@
           "design_a_only_coated_route_modular_mass_pp": 0.0,
           "non_eligible_product_coated_route_modular_leak_pp": 0.0,
           "strassen_h123_h4_exact": [
-            65.94380754842601,
-            76.98957660471052
+            65.94380754842602,
+            76.98957660471054
           ],
           "strassen_h123_h4_pct": [
             65.9438,
@@ -8460,9 +8460,9 @@
           "locked_pct": 71.3094,
           "modular_pct": 72.3457,
           "ceiling_pct": 76.376,
-          "no_coated_routes_modular_exact": 70.7205662130697,
+          "no_coated_routes_modular_exact": 70.72056621306967,
           "no_coated_routes_modular_pct": 70.7206,
-          "coated_only_by_modular_exact": 58.04422745108893,
+          "coated_only_by_modular_exact": 58.044227451088915,
           "coated_only_by_modular_pct": 58.0442,
           "uncoated_xdz_only_modular_exact": 69.63049494092166,
           "uncoated_xdz_only_modular_pct": 69.6305,
@@ -8485,7 +8485,7 @@
           "hurdle_any_success_exact_pct": [
             89.83891891891892,
             94.63045966865005,
-            93.21067500287982,
+            93.21067500287981,
             94.43935305063823
           ],
           "hurdle_any_success_pct": [
@@ -8497,10 +8497,10 @@
           "design_a_4_marginals_exact": [
             0.88,
             0.7799999999999999,
-            0.57,
-            0.6899999999999998
+            0.5700000000000001,
+            0.69
           ],
-          "design_a_standalone_exact": 0.2699611199999999,
+          "design_a_standalone_exact": 0.26996111999999994,
           "design_a_d_h2_joint_4cell_exact": [
             0.06349066213921901,
             0.15650933786078092,
@@ -8510,8 +8510,8 @@
           "design_a_only_coated_route_modular_mass_pp": 0.0,
           "non_eligible_product_coated_route_modular_leak_pp": 0.0,
           "strassen_h123_h4_exact": [
-            66.15793911056876,
-            77.33814861550748
+            66.15793911056878,
+            77.33814861550746
           ],
           "strassen_h123_h4_pct": [
             66.1579,
@@ -8569,9 +8569,9 @@
             0.88,
             0.7799999999999999,
             0.57,
-            0.6899999999999998
+            0.69
           ],
-          "design_a_standalone_exact": 0.2699611199999999,
+          "design_a_standalone_exact": 0.26996111999999994,
           "design_a_d_h2_joint_4cell_exact": [
             0.063490662139219,
             0.15650933786078092,
@@ -8596,17 +8596,17 @@
         },
         "omega_0p75_CENTRAL": {
           "name": "omega_0p75_CENTRAL",
-          "locked_exact": 70.6589854961597,
-          "modular_exact": 71.71153909016151,
+          "locked_exact": 70.65898549615972,
+          "modular_exact": 71.71153909016152,
           "ceiling_exact": 75.63537963499626,
           "locked_pct": 70.659,
           "modular_pct": 71.7115,
           "ceiling_pct": 75.6354,
-          "no_coated_routes_modular_exact": 70.51811686187527,
+          "no_coated_routes_modular_exact": 70.51811686187528,
           "no_coated_routes_modular_pct": 70.5181,
-          "coated_only_by_modular_exact": 57.21855056666091,
+          "coated_only_by_modular_exact": 57.218550566660895,
           "coated_only_by_modular_pct": 57.2186,
-          "uncoated_xdz_only_modular_exact": 69.42617205207515,
+          "uncoated_xdz_only_modular_exact": 69.42617205207517,
           "uncoated_xdz_only_modular_pct": 69.4262,
           "uncoated_b_r1_marginal_exact": 35.94883071999999,
           "uncoated_b_r1_marginal_pct": 35.9488,
@@ -8639,8 +8639,8 @@
           "design_a_4_marginals_exact": [
             0.88,
             0.7799999999999999,
-            0.57,
-            0.6899999999999998
+            0.5700000000000001,
+            0.6899999999999997
           ],
           "design_a_standalone_exact": 0.2699611199999999,
           "design_a_d_h2_joint_4cell_exact": [
@@ -8653,15 +8653,15 @@
           "non_eligible_product_coated_route_modular_leak_pp": 0.0,
           "strassen_h123_h4_exact": [
             65.94380754842601,
-            76.98957660471052
+            76.98957660471054
           ],
           "strassen_h123_h4_pct": [
             65.9438,
             76.9896
           ],
-          "delta_modular_vs_wave6_exact_pp": 1.6857443714443434,
+          "delta_modular_vs_wave6_exact_pp": 1.6857443714443576,
           "delta_modular_vs_wave6_pct_pp": 1.6857,
-          "delta_locked_vs_wave6_exact_pp": 1.7464899587925942,
+          "delta_locked_vs_wave6_exact_pp": 1.7464899587926084,
           "delta_locked_vs_wave6_pct_pp": 1.7465,
           "design_a_firewall_verified": true
         },
@@ -8677,7 +8677,7 @@
           "no_coated_routes_modular_pct": 70.7206,
           "coated_only_by_modular_exact": 57.83475922195047,
           "coated_only_by_modular_pct": 57.8348,
-          "uncoated_xdz_only_modular_exact": 69.63049494092172,
+          "uncoated_xdz_only_modular_exact": 69.63049494092171,
           "uncoated_xdz_only_modular_pct": 69.6305,
           "uncoated_b_r1_marginal_exact": 36.13665791999999,
           "uncoated_b_r1_marginal_pct": 36.1367,
@@ -8698,7 +8698,7 @@
           "hurdle_any_success_exact_pct": [
             89.83891891891892,
             94.63045966865005,
-            93.21067500287982,
+            93.21067500287981,
             94.27822023813823
           ],
           "hurdle_any_success_pct": [
@@ -8710,10 +8710,10 @@
           "design_a_4_marginals_exact": [
             0.88,
             0.7799999999999999,
-            0.57,
-            0.6899999999999998
+            0.5700000000000001,
+            0.69
           ],
-          "design_a_standalone_exact": 0.2699611199999999,
+          "design_a_standalone_exact": 0.26996111999999994,
           "design_a_d_h2_joint_4cell_exact": [
             0.06349066213921901,
             0.15650933786078092,
@@ -8724,7 +8724,7 @@
           "non_eligible_product_coated_route_modular_leak_pp": 0.0,
           "strassen_h123_h4_exact": [
             66.15793911056878,
-            77.33814861550746
+            77.33814861550748
           ],
           "strassen_h123_h4_pct": [
             66.1579,
@@ -8782,9 +8782,9 @@
             0.88,
             0.7799999999999999,
             0.57,
-            0.6899999999999998
+            0.69
           ],
-          "design_a_standalone_exact": 0.2699611199999999,
+          "design_a_standalone_exact": 0.26996111999999994,
           "design_a_d_h2_joint_4cell_exact": [
             0.063490662139219,
             0.15650933786078092,
@@ -8809,19 +8809,19 @@
         },
         "omega_1p0_CENTRAL": {
           "name": "omega_1p0_CENTRAL",
-          "locked_exact": 70.56808910200238,
+          "locked_exact": 70.56808910200239,
           "modular_exact": 71.62320903391716,
           "ceiling_exact": 75.52687293490085,
           "locked_pct": 70.5681,
           "modular_pct": 71.6232,
           "ceiling_pct": 75.5269,
-          "no_coated_routes_modular_exact": 70.51811686187544,
+          "no_coated_routes_modular_exact": 70.51811686187546,
           "no_coated_routes_modular_pct": 70.5181,
-          "coated_only_by_modular_exact": 57.053245269359586,
+          "coated_only_by_modular_exact": 57.05324526935958,
           "coated_only_by_modular_pct": 57.0532,
-          "uncoated_xdz_only_modular_exact": 69.4261720520753,
+          "uncoated_xdz_only_modular_exact": 69.42617205207533,
           "uncoated_xdz_only_modular_pct": 69.4262,
-          "uncoated_b_r1_marginal_exact": 35.94883072000001,
+          "uncoated_b_r1_marginal_exact": 35.948830720000004,
           "uncoated_b_r1_marginal_pct": 35.9488,
           "uncoated_r1_and_r4_joint_exact": 59.18191950464396,
           "uncoated_r1_and_r4_joint_pct": 59.1819,
@@ -8852,10 +8852,10 @@
           "design_a_4_marginals_exact": [
             0.88,
             0.7799999999999999,
-            0.57,
-            0.6899999999999998
+            0.5700000000000001,
+            0.69
           ],
-          "design_a_standalone_exact": 0.2699611199999999,
+          "design_a_standalone_exact": 0.26996111999999994,
           "design_a_d_h2_joint_4cell_exact": [
             0.063490662139219,
             0.15650933786078094,
@@ -8874,14 +8874,14 @@
           ],
           "delta_modular_vs_wave6_exact_pp": 1.5974143151999982,
           "delta_modular_vs_wave6_pct_pp": 1.5974,
-          "delta_locked_vs_wave6_exact_pp": 1.655593564635268,
+          "delta_locked_vs_wave6_exact_pp": 1.6555935646352822,
           "delta_locked_vs_wave6_pct_pp": 1.6556,
           "design_a_firewall_verified": true
         },
         "omega_1p0_HIGH": {
           "name": "omega_1p0_HIGH",
-          "locked_exact": 71.08937221702372,
-          "modular_exact": 72.13253586224829,
+          "locked_exact": 71.08937221702371,
+          "modular_exact": 72.13253586224828,
           "ceiling_exact": 76.11536106824887,
           "locked_pct": 71.0894,
           "modular_pct": 72.1325,
@@ -8911,7 +8911,7 @@
           "hurdle_any_success_exact_pct": [
             89.83891891891892,
             94.63045966865005,
-            93.21067500287982,
+            93.21067500287981,
             94.11708742563823
           ],
           "hurdle_any_success_pct": [
@@ -8923,8 +8923,8 @@
           "design_a_4_marginals_exact": [
             0.88,
             0.7799999999999999,
-            0.57,
-            0.6899999999999998
+            0.5700000000000001,
+            0.6899999999999997
           ],
           "design_a_standalone_exact": 0.2699611199999999,
           "design_a_d_h2_joint_4cell_exact": [
@@ -8936,16 +8936,16 @@
           "design_a_only_coated_route_modular_mass_pp": 0.0,
           "non_eligible_product_coated_route_modular_leak_pp": 0.0,
           "strassen_h123_h4_exact": [
-            66.15793911056875,
-            77.33814861550748
+            66.15793911056878,
+            77.33814861550746
           ],
           "strassen_h123_h4_pct": [
             66.1579,
             77.3381
           ],
-          "delta_modular_vs_wave6_exact_pp": 2.1067411435311243,
+          "delta_modular_vs_wave6_exact_pp": 2.10674114353111,
           "delta_modular_vs_wave6_pct_pp": 2.1067,
-          "delta_locked_vs_wave6_exact_pp": 2.1768766796566155,
+          "delta_locked_vs_wave6_exact_pp": 2.1768766796566013,
           "delta_locked_vs_wave6_pct_pp": 2.1769,
           "design_a_firewall_verified": true
         }
@@ -8996,11 +8996,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
-          0.6899999999999998
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
           0.16057045840407455,
@@ -9062,11 +9062,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
           0.69
         ],
-        "design_a_standalone_exact": 0.26996111999999994,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592541,
           0.16057045840407452,
@@ -9128,13 +9128,13 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
-          0.6899999999999998
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
-          0.059429541595925436,
+          0.05942954159592544,
           0.16057045840407455,
           0.02057045840407457,
           0.7594295415959254
@@ -9194,11 +9194,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
-          0.6899999999999998
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.059429541595925416,
           0.1605704584040745,
@@ -9260,11 +9260,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
           0.69
         ],
-        "design_a_standalone_exact": 0.26996111999999994,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
           0.16057045840407452,
@@ -9326,11 +9326,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
           0.6899999999999998
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592542,
           0.16057045840407452,
@@ -9392,11 +9392,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
           0.69
         ],
-        "design_a_standalone_exact": 0.26996111999999994,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.05942954159592543,
           0.1605704584040745,
@@ -9460,9 +9460,9 @@
           0.88,
           0.7799999999999999,
           0.57,
-          0.6899999999999998
+          0.69
         ],
-        "design_a_standalone_exact": 0.2699611199999999,
+        "design_a_standalone_exact": 0.26996111999999994,
         "design_a_d_h2_joint_4cell_exact": [
           0.059429541595925436,
           0.16057045840407455,
@@ -9524,11 +9524,11 @@
         ],
         "design_a_4_marginals_exact": [
           0.88,
-          0.7799999999999999,
+          0.7799999999999998,
           0.57,
           0.69
         ],
-        "design_a_standalone_exact": 0.26996111999999994,
+        "design_a_standalone_exact": 0.26996111999999983,
         "design_a_d_h2_joint_4cell_exact": [
           0.059429541595925416,
           0.16057045840407455,
@@ -9558,7 +9558,7 @@
           0.25,
           0.35
         ],
-        "wave7_192state_exact_modular_exact": 62.68742996774128,
+        "wave7_192state_exact_modular_exact": 62.68742996774129,
         "wave7_192state_exact_modular_pct": 62.6874,
         "wave7_192state_exact_locked_pct": 61.9547,
         "exact_192state_incremental_delta_pp": 0.7529,
@@ -9617,5 +9617,5 @@
       "GATE-43"
     ]
   },
-  "portable_payload_sha256": "fa7be2f561f0fbce2b5ba15a54510a7037e5d1c3db69cb9a04b7c47f01cf8908"
+  "portable_payload_sha256": "9ebcfe86f9a48cc4f62914736a3cb6bf002824d7d93e047d7c09640e9c21838d"
 }

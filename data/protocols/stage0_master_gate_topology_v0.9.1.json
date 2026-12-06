@@ -24,8 +24,8 @@
     "frozen_core_gate_count": 2,
     "total_registered_gates": 20,
     "graveyard_grid_entries_exact": 10,
-    "graveyard_off_grid_guardrails_exact": 27,
-    "graveyard_total_rules_exact": 37,
+    "graveyard_off_grid_guardrails_exact": 30,
+    "graveyard_total_rules_exact": 40,
     "canonical_arms": [
       "A",
       "B",

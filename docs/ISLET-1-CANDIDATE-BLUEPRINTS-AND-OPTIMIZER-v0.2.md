@@ -19,7 +19,7 @@ HIP-Core executes all 36 coded rows, including all 11 repeat/bridge/lead rows, a
 
 Native EEF1A1 core: 230 bp, 19 CpG dinucleotides, 3 exact/RC donor occurrences; these are native CpG-containing promoter sequences.
 
-Release manifest: `1,744` pinned files. Machine facts: `data/extracted/documentation_facts_v0.8.0.json`. These facts supersede stale numeric summaries in explicitly historical rationale sections. Outward rankings remain unfrozen (`outward_rankings_frozen: false`); no exact product has passed physical qualification.
+Release manifest: `1,763` pinned files. Machine facts: `data/extracted/documentation_facts_v0.8.0.json`. These facts supersede stale numeric summaries in explicitly historical rationale sections. Outward rankings remain unfrozen (`outward_rankings_frozen: false`); no exact product has passed physical qualification.
 
 <!-- OPENISLET_GENERATED_FACTS_END -->
 
@@ -65,7 +65,7 @@ Release manifest: `1,744` pinned files. Machine facts: `data/extracted/documenta
 
 | Audit Metric (`tests/test_adversarial_acceptance.py` & `validate_study_semantics`) | `v0.7.0` Verified Value | Verification Rule |
 | :--- | :---: | :--- |
-| **Raw Corpus Manifest (`data/raw/corpus_manifest_all_sources.jsonl`)** | 7,731 JSONL rows / 7,731 unique PubMed PMIDs | PubMed records only; separate preprint/patent/GEO/trial files are independent inventories, not additional rows in this manifest. |
+| **Raw Corpus Manifest (`data/raw/corpus_manifest_all_sources.jsonl`)** | 7,733 JSONL rows / 7,733 unique PubMed PMIDs | PubMed records only; separate preprint/patent/GEO/trial files are independent inventories, not additional rows in this manifest. |
 | **Validated Ring 1 Extracted Studies (`data/extracted/{pmid}.json`)** | **`563` studies (`0` schema errors; `548` active deduplicated)** | Validated against strict non-nullable `"additionalProperties": false` `schemas/extraction_schema_v0.2.json` (`46` curated + `517` deterministic; excludes `42430558` `Project_Summary` and `40832357` superseded preprint from weights) |
 | **Experimental & Reference Control Arms (`R08`)** | **`783` arms (`20` explicit control arms; `231/231` edit entries [`236` expanded gene occurrences] annotated; `0` cell-line/site errors)** | Every comparative numeric effect links to both a focal arm and a distinct verified comparator arm (`V-02 PASS`, `0` templated `_arm0_wt_control`, `0` `"H1"` substring or species/site mismatches) |
 | **Verbatim Evidence Quote Match Rate (`R07`, `R11`)** | **`3,093 / 3,093` (`100.0%` `norm=exact`; `<= 240` chars in public bundle)** | Every `verbatim_evidence_quote` is an exact (`norm=exact`) single-field substring of `data/dossiers/{pmid}.json` (`dossier_sha256` + `source_span` character offsets `field[start:end]|norm=exact`, zero `...` ellipses; public bundle enforces `<= 240` chars and `< 25%` abstract length for non-OA studies) |

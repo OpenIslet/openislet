@@ -1,15 +1,15 @@
 {
   "schema_version": "0.8.0",
   "epistemic_status": "GENERATED_COMPUTATIONAL_FACTS_PHYSICAL_QUALIFICATION_PENDING",
-  "manifest_pin_count": 1744,
+  "manifest_pin_count": 1763,
   "discovery_manifest": {
-    "jsonl_rows": 7731,
-    "unique_pubmed_pmids": 7731,
+    "jsonl_rows": 7733,
+    "unique_pubmed_pmids": 7733,
     "inline_abstract_strings": 0,
     "scope": "PubMed PMID records only; patent, preprint, GEO and trial inventories are separate source files, not additive components of this JSONL."
   },
   "source_sha256": {
-    "data/raw/corpus_manifest_all_sources.jsonl": "be33628923076c9c13228667e98ea97e2e7c83ded56d2e13f2dc8a65dddb7753",
+    "data/raw/corpus_manifest_all_sources.jsonl": "e3820fdffcd32b694276fd52548605c04f2d4e7edec1f16ecfce4cd955ab3935",
     "data/extracted/cross_study_discovery_graph.json": "0bab649f55fcd21b638b47bbb0c861b35edaefb8aa3dd53e70286765f5023262",
     "data/extracted/islet1_candidate_stack_rankings.json": "1d8852b2b8eebf938aec914499cabea9934ea49ebb80bab127256037fb169c76",
     "data/protocols/hip_core_fractional_factorial_v0.6.2.json": "c9d001b85294a492eaf253f6048276cf2a14fcbea038af03930d475fc2e2a056",
