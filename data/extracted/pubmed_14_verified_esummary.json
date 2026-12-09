@@ -1,0 +1,221 @@
+{
+  "fetched_utc": "2026-12-07T22:13:02Z",
+  "pmids_count": 14,
+  "records": {
+    "11479593": {
+      "authors": [
+        "Filippova GN",
+        "Thienes CP",
+        "Penn BH",
+        "Cho DH",
+        "Hu YJ",
+        "Moore JM"
+      ],
+      "pages": "335-43",
+      "pmid": "11479593",
+      "pubdate": "2001 Aug",
+      "source": "Nat Genet",
+      "title": "CTCF-binding sites flank CTG/CAG repeats and form a methylation-sensitive insulator at the DM1 locus.",
+      "volume": "28"
+    },
+    "11997516": {
+      "authors": [
+        "Farrell CM",
+        "West AG",
+        "Felsenfeld G"
+      ],
+      "pages": "3820-31",
+      "pmid": "11997516",
+      "pubdate": "2002 Jun",
+      "source": "Mol Cell Biol",
+      "title": "Conserved CTCF insulator elements flank the mouse and human beta-globin loci.",
+      "volume": "22"
+    },
+    "14645543": {
+      "authors": [
+        "Gombert WM",
+        "Farris SD",
+        "Rubio ED",
+        "Morey-Rosler KM",
+        "Schubach WH",
+        "Krumm A"
+      ],
+      "pages": "9338-48",
+      "pmid": "14645543",
+      "pubdate": "2003 Dec",
+      "source": "Mol Cell Biol",
+      "title": "The c-myc insulator element and matrix attachment regions define the c-myc chromosomal domain.",
+      "volume": "23"
+    },
+    "17368483": {
+      "authors": [
+        "Matsumiya S",
+        "Yamaguchi Y",
+        "Saito J",
+        "Nagano M",
+        "Sasakawa H",
+        "Otaki S"
+      ],
+      "pages": "767-79",
+      "pmid": "17368483",
+      "pubdate": "2007 May 4",
+      "source": "J Mol Biol",
+      "title": "Structural comparison of fucosylated and nonfucosylated Fc fragments of human immunoglobulin G1.",
+      "volume": "368"
+    },
+    "18332182": {
+      "authors": [
+        "Petrie EJ",
+        "Clements CS",
+        "Lin J",
+        "Sullivan LC",
+        "Johnson D",
+        "Huyton T"
+      ],
+      "pages": "725-35",
+      "pmid": "18332182",
+      "pubdate": "2008 Mar 17",
+      "source": "J Exp Med",
+      "title": "CD94-NKG2A recognition of human leukocyte antigen (HLA)-E bound to an HLA class I leader sequence.",
+      "volume": "205"
+    },
+    "18657508": {
+      "authors": [
+        "Hatherley D",
+        "Graham SC",
+        "Turner J",
+        "Harlos K",
+        "Stuart DI",
+        "Barclay AN"
+      ],
+      "pages": "266-77",
+      "pmid": "18657508",
+      "pubdate": "2008 Jul 25",
+      "source": "Mol Cell",
+      "title": "Paired receptor specificity explained by structures of signal regulatory proteins alone and complexed with CD47.",
+      "volume": "31"
+    },
+    "19002164": {
+      "authors": [
+        "H\u00e4ndel EM",
+        "Alwin S",
+        "Cathomen T"
+      ],
+      "pages": "104-11",
+      "pmid": "19002164",
+      "pubdate": "2009 Jan",
+      "source": "Mol Ther",
+      "title": "Expanding or restricting the target site repertoire of zinc-finger nucleases: the inter-domain linker as a major determinant of target site selectivity.",
+      "volume": "17"
+    },
+    "30952805": {
+      "authors": [
+        "Wang Y",
+        "Sosinowski T",
+        "Novikov A",
+        "Crawford F",
+        "White J",
+        "Jin N"
+      ],
+      "pages": "",
+      "pmid": "30952805",
+      "pubdate": "2019 Apr 5",
+      "source": "Sci Immunol",
+      "title": "How C-terminal additions to insulin B-chain fragments create superagonists for T cells in mouse and human type 1 diabetes.",
+      "volume": "4"
+    },
+    "37264229": {
+      "authors": [
+        "Lin Z",
+        "Bashirova AA",
+        "Viard M",
+        "Garner L",
+        "Quastel M",
+        "Beiersdorfer M"
+      ],
+      "pages": "1087-1097",
+      "pmid": "37264229",
+      "pubdate": "2023 Jul",
+      "source": "Nat Immunol",
+      "title": "HLA class I signal peptide polymorphism determines the level of CD94/NKG2-HLA-E-mediated regulation of effector cell responses.",
+      "volume": "24"
+    },
+    "38135691": {
+      "authors": [
+        "Okura Y",
+        "Ikawa-Teranishi Y",
+        "Mizoroki A",
+        "Takahashi N",
+        "Tsushima T",
+        "Irie M"
+      ],
+      "pages": "8502",
+      "pmid": "38135691",
+      "pubdate": "2023 Dec 22",
+      "source": "Nat Commun",
+      "title": "Characterizations of a neutralizing antibody broadly reactive to multiple gluten peptide:HLA-DQ2.5 complexes in the context of celiac disease.",
+      "volume": "14"
+    },
+    "38768856": {
+      "authors": [
+        "Hardy MY",
+        "Henneken LM",
+        "Russell AK",
+        "Okura Y",
+        "Mizoroki A",
+        "Ozono Y"
+      ],
+      "pages": "110259",
+      "pmid": "38768856",
+      "pubdate": "2024 Jul",
+      "source": "Clin Immunol",
+      "title": "A bispecific antibody targeting HLA-DQ2.5-gluten peptides potently blocks gluten-specific T cells induced by gluten ingestion in patients with celiac disease.",
+      "volume": "264"
+    },
+    "40976248": {
+      "authors": [
+        "Mathieu C",
+        "Wych J",
+        "Hendriks AEJ",
+        "Van Ryckeghem L",
+        "Tree T",
+        "Chmura P"
+      ],
+      "pages": "1375-1388",
+      "pmid": "40976248",
+      "pubdate": "2025 Sep 27",
+      "source": "Lancet",
+      "title": "Minimum effective low dose of antithymocyte globulin in people aged 5-25 years with recent-onset stage 3 type 1 diabetes (MELD-ATG): a phase 2, multicentre, double-blind, randomised, placebo-controlled, adaptive dose-ranging trial.",
+      "volume": "406"
+    },
+    "9724743": {
+      "authors": [
+        "Wah DA",
+        "Bitinaite J",
+        "Schildkraut I",
+        "Aggarwal AK"
+      ],
+      "pages": "10564-9",
+      "pmid": "9724743",
+      "pubdate": "1998 Sep 1",
+      "source": "Proc Natl Acad Sci U S A",
+      "title": "Structure of FokI has implications for DNA cleavage.",
+      "volume": "95"
+    },
+    "9724744": {
+      "authors": [
+        "Bitinaite J",
+        "Wah DA",
+        "Aggarwal AK",
+        "Schildkraut I"
+      ],
+      "pages": "10570-5",
+      "pmid": "9724744",
+      "pubdate": "1998 Sep 1",
+      "source": "Proc Natl Acad Sci U S A",
+      "title": "FokI dimerization is required for DNA cleavage.",
+      "volume": "95"
+    }
+  },
+  "schema": "openislet_pubmed_esummary_cache_v1"
+}

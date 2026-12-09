@@ -34,8 +34,8 @@
   "frozen_core_gates_verified": 2,
   "graveyard_totals_verified": {
     "grid": 10,
-    "off_grid": 30,
-    "total": 40
+    "off_grid": 31,
+    "total": 41
   },
   "live_odds_delta_pp": 0.0,
   "mode": "READ_ONLY_SHADOW_MODE",
@@ -47,6 +47,6 @@
   "self_tests_total": 27,
   "stage0_companion_gates_verified": 18,
   "topology_path": "data/protocols/stage0_master_gate_topology_v0.9.1.json",
-  "topology_sha256": "5d0dd576f0e3c8f406be514fb23f590567fa4e139f39df957492c9f105fc7439",
+  "topology_sha256": "5ee6897d6ef64d45f584683c05b3aca3a68d7c528272cc5048d393c4525d2f3a",
   "wetlab_contract_sha256": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2"
 }

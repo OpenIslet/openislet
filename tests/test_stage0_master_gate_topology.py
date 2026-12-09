@@ -75,7 +75,7 @@ def test_02_topology_integrity_release_totals_and_shadow_governance() -> None:
     assert res["frozen_core_gates_verified"] == 2
     assert res["dag_verification"]["acyclic"] is True
     assert res["dag_verification"]["node_count"] == 20
-    assert res["graveyard_totals_verified"] == {"grid": 10, "off_grid": 30, "total": 40}
+    assert res["graveyard_totals_verified"] == {"grid": 10, "off_grid": 31, "total": 41}
     assert res["self_tests_all_passed"] is True and res["self_tests_total"] >= 20
     assert res["wetlab_contract_sha256"] == "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2"
 

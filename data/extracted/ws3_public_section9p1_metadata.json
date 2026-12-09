@@ -1,0 +1,2361 @@
+{
+  "diploid_phased_genotype_map": {
+    "clonal_phasing_and_copy_number_contract_g48_05": {
+      "biallelic_switch_restriction": "Biallelic (2-copy/locus) safety-switch integration is strictly limited to the shield-free Reference Switch-Only Genotype (G0). All dual-cargo shielded arms (D-Open-v2, X-Open-v2, O-Null-v2) use phased monoallelic switches (1 copy OSH1_Switch1 at OSH-1a; 1 copy OSH2_Switch2 at OSH-2a) paired with 1 cargo copy on the homologous allele (OSH-1b / OSH-2b).",
+      "copies_per_allele": 1,
+      "copies_per_diploid_locus_max": 2,
+      "defined_g48_05_release_pathway_required_occupied_sites": [
+        "OSH-1a",
+        "OSH-1b",
+        "OSH-2a",
+        "OSH-2b"
+      ],
+      "defined_g48_05_release_pathway_site_occupancy_rule": "The defined G48-05 release pathway requires exactly 4 occupied single-copy targeted sites (OSH-1a, OSH-1b, OSH-2a, OSH-2b). Any 3-occupied-site / unoccupied-OSH-2b O-Null-v2 alternative (without OSH2_DivGuard_ONullOnly and without a 4th qualified single-copy knock-in at OSH-2b) cannot satisfy G48-05's 4-occupied-site contract, is explicitly HELD_OUTSIDE_DEFINED_4SITE_G48_05_RELEASE_PATHWAY, and earns zero WS7 portfolio credit unless and until a separate 3-site release protocol and same-bank safety qualification pathway are independently established.",
+      "required_same_bank_verification": "Both 5' and 3' intact HDR junctions, full insert integrity, zero ITR/plasmid concatemers, diploid allele phase confirmation, and independent stressed single-agent (>=4-log10 each) + dual-agent (OQ-012 >=8-log10) clearance MUST be verified on the exact same selected clonal bank.",
+      "three_occupied_site_unoccupied_osh2b_status": "HELD_OUTSIDE_DEFINED_4SITE_G48_05_RELEASE_PATHWAY",
+      "three_occupied_site_unoccupied_osh2b_ws7_credit": 0.0,
+      "total_targeted_single_copy_insertions_per_cell": 4,
+      "zero_concatemers_required": true
+    },
+    "deferred_follow_on_arms_outside_7_donor_single_tu_lock": {
+      "Arm-Z-Open-EP": "Deferred outside the frozen 7-donor single-TU lock; requires GATE-37 single-pass EnSC bank-stage reconciliation.",
+      "O-miR-Open": "Deferred outside the frozen 7-donor single-TU lock; requires a follow-on B2M-miR + HLA-G1 donor."
+    },
+    "explicit_scope_lock": "Simultaneous 3-shield (VTCN1 + IL1RN + FSP1) or simultaneous FSP1 + DivGuard at OSH-2 is NOT supported by the frozen single-TU 7-donor registry (would require a Wave-3 bicistronic P2A donor or a 3rd safe harbor OSH-3). Zero simultaneous 3-shield credit is claimed in the pinned WS7 portfolio receipt (verify_track2_v2_open80.py).",
+    "genotypes": {
+      "D-Open-v2": {
+        "arm_class": "Autologous Phased Diploid Genotype (4 alleles, MHC-I+)",
+        "divguard_status": "EXCLUDED_MHC_I_INTACT",
+        "osh1_allele_a": "OSH1_Switch1 (monoallelic)",
+        "osh1_allele_b": "OSH1_IL1RN (default autologous anti-inflammatory; OSH1_VTCN1 mutually exclusive alternative)",
+        "osh2_allele_a": "OSH2_Switch2_C_Cterm (lead; OSH2_Switch2_D_Cterm_DEVDGGSP co-lead, monoallelic)",
+        "osh2_allele_b": "OSH2_FSP1 (monoallelic)",
+        "switch_zygosity": "MONOALLELIC_PHASED",
+        "total_targeted_single_copy_insertions": 4
+      },
+      "G0_Reference_Switch_Only": {
+        "arm_class": "Reference Switch-Only Genotype (4 alleles; ONLY genotype using biallelic switches)",
+        "divguard_status": "NOT_DEPLOYED",
+        "osh1_allele_a": "OSH1_Switch1",
+        "osh1_allele_b": "OSH1_Switch1 (biallelic)",
+        "osh2_allele_a": "OSH2_Switch2_C_Cterm (or OSH2_Switch2_D_Cterm_DEVDGGSP co-lead)",
+        "osh2_allele_b": "OSH2_Switch2_C_Cterm (or OSH2_Switch2_D_Cterm_DEVDGGSP co-lead, biallelic)",
+        "switch_zygosity": "BIALLELIC_SWITCH_ONLY",
+        "total_targeted_single_copy_insertions": 4
+      },
+      "O-Null-v2": {
+        "arm_class": "B2M-/- CIITA-/- Phased Diploid Genotype (4 alleles, MHC-I-null)",
+        "divguard_status": "ALLOWED_DEFAULT_AT_OSH2b_MUTUALLY_EXCLUSIVE_WITH_FSP1",
+        "g48_05_defined_release_required_occupied_sites": [
+          "OSH-1a",
+          "OSH-1b",
+          "OSH-2a",
+          "OSH-2b"
+        ],
+        "osh1_allele_a": "OSH1_Switch1 (monoallelic)",
+        "osh1_allele_b": "OSH1_VTCN1 (default; OSH1_IL1RN mutually exclusive alternative)",
+        "osh2_allele_a": "OSH2_Switch2_C_Cterm (lead; OSH2_Switch2_D_Cterm_DEVDGGSP co-lead, monoallelic)",
+        "osh2_allele_b": "OSH2_DivGuard_ONullOnly (default proliferative guard; OSH2_FSP1 mutually exclusive 4th-site alternative -- NOT simultaneously co-inserted; leaving OSH-2b unoccupied fails G48-05's 4-occupied-site contract and is HELD_OUTSIDE_DEFINED_4SITE_G48_05_RELEASE_PATHWAY)",
+        "switch_zygosity": "MONOALLELIC_PHASED",
+        "total_targeted_single_copy_insertions": 4,
+        "unoccupied_osh2b_3site_alternative_disposition": "HELD_OUTSIDE_DEFINED_4SITE_G48_05_RELEASE_PATHWAY",
+        "unoccupied_osh2b_3site_alternative_note": "Any 3-occupied-site / unoccupied-OSH-2b O-Null-v2 alternative (without OSH2_DivGuard_ONullOnly and without a 4th qualified single-copy knock-in such as OSH2_FSP1 at OSH-2b) cannot satisfy G48-05's 4-occupied-site contract (OSH-1a, OSH-1b, OSH-2a, OSH-2b), is explicitly HELD_OUTSIDE_DEFINED_4SITE_G48_05_RELEASE_PATHWAY, and earns zero WS7 portfolio credit unless and until a separate 3-site release protocol and same-bank safety qualification pathway are independently established.",
+        "unoccupied_osh2b_3site_alternative_ws7_portfolio_credit": 0.0
+      },
+      "X-Open-v2": {
+        "arm_class": "HLA-C Phased Diploid Genotype (4 alleles, MHC-I+)",
+        "divguard_status": "EXCLUDED_MHC_I_INTACT",
+        "osh1_allele_a": "OSH1_Switch1 (monoallelic)",
+        "osh1_allele_b": "OSH1_VTCN1 (default; OSH1_IL1RN or DIAG_OSH1_PGK1_VTCN1_PD4 mutually exclusive alternative)",
+        "osh2_allele_a": "OSH2_Switch2_C_Cterm (lead; OSH2_Switch2_D_Cterm_DEVDGGSP co-lead, monoallelic)",
+        "osh2_allele_b": "OSH2_FSP1 (monoallelic)",
+        "switch_zygosity": "MONOALLELIC_PHASED",
+        "total_targeted_single_copy_insertions": 4
+      }
+    },
+    "mutually_exclusive_allele_alternatives": {
+      "OSH-1b_cargo_slot": [
+        "OSH1_VTCN1",
+        "OSH1_IL1RN",
+        "DIAG_OSH1_PGK1_VTCN1_PD4"
+      ],
+      "OSH-2a_switch2_slot": [
+        "OSH2_Switch2_C_Cterm",
+        "OSH2_Switch2_D_Cterm_DEVDGGSP"
+      ],
+      "OSH-2b_cargo_slot": [
+        "OSH2_DivGuard_ONullOnly",
+        "OSH2_FSP1"
+      ]
+    }
+  },
+  "genome_build": "GRCh38",
+  "license": "CC-BY-4.0",
+  "locked_donors_7_plus_1_backup": {
+    "DIAG_OSH1_PGK1_VTCN1_PD4": {
+      "allele_slot_role": "OSH-1b mutually exclusive Stage-0 hPGK1 drop-in alternative replacing OSH1_VTCN1 or OSH1_IL1RN",
+      "arm_scope": "STAGE0_BACKUP_DIAGNOSTIC_ALT_OSH1b",
+      "cds_aa": 282,
+      "cds_bp": 849,
+      "cds_name": "VTCN1_849_SYN",
+      "chrom": "chr20",
+      "closest_14mer": "SEQ_ID_NO_3(+@2042: CCAGTAGAGGGCAC vs TCAGTAGAGGGCGC)",
+      "cut_1based": 23247556,
+      "donor_id": "DIAG_OSH1_PGK1_VTCN1_PD4",
+      "full_itr_to_itr_dna": "TTGGCCACTCCCTCTCTGCGCGCTCGCTCGCTCACTGAGGCCGGGCGACCAAAGGTCGCCCGACGCCCGGGCTTTGCCCGGGCGGCCTCAGTGAGCGAGCGAGCGCGCAGAGAGGGAGTGGCCAACTCCATCACTAGGGGTTCCTTTTGGTCCACCCAGCCCTGTGTTTTTCAGCGGGATGTGCTGATGCCGCAGCTGCACTCCGGGGCTGACAGTAGCTGAATGTTCATCAGCAACGCTTAGCACAGTTGGCCACACCTCCAGGGCCCAGGCACAACTTTAATTCAGCCACAGTATCTTCTAATTTTCCCTAATGCTCATGAGAAAAATGTGCTCTCTATAGTTTTTATCCCTAAAGGTTTTCTTTTCTTAGCTGCTGAAGCCACCGAGATTTTCACAGATGGCCAGCACTTCTCACAGCAGTGGTGCCCAGTGACCCGTTTAATAGGGGTATCAGTTCCTGTTCCGGCTCAGACACTTAGAATGTGGTTCTGGTTTCCAGTAATTTTTGATCCTGGAAACAAAAGCGGATGTATTATCCTAGCCCATCTTGGACCATTAGCTCCACAGGTATCTTCTTCCCTCTAGTGGTCATAACAGCAGCTTCAGCTACCTCTCTAAAGAGGACGCTTCCTGCTCCGCCCCTAAGTCGGGAAGGTTCCTTGCGGTTCGCGGCGTGCCGGACGTGACAAACGGAAGCCGCACGTCTCACTAGTACCCTCGCAGACGGACAGCGCCAGGGAGCAATGGCAGCGCGCCGACCGCGATGGGCTGTGGCCAATAGCGGCTGCTCAGCAGGGCGCGCCGAGAGCAGCGGCCGGGAAGGGGCGGTGCGGGAGGCGGGGTGTGGGGCGGTAGTGTGGGCCCTGTTCCTGCCCGCGCGGTGTTCCGCATTCTGCAAGCCTCCGGAGCGCACGTCGGCAGTGCCGCCACCATGGCAAGTTTGGGACAGATCCTGTTCTGGTCCATCATTAGCATCATCATCATCCTAGCCGGCGCGATTGCCTTGATCATCGGTTTTGGCATCAGCGGGCGACACAGCATCACAGTGACCACCGTCGCTAGCGCCGGCAATATCGGCGAAGACGGCATCTTGAGTTGCACGTTTGAACCGGACATCAAATTGAGCGATATTGTCATTCAGTGGCTTAAAGAAGGGGTCCTCGGATTGGTCCACGAATTCAAGGAAGGCAAAGATGAACTCTCAGAGCAAGACGAAATGTTCAGGGGCCGAACTGCAGTCTTCGCAGATCAAGTTATTGTGGGCAACGCCAGCCTTAGACTGAAGAACGTTCAACTAACAGATGCCGGAACGTATAAATGCTATATCATCACGTCAAAAGGGAAGGGGAACGCTAATCTCGAATACAAAACCGGAGCTTTCAGCATGCCAGAAGTCAATGTCGATTACAACGCCTCAAGCGAAACACTCAGATGCGAAGCCCCTAGATGGTTTCCGCAACCGACAGTAGTATGGGCATCGCAAGTAGACCAAGGCGCCAATTTCAGCGAAGTCAGCAATACAAGTTTTGAGCTCAATAGCGAGAACGTGACCATGAAAGTGGTTTCCGTGCTTTACAACGTGACTATTAACAATACATACTCTTGCATGATCGAGAACGACATCGCAAAGGCAACAGGAGATATCAAAGTGACGGAGAGCGAAATCAAGCGGCGCAGTCATCTACAACTCCTTAACTCTAAGGCTAGCCTCTGCGTATCGTCTTTTTTCGCAATTTCGTGGGCACTGCTCCCGCTGTCCCCGTATCTTATGCTCAAGTGACTGTGCCTTCTAGTTGCCAGCCATCTGTTGTTTGCCCCTCCCCCGTGCCTTCCTTGACCCTGGAAGGTGCCACTCCCACTGTCCTTTCCTAATAAAATGAGGAAATTGCATCGCATTGTCTGATTATTTGTCATTCTATTCTGGGGGGTGGGGTGGGGCAGGACAGCAAGGGGGAGGATTGGGAAGACAATAGCAGGCATGCTGGGGATGCGGTGGGCTCTATGGCTCGTTGACATCCAGGCGCGATGATCTCTGCTGCCAGTAGAGGGCACACTTACTTTACTTTCGCAAACCTGAACGCGGGTACCAATATTTCTAATGCAGCCTGTCCACGTAAAAGCCCCGGAGGGCTCAAGCTCTCGAGATGTTTTCTGGAGCCATAACACTGGTCATATTTTAAGTTCAAAACCCCAAAAAGAATATTGATGCTTCAATGGTGGTTTCTGATCTCCAGGAAGGCTGGGGTCAGGGAGGCCTGTGCTTCCTCCAGCCTCGGCCAGTTAGGCAAGGAGTTGGGTCCTGAGCCTCAGTTTCCTGCCTCACAGGGAGGATGAAAGGGGCACTGGTAACACATTTGGCCTTTGCTGTCCTTAATAGACTCCTTAGAGCCATGTGGAAAGTTCCAATGGACTTTGGCAGAACCTGAAGGGGAGTCCCCATCACACACAAGCCCTTGTTCCCCACCCAGAGCCCCTGTGAAAGGAGAGGAACCCCTAGTGATGGAGTTGGCCACTCCCTCTCTGCGCGCTCGCTCGCTCACTGAGGCCGGGCGACCAAAGGTCGCCCGACGCCCGGGCTTTGCCCGGGCGGCCTCAGTGAGCGAGCGAGCGCGCAGAGAGGGAGTGGCCAA",
+      "gc_pct": 54.35,
+      "headroom_to_4700_bp": 2067,
+      "itr_sha256": "835d8fefb0cd2b00d253384fa77feaa66b814fd5d86e30f84075cb8e75d505d0",
+      "itr_to_itr_bp": 2633,
+      "left_insulator": "PD_CTCF_L_HBB5HS5_80_DIV",
+      "locus": "OSH-1",
+      "max_homopolymer": 6,
+      "part_layout": [
+        {
+          "end_1based": 145,
+          "gc_pct": 69.66,
+          "length_bp": 145,
+          "part": "AAV2_5prime_ITR_145",
+          "start_1based": 1,
+          "strand": "+"
+        },
+        {
+          "end_1based": 545,
+          "gc_pct": 47.5,
+          "length_bp": 400,
+          "part": "OSH-1_LHA_400",
+          "start_1based": 146,
+          "strand": "+"
+        },
+        {
+          "end_1based": 625,
+          "gc_pct": 47.5,
+          "length_bp": 80,
+          "part": "PD_CTCF_L_HBB5HS5_80_DIV",
+          "start_1based": 546,
+          "strand": "-"
+        },
+        {
+          "end_1based": 925,
+          "gc_pct": 70.0,
+          "length_bp": 300,
+          "part": "PGK1_300",
+          "start_1based": 626,
+          "strand": "+"
+        },
+        {
+          "end_1based": 934,
+          "gc_pct": 88.89,
+          "length_bp": 9,
+          "part": "Kozak_9",
+          "start_1based": 926,
+          "strand": "+"
+        },
+        {
+          "end_1based": 1783,
+          "gc_pct": 48.65,
+          "length_bp": 849,
+          "part": "VTCN1_849_SYN",
+          "start_1based": 935,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2008,
+          "gc_pct": 54.22,
+          "length_bp": 225,
+          "part": "BGH_PA_225_HARD",
+          "start_1based": 1784,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2088,
+          "gc_pct": 53.75,
+          "length_bp": 80,
+          "part": "PD_CTCF_R_MYCMINE_80_DIV",
+          "start_1based": 2009,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2488,
+          "gc_pct": 51.25,
+          "length_bp": 400,
+          "part": "OSH-1_RHA_400",
+          "start_1based": 2089,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2633,
+          "gc_pct": 69.66,
+          "length_bp": 145,
+          "part": "AAV2_3prime_ITR_145",
+          "start_1based": 2489,
+          "strand": "+"
+        }
+      ],
+      "payload_bp": 1543,
+      "payload_sha256": "fa51d57f06a6532c7477a56a622700ffb83bd4174f4ab98caba930ddb42820fb",
+      "polya": "BGH_PA_225_HARD",
+      "promoter": "PGK1_300",
+      "right_insulator": "PD_CTCF_R_MYCMINE_80_DIV",
+      "synonymous_codon_edits": {
+        "aa_change_count_verified": 0,
+        "edit_count": 2,
+        "edits": [
+          {
+            "aa_change_count": 0,
+            "amino_acid": "L",
+            "codon_1based": 260,
+            "new_codon": "CTC",
+            "nt_span_1based": "778..780",
+            "old_codon": "TTG",
+            "rationale": "Round-1 verified 0-AA edit ablating VTCN1[779] AGCTT|GTGTG cryptic 5' donor"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "C",
+            "codon_1based": 261,
+            "new_codon": "TGC",
+            "nt_span_1based": "781..783",
+            "old_codon": "TGT",
+            "rationale": "Round-1 verified 0-AA edit ablating VTCN1[779] AGCTT|GTGTG cryptic 5' donor"
+          }
+        ]
+      },
+      "tier": "STAGE0_BACKUP_DIAG",
+      "wo2015138852_min_hd": 2,
+      "wo2015138852_seq1_9_hits": 0
+    },
+    "OSH1_IL1RN": {
+      "allele_slot_role": "OSH-1b monoallelic default for D-Open-v2; mutually exclusive alternative at OSH-1b for X-Open-v2 / O-Null-v2 (never co-inserted with OSH1_VTCN1 or DIAG_OSH1_PGK1_VTCN1_PD4)",
+      "arm_scope": "PHASED_MONOALLELIC_OSH1b_DEFAULT_D_OPEN_V2_ALT_X_OPEN_V2_AND_O_NULL_V2",
+      "cds_aa": 177,
+      "cds_bp": 534,
+      "cds_name": "IL1RN_534",
+      "chrom": "chr20",
+      "closest_14mer": "SEQ_ID_NO_3(+@1727: CCAGTAGAGGGCAC vs TCAGTAGAGGGCGC)",
+      "cut_1based": 23247556,
+      "donor_id": "OSH1_IL1RN",
+      "full_itr_to_itr_dna": "TTGGCCACTCCCTCTCTGCGCGCTCGCTCGCTCACTGAGGCCGGGCGACCAAAGGTCGCCCGACGCCCGGGCTTTGCCCGGGCGGCCTCAGTGAGCGAGCGAGCGCGCAGAGAGGGAGTGGCCAACTCCATCACTAGGGGTTCCTTTTGGTCCACCCAGCCCTGTGTTTTTCAGCGGGATGTGCTGATGCCGCAGCTGCACTCCGGGGCTGACAGTAGCTGAATGTTCATCAGCAACGCTTAGCACAGTTGGCCACACCTCCAGGGCCCAGGCACAACTTTAATTCAGCCACAGTATCTTCTAATTTTCCCTAATGCTCATGAGAAAAATGTGCTCTCTATAGTTTTTATCCCTAAAGGTTTTCTTTTCTTAGCTGCTGAAGCCACCGAGATTTTCACAGATGGCCAGCACTTCTCACAGCAGTGGTGCCCAGTGACCCGTTTAATAGGGGTATCAGTTCCTGTTCCGGCTCAGACACTTAGAATGTGGTTCTGGTTTCCAGTAATTTTTGATCCTGGAAACAAAAGCGGATGTATTATCCTAGCCCATCTTGGACCATTAGCTCCACAGGTATCTTCTTCCCTCTAGTGGTCATAACAGCAGCTTCAGCTACCTCTCTAAAGAGGACGCTTCCTGCTCCGCCCCTAAGTCGGGAAGGTTCCTTGCGGTTCGCGGCGTGCCGGACGTGACAAACGGAAGCCGCACGTCTCACTAGTACCCTCGCAGACGGACAGCGCCAGGGAGCAATGGCAGCGCGCCGACCGCGATGGGCTGTGGCCAATAGCGGCTGCTCAGCAGGGCGCGCCGAGAGCAGCGGCCGGGAAGGGGCGGTGCGGGAGGCGGGGTGTGGGGCGGTAGTGTGGGCCCTGTTCCTGCCCGCGCGGTGTTCCGCATTCTGCAAGCCTCCGGAGCGCACGTCGGCAGTGCCGCCACCATGGAAATTTGTAGAGGACTGAGAAGCCATCTCATCACACTTCTTCTATTCCTTTTTCATTCCGAAACTATTTGCCGTCCAAGCGGACGCAAATCCTCCAAGATGCAAGCTTTCCGTATTTGGGACGTCAACCAAAAGACATTTTATCTCCGCAATAACCAGCTGGTGGCGGGCTACCTCCAAGGTCCAAACGTCAACTTGGAAGAAAAGATTGATGTGGTCCCCATTGAGCCCCATGCCCTTTTTCTCGGAATTCATGGGGGGAAAATGTGCCTTTCATGTGTCAAGAGCGGGGATGAGACAAGACTGCAGCTCGAGGCCGTGAATATCACGGACTTGAGTGAAAACCGCAAACAGGATAAGCGCTTTGCATTCATCCGTTCCGACTCCGGGCCCACCACATCTTTTGAAAGCGCTGCCTGCCCCGGATGGTTTCTTTGTACTGCAATGGAAGCCGATCAGCCTGTTTCCTTGACGAATATGCCCGACGAAGGCGTGATGGTCACAAAATTCTATTTTCAAGAGGATGAGTGACTGTGCCTTCTAGTTGCCAGCCATCTGTTGTTTGCCCCTCCCCCGTGCCTTCCTTGACCCTGGAAGGTGCCACTCCCACTGTCCTTTCCTAATAAAATGAGGAAATTGCATCGCATTGTCTGATTATTTGTCATTCTATTCTGGGGGGTGGGGTGGGGCAGGACAGCAAGGGGGAGGATTGGGAAGACAATAGCAGGCATGCTGGGGATGCGGTGGGCTCTATGGCTCGTTGACATCCAGGCGCGATGATCTCTGCTGCCAGTAGAGGGCACACTTACTTTACTTTCGCAAACCTGAACGCGGGTACCAATATTTCTAATGCAGCCTGTCCACGTAAAAGCCCCGGAGGGCTCAAGCTCTCGAGATGTTTTCTGGAGCCATAACACTGGTCATATTTTAAGTTCAAAACCCCAAAAAGAATATTGATGCTTCAATGGTGGTTTCTGATCTCCAGGAAGGCTGGGGTCAGGGAGGCCTGTGCTTCCTCCAGCCTCGGCCAGTTAGGCAAGGAGTTGGGTCCTGAGCCTCAGTTTCCTGCCTCACAGGGAGGATGAAAGGGGCACTGGTAACACATTTGGCCTTTGCTGTCCTTAATAGACTCCTTAGAGCCATGTGGAAAGTTCCAATGGACTTTGGCAGAACCTGAAGGGGAGTCCCCATCACACACAAGCCCTTGTTCCCCACCCAGAGCCCCTGTGAAAGGAGAGGAACCCCTAGTGATGGAGTTGGCCACTCCCTCTCTGCGCGCTCGCTCGCTCACTGAGGCCGGGCGACCAAAGGTCGCCCGACGCCCGGGCTTTGCCCGGGCGGCCTCAGTGAGCGAGCGAGCGCGCAGAGAGGGAGTGGCCAA",
+      "gc_pct": 55.09,
+      "headroom_to_4700_bp": 2382,
+      "itr_sha256": "e324097e76ecc7afaa7e2e3efbf54f9a718e52aff99299af859cfb3c58309ebe",
+      "itr_to_itr_bp": 2318,
+      "left_insulator": "PD_CTCF_L_HBB5HS5_80_DIV",
+      "locus": "OSH-1",
+      "max_homopolymer": 6,
+      "part_layout": [
+        {
+          "end_1based": 145,
+          "gc_pct": 69.66,
+          "length_bp": 145,
+          "part": "AAV2_5prime_ITR_145",
+          "start_1based": 1,
+          "strand": "+"
+        },
+        {
+          "end_1based": 545,
+          "gc_pct": 47.5,
+          "length_bp": 400,
+          "part": "OSH-1_LHA_400",
+          "start_1based": 146,
+          "strand": "+"
+        },
+        {
+          "end_1based": 625,
+          "gc_pct": 47.5,
+          "length_bp": 80,
+          "part": "PD_CTCF_L_HBB5HS5_80_DIV",
+          "start_1based": 546,
+          "strand": "-"
+        },
+        {
+          "end_1based": 925,
+          "gc_pct": 70.0,
+          "length_bp": 300,
+          "part": "PGK1_300",
+          "start_1based": 626,
+          "strand": "+"
+        },
+        {
+          "end_1based": 934,
+          "gc_pct": 88.89,
+          "length_bp": 9,
+          "part": "Kozak_9",
+          "start_1based": 926,
+          "strand": "+"
+        },
+        {
+          "end_1based": 1468,
+          "gc_pct": 48.5,
+          "length_bp": 534,
+          "part": "IL1RN_534",
+          "start_1based": 935,
+          "strand": "+"
+        },
+        {
+          "end_1based": 1693,
+          "gc_pct": 54.22,
+          "length_bp": 225,
+          "part": "BGH_PA_225_HARD",
+          "start_1based": 1469,
+          "strand": "+"
+        },
+        {
+          "end_1based": 1773,
+          "gc_pct": 53.75,
+          "length_bp": 80,
+          "part": "PD_CTCF_R_MYCMINE_80_DIV",
+          "start_1based": 1694,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2173,
+          "gc_pct": 51.25,
+          "length_bp": 400,
+          "part": "OSH-1_RHA_400",
+          "start_1based": 1774,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2318,
+          "gc_pct": 69.66,
+          "length_bp": 145,
+          "part": "AAV2_3prime_ITR_145",
+          "start_1based": 2174,
+          "strand": "+"
+        }
+      ],
+      "payload_bp": 1228,
+      "payload_sha256": "394fd6ee04a8e30105c8bade779547639827b4d825efff502b5739537ff1c0ee",
+      "polya": "BGH_PA_225_HARD",
+      "promoter": "PGK1_300",
+      "right_insulator": "PD_CTCF_R_MYCMINE_80_DIV",
+      "synonymous_codon_edits": {
+        "aa_change_count_verified": 0,
+        "edit_count": 0,
+        "edits": []
+      },
+      "tier": "PRIMARY_LOCKED",
+      "wo2015138852_min_hd": 2,
+      "wo2015138852_seq1_9_hits": 0
+    },
+    "OSH1_Switch1": {
+      "allele_slot_role": "OSH-1a monoallelic primary switch across D-Open-v2 / X-Open-v2 / O-Null-v2; biallelic (OSH-1a/1b) ONLY in shield-free G0 reference genotype",
+      "arm_scope": "PHASED_MONOALLELIC_OSH1a_SHIELDED_ARMS_OR_BIALLELIC_G0_ONLY",
+      "cds_aa": 376,
+      "cds_bp": 1131,
+      "cds_name": "ICASP8_1131_SYN",
+      "chrom": "chr20",
+      "closest_14mer": "SEQ_ID_NO_3(+@2324: CCAGTAGAGGGCAC vs TCAGTAGAGGGCGC)",
+      "cut_1based": 23247556,
+      "donor_id": "OSH1_Switch1",
+      "full_itr_to_itr_dna": "TTGGCCACTCCCTCTCTGCGCGCTCGCTCGCTCACTGAGGCCGGGCGACCAAAGGTCGCCCGACGCCCGGGCTTTGCCCGGGCGGCCTCAGTGAGCGAGCGAGCGCGCAGAGAGGGAGTGGCCAACTCCATCACTAGGGGTTCCTTTTGGTCCACCCAGCCCTGTGTTTTTCAGCGGGATGTGCTGATGCCGCAGCTGCACTCCGGGGCTGACAGTAGCTGAATGTTCATCAGCAACGCTTAGCACAGTTGGCCACACCTCCAGGGCCCAGGCACAACTTTAATTCAGCCACAGTATCTTCTAATTTTCCCTAATGCTCATGAGAAAAATGTGCTCTCTATAGTTTTTATCCCTAAAGGTTTTCTTTTCTTAGCTGCTGAAGCCACCGAGATTTTCACAGATGGCCAGCACTTCTCACAGCAGTGGTGCCCAGTGACCCGTTTAATAGGGGTATCAGTTCCTGTTCCGGCTCAGACACTTAGAATGTGGTTCTGGTTTCCAGTAATTTTTGATCCTGGAAACAAAAGCGGATGTATTATCCTAGCCCATCTTGGACCATTAGCTCCACAGGTATCTTCTTCCCTCTAGTGGTCATAACAGCAGCTTCAGCTACCTCTCTAAAGAGGACGCTTCCTGCTCCGCCCCTAAGTCGGGAAGGTTCCTTGCGGTTCGCGGCGTGCCGGACGTGACAAACGGAAGCCGCACGTCTCACTAGTACCCTCGCAGACGGACAGCGCCAGGGAGCAATGGCAGCGCGCCGACCGCGATGGGCTGTGGCCAATAGCGGCTGCTCAGCAGGGCGCGCCGAGAGCAGCGGCCGGGAAGGGGCGGTGCGGGAGGCGGGGTGTGGGGCGGTAGTGTGGGCCCTGTTCCTGCCCGCGCGGTGTTCCGCATTCTGCAAGCCTCCGGAGCGCACGTCGGCAGTGCCGCCACCATGGGTGTGCAAGTCGAGACTATCTCCCCTGGGGACGGAAGAACCTTTCCCAAGAGAGGACAAACATGCGTTGTTCATTATACTGGCATGCTAGAGGACGGGAAGAAGGTGGATAGCTCCAGGGATAGGAATAAGCCCTTCAAGTTCATGCTTGGGAAACAGGAAGTCATTAGGGGATGGGAGGAGGGTGTGGCCCAGATGAGTGTTGGACAAAGAGCTAAACTGACAATAAGTCCTGACTACGCCTACGGCGCCACCGGACATCCAGGCATAATTCCACCACATGCTACACTAGTATTCGATGTAGAGCTCCTGAAGCTTGAGAGTGGAGGGGGTTCTTCCGAATCTCAGACACTGGACAAAGTATATCAGATGAAGTCTAAGCCCAGGGGATACTGTTTGATTATCAACAACCACAACTTCGCCAAGGCAAGAGAAAAGGTCCCAAAACTCCACTCCATAAGGGATAGAAACGGGACTCATCTCGATGCTGGCGCTCTAACAACTACATTTGAGGAACTCCACTTTGAAATCAAACCTCACGACGACTGCACAGTTGAACAAATCTACGAAATACTCAAGATCTACCAACTGATGGACCACTCCAACATGGACTGCTTTATCTGTTGCATCCTGAGCCACGGAGATAAGGGTATCATTTATGGTACCGATGGCCAAGAGGCCCCTATATACGAACTGACATCTCAGTTTACAGGCCTTAAATGCCCTAGCCTCGCCGGCAAACCAAAGGTTTTCTTTATCCAAGCCTGCCAGGGTGACAACTATCAGAAGGGCATTCCAGTAGAGACAGACTCTGAGGAGCAACCATACCTCGAAATGGATCTCAGCTCTCCACAAACCCGCTATATACCCGACGAGGCCGATTTCTTACTTGGTATGGCAACAGTAAACAACTGTGTATCCTACCGCAACCCAGCCGAGGGAACCTGGTATATTCAATCCCTGTGCCAGTCTCTTAGAGAGAGGTGTCCCAGGGGAGACGATATACTGACTATACTGACTGAAGTGAACTACGAAGTCTCCAACAAGGACGACAAGAAGAACATGGGAAAGCAGATGCCACAGCCAACTTTCACACTGAGAAAGAAACTAGTTTTCCCTTCTGACTAGCTGTGCCTTCTAGTTGCCAGCCATCTGTTGTTTGCCCCTCCCCCGTGCCTTCCTTGACCCTGGAAGGTGCCACTCCCACTGTCCTTTCCTAATAAAATGAGGAAATTGCATCGCATTGTCTGATTATTTGTCATTCTATTCTGGGGGGTGGGGTGGGGCAGGACAGCAAGGGGGAGGATTGGGAAGACAATAGCAGGCATGCTGGGGATGCGGTGGGCTCTATGGCTCGTTGACATCCAGGCGCGATGATCTCTGCTGCCAGTAGAGGGCACACTTACTTTACTTTCGCAAACCTGAACGCGGGTACCAATATTTCTAATGCAGCCTGTCCACGTAAAAGCCCCGGAGGGCTCAAGCTCTCGAGATGTTTTCTGGAGCCATAACACTGGTCATATTTTAAGTTCAAAACCCCAAAAAGAATATTGATGCTTCAATGGTGGTTTCTGATCTCCAGGAAGGCTGGGGTCAGGGAGGCCTGTGCTTCCTCCAGCCTCGGCCAGTTAGGCAAGGAGTTGGGTCCTGAGCCTCAGTTTCCTGCCTCACAGGGAGGATGAAAGGGGCACTGGTAACACATTTGGCCTTTGCTGTCCTTAATAGACTCCTTAGAGCCATGTGGAAAGTTCCAATGGACTTTGGCAGAACCTGAAGGGGAGTCCCCATCACACACAAGCCCTTGTTCCCCACCCAGAGCCCCTGTGAAAGGAGAGGAACCCCTAGTGATGGAGTTGGCCACTCCCTCTCTGCGCGCTCGCTCGCTCACTGAGGCCGGGCGACCAAAGGTCGCCCGACGCCCGGGCTTTGCCCGGGCGGCCTCAGTGAGCGAGCGAGCGCGCAGAGAGGGAGTGGCCAA",
+      "gc_pct": 53.58,
+      "headroom_to_4700_bp": 1785,
+      "itr_sha256": "7e2c7144499e3822a12397d84152cc374261e3d4ea39ef64e417a58a39347bc7",
+      "itr_to_itr_bp": 2915,
+      "left_insulator": "PD_CTCF_L_HBB5HS5_80_DIV",
+      "locus": "OSH-1",
+      "max_homopolymer": 6,
+      "part_layout": [
+        {
+          "end_1based": 145,
+          "gc_pct": 69.66,
+          "length_bp": 145,
+          "part": "AAV2_5prime_ITR_145",
+          "start_1based": 1,
+          "strand": "+"
+        },
+        {
+          "end_1based": 545,
+          "gc_pct": 47.5,
+          "length_bp": 400,
+          "part": "OSH-1_LHA_400",
+          "start_1based": 146,
+          "strand": "+"
+        },
+        {
+          "end_1based": 625,
+          "gc_pct": 47.5,
+          "length_bp": 80,
+          "part": "PD_CTCF_L_HBB5HS5_80_DIV",
+          "start_1based": 546,
+          "strand": "-"
+        },
+        {
+          "end_1based": 925,
+          "gc_pct": 70.0,
+          "length_bp": 300,
+          "part": "PGK1_300",
+          "start_1based": 626,
+          "strand": "+"
+        },
+        {
+          "end_1based": 934,
+          "gc_pct": 88.89,
+          "length_bp": 9,
+          "part": "Kozak_9",
+          "start_1based": 926,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2065,
+          "gc_pct": 48.1,
+          "length_bp": 1131,
+          "part": "ICASP8_1131_SYN",
+          "start_1based": 935,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2290,
+          "gc_pct": 54.22,
+          "length_bp": 225,
+          "part": "BGH_PA_225_HARD",
+          "start_1based": 2066,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2370,
+          "gc_pct": 53.75,
+          "length_bp": 80,
+          "part": "PD_CTCF_R_MYCMINE_80_DIV",
+          "start_1based": 2291,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2770,
+          "gc_pct": 51.25,
+          "length_bp": 400,
+          "part": "OSH-1_RHA_400",
+          "start_1based": 2371,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2915,
+          "gc_pct": 69.66,
+          "length_bp": 145,
+          "part": "AAV2_3prime_ITR_145",
+          "start_1based": 2771,
+          "strand": "+"
+        }
+      ],
+      "payload_bp": 1825,
+      "payload_sha256": "1002d86df501da263c0bba80aadafd2fe02da51b7c3b2a637b2410a6b2c6cffa",
+      "polya": "BGH_PA_225_HARD",
+      "promoter": "PGK1_300",
+      "right_insulator": "PD_CTCF_R_MYCMINE_80_DIV",
+      "synonymous_codon_edits": {
+        "aa_change_count_verified": 0,
+        "edit_count": 9,
+        "edits": [
+          {
+            "aa_change_count": 0,
+            "amino_acid": "Q",
+            "codon_1based": 4,
+            "new_codon": "CAA",
+            "nt_span_1based": "10..12",
+            "old_codon": "CAG",
+            "rationale": "Ablate iCasp8[12] TGCAG|GTAGA cryptic 5' donor"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "V",
+            "codon_1based": 5,
+            "new_codon": "GTC",
+            "nt_span_1based": "13..15",
+            "old_codon": "GTA",
+            "rationale": "Ablate iCasp8[12] U1 +3A consensus"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "E",
+            "codon_1based": 6,
+            "new_codon": "GAG",
+            "nt_span_1based": "16..18",
+            "old_codon": "GAA",
+            "rationale": "Disrupt iCasp8[12] exonic enhancer context"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "T",
+            "codon_1based": 28,
+            "new_codon": "ACT",
+            "nt_span_1based": "82..84",
+            "old_codon": "ACC",
+            "rationale": "Ablate iCasp8[85] TACC|GGTATG cryptic 5' donor"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "G",
+            "codon_1based": 29,
+            "new_codon": "GGC",
+            "nt_span_1based": "85..87",
+            "old_codon": "GGT",
+            "rationale": "Destroy GT dinucleotide of iCasp8[85] cryptic 5' donor"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "Q",
+            "codon_1based": 255,
+            "new_codon": "CAA",
+            "nt_span_1based": "763..765",
+            "old_codon": "CAG",
+            "rationale": "Destroy AG dinucleotide of iCasp8[766] CCAG|GCCTGC acceptor (preserves QACQG)"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "R",
+            "codon_1based": 288,
+            "new_codon": "CGC",
+            "nt_span_1based": "862..864",
+            "old_codon": "AGG",
+            "rationale": "Destroy AG/GT dinucleotides of iCasp8[863] ACCAG|GTACA donor"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "Y",
+            "codon_1based": 289,
+            "new_codon": "TAT",
+            "nt_span_1based": "865..867",
+            "old_codon": "TAC",
+            "rationale": "Disrupt iCasp8[863] donor +3A/+4C context"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "R",
+            "codon_1based": 310,
+            "new_codon": "CGC",
+            "nt_span_1based": "928..930",
+            "old_codon": "AGG",
+            "rationale": "Destroy AG dinucleotide of iCasp8[930] ACAG|GAACCC acceptor"
+          }
+        ]
+      },
+      "tier": "PRIMARY_LOCKED",
+      "wo2015138852_min_hd": 2,
+      "wo2015138852_seq1_9_hits": 0
+    },
+    "OSH1_VTCN1": {
+      "allele_slot_role": "OSH-1b monoallelic default for X-Open-v2 and O-Null-v2; mutually exclusive alternative at OSH-1b for D-Open-v2 (never co-inserted with OSH1_IL1RN or DIAG_OSH1_PGK1_VTCN1_PD4)",
+      "arm_scope": "PHASED_MONOALLELIC_OSH1b_DEFAULT_X_OPEN_V2_AND_O_NULL_V2_ALT_D_OPEN_V2",
+      "cds_aa": 282,
+      "cds_bp": 849,
+      "cds_name": "VTCN1_849_SYN",
+      "chrom": "chr20",
+      "closest_14mer": "SEQ_ID_NO_3(+@1972: CCAGTAGAGGGCAC vs TCAGTAGAGGGCGC)",
+      "cut_1based": 23247556,
+      "donor_id": "OSH1_VTCN1",
+      "full_itr_to_itr_dna": "TTGGCCACTCCCTCTCTGCGCGCTCGCTCGCTCACTGAGGCCGGGCGACCAAAGGTCGCCCGACGCCCGGGCTTTGCCCGGGCGGCCTCAGTGAGCGAGCGAGCGCGCAGAGAGGGAGTGGCCAACTCCATCACTAGGGGTTCCTTTTGGTCCACCCAGCCCTGTGTTTTTCAGCGGGATGTGCTGATGCCGCAGCTGCACTCCGGGGCTGACAGTAGCTGAATGTTCATCAGCAACGCTTAGCACAGTTGGCCACACCTCCAGGGCCCAGGCACAACTTTAATTCAGCCACAGTATCTTCTAATTTTCCCTAATGCTCATGAGAAAAATGTGCTCTCTATAGTTTTTATCCCTAAAGGTTTTCTTTTCTTAGCTGCTGAAGCCACCGAGATTTTCACAGATGGCCAGCACTTCTCACAGCAGTGGTGCCCAGTGACCCGTTTAATAGGGGTATCAGTTCCTGTTCCGGCTCAGACACTTAGAATGTGGTTCTGGTTTCCAGTAATTTTTGATCCTGGAAACAAAAGCGGATGTATTATCCTAGCCCATCTTGGACCATTAGCTCCACAGGTATCTTCTTCCCTCTAGTGGTCATAACAGCAGCTTCAGCTACCTCTCTAAAGAGGCTCCGGTGCCCGTCAGTGGGCAGAGCGCACATCGCCCACAGTCCCCGAGAAGTTGGGGGGAGGGGTCGGCAATTGAACCGGTGCCTAGAGAAGGTGGCGCGGGGTAAACTGGGAAAGTGATGTCGTGTACTGGCTCCGCCTTTTTCCCGAGGGTGGGGGAGAACCGTATATAAGTGCAGTAGTCGCCGTGAACGTTCTTTTTCGCAACGGGTTTGCCGCCCAAACACCTGCCGCCACCATGGCAAGTTTGGGACAGATCCTGTTCTGGTCCATCATTAGCATCATCATCATCCTAGCCGGCGCGATTGCCTTGATCATCGGTTTTGGCATCAGCGGGCGACACAGCATCACAGTGACCACCGTCGCTAGCGCCGGCAATATCGGCGAAGACGGCATCTTGAGTTGCACGTTTGAACCGGACATCAAATTGAGCGATATTGTCATTCAGTGGCTTAAAGAAGGGGTCCTCGGATTGGTCCACGAATTCAAGGAAGGCAAAGATGAACTCTCAGAGCAAGACGAAATGTTCAGGGGCCGAACTGCAGTCTTCGCAGATCAAGTTATTGTGGGCAACGCCAGCCTTAGACTGAAGAACGTTCAACTAACAGATGCCGGAACGTATAAATGCTATATCATCACGTCAAAAGGGAAGGGGAACGCTAATCTCGAATACAAAACCGGAGCTTTCAGCATGCCAGAAGTCAATGTCGATTACAACGCCTCAAGCGAAACACTCAGATGCGAAGCCCCTAGATGGTTTCCGCAACCGACAGTAGTATGGGCATCGCAAGTAGACCAAGGCGCCAATTTCAGCGAAGTCAGCAATACAAGTTTTGAGCTCAATAGCGAGAACGTGACCATGAAAGTGGTTTCCGTGCTTTACAACGTGACTATTAACAATACATACTCTTGCATGATCGAGAACGACATCGCAAAGGCAACAGGAGATATCAAAGTGACGGAGAGCGAAATCAAGCGGCGCAGTCATCTACAACTCCTTAACTCTAAGGCTAGCCTCTGCGTATCGTCTTTTTTCGCAATTTCGTGGGCACTGCTCCCGCTGTCCCCGTATCTTATGCTCAAGTGACTGTGCCTTCTAGTTGCCAGCCATCTGTTGTTTGCCCCTCCCCCGTGCCTTCCTTGACCCTGGAAGGTGCCACTCCCACTGTCCTTTCCTAATAAAATGAGGAAATTGCATCGCATTGTCTGATTATTTGTCATTCTATTCTGGGGGGTGGGGTGGGGCAGGACAGCAAGGGGGAGGATTGGGAAGACAATAGCAGGCATGCTGGGGATGCGGTGGGCTCTATGGCTCGTTGACATCCAGGCGCGATGATCTCTGCTGCCAGTAGAGGGCACACTTACTTTACTTTCGCAAACCTGAACGCGGGTACCAATATTTCTAATGCAGCCTGTCCACGTAAAAGCCCCGGAGGGCTCAAGCTCTCGAGATGTTTTCTGGAGCCATAACACTGGTCATATTTTAAGTTCAAAACCCCAAAAAGAATATTGATGCTTCAATGGTGGTTTCTGATCTCCAGGAAGGCTGGGGTCAGGGAGGCCTGTGCTTCCTCCAGCCTCGGCCAGTTAGGCAAGGAGTTGGGTCCTGAGCCTCAGTTTCCTGCCTCACAGGGAGGATGAAAGGGGCACTGGTAACACATTTGGCCTTTGCTGTCCTTAATAGACTCCTTAGAGCCATGTGGAAAGTTCCAATGGACTTTGGCAGAACCTGAAGGGGAGTCCCCATCACACACAAGCCCTTGTTCCCCACCCAGAGCCCCTGTGAAAGGAGAGGAACCCCTAGTGATGGAGTTGGCCACTCCCTCTCTGCGCGCTCGCTCGCTCACTGAGGCCGGGCGACCAAAGGTCGCCCGACGCCCGGGCTTTGCCCGGGCGGCCTCAGTGAGCGAGCGAGCGCGCAGAGAGGGAGTGGCCAA",
+      "gc_pct": 53.02,
+      "headroom_to_4700_bp": 2137,
+      "itr_sha256": "a31d7520596946887ba1dcc90fa9a7a7c6d8ea3b3c61c161d627721d9c963219",
+      "itr_to_itr_bp": 2563,
+      "left_insulator": "PD_CTCF_L_HBB5HS5_80_DIV",
+      "locus": "OSH-1",
+      "max_homopolymer": 6,
+      "part_layout": [
+        {
+          "end_1based": 145,
+          "gc_pct": 69.66,
+          "length_bp": 145,
+          "part": "AAV2_5prime_ITR_145",
+          "start_1based": 1,
+          "strand": "+"
+        },
+        {
+          "end_1based": 545,
+          "gc_pct": 47.5,
+          "length_bp": 400,
+          "part": "OSH-1_LHA_400",
+          "start_1based": 146,
+          "strand": "+"
+        },
+        {
+          "end_1based": 625,
+          "gc_pct": 47.5,
+          "length_bp": 80,
+          "part": "PD_CTCF_L_HBB5HS5_80_DIV",
+          "start_1based": 546,
+          "strand": "-"
+        },
+        {
+          "end_1based": 855,
+          "gc_pct": 60.0,
+          "length_bp": 230,
+          "part": "EEF1A1_230_HARD_V2",
+          "start_1based": 626,
+          "strand": "+"
+        },
+        {
+          "end_1based": 864,
+          "gc_pct": 88.89,
+          "length_bp": 9,
+          "part": "Kozak_9",
+          "start_1based": 856,
+          "strand": "+"
+        },
+        {
+          "end_1based": 1713,
+          "gc_pct": 48.65,
+          "length_bp": 849,
+          "part": "VTCN1_849_SYN",
+          "start_1based": 865,
+          "strand": "+"
+        },
+        {
+          "end_1based": 1938,
+          "gc_pct": 54.22,
+          "length_bp": 225,
+          "part": "BGH_PA_225_HARD",
+          "start_1based": 1714,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2018,
+          "gc_pct": 53.75,
+          "length_bp": 80,
+          "part": "PD_CTCF_R_MYCMINE_80_DIV",
+          "start_1based": 1939,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2418,
+          "gc_pct": 51.25,
+          "length_bp": 400,
+          "part": "OSH-1_RHA_400",
+          "start_1based": 2019,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2563,
+          "gc_pct": 69.66,
+          "length_bp": 145,
+          "part": "AAV2_3prime_ITR_145",
+          "start_1based": 2419,
+          "strand": "+"
+        }
+      ],
+      "payload_bp": 1473,
+      "payload_sha256": "f3eda39c0a78689e96446d7b6a667168de611b627ee3692b7afdf0420362bdbb",
+      "polya": "BGH_PA_225_HARD",
+      "promoter": "EEF1A1_230_HARD_V2",
+      "right_insulator": "PD_CTCF_R_MYCMINE_80_DIV",
+      "synonymous_codon_edits": {
+        "aa_change_count_verified": 0,
+        "edit_count": 2,
+        "edits": [
+          {
+            "aa_change_count": 0,
+            "amino_acid": "L",
+            "codon_1based": 260,
+            "new_codon": "CTC",
+            "nt_span_1based": "778..780",
+            "old_codon": "TTG",
+            "rationale": "Round-1 verified 0-AA edit ablating VTCN1[779] AGCTT|GTGTG cryptic 5' donor"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "C",
+            "codon_1based": 261,
+            "new_codon": "TGC",
+            "nt_span_1based": "781..783",
+            "old_codon": "TGT",
+            "rationale": "Round-1 verified 0-AA edit ablating VTCN1[779] AGCTT|GTGTG cryptic 5' donor"
+          }
+        ]
+      },
+      "tier": "PRIMARY_LOCKED",
+      "wo2015138852_min_hd": 2,
+      "wo2015138852_seq1_9_hits": 0
+    },
+    "OSH2_DivGuard_ONullOnly": {
+      "allele_slot_role": "OSH-2b monoallelic default proliferative guard strictly in B2M-/- CIITA-/- O-Null-v2 ONLY; mutually exclusive at OSH-2b with OSH2_FSP1 (never co-inserted with OSH2_FSP1)",
+      "arm_scope": "B2M_NULL_O_NULL_V2_ONLY_PHASED_MONOALLELIC_OSH2b_DEFAULT",
+      "cds_aa": 373,
+      "cds_bp": 1122,
+      "cds_name": "FCY1_FUR1_1122_SYN",
+      "chrom": "chr6",
+      "closest_14mer": "SEQ_ID_NO_3(+@2315: CCAGTAGAGGGCAC vs TCAGTAGAGGGCGC)",
+      "cut_1based": 40882580,
+      "donor_id": "OSH2_DivGuard_ONullOnly",
+      "full_itr_to_itr_dna": "TTGGCCACTCCCTCTCTGCGCGCTCGCTCGCTCACTGAGGCCGGGCGACCAAAGGTCGCCCGACGCCCGGGCTTTGCCCGGGCGGCCTCAGTGAGCGAGCGAGCGCGCAGAGAGGGAGTGGCCAACTCCATCACTAGGGGTTCCTATGTCAACACTTCTCTGCAGTAAGTAACAGTCATTTTCTCATATGTACAATGATGGGCGAATTCAAATGAAAGCTGAGGCTCCTTCCAACTCCCTGAGTGTGTATTCTTTGCTTGGGAGACAGGAGTGCTTCAAAGCAGGCAGTGGCCCTCAGCACACATCACAGGGGTTTCTGTGACACAAAGTCTTTCATTCATTCTACCACAAAACCAGGCAAGTCCTGGCAGCATGGGAAGAAAGAAAAACTGCTAGTGAGTGTGGAGTGGAGAAAAACCACTGGTTTGGTTGGACTTTTCACCTCCTAGGAACAGTTGCTGTGTTTCCCAGTGCTCCAGCAGCCAGGCAGAGTGGCAATCAATCAAGCAATTCCTGGCAGCGGGCCAGCTGATGGTGATGGGCCCCCATCTTGGACCATTAGCTCCACAGGTATCTTCTTCCCTCTAGTGGTCATAACAGCAGCTTCAGCTACCTCTCTAAAGAGCTTCCTGCTCCGCTGACTAGAAACAGTAGGACGACACTCTCCCGACTGGAGGAGAGCGCTTGCGCTCGCACTCAGTTGGCGCCCGCCCTCCTGCTTTTTCTCTAGCCGCCCTTTCCTCTTTCTTTCGCGCTCTAGCCACCCGGGAAGGCCTGCCCAGCGTAGCTGGGCTCTGATTGGCTGCTTTGAAAGTCTACGGGCTACCCGATTGGTGAATCCGGGGCCCTTTAGCGCGGTGAGTTTGAAACTGCTCGCACTTGGCTTCAAAGCTGGCTCTTGGAAATTGAGCGGAGAGCGACGCGGGCCGCCACCATGGTGACAGGGGGAATGGCAAGCAAGTGGGATCAGAAAGGCATGGACATTGCCTATGAGGAGGCGGCCTTAGGTTACAAAGAGGGTGGTGTTCCTATTGGCGGATGTCTTATCAATAACAAAGACGGAAGTGTTCTCGGTCGTGGTCACAACATGAGATTTCAAAAGGGATCCGCCACACTACATGGTGAGATCTCCACTTTGGAAAACTGTGGGAGATTAGAGGGCAAAGTGTACAAAGATACCACTTTGTATACGACGCTGTCTCCATGCGACATGTGTACAGGTGCCATCATCATGTATGGTATTCCACGCTGTGTTGTCGGTGAGAACGTTAATTTCAAAAGTAAGGGCGAGAAATATTTACAAACTAGAGGTCACGAGGTTGTTGTTGTTGACGATGAGAGGTGTAAAAAGATCATGAAACAATTTATCGATGAAAGACCTCAGGATTGGTTTGAAGATATTGGTGAGTCTTCGGAACCATTTAAGAACGTCTACTTGCTACCTCAAACAAACCAATTGCTGGGTTTGTACACCATCATCAGAAATAAGAATACAACTAGACCTGATTTCATTTTCTACTCCGACCGCATCATCAGATTGTTGGTTGAAGAAGGTTTGAACCATCTACCTGTGCAAAAGCAAATTGTGGAAACTGACACCAACGAAAACTTCGAAGGTGTCTCATTCATGGGTAAAATCTGTGGTGTTTCCATTGTGCGCGCTGGTGAATCGATGGAGCAAGGATTAAGAGACTGTTGTAGGTCTGTGCGTATCGGTAAAATTTTAATTCAAAGGGACGAGGAGACTGCTTTACCAAAGTTATTCTACGAAAAATTACCAGAGGATATATCTGAGCGCTATGTCTTCCTATTAGACCCAATGCTGGCCACCGGTGGTAGTGCTATCATGGCTACAGAAGTCTTGATTAAGAGAGGTGTTAAGCCAGAGAGAATTTACTTCTTAAACCTAATCTGTAGTAAGGAAGGGATTGAAAAATACCATGCCGCCTTCCCAGAGGTCAGAATTGTTACTGGTGCCCTCGACAGAGGTCTAGATGAAAACAAGTATCTAGTTCCAGGGTTGGGTGACTTTGGTGACAGATACTACTGTGTTTAACTGTGCCTTCTAGTTGCCAGCCATCTGTTGTTTGCCCCTCCCCCGTGCCTTCCTTGACCCTGGAAGGTGCCACTCCCACTGTCCTTTCCTAATAAAATGAGGAAATTGCATCGCATTGTCTGATTATTTGTCATTCTATTCTGGGGGGTGGGGTGGGGCAGGACAGCAAGGGGGAGGATTGGGAAGACAATAGCAGGCATGCTGGGGATGCGGTGGGCTCTATGGCTCGTTGACATCCAGGCGCGATGATCTCTGCTGCCAGTAGAGGGCACACTTACTTTACTTTCGCAAACCTGAACGCGGGTGGCTCTGCCTGAGTCTGGGTGAGCTCTCCTAGGGCTTCCAAACACTCAAGGCTGGGCACTGAGGCTGCAAGGGTGAGGGGATGACCAGCTTCCCCTTATACACTGCACAATGACATTTGTACATGTGTAGATACTCCCTATAATCTGTACTCTCACATGACATCTAAACACAGTACTCCTACTGCACACCCAGAGTACACTTTTCAATGCCTGCATATCCACACAGTTCCGGCTCTCTCCCGGTGGCCACATGACCAACCCATCAGACCAGACGGTGCATGAATTATAGAGTGGAGATTCCCTATTCACACTATGTTACCAACTTTGGAGGCTGGGTGCACGCACATACACCTTCCATTTCCAAACACCACAGGCTGACTGCACATCATTTATGCTGCAGAGGAACCCCTAGTGATGGAGTTGGCCACTCCCTCTCTGCGCGCTCGCTCGCTCACTGAGGCCGGGCGACCAAAGGTCGCCCGACGCCCGGGCTTTGCCCGGGCGGCCTCAGTGAGCGAGCGAGCGCGCAGAGAGGGAGTGGCCAA",
+      "gc_pct": 50.55,
+      "headroom_to_4700_bp": 1794,
+      "itr_sha256": "f4950782ef2d24371fdbeb933ab1443d52d3107511655d77fe563e5798fbebf7",
+      "itr_to_itr_bp": 2906,
+      "left_insulator": "PD_CTCF_L_HBB5HS5_80_DIV",
+      "locus": "OSH-2",
+      "max_homopolymer": 6,
+      "part_layout": [
+        {
+          "end_1based": 145,
+          "gc_pct": 69.66,
+          "length_bp": 145,
+          "part": "AAV2_5prime_ITR_145",
+          "start_1based": 1,
+          "strand": "+"
+        },
+        {
+          "end_1based": 545,
+          "gc_pct": 48.75,
+          "length_bp": 400,
+          "part": "OSH-2_LHA_400",
+          "start_1based": 146,
+          "strand": "+"
+        },
+        {
+          "end_1based": 625,
+          "gc_pct": 47.5,
+          "length_bp": 80,
+          "part": "PD_CTCF_L_HBB5HS5_80_DIV",
+          "start_1based": 546,
+          "strand": "-"
+        },
+        {
+          "end_1based": 925,
+          "gc_pct": 59.33,
+          "length_bp": 300,
+          "part": "CDK1_300",
+          "start_1based": 626,
+          "strand": "+"
+        },
+        {
+          "end_1based": 934,
+          "gc_pct": 88.89,
+          "length_bp": 9,
+          "part": "Kozak_9",
+          "start_1based": 926,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2056,
+          "gc_pct": 43.05,
+          "length_bp": 1122,
+          "part": "FCY1_FUR1_1122_SYN",
+          "start_1based": 935,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2281,
+          "gc_pct": 54.22,
+          "length_bp": 225,
+          "part": "BGH_PA_225_HARD",
+          "start_1based": 2057,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2361,
+          "gc_pct": 53.75,
+          "length_bp": 80,
+          "part": "PD_CTCF_R_MYCMINE_80_DIV",
+          "start_1based": 2282,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2761,
+          "gc_pct": 50.0,
+          "length_bp": 400,
+          "part": "OSH-2_RHA_400",
+          "start_1based": 2362,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2906,
+          "gc_pct": 69.66,
+          "length_bp": 145,
+          "part": "AAV2_3prime_ITR_145",
+          "start_1based": 2762,
+          "strand": "+"
+        }
+      ],
+      "payload_bp": 1816,
+      "payload_sha256": "4238acef88123bc724ccf0f26243b3180e00ecb519da516f87833e0f399821e0",
+      "polya": "BGH_PA_225_HARD",
+      "promoter": "CDK1_300",
+      "right_insulator": "PD_CTCF_R_MYCMINE_80_DIV",
+      "synonymous_codon_edits": {
+        "aa_change_count_verified": 0,
+        "edit_count": 8,
+        "edits": [
+          {
+            "aa_change_count": 0,
+            "amino_acid": "K",
+            "codon_1based": 13,
+            "new_codon": "AAA",
+            "nt_span_1based": "37..39",
+            "old_codon": "AAG",
+            "rationale": "Ablate FCY1_FUR1[40] GAAGG|GTATG cryptic 5' donor"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "G",
+            "codon_1based": 14,
+            "new_codon": "GGC",
+            "nt_span_1based": "40..42",
+            "old_codon": "GGT",
+            "rationale": "Destroy GT dinucleotide of FCY1_FUR1[40] donor"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "D",
+            "codon_1based": 197,
+            "new_codon": "GAC",
+            "nt_span_1based": "589..591",
+            "old_codon": "GAT",
+            "rationale": "Ablate FCY1_FUR1[594] CGATAG|AATCAT cryptic 3' acceptor"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "R",
+            "codon_1based": 198,
+            "new_codon": "CGC",
+            "nt_span_1based": "592..594",
+            "old_codon": "AGA",
+            "rationale": "Destroy AG dinucleotide of FCY1_FUR1[594] acceptor"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "V",
+            "codon_1based": 241,
+            "new_codon": "GTG",
+            "nt_span_1based": "721..723",
+            "old_codon": "GTC",
+            "rationale": "Ablate FCY1_FUR1[726] TGTCAG|AGCTGG cryptic 3' acceptor"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "R",
+            "codon_1based": 242,
+            "new_codon": "CGC",
+            "nt_span_1based": "724..726",
+            "old_codon": "AGA",
+            "rationale": "Destroy AG dinucleotide of FCY1_FUR1[726] acceptor"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "E",
+            "codon_1based": 287,
+            "new_codon": "GAG",
+            "nt_span_1based": "859..861",
+            "old_codon": "GAA",
+            "rationale": "Ablate FCY1_FUR1[863] CTGAAAG|GTATGT cryptic 5' donor"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "R",
+            "codon_1based": 288,
+            "new_codon": "CGC",
+            "nt_span_1based": "862..864",
+            "old_codon": "AGG",
+            "rationale": "Destroy AG/GT dinucleotides of FCY1_FUR1[863] donor"
+          }
+        ]
+      },
+      "tier": "PRIMARY_LOCKED",
+      "wo2015138852_min_hd": 2,
+      "wo2015138852_seq1_9_hits": 0
+    },
+    "OSH2_FSP1": {
+      "allele_slot_role": "OSH-2b monoallelic default for D-Open-v2 and X-Open-v2; mutually exclusive alternative at OSH-2b for O-Null-v2 (never co-inserted with OSH2_DivGuard_ONullOnly)",
+      "arm_scope": "PHASED_MONOALLELIC_OSH2b_DEFAULT_D_OPEN_V2_AND_X_OPEN_V2_ALT_O_NULL_V2",
+      "cds_aa": 373,
+      "cds_bp": 1122,
+      "cds_name": "FSP1_1122",
+      "chrom": "chr6",
+      "closest_14mer": "SEQ_ID_NO_2(+@930: CCACCATGGGCAGC vs CCACCAGGGGGAGC)",
+      "cut_1based": 40882580,
+      "donor_id": "OSH2_FSP1",
+      "full_itr_to_itr_dna": "TTGGCCACTCCCTCTCTGCGCGCTCGCTCGCTCACTGAGGCCGGGCGACCAAAGGTCGCCCGACGCCCGGGCTTTGCCCGGGCGGCCTCAGTGAGCGAGCGAGCGCGCAGAGAGGGAGTGGCCAACTCCATCACTAGGGGTTCCTATGTCAACACTTCTCTGCAGTAAGTAACAGTCATTTTCTCATATGTACAATGATGGGCGAATTCAAATGAAAGCTGAGGCTCCTTCCAACTCCCTGAGTGTGTATTCTTTGCTTGGGAGACAGGAGTGCTTCAAAGCAGGCAGTGGCCCTCAGCACACATCACAGGGGTTTCTGTGACACAAAGTCTTTCATTCATTCTACCACAAAACCAGGCAAGTCCTGGCAGCATGGGAAGAAAGAAAAACTGCTAGTGAGTGTGGAGTGGAGAAAAACCACTGGTTTGGTTGGACTTTTCACCTCCTAGGAACAGTTGCTGTGTTTCCCAGTGCTCCAGCAGCCAGGCAGAGTGGCAATCAATCAAGCAATTCCTGGCAGCGGGCCAGCTGATGGTGATGGGCCCCCATCTTGGACCATTAGCTCCACAGGTATCTTCTTCCCTCTAGTGGTCATAACAGCAGCTTCAGCTACCTCTCTAAAGAGGACGCTTCCTGCTCCGCCCCTAAGTCGGGAAGGTTCCTTGCGGTTCGCGGCGTGCCGGACGTGACAAACGGAAGCCGCACGTCTCACTAGTACCCTCGCAGACGGACAGCGCCAGGGAGCAATGGCAGCGCGCCGACCGCGATGGGCTGTGGCCAATAGCGGCTGCTCAGCAGGGCGCGCCGAGAGCAGCGGCCGGGAAGGGGCGGTGCGGGAGGCGGGGTGTGGGGCGGTAGTGTGGGCCCTGTTCCTGCCCGCGCGGTGTTCCGCATTCTGCAAGCCTCCGGAGCGCACGTCGGCAGTGCCGCCACCATGGGCAGCCAAGTGTCTGTCGAGAGCGGAGCCCTTCACGTGGTCATCGTGGGCGGTGGCTTTGGAGGCATCGCTGCCGCCAGCCAACTCCAAGCATTGAACGTTCCATTCATGCTCGTTGACATGAAAGATTCTTTCCATCACAATGTAGCCGCCCTTCGGGCGTCGGTAGAAACAGGTTTCGCAAAAAAGACCTTCATCTCTTATTCCGTGACGTTCAAGGACAACTTCCGACAAGGGCTAGTTGTCGGAATCGACCTCAAGAACCAAATGGTCCTTTTGCAAGGTGGAGAAGCCCTGCCTTTCTCCCATCTGATTTTGGCCACTGGAAGCACAGGCCCTTTTCCGGGCAAGTTCAACGAGGTTTCAAGCCAGCAGGCTGCAATTCAAGCGTACGAGGACATGGTTCGGCAGGTGCAAAGATCTAGATTTATCGTTGTCGTGGGCGGAGGTAGCGCCGGCGTGGAAATGGCGGCGGAGATTAAGACAGAGTATCCGGAGAAAGAGGTCACCCTTATTCATAGTCAAGTGGCATTGGCGGACAAAGAGCTGCTTCCAAGCGTTCGCCAAGAAGTTAAAGAAATTCTCCTTCGCAAAGGCGTACAGCTATTGCTGTCCGAACGTGTATCAAATTTGGAAGAGTTGCCGTTGAATGAGTACAGGGAGTATATCAAAGTTCAAACGGACAAGGGCACTGAAGTCGCAACAAATCTGGTCATTCTTTGCACGGGTATCAAAATTAACTCCTCAGCTTATCGCAAAGCTTTCGAGAGCAGACTGGCATCCTCCGGCGCACTACGTGTCAATGAGCATCTGCAAGTTGAAGGCCACTCCAATGTGTACGCCATCGGCGACTGCGCGGATGTGCGAACGCCCAAAATGGCATATTTGGCTGGACTGCACGCAAACATTGCAGTGGCAAACATTGTGAATAGTGTGAAACAACGCCCGTTGCAAGCTTATAAACCTGGCGCTTTGACGTTTTTGTTGAGCATGGGAAGAAACGACGGCGTTGGACAGATTTCCGGCTTCTACGTCGGCCGGCTTATGGTTCGATTGACGAAAAGCAGGGACCTTTTCGTTTCAACGTCTTGGAAGACCATGCGCCAGTCGCCCCCTTGACTGTGCCTTCTAGTTGCCAGCCATCTGTTGTTTGCCCCTCCCCCGTGCCTTCCTTGACCCTGGAAGGTGCCACTCCCACTGTCCTTTCCTAATAAAATGAGGAAATTGCATCGCATTGTCTGATTATTTGTCATTCTATTCTGGGGGGTGGGGTGGGGCAGGACAGCAAGGGGGAGGATTGGGAAGACAATAGCAGGCATGCTGGGGATGCGGTGGGCTCTATGGCTCGTTGACATCCAGGCGCGATGATCTCTGCTGCCAGTAGAGGGCACACTTACTTTACTTTCGCAAACCTGAACGCGGGTGGCTCTGCCTGAGTCTGGGTGAGCTCTCCTAGGGCTTCCAAACACTCAAGGCTGGGCACTGAGGCTGCAAGGGTGAGGGGATGACCAGCTTCCCCTTATACACTGCACAATGACATTTGTACATGTGTAGATACTCCCTATAATCTGTACTCTCACATGACATCTAAACACAGTACTCCTACTGCACACCCAGAGTACACTTTTCAATGCCTGCATATCCACACAGTTCCGGCTCTCTCCCGGTGGCCACATGACCAACCCATCAGACCAGACGGTGCATGAATTATAGAGTGGAGATTCCCTATTCACACTATGTTACCAACTTTGGAGGCTGGGTGCACGCACATACACCTTCCATTTCCAAACACCACAGGCTGACTGCACATCATTTATGCTGCAGAGGAACCCCTAGTGATGGAGTTGGCCACTCCCTCTCTGCGCGCTCGCTCGCTCACTGAGGCCGGGCGACCAAAGGTCGCCCGACGCCCGGGCTTTGCCCGGGCGGCCTCAGTGAGCGAGCGAGCGCGCAGAGAGGGAGTGGCCAA",
+      "gc_pct": 54.75,
+      "headroom_to_4700_bp": 1794,
+      "itr_sha256": "f5b6c4c22cbd0ea08852cb94b4d98d5e7364f820da994aae76996c1f03640269",
+      "itr_to_itr_bp": 2906,
+      "left_insulator": "PD_CTCF_L_HBB5HS5_80_DIV",
+      "locus": "OSH-2",
+      "max_homopolymer": 6,
+      "part_layout": [
+        {
+          "end_1based": 145,
+          "gc_pct": 69.66,
+          "length_bp": 145,
+          "part": "AAV2_5prime_ITR_145",
+          "start_1based": 1,
+          "strand": "+"
+        },
+        {
+          "end_1based": 545,
+          "gc_pct": 48.75,
+          "length_bp": 400,
+          "part": "OSH-2_LHA_400",
+          "start_1based": 146,
+          "strand": "+"
+        },
+        {
+          "end_1based": 625,
+          "gc_pct": 47.5,
+          "length_bp": 80,
+          "part": "PD_CTCF_L_HBB5HS5_80_DIV",
+          "start_1based": 546,
+          "strand": "-"
+        },
+        {
+          "end_1based": 925,
+          "gc_pct": 70.0,
+          "length_bp": 300,
+          "part": "PGK1_300",
+          "start_1based": 626,
+          "strand": "+"
+        },
+        {
+          "end_1based": 934,
+          "gc_pct": 88.89,
+          "length_bp": 9,
+          "part": "Kozak_9",
+          "start_1based": 926,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2056,
+          "gc_pct": 51.07,
+          "length_bp": 1122,
+          "part": "FSP1_1122",
+          "start_1based": 935,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2281,
+          "gc_pct": 54.22,
+          "length_bp": 225,
+          "part": "BGH_PA_225_HARD",
+          "start_1based": 2057,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2361,
+          "gc_pct": 53.75,
+          "length_bp": 80,
+          "part": "PD_CTCF_R_MYCMINE_80_DIV",
+          "start_1based": 2282,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2761,
+          "gc_pct": 50.0,
+          "length_bp": 400,
+          "part": "OSH-2_RHA_400",
+          "start_1based": 2362,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2906,
+          "gc_pct": 69.66,
+          "length_bp": 145,
+          "part": "AAV2_3prime_ITR_145",
+          "start_1based": 2762,
+          "strand": "+"
+        }
+      ],
+      "payload_bp": 1816,
+      "payload_sha256": "e772bf0a1cd642c3cea853950b1c6434e5624fdf199ba585c1ee8d14f00242e7",
+      "polya": "BGH_PA_225_HARD",
+      "promoter": "PGK1_300",
+      "right_insulator": "PD_CTCF_R_MYCMINE_80_DIV",
+      "synonymous_codon_edits": {
+        "aa_change_count_verified": 0,
+        "edit_count": 0,
+        "edits": []
+      },
+      "tier": "PRIMARY_LOCKED",
+      "wo2015138852_min_hd": 2,
+      "wo2015138852_seq1_9_hits": 0
+    },
+    "OSH2_Switch2_C_Cterm": {
+      "aa_sha256": "55bb4c198d21233e109be2ffa75593d42c704710b175351c72f3e68795d63314",
+      "allele_slot_role": "OSH-2a monoallelic primary lead Switch2 (mutually exclusive with co-lead Switch2_D) across D-Open-v2 / X-Open-v2 / O-Null-v2; biallelic (OSH-2a/2b) ONLY in shield-free G0 reference genotype",
+      "arm_scope": "PHASED_MONOALLELIC_OSH2a_LEAD_SHIELDED_ARMS_OR_BIALLELIC_G0_ONLY",
+      "cds_aa": 597,
+      "cds_bp": 1794,
+      "cds_name": "REVCASP3_ERT2_CTERM_1794_SYN",
+      "chrom": "chr6",
+      "closest_14mer": "SEQ_ID_NO_3(+@2987: CCAGTAGAGGGCAC vs TCAGTAGAGGGCGC)",
+      "cut_1based": 40882580,
+      "donor_id": "OSH2_Switch2_C_Cterm",
+      "full_itr_to_itr_dna": "TTGGCCACTCCCTCTCTGCGCGCTCGCTCGCTCACTGAGGCCGGGCGACCAAAGGTCGCCCGACGCCCGGGCTTTGCCCGGGCGGCCTCAGTGAGCGAGCGAGCGCGCAGAGAGGGAGTGGCCAACTCCATCACTAGGGGTTCCTATGTCAACACTTCTCTGCAGTAAGTAACAGTCATTTTCTCATATGTACAATGATGGGCGAATTCAAATGAAAGCTGAGGCTCCTTCCAACTCCCTGAGTGTGTATTCTTTGCTTGGGAGACAGGAGTGCTTCAAAGCAGGCAGTGGCCCTCAGCACACATCACAGGGGTTTCTGTGACACAAAGTCTTTCATTCATTCTACCACAAAACCAGGCAAGTCCTGGCAGCATGGGAAGAAAGAAAAACTGCTAGTGAGTGTGGAGTGGAGAAAAACCACTGGTTTGGTTGGACTTTTCACCTCCTAGGAACAGTTGCTGTGTTTCCCAGTGCTCCAGCAGCCAGGCAGAGTGGCAATCAATCAAGCAATTCCTGGCAGCGGGCCAGCTGATGGTGATGGGCCCCCATCTTGGACCATTAGCTCCACAGGTATCTTCTTCCCTCTAGTGGTCATAACAGCAGCTTCAGCTACCTCTCTAAAGAGGACGCTTCCTGCTCCGCCCCTAAGTCGGGAAGGTTCCTTGCGGTTCGCGGCGTGCCGGACGTGACAAACGGAAGCCGCACGTCTCACTAGTACCCTCGCAGACGGACAGCGCCAGGGAGCAATGGCAGCGCGCCGACCGCGATGGGCTGTGGCCAATAGCGGCTGCTCAGCAGGGCGCGCCGAGAGCAGCGGCCGGGAAGGGGCGGTGCGGGAGGCGGGGTGTGGGGCGGTAGTGTGGGCCCTGTTCCTGCCCGCGCGGTGTTCCGCATTCTGCAAGCCTCCGGAGCGCACGTCGGCAGTGCCGCCACCATGAGTGGTGTTGATGATGACATGGCGTGTCATAAAATACCAGTGGAGGCCGACTTCTTGTATGCATACTCCACAGCACCTGGTTATTATTCTTGGCGAAATTCAAAGGATGGCTCCTGGTTCATCCAGTCGCTTTGTGCCATGCTGAAACAGTATGCCGACAAGCTTGAATTTATGCACATTCTTACCCGGGTTAACCGAAAGGTGGCAACAGAATTTGAGTCCTTTTCCTTTGACGCTACTTTTCATGCAAAGAAACAGATTCCATGTATTGTTTCCATGCTCACAAAAGAACTCTATTTTTATCACATGGAGAACACTGAAAACTCAGTGGATTCAAAATCCATTAAAAATTTGGAACCAAAGATCATACATGGAAGCGAATCAATGGACTCTGGAATATCCCTGGACAACAGTTATAAAATGGATTATCCTGAGATGGGTTTATGTATAATAATTAATAATAAGAATTTTCATAAAAGCACTGGAATGACATCTCGGTCTGGTACAGATGTCGATGCAGCAAACCTCAGGGAAACATTCAGAAACTTGAAATATGAAGTCAGGAATAAAAATGATCTGACCCGGGAAGAAATTGTGGAATTGATGCGTGATGTTTCTAAAGAAGATCACAGCAAAAGGAGCAGTTTTGTTTGTGTGCTTCTGAGCCATGGTGAAGAAGGAATAATTTTTGGAACAAATGGACCTGTCGATTTGAAGAAAATAACAAACTTTTTCAGAGGGGATCGTTGTAGAAGTCTAACTGGAAAACCCAAACTTTTCATTATTCAAGCCTGCCGTGGTACAGAACTGGACTGTGGCATTGAGACAGACTCCGGCGGTGGCTCCTCTGCTGGAGACATGAGAGCTGCCAACCTTTGGCCAAGCCCGCTCATGATCAAACGCTCTAAGAAGAACAGCCTGGCCTTGTCCCTGACGGCCGACCAGATGGTCAGTGCCTTGTTGGATGCTGAGCCCCCGATACTCTATTCCGAGTATGATCCTACCAGACCCTTCAGTGAAGCTTCGATGATGGGCTTACTGACCAACCTGGCAGACAGGGAGCTGGTTCACATGATCAACTGGGCGAAGAGGGTGCCAGGCTTTGTGGATTTGACCCTCCATGATCAGGTCCACCTTCTAGAATGTGCCTGGCTAGAGATCCTGATGATTGGTCTCGTCTGGCGCTCCATGGAGCACCCAGTCAAGCTACTGTTTGCTCCTAACTTGCTCTTGGACAGGAACCAGGGAAAATGTGTAGAGGGCATGGTGGAGATCTTCGACATGCTGCTGGCTACATCATCTCGGTTCCGCATGATGAATCTGCAGGGAGAGGAGTTTGTGTGCCTCAAATCTATTATTTTGCTTAATTCTGGAGTGTACACATTTCTGTCCTCCACCCTGAAGTCTCTGGAAGAGAAGGACCATATCCACCGAGTCCTGGACAAGATCACAGACACTTTGATCCACCTGATGGCCAAGGCAGGCCTGACCCTGCAGCAGCAGCACCAGCGGCTGGCCCAGCTCCTCCTCATCCTCTCCCACATCAGGCACATGAGTAACAAAGGCATGGAGCATCTGTACAGCATGAAGTGCAAGAACGTGGTGCCCCTCTATGACCTGCTGCTGGAGGCGGCGGACGCCCACCGCCTACATGCGCCCACTAGCCGTGGAGGGGCATCCGTGGAGGAGACGGACCAAAGCCACTTGGCCACTGCGGGCTCTACTTCATCGCATTCCTTGCAAAAGTATTACATCACGGGGGAGGCAGAGGGTTTCCCTGCCACGGTCTAACTGTGCCTTCTAGTTGCCAGCCATCTGTTGTTTGCCCCTCCCCCGTGCCTTCCTTGACCCTGGAAGGTGCCACTCCCACTGTCCTTTCCTAATAAAATGAGGAAATTGCATCGCATTGTCTGATTATTTGTCATTCTATTCTGGGGGGTGGGGTGGGGCAGGACAGCAAGGGGGAGGATTGGGAAGACAATAGCAGGCATGCTGGGGATGCGGTGGGCTCTATGGCTCGTTGACATCCAGGCGCGATGATCTCTGCTGCCAGTAGAGGGCACACTTACTTTACTTTCGCAAACCTGAACGCGGGTGGCTCTGCCTGAGTCTGGGTGAGCTCTCCTAGGGCTTCCAAACACTCAAGGCTGGGCACTGAGGCTGCAAGGGTGAGGGGATGACCAGCTTCCCCTTATACACTGCACAATGACATTTGTACATGTGTAGATACTCCCTATAATCTGTACTCTCACATGACATCTAAACACAGTACTCCTACTGCACACCCAGAGTACACTTTTCAATGCCTGCATATCCACACAGTTCCGGCTCTCTCCCGGTGGCCACATGACCAACCCATCAGACCAGACGGTGCATGAATTATAGAGTGGAGATTCCCTATTCACACTATGTTACCAACTTTGGAGGCTGGGTGCACGCACATACACCTTCCATTTCCAAACACCACAGGCTGACTGCACATCATTTATGCTGCAGAGGAACCCCTAGTGATGGAGTTGGCCACTCCCTCTCTGCGCGCTCGCTCGCTCACTGAGGCCGGGCGACCAAAGGTCGCCCGACGCCCGGGCTTTGCCCGGGCGGCCTCAGTGAGCGAGCGAGCGCGCAGAGAGGGAGTGGCCAA",
+      "gc_pct": 52.43,
+      "headroom_to_4700_bp": 1122,
+      "itr_sha256": "e37269e73411a5cfd6f89772e9303303110d50c1c2bfa9a90c13df8780469141",
+      "itr_to_itr_bp": 3578,
+      "left_insulator": "PD_CTCF_L_HBB5HS5_80_DIV",
+      "locus": "OSH-2",
+      "max_homopolymer": 6,
+      "part_layout": [
+        {
+          "end_1based": 145,
+          "gc_pct": 69.66,
+          "length_bp": 145,
+          "part": "AAV2_5prime_ITR_145",
+          "start_1based": 1,
+          "strand": "+"
+        },
+        {
+          "end_1based": 545,
+          "gc_pct": 48.75,
+          "length_bp": 400,
+          "part": "OSH-2_LHA_400",
+          "start_1based": 146,
+          "strand": "+"
+        },
+        {
+          "end_1based": 625,
+          "gc_pct": 47.5,
+          "length_bp": 80,
+          "part": "PD_CTCF_L_HBB5HS5_80_DIV",
+          "start_1based": 546,
+          "strand": "-"
+        },
+        {
+          "end_1based": 925,
+          "gc_pct": 70.0,
+          "length_bp": 300,
+          "part": "PGK1_300",
+          "start_1based": 626,
+          "strand": "+"
+        },
+        {
+          "end_1based": 934,
+          "gc_pct": 88.89,
+          "length_bp": 9,
+          "part": "Kozak_9",
+          "start_1based": 926,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2728,
+          "gc_pct": 47.83,
+          "length_bp": 1794,
+          "part": "REVCASP3_ERT2_CTERM_1794_SYN",
+          "start_1based": 935,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2953,
+          "gc_pct": 54.22,
+          "length_bp": 225,
+          "part": "BGH_PA_225_HARD",
+          "start_1based": 2729,
+          "strand": "+"
+        },
+        {
+          "end_1based": 3033,
+          "gc_pct": 53.75,
+          "length_bp": 80,
+          "part": "PD_CTCF_R_MYCMINE_80_DIV",
+          "start_1based": 2954,
+          "strand": "+"
+        },
+        {
+          "end_1based": 3433,
+          "gc_pct": 50.0,
+          "length_bp": 400,
+          "part": "OSH-2_RHA_400",
+          "start_1based": 3034,
+          "strand": "+"
+        },
+        {
+          "end_1based": 3578,
+          "gc_pct": 69.66,
+          "length_bp": 145,
+          "part": "AAV2_3prime_ITR_145",
+          "start_1based": 3434,
+          "strand": "+"
+        }
+      ],
+      "payload_bp": 2488,
+      "payload_sha256": "8b48a33dd0395b3d8d3c856cd045693f86698bf0efc37dfd5f25caf7b334e3ed",
+      "polya": "BGH_PA_225_HARD",
+      "promoter": "PGK1_300",
+      "right_insulator": "PD_CTCF_R_MYCMINE_80_DIV",
+      "synonymous_codon_edits": {
+        "aa_change_count_verified": 0,
+        "edit_count": 9,
+        "edits": [
+          {
+            "aa_change_count": 0,
+            "amino_acid": "L",
+            "codon_1based": 194,
+            "new_codon": "CTG",
+            "nt_span_1based": "580..582",
+            "old_codon": "CTT",
+            "rationale": "Disrupt polypyrimidine tract upstream of Switch2_C[585] TTAC|ACGTGA cryptic acceptor"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "T",
+            "codon_1based": 195,
+            "new_codon": "ACC",
+            "nt_span_1based": "583..585",
+            "old_codon": "ACA",
+            "rationale": "Disrupt Switch2_C[585] acceptor junction"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "R",
+            "codon_1based": 196,
+            "new_codon": "CGG",
+            "nt_span_1based": "586..588",
+            "old_codon": "CGT",
+            "rationale": "Disrupt Switch2_C[585] acceptor +1/+2 context"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "V",
+            "codon_1based": 237,
+            "new_codon": "GTC",
+            "nt_span_1based": "709..711",
+            "old_codon": "GTT",
+            "rationale": "Ablate Switch2_C[714] TTGAC|CTGAA cryptic donor (native CASP3 Ex5/6 boundary)"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "D",
+            "codon_1based": 238,
+            "new_codon": "GAT",
+            "nt_span_1based": "712..714",
+            "old_codon": "GAC",
+            "rationale": "Ablate Switch2_C[714] cryptic donor -1C"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "L",
+            "codon_1based": 239,
+            "new_codon": "TTG",
+            "nt_span_1based": "715..717",
+            "old_codon": "CTG",
+            "rationale": "Destroy CT dinucleotide at Switch2_C[714] donor (0 AA change, breaks 7A hp)"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "K",
+            "codon_1based": 240,
+            "new_codon": "AAG",
+            "nt_span_1based": "718..720",
+            "old_codon": "AAA",
+            "rationale": "Disrupt Switch2_C[714] donor downstream motif"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "Q",
+            "codon_1based": 264,
+            "new_codon": "CAA",
+            "nt_span_1based": "790..792",
+            "old_codon": "CAG",
+            "rationale": "Destroy AG dinucleotide of Switch2_C[793] TCAG|GCCTGC cryptic 3' acceptor (preserves QACRG)"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "S",
+            "codon_1based": 466,
+            "new_codon": "TCC",
+            "nt_span_1based": "1396..1398",
+            "old_codon": "AGC",
+            "rationale": "Destroy AG dinucleotide of Switch2_C[1398] CCAG|CACCCT cryptic 3' acceptor"
+          }
+        ]
+      },
+      "tier": "PRIMARY_LOCKED",
+      "wo2015138852_min_hd": 2,
+      "wo2015138852_seq1_9_hits": 0,
+      "ws5a_switch2_key": "Switch2_C_Cterm"
+    },
+    "OSH2_Switch2_D_Cterm_DEVDGGSP": {
+      "aa_sha256": "b3f552069a7a717c00902707a00f76a566887dedae14295ce99ca90cc0b32673",
+      "allele_slot_role": "OSH-2a monoallelic co-lead Switch2 (mutually exclusive with primary lead Switch2_C) across D-Open-v2 / X-Open-v2 / O-Null-v2; biallelic (OSH-2a/2b) ONLY in shield-free G0 reference genotype",
+      "arm_scope": "PHASED_MONOALLELIC_OSH2a_CO_LEAD_SHIELDED_ARMS_OR_BIALLELIC_G0_ONLY",
+      "cds_aa": 605,
+      "cds_bp": 1818,
+      "cds_name": "REVCASP3_DEVDGGSP_ERT2_CTERM_1818_SYN",
+      "chrom": "chr6",
+      "closest_14mer": "SEQ_ID_NO_3(+@3011: CCAGTAGAGGGCAC vs TCAGTAGAGGGCGC)",
+      "cut_1based": 40882580,
+      "donor_id": "OSH2_Switch2_D_Cterm_DEVDGGSP",
+      "full_itr_to_itr_dna": "TTGGCCACTCCCTCTCTGCGCGCTCGCTCGCTCACTGAGGCCGGGCGACCAAAGGTCGCCCGACGCCCGGGCTTTGCCCGGGCGGCCTCAGTGAGCGAGCGAGCGCGCAGAGAGGGAGTGGCCAACTCCATCACTAGGGGTTCCTATGTCAACACTTCTCTGCAGTAAGTAACAGTCATTTTCTCATATGTACAATGATGGGCGAATTCAAATGAAAGCTGAGGCTCCTTCCAACTCCCTGAGTGTGTATTCTTTGCTTGGGAGACAGGAGTGCTTCAAAGCAGGCAGTGGCCCTCAGCACACATCACAGGGGTTTCTGTGACACAAAGTCTTTCATTCATTCTACCACAAAACCAGGCAAGTCCTGGCAGCATGGGAAGAAAGAAAAACTGCTAGTGAGTGTGGAGTGGAGAAAAACCACTGGTTTGGTTGGACTTTTCACCTCCTAGGAACAGTTGCTGTGTTTCCCAGTGCTCCAGCAGCCAGGCAGAGTGGCAATCAATCAAGCAATTCCTGGCAGCGGGCCAGCTGATGGTGATGGGCCCCCATCTTGGACCATTAGCTCCACAGGTATCTTCTTCCCTCTAGTGGTCATAACAGCAGCTTCAGCTACCTCTCTAAAGAGGACGCTTCCTGCTCCGCCCCTAAGTCGGGAAGGTTCCTTGCGGTTCGCGGCGTGCCGGACGTGACAAACGGAAGCCGCACGTCTCACTAGTACCCTCGCAGACGGACAGCGCCAGGGAGCAATGGCAGCGCGCCGACCGCGATGGGCTGTGGCCAATAGCGGCTGCTCAGCAGGGCGCGCCGAGAGCAGCGGCCGGGAAGGGGCGGTGCGGGAGGCGGGGTGTGGGGCGGTAGTGTGGGCCCTGTTCCTGCCCGCGCGGTGTTCCGCATTCTGCAAGCCTCCGGAGCGCACGTCGGCAGTGCCGCCACCATGAGTGGTGTTGATGATGACATGGCGTGTCATAAAATACCAGTGGAGGCCGACTTCTTGTATGCATACTCCACAGCACCTGGTTATTATTCTTGGCGAAATTCAAAGGATGGCTCCTGGTTCATCCAGTCGCTTTGTGCCATGCTGAAACAGTATGCCGACAAGCTTGAATTTATGCACATTCTTACCCGGGTTAACCGAAAGGTGGCAACAGAATTTGAGTCCTTTTCCTTTGACGCTACTTTTCATGCAAAGAAACAGATTCCATGTATTGTTTCCATGCTCACAAAAGAACTCTATTTTTATCACGACGAGGTCGACGGCGGCTCCCCCATGGAGAACACTGAAAACTCAGTGGATTCAAAATCCATTAAAAATTTGGAACCAAAGATCATACATGGAAGCGAATCAATGGACTCTGGAATATCCCTGGACAACAGTTATAAAATGGATTATCCTGAGATGGGTTTATGTATAATAATTAATAATAAGAATTTTCATAAAAGCACTGGAATGACATCTCGGTCTGGTACAGATGTCGATGCAGCAAACCTCAGGGAAACATTCAGAAACTTGAAATATGAAGTCAGGAATAAAAATGATCTGACCCGGGAAGAAATTGTGGAATTGATGCGTGATGTTTCTAAAGAAGATCACAGCAAAAGGAGCAGTTTTGTTTGTGTGCTTCTGAGCCATGGTGAAGAAGGAATAATTTTTGGAACAAATGGACCTGTCGATTTGAAGAAAATAACAAACTTTTTCAGAGGGGATCGTTGTAGAAGTCTAACTGGAAAACCCAAACTTTTCATTATTCAAGCCTGCCGTGGTACAGAACTGGACTGTGGCATTGAGACAGACTCCGGCGGTGGCTCCTCTGCTGGAGACATGAGAGCTGCCAACCTTTGGCCAAGCCCGCTCATGATCAAACGCTCTAAGAAGAACAGCCTGGCCTTGTCCCTGACGGCCGACCAGATGGTCAGTGCCTTGTTGGATGCTGAGCCCCCGATACTCTATTCCGAGTATGATCCTACCAGACCCTTCAGTGAAGCTTCGATGATGGGCTTACTGACCAACCTGGCAGACAGGGAGCTGGTTCACATGATCAACTGGGCGAAGAGGGTGCCAGGCTTTGTGGATTTGACCCTCCATGATCAGGTCCACCTTCTAGAATGTGCCTGGCTAGAGATCCTGATGATTGGTCTCGTCTGGCGCTCCATGGAGCACCCAGTCAAGCTACTGTTTGCTCCTAACTTGCTCTTGGACAGGAACCAGGGAAAATGTGTAGAGGGCATGGTGGAGATCTTCGACATGCTGCTGGCTACATCATCTCGGTTCCGCATGATGAATCTGCAGGGAGAGGAGTTTGTGTGCCTCAAATCTATTATTTTGCTTAATTCTGGAGTGTACACATTTCTGTCCTCCACCCTGAAGTCTCTGGAAGAGAAGGACCATATCCACCGAGTCCTGGACAAGATCACAGACACTTTGATCCACCTGATGGCCAAGGCAGGCCTGACCCTGCAGCAGCAGCACCAGCGGCTGGCCCAGCTCCTCCTCATCCTCTCCCACATCAGGCACATGAGTAACAAAGGCATGGAGCATCTGTACAGCATGAAGTGCAAGAACGTGGTGCCCCTCTATGACCTGCTGCTGGAGGCGGCGGACGCCCACCGCCTACATGCGCCCACTAGCCGTGGAGGGGCATCCGTGGAGGAGACGGACCAAAGCCACTTGGCCACTGCGGGCTCTACTTCATCGCATTCCTTGCAAAAGTATTACATCACGGGGGAGGCAGAGGGTTTCCCTGCCACGGTCTAACTGTGCCTTCTAGTTGCCAGCCATCTGTTGTTTGCCCCTCCCCCGTGCCTTCCTTGACCCTGGAAGGTGCCACTCCCACTGTCCTTTCCTAATAAAATGAGGAAATTGCATCGCATTGTCTGATTATTTGTCATTCTATTCTGGGGGGTGGGGTGGGGCAGGACAGCAAGGGGGAGGATTGGGAAGACAATAGCAGGCATGCTGGGGATGCGGTGGGCTCTATGGCTCGTTGACATCCAGGCGCGATGATCTCTGCTGCCAGTAGAGGGCACACTTACTTTACTTTCGCAAACCTGAACGCGGGTGGCTCTGCCTGAGTCTGGGTGAGCTCTCCTAGGGCTTCCAAACACTCAAGGCTGGGCACTGAGGCTGCAAGGGTGAGGGGATGACCAGCTTCCCCTTATACACTGCACAATGACATTTGTACATGTGTAGATACTCCCTATAATCTGTACTCTCACATGACATCTAAACACAGTACTCCTACTGCACACCCAGAGTACACTTTTCAATGCCTGCATATCCACACAGTTCCGGCTCTCTCCCGGTGGCCACATGACCAACCCATCAGACCAGACGGTGCATGAATTATAGAGTGGAGATTCCCTATTCACACTATGTTACCAACTTTGGAGGCTGGGTGCACGCACATACACCTTCCATTTCCAAACACCACAGGCTGACTGCACATCATTTATGCTGCAGAGGAACCCCTAGTGATGGAGTTGGCCACTCCCTCTCTGCGCGCTCGCTCGCTCACTGAGGCCGGGCGACCAAAGGTCGCCCGACGCCCGGGCTTTGCCCGGGCGGCCTCAGTGAGCGAGCGAGCGCGCAGAGAGGGAGTGGCCAA",
+      "gc_pct": 52.61,
+      "headroom_to_4700_bp": 1098,
+      "itr_sha256": "e8e3a72e257dc7e7ba8ae8b9f8048e06056832ae8d6dbfd46e123e3f52092b01",
+      "itr_to_itr_bp": 3602,
+      "left_insulator": "PD_CTCF_L_HBB5HS5_80_DIV",
+      "locus": "OSH-2",
+      "max_homopolymer": 6,
+      "part_layout": [
+        {
+          "end_1based": 145,
+          "gc_pct": 69.66,
+          "length_bp": 145,
+          "part": "AAV2_5prime_ITR_145",
+          "start_1based": 1,
+          "strand": "+"
+        },
+        {
+          "end_1based": 545,
+          "gc_pct": 48.75,
+          "length_bp": 400,
+          "part": "OSH-2_LHA_400",
+          "start_1based": 146,
+          "strand": "+"
+        },
+        {
+          "end_1based": 625,
+          "gc_pct": 47.5,
+          "length_bp": 80,
+          "part": "PD_CTCF_L_HBB5HS5_80_DIV",
+          "start_1based": 546,
+          "strand": "-"
+        },
+        {
+          "end_1based": 925,
+          "gc_pct": 70.0,
+          "length_bp": 300,
+          "part": "PGK1_300",
+          "start_1based": 626,
+          "strand": "+"
+        },
+        {
+          "end_1based": 934,
+          "gc_pct": 88.89,
+          "length_bp": 9,
+          "part": "Kozak_9",
+          "start_1based": 926,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2752,
+          "gc_pct": 48.24,
+          "length_bp": 1818,
+          "part": "REVCASP3_DEVDGGSP_ERT2_CTERM_1818_SYN",
+          "start_1based": 935,
+          "strand": "+"
+        },
+        {
+          "end_1based": 2977,
+          "gc_pct": 54.22,
+          "length_bp": 225,
+          "part": "BGH_PA_225_HARD",
+          "start_1based": 2753,
+          "strand": "+"
+        },
+        {
+          "end_1based": 3057,
+          "gc_pct": 53.75,
+          "length_bp": 80,
+          "part": "PD_CTCF_R_MYCMINE_80_DIV",
+          "start_1based": 2978,
+          "strand": "+"
+        },
+        {
+          "end_1based": 3457,
+          "gc_pct": 50.0,
+          "length_bp": 400,
+          "part": "OSH-2_RHA_400",
+          "start_1based": 3058,
+          "strand": "+"
+        },
+        {
+          "end_1based": 3602,
+          "gc_pct": 69.66,
+          "length_bp": 145,
+          "part": "AAV2_3prime_ITR_145",
+          "start_1based": 3458,
+          "strand": "+"
+        }
+      ],
+      "payload_bp": 2512,
+      "payload_sha256": "30a02f62dad7855789771c79d7d79479e8563cb3e63ea48a7ff5d7f0255c1100",
+      "polya": "BGH_PA_225_HARD",
+      "promoter": "PGK1_300",
+      "right_insulator": "PD_CTCF_R_MYCMINE_80_DIV",
+      "synonymous_codon_edits": {
+        "aa_change_count_verified": 0,
+        "edit_count": 9,
+        "edits": [
+          {
+            "aa_change_count": 0,
+            "amino_acid": "L",
+            "codon_1based": 202,
+            "new_codon": "CTG",
+            "nt_span_1based": "604..606",
+            "old_codon": "CTT",
+            "rationale": "Disrupt polypyrimidine tract upstream of Switch2_D[609] TTAC|ACGTGA cryptic acceptor"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "T",
+            "codon_1based": 203,
+            "new_codon": "ACC",
+            "nt_span_1based": "607..609",
+            "old_codon": "ACA",
+            "rationale": "Disrupt Switch2_D[609] acceptor junction"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "R",
+            "codon_1based": 204,
+            "new_codon": "CGG",
+            "nt_span_1based": "610..612",
+            "old_codon": "CGT",
+            "rationale": "Disrupt Switch2_D[609] acceptor +1/+2 context"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "V",
+            "codon_1based": 245,
+            "new_codon": "GTC",
+            "nt_span_1based": "733..735",
+            "old_codon": "GTT",
+            "rationale": "Ablate Switch2_D[738] TTGAC|CTGAA cryptic donor"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "D",
+            "codon_1based": 246,
+            "new_codon": "GAT",
+            "nt_span_1based": "736..738",
+            "old_codon": "GAC",
+            "rationale": "Ablate Switch2_D[738] cryptic donor -1C"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "L",
+            "codon_1based": 247,
+            "new_codon": "TTG",
+            "nt_span_1based": "739..741",
+            "old_codon": "CTG",
+            "rationale": "Destroy CT dinucleotide at Switch2_D[738] donor"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "K",
+            "codon_1based": 248,
+            "new_codon": "AAG",
+            "nt_span_1based": "742..744",
+            "old_codon": "AAA",
+            "rationale": "Disrupt Switch2_D[738] donor downstream motif"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "Q",
+            "codon_1based": 272,
+            "new_codon": "CAA",
+            "nt_span_1based": "814..816",
+            "old_codon": "CAG",
+            "rationale": "Destroy AG dinucleotide of Switch2_D[817] TCAG|GCCTGC cryptic 3' acceptor (preserves QACRG)"
+          },
+          {
+            "aa_change_count": 0,
+            "amino_acid": "S",
+            "codon_1based": 474,
+            "new_codon": "TCC",
+            "nt_span_1based": "1420..1422",
+            "old_codon": "AGC",
+            "rationale": "Destroy AG dinucleotide of Switch2_D[1422] CCAG|CACCCT cryptic 3' acceptor"
+          }
+        ]
+      },
+      "tier": "CO_LEAD_LOCKED",
+      "wo2015138852_min_hd": 2,
+      "wo2015138852_seq1_9_hits": 0,
+      "ws5a_switch2_key": "Switch2_D_Cterm_DEVDGGSP"
+    }
+  },
+  "pd4_insulators": {
+    "dm1_centered_80_secondary_comparator_note": {
+      "chrom": "chr19",
+      "element_id": "DM1_CENTERED_80",
+      "end_1based": 45770378,
+      "gc_pct": 81.25,
+      "grch38_coords": "chr19:45,770,299-45,770,378 (+)",
+      "length_bp": 80,
+      "locked_for_production": false,
+      "max_homopolymer": 5,
+      "methylation_insensitive_core": false,
+      "motif_cpg_count": 3,
+      "nearest_table3_distance_mb": 4.6256,
+      "nearest_table3_locus_id": "A2",
+      "note": "Secondary comparator ONLY (NOT locked): strictly demoted due to 81.25% GC, 10 total CpGs including 3 CpGs inside the 19-bp CTCF binding motif (documented methylation-sensitive CTCF eviction, Filippova et al., Nature Genetics 28:335-343, 2001, PMID 11479593).",
+      "publication": "Filippova et al., Nature Genetics 28:335-343 (2001), PMID 11479593 (demonstrated methylation-sensitive CTCF binding)",
+      "role": "SECONDARY_COMPARATOR_ONLY_METHYLATION_SENSITIVE",
+      "source_table_correction": "US11788101B2 Table 2 (37 loci A1-J2 incl. C2/D2; distinct from 35-row Table 3)",
+      "start_1based": 45770299,
+      "total_cpg_count": 10
+    },
+    "exact_inverted_repeat_matches_ge_10bp": 0,
+    "left_insulator": {
+      "canonical_plus_ctcf_seq": "CTCTTTAGAGAGGTAGCTGAAGCTGCTGTTATGACCACTAGAGGGAAGAAGATACCTGTGGAGCTAATGGTCCAAGATGG",
+      "chrom": "chr11",
+      "closest_wo_motif_comparison": "SEQ_ID_NO_4(+@35: CCACTAGAGGGAAG vs CCACTAGGGGGCAG)",
+      "ctcf_14bp_core_seq": "CCACTAGAGGGAAG",
+      "ctcf_14bp_core_span_1based_on_plus": "35..48/80",
+      "ctcf_19bp_motif_seq": "TGACCACTAGAGGGAAGAA",
+      "ctcf_19bp_motif_span_1based_on_plus": "32..50/80",
+      "end_1based": 5291482,
+      "gc_pct": 47.5,
+      "grch38_coords": "chr11:5,291,403-5,291,482 (-)",
+      "length_bp": 80,
+      "max_homopolymer": 3,
+      "min_hamming_vs_wo2015138852_seq1_9": 2,
+      "motif_cpg_count": 0,
+      "name": "PD_CTCF_L_HBB5HS5_80_DIV",
+      "orientation_in_donor": "- (divergent < cargo >; native GRCh38 + strand chr11:5,291,403-5,291,482)",
+      "patent_status_2026": "Pre-2006 public-domain academic discovery (12 yr prior to WO2015138852A1); literal US closed core-sequence non-overlap with US11788101B2 Claims 1/10 & US10590433B2 Claims 1/19 pending written GATE-46 counsel confirmation; EU viral-vector insulator clearance ON HOLD pending EPO register check & written GATE-46 counsel opinion on EP3117004A1 Claim 1.",
+      "publication": "Chung et al., Cell 74:505 (1993); Farrell, West & Felsenfeld, MCB 22:3820 (2002), PMID 11997516; Tanimoto et al., MCB 23:8946 (2003)",
+      "sequence_5to3_on_donor_plus": "CCATCTTGGACCATTAGCTCCACAGGTATCTTCTTCCCTCTAGTGGTCATAACAGCAGCTTCAGCTACCTCTCTAAAGAG",
+      "sha256": "1af176b409cd5261550a70c56059b93f1897be6f6aa763b025d45ca7f5bc2b9a",
+      "sha256_canonical_plus": "c2b4f1f71b4fe3a9087c6945c9d4e3b6f30e733423070d82d63d4e836c34b806",
+      "source_element": "HBB_5HS5_80",
+      "start_1based": 5291403,
+      "total_cpg_count": 0,
+      "us11788101_table3_grch38_clearance": {
+        "all_same_chromosome_table3_loci": [
+          {
+            "distance_bp": 57133356,
+            "distance_mb": 57.1334,
+            "grch38_coords": "chr11:62424838-62425023",
+            "hg19_coords": "chr11:62192310-62192495",
+            "table3_id": "D2",
+            "wo_seq_id_no": 4
+          }
+        ],
+        "audited_table3_locus_count": 37,
+        "nearest_table3_distance_bp": 57133356,
+        "nearest_table3_distance_mb": 57.1334,
+        "nearest_table3_grch38_coords": "chr11:62424838-62425023",
+        "nearest_table3_locus_id": "D2",
+        "same_chromosome_table3_count": 1,
+        "source_table_correction": "US11788101B2 Table 2 (37 loci A1-J2 incl. C2/D2; distinct from 35-row Table 3)",
+        "zero_table3_overlap": true
+      },
+      "zero_tandem_3x_ctg_cag_repeat": true,
+      "zero_wo2015138852_overlap": true,
+      "zero_zfp57_motif": true
+    },
+    "max_shared_kmer_direct_bp": 5,
+    "max_shared_kmer_revcomp_bp": 7,
+    "methylation_sensitivity": "0 core CpG dinucleotides in both 19-bp core insulator CTCF motifs (0 motif CpGs on HBB 5'HS5 and MYC MINE; 0 total CpGs across all 80 bp of HBB 5'HS5; 0 CpGs across central 41-bp zone [21..61/80] of MYC MINE with 6 flanking CpGs at 1-based positions 3, 17, 19, 62, 74, 76); empirical silencing resistance under passage and differentiation remains gated under G48-01/G48-04.",
+    "pair_id": "PD4_HBB5HS5_L__MYCMINE_R",
+    "right_insulator": {
+      "canonical_plus_ctcf_seq": "CTCGTTGACATCCAGGCGCGATGATCTCTGCTGCCAGTAGAGGGCACACTTACTTTACTTTCGCAAACCTGAACGCGGGT",
+      "central_41bp_cpg_count": 0,
+      "central_cpg_free_zone_1based": "21..61/80 (41 bp)",
+      "chrom": "chr8",
+      "closest_wo_motif_comparison": "SEQ_ID_NO_3(+@34: CCAGTAGAGGGCAC vs TCAGTAGAGGGCGC)",
+      "ctcf_14bp_core_seq": "CCAGTAGAGGGCAC",
+      "ctcf_14bp_core_span_1based_on_plus": "34..47/80",
+      "ctcf_19bp_motif_seq": "CTGCCAGTAGAGGGCACAC",
+      "ctcf_19bp_motif_span_1based_on_plus": "31..49/80",
+      "end_1based": 127734155,
+      "flanking_only_cpg_positions_1based": [
+        3,
+        17,
+        19,
+        62,
+        74,
+        76
+      ],
+      "gc_pct": 53.75,
+      "grch38_coords": "chr8:127,734,076-127,734,155 (+)",
+      "length_bp": 80,
+      "max_homopolymer": 3,
+      "min_hamming_vs_wo2015138852_seq1_9": 2,
+      "motif_cpg_count": 0,
+      "name": "PD_CTCF_R_MYCMINE_80_DIV",
+      "orientation_in_donor": "+ (divergent < cargo >; native GRCh38 + strand chr8:127,734,076-127,734,155)",
+      "patent_status_2026": "Pre-2006 public-domain academic discovery (11 yr prior to WO2015138852A1); literal US closed core-sequence non-overlap with US11788101B2 Claims 1/10 & US10590433B2 Claims 1/19 pending written GATE-46 counsel confirmation; EU viral-vector insulator clearance ON HOLD pending EPO register check & written GATE-46 counsel opinion on EP3117004A1 Claim 1.",
+      "publication": "Gombert et al., Mol Cell Biol 23:9338-9348 (2003), PMID 14645543; Garrett et al., MCB 25:1511-1525 (2005)",
+      "sequence_5to3_on_donor_plus": "CTCGTTGACATCCAGGCGCGATGATCTCTGCTGCCAGTAGAGGGCACACTTACTTTACTTTCGCAAACCTGAACGCGGGT",
+      "sha256": "e0d97f8ddfb9ebc7870b06e1b6099a8d67ce2285e20b22b2d5eaaa6f6d51eda3",
+      "source_element": "MYC_MINE_80",
+      "start_1based": 127734076,
+      "total_cpg_count": 6,
+      "us11788101_table3_grch38_clearance": {
+        "all_same_chromosome_table3_loci": [
+          {
+            "distance_bp": 57645252,
+            "distance_mb": 57.6453,
+            "grch38_coords": "chr8:70088585-70088824",
+            "hg19_coords": "chr8:71000820-71001059",
+            "table3_id": "F5",
+            "wo_seq_id_no": 6
+          },
+          {
+            "distance_bp": 117459962,
+            "distance_mb": 117.46,
+            "grch38_coords": "chr8:10273977-10274114",
+            "hg19_coords": "chr8:10131487-10131624",
+            "table3_id": "C4",
+            "wo_seq_id_no": 3
+          }
+        ],
+        "audited_table3_locus_count": 37,
+        "nearest_table3_distance_bp": 57645252,
+        "nearest_table3_distance_mb": 57.6453,
+        "nearest_table3_grch38_coords": "chr8:70088585-70088824",
+        "nearest_table3_locus_id": "F5",
+        "same_chromosome_table3_count": 2,
+        "source_table_correction": "US11788101B2 Table 2 (37 loci A1-J2 incl. C2/D2; distinct from 35-row Table 3)",
+        "zero_table3_overlap": true
+      },
+      "zero_tandem_3x_ctg_cag_repeat": true,
+      "zero_wo2015138852_overlap": true,
+      "zero_zfp57_motif": true
+    },
+    "short_match_inverted_repeat_screen": "0 exact inverted-repeat matches >= 10 bp in short-match sequence screen (max shared direct k-mer 5 bp; max shared reverse-complement k-mer 7 bp between left and right PD4 insulators; max self reverse-complement k-mer 5 bp on HBB 5'HS5 and 4 bp on MYC MINE); empirical AAV genome integrity/truncation remains gated under G48-06 long-read packaging QC.",
+    "status": "LOCKED_PRIMARY_TRACK2_V2_ZERO_CORE_CPG",
+    "verbatim_patent_fto_clearance": {
+      "EP3117004A1_EP15760641_9_Pending": "EU VIRAL-VECTOR INSULATOR CLEARANCE ON HOLD (WO2015138852A1 EU regional phase EP15760641.9, priority 2014-03-14). Independent Claim 1 recites a 'viral vector composition encoding at least one copy of a high potency genomic insulator element < 400 bp with a CTCF core', while dependent Claim 6 recites closed SEQ ID NOs:1-9 (0 exact hits, minHD = 2 across all 8 donors). Although HBB 5'HS5 (Chung Cell 1993 / Farrell MCB 2002) and MYC MINE (Gombert MCB 2003) are pre-2006 academic elements, pre-2006 sequence attribution alone does NOT adjudicate EPO prosecution status, current amended/granted claim scope, or Claim 1 validity; EU viral-vector insulator clearance remains explicitly ON HOLD pending live EPO register verification and signed written GATE-46 (GATE-46-FTO-LEGAL) patent-counsel opinion.",
+      "US10590433B2_Claims_1_and_19_exp_2035_03_13": "ACTIVE (anticipated exp 2035-03-13). Narrow technical check strictly on literal closed core-sequence limitation: Claim 1 recites closed 'selected from the group consisting of' SEQ ID NOs:2-6 and Claim 19 recites SEQ ID NO:1 with NO independent insulator length floor. Programmatic dual-strand scan confirms 0 exact matches to SEQ ID NOs:1-6 (and 1-9) across all 8 full ITR-to-ITR AAV6 donor sequences (minHD = 2; never relying on length), pending signed written GATE-46 patent-counsel confirmation (incl. DOE and prosecution-history review).",
+      "US11788101B2_Claims_1_and_10_exp_2037_03_29": "ACTIVE (anticipated expiration 2037-03-29, matching frozen source field anticipated_expiration; confirmation of any adjusted patent term is left to patent counsel under GATE-46-FTO-LEGAL). Narrow technical check strictly on literal closed core-sequence and length claims: Claim 1 recites closed 'consisting of' SEQ ID NO:1 (150-250 nt or 119-284 nt) and Claim 10 recites closed 'consisting of' SEQ ID NOs:2-6 (150-250 nt or 119-284 nt). Technical audit establishes (1) 0 exact matches to SEQ ID NOs:1-6 (minHD = 2 across all 8 donors), (2) 80 bp < 119-284 nt / 150-250 nt length floor, and (3) 0 genomic overlap with all 37 verbatim US11788101B2 Table 2 loci (A1-J2 incl. C2/D2; all 37 Table 2 hg19 rows directly replayable from ws1_patent_claim_charts/us11788101b2_table2_verbatim_excerpt.json; upstream checks not replayed from the Table 2 excerpt alone record the distinct 35-row cloned/primer Table 3 TABLE-US-00008 omitting C2/D2 and 1:1 hg19-to-GRCh38 coordinate conversion: HBB 5'HS5 is 57.13 Mb from D2 chr11:62,424,838-62,425,023; MYC MINE is 57.65 Mb from F5 chr8:70,088,585-70,088,824), strictly pending signed written GATE-46 patent-counsel confirmation.",
+      "US20240182924A1_Pending_Claim_52": "PENDING continuation (pub 2024-06-06; Claims 1-51 canceled; Claim 52 covers a bioinformatics discovery method scanning mammalian genomes by ChIP-seq/DNase-seq motif-occupancy rates). Technical non-practice note: HBB 5'HS5 and MYC MINE were selected directly from pre-2006 peer-reviewed literature (1993-2005); pending written GATE-46 counsel confirmation and ongoing continuation monitoring.",
+      "WO2015138852A1_SEQ_IDs_1_to_9": "0 exact matches on + or - strand across BOTH 80-bp insulators AND ALL 8/8 (7 locked + 1 Stage-0 backup) FULL 2,318-3,602 bp ITR-to-ITR AAV6 donor sequences (verified programmatically, minHD = 2).",
+      "eu_viral_vector_insulator_clearance_status": "ON_HOLD_PENDING_EPO_REGISTER_CHECK_AND_WRITTEN_GATE46_COUNSEL_OPINION"
+    }
+  },
+  "rule_c3_quarantine_notice": "Per OpenIslet Rule C3, zero raw Google DeepMind AlphaGenome 2 numerical predictions, track scores, variant effect scores, model outputs, OR private quarantined archive SHA-256 fingerprints are included in this public CC-BY-4.0 Section 9.1 metadata file. All raw AlphaGenome 2 pre-screening artifacts, private archive provenance, and private quarantine verification reside strictly in private R&D audit scripts only; this public file contains exclusively deterministic GRCh38/GENCODE v46/UCSC sequence geometry, pre-2006 public-domain human insulator sequences, verbatim public patent FTO tables, deterministic AAV6 donor sequences and SHA-256 digests, and zero-AA synonymous codon edit records.",
+  "safe_harbors": {
+    "OSH-1": {
+      "assigned_donors": [
+        "OSH1_VTCN1",
+        "OSH1_IL1RN",
+        "OSH1_Switch1"
+      ],
+      "backup_800bp_rmsk_overlap_bp": 0,
+      "canonical_800bp_rmsk_overlap_bp": 0,
+      "canonical_id": "OSH-1",
+      "chrom": "chr20",
+      "cut_1based": 23247556,
+      "cytoband": "20p11.21",
+      "dist_left_coding_bp": 161232,
+      "dist_nearest_any_gene_bp_exact_1based": 57137,
+      "dist_nearest_cancer_bp": 1741624,
+      "dist_nearest_mirna_bp": 2952498,
+      "dist_right_coding_bp": 103235,
+      "flanking_coding_genes": [
+        "CD93",
+        "NXT1"
+      ],
+      "grch38_cut_site": "chr20:23,247,556",
+      "iip0075_zfn_alignment": {
+        "downstream_overhang_beyond_501bp_window_bp": 338,
+        "downstream_overhang_coords_1based": "chr20:23247807-23248144",
+        "governed_editor_candidate": "OpenFokI-Het-v1",
+        "governed_editor_jurisdictional_status": "PROVISIONAL_US_AND_GLOBAL_PRIMARY_PENDING_GATE46_DOE_AND_GATE49_WETLAB",
+        "note": "Canonical OSH-1 reference donors center 400-bp LHA/RHA on chr20:23,247,556 (rAAV-HR / CRISPR-HDR). When paired with companion IIP-0075 ZFP6_OSH1_L2/R2 + OpenFokI-Het-v1 (provisional US+global primary pending GATE-46 DOE counsel review and GATE-49 wet-lab qualification) cutting at chr20:23,247,744 (+188.5 bp downstream, inside 501-bp window chr20:23,247,305-23,247,806 0-based), Stage-0 OSH-1 donors MUST re-center 400-bp LHA/RHA on chr20:23,247,744 (LHA chr20:23247345-23247744, RHA chr20:23247745-23248144; 0-based 23,247,344-23,248,144). Live UCSC hg38 rmsk audit (2026-12-08) confirms 0 bp rmsk overlap across both canonical 800 bp and recentered 800 bp (nearest rmsk L1ME4a starts at chr20:23,248,172 0-based, 28 bp downstream); gnomAD-SNP and WO2015138852A1 re-hashing remain mandatory prior to synthesis.",
+        "offset_from_canonical_cut_bp": 188.5,
+        "recentered_lha_400bp_coords_1based": "chr20:23247345-23247744",
+        "recentered_rha_400bp_coords_1based": "chr20:23247745-23248144",
+        "us_held_comparator_notice": "OpenFokI-Het-v2 (Q531R) and OpenFokI-Het-v3 (S446D) are US_HELD_US10975393B2_US11827900B2 per IIP-0075 / DEC-157 and are NOT cleared for US execution.",
+        "zfn_cut_center_1based": 23247744,
+        "zfn_cut_center_grch38": "chr20:23,247,744",
+        "zfn_pair_id": "ZFP6_OSH1_L2/R2 + OpenFokI-Het-v1 (provisional US+global primary)",
+        "zfn_target_span_grch38_1based": "chr20:23247724-23247765"
+      },
+      "lha_400bp_coords_1based": "chr20:23247157-23247556",
+      "locus_donor_pool_note": "Catalog of donors targeting OSH-1 (not simultaneously co-inserted): diploid allele limit is <= 2 single-copy insertions/cell (OSH-1a Switch1 + OSH-1b mutually exclusive VTCN1 OR IL1RN OR DIAG backup; biallelic Switch1 ONLY in shield-free G0). See diploid_phased_genotype_map.",
+      "nearest_cancer_gene": "NKX2-2",
+      "primary_recentered_800bp_rmsk_overlap_bp": 0,
+      "rha_400bp_coords_1based": "chr20:23247557-23247956",
+      "stage0_backup_diagnostic_donor": "DIAG_OSH1_PGK1_VTCN1_PD4",
+      "status": "LOCKED_PRIMARY_LEAD",
+      "target_121bp_grch38": "TGTGGTTCTGGTTTCCAGTAATTTTTGATCCTGGAAACAAAAGCGGATGTATTATCCTAGCACCAATATTTCTAATGCAGCCTGTCCACGTAAAAGCCCCGGAGGGCTCAAGCTCTCGAGA",
+      "ucsc_hg38_live_track_audit": {
+        "coding_exons_in_window": 0,
+        "coordinate_system": "0-based half-open",
+        "encode_ccre_window_0based": "chr20:23246555-23248556",
+        "encode_ccre_within_pm_1kb": 0,
+        "genome_build": "hg38",
+        "phastcons100way_501bp": {
+          "max": 0.88189,
+          "mean": 0.0147,
+          "min": 0.0,
+          "note": "Isolated non-coding conservation peak (0.88189 at chr20:23247504 0-based; 0 coding exons, 0 ENCODE cCREs within +/-1 kb).",
+          "window_0based": "chr20:23247305-23247806"
+        },
+        "query_date": "2026-12-08",
+        "rmsk_audit": {
+          "backup_800bp_0based": "chr20:23247347-23248147",
+          "backup_800bp_overlap_bp": 0,
+          "canonical_800bp_0based": "chr20:23247156-23247956",
+          "canonical_800bp_overlap_bp": 0,
+          "nearest_rmsk_element": "L1ME4a (LINE/L1) chr20:23248172-23248378 (0-based; starts 28 bp downstream of primary recentered 800-bp RHA edge)",
+          "primary_recentered_800bp_0based": "chr20:23247344-23248144",
+          "primary_recentered_800bp_overlap_bp": 0,
+          "window_501bp_0based": "chr20:23247305-23247806",
+          "window_501bp_overlap_bp": 0
+        },
+        "tracks": [
+          "phastCons100way",
+          "rmsk",
+          "encodeCcreCombined"
+        ]
+      },
+      "us11788101_table3_grch38_clearance": {
+        "all_same_chromosome_table3_loci": [
+          {
+            "distance_bp": 40061676,
+            "distance_mb": 40.0617,
+            "grch38_coords": "chr20:63309632-63309755",
+            "hg19_coords": "chr20:61940984-61941107",
+            "table3_id": "B4",
+            "wo_seq_id_no": 2
+          }
+        ],
+        "audited_table3_locus_count": 37,
+        "nearest_table3_distance_bp": 40061676,
+        "nearest_table3_distance_mb": 40.0617,
+        "nearest_table3_grch38_coords": "chr20:63309632-63309755",
+        "nearest_table3_locus_id": "B4",
+        "same_chromosome_table3_count": 1,
+        "source_table_correction": "US11788101B2 Table 2 (37 loci A1-J2 incl. C2/D2; distinct from 35-row Table 3)",
+        "zero_table3_overlap": true
+      },
+      "window_501bp_encode_ccre_overlap_count": 0,
+      "window_501bp_gc_pct": 46.31,
+      "window_501bp_grch38_0based": "chr20:23247305-23247806",
+      "window_501bp_grch38_1based": "chr20:23247306-23247806",
+      "window_501bp_max_homopolymer": 5,
+      "window_501bp_phastcons100way_max": 0.88189,
+      "window_501bp_phastcons100way_mean": 0.0147,
+      "window_501bp_phastcons100way_min": 0.0,
+      "window_501bp_repeatmasker_overlap_bp": 0,
+      "window_sha256": "6c22660f7c4800b81bda7e4df1feef7163617f19edbd8931475999cebde03518",
+      "window_sha256_canonicalization": "Display 1-based closed interval chr20:23247306-23247806 converts to UCSC hg38 REST API getData/sequence 0-based half-open query chrom=chr20;start=23247305;end=23247806 (start_0 = start_1 - 1, end_0 = end_1) -> uppercase unwrapped 501-bp ACGT string, UTF-8, no trailing newline"
+    },
+    "OSH-2": {
+      "assigned_donors": [
+        "OSH2_FSP1",
+        "OSH2_Switch2_C_Cterm",
+        "OSH2_Switch2_D_Cterm_DEVDGGSP",
+        "OSH2_DivGuard_ONullOnly"
+      ],
+      "backup_800bp_rmsk_overlap_bp": 10,
+      "canonical_800bp_rmsk_overlap_bp": 9,
+      "canonical_id": "OSH-2",
+      "chrom": "chr6",
+      "cut_1based": 40882580,
+      "cytoband": "6p21.1",
+      "dist_left_coding_bp": 295216,
+      "dist_nearest_any_gene_bp_exact_1based": 144315,
+      "dist_nearest_cancer_bp": 812849,
+      "dist_nearest_mirna_bp": 727594,
+      "dist_right_coding_bp": 144315,
+      "flanking_coding_genes": [
+        "LRFN2",
+        "UNC5CL"
+      ],
+      "grch38_cut_site": "chr6:40,882,580",
+      "iip0075_zfn_alignment": {
+        "governed_editor_candidate": "OpenFokI-Het-v1",
+        "governed_editor_jurisdictional_status": "PROVISIONAL_US_AND_GLOBAL_PRIMARY_PENDING_GATE46_DOE_AND_GATE49_WETLAB",
+        "note": "Canonical OSH-2 reference donors center 400-bp LHA/RHA on chr6:40,882,580 (0-based 40,882,180-40,882,980; 9 bp distal LHA overlap with rmsk MER20 chr6:40,881,993-40,882,189). Companion IIP-0075 ZFP6_OSH2_L/R + OpenFokI-Het-v1 (provisional US+global primary pending GATE-46 DOE counsel review and GATE-49 wet-lab qualification) cuts at chr6:40,882,562 (-18 bp re-centering; 0-based 800-bp span chr6:40,882,162-40,882,962; 27 bp distal LHA overlap with MER20), while the 6-bp backup pair cuts at chr6:40,882,618 (0-based 800-bp span chr6:40,882,218-40,883,018; 10 bp distal RHA overlap with rmsk MIRb chr6:40,883,008-40,883,068). Per G48-05 acceptance policy, distal <= 30 bp ancient MER20/MIRb tip overlap (>= 93% unique non-repetitive arm sequence) is acceptable ONLY if full 800-bp UCSC BLAT/BLAST confirms unique genomic mapping and empirical junction PCR/long-read sequencing confirms >= 98% on-target specificity (otherwise trim 30 bp from the distal LHA edge or shift OSH-2 +30 bp prior to donor synthesis).",
+        "offset_from_canonical_cut_bp": -18,
+        "recentered_lha_400bp_coords_1based": "chr6:40882163-40882562",
+        "recentered_rha_400bp_coords_1based": "chr6:40882563-40882962",
+        "us_held_comparator_notice": "OpenFokI-Het-v2 (Q531R) and OpenFokI-Het-v3 (S446D) are US_HELD_US10975393B2_US11827900B2 per IIP-0075 / DEC-157 and are NOT cleared for US execution.",
+        "zfn_cut_center_1based": 40882562,
+        "zfn_cut_center_grch38": "chr6:40,882,562",
+        "zfn_pair_id": "ZFP6_OSH2_L/R + OpenFokI-Het-v1 (provisional US+global primary)",
+        "zfn_target_span_grch38_1based": "chr6:40882541-40882583"
+      },
+      "lha_400bp_coords_1based": "chr6:40882181-40882580",
+      "locus_donor_pool_note": "Catalog of donors targeting OSH-2 (not simultaneously co-inserted): diploid allele limit is <= 2 single-copy insertions/cell (OSH-2a Switch2_C OR Switch2_D + OSH-2b mutually exclusive FSP1 OR DivGuard_ONullOnly; biallelic Switch2 ONLY in shield-free G0). Simultaneous FSP1 + DivGuard is NOT supported. See diploid_phased_genotype_map.",
+      "nearest_cancer_gene": "TFEB",
+      "primary_recentered_800bp_rmsk_overlap_bp": 27,
+      "rha_400bp_coords_1based": "chr6:40882581-40882980",
+      "status": "LOCKED_PRIMARY_CO_CHAMPION",
+      "target_121bp_grch38": "AGGCAGAGTGGCAATCAATCAAGCAATTCCTGGCAGCGGGCCAGCTGATGGTGATGGGCCCGGCTCTGCCTGAGTCTGGGTGAGCTCTCCTAGGGCTTCCAAACACTCAAGGCTGGGCACT",
+      "ucsc_hg38_live_track_audit": {
+        "coding_exons_in_window": 0,
+        "coordinate_system": "0-based half-open",
+        "encode_ccre_window_0based": "chr6:40881579-40883580",
+        "encode_ccre_within_pm_1kb": 0,
+        "g48_05_distal_rmsk_acceptance_policy": "Distal <= 30 bp ancient MER20/MIRb edge overlap at the outer tip of a 400-bp homology arm (>= 93% unique non-repetitive arm sequence) is acceptable ONLY if full 800-bp UCSC BLAT/BLAST confirms unique genomic mapping and empirical junction PCR/long-read sequencing confirms >= 98% on-target specificity (otherwise trim 30 bp from the distal LHA edge or shift OSH-2 +30 bp prior to donor synthesis).",
+        "genome_build": "hg38",
+        "phastcons100way_501bp": {
+          "max": 0.496063,
+          "mean": 0.0045,
+          "min": 0.0,
+          "note": "Low mean conservation (0.0045; max 0.496063 at chr6:40882391 0-based; 0 coding exons, 0 ENCODE cCREs within +/-1 kb).",
+          "window_0based": "chr6:40882329-40882830"
+        },
+        "query_date": "2026-12-08",
+        "rmsk_audit": {
+          "backup_800bp_0based": "chr6:40882218-40883018",
+          "backup_800bp_overlap_bp": 10,
+          "backup_800bp_overlapping_element": "MIRb (SINE/MIR) chr6:40883008-40883068 (0-based; 10 bp distal RHA edge overlap; 97.50% non-repetitive RHA)",
+          "canonical_800bp_0based": "chr6:40882180-40882980",
+          "canonical_800bp_overlap_bp": 9,
+          "canonical_800bp_overlapping_element": "MER20 (DNA/hAT-Charlie) chr6:40881993-40882189 (0-based; 9 bp distal LHA edge overlap; 97.75% non-repetitive LHA)",
+          "primary_recentered_800bp_0based": "chr6:40882162-40882962",
+          "primary_recentered_800bp_overlap_bp": 27,
+          "primary_recentered_800bp_overlapping_element": "MER20 (DNA/hAT-Charlie) chr6:40881993-40882189 (0-based; 27 bp distal LHA edge overlap; 93.25% non-repetitive LHA)",
+          "window_501bp_0based": "chr6:40882329-40882830",
+          "window_501bp_overlap_bp": 0
+        },
+        "tracks": [
+          "phastCons100way",
+          "rmsk",
+          "encodeCcreCombined"
+        ]
+      },
+      "us11788101_table3_grch38_clearance": {
+        "all_same_chromosome_table3_loci": [],
+        "audited_table3_locus_count": 37,
+        "nearest_table3_distance_bp": -1,
+        "nearest_table3_distance_mb": -1.0,
+        "nearest_table3_grch38_coords": "NONE_ON_CHROMOSOME",
+        "nearest_table3_locus_id": "NONE_ON_CHROMOSOME",
+        "same_chromosome_table3_count": 0,
+        "source_table_correction": "US11788101B2 Table 2 (37 loci A1-J2 incl. C2/D2; distinct from 35-row Table 3)",
+        "zero_table3_overlap": true
+      },
+      "window_501bp_encode_ccre_overlap_count": 0,
+      "window_501bp_gc_pct": 51.1,
+      "window_501bp_grch38_0based": "chr6:40882329-40882830",
+      "window_501bp_grch38_1based": "chr6:40882330-40882830",
+      "window_501bp_max_homopolymer": 5,
+      "window_501bp_phastcons100way_max": 0.496063,
+      "window_501bp_phastcons100way_mean": 0.0045,
+      "window_501bp_phastcons100way_min": 0.0,
+      "window_501bp_repeatmasker_overlap_bp": 0,
+      "window_sha256": "c839b61d9f75841ed6877968172fa6111e135412f47b5af29ebcd7d37031f4bc",
+      "window_sha256_canonicalization": "Display 1-based closed interval chr6:40882330-40882830 converts to UCSC hg38 REST API getData/sequence 0-based half-open query chrom=chr6;start=40882329;end=40882830 (start_0 = start_1 - 1, end_0 = end_1) -> uppercase unwrapped 501-bp ACGT string, UTF-8, no trailing newline"
+    }
+  },
+  "schema_version": "openislet_track2v2_ws3_public_section9p1_metadata_v1.1.0",
+  "us11788101_source_table_correction": "The 37 hg19/GRCh38 loci (A1-J2, including C2 and D2) correspond to US 11,788,101 B2 Table 2 (NOT Table 3, which has 35 cloned/primer rows omitting C2/D2, directly verified against live HTTP-200 US 11,788,101 B2 TABLE-US-00008 alongside 37-row Table 2 TABLE-US-00007). Existing JSON key names containing 'table3' are preserved strictly for verifier backward-compatibility.",
+  "us11788101_table3_all_37_loci_grch38": [
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr1",
+      "grch38_end": 75991842,
+      "grch38_start": 75991660,
+      "hg19_chrom": "chr1",
+      "hg19_end": 76457527,
+      "hg19_start": 76457345,
+      "length_bp": 183,
+      "locus_id": "A1",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 1
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr19",
+      "grch38_end": 41144695,
+      "grch38_start": 41144509,
+      "hg19_chrom": "chr19",
+      "hg19_end": 41650600,
+      "hg19_start": 41650414,
+      "length_bp": 187,
+      "locus_id": "A2",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 1
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr5",
+      "grch38_end": 91226352,
+      "grch38_start": 91226233,
+      "hg19_chrom": "chr5",
+      "hg19_end": 90522169,
+      "hg19_start": 90522050,
+      "length_bp": 120,
+      "locus_id": "A3",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 1
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr7",
+      "grch38_end": 39520183,
+      "grch38_start": 39520020,
+      "hg19_chrom": "chr7",
+      "hg19_end": 39559782,
+      "hg19_start": 39559619,
+      "length_bp": 164,
+      "locus_id": "A4",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 1
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr9",
+      "grch38_end": 121320386,
+      "grch38_start": 121320159,
+      "hg19_chrom": "chr9",
+      "hg19_end": 124082664,
+      "hg19_start": 124082437,
+      "length_bp": 228,
+      "locus_id": "A5",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 1
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr1",
+      "grch38_end": 56832212,
+      "grch38_start": 56832013,
+      "hg19_chrom": "chr1",
+      "hg19_end": 57297885,
+      "hg19_start": 57297686,
+      "length_bp": 200,
+      "locus_id": "B1",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 2
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr12",
+      "grch38_end": 107607783,
+      "grch38_start": 107607640,
+      "hg19_chrom": "chr12",
+      "hg19_end": 108001560,
+      "hg19_start": 108001417,
+      "length_bp": 144,
+      "locus_id": "B2",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 2
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr14",
+      "grch38_end": 76785120,
+      "grch38_start": 76784886,
+      "hg19_chrom": "chr14",
+      "hg19_end": 77251463,
+      "hg19_start": 77251229,
+      "length_bp": 235,
+      "locus_id": "B3",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 2
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": 40061676,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr20",
+      "grch38_end": 63309755,
+      "grch38_start": 63309632,
+      "hg19_chrom": "chr20",
+      "hg19_end": 61941107,
+      "hg19_start": 61940984,
+      "length_bp": 124,
+      "locus_id": "B4",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 2
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr22",
+      "grch38_end": 35150824,
+      "grch38_start": 35150604,
+      "hg19_chrom": "chr22",
+      "hg19_end": 35546817,
+      "hg19_start": 35546597,
+      "length_bp": 221,
+      "locus_id": "B5",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 2
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr1",
+      "grch38_end": 29793329,
+      "grch38_start": 29793086,
+      "hg19_chrom": "chr1",
+      "hg19_end": 30266176,
+      "hg19_start": 30265933,
+      "length_bp": 244,
+      "locus_id": "C1",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 3
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr16",
+      "grch38_end": 75472060,
+      "grch38_start": 75471776,
+      "hg19_chrom": "chr16",
+      "hg19_end": 75505958,
+      "hg19_start": 75505674,
+      "length_bp": 285,
+      "locus_id": "C2",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 3
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr2",
+      "grch38_end": 16525591,
+      "grch38_start": 16525405,
+      "hg19_chrom": "chr2",
+      "hg19_end": 16706859,
+      "hg19_start": 16706673,
+      "length_bp": 187,
+      "locus_id": "C3",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 3
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": 117459962,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr8",
+      "grch38_end": 10274114,
+      "grch38_start": 10273977,
+      "hg19_chrom": "chr8",
+      "hg19_end": 10131624,
+      "hg19_start": 10131487,
+      "length_bp": 138,
+      "locus_id": "C4",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 3
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chrX",
+      "grch38_end": 150683807,
+      "grch38_start": 150683599,
+      "hg19_chrom": "chrX",
+      "hg19_end": 149852280,
+      "hg19_start": 149852072,
+      "length_bp": 209,
+      "locus_id": "C5",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 3
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr1",
+      "grch38_end": 162848179,
+      "grch38_start": 162847983,
+      "hg19_chrom": "chr1",
+      "hg19_end": 162817969,
+      "hg19_start": 162817773,
+      "length_bp": 197,
+      "locus_id": "D1",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 4
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": 57133356,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr11",
+      "grch38_end": 62425023,
+      "grch38_start": 62424838,
+      "hg19_chrom": "chr11",
+      "hg19_end": 62192495,
+      "hg19_start": 62192310,
+      "length_bp": 186,
+      "locus_id": "D2",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 4
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr12",
+      "grch38_end": 122860535,
+      "grch38_start": 122860363,
+      "hg19_chrom": "chr12",
+      "hg19_end": 123345082,
+      "hg19_start": 123344910,
+      "length_bp": 173,
+      "locus_id": "D3",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 4
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr17",
+      "grch38_end": 16364039,
+      "grch38_start": 16363839,
+      "hg19_chrom": "chr17",
+      "hg19_end": 16267353,
+      "hg19_start": 16267153,
+      "length_bp": 201,
+      "locus_id": "D4",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 4
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr17",
+      "grch38_end": 29117384,
+      "grch38_start": 29117220,
+      "hg19_chrom": "chr17",
+      "hg19_end": 27444402,
+      "hg19_start": 27444238,
+      "length_bp": 165,
+      "locus_id": "D5",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 4
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr1",
+      "grch38_end": 178532571,
+      "grch38_start": 178532366,
+      "hg19_chrom": "chr1",
+      "hg19_end": 178501706,
+      "hg19_start": 178501501,
+      "length_bp": 206,
+      "locus_id": "E1",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 5
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr13",
+      "grch38_end": 20925101,
+      "grch38_start": 20924869,
+      "hg19_chrom": "chr13",
+      "hg19_end": 21499240,
+      "hg19_start": 21499008,
+      "length_bp": 233,
+      "locus_id": "E2",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 5
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr14",
+      "grch38_end": 69129581,
+      "grch38_start": 69129354,
+      "hg19_chrom": "chr14",
+      "hg19_end": 69596298,
+      "hg19_start": 69596071,
+      "length_bp": 228,
+      "locus_id": "E3",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 5
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr5",
+      "grch38_end": 64784779,
+      "grch38_start": 64784543,
+      "hg19_chrom": "chr5",
+      "hg19_end": 64080606,
+      "hg19_start": 64080370,
+      "length_bp": 237,
+      "locus_id": "E4",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 5
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr5",
+      "grch38_end": 171342691,
+      "grch38_start": 171342478,
+      "hg19_chrom": "chr5",
+      "hg19_end": 170769695,
+      "hg19_start": 170769482,
+      "length_bp": 214,
+      "locus_id": "E5",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 5
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr12",
+      "grch38_end": 57176152,
+      "grch38_start": 57175959,
+      "hg19_chrom": "chr12",
+      "hg19_end": 57569935,
+      "hg19_start": 57569742,
+      "length_bp": 194,
+      "locus_id": "F1",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 6
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr12",
+      "grch38_end": 59114100,
+      "grch38_start": 59113861,
+      "hg19_chrom": "chr12",
+      "hg19_end": 59507881,
+      "hg19_start": 59507642,
+      "length_bp": 240,
+      "locus_id": "F2",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 6
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr12",
+      "grch38_end": 103632918,
+      "grch38_start": 103632682,
+      "hg19_chrom": "chr12",
+      "hg19_end": 104026696,
+      "hg19_start": 104026460,
+      "length_bp": 237,
+      "locus_id": "F3",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 6
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr7",
+      "grch38_end": 95916941,
+      "grch38_start": 95916728,
+      "hg19_chrom": "chr7",
+      "hg19_end": 95546253,
+      "hg19_start": 95546040,
+      "length_bp": 214,
+      "locus_id": "F4",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 6
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": 57645252,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr8",
+      "grch38_end": 70088824,
+      "grch38_start": 70088585,
+      "hg19_chrom": "chr8",
+      "hg19_end": 71001059,
+      "hg19_start": 71000820,
+      "length_bp": 240,
+      "locus_id": "F5",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 6
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr1",
+      "grch38_end": 151735443,
+      "grch38_start": 151735015,
+      "hg19_chrom": "chr1",
+      "hg19_end": 151707919,
+      "hg19_start": 151707491,
+      "length_bp": 429,
+      "locus_id": "G1",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 7
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr10",
+      "grch38_end": 101272500,
+      "grch38_start": 101272355,
+      "hg19_chrom": "chr10",
+      "hg19_end": 103032257,
+      "hg19_start": 103032112,
+      "length_bp": 146,
+      "locus_id": "G2",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 7
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr14",
+      "grch38_end": 59965529,
+      "grch38_start": 59965143,
+      "hg19_chrom": "chr14",
+      "hg19_end": 60432247,
+      "hg19_start": 60431861,
+      "length_bp": 387,
+      "locus_id": "H1",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 8
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr16",
+      "grch38_end": 6081555,
+      "grch38_start": 6081435,
+      "hg19_chrom": "chr16",
+      "hg19_end": 6131556,
+      "hg19_start": 6131436,
+      "length_bp": 121,
+      "locus_id": "H2",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 8
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr16",
+      "grch38_end": 66651373,
+      "grch38_start": 66650950,
+      "hg19_chrom": "chr16",
+      "hg19_end": 66685276,
+      "hg19_start": 66684853,
+      "length_bp": 424,
+      "locus_id": "H3",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 8
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr1",
+      "grch38_end": 206030943,
+      "grch38_start": 206030706,
+      "hg19_chrom": "chr1",
+      "hg19_end": 206310662,
+      "hg19_start": 206310425,
+      "length_bp": 238,
+      "locus_id": "J1",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 9
+    },
+    {
+      "clearance_distance_to_hbb_5hs5_bp": null,
+      "clearance_distance_to_myc_mine_bp": null,
+      "clearance_distance_to_osh1_bp": null,
+      "clearance_distance_to_osh2_bp": null,
+      "grch38_chrom": "chr15",
+      "grch38_end": 74322807,
+      "grch38_start": 74322710,
+      "hg19_chrom": "chr15",
+      "hg19_end": 74615148,
+      "hg19_start": 74615051,
+      "length_bp": 98,
+      "locus_id": "J2",
+      "overlaps_any_protected_element": false,
+      "wo_seq_id_no": 9
+    }
+  ],
+  "wo2015138852_excluded_seq_ids_1_to_9": {
+    "SEQ_ID_NO_1": "CACCAGGTGGCGCT",
+    "SEQ_ID_NO_2": "CCACCAGGGGGAGC",
+    "SEQ_ID_NO_3": "TCAGTAGAGGGCGC",
+    "SEQ_ID_NO_4": "CCACTAGGGGGCAG",
+    "SEQ_ID_NO_5": "CAGCAGAGGGCGCT",
+    "SEQ_ID_NO_6": "CAGTAGAGGGCGCT",
+    "SEQ_ID_NO_7": "CCCTCTCCTGGGCA",
+    "SEQ_ID_NO_8": "GCAGCAGAGAGCAA",
+    "SEQ_ID_NO_9": "CCCTCTGCTGACTG"
+  },
+  "ws5a_frozen_switch2_verification": {
+    "Switch2_C_Cterm": {
+      "aa_sha256": "55bb4c198d21233e109be2ffa75593d42c704710b175351c72f3e68795d63314",
+      "architecture": "M + CASP3_p12(176..277) + CASP3_pro_p17(1..175) + SGGGS + ESR1_LBD_ERT2(282..595)",
+      "exact_match_to_ws5a_tier3_manifest": true,
+      "homodimer_denominators": "24 completed homodimer samples / 48 distinct 4-OHT ligand instances across 8 engine-construct rows (18 samples / 36 ligand instances across Switch2_C and Switch2_D)",
+      "homodimer_protenix_best_ab_clashes_lt2A": 1,
+      "length_aa": 597,
+      "length_bp": 1794,
+      "zero_aa_diff_after_9_codon_edits": true
+    },
+    "Switch2_D_Cterm_DEVDGGSP": {
+      "aa_sha256": "b3f552069a7a717c00902707a00f76a566887dedae14295ce99ca90cc0b32673",
+      "architecture": "M + CASP3_p12(176..277) + DEVDGGSP + CASP3_pro_p17(1..175) + SGGGS + ESR1_LBD_ERT2(282..595)",
+      "devdggsp_structural_hypothesis_note": "DEVDGGSP loop sits 39.3-48.6 A from cis/trans Cys163; this geometry is consistent with an unverified structural hypothesis of intermolecular autoprocessing (equally compatible with no cleavage; prospective functional comparison in G48-06/07 is mandatory).",
+      "exact_match_to_ws5a_tier3_manifest": true,
+      "homodimer_denominators": "24 completed homodimer samples / 48 distinct 4-OHT ligand instances across 8 engine-construct rows (18 samples / 36 ligand instances across Switch2_C and Switch2_D)",
+      "length_aa": 605,
+      "length_bp": 1818,
+      "zero_aa_diff_after_9_codon_edits": true
+    }
+  }
+}

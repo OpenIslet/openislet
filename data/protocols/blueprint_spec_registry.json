@@ -1,0 +1,1226 @@
+{
+  "schema_version": "blueprint_spec_registry_v1.0.0",
+  "license": "CC-BY-4.0",
+  "epistemic_notice": "Unified public-safe computational blueprint specification registry compiled deterministically from authoritative on-disk OpenIslet JSON artifacts. All computational odds are transparent conditional engineering judgements assuming each staged design works as designed and passes its Stage-0 wet-lab, biophysical, and legal (GATE-46..50) checks prior to any human trial; they are not clinical cure probabilities. Strict Rule C3 clean-room compliant: zero raw AlphaGenome 2 numeric predictions and zero copyrighted article abstracts.",
+  "versioning": {
+    "baseline_schema_version": "v0.8.0",
+    "baseline_release_date": "2026-11-01",
+    "latest_iip": "IIP-0076",
+    "latest_decision": "DEC-158",
+    "draft_revision": "v0.8.0-iip0076",
+    "last_updated": "2026-12-09"
+  },
+  "counts": {
+    "ceg_studies": 1259,
+    "ceg_empirical_studies": 1230,
+    "ceg_non_empirical_studies": 29,
+    "ceg_arms": 7975,
+    "ceg_outcomes": 14397,
+    "ceg_links": 2602,
+    "ceg_screened": 4015,
+    "graveyard_total": 41,
+    "graveyard_grid": 10,
+    "graveyard_offgrid": 31,
+    "graveyard_block": 28,
+    "graveyard_warn": 13,
+    "pdb_structures_verified": 15,
+    "alphafold_structures_verified": 2,
+    "designs_grid_total": 2160,
+    "designs_feasible": 480,
+    "designs_blocked": 1680,
+    "published_designs_total": 10,
+    "open_designs_count": 4,
+    "reference_designs_count": 6,
+    "track2_v2_staged_followon_count": 2,
+    "stage0_shadow_topology_gates_count": 20,
+    "track2_governance_gates_added": 5
+  },
+  "design_catalog": {
+    "open_track": {
+      "core_public_families": [
+        {
+          "canonical_id": "Open-S",
+          "legacy_aliases": [
+            "D-Open"
+          ],
+          "track2_v2_arm_id": "D-Open-v2",
+          "track": "open",
+          "tier": "tier1_locked_core",
+          "anchor": "#spec-open-s",
+          "distinct_from_reference_design": "Design D (ISLET1_DESIGN_D1B_LEAN_K2)",
+          "cell_origin": "autologous_hiPSC",
+          "home_route": "R4-Open",
+          "backup_routes": [
+            "R3P-Open",
+            "R2-Open",
+            "4A-OpenV3"
+          ],
+          "allowed_routes": [
+            "R3P-Open",
+            "R2-Open",
+            "R4-Open",
+            "4A-OpenV3"
+          ],
+          "route_policy": "PRE_G48_08_AUTOLOGOUS_4_ROUTE",
+          "hurdles_pct": [
+            78.0,
+            92.0,
+            74.0,
+            80.0
+          ],
+          "standalone_pct": 42.4819,
+          "diploid_occupancy": {
+            "OSH-1a": "OSH1_Switch1",
+            "OSH-1b": "OSH1_IL1RN",
+            "OSH-2a": "OSH2_Switch2_C_Cterm",
+            "OSH-2b": "OSH2_FSP1"
+          },
+          "declared_constructs": [
+            "OSH1_Switch1",
+            "OSH1_IL1RN",
+            "OSH2_Switch2_C_Cterm",
+            "OSH2_FSP1",
+            "OpenFokI_Het_v1_Provisional_Primary",
+            "Modular_6F_C2H2_ZFP_PreSelection",
+            "PD4_HBB5HS5_L__MYCMINE_R"
+          ],
+          "safe_harbors": [
+            "OSH-1",
+            "OSH-2"
+          ],
+          "editor_chassis": "OpenFokI-Het-v1 (provisional US+global primary; 0.00 pp pre-GATE-49 lift) + Modular_6F_C2H2_ZFP_PreSelection",
+          "safety_switch": "OpenSwitch-2 (OSH1_Switch1 + OSH2_Switch2_C_Cterm; 100% human, PD4 insulated)",
+          "licence_status": "Open-access provisional design-around (no Kyoto/CiRA licence required; subject to GATE-46/47/48/49 legal & Stage-0 qualification)",
+          "governing_iips": [
+            "IIP-0069",
+            "IIP-0073",
+            "IIP-0074",
+            "IIP-0075",
+            "IIP-0076"
+          ]
+        },
+        {
+          "canonical_id": "Open-N",
+          "legacy_aliases": [
+            "O-Null"
+          ],
+          "track2_v2_arm_id": "O-Null-v2",
+          "track": "open",
+          "tier": "tier1_locked_core",
+          "anchor": "#spec-open-n",
+          "distinct_from_reference_design": "Design A / Design Y (uses fusion-free B2M/CIITA KO with zero CD47/scB2M-HLA)",
+          "cell_origin": "allogeneic_hiPSC",
+          "home_route": "R2-Open",
+          "backup_routes": [
+            "R3P-Open",
+            "4A-OpenV3"
+          ],
+          "allowed_routes": [
+            "R3P-Open",
+            "R2-Open",
+            "4A-OpenV3"
+          ],
+          "route_policy": "PRE_G48_08_ALLO_3_ROUTE_R4_HELD",
+          "hurdles_pct": [
+            88.0,
+            80.0,
+            75.0,
+            72.0
+          ],
+          "standalone_pct": 38.016,
+          "diploid_occupancy": {
+            "OSH-1a": "OSH1_Switch1",
+            "OSH-1b": "OSH1_VTCN1",
+            "OSH-2a": "OSH2_Switch2_C_Cterm",
+            "OSH-2b": "OSH2_DivGuard_ONullOnly"
+          },
+          "declared_constructs": [
+            "OSH1_Switch1",
+            "OSH1_VTCN1",
+            "OSH2_Switch2_C_Cterm",
+            "OSH2_DivGuard_ONullOnly",
+            "OpenFokI_Het_v1_Provisional_Primary",
+            "Modular_6F_C2H2_ZFP_PreSelection",
+            "PD4_HBB5HS5_L__MYCMINE_R",
+            "B2M_KO_CIITA_KO_FusionFree"
+          ],
+          "safe_harbors": [
+            "OSH-1",
+            "OSH-2"
+          ],
+          "editor_chassis": "OpenFokI-Het-v1 (provisional US+global primary; 0.00 pp pre-GATE-49 lift) + Modular_6F_C2H2_ZFP_PreSelection",
+          "safety_switch": "OpenSwitch-2 (OSH1_Switch1 + OSH2_Switch2_C_Cterm + OSH2_DivGuard_ONullOnly; 4-site diploid release pathway required)",
+          "licence_status": "Open-access fusion-free provisional design-around (no Kyoto/CiRA licence required; pre-G48-08 allogeneic R4-Open held)",
+          "governing_iips": [
+            "IIP-0069",
+            "IIP-0073",
+            "IIP-0074",
+            "IIP-0075",
+            "IIP-0076"
+          ]
+        },
+        {
+          "canonical_id": "Open-C",
+          "legacy_aliases": [
+            "X-Open"
+          ],
+          "track2_v2_arm_id": "X-Open-v2",
+          "track": "open",
+          "tier": "tier1_locked_core",
+          "anchor": "#spec-open-c",
+          "distinct_from_reference_design": "Design X (ISLET1_DESIGN_X_V090)",
+          "cell_origin": "allogeneic_hiPSC_HLA_C_retained_SP1C",
+          "home_route": "R3P-Open",
+          "backup_routes": [
+            "R2-Open",
+            "4A-OpenV3"
+          ],
+          "allowed_routes": [
+            "R3P-Open",
+            "R2-Open",
+            "4A-OpenV3"
+          ],
+          "route_policy": "PRE_G48_08_ALLO_3_ROUTE_R4_HELD",
+          "hurdles_pct": [
+            82.0,
+            82.0,
+            74.0,
+            72.0
+          ],
+          "standalone_pct": 35.8255,
+          "diploid_occupancy": {
+            "OSH-1a": "OSH1_Switch1",
+            "OSH-1b": "OSH1_VTCN1",
+            "OSH-2a": "OSH2_Switch2_C_Cterm",
+            "OSH-2b": "OSH2_FSP1"
+          },
+          "declared_constructs": [
+            "OSH1_Switch1",
+            "OSH1_VTCN1",
+            "OSH2_Switch2_C_Cterm",
+            "OSH2_FSP1",
+            "OpenFokI_Het_v1_Provisional_Primary",
+            "Modular_6F_C2H2_ZFP_PreSelection",
+            "PD4_HBB5HS5_L__MYCMINE_R",
+            "HLA_C_Retained_B2M_Intact"
+          ],
+          "safe_harbors": [
+            "OSH-1",
+            "OSH-2"
+          ],
+          "editor_chassis": "OpenFokI-Het-v1 (provisional US+global primary; 0.00 pp pre-GATE-49 lift) + Modular_6F_C2H2_ZFP_PreSelection",
+          "safety_switch": "OpenSwitch-2 (OSH1_Switch1 + OSH2_Switch2_C_Cterm; 100% human, PD4 insulated)",
+          "licence_status": "REQUIRES EXECUTED KYOTO/CiRA LICENCE AGREEMENT UNDER GATE-46 (2-arm fallback excluding X-Open-v2 is tracked separately)",
+          "governing_iips": [
+            "IIP-0069",
+            "IIP-0073",
+            "IIP-0074",
+            "IIP-0075",
+            "IIP-0076"
+          ]
+        },
+        {
+          "canonical_id": "Open-M",
+          "legacy_aliases": [
+            "O-Haplo"
+          ],
+          "track2_v2_arm_id": null,
+          "track": "open",
+          "tier": "regional_fallback_iip0069",
+          "anchor": "#spec-open-m",
+          "distinct_from_reference_design": "Regional matched HLA-homozygous volunteer donor bank fallback (not in Track 1 Reference Track)",
+          "cell_origin": "allogeneic_hiPSC_HLA_homozygous_haplobank",
+          "home_route": "R3P-Open",
+          "backup_routes": [
+            "R2-Open"
+          ],
+          "iip0069_reference_home_route": "R3P-Open",
+          "allowed_routes": [
+            "R3P-Open",
+            "R2-Open"
+          ],
+          "route_policy": "REGIONAL_DONOR_BANK_FALLBACK_NON_ACTIVE_IN_TRACK2_V2_HEADLINES",
+          "route_note": "R3P-Open retrievable porous pouch primary with R2-Open porous pouch backup (unretrievable allogeneic Route 4 hard-held); optional regional matched volunteer donor-bank fallback outside active Track 2 v2 3-arm core and 5-arm staged odds",
+          "hurdles_pct": null,
+          "iip0069_t2a2_with_d_open_modular_pct": 47.0252,
+          "diploid_occupancy": null,
+          "edits_summary": "HLA-homozygous matched volunteer donor bank + CXCL10::SERPINB9 + TBP::iCasp9",
+          "declared_constructs": [
+            "OHAPLO_TBP_ICASP9_CXCL10_SERPINB9_V1",
+            "chr4:CXCL10_KI(SERPINB9)",
+            "chr6:TBP_3UTR_EMCV-IRES_iCasp9"
+          ],
+          "safe_harbors": [
+            "chr6:TBP (3' UTR non-selection knock-in)",
+            "chr4:CXCL10 (biallelic SERPINB9 knock-in)",
+            "Regional haplobank governance (IIP-0069)"
+          ],
+          "editor_chassis": "HLA-homozygous matched volunteer donor bank + CXCL10::SERPINB9 (K=2, B=0; IIP-0069 regional fallback)",
+          "safety_switch": "TBP::iCasp9 (chr6)",
+          "licence_status": "Optional regional matched volunteer donor-bank fallback from IIP-0069 (R3P-Open primary, R2-Open porous pouch backup; unretrievable allogeneic Route 4 hard-held); excluded from active Track 2 v2 3-arm core and 5-arm staged headline odds",
+          "governing_iips": [
+            "IIP-0069"
+          ]
+        }
+      ],
+      "track2_v2_staged_followons": [
+        {
+          "canonical_id": "O-miR-Open",
+          "legacy_aliases": [],
+          "track2_v2_arm_id": "O-miR-Open",
+          "track": "open",
+          "tier": "tier2_conditional_staged_followon",
+          "anchor": "#spec-open-mir",
+          "cell_origin": "allogeneic_hiPSC_fusion_free_B2M_miR_HLAG1",
+          "home_route": "R2-Open",
+          "allowed_routes": [
+            "R3P-Open",
+            "R2-Open",
+            "4A-OpenV3"
+          ],
+          "route_policy": "PRE_G48_08_ALLO_3_ROUTE_R4_HELD",
+          "hurdles_pct": [
+            86.0,
+            82.0,
+            74.0,
+            72.0
+          ],
+          "standalone_pct": 37.5731,
+          "diploid_occupancy": {
+            "OSH-1a": "OSH1_Switch1",
+            "OSH-1b": "OSH1_VTCN1",
+            "OSH-2a": "OSH2_Switch2_C_Cterm",
+            "OSH-2b": "OSH2_FSP1"
+          },
+          "declared_constructs": [
+            "OSH1_Switch1",
+            "OSH1_VTCN1",
+            "OSH2_Switch2_C_Cterm",
+            "OSH2_FSP1",
+            "DEFERRED_B2M_miR_Unfused_HLA_G1_Donor",
+            "OpenFokI_Het_v1_Provisional_Primary",
+            "Modular_6F_C2H2_ZFP_PreSelection",
+            "PD4_HBB5HS5_L__MYCMINE_R"
+          ],
+          "deferred_deliverable": "B2M-miR + unfused HLA-G1 follow-on donor",
+          "gating_condition": "Segregated in Tier-2 conditional 5-arm follow-on pending construction and verification of the deferred B2M-miR + unfused HLA-G1 donor",
+          "governing_iips": [
+            "IIP-0074",
+            "IIP-0075",
+            "IIP-0076"
+          ]
+        },
+        {
+          "canonical_id": "Arm-Z-Open-EP",
+          "legacy_aliases": [],
+          "track2_v2_arm_id": "Arm-Z-Open-EP",
+          "track": "open",
+          "tier": "tier2_conditional_staged_followon",
+          "anchor": "#spec-open-z",
+          "cell_origin": "allogeneic_EnSC_open_access_US9476030B2_lapsed",
+          "home_route": "4A-OpenV3",
+          "allowed_routes": [
+            "R3P-Open",
+            "R2-Open",
+            "4A-OpenV3"
+          ],
+          "route_policy": "PRE_G48_08_ALLO_3_ROUTE_R4_HELD",
+          "hurdles_pct": [
+            85.5,
+            80.0,
+            74.0,
+            72.76
+          ],
+          "h4_model_1b_exact_pct": 72.7579,
+          "standalone_pct": 36.8271,
+          "diploid_occupancy": {
+            "OSH-1a": "OSH1_Switch1",
+            "OSH-1b": "OSH1_VTCN1",
+            "OSH-2a": "OSH2_Switch2_C_Cterm",
+            "OSH-2b": "OSH2_FSP1"
+          },
+          "declared_constructs": [
+            "OSH1_Switch1",
+            "OSH1_VTCN1",
+            "OSH2_Switch2_C_Cterm",
+            "OSH2_FSP1",
+            "DEFERRED_GATE37_EnSC_SinglePass_Bank_Donor",
+            "US9476030B2_Lapsed_EP_Lineage",
+            "OpenFokI_Het_v1_Provisional_Primary",
+            "Modular_6F_C2H2_ZFP_PreSelection",
+            "PD4_HBB5HS5_L__MYCMINE_R"
+          ],
+          "deferred_deliverable": "GATE-37 single-pass EnSC bank-stage donor",
+          "gating_condition": "Segregated in Tier-2 conditional 5-arm follow-on pending GATE-37 single-pass EnSC bank-stage lock and GATE-47 empirical perifusion & pressure-envelope qualification on 4A-OpenV3",
+          "governing_iips": [
+            "IIP-0073",
+            "IIP-0074",
+            "IIP-0075",
+            "IIP-0076"
+          ]
+        }
+      ],
+      "ws3_public_safe_harbor_schema_version": "openislet_track2v2_ws3_public_section9p1_metadata_v1.1.0",
+      "ws6_active_o2_patch_revision": "v1.7.8_remediated_swelled_slab_thickness_tested_failures_and_hold_scope",
+      "ws6_aggregate_device_status": "CANDIDATE_LEAD_HELD_PENDING_G47_02_EMPIRICAL_PERIFUSION_AND_G47_05_PRESSURE_ENVELOPE"
+    },
+    "reference_track": {
+      "core_3": [
+        {
+          "canonical_id": "A",
+          "selector": "A",
+          "display_name": "Design A (Frozen Core Lead)",
+          "track": "reference",
+          "tier": "core_3_frozen",
+          "anchor": "#spec-designa",
+          "product_id": "ISLET1_DESIGN_A_V080_REF",
+          "v090_hygiene_candidate_id": "ISLET1_DESIGN_A_V090_TBP_CANDIDATE",
+          "cell_origin": "allogeneic_hiPSC",
+          "loci": [
+            "chr15:B2M_KO_KI",
+            "chr16:CIITA_KO",
+            "chr4:CXCL10_KI(v0.8.0_ARM1B_ref)",
+            "chr19:AAVS1_iCasp9(v0.8.0_ref)"
+          ],
+          "hla_state": "B2M-/- CIITA-/- + HLA-E + CD47",
+          "complement_module": "CD55 + CD59 (cell-intrinsic) + pre-existing P04040 catalase hydrogel (v0.8.0 ref)",
+          "bystander_module": "CXCL10::SERPINB9 + PD-L1 (governed v0.8.0 ARM1B reference; ARM5_v0.9.0 repair separately versioned under ISLET1_DESIGN_A_V090_TBP_CANDIDATE)",
+          "safety_switch": "Single-layer AAVS1::iCasp9 (governed v0.8.0 ref; chr6 TBP::iCasp9 separately versioned under ISLET1_DESIGN_A_V090_TBP_CANDIDATE); GY-030 5-lineage whole-graft",
+          "home_route": "R1",
+          "allowed_routes": [
+            "R1",
+            "R2"
+          ],
+          "zero_drug": true,
+          "frozen_firewall": true,
+          "coated_route_leak_pp": 0.0,
+          "standalone_pct": 26.9961,
+          "layer1_grid_rank": 1,
+          "layer1_composite_score": 0.1094,
+          "layer1_child_score": 0.1078,
+          "layer1_adult_score": 0.1109
+        },
+        {
+          "canonical_id": "B",
+          "selector": "B",
+          "display_name": "Design B (Wave-6/Mega-Wave Core Comparator)",
+          "track": "reference",
+          "tier": "core_3",
+          "anchor": "#spec-designb",
+          "product_id": "ISLET1_DESIGN_B_V090",
+          "cell_origin": "allogeneic_hiPSC",
+          "loci": [
+            "chr15:B2M_KO_KI",
+            "chr16:CIITA_KO",
+            "chr13:CLYBL_ModeB",
+            "chr6:TBP_iCasp9"
+          ],
+          "hla_state": "B2M-/- CIITA-/- + CD47 + PD-L1",
+          "complement_module": "Encapsulation barrier (no CaO2) + optional Cuff v2.0 (sCR1_v2+THBD-M406L+CD200-ECD)",
+          "bystander_module": "Mode-B CD64t + IL1RN",
+          "safety_switch": "Single-layer TBP::iCasp9; GY-030 5-lineage whole-graft",
+          "home_route": "R2",
+          "allowed_routes": [
+            "R1",
+            "R2"
+          ],
+          "active_anti_fbr_coating": "Passive drug-free <= 3.5 um linear zwitterionic polymer brush (IIP-0072; GATE-40 pirfenidone retired; GATE-41 deucravacitinib Track-1 cold-storage contingency only)",
+          "ins_l82i_retired_by_iip0072": true,
+          "layer1_grid_rank": 25,
+          "layer1_composite_score": 0.0675,
+          "layer1_child_score": 0.0665,
+          "layer1_adult_score": 0.0684
+        },
+        {
+          "canonical_id": "X",
+          "selector": "X",
+          "display_name": "Design X (HLA-C-Retained Core Challenger)",
+          "track": "reference",
+          "tier": "core_3",
+          "anchor": "#spec-designx",
+          "product_id": "ISLET1_DESIGN_X_V090",
+          "cell_origin": "allogeneic_hiPSC",
+          "loci": [
+            "chr15:B2M_partial_HLA-C_retained",
+            "chr16:CIITA_KO",
+            "chr13:CLYBL_ModeB",
+            "chr4:CXCL10_KI",
+            "chr6:TBP_iCasp9"
+          ],
+          "hla_state": "HLA-C-retained B2M-edited + CIITA-/-",
+          "complement_module": "CD55 + CD59 (cell-intrinsic) + optional Cuff v2.0",
+          "bystander_module": "CD64t + IL1RN + CXCL10::SERPINB9 + PD-L1[SYN6+] (ARM5_v0.9.0)",
+          "safety_switch": "Single-layer TBP::iCasp9; GY-030 5-lineage whole-graft",
+          "home_route": "R1",
+          "allowed_routes": [
+            "R1",
+            "R2"
+          ],
+          "distinct_from_open_design": "Open-C / X-Open-v2 (Track 2 open-access arm)",
+          "ins_l82i_retired_by_iip0072": true,
+          "layer1_grid_rank": 2,
+          "layer1_composite_score": 0.1056,
+          "layer1_child_score": 0.1041,
+          "layer1_adult_score": 0.107
+        }
+      ],
+      "staged_3": [
+        {
+          "canonical_id": "Y",
+          "selector": "Y",
+          "display_name": "Design Y (Staged Hardened Allogeneic Arm)",
+          "track": "reference",
+          "tier": "staged_3_active_wave6_megawave",
+          "anchor": "#spec-designy",
+          "product_id": "ISLET1_DESIGN_Y_V3",
+          "cell_origin": "allogeneic_hiPSC",
+          "loci": [
+            "chr15:B2M_KO_KI(HLA-E+CD47)",
+            "chr16:CIITA_RNP_KO",
+            "chr13:CLYBL_KI(TM-mini-FH-mono-v2+CD59+CXCL10::SERPINB9+PD-L1)",
+            "chr6:TBP_iCasp9",
+            "chr10:CDK1_HSV-TK"
+          ],
+          "knockin_locus_count": 4,
+          "total_edited_locus_count": 5,
+          "hla_state": "B2M-/- CIITA-/- + HLA-E + CD47",
+          "complement_module": "Prospective viral-entry-sparing TM-mini-FH-mono-v2 + CD59 hypothesis (zero CD46_WT/CD55 overexpression; unqualified pending Gate 0V viral & functional assays)",
+          "bystander_module": "CXCL10::SERPINB9 + PD-L1[SYN6+]",
+          "safety_switch": "Dual-FailSafe (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) required; GY-030 5-lineage whole-graft",
+          "dual_switch_required_for_release": true,
+          "home_route": "R3P",
+          "allowed_routes": [
+            "R3P",
+            "R4"
+          ],
+          "active_anti_fbr_coating": "Drug-free <= 3.5 um non-crosslinked linear zwitterionic polymer brush (h_weq <= 4.67 um, IIP-0072; GATE-40 pirfenidone retired; GATE-41 deucravacitinib strictly Track-1 cold-storage contingency)",
+          "ins_l82i_retired_by_iip0072": true,
+          "retired_legacy_comparators": [
+            "v0.8.0 hTMPK-F105Y/AZT (GATE-33 LEGACY_V080_COMPARATOR_ONLY; retired on Wave-6+ arms by IIP-0055 / GY-033)",
+            "INS-L82I base edit (retired by IIP-0072 / DEC-154)",
+            "GATE-40 pirfenidone coating (retired by IIP-0072 / GY-040)"
+          ]
+        },
+        {
+          "canonical_id": "D",
+          "selector": "D1",
+          "display_name": "Design D (Staged Autologous Lean-K2 Arm)",
+          "track": "reference",
+          "tier": "staged_3_active_wave6_megawave",
+          "anchor": "#spec-designd",
+          "product_id": "ISLET1_DESIGN_D1B_LEAN_K2",
+          "distinct_from_open_design": "Open-S / D-Open-v2 (Track 2 open-access arm)",
+          "cell_origin": "autologous_hiPSC",
+          "loci": [
+            "chr7:ACTB_iCasp8",
+            "chr4:CXCL10_KI(SERPINB9+PD-L1[SYN6+])"
+          ],
+          "knockin_locus_count": 2,
+          "total_edited_locus_count": 2,
+          "hla_state": "Native autologous self-HLA preserved (K=2, B=0)",
+          "complement_module": "Native self-HLA / autologous complement homeostasis",
+          "bystander_module": "CXCL10::SERPINB9 + PD-L1[SYN6+]",
+          "safety_switch": "Single-layer ACTB::iCasp8 (NOT dual-switch); GY-030 5-lineage whole-graft",
+          "dual_switch_required_for_release": false,
+          "home_route": "R4",
+          "allowed_routes": [
+            "R3P",
+            "R4"
+          ],
+          "h2_held_fixed_default": 0.92,
+          "h2_uncalibrated_conditional_sensitivity": 0.93,
+          "ins_l82i_retired_by_iip0072": true,
+          "retired_legacy_comparators": [
+            "v0.8.0 hTMPK-F105Y/AZT (retired by IIP-0055 / GY-033)",
+            "ACTB::huEGFRt (retired by IIP-0055 / GY-033)",
+            "INS-L82I base edit (retired by IIP-0072 / DEC-154)"
+          ]
+        },
+        {
+          "canonical_id": "Z",
+          "selector": "Z",
+          "display_name": "Arm Z-EnSC (Staged Endoderm Stem-Cell Arm)",
+          "track": "reference",
+          "tier": "staged_3_active_wave6_megawave",
+          "anchor": "#spec-designz",
+          "product_id": "ISLET1_ARM_Z_ENSC_V090",
+          "distinct_from_open_design": "Arm-Z-Open-EP (Track 2 v2 open-access conditional follow-on arm)",
+          "cell_origin": "allogeneic_EnSC",
+          "passage_ceiling_policy": "single_pass_le_P20_and_le_55_PD",
+          "loci": [
+            "chr15:B2M_KO_KI(HLA-E+CD47)",
+            "chr16:CIITA_RNP_KO",
+            "chr13:CLYBL_KI(TM-mini-FH-mono-v2+CD59+CXCL10::SERPINB9+PD-L1)",
+            "chr6:TBP_iCasp9",
+            "chr10:CDK1_HSV-TK"
+          ],
+          "knockin_locus_count": 4,
+          "total_edited_locus_count": 5,
+          "hla_state": "B2M-/- CIITA-/- + HLA-E + CD47",
+          "complement_module": "Prospective viral-entry-sparing TM-mini-FH-mono-v2 + CD59 hypothesis (zero CD46_WT/CD55 overexpression; unqualified pending Gate 0V viral & functional assays)",
+          "bystander_module": "CXCL10::SERPINB9 + PD-L1[SYN6+]",
+          "safety_switch": "Dual-FailSafe (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) required; GY-030 5-lineage whole-graft",
+          "dual_switch_required_for_release": true,
+          "home_route": "R4",
+          "allowed_routes": [
+            "R3P",
+            "R4"
+          ],
+          "ins_l82i_retired_by_iip0072": true
+        }
+      ],
+      "wave6_manifest_schema_version": "wave6_canonical_arm_manifest_v0.9.0_r5"
+    }
+  },
+  "retired_components": [
+    {
+      "component_id": "hTMPK",
+      "label": "hTMPK-F105Y / AZT dividing-cell backup switch (GATE-33)",
+      "status": "RETIRED_LEGACY_V080_COMPARATOR_ONLY",
+      "retired_by_iip": "IIP-0055",
+      "decision_id": "DEC-136",
+      "graveyard_id": "GY-033",
+      "allowed_context": "Historical v0.8.0 comparator reference only (GATE-33 LEGACY_V080_COMPARATOR_ONLY); replaced by SafeCell-2.0 (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) on Wave-6+ arms and OpenSwitch-2 on Track 2 v2."
+    },
+    {
+      "component_id": "INS-L82I",
+      "label": "PE2max INS-L82I autoantigen base/prime edit",
+      "status": "RETIRED_ACTIVE_PRIMARY_PATH",
+      "retired_by_iip": "IIP-0072",
+      "decision_id": "DEC-154",
+      "graveyard_id": "GY-040",
+      "allowed_context": "Historical Wave-6 Foundry v2.0 archive only; retired (Delta K = -1) across active Mega-Wave Track 1 simplified paths and Track 2."
+    },
+    {
+      "component_id": "GATE-40 pirfenidone",
+      "label": "Local 14-day pirfenidone PLGA pouch coating (GATE-40)",
+      "status": "PERMANENTLY_RETIRED_PRIMARY_PATH",
+      "retired_by_iip": "IIP-0072",
+      "decision_id": "DEC-154",
+      "graveyard_id": "GY-040",
+      "allowed_context": "Historical Wave-7 counterfactual and graveyard record only; replaced by drug-free <= 3.5 um linear zwitterionic polymer brush."
+    },
+    {
+      "component_id": "1.5 mm TMTD-alginate",
+      "label": "1.5 mm TMTD-modified alginate microencapsulation spheres (SIG-001 class)",
+      "status": "PERMANENTLY_BLOCKED",
+      "retired_by_iip": "IIP-0072",
+      "decision_id": "DEC-154",
+      "graveyard_id": "GY-040",
+      "allowed_context": "Graveyard negative-evidence block only (Krogh O2 vs 50.0 mL implant-volume catch-22)."
+    },
+    {
+      "component_id": "ACTB::huEGFRt",
+      "label": "ACTB::huEGFRt cetuximab-ADCC safety switch",
+      "status": "PERMANENTLY_BLOCKED",
+      "retired_by_iip": "IIP-0055",
+      "decision_id": "DEC-136",
+      "graveyard_id": "GY-033",
+      "allowed_context": "Graveyard record only; replaced by ACTB::iCasp8 on Design D1b-Lean-K2 and OpenSwitch-2 on Track 2 v2."
+    },
+    {
+      "component_id": "TXNIP-KO",
+      "label": "TXNIP knockout metabolic edit",
+      "status": "PERMANENTLY_BLOCKED",
+      "retired_by_iip": "IIP-0055",
+      "decision_id": "DEC-136",
+      "graveyard_id": "GY-026",
+      "allowed_context": "Graveyard record only; purged from wetlab_endpoint_contract_v0.9.0.json under IIP-0055 / GY-026."
+    },
+    {
+      "component_id": "SHIELD v3.0",
+      "label": "Track 2 Wave-2 de novo HLA-DQ8-InsB SHIELD v3.0 Fab candidates (0/6 passed)",
+      "status": "PERMANENTLY_BLOCKED_ZERO_ODDS_CREDIT",
+      "retired_by_iip": "IIP-0076",
+      "decision_id": "DEC-158",
+      "graveyard_id": "GY-041",
+      "allowed_context": "Published Option-C negative data & GY-041 (G41-A) foundry protocol guardrail only; strictly 0.00 pp odds credit."
+    },
+    {
+      "component_id": "DONTEAT",
+      "label": "Track 2 Wave-2 62-aa single-knuckle SIRPa miniprotein DONTEAT (failed 25 ns MD)",
+      "status": "PERMANENTLY_BLOCKED_ZERO_ODDS_CREDIT",
+      "retired_by_iip": "IIP-0076",
+      "decision_id": "DEC-158",
+      "graveyard_id": "GY-041",
+      "allowed_context": "Published Option-C negative data & GY-041 (G41-C) foundry protocol guardrail only; strictly 0.00 pp odds credit."
+    },
+    {
+      "component_id": "FcCAP",
+      "label": "Track 2 Wave-2 outer-CH2 FcCAP Fabs (0/3 passed; FcRn elbow crash)",
+      "status": "PERMANENTLY_BLOCKED_ZERO_ODDS_CREDIT",
+      "retired_by_iip": "IIP-0076",
+      "decision_id": "DEC-158",
+      "graveyard_id": "GY-041",
+      "allowed_context": "Published Option-C negative data & GY-041 (G41-B) foundry protocol guardrail only; strictly 0.00 pp odds credit."
+    },
+    {
+      "component_id": "NKCALM",
+      "label": "Track 2 Wave-2 E197-targeted NKCALM Fabs (0/5 passed; invariant CD94 sink)",
+      "status": "PERMANENTLY_BLOCKED_ZERO_ODDS_CREDIT",
+      "retired_by_iip": "IIP-0076",
+      "decision_id": "DEC-158",
+      "graveyard_id": "GY-041",
+      "allowed_context": "Published Option-C negative data & GY-041 (G41-D) foundry protocol guardrail only; strictly 0.00 pp odds credit."
+    },
+    {
+      "component_id": "PMAIP1 KO",
+      "label": "Unqualified PMAIP1 (NOXA) knockout (excluded via WS2 CRISPRi PMAIP1_KD myeloid rebound)",
+      "status": "PERMANENTLY_BLOCKED_ZERO_ODDS_CREDIT",
+      "retired_by_iip": "IIP-0076",
+      "decision_id": "DEC-158",
+      "graveyard_id": "GY-041",
+      "allowed_context": "Graveyard GY-041 (G41-E) exclusion record only (noting WS2 modeled CRISPRi PMAIP1_KD knockdown); strictly 0.00 pp credit."
+    },
+    {
+      "component_id": "OpenFokI-Het-v2 [US-held]",
+      "label": "OpenFokI-Het-v2 (Q531R) and Het-v3 (S446D) heterodimer FokI variants",
+      "status": "US_HELD_US10975393B2_US11827900B2",
+      "retired_by_iip": "IIP-0075",
+      "decision_id": "DEC-157",
+      "graveyard_id": null,
+      "allowed_context": "Segregated structural benchmark / ex-US-only pending written GATE-46-FTO-LEGAL counsel review; US clearance withdrawn; replaced by governed provisional primary OpenFokI-Het-v1 (0.00 pp pre-GATE-49 lift)."
+    }
+  ],
+  "odds_snapshot": {
+    "track1": {
+      "staged_6arm_modular_headline_pct": 73.52,
+      "staged_6arm_modular_exact_pct": 73.5239,
+      "staged_6arm_modular_full_pct": 73.52394775071282,
+      "staged_6arm_locked_pct": 72.42,
+      "staged_6arm_locked_exact_pct": 72.418,
+      "staged_6arm_ceiling_pct": 76.73,
+      "staged_6arm_ceiling_exact_pct": 76.7345,
+      "drug_free_simplified_strict_gate28a_modular_pct": 73.05,
+      "drug_free_simplified_strict_gate28a_exact_pct": 73.0498,
+      "drug_free_simplified_strict_gate28a_locked_exact_pct": 71.9012,
+      "drug_free_simplified_arch1_modular_pct": 73.2,
+      "drug_free_simplified_arch1_exact_pct": 73.1988,
+      "drug_free_simplified_arch1_locked_exact_pct": 72.0408,
+      "regulated_gate28a_88_to_90_modular_pct": 74.05,
+      "regulated_gate28a_88_to_90_exact_pct": 74.0524,
+      "design_a_standalone_pct": 26.9961,
+      "design_a_coated_route_leak_pp": 0.0,
+      "gate28a_h1_allo_locked_pct": 88.0
+    },
+    "core_3design_baseline": {
+      "modular_pct": 54.12,
+      "modular_exact_pct": 54.1163,
+      "modular_full_pct": 54.116275172928866,
+      "locked_pct": 50.78,
+      "locked_exact_pct": 50.7782,
+      "locked_full_pct": 50.778198035232116,
+      "ceiling_pct": 57.92,
+      "ceiling_exact_pct": 57.9176,
+      "ceiling_full_pct": 57.91763999999999
+    },
+    "track2_v1_iip0069_reference": {
+      "t2a1_d_open_only_modular_pct": 43.7687,
+      "t2a2_d_open_plus_o_haplo_modular_pct": 47.0252,
+      "t2c3_x_eligible_fto13_excluded_pct": 61.8007,
+      "t2c3_no_x_fto13_excluded_pct": 59.8083
+    },
+    "track2_v2_ws7_version": "2.14.0",
+    "track2_v2_ws7_portable_payload_sha256": "c32470e79234558bbb6e57dcd7cef78537ccfb48ccbb4182f7c4deaae9cc90a7",
+    "track2_v2_ws7_43_keys_2dp": {
+      "track2V2BaselineE0ModularPct": 61.8,
+      "track2V2BaselineE0LockedPct": 59.81,
+      "track2V2CounterfactualNoPdl1PreG48ModularPct": 55.72,
+      "track2V2HardwarePlusR2ModularPct": 59.37,
+      "track2V2HardwarePlus4AModularPct": 61.72,
+      "track2V2EarnedCore3ArmZeroDrugModularPct": 63.71,
+      "track2V2EarnedCore3ArmZeroDrugLockedPct": 59.28,
+      "track2V2EarnedCore3ArmZeroDrugPhi025ModularPct": 66.89,
+      "track2V2EarnedCore2ArmNoXZeroDrugModularPct": 61.88,
+      "track2V2EarnedCore2ArmNoXZeroDrugLockedPct": 55.34,
+      "track2V2EarnedCore2ArmNoXZeroDrugPhi025ModularPct": 64.02,
+      "track2V2EarnedCore3ArmMeldAtgModularPct": 66.76,
+      "track2V2EarnedCore3ArmMeldAtgLockedPct": 62.32,
+      "track2V2EarnedCore3ArmMeldAtgPhi025ModularPct": 69.53,
+      "track2V2EarnedCore3ArmMeldAtgAeDownsideModularPct": 64.18,
+      "track2V2EarnedCore3ArmMeldAtgAeDownsidePhi025Pct": 67.12,
+      "track2V2EarnedGate28A3ArmZeroDrugModularPct": 65.0,
+      "track2V2EarnedGate28A3ArmZeroDrugLockedPct": 60.43,
+      "track2V2EarnedGate28A3ArmZeroDrugPhi025ModularPct": 68.25,
+      "track2V2EarnedGate28A3ArmMeldAtgModularPct": 68.11,
+      "track2V2EarnedGate28A3ArmMeldAtgLockedPct": 63.54,
+      "track2V2EarnedGate28A3ArmMeldAtgPhi025ModularPct": 70.95,
+      "track2V2EarnedGate28A3ArmMeldAtgAeDownsideModularPct": 65.48,
+      "track2V2EarnedGate28A3ArmMeldAtgAeDownsidePhi025Pct": 68.48,
+      "track2V2Staged5ArmZeroDrugModularPct": 66.87,
+      "track2V2Staged5ArmZeroDrugLockedPct": 64.33,
+      "track2V2Staged5ArmZeroDrugPhi025ModularPct": 69.94,
+      "track2V2Staged4ArmNoXZeroDrugModularPct": 66.49,
+      "track2V2Staged4ArmNoXZeroDrugLockedPct": 63.13,
+      "track2V2Staged4ArmNoXZeroDrugPhi025ModularPct": 69.33,
+      "track2V2Staged5ArmMeldAtgModularPct": 69.72,
+      "track2V2Staged5ArmMeldAtgLockedPct": 67.28,
+      "track2V2Staged5ArmMeldAtgPhi025ModularPct": 72.34,
+      "track2V2Staged5ArmMeldAtgAeDownsideModularPct": 67.2,
+      "track2V2Staged5ArmMeldAtgAeDownsidePhi025Pct": 69.99,
+      "track2V2StagedGate28A5ArmZeroDrugModularPct": 67.77,
+      "track2V2StagedGate28A5ArmZeroDrugLockedPct": 65.25,
+      "track2V2StagedGate28A5ArmZeroDrugPhi025ModularPct": 70.92,
+      "track2V2StagedGate28A5ArmMeldAtgModularPct": 70.65,
+      "track2V2StagedGate28A5ArmMeldAtgLockedPct": 68.23,
+      "track2V2StagedGate28A5ArmMeldAtgPhi025ModularPct": 73.34,
+      "track2V2StagedGate28A5ArmMeldAtgAeDownsideModularPct": 68.09,
+      "track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct": 70.96
+    },
+    "track2_v2_ws7_43_keys_full_precision": {
+      "track2V2BaselineE0ModularPct": 61.8007,
+      "track2V2BaselineE0LockedPct": 59.8124,
+      "track2V2CounterfactualNoPdl1PreG48ModularPct": 55.7226,
+      "track2V2HardwarePlusR2ModularPct": 59.3667,
+      "track2V2HardwarePlus4AModularPct": 61.7162,
+      "track2V2EarnedCore3ArmZeroDrugModularPct": 63.7079,
+      "track2V2EarnedCore3ArmZeroDrugLockedPct": 59.2798,
+      "track2V2EarnedCore3ArmZeroDrugPhi025ModularPct": 66.8938,
+      "track2V2EarnedCore2ArmNoXZeroDrugModularPct": 61.8795,
+      "track2V2EarnedCore2ArmNoXZeroDrugLockedPct": 55.3417,
+      "track2V2EarnedCore2ArmNoXZeroDrugPhi025ModularPct": 64.0235,
+      "track2V2EarnedCore3ArmMeldAtgModularPct": 66.7563,
+      "track2V2EarnedCore3ArmMeldAtgLockedPct": 62.3239,
+      "track2V2EarnedCore3ArmMeldAtgPhi025ModularPct": 69.5328,
+      "track2V2EarnedCore3ArmMeldAtgAeDownsideModularPct": 64.1844,
+      "track2V2EarnedCore3ArmMeldAtgAeDownsidePhi025Pct": 67.1201,
+      "track2V2EarnedGate28A3ArmZeroDrugModularPct": 64.9962,
+      "track2V2EarnedGate28A3ArmZeroDrugLockedPct": 60.4278,
+      "track2V2EarnedGate28A3ArmZeroDrugPhi025ModularPct": 68.2463,
+      "track2V2EarnedGate28A3ArmMeldAtgModularPct": 68.1106,
+      "track2V2EarnedGate28A3ArmMeldAtgLockedPct": 63.5365,
+      "track2V2EarnedGate28A3ArmMeldAtgPhi025ModularPct": 70.9462,
+      "track2V2EarnedGate28A3ArmMeldAtgAeDownsideModularPct": 65.4841,
+      "track2V2EarnedGate28A3ArmMeldAtgAeDownsidePhi025Pct": 68.4804,
+      "track2V2Staged5ArmZeroDrugModularPct": 66.8688,
+      "track2V2Staged5ArmZeroDrugLockedPct": 64.3318,
+      "track2V2Staged5ArmZeroDrugPhi025ModularPct": 69.9355,
+      "track2V2Staged4ArmNoXZeroDrugModularPct": 66.4919,
+      "track2V2Staged4ArmNoXZeroDrugLockedPct": 63.1344,
+      "track2V2Staged4ArmNoXZeroDrugPhi025ModularPct": 69.3301,
+      "track2V2Staged5ArmMeldAtgModularPct": 69.7248,
+      "track2V2Staged5ArmMeldAtgLockedPct": 67.2819,
+      "track2V2Staged5ArmMeldAtgPhi025ModularPct": 72.3386,
+      "track2V2Staged5ArmMeldAtgAeDownsideModularPct": 67.1969,
+      "track2V2Staged5ArmMeldAtgAeDownsidePhi025Pct": 69.991,
+      "track2V2StagedGate28A5ArmZeroDrugModularPct": 67.7658,
+      "track2V2StagedGate28A5ArmZeroDrugLockedPct": 65.2465,
+      "track2V2StagedGate28A5ArmZeroDrugPhi025ModularPct": 70.9157,
+      "track2V2StagedGate28A5ArmMeldAtgModularPct": 70.6501,
+      "track2V2StagedGate28A5ArmMeldAtgLockedPct": 68.2347,
+      "track2V2StagedGate28A5ArmMeldAtgPhi025ModularPct": 73.3384,
+      "track2V2StagedGate28A5ArmMeldAtgAeDownsideModularPct": 68.0931,
+      "track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct": 70.9648
+    }
+  },
+  "shared_anchors": {
+    "b2m_locus": "#spec-b2m",
+    "ciita_locus": "#spec-ciita",
+    "cxcl10_locus": "#spec-cxcl10",
+    "aavs1_locus": "#spec-aavs1",
+    "ins_locus": "#spec-ins",
+    "tyk2_locus": "#spec-tyk2",
+    "vascular_niche": "#spec-niche",
+    "linear_zwitterionic_brush": "#spec-zwit",
+    "omental_foldback_route4": "#spec-omentum",
+    "active_o2_4a_openv3": "#spec-active-o2",
+    "Open-S": "#spec-open-s",
+    "Open-M": "#spec-open-m",
+    "Open-C": "#spec-open-c",
+    "Open-N": "#spec-open-n",
+    "O-miR-Open": "#spec-open-mir",
+    "Arm-Z-Open-EP": "#spec-open-z",
+    "A": "#spec-designa",
+    "B": "#spec-designb",
+    "X": "#spec-designx",
+    "Y": "#spec-designy",
+    "D": "#spec-designd",
+    "Z": "#spec-designz"
+  },
+  "graveyard_catalog": [
+    {
+      "id": "GY-001",
+      "source_id": "GRAVEYARD_001_STAT1_JAK1_KO_WITH_GAS_IND_PROMOTER",
+      "severity_level": "BLOCK",
+      "grid_rule": true,
+      "title_or_summary": "Combine clonal STAT1-/- or JAK1-/- knockout with an IFN-gamma/STAT1-inducible (GAS/ISRE) promoter driving PD-L1 and SERPINB9 (or combine TYK2-/- with a strict Type-I-IFN ISRE-only promoter).",
+      "contribution_id": "v0.5.0_baseline",
+      "decision_id": "v0.5.0_baseline"
+    },
+    {
+      "id": "GY-002",
+      "source_id": "GRAVEYARD_002_LINEAGE_RESTRICTED_G6PC2_OR_INS_ICASP9_SUICIDE_SWITCH",
+      "severity_level": "BLOCK",
+      "grid_rule": true,
+      "title_or_summary": "Place the inducible Caspase-9 (iCasp9) prodrug suicide switch under the endogenous G6PC2 or INS promoter so that a single edit simultaneously deletes an autoantigen and installs a safety switch.",
+      "contribution_id": "v0.5.0_baseline",
+      "decision_id": "v0.5.0_baseline"
+    },
+    {
+      "id": "GY-003",
+      "source_id": "GRAVEYARD_003_G6PC2_NULL_FASTING_HYPOGLYCEMIA_RISK",
+      "severity_level": "WARN",
+      "grid_rule": true,
+      "title_or_summary": "Include biallelic G6PC2 (IGRP) knockout in every universal allogeneic beta-cell chassis to eliminate the IGRP 265-273 CD8+ T-cell autoantigen and boost glycolytic flux.",
+      "contribution_id": "v0.5.0_baseline",
+      "decision_id": "v0.5.0_baseline"
+    },
+    {
+      "id": "GY-004",
+      "source_id": "GRAVEYARD_004_RNLS_KO_HUMAN_IPSC_BETA_GSIS_AND_OCR_TRADEOFF",
+      "severity_level": "WARN",
+      "grid_rule": true,
+      "title_or_summary": "Assume biallelic RNLS (Renalase) knockout is a zero-cost survival boost across all human SC-islet protocols based on mouse NIT-1 CRISPR screen results (Cai et al. 2020 PMID:32719542).",
+      "contribution_id": "v0.5.0_baseline",
+      "decision_id": "v0.5.0_baseline"
+    },
+    {
+      "id": "GY-005",
+      "source_id": "GRAVEYARD_005_HLA_C_MINUS21T_LEADER_PEPTIDE_NKG2A_BLINDSPOT",
+      "severity_level": "WARN",
+      "grid_rule": true,
+      "title_or_summary": "Assume any HLA-A-/-, HLA-B-/-, CIITA-/- iPSC line retaining a single matched HLA-C allele automatically satisfies both KIR+ and NKG2A+ human NK cells without needing empirical HLA-E stabilization checks.",
+      "contribution_id": "v0.5.0_baseline",
+      "decision_id": "v0.5.0_baseline"
+    },
+    {
+      "id": "GY-006",
+      "source_id": "GRAVEYARD_006_MULTIPLEX_BASE_PRIME_EDIT_NICKASE_TRANSLOCATIONS",
+      "severity_level": "WARN",
+      "grid_rule": true,
+      "title_or_summary": "Treat multiplex Adenine/Cytosine Base Editing (ABE/CBE) and Prime Editing across 4-6 loci simultaneously as 'zero-risk, zero-DSB' modifications on top of 5 Cas9/Cas12a knockouts.",
+      "contribution_id": "v0.5.0_baseline",
+      "decision_id": "v0.5.0_baseline"
+    },
+    {
+      "id": "GY-007",
+      "source_id": "GRAVEYARD_007_HIGH_PLI_KNOCKOUTS_PTPN2_TNFAIP3_GAD2",
+      "severity_level": "BLOCK",
+      "grid_rule": true,
+      "title_or_summary": "Knock out T1D GWAS candidate genes PTPN2 or TNFAIP3 (A20) to prevent autoimmune recognition, or apply aggressive multiplex knockouts/coding disruptions across GAD2 (GAD65, pLI=1.000) alongside biallelic G6PC2-/- and SLC30A8-/- in a 6-gene...",
+      "contribution_id": "v0.5.0_baseline",
+      "decision_id": "v0.5.0_baseline"
+    },
+    {
+      "id": "GY-008",
+      "source_id": "GRAVEYARD_008_CONSTITUTIVE_IL10_VIRAL_OVEREXPRESSION",
+      "severity_level": "BLOCK",
+      "grid_rule": true,
+      "title_or_summary": "Constitutively overexpress viral or recombinant IL-10 alone in allogeneic islets to locally suppress host T-cells.",
+      "contribution_id": "v0.5.0_baseline",
+      "decision_id": "v0.5.0_baseline"
+    },
+    {
+      "id": "GY-009",
+      "source_id": "GRAVEYARD_009_RESTING_B2M_PROMOTER_HOUR0_INNATE_DENSITY_DEFICIT",
+      "severity_level": "WARN",
+      "grid_rule": true,
+      "title_or_summary": "Assume that knocking an HLA-E + CD47 cassette into B2M exon 1 automatically achieves resting Hour-0 inhibitory surface density (>=15,000 HLA-E and >=200,000 CD47 molecules/cell) in unstimulated Stage 7 beta-cells and iECs without...",
+      "contribution_id": "v0.5.0_baseline",
+      "decision_id": "v0.5.0_baseline"
+    },
+    {
+      "id": "GY-010",
+      "source_id": "GRAVEYARD_010_MHC_NULL_INDIRECT_APC_BYSTANDER_BLINDSPOT",
+      "severity_level": "WARN",
+      "grid_rule": true,
+      "title_or_summary": "Assume that because B2M-/- + CIITA-/- eliminates donor surface MHC-I and MHC-II, pre-existing T1D memory CD4+ T-cells, B-cells, and autoantibodies (IAA, GADA, ZnT8A, IA-2A) are completely neutralized.",
+      "contribution_id": "v0.5.0_baseline",
+      "decision_id": "v0.5.0_baseline"
+    },
+    {
+      "id": "GY-011",
+      "source_id": "OFFGRID_GUARD_003_TYK2_P1104A_HLAC_SAPTKFLEL_NEOANTIGEN_AND_UNTESTED_P2A_SCAR",
+      "severity_level": "WARN",
+      "grid_rule": false,
+      "title_or_summary": "Installing protective TYK2 p.Pro1104Ala (rs34536443; PMID:27807284) on HLA-C-retaining Design B2 converts internal SPPTKFLEL into SAPTKFLEL with a preferred P2-Ala HLA-C anchor (28.59-65.94 nM across HLA-C*12:03, C*16:01, and C*03:04...",
+      "contribution_id": "IIP-0017",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-012",
+      "source_id": "OFFGRID_GUARD_004_SOLUBLE_IL1R2_CIS_IL1RACP_FAILURE_AND_16P13_CLEC16A_CASP8_FADD_TRAPS",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Secreted soluble endothelial IL1R2 alone cannot outcompete membrane IL1R1 + cis IL1RAcP ternary assembly on adjacent beta cells without co-secreted soluble sIL1RAcP (PMID:22426547, PMID:20802483, PMID:12530978), and knocking out...",
+      "contribution_id": "IIP-0018",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-013",
+      "source_id": "OFFGRID_GUARD_005_XENO_CATALASE_UNCOATED_CAO2_PLUMES_AND_UNHYDROLYZED_MALEIMIDE_CUFF",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Commercial bovine (UniProt P00432; 50.58% foreign 8-11mers) or fungal Aspergillus niger (P55303; 99.93% foreign 8-11mers) catalase introduces foreign xeno-antigens into a drug-free graft, uncoated edge-touching CaO2 microbeads generate...",
+      "contribution_id": "IIP-0020",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-014",
+      "source_id": "OFFGRID_GUARD_006_STANDALONE_M101_RESERVOIR_RAPID_DRUG_WASHOUT_AND_UNWASHED_NEC1_CONDITIONING",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "In a closed 10 mL avascular slab at 50,000 IEQ/mL, standalone 5 g/L M101 extracellular hemoglobin holds 2.17 umol O2 (vs 5,490.6 umol from 791.5 mg CaO2) and releases only 0.19-0.28 umol above 15 mmHg (< 9 seconds of 72h demand...",
+      "contribution_id": "IIP-0021",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-015",
+      "source_id": "OFFGRID_GUARD_001_PVR_ALA67THR_B2M_NULL_SIGN_INVERSION_HYPOTHESIS",
+      "severity_level": "WARN",
+      "grid_rule": false,
+      "title_or_summary": "CD155 Ala67Thr (rs1058402) reduced primary NK lysis (0.34/0.41/0.41) on HLA-A2+ MHC-I-intact SC-beta cells (PMID:41202120) and improved bivalent CD155-Fc TIGIT/CD226 binding ratio (0.271 -> 0.804, PMID:35947095; monovalent SPR in...",
+      "contribution_id": "IIP-0022",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-016",
+      "source_id": "OFFGRID_GUARD_002_LINEAGE_SEPARATED_SC_BETA_VS_IEC_NECROPTOSIS_AND_TNFRSF1A_PACKAGING",
+      "severity_level": "WARN",
+      "grid_rule": false,
+      "title_or_summary": "Mouse islet and human EndoC-betaH1 models resist canonical RIPK1/RIPK3/MLKL necroptosis (PMID:36707047, PMID:39004142, PMID:25301392), including pMLKL phosphorylation without death, whereas vascular endothelial cells can undergo...",
+      "contribution_id": "IIP-0022",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-017",
+      "source_id": "OFFGRID_GUARD_007_CAS9_DSB_PLASMID_BACKBONE_CAPTURE_INVERTED_BXB1_AND_RODENT_ADENOSINE_EXTRAPOLATION",
+      "severity_level": "WARN",
+      "grid_rule": false,
+      "title_or_summary": "Using Cas9 double-strand breaks with large bacterial plasmids for >10 kb multigenic knock-in drives NHEJ vector-backbone capture, concatemers, and p53 selection (PMID:31570731, PMID:36008610), standard attB-in-genome Bxb1 polarity...",
+      "contribution_id": "IIP-0023",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-018",
+      "source_id": "OFFGRID_GUARD_008_CROSS_LOT_EVIDENCE_INHERITANCE_OPT_IN_OMISSIONS_AND_NAIVE_DEFF_SUBSTITUTION",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Carrying LOT_SCOPE or ASSEMBLED_DEVICE_LOT_SCOPE measurements forward across distinct differentiation lots or device assemblies lets an untested Stage-7 lot inherit prior clonal/functional clearance despite differentiation-emergent 1q32.1...",
+      "contribution_id": "IIP-0024",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-019",
+      "source_id": "OFFGRID_GUARD_009_UNBLOCKED_CROSS_DONOR_CONTRASTS_AND_UNSCREENED_IMPRINTING_XCI_MDM4_MTDNA_BANKS",
+      "severity_level": "WARN",
+      "grid_rule": false,
+      "title_or_summary": "Comparing engineered construct arms across unblocked hPSC donor backgrounds confounds construct attribution with 5-46% inter-donor iPSC trait variance (44.35% false >25% shifts at sigma_donor = 0.20 vs 0.13% under Donor-1 paired lot...",
+      "contribution_id": "IIP-0024",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-020",
+      "source_id": "OFFGRID_GUARD_010_SPATIAL_MEAN_OXYGEN_MASKING_SINGLE_TIMEPOINT_CATALASE_SIZING_AND_PITCH_HELD_DOSE_HALVING",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Gating 3D encapsulated islet oxygen competence on spatial-mean harmonic-face or shell-mean pO2 masks focal boundary hypoxia below the 15.0 mmHg GSIS floor (ordered 100-um clusters at 1,500 IEQ/cm^2 report 17.0804 mmHg spatial mean while...",
+      "contribution_id": "IIP-0025",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-021",
+      "source_id": "OFFGRID_GUARD_011_UNNORMALIZED_RSID_GNOMAD_GRCH38_ONLY_HLAC_AND_UNSCOPED_PE4MAX_CLAIMS",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Substituting fixed dbSnp155 screening priors across 56 target-window loci misses three PASS gnomAD v4.1 WGS variants >= 0.1% in AFR/SAS/ASJ (rs142469968 CIITA 0.212% AFR, rs946359931 AAVS1 0.290% SAS with exome absent, and rs373614901...",
+      "contribution_id": "IIP-0026",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-022",
+      "source_id": "OFFGRID_GUARD_012_CHR11P15_INS_3UTR_EIF4G2_BICISTRONIC_KNOCKIN_RETIRED",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Knocking protective transgenes (CD47-IgV-GPI, SERPINB9, or PD-L1) into the endogenous chr11p15.5 INS 3'-UTR behind a 2,638-nt EIF4G2 (DAP5) non-canonical translation element (OQ-011) leaves the 48.58% non-beta graft compartment (alpha...",
+      "contribution_id": "IIP-0026",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-023",
+      "source_id": "OFFGRID_GUARD_013_STANDALONE_72H_A11_COMPLEMENT_ONLY_CROSSMATCH_AND_CHIMERIC_OR_OVERSIZED_BRICHOS",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Certifying longitudinal islet proteostasis from an optional standalone 72-h A11 dot-blot fails because A11 binds generic non-IAPP soluble oligomers (PMID:12702875) while IAPP amyloid accumulates over 4-24 weeks in human SC-islet/islet...",
+      "contribution_id": "IIP-0028",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-024",
+      "source_id": "OFFGRID_GUARD_014_ALK5I_TERMINAL_MATURATION_SINGLE_PULSE_S8_UNNORMALIZED_SORT_AND_STANDALONE_RELEASE",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Extending Stage 6-7 maturation with terminal ALK5i II / TGFb-inhibitor continuation suppresses dynamic GSIS peak ~8-9-fold (Velazco-Cruz et al. 2019 PMID:30661993 Fig. 5F), whereas Balboa et al. 2022 (PMID:35241836) and protocol companion...",
+      "contribution_id": "IIP-0029",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-025",
+      "source_id": "OFFGRID_GUARD_015_UNSHIELDED_CIITA_EX5_KI_UNDECLARED_REPEATS_UNCONTROLLED_RNAI_AND_UNQUALIFIED_TIER6B_SORT",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Provisional Stage-0 guardrail pending wet-lab qualification (IIP-0031; DEC-110): deploying unshielded CIITA Exon-5 HDR donors without mandatory gRNA PAM/seed co-conversion or without auditing all 8 RefSeq CIITA NM_* transcripts (plus...",
+      "contribution_id": "IIP-0031",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-026",
+      "source_id": "OFFGRID_GUARD_016_GPX4_SEC73_XIAP_SHORT_STALK_CR1_TXNIP_KO_OFFDRUG_BARICITINIB_CD64T_MAB_SWITCH",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Six net-new molecular, structural, clinical, and safety-switch dead ends or compatibility holds are barred from promotion into active scored Islet-1 stacks (note: card-level curation_status='corroborated' aggregates mixed sub-item...",
+      "contribution_id": "IIP-0032",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-027",
+      "source_id": "OFFGRID_GUARD_017_HURDLE4_OXYGENATION_AND_PACKING_DEAD_ENDS",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Provisional Stage-0 guardrail consolidating Hurdle-4 oxygenation, packing, respirometry, and held active-hardware traps as documented closed-form off-grid cautions (note: IIP-0032 records these closed-form algebraic mass-balance...",
+      "contribution_id": "IIP-0032",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-028",
+      "source_id": "OFFGRID_GUARD_018_BILAYER_OVERLOAD_16P6UL_PLATE_AND_CYLINDRICAL_MICROTRACK_TRAPS",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Three verified Stage-0 Hurdle-4 physical-geometry, respirometry, and cylindrical pre-vascularized channel traps are provisionally held out of scored Islet-1 designs and Stage-0 release protocols, extending GY-020 and GY-027 with +0.00 pp...",
+      "contribution_id": "IIP-0033",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-029",
+      "source_id": "OFFGRID_GUARD_019_ECTOPIC_ST6GAL1_SIALYLTRANSFERASE_NONSPECIFIC_GLYCAN_REMODELING",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Constitutive genetic pancreatic ST6GAL1 overexpression is permanently disqualified as an Islet-1 Siglec-7/-9 sialoglycan cloaking strategy (IIP-0041 / DEC-120; deterministic verification in...",
+      "contribution_id": "IIP-0041",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-030",
+      "source_id": "OFFGRID_GUARD_020_BETA_ONLY_VIRAL_GATE_AND_UNVERIFIED_STRESSED_AP1903_ERASURE",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Five live pre-IND viral-safety and stress-state suicide-switch blindspots are permanently blocked across all five Islet-1 portfolio architectures (IIP-0043 / DEC-122; deterministic replay in...",
+      "contribution_id": "IIP-0043",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-031",
+      "source_id": "OFFGRID_GUARD_021_DECOUPLED_CAO2_BEAD_SIZE_AND_RELEASE_HALFLIFE_GATING",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Four Route-1 CaO2 oxygenation qualification shortcuts are permanently blocked strictly across CaO2-bearing Route 1 assemblies in Designs A and X (Design B carries no CaO2; IIP-0045 / DEC-125; deterministic 3D FVM and lot-gate replay in...",
+      "contribution_id": "IIP-0045",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-032",
+      "source_id": "OFFGRID_GUARD_022_UNATTRIBUTED_TNFA_IFNG_STAT1_BIM_INTRINSIC_APOPTOSIS",
+      "severity_level": "WARN",
+      "grid_rule": false,
+      "title_or_summary": "Crediting IL1R1/IL1RN and FAS blockade with full bystander-cytokine protection while STAT1 (GY-001) and TNFRSF1A (GY-016) remain intact, or testing TNF-alpha only inside pooled triple-cytokine (IL-1beta + TNF-alpha + IFN-gamma; Playbook...",
+      "contribution_id": "IIP-0049",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-033",
+      "source_id": "OFFGRID_GUARD_023_V090_RNG_DNA_UNHARDENED_SAFECELL_VIRAL_COMPLEMENT_D1B_K1_AND_SILENT_ORTHO",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Six foundational molecular, safety-switch, rare-escape OQ-012, complement, autologous, hygiene, and orthogonality failure modes are permanently blocked across prospective Islet-1 v0.9.0 architectures (provisional IIP-0055 / DEC-136 /...",
+      "contribution_id": "IIP-0055",
+      "decision_id": "DEC-136"
+    },
+    {
+      "id": "GY-034",
+      "source_id": "OFFGRID_GUARD_024_INVIVO_DIAZOXIDE_SUBARS_HIGHLOAD_PORTAL_FASL_AND_PPCN_PREMATURE_LOCK",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Six Route-4 engraftment-site, geometry, and acute-metabolic-rest failure modes are permanently blocked from clinical promotion across all Islet-1 architectures (provisional IIP-0056 / DEC-137 / GATE-35 / GY-034; staged slot IIP-0047...",
+      "contribution_id": "IIP-0056",
+      "decision_id": "DEC-137"
+    },
+    {
+      "id": "GY-035",
+      "source_id": "OFFGRID_GUARD_025_MINIPROTEIN_PK_COLLAPSE_CONVERGED_SHIELD_SELECTIVITY_UNGATED_PE4MAX_AND_UNPRUNED_CUFF_TRAPS",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Five red-team-verified prospective Stage-0 biologics, prime-editing, inverse-vaccine, and acellular-cuff dead ends are permanently blocked across OpenIslet v0.9.0 (provisional next-free IIP-0057 / DEC-138 / GATE-36 / GY-035 in staging...",
+      "contribution_id": "IIP-0057",
+      "decision_id": ""
+    },
+    {
+      "id": "GY-036",
+      "source_id": "OFFGRID_GUARD_026_MISLABELED_NONPSC_ENSC_ALK5I_P25_BREACH_AND_ALLOSTERIC_ALPHA_DEPLETING_SORT",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Five verified Wave-6 6th-arm (Arm Z-EnSC / GINS) and Foundry v2.0 Islet-SORT v2.0 cell-engineering, structural-epitope, and portfolio-modeling traps are permanently blocked from active or staged Islet-1 stacks, cleanly de-collided from...",
+      "contribution_id": "IIP-0058",
+      "decision_id": "DEC-139"
+    },
+    {
+      "id": "GY-037",
+      "source_id": "OFFGRID_GUARD_027_CELLGEMMA_PROVISIONAL_WARN_GUARDRAILS_AND_BETA_CHALLENGERS",
+      "severity_level": "WARN",
+      "grid_rule": false,
+      "title_or_summary": "Revocable precautionary WARN guardrail (zero scoring penalty; live and prospective odds delta = +0.00 pp; does not assert permanent exclusions and preserves pre-existing GY-027 Trap 3 Design-A exclusions under GY-027) covering six...",
+      "contribution_id": "IIP-0065",
+      "decision_id": "DEC-146"
+    },
+    {
+      "id": "GY-038",
+      "source_id": "OFFGRID_GUARD_028A_AV_SHUNT_340ML_MIN_PERFUSED_CARTRIDGE_ANTICOAGULATION_AND_JAMMING",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Arteriovenous (AV) shunt blood-perfused islet cartridges operating at ~340 mL/min blood flow (339.87 mL/min = 6.80% of 5.0 L/min resting adult cardiac output) with cylindrical-annulus geometry r_out = 165 um outer radius (D_out = 330 um...",
+      "contribution_id": "IIP-0070",
+      "decision_id": "DEC-152"
+    },
+    {
+      "id": "GY-039",
+      "source_id": "OFFGRID_GUARD_028B_THIN_WALL_1UM_40ML_MIN_ACTIVE_CIRCULATING_GRAFT_PERFUSION_SHEAR_H2",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Actively pumped 40 mL/min circulating oxygenated islet grafts relying on an idealized 1.0 um effective insulin-exchange wall across a 400 cm^2 (200 cm^2 two-sided, 0.40 mL fluid) flat-slot exchanger and infinite host-sink clearance (38.01...",
+      "contribution_id": "IIP-0070",
+      "decision_id": "DEC-152"
+    },
+    {
+      "id": "GY-040",
+      "source_id": "OFFGRID_GUARD_029_TMTD_1P5MM_SPHERE_KROGH_VOLUME_CATCH22_CROSSLINKED_ZWIT_FTO_AND_COLD_STORAGE_GATE41_BOUNDARY",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Six anti-FBR, macro/micro-encapsulation, coating-architecture, and immunomodulatory dead ends are permanently blocked from OpenIslet clinical tracks (IIP-0072 / DEC-154 / GY-040 / OFFGRID_GUARD_029; deterministic verification in...",
+      "contribution_id": "IIP-0072",
+      "decision_id": "DEC-154"
+    },
+    {
+      "id": "GY-041",
+      "source_id": "OFFGRID_GUARD_030_UNMASKED_IG_MSA_AGLYCOSYLATED_FC_SINGLE_KNUCKLE_SIRPA_INVARIANT_CD94_AND_CORE_CPG_VACUUM_PMAIP1",
+      "severity_level": "BLOCK",
+      "grid_rule": false,
+      "title_or_summary": "Five Option-C multi-engine structural, explicit-solvent MD, 3D FVM gas-physics, epigenetic, and FTO failure modes falsified across Project Open-80 Track 2 v2 (<= $38.761059 exact higher-precision reconstructed 9-campaign local ledger...",
+      "contribution_id": "IIP-0076",
+      "decision_id": "DEC-158"
+    }
+  ],
+  "source_sha256": {
+    "data/extracted/context_evidence_graph_v1.json": "b825f6baf8de9e2ec90bfe51ae3bc65658f0533ce7002587bbb399795c971c37",
+    "data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json": "4bd3933abe39451c559a698b80ecedd59d3ea5f7332610be6967a9ef4d063dde",
+    "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
+    "data/extracted/layer3_structural_verification_atlas.json": "5647f213e48c592bc565321e7612d30288fe12ebe5194a7f2c6147511a8e41e1",
+    "data/extracted/phase1_megawave_receipt.json": "00632b86f0f4b183f52a657668358cce3310889ff92084cf38a6a05806b6af3c",
+    "data/extracted/receipt_iip0069.json": "242512731f75a337975d46cc8fa2f614f7896cb2702bb77396def41b2052ec72",
+    "data/extracted/receipt_iip0072.json": "1f4f095edd25a65847b1fcebd41839b12200c5ee97824cb626b489757bb701ae",
+    "data/extracted/ws3_public_section9p1_metadata.json": "24582cbe37dd243bc879eb844d41382951940962b8c2ecdd1e9f31abd0af7d7f",
+    "data/extracted/ws6_4a_openv3_results.json": "613bc7b28f07bbaddc9cb27c03965f514d10e1d9402ccd56ce17e93c613a34c6",
+    "data/extracted/ws7_open80_receipt.json": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
+    "data/graveyard/idea_graveyard_v0.5.json": "562b0f3b286b80dd6d9764053b325506881972b39f800a6885a0fe2f9ab23927",
+    "data/protocols/stage0_master_gate_topology_v0.9.1.json": "5ee6897d6ef64d45f584683c05b3aca3a68d7c528272cc5048d393c4525d2f3a",
+    "data/protocols/wave6_canonical_arm_manifest.json": "0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235"
+  }
+}

@@ -1,0 +1,1409 @@
+{
+  "all_10_gates_passed": true,
+  "audit_date_utc": "2026-12-08",
+  "gates": {
+    "W10_fail_closed_self_tests": {
+      "cases": [
+        {
+          "passed": true,
+          "summary": "Public Rule C3 modality/field & JSON-schema scanner (0 protected-derived hashes) rejected all 12 AG2 injections + bad JSON key and passed clean public metadata",
+          "test_id": "WAVE-T01"
+        },
+        {
+          "passed": true,
+          "summary": "Export leak scanner rejected local path, URI scheme, API secret prefixes, and compound salted surname guard, and passed clean repo-relative path",
+          "test_id": "WAVE-T02"
+        },
+        {
+          "passed": true,
+          "summary": "LF-only UTF-8 validator rejected CRLF bytes and passed LF bytes",
+          "test_id": "WAVE-T03"
+        },
+        {
+          "passed": true,
+          "summary": "Governance ID de-collision rejected staged collisions and installed-mode missing/duplicate IIP docs & DEC headings",
+          "test_id": "WAVE-T04"
+        },
+        {
+          "passed": true,
+          "summary": "FokI FTO auditor rejected Sangamo '790 (486), '393/'900 Claim 1 (Q531R, S446D), and catalytic triad (450), and passed OpenFokI-Het-v1 L/R (0/8 & 0/33)",
+          "test_id": "WAVE-T05"
+        },
+        {
+          "passed": true,
+          "summary": "WS7 v2.13.0 Earned-Only zero-credit auditor rejected c3=0.955, claimed Wave-3, Gate 28-A Arm-Z leak, Het-v2 in earned arm, claimed Het-v2 comparator, generic ATG regimen, GY-041 91/85 tamper, WS7-T20..T26 closed arm-key/unique-route/governed-bank/current-schema-WS6/probability-bounds/stage-specific-pre-gate-route/named-scenario-binding tamper, WS6 v1.7.7 post-cruise-partition/cruise-phase-only/whole-cluster/discrete-linear/pinned-SHA propagation tamper, and bank-registry/3-site hold regressions",
+          "test_id": "WAVE-T06"
+        },
+        {
+          "passed": true,
+          "summary": "Strict JSON parser rejected top-level/nested duplicate keys, NaN, and Infinity",
+          "test_id": "WAVE-T07"
+        },
+        {
+          "passed": true,
+          "summary": "Receipt integrity verifier passed canonical receipt and rejected tampered payload with unchanged digest",
+          "test_id": "WAVE-T08"
+        },
+        {
+          "passed": true,
+          "summary": "Embedded SHA-256 auditor rejected forged 64-hex and uppercase abbreviated digests and passed ground-truth digest",
+          "test_id": "WAVE-T09"
+        },
+        {
+          "passed": true,
+          "summary": "Pinned NCBI PMID cache auditor rejected all 3 denylisted PMIDs AND uncached synthetic PMID:99999999, and passed all 14 cached NCBI PMIDs",
+          "test_id": "WAVE-T10"
+        },
+        {
+          "passed": true,
+          "summary": "Fail-closed --website-root resolution rejected explicit nonexistent and incomplete directories",
+          "test_id": "WAVE-T11"
+        },
+        {
+          "passed": true,
+          "summary": "Morning Executive Brief semantic table auditor rejected swapped Tier-1 ZD/ATG values, stale claimed headlines, stale pre-v1.13.0 version/extrema/24-of-24/25-of-25 tokens, zero-cross-activation, ZFN-validated, unqualified-2033, US11788101B2-adjusted-expiry, pending-across-27-claims, restricted oq012 regrowth, mixed 760-85.9 sign, all-pending-claims overclaim, >=48.05 mL, premature counsel-clearance phrase, invalid verify flag, queued status, internal review tags, Casp9, and mismatched receipt digests",
+          "test_id": "WAVE-T12"
+        },
+        {
+          "passed": true,
+          "summary": "W9 semantic & variable-width % auditor rejected 3-arm/5-arm & ATG swaps at exact 459 chars, rejected 9%/100%/63.7% literals, and rejected 4-distinct-arm duplicate",
+          "test_id": "WAVE-T13"
+        },
+        {
+          "passed": true,
+          "summary": "WS6 v1.7.7 & WS3 governance auditors rejected tampered whole-cluster max def, 14-schedule tamper, stale 0.7705 gap, 689.4 mmHg mesh cruise pass, assembled-stack pass, discrete-linear waveform scope, nonlinear 1000m/90min counterexample flags, full-float64 pO2 precision, centered-monolayer/nominal-brush/off-center hold, [0.5, 260.0] lookup & US5705583A pmpc conflation, Day-0/CO2-free/8-bar/13.58um-unified/13.66um-withdrawal/zero-tol-comparator/unified-hyperoxia/flight-mesh/canister-scope/RSA-G47-01 mutators, stale Het-v2, mixed UCSC coords, and 3-site OSH-2b hold regressions",
+          "test_id": "WAVE-T14"
+        },
+        {
+          "passed": true,
+          "summary": "Installed-mode W1 projection validator passed public export & normalized exact private fold-in, and failed closed on heading-only stubs ([decision text missing]), 1-word DEC-156 tamper, and unmerged logs",
+          "test_id": "WAVE-T15"
+        },
+        {
+          "passed": true,
+          "summary": "Full W9 OpenTrack.astro primary hero semantic check rejected 64%->67% Tier-2 & ATG swaps, progress-bar swap, stale release_manifest.json, and blanket IP-clearance phrasing",
+          "test_id": "WAVE-T16"
+        },
+        {
+          "passed": true,
+          "summary": "Zero-private-quarantined-fingerprint gate rejected retired private hash key, nested quarantined sha256, 64-hex/abbr hash on IIP-0074 quarantined table row, and leaked dynamic quarantined digest",
+          "test_id": "WAVE-T17"
+        },
+        {
+          "passed": true,
+          "summary": "W9 CLI & RENDER_EXEMPT_DOCS gate rejected invalid verify-only substitution, dropped RENDER_EXEMPT_DOCS entry, and AST-verified generate_release_manifest.py / render_documentation.py contracts",
+          "test_id": "WAVE-T18"
+        },
+        {
+          "passed": true,
+          "summary": "Parent idea_graveyard_v0.5.json metadata validator failed closed on stale DEC-154 / missing IIP-0076 (INSTALLED_GRAVEYARD_STALE_PARENT_METADATA), and passed exact DEC-158+IIP-0076 and forward-compatible DEC-159+IIP-0077",
+          "test_id": "WAVE-T19"
+        },
+        {
+          "passed": true,
+          "summary": "W6/W7/W9 & Round 07..12 cross-IIP gate failed closed on unqualified licence-free/hyphenated Kyoto/CiRA phrasing, stripped Kyoto/CiRA or Tile 3/4 phi=0.25 G28A bindings, unpaired ATG in Odds p4, >=48.05 mL, premature counsel-clearance phrase, missing iCasp8/G48-07/G49-03/SNV holds, and stripped coordinated H4 AE shifts",
+          "test_id": "WAVE-T20"
+        },
+        {
+          "passed": true,
+          "summary": "Full end-to-end W9 OpenTrack.astro 31-variable & \u00a72.1 43-key WS7 v2.13.0 verifier rejected missing source key, tampered 97.00 headline (with or without comment tamper), missing display-variable assignment, and misbound source key, and passed unmodified live spec (31/31 bindings & 43/43 keys)",
+          "test_id": "WAVE-T21"
+        },
+        {
+          "passed": true,
+          "summary": "Cross-IIP P1 Regression Guard in W7 failed closed when MORNING_EXECUTIVE_BRIEF.md, IIP-0076, or DEC-158 narrowed vk >= 1 / caspase-3/9 < 5.0x FAIL_HARD_STOP strictly to the 10 infected combinations (or dropped universal 25-cell hard-stop), rejected missing Round 08 G48-02/03/07/08 & stale WS4 Tier-3 supersession tokens, and passed unmodified live documents",
+          "test_id": "WAVE-T22"
+        },
+        {
+          "passed": true,
+          "summary": "Round 09 fail-closed regression guard rejected removed discrete-linear ground waveform scope, unconstrained monotonic ground wording, & stale 0.7707 gap in IIP-0073/DEC-155/IIP-0076; rejected omitted oq012_clonogenic_regrowth_pass & INAPPLICABLE_SILENT_STATE_DENOMINATOR in IIP-0074/DEC-156; rejected omitted Miettinen-Nurminen column label & Newcombe-Wilson planned-check note in IIP-0075/DEC-157; rejected tampered WS1 Harvard GSIS screening-trigger qualification; and passed unmodified live documents",
+          "test_id": "WAVE-T23"
+        },
+        {
+          "passed": true,
+          "summary": "Round 10 fail-closed regression guard rejected stripped whole-cluster interface-max pO2, stripped US12559867B2 unresolved status, & reintroduced mixed 760-DeltaP / 760-85.9 sign in IIP-0073/DEC-155; rejected stripped indirect-denominator HOLD & Fixture 103 distinction in IIP-0074/DEC-156; rejected reintroduced 'all pending claims' & stripped 93.3488% marginal-coverage qualification in IIP-0075/DEC-157; rejected ambiguous 'Zero-Drug vs Optional' / incomplete DEC-158 headings; rejected tampered WS1 Round 10 closures; and passed unmodified live documents identically across staged/installed layouts",
+          "test_id": "WAVE-T24"
+        },
+        {
+          "passed": true,
+          "summary": "Table 2 replay & cross-IIP regression guard verified BOTH Table 2 replay layouts (present direct=37/37 vs source-free direct=0/37 with pinned upstream attestation and zero unqualified 37-of-37 direct-replay leak on W2/W6), rejected total_cells_n / omitted extra-lineage FAIL_HARD_STOP precedence / G48-07 75-digit / homodimer iPTM conflation in IIP-0074/DEC-156, rejected '20 published A1 claims' & 'ONLY IF both marginal' / 'requires each marginal >= 95%' in IIP-0075/DEC-157, rejected stale <=$38.7610 & >=$0.0777 billing inequalities in IIP-0076/Brief, rejected tampered WS1 closures (EP4194548B1/US12049645B2/Beta-O2/US20240092844A1), rejected US siblings & stale 89.56-90.97 ambient cruise peak, rejected tampered WS6 v1.7.7 cruise_phase_extrema_window / ambient rows, and passed unmodified live artifacts identically across staged/installed layouts",
+          "test_id": "WAVE-T25"
+        },
+        {
+          "passed": true,
+          "summary": "Shared-gate & cross-IIP fail-closed regression guard rejected stripped Gate 28-A shared-gate c1_psc dependence disclosure across IIP-0076/DEC-158/website spec/GY-041/Brief; rejected decision-eligible-branch restriction or omitted :4464 independent regrowth precedence across IIP-0074/DEC-156/IIP-0076/DEC-158/GY-041/Brief; rejected stripped UCN0646 / reference origin (0, 0) / descent-plus-post-landing in IIP-0073/DEC-155, stripped evaluate_gate0v_composite_release.py / wetlab_contract.py in IIP-0074/DEC-156, reintroduced 'pending across 27 claims' / WO2023/US2025 NYU conflation / conflated '393/'900 expiry in IIP-0075/DEC-157, and stale '24/24 self-tests'; rejected tampered WS1 spelling/assignee/A1-27 closures, WS6 v1.7.7 post-cruise partition / shifted-probe / Host40 audit, and WS7 v2.13.0 audit flags / Gate 28-A dependence / WS7-T25; and passed unmodified live v1.13.0 artifacts identically across staged/installed layouts",
+          "test_id": "WAVE-T26"
+        },
+        {
+          "passed": true,
+          "summary": "v1.15.0 regression guard rejected tampered WS6 slab_thickness_scope / 81 um swelling / tau_n2=30 min assumption / physiological-estimate flag; rejected tampered WS1 CNRS EP3474911B1 Claim 1 vs Product Claim 13 closure & US 11,788,101 B2 'adjusted' qualifier in WS1/WS3/IIP-0074/DEC-156; rejected stripped slab/tau_n2/CNRS tokens in IIP-0073/DEC-155, stripped Gate 5 :4497/:4507 hold / standalone vs composite unregistered-ID holds / <=2.0% cross-activation & reintroduced 'zero cross-activation' in IIP-0074/DEC-156; rejected reintroduced 'ZFN-Validated'/'ZFN-validated' & 'remain in force until late 2033' in IIP-0075/DEC-157; rejected collapsed two-sentence trial-vs-graft-model separation on WEBSITE_TRACK2_V2_DELTA_SPEC.md L174/L180 in BOTH W7 and W9; rejected tampered WS7 6-cell AE shared-gate disclosure / E6_AE label / WS7-T26, stripped Arm-Z overlap & PMAIP1_KD knockdown wording, and stale v1.13.0/v1.7.6/v2.12.0/25-of-25/WAVE-T26 tokens; and passed unmodified live v1.14.0 artifacts identically across staged/installed layouts",
+          "test_id": "WAVE-T27"
+        },
+        {
+          "passed": true,
+          "summary": "v1.16.0 fail-closed regression guard rejected dropped/tampered WS6 v1.7.8 80.05 um sub-micron swelled probe & WS7 v2.14.0 WS7-T27 / single-round delta (`0.9802`) / 2-dp Strassen (`65.41`) flags; rejected reintroduced 'Primary-Register' & stripped 'Google Patents publication screening' in IIP-0073; rejected reintroduced 'Ensembl REST' & stripped 'UCSC LiftOver' / Gate 5 `1e-18` tolerance / `:4586` cutoff in IIP-0074/DEC-156/GY-041/Brief; rejected stripped or unqualified `EP3138910` in IIP-0075/DEC-157; rejected reintroduced `0.9802`/`[65.41, 71.82]` & stripped `0.9801`/`[65.40, 71.82]`/Dinic Strassen coupling footnotes (`d123`, `d4_mod`) in IIP-0076 & WS7 Report; rejected stripped or reordered Step 4A (`private_upstream_foldin`) before Step 4B (`--verify-public-bundle`) in WEBSITE_TRACK2_V2_DELTA_SPEC.md across BOTH W7 and W9; rejected stale `v1.15.0`/`Wave v1.14.0`/`v1.7.7`/`v2.13.0`/`26/26`/`WAVE-T27`/`:8841` tokens; and passed unmodified live v1.14.0 / WS6 v1.7.8 / WS7 v2.14.0 artifacts identically across staged/installed layouts",
+          "test_id": "WAVE-T28"
+        }
+      ],
+      "disk_writes": 0,
+      "passed": true,
+      "passed_tests": 28,
+      "total_tests": 28
+    },
+    "W1_governance_decollision_gy041_and_pubmed_cache": {
+      "decollision": {
+        "live_max_dec": 154,
+        "live_max_gate": 46,
+        "live_max_gy": 40,
+        "live_max_iip": 72,
+        "live_max_offgrid_guard": 29,
+        "mode": "staged",
+        "proposed_decs": [
+          "DEC-155",
+          "DEC-156",
+          "DEC-157",
+          "DEC-158"
+        ],
+        "proposed_gates": [
+          "GATE-47",
+          "GATE-48",
+          "GATE-49",
+          "GATE-50"
+        ],
+        "proposed_gys": [
+          "GY-041"
+        ],
+        "proposed_iips": [
+          "IIP-0073",
+          "IIP-0074",
+          "IIP-0075",
+          "IIP-0076"
+        ],
+        "proposed_offgrid_guards": [
+          "OFFGRID_GUARD_030"
+        ],
+        "zero_collision_verified": true
+      },
+      "gy040_canonical_key_count": 13,
+      "gy041_canonical_schema_match": true,
+      "gy041_canonical_sha256": "656c8a82419435adb96fd0d2c244e3a75238b6b26ba12fccd92d13658c537173",
+      "gy041_sub_rule_ids": [
+        "G41-A",
+        "G41-B",
+        "G41-C",
+        "G41-D",
+        "G41-E"
+      ],
+      "gy041_total_key_count": 15,
+      "gy041_verified_pmids": [
+        "11479593",
+        "11997516",
+        "14645543",
+        "17368483",
+        "18332182",
+        "18657508",
+        "30952805",
+        "37264229",
+        "38135691",
+        "38768856"
+      ],
+      "gy041_verified_pmids_count": 10,
+      "in_memory_merged_guardrails_count": 31,
+      "mode": "staged",
+      "parent_registry_metadata_foldin_verified": true,
+      "passed": true,
+      "pmid_verification_scope": "verified_against_pinned_ncbi_esummary_cache_14_records_plus_denylist",
+      "pubmed_cache_file": "iip_wave_drafts/pubmed_14_verified_esummary.json",
+      "pubmed_cache_records_verified": 14,
+      "pubmed_cache_sha256": "fc812499a04590b3b7a42557d5e66aa110e1fdb39deff7c4facfa18650e4cbb2",
+      "staged_docs_pmid_audit": {
+        "cache_records_count": 14,
+        "cited_by_file": {
+          "DEC_155_156_ENTRIES.md": [],
+          "DEC_157_158_ENTRIES.md": [
+            "17368483",
+            "19002164",
+            "40976248",
+            "9724744"
+          ],
+          "GRAVEYARD_ENTRY_GY041.json": [
+            "11479593",
+            "11997516",
+            "14645543",
+            "17368483",
+            "18332182",
+            "18657508",
+            "30952805",
+            "37264229",
+            "38135691",
+            "38768856"
+          ],
+          "IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md": [],
+          "IIP_0074_TRACK2_V2_OSH12_PD4_AAV6_AND_OPENSWITCH2.md": [
+            "11997516",
+            "14645543"
+          ],
+          "IIP_0075_TRACK2_V2_OPENFOKI_HET_V2_AND_CODA_OPEN_ZFP.md": [
+            "19002164",
+            "9724743",
+            "9724744"
+          ],
+          "IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md": [
+            "11479593",
+            "11997516",
+            "14645543",
+            "17368483",
+            "18332182",
+            "18657508",
+            "30952805",
+            "37264229",
+            "38135691",
+            "40976248"
+          ],
+          "WEBSITE_TRACK2_V2_DELTA_SPEC.md": [
+            "40976248"
+          ],
+          "ws3_public_section9p1_metadata.json": [
+            "11479593",
+            "11997516",
+            "14645543"
+          ]
+        },
+        "denylisted_pmid_hits": 0,
+        "distinct_pmids_cited": [
+          "11479593",
+          "11997516",
+          "14645543",
+          "17368483",
+          "18332182",
+          "18657508",
+          "19002164",
+          "30952805",
+          "37264229",
+          "38135691",
+          "38768856",
+          "40976248",
+          "9724743",
+          "9724744"
+        ],
+        "distinct_pmids_cited_count": 14,
+        "pmid_verification_scope": "verified_against_pinned_ncbi_esummary_cache_14_records_plus_denylist",
+        "uncached_pmid_hits": 0
+      },
+      "unique_offgrid_guard_030_prefix": true
+    },
+    "W2_public_rule_c3_hygiene_and_ws3_schema": {
+      "hg19_to_grch38_liftover_provenance": "UPSTREAM_CHECK_NOT_REPLAYED_FROM_EXCERPT_ONLY",
+      "leak_hits": 0,
+      "modality_and_schema_regex_patterns_enforced": 40,
+      "passed": true,
+      "pinned_upstream_table2_replay_attestation": {
+        "excerpt_sha256": "f870fe727f193f16d9f0b50cc53d665b40238cdf07ed625f564d80e7f554bca9",
+        "pinned_upstream_rows_verified": 37,
+        "source_free_layout_note": "upstream_staged_attestation_not_directly_replayed_in_source_free_layout"
+      },
+      "private_exact_value_prepub_audit_decoupled_to": "ws3_alphagenome2_safe_harbors/private_rule_c3_prepub_audit.py",
+      "private_quarantined_hashes_found": 0,
+      "public_files_scanned_pre_receipt": [
+        "iip_wave_drafts/DEC_155_156_ENTRIES.md",
+        "iip_wave_drafts/DEC_157_158_ENTRIES.md",
+        "iip_wave_drafts/GRAVEYARD_ENTRY_GY041.json",
+        "iip_wave_drafts/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md",
+        "iip_wave_drafts/IIP_0074_TRACK2_V2_OSH12_PD4_AAV6_AND_OPENSWITCH2.md",
+        "iip_wave_drafts/IIP_0075_TRACK2_V2_OPENFOKI_HET_V2_AND_CODA_OPEN_ZFP.md",
+        "iip_wave_drafts/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md",
+        "iip_wave_drafts/MORNING_EXECUTIVE_BRIEF.md",
+        "iip_wave_drafts/WEBSITE_TRACK2_V2_DELTA_SPEC.md",
+        "iip_wave_drafts/pubmed_14_verified_esummary.json",
+        "iip_wave_drafts/verify_iip0073_0076_wave.py",
+        "iip_wave_drafts/ws3_public_section9p1_metadata.json",
+        "ws1_patent_claim_charts/track2_v2_claim_chart_constraints.json",
+        "ws6_3d_fvm_h4_biophysics/run_ws6_4a_openv3_redesign.py",
+        "ws6_3d_fvm_h4_biophysics/ws6_4a_openv3_results.json",
+        "ws7_portfolio_verifier/WS7_PORTFOLIO_VERIFIER_REPORT.md",
+        "ws7_portfolio_verifier/verify_track2_v2_open80.py",
+        "ws7_portfolio_verifier/ws7_open80_receipt.json"
+      ],
+      "public_files_scanned_pre_receipt_count": 18,
+      "quarantined_table_row_hash_ban_enforced": true,
+      "receipt_scanned_post_serialization": true,
+      "table3_35row_contrast_provenance": "UPSTREAM_CHECK_NOT_REPLAYED_FROM_EXCERPT_ONLY",
+      "total_public_files_scanned_including_receipt": 19,
+      "ws3_public_json_schema_audit": {
+        "forbidden_ag2_json_keys_found": 0,
+        "forbidden_private_hash_keys_found": 0,
+        "top_level_key_count": 12,
+        "top_level_keys_match_allowlist": true,
+        "total_json_keys_audited": 1921
+      },
+      "zero_hardcoded_ag2_numbers_in_verifier": true,
+      "zero_private_quarantined_archive_fingerprints_enforced": true,
+      "zero_protected_derived_fingerprints_in_public_verifier": true
+    },
+    "W3_public_export_leaks_lf_and_ast_hygiene": {
+      "ast_hygiene": {
+        "all_scripts_pure_stdlib_only": true,
+        "scripts_audited": [
+          {
+            "ast_assert_nodes": 0,
+            "bare_except_nodes": 0,
+            "pure_stdlib_only": true,
+            "repo_relative_path": "iip_wave_drafts/verify_iip0073_0076_wave.py",
+            "sha256": "ab67e687eec8d60d2451f0c00dc9712d13fa0b8d3d15c8bb340f25255f300d85"
+          }
+        ],
+        "total_ast_assert_nodes": 0,
+        "total_bare_except_nodes": 0,
+        "zero_assert_and_zero_bare_except": true
+      },
+      "crlf_hits": 0,
+      "export_leak_hits": 0,
+      "files_scanned_pre_receipt": [
+        "iip_wave_drafts/DEC_155_156_ENTRIES.md",
+        "iip_wave_drafts/DEC_157_158_ENTRIES.md",
+        "iip_wave_drafts/GRAVEYARD_ENTRY_GY041.json",
+        "iip_wave_drafts/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md",
+        "iip_wave_drafts/IIP_0074_TRACK2_V2_OSH12_PD4_AAV6_AND_OPENSWITCH2.md",
+        "iip_wave_drafts/IIP_0075_TRACK2_V2_OPENFOKI_HET_V2_AND_CODA_OPEN_ZFP.md",
+        "iip_wave_drafts/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md",
+        "iip_wave_drafts/MORNING_EXECUTIVE_BRIEF.md",
+        "iip_wave_drafts/WEBSITE_TRACK2_V2_DELTA_SPEC.md",
+        "iip_wave_drafts/pubmed_14_verified_esummary.json",
+        "iip_wave_drafts/verify_iip0073_0076_wave.py",
+        "iip_wave_drafts/ws3_public_section9p1_metadata.json",
+        "ws1_patent_claim_charts/track2_v2_claim_chart_constraints.json",
+        "ws6_3d_fvm_h4_biophysics/run_ws6_4a_openv3_redesign.py",
+        "ws6_3d_fvm_h4_biophysics/ws6_4a_openv3_results.json",
+        "ws7_portfolio_verifier/WS7_PORTFOLIO_VERIFIER_REPORT.md",
+        "ws7_portfolio_verifier/verify_track2_v2_open80.py",
+        "ws7_portfolio_verifier/ws7_open80_receipt.json"
+      ],
+      "files_scanned_pre_receipt_count": 18,
+      "hallucinated_pmid_hits": 0,
+      "lf_only_utf8_verified": true,
+      "passed": true,
+      "portable_export_leak_patterns_enforced": 4,
+      "public_upstream_artifacts_scanned": [
+        "ws7_portfolio_verifier/verify_track2_v2_open80.py",
+        "ws7_portfolio_verifier/ws7_open80_receipt.json",
+        "ws7_portfolio_verifier/WS7_PORTFOLIO_VERIFIER_REPORT.md",
+        "ws6_3d_fvm_h4_biophysics/run_ws6_4a_openv3_redesign.py",
+        "ws6_3d_fvm_h4_biophysics/ws6_4a_openv3_results.json",
+        "ws1_patent_claim_charts/track2_v2_claim_chart_constraints.json"
+      ],
+      "pycache_or_pyc_count_entire_open80": 0,
+      "receipt_scanned_post_serialization": true,
+      "total_public_files_scanned_including_receipt": 19
+    },
+    "W4_cross_workstream_and_embedded_sha256_audit": {
+      "embedded_sha256_audit": {
+        "abbreviated_prefixes_verified": 70,
+        "per_file_occurrence_counts": {
+          "DEC_155_156_ENTRIES.md": 38,
+          "DEC_157_158_ENTRIES.md": 14,
+          "GRAVEYARD_ENTRY_GY041.json": 24,
+          "IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md": 28,
+          "IIP_0074_TRACK2_V2_OSH12_PD4_AAV6_AND_OPENSWITCH2.md": 45,
+          "IIP_0075_TRACK2_V2_OPENFOKI_HET_V2_AND_CODA_OPEN_ZFP.md": 71,
+          "IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md": 22,
+          "WEBSITE_TRACK2_V2_DELTA_SPEC.md": 11
+        },
+        "total_occurrences_verified": 253,
+        "unique_digests_verified": 71,
+        "unverified_count": 0
+      },
+      "ground_truth_digest_registry_size": 78,
+      "gy041_exact_provenance_bindings_verified": 14,
+      "gy041_subrule_evidence_artifacts_verified": 7,
+      "iip_provenance_table_row_bindings_verified": 36,
+      "passed": true,
+      "pinned_digests_verified_count": 13,
+      "primary_workstream_artifacts": {
+        "iip_wave_drafts/pubmed_14_verified_esummary.json": {
+          "sha256": "fc812499a04590b3b7a42557d5e66aa110e1fdb39deff7c4facfa18650e4cbb2",
+          "workstream": "GOV"
+        },
+        "iip_wave_drafts/ws3_public_section9p1_metadata.json": {
+          "sha256": "24582cbe37dd243bc879eb844d41382951940962b8c2ecdd1e9f31abd0af7d7f",
+          "workstream": "WS3"
+        },
+        "phase2_modal_gpu_runs/ws4_crispr_free_zfp_foki/WS4_TIER1_STRUCTURAL_REPORT.md": {
+          "sha256": "2db6e6f3ba2e2022d1394129203679f00b55ea4345d8fdc60b8227bd563cd90c",
+          "workstream": "WS4"
+        },
+        "phase2_modal_gpu_runs/ws4_crispr_free_zfp_foki/ws4_tier1_results.json": {
+          "sha256": "fc690771394700f24910a948d238dadfb4b3fa6f92d0d03f196b54c4fde9d369",
+          "workstream": "WS4"
+        },
+        "phase2_modal_gpu_runs/ws4_tier3_consensus/WS4_TIER3_CONSENSUS_REPORT.md": {
+          "sha256": "05b157e602becbfdc749e47628bdf616b42e0c91a4fdbada17e5bb8bc6412b94",
+          "workstream": "WS4"
+        },
+        "phase2_modal_gpu_runs/ws4_tier3_consensus/inputs/ws4_tier3_catalog.json": {
+          "sha256": "9fa0570fae5c2d46ce5b5365cc317a07c342242e20c6d9622754f96239a71bd4",
+          "workstream": "WS4"
+        },
+        "phase2_modal_gpu_runs/ws4_tier3_consensus/ws4_tier3_results.json": {
+          "sha256": "f40620e45e63fc78597f0a955386ad591ee7bc2ef1f77968604af15e26449afc",
+          "workstream": "WS4"
+        },
+        "phase2_modal_gpu_runs/ws5_open_biologics/gpu_cost_ledger.json": {
+          "sha256": "5b884ef7087a9f4ea5764c7fb9a46e8031e37e20d138e4c82c8aa03c914cb795",
+          "workstream": "WS5"
+        },
+        "phase2_modal_gpu_runs/ws5a_tier3_shield_switch2/gpu_cost_ledger.json": {
+          "sha256": "30a2f7a2c33f97d7cb1d737faeda154c20fe43b15150da423cbc9c741fb3a506",
+          "workstream": "WS5A"
+        },
+        "phase2_modal_gpu_runs/ws5a_tier3_shield_switch2/inputs/ws5a_tier3_manifest.json": {
+          "sha256": "23ec85052493e51a034c309e1eebb842c4b2baa76e83c3544c1bafc2d29ef9c2",
+          "workstream": "WS5A"
+        },
+        "phase2_modal_gpu_runs/ws5a_tier3_shield_switch2/ws5a_tier3_results.json": {
+          "sha256": "35395227aa3b39ff0cf0c1cb6068ae58714a4f6aff079c87760d40bd2f951d18",
+          "workstream": "WS5A"
+        },
+        "phase2_modal_gpu_runs/ws5b_tier3_fccap_nkcalm_donteat/gpu_cost_ledger.json": {
+          "sha256": "af4e9415eb1abd61186ae399b3fb731b244af9c26bd9a87bb8210f84afed5c34",
+          "workstream": "WS5B"
+        },
+        "phase2_modal_gpu_runs/ws5c_tier4_donteat/ws5c_donteat_results.json": {
+          "sha256": "5d33a3942fdae4078493d7e5ca51a027816b95c00b2262e4433673bbbe7ade6c",
+          "workstream": "WS5C"
+        },
+        "phase2_modal_gpu_runs/ws5c_tier4_fccap/ws5c_fccap_results.json": {
+          "sha256": "b63d709f723a826586fb2575012686f700a4bcab50be7db863e2ab365423b5eb",
+          "workstream": "WS5C"
+        },
+        "phase2_modal_gpu_runs/ws5c_tier4_nkcalm/ws5c_nkcalm_results.json": {
+          "sha256": "7e0087fa36dc1274ce922051b8425d585826fe7ceb997f82fb19947a7e1da270",
+          "workstream": "WS5C"
+        },
+        "phase2_modal_gpu_runs/ws5c_tier4_shield_v3/ws5c_shield_results.json": {
+          "sha256": "e524fcf0214dc5cba2bd24e332f3d4569f7c4415f4e1444bcd6c76f54c315007",
+          "workstream": "WS5C"
+        },
+        "ws1_patent_claim_charts/WS1_ROUND2_DELTA_REPORT.md": {
+          "sha256": "b29fa51b339bf84592c2268425ac6510da83bc8d6a4374533369ff59f6e694ab",
+          "workstream": "WS1"
+        },
+        "ws1_patent_claim_charts/WS1_VERBATIM_CLAIM_CHART_REPORT.md": {
+          "sha256": "e13b213f1ff8110540c2a4ed4622dba19185e155fe040ecf20c62009341932a9",
+          "workstream": "WS1"
+        },
+        "ws1_patent_claim_charts/fetched_patents_delta_r2.json": {
+          "sha256": "7777565f538b17dade8f699dddf9599d941d473a0862e24f44de61569398eba6",
+          "workstream": "WS1"
+        },
+        "ws1_patent_claim_charts/fetched_patents_raw.json": {
+          "sha256": "646bc0fe98e3dbff6d2d5d5c693d2c1568d5400eeb67669c75edc323b1993832",
+          "workstream": "WS1"
+        },
+        "ws1_patent_claim_charts/fetched_patents_supplemental_r3.json": {
+          "sha256": "cccbdb831ae68e3f32662511570d283caef03638ef39052cc86139e26ea9590e",
+          "workstream": "WS1"
+        },
+        "ws1_patent_claim_charts/track2_v2_claim_chart_constraints.json": {
+          "sha256": "388a585f5170407248b4a43bbf9a30fcc4bffcf898bfc751bfa2641376e44f8b",
+          "workstream": "WS1"
+        },
+        "ws2_cellgemma_local/ws2_cellgemma_local_results.json": {
+          "sha256": "818625b6b82bafae4d29e27538aea9f82938cc361b4a4c6b33c3b8aa5d353af1",
+          "workstream": "WS2"
+        },
+        "ws6_3d_fvm_h4_biophysics/run_ws6_4a_openv3_redesign.py": {
+          "sha256": "39f9fa227e7c6f2e7305c4336f784df29451810409381cec15fc06da0672bf93",
+          "workstream": "WS6"
+        },
+        "ws6_3d_fvm_h4_biophysics/ws6_4a_openv3_results.json": {
+          "sha256": "613bc7b28f07bbaddc9cb27c03965f514d10e1d9402ccd56ce17e93c613a34c6",
+          "workstream": "WS6"
+        },
+        "ws7_portfolio_verifier/WS7_PORTFOLIO_VERIFIER_REPORT.md": {
+          "sha256": "540f989cfdc527ab67fbf083cf3aa09bdb037d54576115879367c43bbcc6d1f7",
+          "workstream": "WS7"
+        },
+        "ws7_portfolio_verifier/verify_track2_v2_open80.py": {
+          "sha256": "d15a22a28d4595d931f8e499106674602887fa6c626b4610de6304c1e5184e53",
+          "workstream": "WS7"
+        },
+        "ws7_portfolio_verifier/ws7_open80_receipt.json": {
+          "sha256": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
+          "workstream": "WS7"
+        }
+      },
+      "primary_workstream_artifacts_verified_count": 28,
+      "private_ws3_archive_required": false
+    },
+    "W5_ws4_openfoki_het_v1_primary_393_900_and_fusions": {
+      "foki_sequences_verified_count": 5,
+      "foki_verified": {
+        "FokI_WT": {
+          "catalytic_triad_overlap": "0/3",
+          "length_aa": 196,
+          "mutations": [],
+          "sangamo_us10640790_overlap": "0/8",
+          "sha256": "7cb89846a1779db3b30dc7122991939c7922cb322d21cbf29ae0c4390ba3f74d",
+          "us10975393_us11827900_claim1_hits": [],
+          "us10975393_us11827900_claim1_literal_overlap": "0/33"
+        },
+        "OpenFokI-Het-v1_L": {
+          "catalytic_triad_overlap": "0/3",
+          "length_aa": 196,
+          "mutations": [
+            "R447E",
+            "R534E"
+          ],
+          "sangamo_us10640790_overlap": "0/8",
+          "sha256": "cb298c4598b760d29c6b1fa8b6aa65dee7a11be3eaf6267482cdaa786d1e3e2c",
+          "us10975393_us11827900_claim1_hits": [],
+          "us10975393_us11827900_claim1_literal_overlap": "0/33"
+        },
+        "OpenFokI-Het-v1_R": {
+          "catalytic_triad_overlap": "0/3",
+          "length_aa": 196,
+          "mutations": [
+            "I479K",
+            "E491K"
+          ],
+          "sangamo_us10640790_overlap": "0/8",
+          "sha256": "41eabe7f7e85cc62fbae7ce7ca17a9682c5c2b1c8202b0fb0103d96fbdbe6512",
+          "us10975393_us11827900_claim1_hits": [],
+          "us10975393_us11827900_claim1_literal_overlap": "0/33"
+        },
+        "OpenFokI-Het-v2_L": {
+          "catalytic_triad_overlap": "0/3",
+          "length_aa": 196,
+          "mutations": [
+            "R447D",
+            "R534E"
+          ],
+          "sangamo_us10640790_overlap": "0/8",
+          "sha256": "e954274335163f28b2a0bfd304cc8248f0fbda953236caabb69317502163116c",
+          "us10975393_us11827900_claim1_hits": [],
+          "us10975393_us11827900_claim1_literal_overlap": "0/33"
+        },
+        "OpenFokI-Het-v2_R": {
+          "catalytic_triad_overlap": "0/3",
+          "length_aa": 196,
+          "mutations": [
+            "E491R",
+            "Q531R"
+          ],
+          "sangamo_us10640790_overlap": "0/8",
+          "sha256": "d32c7c7f101c96a558fb57650711aeaf97a0aeeb8ea6d24bf72e704a26700860",
+          "us10975393_us11827900_claim1_hits": [
+            "Q531R"
+          ],
+          "us10975393_us11827900_claim1_literal_overlap": "1/33"
+        }
+      },
+      "full_length_fusions_verified": {
+        "ZFN_B2M_L_HetV1_L": {
+          "foki_domain": "OpenFokI-Het-v1_L",
+          "handel_linker": "LRGS",
+          "length_aa": 372,
+          "sha256": "6134d02471a18e55931831da1b7acb285ab371eeeb3703cea1c3b4cdc4866b50",
+          "tgkkts_excised": true,
+          "zfp_core_1_172": "ZFP6_B2M_L"
+        },
+        "ZFN_B2M_R_HetV1_R": {
+          "foki_domain": "OpenFokI-Het-v1_R",
+          "handel_linker": "LRGS",
+          "length_aa": 372,
+          "sha256": "abae81f4bd877d353974d6446fd136a14497235cc2670542b26e438a19d19c67",
+          "tgkkts_excised": true,
+          "zfp_core_1_172": "ZFP6_B2M_R"
+        },
+        "ZFN_CIITA_L_HetV1_L": {
+          "foki_domain": "OpenFokI-Het-v1_L",
+          "handel_linker": "LRGS",
+          "length_aa": 372,
+          "sha256": "4f45f991f1e68c6b9f83fea8040dd1ccffce688552b640f8919ba3b5259431be",
+          "tgkkts_excised": true,
+          "zfp_core_1_172": "ZFP6_CIITA_L"
+        },
+        "ZFN_CIITA_R_HetV1_R": {
+          "foki_domain": "OpenFokI-Het-v1_R",
+          "handel_linker": "LRGS",
+          "length_aa": 372,
+          "sha256": "0e0a1fe41e05a27e96e3d2c5dc6ba75495cf4c3d0c80bdfb552df3ede50dc40b",
+          "tgkkts_excised": true,
+          "zfp_core_1_172": "ZFP6_CIITA_R"
+        },
+        "ZFN_OSH1_L2_HetV1_L": {
+          "foki_domain": "OpenFokI-Het-v1_L",
+          "handel_linker": "LRGS",
+          "length_aa": 372,
+          "sha256": "1e9a7aa171e02a1ec2c4144aa18fcac12bd1f2083c7dc330ef28165e242ffa7d",
+          "tgkkts_excised": true,
+          "zfp_core_1_172": "ZFP6_OSH1_L2"
+        },
+        "ZFN_OSH1_R2_HetV1_R": {
+          "foki_domain": "OpenFokI-Het-v1_R",
+          "handel_linker": "LRGS",
+          "length_aa": 372,
+          "sha256": "439f1b8379915825c9b779b7722dde2285bc8b61e270609f6ce584926dd35fa2",
+          "tgkkts_excised": true,
+          "zfp_core_1_172": "ZFP6_OSH1_R2"
+        },
+        "ZFN_OSH2_L_HetV1_L": {
+          "foki_domain": "OpenFokI-Het-v1_L",
+          "handel_linker": "TGAAARA",
+          "length_aa": 375,
+          "sha256": "3a3f82a39f6eec1041e38c387c91303891d5f614831277dd082dd4792efbf872",
+          "tgkkts_excised": true,
+          "zfp_core_1_172": "ZFP6_OSH2_L"
+        },
+        "ZFN_OSH2_R_HetV1_R": {
+          "foki_domain": "OpenFokI-Het-v1_R",
+          "handel_linker": "TGAAARA",
+          "length_aa": 375,
+          "sha256": "daa2cd9a06a535e2b78c8633c7234d1732b12f91f594a459a3b6ecdb10857028",
+          "tgkkts_excised": true,
+          "zfp_core_1_172": "ZFP6_OSH2_R"
+        }
+      },
+      "full_length_het_v1_fusions_verified_count": 8,
+      "het_v1_catalytic_triad_overlap": "0/3",
+      "het_v1_us10640790_overlap": "0/8",
+      "het_v1_us10975393_us11827900_claim1_literal_overlap": "0/33",
+      "het_v2_status": "US_HELD_US10975393B2_US11827900B2",
+      "het_v2_us10975393_us11827900_claim1_literal_hits": [
+        "Q531R"
+      ],
+      "passed": true,
+      "promoted_provisional_primary": "OpenFokI-Het-v1",
+      "scope": "full_staging_with_verbatim_r3_corpus",
+      "supplemental_r3_verbatim_claim1_audit": {
+        "supplemental_r3_records_total": 14,
+        "us12766298b2_http_status": 404,
+        "us12766298b2_preliminary_flagged": true,
+        "verbatim_393_900_verified": {
+          "US10975393B2": {
+            "http_status": 200,
+            "matches_33_of_33_reference": true,
+            "openfoki_het_v1_literal_hits": 0,
+            "parsed_claim1_mutations_count": 33,
+            "q531r_and_s446d_verbatim_hit": true
+          },
+          "US11827900B2": {
+            "http_status": 200,
+            "matches_33_of_33_reference": true,
+            "openfoki_het_v1_literal_hits": 0,
+            "parsed_claim1_mutations_count": 33,
+            "q531r_and_s446d_verbatim_hit": true
+          }
+        }
+      },
+      "zfp_sequences_verified_count": 8,
+      "zfp_verified": {
+        "ZFP6_B2M_L": {
+          "cys_count": 12,
+          "length_aa": 178,
+          "sha256": "1eaf7d7234bd4d19df62364145c2f5936518b4879c56223610817662fa861c88"
+        },
+        "ZFP6_B2M_R": {
+          "cys_count": 12,
+          "length_aa": 178,
+          "sha256": "e82dd0eb5e386d21e4a115d4072dc2df0615c24260f74efda6d187ff46ac2787"
+        },
+        "ZFP6_CIITA_L": {
+          "cys_count": 12,
+          "length_aa": 178,
+          "sha256": "603d9bc43ef872d03c4224929a3dd4a6192a1f328a930d74138dfdd952283060"
+        },
+        "ZFP6_CIITA_R": {
+          "cys_count": 12,
+          "length_aa": 178,
+          "sha256": "418ca9fad3c646c1db518e843326bd9c39783eeb6acecd41f63f87440f3f2f65"
+        },
+        "ZFP6_OSH1_L2": {
+          "cys_count": 12,
+          "length_aa": 178,
+          "sha256": "004368017d0aa72200dc6dc3a71c36efaf1546e63691cea7ac195ff207f5cbf9"
+        },
+        "ZFP6_OSH1_R2": {
+          "cys_count": 12,
+          "length_aa": 178,
+          "sha256": "89c28f5d7e597b8e5677ee920bc1e42230d0ddb8b308d4388d2e08ad226d33ae"
+        },
+        "ZFP6_OSH2_L": {
+          "cys_count": 12,
+          "length_aa": 178,
+          "sha256": "a9b48a69147b5b376c5a18c163d2c23718c7f28a9785a54993913fcf4bec93fa"
+        },
+        "ZFP6_OSH2_R": {
+          "cys_count": 12,
+          "length_aa": 178,
+          "sha256": "3838937e94732fe6e62057f0870ea2ddc78e88ce24242a6a4b02403db485a82a"
+        }
+      }
+    },
+    "W6_ws3_diploid_ucsc_public_and_ws5a_openswitch2": {
+      "all_donors_le_4700_bp": true,
+      "all_donors_zero_wo2015138852_hits_minhd_2": true,
+      "copies_per_diploid_locus_max": 2,
+      "decoupled_from_private_ws3_json": true,
+      "diploid_phased_genotype_map_verified": true,
+      "donors_verified": {
+        "DIAG_OSH1_PGK1_VTCN1_PD4": {
+          "canonical_locus": "OSH-1",
+          "itr_to_itr_bp": 2633,
+          "itr_to_itr_sha256": "835d8fefb0cd2b00d253384fa77feaa66b814fd5d86e30f84075cb8e75d505d0",
+          "le_4700_bp": true,
+          "payload_sha256": "fa51d57f06a6532c7477a56a622700ffb83bd4174f4ab98caba930ddb42820fb",
+          "wo2015138852_hits": 0,
+          "wo2015138852_min_hd": 2
+        },
+        "OSH1_IL1RN": {
+          "canonical_locus": "OSH-1",
+          "itr_to_itr_bp": 2318,
+          "itr_to_itr_sha256": "e324097e76ecc7afaa7e2e3efbf54f9a718e52aff99299af859cfb3c58309ebe",
+          "le_4700_bp": true,
+          "payload_sha256": "394fd6ee04a8e30105c8bade779547639827b4d825efff502b5739537ff1c0ee",
+          "wo2015138852_hits": 0,
+          "wo2015138852_min_hd": 2
+        },
+        "OSH1_Switch1": {
+          "canonical_locus": "OSH-1",
+          "itr_to_itr_bp": 2915,
+          "itr_to_itr_sha256": "7e2c7144499e3822a12397d84152cc374261e3d4ea39ef64e417a58a39347bc7",
+          "le_4700_bp": true,
+          "payload_sha256": "1002d86df501da263c0bba80aadafd2fe02da51b7c3b2a637b2410a6b2c6cffa",
+          "wo2015138852_hits": 0,
+          "wo2015138852_min_hd": 2
+        },
+        "OSH1_VTCN1": {
+          "canonical_locus": "OSH-1",
+          "itr_to_itr_bp": 2563,
+          "itr_to_itr_sha256": "a31d7520596946887ba1dcc90fa9a7a7c6d8ea3b3c61c161d627721d9c963219",
+          "le_4700_bp": true,
+          "payload_sha256": "f3eda39c0a78689e96446d7b6a667168de611b627ee3692b7afdf0420362bdbb",
+          "wo2015138852_hits": 0,
+          "wo2015138852_min_hd": 2
+        },
+        "OSH2_DivGuard_ONullOnly": {
+          "canonical_locus": "OSH-2",
+          "itr_to_itr_bp": 2906,
+          "itr_to_itr_sha256": "f4950782ef2d24371fdbeb933ab1443d52d3107511655d77fe563e5798fbebf7",
+          "le_4700_bp": true,
+          "payload_sha256": "4238acef88123bc724ccf0f26243b3180e00ecb519da516f87833e0f399821e0",
+          "wo2015138852_hits": 0,
+          "wo2015138852_min_hd": 2
+        },
+        "OSH2_FSP1": {
+          "canonical_locus": "OSH-2",
+          "itr_to_itr_bp": 2906,
+          "itr_to_itr_sha256": "f5b6c4c22cbd0ea08852cb94b4d98d5e7364f820da994aae76996c1f03640269",
+          "le_4700_bp": true,
+          "payload_sha256": "e772bf0a1cd642c3cea853950b1c6434e5624fdf199ba585c1ee8d14f00242e7",
+          "wo2015138852_hits": 0,
+          "wo2015138852_min_hd": 2
+        },
+        "OSH2_Switch2_C_Cterm": {
+          "canonical_locus": "OSH-2",
+          "itr_to_itr_bp": 3578,
+          "itr_to_itr_sha256": "e37269e73411a5cfd6f89772e9303303110d50c1c2bfa9a90c13df8780469141",
+          "le_4700_bp": true,
+          "payload_sha256": "8b48a33dd0395b3d8d3c856cd045693f86698bf0efc37dfd5f25caf7b334e3ed",
+          "wo2015138852_hits": 0,
+          "wo2015138852_min_hd": 2
+        },
+        "OSH2_Switch2_D_Cterm_DEVDGGSP": {
+          "canonical_locus": "OSH-2",
+          "itr_to_itr_bp": 3602,
+          "itr_to_itr_sha256": "e8e3a72e257dc7e7ba8ae8b9f8048e06056832ae8d6dbfd46e123e3f52092b01",
+          "le_4700_bp": true,
+          "payload_sha256": "30a02f62dad7855789771c79d7d79479e8563cb3e63ea48a7ff5d7f0255c1100",
+          "wo2015138852_hits": 0,
+          "wo2015138852_min_hd": 2
+        }
+      },
+      "evaluate_gate0v_ap1903_only_and_second_dual_trigger_hold_verified": true,
+      "icasp8_effector_measurement_contract_hold_verified": true,
+      "insulators_verified": {
+        "PD_CTCF_L_HBB5HS5_80_DIV": {
+          "gc_pct": 47.5,
+          "length_bp": 80,
+          "max_hp": 3,
+          "motif_cpgs": 0,
+          "sha256": "1af176b409cd5261550a70c56059b93f1897be6f6aa763b025d45ca7f5bc2b9a",
+          "total_cpgs": 0
+        },
+        "PD_CTCF_R_MYCMINE_80_DIV": {
+          "core41_cpgs": 0,
+          "gc_pct": 53.75,
+          "length_bp": 80,
+          "max_hp": 3,
+          "motif_cpgs": 0,
+          "sha256": "e0d97f8ddfb9ebc7870b06e1b6099a8d67ce2285e20b22b2d5eaaa6f6d51eda3",
+          "total_cpgs": 6
+        }
+      },
+      "locked_donors_verified_count": 7,
+      "openswitch2_aa_lock": {
+        "Switch2_C_Cterm": {
+          "aa_sha256": "55bb4c198d21233e109be2ffa75593d42c704710b175351c72f3e68795d63314",
+          "donor_id": "OSH2_Switch2_C_Cterm",
+          "length_aa": 597,
+          "three_engine_homodimer_oht_distinct": true,
+          "translated_cds_exact_match_public_lock": true,
+          "translated_cds_exact_match_ws5a_manifest": true
+        },
+        "Switch2_D_Cterm_DEVDGGSP": {
+          "aa_sha256": "b3f552069a7a717c00902707a00f76a566887dedae14295ce99ca90cc0b32673",
+          "donor_id": "OSH2_Switch2_D_Cterm_DEVDGGSP",
+          "length_aa": 605,
+          "three_engine_homodimer_oht_distinct": true,
+          "translated_cds_exact_match_public_lock": true,
+          "translated_cds_exact_match_ws5a_manifest": true
+        }
+      },
+      "openswitch2_md_5ns_final_clashes": 0,
+      "passed": true,
+      "primary_ws3_source": "iip_wave_drafts/ws3_public_section9p1_metadata.json",
+      "private_ws3_archive_required": false,
+      "rule_c3_raw_alphagenome2_scores_exported": false,
+      "stage0_backup_donors_verified_count": 1,
+      "ucsc_hg38_phastcons_and_rmsk_tracks_verified": {
+        "OSH-1": {
+          "backup_800bp_rmsk_bp": 0,
+          "canonical_800bp_rmsk_bp": 0,
+          "phastcons100way_max": 0.88189,
+          "phastcons100way_mean": 0.0147,
+          "phastcons100way_min": 0.0,
+          "primary_recentered_800bp_rmsk_bp": 0,
+          "window_sha256": "6c22660f7c4800b81bda7e4df1feef7163617f19edbd8931475999cebde03518"
+        },
+        "OSH-2": {
+          "backup_800bp_rmsk_bp": 10,
+          "canonical_800bp_rmsk_bp": 9,
+          "phastcons100way_max": 0.496063,
+          "phastcons100way_mean": 0.0045,
+          "phastcons100way_min": 0.0,
+          "primary_recentered_800bp_rmsk_bp": 27,
+          "window_sha256": "c839b61d9f75841ed6877968172fa6111e135412f47b5af29ebcd7d37031f4bc"
+        }
+      },
+      "unoccupied_osh2b_3site_held_outside_g48_05_verified": true,
+      "us11788101_table2_clearance_provenance": "ws3_public_metadata_grch38_intervals_not_direct_verbatim_table2_replay",
+      "us11788101_table2_loci_cleared_in_ws3_metadata": "37/37",
+      "ws3_governance_and_ucsc_digest_audit": {
+        "exact_inverted_repeat_matches_ge_10bp": 0,
+        "governed_editor_candidate_both_loci": "OpenFokI-Het-v1",
+        "governed_zfn_pair_ids": {
+          "OSH-1": "ZFP6_OSH1_L2/R2 + OpenFokI-Het-v1 (provisional US+global primary)",
+          "OSH-2": "ZFP6_OSH2_L/R + OpenFokI-Het-v1 (provisional US+global primary)"
+        },
+        "osh1_ucsc_501bp_window_sha256_verified": true,
+        "osh2_ucsc_501bp_window_sha256_verified": true,
+        "ucsc_display_1based_vs_api_0based_half_open_verified": true,
+        "unoccupied_osh2b_3site_held_outside_g48_05_verified": true,
+        "unoccupied_osh2b_3site_ws7_credit": 0.0,
+        "us11788101b2_anticipated_expiration_2037_03_29_verified": true,
+        "window_sha256_canonicalization_verified": true,
+        "withdrawn_snapback_and_methylation_overclaims_absent": true
+      },
+      "zero_private_quarantined_source_hash_in_public_metadata": true
+    },
+    "W7_ws6_v1p7_8_and_ws7_v2p14_two_tier_earned_parity": {
+      "blanket_ip_clearance_prohibition_audit": {
+        "blanket_ip_hits": 0,
+        "files_audited_count": 12,
+        "kyoto_cira_licensed_hits": 0,
+        "retired_odds_baseline_quotes_exempted": 1,
+        "zero_licence_hits": 0
+      },
+      "cross_iip_governance_audit": {
+        "g48_07_universal_25_adverse_hard_stop_verified": true,
+        "iip0073_dec155_slab_tau_n2_cnrs_and_ucn0646_verified": true,
+        "iip0073_submicron_80p05um_and_google_patents_screening_verified": true,
+        "iip0074_dec156_gate5_missing_denom_gate0v_unreg_cross_act_and_us11788_verified": true,
+        "iip0074_dec156_ucsc_liftover_unverified_and_gate5_1e18_tolerance_verified": true,
+        "iip0075_dec157_ep3138910_unverified_and_us10731181_scoped_verified": true,
+        "iip0075_dec157_proposed_zfn_protocol_gate46_crispr_terms_and_g49_03_verified": true,
+        "iip0076_dec158_gy041_webspec_6cell_g28a_armz_and_pmaip1_kd_verified": true,
+        "iip0076_single_round_0p9801_65p40_and_dinic_strassen_footnotes_verified": true,
+        "website_step4a_private_foldin_before_step4b_verified": true,
+        "website_two_sentence_trial_vs_graft_model_separation_verified": true,
+        "ws4_t3_report_supersession_verified": true,
+        "ws7_report_v2p14_t27_6cell_g28a_and_v1p7_8_propagation_verified": true,
+        "zero_stale_pre_v1p13_version_extrema_and_regressions_verified": true,
+        "zero_stale_pre_v1p14_version_extrema_and_polish_regressions_verified": true
+      },
+      "dec157_158_numeric_checks_verified_count": 11,
+      "iip0073_and_dec155_verbatim_earned_pcts": {
+        "E0_1b_0p50": "61.8007%",
+        "E0_NoPDL1_0p50": "55.7226%",
+        "E1a_PlusR2_0p50": "59.3667%",
+        "E1b_1a_0p50": "61.6917%",
+        "E1b_1b_0p50": "61.7162%",
+        "E1b_fixed_0p50": "61.2205%"
+      },
+      "iip0076_expanded_numeric_checks_verified_count": 29,
+      "passed": true,
+      "website_spec_43_keys_verified": true,
+      "website_spec_max_diff_pp": 0.0,
+      "ws1_claim_chart_constraints_audit": {
+        "cnrs_ep3474911b1_claim1_vs_claim13_and_us11383008b2_separated_verified": true,
+        "harvard_archived_grants_verified_count": 5,
+        "harvard_gsis_not_blanket_coverage_verified": true,
+        "harvard_us_commercial_hold_until": "2034-10-14",
+        "janssen_ucn0646_vs_unc0646_verified": true,
+        "round10_cornell_us12559867b2_status": "UNRESOLVED_PENDING_OPERATIVE_FORMULA_RETRIEVAL_AND_WRITTEN_COUNSEL_REVIEW",
+        "round10_us20240092844a1_status": "PROVISIONAL_FAMILY_HOLD_ARCHIVED_A1_PUBLICATION_ONLY",
+        "round10_wo2018039448a1_status": "PROVISIONAL_FAMILY_HOLD_NO_VERBATIM_RECORD_IN_FROZEN_CORPORA",
+        "round10_ws1_closures_verified": true,
+        "round11_beta_o2_separately_charted_grants_verified_count": 3,
+        "round11_janssen_ep4194548b1_status": "UNRESOLVED_PENDING_OPERATIVE_CLAIM_RETRIEVAL_AND_WRITTEN_COUNSEL_REVIEW",
+        "round11_us20240092844a1_status": "PROVISIONAL_FAMILY_HOLD_ARCHIVED_A1_CLAIM1_VERBATIM_ONLY",
+        "round11_us20240092844a1_verbatim_claims_retained": [
+          1
+        ],
+        "round11_vertex_us12049645b2_claim13_independent_verified": true,
+        "round11_ws1_closures_verified": true,
+        "round9_harvard_gsis_screening_trigger_classification": "CONSERVATIVE_FTO_SCREENING_TRIGGER_NOT_STANDALONE_COVERAGE_DEFINITION",
+        "sangamo_393_900_expiry_separation_verified": true,
+        "spelling_assignee_and_a1_count_closures_verified": true,
+        "us11788101b2_anticipated_expiration_2037_03_29_zero_adjusted_verified": true,
+        "us20250191685a1_declared_count_27_claim1_only_verified": true,
+        "ws1_schema_version": "track2_v2_ws1_claim_chart_constraints_v1.3.0_round5_reconciled",
+        "zfdesign_assignee_separation_verified": true
+      },
+      "ws6_689p4_all_3_meshes_fail_cruise_le_160": true,
+      "ws6_aggregate_device_status": "CANDIDATE_LEAD_HELD_PENDING_G47_02_EMPIRICAL_PERIFUSION_AND_G47_05_PRESSURE_ENVELOPE",
+      "ws6_ambient_only_6_rows_cruise_bounds_verified": true,
+      "ws6_ambient_only_cruise_max_core_po2_mmhg": 61.71,
+      "ws6_ambient_only_cruise_peak_cluster_po2_range_mmhg": [
+        54.89,
+        56.3
+      ],
+      "ws6_ast_assert_nodes": 0,
+      "ws6_aviation_full_cycle_pass_count": 0,
+      "ws6_aviation_peak_cluster_po2_range_mmhg": [
+        224.09,
+        228.91
+      ],
+      "ws6_aviation_time_above_160_h_range": [
+        0.83,
+        11.18
+      ],
+      "ws6_b0_13p58_lateral_origin_qualification_verified": true,
+      "ws6_b1_assembled_membrane_kinetics_status": "PENDING_G47_02_EMPIRICAL_PERIFUSION",
+      "ws6_brush_model_parameter_scope": "NOMINAL_3P0_UM_BRUSH_THICKNESS_AND_NOMINAL_MODELED_PERMEABILITY_ONLY_ACCEPTED_MANUFACTURING_RANGE_COVERED_BY_G47_02_AND_G47_03_EMPIRICAL_QUALIFICATION",
+      "ws6_canister_8atm_pass_vs_8bar_abs_fail_verified": true,
+      "ws6_canister_autonomy_comparator_tolerance_h": 0.0,
+      "ws6_canister_ideal_36h_47p955ml_scope_status": "PASS_NOMINAL_65UM_CENTERED_MONOLAYER_Z0_TESTED_MESHES_AND_LATERAL_ORIGINS_FROZEN_32X32X28_ONLY_UNRESOLVED_NUMERICAL_MARGIN_ACROSS_64_TO_65UM_BAND_VIRIAL_PASSES_ALL_3_OFF_CENTER_HELD_G47_03",
+      "ws6_canister_just_below_boundary_rejected": true,
+      "ws6_cluster_max_po2_definition": "WHOLE_CLUSTER_MAX_OF_VOXEL_CENTERS_AND_RECONSTRUCTED_FV_INTERFACE_FACES",
+      "ws6_co2_free_binary_o2_n2_humidification_equivalent": false,
+      "ws6_coarse_28x28x24_interp_no_overlap_gap_mmhg": 4.0426,
+      "ws6_cruise_phase_extrema_window": "STRICTLY_CRUISE_PHASE_ONLY_EXCLUDING_T0_AND_CLIMB",
+      "ws6_day0_bed12_fbr0_counterexample_failures_verified": true,
+      "ws6_fbr_1x_ceiling_for_t50_le_3p00min_um": 13.58,
+      "ws6_flight_counts_24_eq_18_const_plus_6_ambient_verified": true,
+      "ws6_flight_dual_limit_convergence_status": "WHOLE_CLUSTER_CENTER_AND_INTERFACE_MAX_EXCEEDS_160_ON_ALL_3_TESTED_MESHES_AT_689P4MMHG_UNCONVERGED_FULL_CYCLE_FLIGHT_HELD_G47_05",
+      "ws6_flight_qualification_status": "CONDITIONAL_FLIGHT_DAY0_AND_RAPID_GT_800M_ASCENT_HOLD_PENDING_G47_05",
+      "ws6_g47_05_hyperoxia_rule_unified": "STRICT_FULL_CYCLE_CLUSTER_PEAK_LE_160P0_MMHG_ZERO_EXCURSION_ALLOWANCE_TIME_ABOVE_160_DIAGNOSTIC_ONLY",
+      "ws6_ground_pressure_envelope_status": "PASS_ENGRAFTED_BED25_FBR15_TESTED_DISCRETE_LINEAR_SCHEDULES_ONLY_UNTESTED_RATES_NONLINEAR_WAVEFORMS_AND_DAY0_BED12_HELD_G47_05",
+      "ws6_ground_pressure_waveform_scope": "TESTED_DISCRETE_LINEAR_AMBIENT_PRESSURE_SCHEDULES_ONLY_UNTESTED_RATES_AND_NONLINEAR_WAVEFORMS_HELD_G47_05",
+      "ws6_host40_descent_vs_post_landing_min": {
+        "h0p5mm": [
+          8.07,
+          42.75
+        ],
+        "h1p0mm": [
+          8.17,
+          67.37
+        ]
+      },
+      "ws6_layer4_parity_verified": true,
+      "ws6_mesh_independent_no_overlap_proven": false,
+      "ws6_n2_equilibration_tau_assumption_min": 30.0,
+      "ws6_n2_equilibration_tau_sensitivity_900m_40min_verified": true,
+      "ws6_nonlinear_1000m_90min_cubic_h1p0_fails": true,
+      "ws6_nonlinear_1000m_90min_quadratic_h1p0_fails": true,
+      "ws6_off_center_axial_and_lateral_phase_sizing_status": "HELD_PENDING_G47_02_EMPIRICAL_PERIFUSION_AND_G47_03_OFF_CENTER_CONVERGED_OR_MEASURED_DEMAND",
+      "ws6_operating_point_plus10_sensitivity_verified": true,
+      "ws6_passes_both_18x18x24_and_24x24x32_all_3_diameters": true,
+      "ws6_passive_only_leak_pp_max": 0.0,
+      "ws6_patch_revision": "v1.7.8_remediated_swelled_slab_thickness_tested_failures_and_hold_scope",
+      "ws6_placement_geometry_scope": "CENTERED_MONOLAYER_Z0_REFERENCE_LATERAL_ORIGIN_TESTED_MESHES_ONLY_SHIFTED_0P07_VOXEL_COARSE_FAIL_SEPARATELY_DISCLOSED",
+      "ws6_po2_extrema_comparison_precision": "FULL_FLOAT64_UNROUNDED_ROUND_ONLY_ON_DISPLAY",
+      "ws6_po2_extrema_full_precision_self_check_verified": true,
+      "ws6_post_cruise_phase_partition": "EXPLICIT_DESCENT_ONLY_20MIN_AND_POST_LANDING_160MIN_SEPARATED_WITH_COMBINED_DESCENT_PLUS_POST_LANDING_LABELED",
+      "ws6_post_flight_descent_and_post_landing_audit_verified": true,
+      "ws6_pressure_ramp_sign_convention_verified": true,
+      "ws6_promoted_sole_buildable_lead": null,
+      "ws6_promoted_sole_idealized_b0_candidate_lead": "G4_Dual80_2500_200cm2_p100_WIN_A_PosG",
+      "ws6_release_exception_13p66um_withdrawn": true,
+      "ws6_rsa_narrow_band_feasible_range_um": "64.0-65.0",
+      "ws6_rsa_passing_diameters_um": [
+        64.0,
+        64.5,
+        65.0
+      ],
+      "ws6_rsa_qualifying_flag_aligned_with_g47_01_98pct": true,
+      "ws6_rsa_wall_margin_infeasible_65p5_67p0_verified": true,
+      "ws6_slab_thickness_scope": "NOMINAL_80P0_UM_SLAB_THICKNESS_ONLY_SWELLED_GT_80P0_TO_85P0_UM_HELD_G47_02_G47_03",
+      "ws6_slab_thickness_swelling_sensitivity_audit_verified": true,
+      "ws6_sole_unified_full_band_b0_fbr_1x_upper_bound_um": 13.58,
+      "ws6_tabulated_lookup_range_mmhg": [
+        0.5,
+        260.0
+      ],
+      "ws6_tested_discrete_linear_ground_schedules_count": 15,
+      "ws6_us5705583a_crosslinking_separated_from_linear_brush": true,
+      "ws6_v178_submicron_swelled_probe_verified": true,
+      "ws6_wall_flux_full_grid_low_po2_errors_verified": true,
+      "ws7_portable_payload_sha256": "c32470e79234558bbb6e57dcd7cef78537ccfb48ccbb4182f7c4deaae9cc90a7",
+      "ws7_zero_credit_audit": {
+        "arm_z_h3_coupling_sensitivity_verified": true,
+        "canonical_bank_complete_construct_identity_verified": true,
+        "canonical_bank_identity_registry_enforced": true,
+        "closed_arm_key_schema_enforced_scoring_and_serialization": true,
+        "closed_arm_non_occupancy_key_count": 32,
+        "d_open_h2_locked_0p92_count": 22,
+        "design_a_drift_pp": 0.0,
+        "design_a_pct": 26.9961,
+        "distinct_canonical_bank_ids_and_roster_parity_verified": true,
+        "e0_eq_m0_phi_0p50_pct": 61.8007,
+        "e0_no_pdl1_pre_g48_2r_pct": 55.7226,
+        "e1a_plus_r2_3passive_pct": 59.3667,
+        "e1b_plus_4a_4route_pct": 61.7162,
+        "earned_policy_mode_coupled_entry_point_verified": true,
+        "explicit_allele_occupancy_representation_uniform_4site_completeness_verified": true,
+        "explicit_allele_occupancy_type_and_canonical_agreement_verified": true,
+        "fixed_joint_exclusive_arm_pp_verified": true,
+        "future_wave3_claimed_in_iip0073_0076": false,
+        "gate28a_ae_downside_dependence_disclosed_and_labeled": true,
+        "gate28a_e6_ae_5arm_shared_gate_label_verified": true,
+        "gate28a_eligible_psc_only_invariance_verified": true,
+        "gate28a_shared_gate_dependence_6cells_verified": true,
+        "gate28a_shared_gate_dependence_comparison_type": "SHARED_GATE_C1_0P88_TO_0P90_DEPENDENCE_SENSITIVITY_ELIGIBLE_MARGINALS_RAISED_INELIGIBLE_DZ_MARGINALS_FIXED_JOINT_DEPENDENCE_DISCLOSED",
+        "gate28a_shared_gate_dependence_disclosed": true,
+        "governed_bank_component_and_route_declarations_consistent": true,
+        "governed_bank_declared_constructs_consistent_and_replayable": true,
+        "governed_post_g48_route_declaration_required": true,
+        "governed_primary_editor_arms_audited_count": 70,
+        "gy041_blocked_identifier_strings_count": 91,
+        "gy041_blocked_identifier_strings_normalized_count": 85,
+        "h4_builders_reject_boolean_probabilities": true,
+        "hurdle_probability_vectors_nonnegative_and_bounded_verified": true,
+        "hypothetical_sensitivities_claimed_in_iip0073_0076": false,
+        "passive_3r_pct": 91.8883,
+        "passive_only_leak_pp": 0.0,
+        "single_round_unrounded_deltas_and_strassen_verified": true,
+        "stage_specific_pre_gate_route_declaration_consistent": true,
+        "thymoglobuline_product_specific_regimen_id": "OPTIONAL_1DAY_0P5MGKG_THYMOGLOBULINE_MELD_ATG_SUBSTITUTION_HELD",
+        "thymoglobuline_product_specific_scenarios_checked": 8,
+        "tier1_3arm_e3_zd_phi025_pct": 66.8938,
+        "tier1_3arm_e3_zd_phi050_pct": 63.7079,
+        "tier1_3arm_e5_g28a_zd_phi050_pct": 64.9962,
+        "tier2_5arm_e3_zd_phi025_pct": 69.9355,
+        "tier2_5arm_e3_zd_phi050_pct": 66.8688,
+        "tier2_5arm_e5_g28a_eligonly_zd_phi050_pct": 67.7658,
+        "unique_route_identity_and_ws6_roster_role_verified": true,
+        "unoccupied_osh2b_3site_held_outside_g48_05_verified": true,
+        "withdrawn_hetv2_comparators_segregated_unclaimed": true,
+        "ws6_ambient_only_cruise_bounds_propagated": true,
+        "ws6_b0_13p58_lateral_origin_qualification_propagated": true,
+        "ws6_brush_model_parameter_scope_propagated": true,
+        "ws6_cluster_max_po2_definition_propagated": true,
+        "ws6_cruise_phase_extrema_window_propagated": true,
+        "ws6_current_schema_completeness_and_conflict_verified": true,
+        "ws6_flight_dual_limit_whole_cluster_audit_propagated": true,
+        "ws6_ground_pressure_waveform_scope_propagated": true,
+        "ws6_n2_equilibration_tau_assumption_propagated": true,
+        "ws6_named_scenario_parameter_binding_and_source_ids_verified": true,
+        "ws6_off_center_sizing_status_propagated": true,
+        "ws6_pinned_results_sha256_verified": true,
+        "ws6_placement_geometry_scope_propagated": true,
+        "ws6_po2_extrema_comparison_precision_propagated": true,
+        "ws6_post_cruise_phase_partition_propagated": true,
+        "ws6_provenance_value_and_alias_consistency_verified": true,
+        "ws6_slab_thickness_scope_propagated": true,
+        "ws6_tabulated_lookup_range_mmhg_propagated": true,
+        "ws6_v177_slab_thickness_and_tau_n2_verified": true,
+        "ws6_v178_submicron_swelled_probe_verified": true,
+        "ws7_self_tests_passed": "27/27",
+        "ws7_t20_verified": true,
+        "ws7_t21_verified": true,
+        "ws7_t22_verified": true,
+        "ws7_t23_verified": true,
+        "ws7_t24_verified": true,
+        "ws7_t25_verified": true,
+        "ws7_t26_verified": true,
+        "ws7_t27_verified": true,
+        "ws7_verifier_version": "2.14.0",
+        "zero_drug_c3_locked_0p942_count": 14,
+        "zero_pre_gate49_editor_h1_h2_lift_verified": true
+      }
+    },
+    "W8_option_c_negative_data_and_reconstructed_billing": {
+      "modal_billing_reconciliation": {
+        "builder_reported_provider_total_usd": 38.8387,
+        "campaign_spend_4dp_displayed_usd": {
+          "ws4_tier1": 1.7044,
+          "ws4_tier3_workspace_ceiling": 2.9871,
+          "ws5_tier1": 5.4436,
+          "ws5a_tier3": 5.4052,
+          "ws5b_tier3": 8.9089,
+          "ws5c_donteat": 3.1277,
+          "ws5c_fccap": 3.2697,
+          "ws5c_nkcalm": 3.9574,
+          "ws5c_shield_v3": 3.957
+        },
+        "campaign_spend_exact_usd": {
+          "ws4_tier1": 1.7044,
+          "ws4_tier3_workspace_ceiling": 2.9871,
+          "ws5_tier1": 5.4436,
+          "ws5a_tier3": 5.40515,
+          "ws5b_tier3": 8.9089,
+          "ws5c_donteat": 3.127858,
+          "ws5c_fccap": 3.269624,
+          "ws5c_nkcalm": 3.957447,
+          "ws5c_shield_v3": 3.95698
+        },
+        "displayed_4dp_entry_sum_usd": 38.761,
+        "hard_cap_usd": 45.0,
+        "inequality_discipline_audit": {
+          "billing_inequality_docs_verified": [
+            "DEC_157_158_ENTRIES.md",
+            "GRAVEYARD_ENTRY_GY041.json",
+            "IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md",
+            "MORNING_EXECUTIVE_BRIEF.md",
+            "WEBSITE_TRACK2_V2_DELTA_SPEC.md"
+          ],
+          "billing_inequality_docs_verified_count": 5,
+          "directional_4dp_le_38p7611_and_ge_0p0776_enforced": true,
+          "exact_le_38p761059_and_ge_0p077641_enforced": true,
+          "stale_strict_le_38p7610_and_ge_0p0777_rejected": true
+        },
+        "pinned_local_campaign_ledgers_verified": true,
+        "provider_billing_independently_verified": false,
+        "reconstructed_9_campaign_subtotal_upper_bound_4dp_ceil_usd": 38.7611,
+        "reconstructed_9_campaign_subtotal_upper_bound_exact_usd": 38.761059,
+        "unattributed_residual_lower_bound_4dp_floor_usd": 0.0776,
+        "unattributed_residual_lower_bound_exact_usd": 0.077641,
+        "unused_buffer_vs_builder_total_usd": 6.1613,
+        "within_hard_cap": true
+      },
+      "option_c_campaigns": {
+        "DONTEAT": {
+          "md_q4_rmsd_A": 9.998,
+          "pass_md_gate": false,
+          "promoted_leads": 0,
+          "spend_usd": 3.127858,
+          "verdict": "NO-GO"
+        },
+        "FcCAP": {
+          "promoted_leads": 0,
+          "screened": 3,
+          "spend_usd": 3.269624,
+          "verdict": "NO-GO"
+        },
+        "NKCALM": {
+          "promoted_leads": 0,
+          "screened": 5,
+          "spend_usd": 3.957447,
+          "verdict": "NO-GO"
+        },
+        "SHIELD_v3": {
+          "promoted_leads": 0,
+          "screened": 6,
+          "spend_usd": 3.95698,
+          "verdict": "NO-GO"
+        }
+      },
+      "passed": true,
+      "total_promoted_wetlab_leads_across_option_c": 0,
+      "ws2_cellgemma_live_odds_delta_pp": 0.0
+    },
+    "W9_website_fixture_pinned_plain_english_audit": {
+      "audit_mode": "deterministic_fixture_pinned_portable",
+      "banned_jargon_rules_enforced": 17,
+      "baseline_release_manifest_cli_verified": true,
+      "changelog_contributions_forbidden_jargon_documented_count": 5,
+      "five_distinct_arm_hurdle_products_verified": {
+        "Arm-Z-Open-EP": {
+          "exact_product_pct": 36.8282,
+          "home_route": "4A-OpenV3",
+          "hurdles_pct": [
+            85.5,
+            80.0,
+            74.0,
+            72.76
+          ],
+          "rounded_2dp_pct": 36.83,
+          "standalone_whole_pct": 37
+        },
+        "D-Open-v2": {
+          "exact_product_pct": 42.4819,
+          "home_route": "R4-Open",
+          "hurdles_pct": [
+            78.0,
+            92.0,
+            74.0,
+            80.0
+          ],
+          "rounded_2dp_pct": 42.48,
+          "standalone_whole_pct": 42
+        },
+        "O-Null-v2": {
+          "exact_product_pct": 38.016,
+          "home_route": "R2-Open",
+          "hurdles_pct": [
+            88.0,
+            80.0,
+            75.0,
+            72.0
+          ],
+          "rounded_2dp_pct": 38.02,
+          "standalone_whole_pct": 38
+        },
+        "O-miR-Open": {
+          "exact_product_pct": 37.5731,
+          "home_route": "R2-Open",
+          "hurdles_pct": [
+            86.0,
+            82.0,
+            74.0,
+            72.0
+          ],
+          "rounded_2dp_pct": 37.57,
+          "standalone_whole_pct": 38
+        },
+        "X-Open-v2": {
+          "exact_product_pct": 35.8255,
+          "home_route": "R3P-Open",
+          "hurdles_pct": [
+            82.0,
+            82.0,
+            74.0,
+            72.0
+          ],
+          "rounded_2dp_pct": 35.83,
+          "standalone_whole_pct": 36
+        }
+      },
+      "kyoto_cira_licensed_hits": 0,
+      "live_astro_read_in_portable_mode": false,
+      "manifest_json_and_verify_public_bundle_commands_verified": true,
+      "odds_p4_banned_jargon_count": 0,
+      "odds_p4_current_stripped_chars": 364,
+      "odds_p4_hardcoded_pct_count": 0,
+      "odds_p4_headroom_chars": 11,
+      "odds_p4_max_chars": 470,
+      "odds_p4_semantic_binding": {
+        "kyoto_cira_licence_disclosure_verified": true,
+        "rendered_odds_p4_clause": "our drug-free Open Track is 63.71% (3 locked; Kyoto/CiRA licence on X-Open-v2, 61.88% no-X) and 66.87% (5 staged); see <a href=\"/blueprint?track=open\">Open Track</a> for optional 1-day Thymoglobuline and adverse-event downside.",
+        "resolved_slots": {
+          "tier1_2arm_nox_zero_drug": {
+            "json_key": "track2V2EarnedCore2ArmNoXZeroDrugModularPct",
+            "resolved_pct": 61.88,
+            "var": "t2v2NoX2ArmZdExact"
+          },
+          "tier1_3arm_zero_drug": {
+            "json_key": "track2V2EarnedCore3ArmZeroDrugModularPct",
+            "resolved_pct": 63.71,
+            "var": "t2v2Core3ArmZdExact"
+          },
+          "tier2_5arm_staged_zero_drug": {
+            "json_key": "track2V2Staged5ArmZeroDrugModularPct",
+            "resolved_pct": 66.87,
+            "var": "t2v2Staged5ArmZdExact"
+          }
+        },
+        "semantic_tier_regimen_binding_verified": true,
+        "unpaired_atg_range_absent": true,
+        "zero_drug_only_with_opentrack_thymoglobuline_pointer": true
+      },
+      "odds_p4_updated_stripped_chars": 459,
+      "opentrack_31_display_bindings_count": 31,
+      "opentrack_31_display_bindings_verified": true,
+      "opentrack_31_placeholders_exact_1to1_parity": true,
+      "opentrack_4tile_semantic_binding_verified": true,
+      "opentrack_dt_headers_checked": 4,
+      "opentrack_hardcoded_pct_count": 0,
+      "opentrack_markup_snippets_checked": 34,
+      "opentrack_primary_hero_semantic_binding": {
+        "hero_progress_bar_var": "t2v2Core3ArmZdWhole",
+        "primary_hero_exact_pct": 63.71,
+        "primary_hero_exact_var": "t2v2Core3ArmZdExact",
+        "primary_hero_kyoto_cira_disclosure_verified": true,
+        "primary_hero_scenario": "E3_Earned_3Arm_Locked_ZD",
+        "primary_hero_semantic_binding_verified": true,
+        "primary_hero_whole_pct": 64,
+        "primary_hero_whole_var": "t2v2Core3ArmZdWhole",
+        "secondary_followon_exact_pct": 66.87,
+        "secondary_followon_exact_var": "t2v2Staged5ArmZdExact",
+        "secondary_followon_whole_var": "t2v2Staged5ArmZdWhole"
+      },
+      "opentrack_static_copy_pairs_verified": 10,
+      "opentrack_tiles_3_4_phi025_core_and_g28a_verified": true,
+      "opentrack_ts_guidance_checked": true,
+      "passed": true,
+      "section_2p1_43_keys_count": 43,
+      "section_2p1_43_keys_verified_against_ws7": true,
+      "section_2p1_max_diff_pp": 0.0,
+      "section_2p5_prose_jargon_checked": true,
+      "section_2p6_render_exempt_docs_count": 8,
+      "section_2p6_render_exempt_docs_verified": [
+        "IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md",
+        "IIP_0074_TRACK2_V2_OSH12_PD4_AAV6_AND_OPENSWITCH2.md",
+        "IIP_0075_TRACK2_V2_OPENFOKI_HET_V2_AND_CODA_OPEN_ZFP.md",
+        "IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md",
+        "DEC_155_156_ENTRIES.md",
+        "DEC_157_158_ENTRIES.md",
+        "WS7_PORTFOLIO_VERIFIER_REPORT.md",
+        "WEBSITE_TRACK2_V2_DELTA_SPEC.md"
+      ],
+      "section_2p6_step4a_private_foldin_before_step4b_verified": true,
+      "section_2p6_tracked_artifacts_count": 15,
+      "section_2p6_tracked_artifacts_verified": [
+        "docs/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md",
+        "docs/IIP_0074_TRACK2_V2_OSH12_PD4_AAV6_AND_OPENSWITCH2.md",
+        "docs/IIP_0075_TRACK2_V2_OPENFOKI_HET_V2_AND_CODA_OPEN_ZFP.md",
+        "docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md",
+        "docs/DEC_155_156_ENTRIES.md",
+        "docs/DEC_157_158_ENTRIES.md",
+        "docs/WEBSITE_TRACK2_V2_DELTA_SPEC.md",
+        "docs/WS7_PORTFOLIO_VERIFIER_REPORT.md",
+        "scripts/verify_track2_v2_open80.py",
+        "scripts/verify_iip0073_0076_wave.py",
+        "data/extracted/ws7_open80_receipt.json",
+        "data/extracted/receipt_iip0073_0076_wave.json",
+        "data/extracted/ws3_public_section9p1_metadata.json",
+        "data/extracted/ws6_4a_openv3_results.json",
+        "data/extracted/pubmed_14_verified_esummary.json"
+      ],
+      "two_sentence_trial_vs_graft_model_separation_verified": true,
+      "variable_width_pct_guard_enforced": true,
+      "zero_invalid_verify_only_flag_verified": true,
+      "zero_licence_hits": 0,
+      "zero_stale_release_manifest_json_verified": true
+    }
+  },
+  "mode": "staged",
+  "openislet_and_website_strictly_read_only": true,
+  "portable_payload_sha256": "042602af9654c2dc3af08d2fe8ebc7ea09a40b3662caf5782cf540889b46e5f5",
+  "release_authorizing": false,
+  "schema_version": "open80_track2v2_iip0073_0076_wave_receipt_v1.16.0",
+  "staged_wave_files_sha256": {
+    "iip_wave_drafts/DEC_155_156_ENTRIES.md": "d959b154fc35e28a8d9a03f59829fb2e3cb47c5a8187d61daf2d350686ba3df7",
+    "iip_wave_drafts/DEC_157_158_ENTRIES.md": "90c00f73bf5a800390feadff4b1e95408f3c157ff9276fa9b279d4cd96160289",
+    "iip_wave_drafts/GRAVEYARD_ENTRY_GY041.json": "4841fc771c77aed0591f14e3632e7707abd141a9ae1b0f41e7204c5dd22475ef",
+    "iip_wave_drafts/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md": "cf94ed51212c8864a3fa143f36b2ae89526bf8483fa6375d3d61bed4f53508d1",
+    "iip_wave_drafts/IIP_0074_TRACK2_V2_OSH12_PD4_AAV6_AND_OPENSWITCH2.md": "0050ec8e6e4082ef30ec8d9868a0b03b7b63c63ffae57ea337e12aac7a5291f6",
+    "iip_wave_drafts/IIP_0075_TRACK2_V2_OPENFOKI_HET_V2_AND_CODA_OPEN_ZFP.md": "d4ef3e5b941a046aa0acfa10fa0cebdf782f780cc2de3b230579979c8b0faf31",
+    "iip_wave_drafts/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md": "301158a6e983160f44fddcfb5aba90a6daa6a6e2060f268474c301653b22a9ea",
+    "iip_wave_drafts/WEBSITE_TRACK2_V2_DELTA_SPEC.md": "5452c46d58fe0b4fc4610bb79778ab50f49c6f707c58b85f4587733644a154f9"
+  },
+  "verifier_script_sha256": {
+    "repo_relative_path": "iip_wave_drafts/verify_iip0073_0076_wave.py",
+    "sha256": "ab67e687eec8d60d2451f0c00dc9712d13fa0b8d3d15c8bb340f25255f300d85"
+  },
+  "verifier_version": "1.16.0"
+}

@@ -53,6 +53,14 @@ RENDER_EXEMPT_DOCS = frozenset({
     'IIP_0072_SIMPLIFICATION_LINEAR_ZWIT_BRUSH_AND_DESIGN_D_IBMIR.md',
     'DEC_154_ENTRY.md',
     'WEBSITE_BOOKING_A_DELTA_SPEC.md',
+    'IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md',
+    'IIP_0074_TRACK2_V2_OSH12_PD4_AAV6_AND_OPENSWITCH2.md',
+    'IIP_0075_TRACK2_V2_OPENFOKI_HET_V2_AND_CODA_OPEN_ZFP.md',
+    'IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md',
+    'DEC_155_156_ENTRIES.md',
+    'DEC_157_158_ENTRIES.md',
+    'WS7_PORTFOLIO_VERIFIER_REPORT.md',
+    'WEBSITE_TRACK2_V2_DELTA_SPEC.md',
 })
 CANDIDATE = 'HNRNPA2B1-proximal 455-bp CpG-core candidate (GRCh38 chr7:26200580-26201034)'
 RNLS = ('MacDonald 2025 (PMID:39988068 Fig. 6) reports poor dynamic GSIS in both WT and RNLS-KO iPSC-beta aggregates. '
@@ -145,9 +153,11 @@ def derive_facts(root: Path, manifest_pin_count: int) -> dict:
     lead=next((r for r in regimes if r.get('regime_id')=='LEAD_CENTRAL_LAMINA_PDMS_CAO2_F045_PLUS_CATALASE'),{})
     ode=data['layer4'].get('part_b_24h_trihormonal_paracrine_and_whole_body_metabolic_ode',{})
     patient=data['layer5'].get('part_b_personalized_patient_compiler_and_10k_population_trial',{})
+    spec_reg=load('data/protocols/blueprint_spec_registry.json',{})
     return {'schema_version':'0.8.0','epistemic_status':'GENERATED_COMPUTATIONAL_FACTS_PHYSICAL_QUALIFICATION_PENDING',
             'manifest_pin_count':manifest_pin_count,'discovery_manifest':discovery,
             'source_sha256':{path:hashlib.sha256(data).hexdigest() for path,data in source_bytes.items()},
+            'blueprint_spec_registry':{'versioning':spec_reg.get('versioning',{}),'counts':spec_reg.get('counts',{})} if spec_reg else {},
             'corpus':{'studies':len(studies),'arms':sum(len(s.get('arms',[])) for s in studies),
                       'reference_control_arms':sum(bool(a.get('is_reference_control')) for s in studies for a in s.get('arms',[])),
                       'atomic_effects':sum(len(s.get('atomic_effects',[])) for s in studies),
@@ -223,7 +233,21 @@ def facts_block(facts):
     for construct in facts['layer2']['constructs']:
         lines.append(f"| `{construct['construct_id']}` | {construct.get('total_length_bp')} | {construct.get('packaged_aav6_genome_with_2x145bp_itrs_bp')} |")
     promoter=facts['layer1'].get('audit_ledger',{}).get('native_eef1a1_promoter',{})
-    lines += ['',f"Native EEF1A1 core: {promoter.get('length_bp')} bp, {promoter.get('cpg_dinucleotides')} CpG dinucleotides, {promoter.get('total_exact_or_rc_occurrences')} exact/RC donor occurrences; these are native CpG-containing promoter sequences.",'',f"Release manifest: `{facts['manifest_pin_count']:,}` pinned files. Machine facts: `data/extracted/documentation_facts_v0.8.0.json`. These facts supersede stale numeric summaries in explicitly historical rationale sections. Outward rankings remain unfrozen (`outward_rankings_frozen: false`); no exact product has passed physical qualification.",'',END]
+    spec_reg=facts.get('blueprint_spec_registry') or {}
+    reg_counts=spec_reg.get('counts') or {}
+    reg_ver=spec_reg.get('versioning') or {}
+    reg_clause=''
+    if reg_counts:
+        reg_clause=(
+            f" Unified blueprint spec (`data/protocols/blueprint_spec_registry.json`, `{reg_ver.get('draft_revision','v0.8.0-iip0076')}`): "
+            f"{reg_counts.get('published_designs_total',10)} published designs "
+            f"({reg_counts.get('open_designs_count',4)} Open Track: `Open-S`/`D-Open-v2`, `Open-N`/`O-Null-v2`, `Open-C`/`X-Open-v2`, `Open-M`/`O-Haplo` "
+            f"+ {reg_counts.get('track2_v2_staged_followon_count',2)} Track 2 v2 conditional staged follow-ons `O-miR-Open`, `Arm-Z-Open-EP`; "
+            f"{reg_counts.get('reference_designs_count',6)} Reference Track: Core `A`/`B`/`X` + Staged `Y`/`D`/`Z`), "
+            f"{reg_counts.get('graveyard_total',41)} Idea Graveyard rules (`GY-001`–`GY-041`: {reg_counts.get('graveyard_grid',10)} grid + {reg_counts.get('graveyard_offgrid',31)} off-grid), "
+            f"{reg_counts.get('ceg_studies',1259):,} CEG records, and {reg_counts.get('pdb_structures_verified',15)} experimental PDB + {reg_counts.get('alphafold_structures_verified',2)} AlphaFold structures."
+        )
+    lines += ['',f"Native EEF1A1 core: {promoter.get('length_bp')} bp, {promoter.get('cpg_dinucleotides')} CpG dinucleotides, {promoter.get('total_exact_or_rc_occurrences')} exact/RC donor occurrences; these are native CpG-containing promoter sequences.",'',f"Release manifest: `{facts['manifest_pin_count']:,}` pinned files. Machine facts: `data/extracted/documentation_facts_v0.8.0.json`.{reg_clause} These facts supersede stale numeric summaries in explicitly historical rationale sections. Outward rankings remain unfrozen (`outward_rankings_frozen: false`); no exact product has passed physical qualification.",'',END]
     return '\n'.join(lines)
 
 

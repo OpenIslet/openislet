@@ -829,6 +829,23 @@ def _generate_release_manifest() -> None:
         "docs/IIP_0072_SIMPLIFICATION_LINEAR_ZWIT_BRUSH_AND_DESIGN_D_IBMIR.md",
         "docs/WEBSITE_BOOKING_A_DELTA_SPEC.md",
         "scripts/verify_iip0072_simplification_zwit_dimbir.py",
+        "docs/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md",
+        "docs/IIP_0074_TRACK2_V2_OSH12_PD4_AAV6_AND_OPENSWITCH2.md",
+        "docs/IIP_0075_TRACK2_V2_OPENFOKI_HET_V2_AND_CODA_OPEN_ZFP.md",
+        "docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md",
+        "docs/DEC_155_156_ENTRIES.md",
+        "docs/DEC_157_158_ENTRIES.md",
+        "docs/WEBSITE_TRACK2_V2_DELTA_SPEC.md",
+        "docs/WS7_PORTFOLIO_VERIFIER_REPORT.md",
+        "scripts/verify_track2_v2_open80.py",
+        "scripts/verify_iip0073_0076_wave.py",
+        "data/extracted/ws7_open80_receipt.json",
+        "data/extracted/receipt_iip0073_0076_wave.json",
+        "data/extracted/ws3_public_section9p1_metadata.json",
+        "data/extracted/ws6_4a_openv3_results.json",
+        "data/extracted/pubmed_14_verified_esummary.json",
+        "data/protocols/blueprint_spec_registry.json",
+        "scripts/build_blueprint_spec_registry.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:

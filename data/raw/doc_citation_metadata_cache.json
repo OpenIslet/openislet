@@ -1,7 +1,7 @@
 {
  "_meta": {
   "purpose": "offline snapshot for tests/test_citations_resolve.py; bibliographic facts only (first author, year, journal, title)",
-  "retrieved": "2026-12-07",
+  "retrieved": "2026-12-09",
   "source": "NCBI E-utilities esummary (db=pubmed)"
  },
  "pmids": {
@@ -179,6 +179,12 @@
    "pubdate_year": "2001",
    "title": "Structure of a human insulin peptide-HLA-DQ8 complex and susceptibility to type 1 diabetes."
   },
+  "11479593": {
+   "first_author": "Filippova GN",
+   "journal": "Nat Genet",
+   "pubdate_year": "2001",
+   "title": "CTCF-binding sites flank CTG/CAG repeats and form a methylation-sensitive insulator at the DM1 locus."
+  },
   "11504275": {
    "first_author": "Iuliucci JD",
    "journal": "J Clin Pharmacol",
@@ -214,6 +220,12 @@
    "journal": "Proc Natl Acad Sci U S A",
    "pubdate_year": "2002",
    "title": "The caspase-cleaved DAP5 protein supports internal ribosome entry site-mediated translation of death proteins."
+  },
+  "11997516": {
+   "first_author": "Farrell CM",
+   "journal": "Mol Cell Biol",
+   "pubdate_year": "2002",
+   "title": "Conserved CTCF insulator elements flank the mouse and human beta-globin loci."
   },
   "12006653": {
    "first_author": "Spiliotis ET",
@@ -346,6 +358,12 @@
    "journal": "Nat Immunol",
    "pubdate_year": "2003",
    "title": "Control of dendritic cell cross-presentation by the major histocompatibility complex class I cytoplasmic domain."
+  },
+  "14645543": {
+   "first_author": "Gombert WM",
+   "journal": "Mol Cell Biol",
+   "pubdate_year": "2003",
+   "title": "The c-myc insulator element and matrix attachment regions define the c-myc chromosomal domain."
   },
   "14660600": {
    "first_author": "Nymalm Y",
@@ -545,6 +563,12 @@
    "pubdate_year": "2007",
    "title": "The Fas pathway is involved in pancreatic beta cell secretory function."
   },
+  "17368483": {
+   "first_author": "Matsumiya S",
+   "journal": "J Mol Biol",
+   "pubdate_year": "2007",
+   "title": "Structural comparison of fucosylated and nonfucosylated Fc fragments of human immunoglobulin G1."
+  },
   "17375075": {
    "first_author": "Sato T",
    "journal": "Mol Ther",
@@ -742,6 +766,12 @@
    "journal": "Antimicrob Agents Chemother",
    "pubdate_year": "2008",
    "title": "Development of an optimized dose for coformulation of zidovudine with drugs that select for the K65R mutation using a population pharmacokinetic and enzyme kinetic simulation model."
+  },
+  "19002164": {
+   "first_author": "Händel EM",
+   "journal": "Mol Ther",
+   "pubdate_year": "2009",
+   "title": "Expanding or restricting the target site repertoire of zinc-finger nucleases: the inter-domain linker as a major determinant of target site selectivity."
   },
   "19009237": {
    "first_author": "Chauhan SS",
@@ -4782,6 +4812,18 @@
    "journal": "Proc Natl Acad Sci U S A",
    "pubdate_year": "1998",
    "title": "Redesigning an FKBP-ligand interface to generate chemical dimerizers with novel specificity."
+  },
+  "9724743": {
+   "first_author": "Wah DA",
+   "journal": "Proc Natl Acad Sci U S A",
+   "pubdate_year": "1998",
+   "title": "Structure of FokI has implications for DNA cleavage."
+  },
+  "9724744": {
+   "first_author": "Bitinaite J",
+   "journal": "Proc Natl Acad Sci U S A",
+   "pubdate_year": "1998",
+   "title": "FokI dimerization is required for DNA cleavage."
   },
   "9774654": {
    "first_author": "Bird CH",

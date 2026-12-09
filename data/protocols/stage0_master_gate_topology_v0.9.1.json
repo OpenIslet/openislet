@@ -24,8 +24,8 @@
     "frozen_core_gate_count": 2,
     "total_registered_gates": 20,
     "graveyard_grid_entries_exact": 10,
-    "graveyard_off_grid_guardrails_exact": 30,
-    "graveyard_total_rules_exact": 40,
+    "graveyard_off_grid_guardrails_exact": 31,
+    "graveyard_total_rules_exact": 41,
     "canonical_arms": [
       "A",
       "B",
@@ -342,7 +342,7 @@
     {
       "gate_id": "GATE-38",
       "gate_class": "STAGE0_COMPANION",
-      "canonical_name": "Five-Transgene 72-h Hypoxic ISR Joint Coverage (Exact Clopper-Pearson + Donor Clustering + f_ISR L95 >= 0.50 + iCasp8 + Hour-0 CD47 Ceiling)",
+      "canonical_name": "Five-Transgene 72-h Hypoxic ISR Joint Coverage (Exact Clopper-Pearson + Donor Clustering + f_ISR L95 >= 0.50 + iCasp9 / Autologous Design D iCasp8 + Hour-0 CD47 Ceiling)",
       "source_iip": "IIP-0059",
       "decision_id": "DEC-140",
       "doc_path": "docs/GATE-38-FIVE-TRANSGENE-JOINT-COVERAGE-AND-DEPENDENCE-PROTOCOL.md",
