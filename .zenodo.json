@@ -1,0 +1,49 @@
+{
+  "title": "OpenIslet (Project Islet-1): Open-Source Computational & Preclinical Blueprint for Stem-Cell Islet Replacement in Type 1 Diabetes",
+  "description": "Versioned open-source scientific blueprint, executable Stage-0 verification gates, biophysical oxygen-transport models, Context-Evidence Graph, Idea Graveyard, and Track-2 v2 open-access low-IP architecture (Open-S, Open-N, Open-C, Open-M, O-miR-Open, Arm-Z-Open-EP) for stem-cell-derived islet replacement in Type 1 Diabetes. Published openly to establish reproducible scientific provenance and public prior art.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "OpenIslet Contributors",
+      "affiliation": "OpenIslet (https://openislet.org)"
+    }
+  ],
+  "keywords": [
+    "Type 1 Diabetes",
+    "stem-cell derived islets",
+    "iPSC beta cells",
+    "islet transplantation",
+    "islet encapsulation",
+    "zwitterionic polymer brush",
+    "hypoimmune",
+    "suicide switch",
+    "OpenSwitch-2",
+    "OpenFokI",
+    "OSH-1",
+    "OSH-2",
+    "4A-OpenV3",
+    "iCasp9",
+    "iCasp8",
+    "sCR1",
+    "VTCN1",
+    "FSP1",
+    "IBMIR",
+    "open science",
+    "defensive publication"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://openislet.org",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/OpenIslet/openislet",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Narrative documents and structured datasets are licensed CC BY 4.0; executable verification scripts and software are licensed Apache-2.0 (see LICENSE and LICENSE-DATA in archive)."
+}
