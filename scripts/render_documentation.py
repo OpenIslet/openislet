@@ -257,13 +257,14 @@ def facts_block(facts):
     reg_ver=spec_reg.get('versioning') or {}
     reg_clause=''
     if reg_counts:
+        gy_tot = int(reg_counts.get('graveyard_total', 42))
         reg_clause=(
-            f" Unified blueprint spec (`data/protocols/blueprint_spec_registry.json`, `{reg_ver.get('draft_revision','v0.8.0-iip0076')}`): "
+            f" Unified blueprint spec (`data/protocols/blueprint_spec_registry.json`, `{reg_ver.get('draft_revision','v0.8.0-iip0080')}`): "
             f"{reg_counts.get('published_designs_total',10)} published designs "
             f"({reg_counts.get('open_designs_count',4)} Open Track: `Open-S`/`D-Open-v2`, `Open-N`/`O-Null-v2`, `Open-C`/`X-Open-v2`, `Open-M`/`O-Haplo` "
             f"+ {reg_counts.get('track2_v2_staged_followon_count',2)} Track 2 v2 conditional staged follow-ons `O-miR-Open`, `Arm-Z-Open-EP`; "
             f"{reg_counts.get('reference_designs_count',6)} Reference Track: Core `A`/`B`/`X` + Staged `Y`/`D`/`Z`), "
-            f"{reg_counts.get('graveyard_total',41)} Idea Graveyard rules (`GY-001`–`GY-041`: {reg_counts.get('graveyard_grid',10)} grid + {reg_counts.get('graveyard_offgrid',31)} off-grid), "
+            f"{gy_tot} Idea Graveyard rules (`GY-001`–`GY-{gy_tot:03d}`: {reg_counts.get('graveyard_grid',10)} grid + {reg_counts.get('graveyard_offgrid',32)} off-grid), "
             f"{reg_counts.get('ceg_studies',1259):,} CEG records, and {reg_counts.get('pdb_structures_verified',15)} experimental PDB + {reg_counts.get('alphafold_structures_verified',2)} AlphaFold structures."
         )
     lines += ['',f"Native EEF1A1 core: {promoter.get('length_bp')} bp, {promoter.get('cpg_dinucleotides')} CpG dinucleotides, {promoter.get('total_exact_or_rc_occurrences')} exact/RC donor occurrences; these are native CpG-containing promoter sequences.",'',f"Release manifest: `{facts['manifest_pin_count']:,}` pinned files. Machine facts: `data/extracted/documentation_facts_v0.8.0.json`.{reg_clause} These facts supersede stale numeric summaries in explicitly historical rationale sections. Outward rankings remain unfrozen (`outward_rankings_frozen: false`); no exact product has passed physical qualification.",'',END]
@@ -556,7 +557,7 @@ def render_text(text, facts, filename):
         # Current count assertions must follow regenerated records, including
         # review reclassification; do not freeze values from a prior audit.
         for label, key in [('total arms', 'arms'), ('arms', 'arms'), ('atomic effects', 'atomic_effects'), ('atomic quantitative & qualitative effects', 'atomic_effects')]:
-            if label == 'arms' and any(tok in line for tok in ('Mode-B', 'islet1_locus1_s10_modeb_comparators', 'ASTAR_4143', 'ARM1B_3974', '6-Arm Deconvolution', 'Context–Evidence Graph', 'Context-Evidence Graph', 'context_evidence_graph', 'CEG', 'stage0_master_gate_topology', 'IIP-0079', 'DEC-161')):
+            if label == 'arms' and any(tok in line for tok in ('Mode-B', 'islet1_locus1_s10_modeb_comparators', 'ASTAR_4143', 'ARM1B_3974', '6-Arm Deconvolution', 'Context–Evidence Graph', 'Context-Evidence Graph', 'context_evidence_graph', 'CEG', 'stage0_master_gate_topology', 'IIP-0079', 'DEC-161', 'IIP-0080', 'DEC-162')):
                 continue
             line=re.sub(r'`[\d,]+`(?= '+label+r'\b)', '`'+f"{facts['corpus'][key]:,}"+'`', line)
         line=re.sub(r'`[\d,]+ / [\d,]+ = 100\.0%`(?= exact)', '`'+f"{facts['corpus']['atomic_effects']:,} / {facts['corpus']['atomic_effects']:,} = 100.0%"+'`', line)

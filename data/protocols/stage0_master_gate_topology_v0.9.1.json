@@ -1,7 +1,7 @@
 {
   "schema_version": "stage0_master_gate_topology_v0.9.1",
   "decision_id": "DEC-150",
-  "latest_amendment_decision_id": "DEC-161",
+  "latest_amendment_decision_id": "DEC-162",
   "governance_mode": {
     "mode": "READ_ONLY_SHADOW_MODE",
     "release_authorizing": false,
@@ -26,8 +26,8 @@
     "frozen_core_gate_count": 2,
     "total_registered_gates": 26,
     "graveyard_grid_entries_exact": 10,
-    "graveyard_off_grid_guardrails_exact": 31,
-    "graveyard_total_rules_exact": 41,
+    "graveyard_off_grid_guardrails_exact": 32,
+    "graveyard_total_rules_exact": 42,
     "canonical_arms": [
       "A",
       "B",
@@ -600,9 +600,10 @@
       "gate_id": "GATE-48",
       "gate_class": "STAGE0_COMPANION",
       "track_scope": "open_track",
-      "canonical_name": "Track 2 v2 Candidate Safe Harbors OSH-1/OSH-2, Zero-Core-CpG PD4 AAV6 4-Allele Diploid Registry & 100% Human OpenSwitch-2 Wet-Lab Qualification (GATE-48-OSH-AAV6, GATE-48-OPENSWITCH2; Pre-G48-08 Allogeneic R4-Open Held)",
+      "canonical_name": "Track 2 v2 Candidate Safe Harbors OSH-1/OSH-2, Zero-Core-CpG PD4 AAV6 4-Allele Diploid Registry & 100% Human OpenSwitch-2 Wet-Lab Qualification (GATE-48-OSH-AAV6, GATE-48-OPENSWITCH2; Pre-G48-08 Allogeneic R4-Open Held; amended IIP-0080 / DEC-162 / GY-042 additive G48-02 paired-clone reporting)",
       "source_iip": "IIP-0074",
       "decision_id": "DEC-156",
+      "amendment_shadow_verifier": "scripts/verify_iip0080_shared_switch_promoter_phi_sensitivity.py",
       "doc_path": "docs/IIP_0074_TRACK2_V2_OSH12_PD4_AAV6_AND_OPENSWITCH2.md",
       "verifier_script": "scripts/verify_iip0073_0076_wave.py",
       "side_contract_path": null,
@@ -1589,7 +1590,7 @@
     }
   ],
   "community_iip_provenance_registry": {
-    "merged_count": 29,
+    "merged_count": 30,
     "declined_count": 4,
     "merged_iips": [
       "IIP-0002",
@@ -1620,9 +1621,10 @@
       "IIP-0068",
       "IIP-0077",
       "IIP-0078",
-      "IIP-0079"
+      "IIP-0079",
+      "IIP-0080"
     ],
-    "note": "Exact 29 merged community IIPs audited and registered through DEC-161 (0002, 0003, 0007-0010, 0027, 0036-0040, 0045-0051, 0054, 0059-0061, 0066-0068, 0077-0079); internal Wave-4/5/6/7/Mega/Track-2-v2 architectural programs are tracked directly in gates[] and release receipts.",
+    "note": "Exact 30 merged community IIPs audited and registered through DEC-162 (0002, 0003, 0007-0010, 0027, 0036-0040, 0045-0051, 0054, 0059-0061, 0066-0068, 0077-0080); internal Wave-4/5/6/7/Mega/Track-2-v2 architectural programs are tracked directly in gates[] and release receipts.",
     "declined_iips": [
       {
         "iip_id": "IIP-0013",

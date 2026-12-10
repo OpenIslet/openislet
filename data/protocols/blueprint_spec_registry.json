@@ -5,9 +5,9 @@
   "versioning": {
     "baseline_schema_version": "v0.8.0",
     "baseline_release_date": "2026-11-01",
-    "latest_iip": "IIP-0079",
-    "latest_decision": "DEC-161",
-    "draft_revision": "v0.8.0-iip0079",
+    "latest_iip": "IIP-0080",
+    "latest_decision": "DEC-162",
+    "draft_revision": "v0.8.0-iip0080",
     "last_updated": "2026-12-10"
   },
   "counts": {
@@ -18,11 +18,11 @@
     "ceg_outcomes": 14397,
     "ceg_links": 2602,
     "ceg_screened": 4015,
-    "graveyard_total": 41,
+    "graveyard_total": 42,
     "graveyard_grid": 10,
-    "graveyard_offgrid": 31,
+    "graveyard_offgrid": 32,
     "graveyard_block": 28,
-    "graveyard_warn": 13,
+    "graveyard_warn": 14,
     "pdb_structures_verified": 15,
     "alphafold_structures_verified": 2,
     "designs_grid_total": 2160,
@@ -1207,6 +1207,15 @@
       "title_or_summary": "Five Option-C multi-engine structural, explicit-solvent MD, 3D FVM gas-physics, epigenetic, and FTO failure modes falsified across Project Open-80 Track 2 v2 (<= $38.761059 exact higher-precision reconstructed 9-campaign local ledger...",
       "contribution_id": "IIP-0076",
       "decision_id": "DEC-158"
+    },
+    {
+      "id": "GY-042",
+      "source_id": "OFFGRID_GUARD_031_SHARED_PROMOTER_SWITCH_CORRELATION_UNMEASURED",
+      "severity_level": "WARN",
+      "grid_rule": false,
+      "title_or_summary": "Revocable precautionary WARN guardrail (zero scoring penalty; live and prospective odds delta = +0.00 pp; does NOT forbid Wunderlich-style biallelic single-switch redundancy at one locus [PMID:35795779] against monoallelic LOH/deletion...",
+      "contribution_id": "IIP-0080",
+      "decision_id": "DEC-162"
     }
   ],
   "source_sha256": {
@@ -1220,8 +1229,8 @@
     "data/extracted/ws3_public_section9p1_metadata.json": "24582cbe37dd243bc879eb844d41382951940962b8c2ecdd1e9f31abd0af7d7f",
     "data/extracted/ws6_4a_openv3_results.json": "613bc7b28f07bbaddc9cb27c03965f514d10e1d9402ccd56ce17e93c613a34c6",
     "data/extracted/ws7_open80_receipt.json": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
-    "data/graveyard/idea_graveyard_v0.5.json": "24742f4ad4d71c337025b8f6b5ea08e4eb1b683f1a5f047fa749eeb27eb27b99",
-    "data/protocols/stage0_master_gate_topology_v0.9.1.json": "db2201feaca094270f2313ed1e3f5b9f029ae244f8b8d3abba6a17a65e4028f9",
+    "data/graveyard/idea_graveyard_v0.5.json": "53fd8586242df2346dcec0d2ab2f6435346c7714f328eb2a96dd784b79b813a0",
+    "data/protocols/stage0_master_gate_topology_v0.9.1.json": "1751ab7e6f37057fbb852d6bb8d6f892c004be596fd06d5d7d2715c462d64061",
     "data/protocols/wave6_canonical_arm_manifest.json": "0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235"
   }
 }

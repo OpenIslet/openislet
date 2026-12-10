@@ -18,9 +18,9 @@ Verifies:
      and 6 Open Track arms (Open-S, Open-N, Open-C, Open-M, O-miR-Open, Arm-Z-Open-EP) against
      `data/protocols/blueprint_spec_registry.json` + `data/extracted/ws7_open80_receipt.json`.
   4. Frozen LIMS (scripts/wetlab_contract.py SHA 6bb39555...), Layer-1 Pareto SHA, and exact
-     release-wide Idea Graveyard totals (10 grid + 31 off-grid = 41).
+     release-wide Idea Graveyard totals (10 grid + 32 off-grid = 42).
   5. Provenance anchors for comparator notes (IIP-0046, IIP-0054, IIP-0037, IIP-0047, IIP-0049)
-     and the 29 merged + 4 declined community IIP provenance registry.
+     and the 30 merged + 4 declined community IIP provenance registry.
   6. Shadow-mode release-bundle consistency evaluation with lossless cross-envelope adapters,
      strict scope non-promotion, wrapped-gate non-bypassability (G44->G31, G45->G32, G39->G36),
      Design-A zero-biologic firewall, Wave-6+ GATE-33 prohibition, Track-B ATG firewall, and
@@ -4473,7 +4473,7 @@ def verify_topology_integrity(repo_root: Path = ROOT) -> dict[str, Any]:
     return {
         "schema_version": "stage0_master_gate_topology_verification_v0.9.1",
         "decision_id": "DEC-150",
-        "latest_amendment_decision_id": "DEC-161",
+        "latest_amendment_decision_id": str(topology.get("latest_amendment_decision_id", "DEC-162")),
         "mode": "READ_ONLY_SHADOW_MODE",
         "release_authorizing": False,
         "authority_scope": "SHADOW_DIAGNOSTIC_ONLY",

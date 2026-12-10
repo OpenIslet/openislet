@@ -304,8 +304,8 @@
   "off_grid_molecular_dead_end_guardrails": {
     "schema_role": "Non-grid Stage-0 molecular, bioconjugation, oxygen-transport, and statistical/epigenetic provenance guardrails (preserving exact 10 grid-firing graveyard_entries for CHK-05 while indexing all shipped IIP-0017..IIP-0033 Stage-0 dead ends and context-dependent traps)",
     "decision_id": "DEC-101",
-    "latest_update_decision_id": "DEC-159",
-    "contribution_id": "IIP-0017..IIP-0033 + IIP-0041 + IIP-0043 + IIP-0045 + IIP-0049 + IIP-0055..IIP-0058 + IIP-0065 + IIP-0070 + IIP-0072 + IIP-0073..IIP-0076 + IIP-0077",
+    "latest_update_decision_id": "DEC-162",
+    "contribution_id": "IIP-0017..IIP-0033 + IIP-0041 + IIP-0043 + IIP-0045 + IIP-0049 + IIP-0055..IIP-0058 + IIP-0065 + IIP-0070 + IIP-0072 + IIP-0073..IIP-0076 + IIP-0077 + IIP-0080",
     "consumed_by_validators": [
       "scripts/wetlab_contract.py (evaluate_stage0_decision_tree & evaluate_stage0_research_and_molecular_guardrails)",
       "tests/test_round3_supporting_boundaries.py (sections 47, 49, 50, and 51)",
@@ -1178,6 +1178,25 @@
           "37264229",
           "38135691",
           "38768856"
+        ]
+      },
+      {
+        "guardrail_id": "OFFGRID_GUARD_031_SHARED_PROMOTER_SWITCH_CORRELATION_UNMEASURED",
+        "graveyard_card_id": "GY-042",
+        "severity_level": "WARN",
+        "curation_status": "revocable_precautionary_stage0_epigenetic_correlation_guardrail",
+        "evidence_basis_class": "literature_promoter_silencing_and_track2_v2_construct_inventory_audit",
+        "contribution_id": "IIP-0080",
+        "decision_id": "DEC-162",
+        "gate_id": "GATE-48",
+        "status": "REVOCABLE_PRECAUTIONARY_WARN_ZERO_SCORING_PENALTY",
+        "summary": "Revocable precautionary WARN guardrail (zero scoring penalty; live and prospective odds delta = +0.00 pp; does NOT forbid Wunderlich-style biallelic single-switch redundancy at one locus [PMID:35795779] against monoallelic LOH/deletion when promoter-silencing orthogonality is not claimed): warns against crediting two phased safety-switch layers as independent escape-probability multipliers (>= 8-log10 combined clearance from two >= 4-log10 monoallelic switches) or crediting cross-arm portfolio diversification across arms sharing the identical promoter sequence without paired empirical per-clone correlation measurements. Direct sequence audit of the frozen Track 2 v2 donor registry (data/extracted/ws3_public_section9p1_metadata.json, IIP-0074) confirms that OSH1_Switch1 (OSH-1a, ICASP8_1131_SYN), OSH2_Switch2_C_Cterm and OSH2_Switch2_D_Cterm_DEVDGGSP (OSH-2a, reverse-caspase-3/ERT2), OSH1_IL1RN, OSH2_FSP1, and backup DIAG_OSH1_PGK1_VTCN1_PD4 all share the exact byte-identical 300-bp PGK1_300 promoter (70.0% GC, 38 CpGs) flanked by byte-identical zero-core-CpG PD4 CTCF insulators and BGH_PA_225_HARD poly(A) (4/4 diploid alleles on D-Open-v2, 3/4 on X-Open-v2, 2/4 on O-Null-v2; 2/2 switch layers on every shielded arm), while scripts/verify_track2_v2_open80.py (WS7 v2.14.0) contains zero Gate-48/PGK1 correlation parameters (mixing arms only via within-incumbent Fréchet phi_inc = 0.50 [0.25 upside], H2 auto/allo phi_c = 0.25, and 5-arm Arm-Z phi_z = [0.55, 0.80, 0.80]). Within-incumbent phi_inc in [0, 1] sensitivity (holding phi_c=0.25 & phi_z fixed) and companion all-couplings comonotone upper bounds (phi_inc=phi_c=phi_z=1.0) are computed deterministically in scripts/verify_iip0080_shared_switch_promoter_phi_sensitivity.py (Tier-1 3-arm ZD 70.19% -> 63.71% -> 57.68% [all-couplings 56.98%]; 2-arm No-X ZD 66.17% -> 61.88% -> 57.59% [all-couplings 56.92%]; Tier-2 5-arm ZD 73.09% -> 66.87% -> 61.00% [all-couplings 57.07%]). Differentiation-coupled promoter methylation drives caspase-switch escape in hiPSCs (Wunderlich et al. 2022 PMID:35795779; Wu et al. 2014 PMID:26052521; Yagyu et al. 2016 PMID:27626039, which also documents BCL2-mediated anti-apoptotic escape), and while Anakök 2026 (PMID:43082766) showed UCOE-protected hPGK maintained 10.2-10.9% Day-60 CpG methylation (< 20% G48-02 methylation limit vs 63.3 +/- 2.4% unprotected), eGFP+ retention still fell to 30.4%-40.5% (< 80% G48-02 retention floor), UCOEs are mechanistically distinct from CTCF boundary insulators, and post-Day-60 durability plus reverse-caspase-3/ERT2 clearance remain empirically unmeasured. Revocation criterion: revocable via follow-on IIP once Stage-0 G48-02 disaggregated per-switch-layer, paired per-clone Day-60 methylation (< 20%) and expression retention (>= 80%) across n >= 3 uniform clones per Tier-1 bank in gated OCT4+/SOX2+ hPSCs and C-peptide+/NKX6.1+ SC-beta cells demonstrates independent pass/fail without correlated PGK1_300 silencing (with post-Day-60 longitudinal durability tracking and optional same-promoter non-caspase control); if correlated silencing is observed, the conditional Stage-0 contingency swaps one switch layer onto constitutive EEF1A1_230_HARD_V2 (never dividing-cell-only CDK1_300, barred under GY-002) without mutating the frozen pre-lab IIP-0074 donor registry today.",
+        "cheapest_falsification_assay": "Run scripts/verify_iip0080_shared_switch_promoter_phi_sensitivity.py --check (exact Track 2 v2 phi in {0.00, 0.25, 0.50, 0.75, 1.00} replay + PGK1_300 sequence-identity audit + G48-02 paired-clone reporting self-tests) and execute G48-02 reporting disaggregated per-switch-layer (OSH-1a and OSH-2a), paired per-clone Day-60 bisulfite methylation (< 20%) and expression retention (>= 80%) across n >= 3 independent clones per bank (with post-Day-60 longitudinal durability tracking and optional same-promoter non-caspase reporter control).",
+        "pmids": [
+          "35795779",
+          "26052521",
+          "27626039",
+          "43082766"
         ]
       }
     ]

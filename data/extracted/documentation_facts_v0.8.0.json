@@ -1,7 +1,7 @@
 {
   "schema_version": "0.8.0",
   "epistemic_status": "GENERATED_COMPUTATIONAL_FACTS_PHYSICAL_QUALIFICATION_PENDING",
-  "manifest_pin_count": 1790,
+  "manifest_pin_count": 1793,
   "discovery_manifest": {
     "jsonl_rows": 7733,
     "unique_pubmed_pmids": 7733,
@@ -660,16 +660,16 @@
     "data/extracted/9701263.json": "850d97e396adbbbb43f61f0c860244ed657ace2d5c5e191759a82126eaf0e740",
     "data/extracted/9734483.json": "7f01f228aad5898b9c2ae894dde4cf1727cb2ab519e9e63d73ffd2d458e4fbe8",
     "data/raw/layer2_genomic_and_jaspar_reference.json": "224409b79e6d37676b35f59e6061e6882b255a1afbd9d7ca8adfee2f33492756",
-    "data/protocols/blueprint_spec_registry.json": "e4b06cea49bfa0fb935276b2dfe97350f58e3e2e4a64a78610266339d8245292",
+    "data/protocols/blueprint_spec_registry.json": "f929b891c45cc7a21277011df77624e987c4ec2dff1f64aae5361d035a0985f8",
     "data/extracted/iip0078_pw_base_scale_rank_invariance_v0.9.1.json": "fe703f0739ec3f64190856c2f1c2a2de74766fd82e17b987629abafb738ecbdb"
   },
   "blueprint_spec_registry": {
     "versioning": {
       "baseline_schema_version": "v0.8.0",
       "baseline_release_date": "2026-11-01",
-      "latest_iip": "IIP-0079",
-      "latest_decision": "DEC-161",
-      "draft_revision": "v0.8.0-iip0079",
+      "latest_iip": "IIP-0080",
+      "latest_decision": "DEC-162",
+      "draft_revision": "v0.8.0-iip0080",
       "last_updated": "2026-12-10"
     },
     "counts": {
@@ -680,11 +680,11 @@
       "ceg_outcomes": 14397,
       "ceg_links": 2602,
       "ceg_screened": 4015,
-      "graveyard_total": 41,
+      "graveyard_total": 42,
       "graveyard_grid": 10,
-      "graveyard_offgrid": 31,
+      "graveyard_offgrid": 32,
       "graveyard_block": 28,
-      "graveyard_warn": 13,
+      "graveyard_warn": 14,
       "pdb_structures_verified": 15,
       "alphafold_structures_verified": 2,
       "designs_grid_total": 2160,

@@ -1,7 +1,7 @@
 {
  "_meta": {
   "purpose": "offline snapshot for tests/test_citations_resolve.py; bibliographic facts only (first author, year, journal, title)",
-  "retrieved": "2026-12-09",
+  "retrieved": "2026-12-10",
   "source": "NCBI E-utilities esummary (db=pubmed)"
  },
  "pmids": {
@@ -3755,6 +3755,12 @@
    "pubdate_year": "2024",
    "title": "TYK2 signaling promotes the development of autoreactive CD8+ cytotoxic T lymphocytes and type 1 diabetes."
   },
+  "38372898": {
+   "first_author": "Karbassi E",
+   "journal": "Cell Mol Life Sci",
+   "pubdate_year": "2024",
+   "title": "Targeted CRISPR activation is functional in engineered human pluripotent stem cells but undergoes silencing after differentiation into cardiomyocytes and endothelium."
+  },
   "38401844": {
    "first_author": "Sonnentag SJ",
    "journal": "J Biol Chem",
@@ -4644,6 +4650,12 @@
    "journal": "Dev Cell",
    "pubdate_year": "2026",
    "title": "An ECM-driven mechanotransductive signaling module promotes NKX6.1-enriched human pancreatic progenitor formation."
+  },
+  "43082766": {
+   "first_author": "Anakök ÖF",
+   "journal": "Cells",
+   "pubdate_year": "2026",
+   "title": "A Compact CBX3-Derived UCOE Lacking a Second Promoter Supports Sustained Reporter Expression in Human iPSC Cultures Undergoing Cardiomyocyte Differentiation."
   },
   "443421": {
    "first_author": "Bergman RN",

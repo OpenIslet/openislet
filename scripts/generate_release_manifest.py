@@ -857,6 +857,9 @@ def _generate_release_manifest() -> None:
         "data/extracted/iip0078_pw_base_scale_rank_invariance_v0.9.1.json",
         "scripts/verify_iip0078_pw_base_scale_rank_invariance.py",
         "tests/test_iip0078_pw_base_scale_rank_invariance.py",
+        "data/extracted/iip0080_shared_switch_promoter_phi_sensitivity_v0.9.1.json",
+        "scripts/verify_iip0080_shared_switch_promoter_phi_sensitivity.py",
+        "tests/test_iip0080_shared_switch_promoter_phi_sensitivity.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:

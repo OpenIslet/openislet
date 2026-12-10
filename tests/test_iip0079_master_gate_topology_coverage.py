@@ -824,12 +824,13 @@ def test_05_zero_lims_touch_manifest_pin_and_dec161_provenance() -> None:
         assert "`26` total gates across `12` published arms" in bp_text
         assert "`26` total gates across `783` arms" not in bp_text
 
-    # MEDIUM-02 guard: stage0_decision_tree_v1.json includes GATE-46..51 & DEC-161
+    # MEDIUM-02 guard: stage0_decision_tree_v1.json includes GATE-46..51 & DEC-161+
     dt_path = ROOT / "data" / "protocols" / "stage0_decision_tree_v1.json"
     if dt_path.exists():
         dt = json.loads(dt_path.read_text(encoding="utf-8"))
         w67 = dt["stage0_wave6_wave7_and_master_gate_topology_v0_9_1_dec150"]
-        assert w67["latest_amendment_decision_id"] == "DEC-161"
+        dec_str = str(w67["latest_amendment_decision_id"])
+        assert dec_str.startswith("DEC-") and int(dec_str.split("-")[1]) >= 161
         assert w67["total_registered_gates"] == 26
         assert w67["total_published_arms"] == 12
         for g_exp in ("GATE-46", "GATE-47", "GATE-48", "GATE-49", "GATE-50", "GATE-51"):
