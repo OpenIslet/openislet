@@ -4245,10 +4245,13 @@
   },
   "stage0_wave6_wave7_and_master_gate_topology_v0_9_1_dec150": {
     "decision_id": "DEC-150",
+    "latest_amendment_decision_id": "DEC-161",
     "mode": "READ_ONLY_SHADOW_MODE",
     "release_authorizing": false,
     "authority_scope": "SHADOW_DIAGNOSTIC_ONLY",
     "live_odds_delta_pp": 0.0,
+    "total_registered_gates": 26,
+    "total_published_arms": 12,
     "master_topology_path": "data/protocols/stage0_master_gate_topology_v0.9.1.json",
     "verifier_script_path": "scripts/verify_stage0_master_gate_topology.py",
     "verification_receipt_path": "data/extracted/stage0_master_gate_topology_verification_v0.9.1.json",
@@ -4265,7 +4268,13 @@
       "GATE-42 (IIP-0064 / DEC-145): 100% Drug-Free GY-032 H3 Channel-C Bystander Comparator Screen (Consumes GATE-45 + GATE-39)",
       "GATE-43 (IIP-0065 / DEC-146): Revocable Precautionary WARN Guardrails (GY-037) & Descriptive Stage-0 Pilots",
       "GATE-44 (IIP-0067 / DEC-148): Time-Resolved Whole-Assembly pO2 Excursion Cadence & Trace Gate (Wraps GATE-31/P05)",
-      "GATE-45 (IIP-0068 / DEC-149): Stratified Gate 32 Part A (U95 <= 0.30), Enrollment Roster Binding & Source-Bound GATE-36 Bridge"
+      "GATE-45 (IIP-0068 / DEC-149): Stratified Gate 32 Part A (U95 <= 0.30), Enrollment Roster Binding & Source-Bound GATE-36 Bridge",
+      "GATE-46 (IIP-0069 / DEC-151): Open-Track FTO Docket (FTO-01..15), Linear Zwitterionic Brush (POLY-01..06) & Track-2 Companion Sub-Gates",
+      "GATE-47 (IIP-0073 / DEC-155): Track 2 v2 4A-OpenV3 Non-Pumped Active-O2 Hardware & 2026 Scoped FTO Sign-Off (GATE-47-4A-OPENV3, GATE-47-FTO-2026)",
+      "GATE-48 (IIP-0074 / DEC-156): Track 2 v2 Safe Harbors OSH-1/OSH-2, PD4 AAV6 4-Allele Diploid Registry & 100% Human OpenSwitch-2",
+      "GATE-49 (IIP-0075 / DEC-157): Track 2 v2 CRISPR-Free OpenFokI-Het-v1 + Modular_6F_C2H2_ZFP_PreSelection Editing & ZFN Off-Target Protocol",
+      "GATE-50 (IIP-0076 / DEC-158): Track 2 v2 Earned-Only Portfolio Stratification, Wave-3 Biologic Re-Entry (GY-041) & Optional Thymoglobuline MELD-ATG Consent",
+      "GATE-51 (IIP-0077 / DEC-159): Resting CD47 Soft-Cliff Waiver Governance (GY-018 4-Part Scope, External QA Ledger) & Strictly Non-Waivable Macrophage Phagocytosis"
     ],
     "provenance_linked_comparator_notes": [
       "IIP-0037 (SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md)",

@@ -9,16 +9,22 @@ Operates strictly in read-only shadow mode:
   - live_odds_delta_pp  = 0.0 (ALWAYS)
 
 Verifies:
-  1. Static 19-companion + 2-frozen-core Stage-0 gate registry integrity on disk.
+  1. Static 24-companion + 2-frozen-core (26 total) Stage-0 gate registry integrity on disk,
+     PLUS bidirectional disk coverage across every `docs/GATE-*.md` and inline `docs/IIP_*.md`
+     `## N. GATE-*` protocol definition (IIP-0079 / DEC-161).
   2. Strict DAG acyclicity across wraps_or_supersedes and feeds_downstream edges.
-  3. 1:1 parity with data/protocols/wave6_canonical_arm_manifest.json across all 6 arms (A/B/X/Y/D/Z).
+  3. 1:1 parity across ALL 12 published arms: 6 Reference Track arms (A/B/X/Y/D/Z) against
+     `data/protocols/wave6_canonical_arm_manifest.json` + `data/protocols/blueprint_spec_registry.json`,
+     and 6 Open Track arms (Open-S, Open-N, Open-C, Open-M, O-miR-Open, Arm-Z-Open-EP) against
+     `data/protocols/blueprint_spec_registry.json` + `data/extracted/ws7_open80_receipt.json`.
   4. Frozen LIMS (scripts/wetlab_contract.py SHA 6bb39555...), Layer-1 Pareto SHA, and exact
      release-wide Idea Graveyard totals (10 grid + 31 off-grid = 41).
   5. Provenance anchors for comparator notes (IIP-0046, IIP-0054, IIP-0037, IIP-0047, IIP-0049)
-     and the 28 merged + 4 declined community IIP provenance registry.
+     and the 29 merged + 4 declined community IIP provenance registry.
   6. Shadow-mode release-bundle consistency evaluation with lossless cross-envelope adapters,
      strict scope non-promotion, wrapped-gate non-bypassability (G44->G31, G45->G32, G39->G36),
-     Design-A zero-biologic firewall, Wave-6+ GATE-33 prohibition, and Track-B ATG firewall.
+     Design-A zero-biologic firewall, Wave-6+ GATE-33 prohibition, Track-B ATG firewall, and
+     bidirectional Track-1 <-> Track-2 Open-Track firewalls (GATE-46..50).
 """
 
 from __future__ import annotations
@@ -37,10 +43,15 @@ ROOT = Path(__file__).resolve().parent.parent
 TOPOLOGY_REL = "data/protocols/stage0_master_gate_topology_v0.9.1.json"
 RECEIPT_REL = "data/extracted/stage0_master_gate_topology_verification_v0.9.1.json"
 MANIFEST_REL = "data/protocols/wave6_canonical_arm_manifest.json"
+SPEC_REGISTRY_REL = "data/protocols/blueprint_spec_registry.json"
+WS7_RECEIPT_REL = "data/extracted/ws7_open80_receipt.json"
 GRAVEYARD_REL = "data/graveyard/idea_graveyard_v0.5.json"
 PARETO_REL = "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json"
 
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+GATE_DOC_RE = re.compile(r"^(GATE-\d+[A-Z]?)-.+\.md$")
+INLINE_IIP_GATE_RE = re.compile(r"^##\s+\d+\.\s+`?(GATE-\d+[A-Z]?)`?(?:\b|:|\s)", re.MULTILINE)
+BROAD_GATE_HEADING_RE = re.compile(r"^#{1,4}\s+[^\n]*\b(GATE-\d+[A-Z]?)\b", re.MULTILINE)
 
 PASSING_DECISIONS = frozenset(
     {
@@ -91,6 +102,16 @@ PASSING_DECISIONS = frozenset(
         "CLEARED_NO_COMPLEMENT_OR_HEPATOCYTE_TOXICITY_SIGNAL",
         "PASS_GATE_44_PO2_EXCURSION_CADENCE",
         "PASS_GATE_45_STRATIFIED_DEBRIS_RECALL_AND_BRIDGE",
+        "PASS_GATE_46_FTO_AND_POLYMER_CLEARANCE",
+        "PASS_GATE46_FTO_CLEARED",
+        "PASS_GATE_47_4A_OPENV3_AND_FTO_2026",
+        "PASS_GATE47_4A_OPENV3",
+        "PASS_GATE_48_OSH_AAV6_AND_OPENSWITCH2",
+        "PASS_GATE48_BANK_QUALIFIED",
+        "PASS_GATE_49_OPENFOKI_HET_AND_ZFP_OFFTARGET",
+        "PASS_GATE49_EDITOR_QUALIFIED",
+        "PASS_GATE_50_EARNED_PORTFOLIO_AND_FOUNDRY_PROTOCOL",
+        "PASS_GATE50_TRACK2_PORTFOLIO",
         "PASS_GATE51_NO_WAIVER_REQUIRED",
         "PASS_GATE51_GOVERNED_CD47_SOFT_CLIFF_WAIVER",
         "PASS_CLINICAL_LOT_RELEASE",
@@ -112,6 +133,19 @@ CANONICAL_SUBGATE_TO_GATE: dict[str, str] = {
     "GATE-0V-KILL": "GATE-0V",
     "GATE-0V-VIRAL": "GATE-0V",
     "GATE-0V-WHOLEGRAFT": "GATE-0V",
+    "GATE-46-FTO": "GATE-46",
+    "GATE-46-DOPEN": "GATE-46",
+    "GATE-46-OHAPLO": "GATE-46",
+    "GATE-46-CUFF-OPEN": "GATE-46",
+    "GATE-46-CRISPR-OPEN": "GATE-46",
+    "GATE-47-4A-OPENV3": "GATE-47",
+    "GATE-47-FTO-2026": "GATE-47",
+    "GATE-48-OSH-AAV6": "GATE-48",
+    "GATE-48-OPENSWITCH2": "GATE-48",
+    "GATE-49-OPENFOKI-HET": "GATE-49",
+    "GATE-49-ZFP-OFFTARGET": "GATE-49",
+    "GATE-50-FOUNDRY-PROTOCOL": "GATE-50",
+    "GATE-50-MELD-ATG-CONSENT": "GATE-50",
 }
 
 GATE36_SUBGATE_TO_MODULE: dict[str, str] = {
@@ -177,6 +211,11 @@ DEFAULT_GATE_SCOPES: dict[str, str] = {
     "GATE-43": "RESEARCH_PILOT_AND_GUARDRAIL",
     "GATE-44": "CLINICAL_LOT_RELEASE",
     "GATE-45": "CLINICAL_LOT_RELEASE",
+    "GATE-46": "TRACK2_FTO_AND_COMPONENT_QUALIFICATION",
+    "GATE-47": "COMPONENT_QUALIFICATION_ONLY",
+    "GATE-48": "BANK_QUALIFICATION_ONLY",
+    "GATE-49": "BANK_QUALIFICATION_ONLY",
+    "GATE-50": "PORTFOLIO_STRATIFICATION_ONLY",
     "GATE-51": "COUPLED_WETLAB_CONTRACT_AND_GATE51_RELEASE",
 }
 
@@ -192,6 +231,233 @@ NON_RELEASE_SCOPES = frozenset(
         "COMPANION_CUFF_STRATUM_COVERAGE",
         "PORTFOLIO_STRATIFICATION_ONLY",
         "RESEARCH_PILOT_AND_GUARDRAIL",
+        "TRACK2_FTO_AND_COMPONENT_QUALIFICATION",
+    }
+)
+
+TRACK2_GATE_IDS = frozenset({"GATE-46", "GATE-47", "GATE-48", "GATE-49", "GATE-50"})
+TRACK2_PASSING_VERDICTS_BY_GATE: dict[str, frozenset[str]] = {
+    "GATE-46": frozenset({"PASS_GATE_46_FTO_AND_POLYMER_CLEARANCE", "PASS_GATE46_FTO_CLEARED"}),
+    "GATE-47": frozenset({"PASS_GATE_47_4A_OPENV3_AND_FTO_2026", "PASS_GATE47_4A_OPENV3"}),
+    "GATE-48": frozenset({"PASS_GATE_48_OSH_AAV6_AND_OPENSWITCH2", "PASS_GATE48_BANK_QUALIFIED"}),
+    "GATE-49": frozenset({"PASS_GATE_49_OPENFOKI_HET_AND_ZFP_OFFTARGET", "PASS_GATE49_EDITOR_QUALIFIED"}),
+    "GATE-50": frozenset({"PASS_GATE_50_EARNED_PORTFOLIO_AND_FOUNDRY_PROTOCOL", "PASS_GATE50_TRACK2_PORTFOLIO"}),
+}
+TRACK2_DEFAULT_PASS_VERDICT: dict[str, str] = {
+    "GATE-46": "PASS_GATE_46_FTO_AND_POLYMER_CLEARANCE",
+    "GATE-47": "PASS_GATE_47_4A_OPENV3_AND_FTO_2026",
+    "GATE-48": "PASS_GATE_48_OSH_AAV6_AND_OPENSWITCH2",
+    "GATE-49": "PASS_GATE_49_OPENFOKI_HET_AND_ZFP_OFFTARGET",
+    "GATE-50": "PASS_GATE_50_EARNED_PORTFOLIO_AND_FOUNDRY_PROTOCOL",
+}
+TRACK2_GOVERNED_PRIMARY_EDITOR_ID = "OpenFokI_Het_v1_Provisional_Primary"
+TRACK2_GOVERNED_ZFP_CHASSIS_ID = "Modular_6F_C2H2_ZFP_PreSelection"
+TRACK2_THYMOGLOBULINE_CANONICAL_REGIMEN_ID = "OPTIONAL_1DAY_0P5MGKG_THYMOGLOBULINE_MELD_ATG_SUBSTITUTION_HELD"
+G48_05_REQUIRED_OCCUPIED_SITES = frozenset({"OSH-1a", "OSH-1b", "OSH-2a", "OSH-2b"})
+GATE47_SLOTS = frozenset({"GATE-47-FTO-2026", "GATE-47-4A-OPENV3"})
+GATE46_DOPEN_PRODUCTS = frozenset({"D-Open-v2", "ISLET1_OPEN_DOPEN_V1"})
+GATE46_OHAPLO_PRODUCTS = frozenset({"ISLET1_OPEN_OHAPLO_V1"})
+GATE46_ALLOWED_CONTINGENCY_FALLBACKS = frozenset(
+    {
+        "TRACK2_LINEAR_BRUSH_REOPTIMIZATION",
+        "TRACK2_PORE_GEOMETRY_REOPTIMIZATION",
+        "TRACK2_FACTOR_H_C4BP_CUFF_BACKUP",
+    }
+)
+GATE46_FORBIDDEN_TRUE_FLAGS: tuple[str, ...] = (
+    "uses_bms_deucravacitinib",
+    "uses_pirfenidone_coating",
+    "cuff_uses_hic_purification",
+    "uses_huegfrt_or_igg1_adcc_switch",
+    "uses_htmpk_f105y",
+    "uses_tmtd_alginate_spheres",
+    "uses_sec287c_for_product_exemption",
+    "stacks_iip0064_on_coated_or_shield",
+)
+GATE47_DISALLOWED_STATUS_TOKENS: tuple[str, ...] = (
+    "HELD",
+    "HOLD",
+    "FAIL",
+    "PENDING",
+    "PRECHECK",
+    "NON_AUTHORIZING",
+    "UNQUALIFIED",
+    "BLOCK",
+    "REJECT",
+    "WITHDRAWN",
+    "CANDIDATE",
+    "MODELED",
+    "IN_SILICO",
+    "INSILICO",
+    "SYNTHETIC",
+    "PRELAB",
+    "PROVISIONAL",
+    "DRAFT",
+)
+UNOCCUPIED_SITE_MARKERS_NORM = frozenset(
+    {
+        "unoccupied",
+        "empty",
+        "none",
+        "null",
+        "omitted",
+        "absent",
+        "vacant",
+        "unoccupiedosh2b",
+        "osh2unoccupied",
+        "osh2bunoccupied",
+        "emptyosh2b",
+        "noneosh2b",
+        "3siteonull",
+        "threesiteonull",
+    }
+)
+OSH2_SWITCH2_CO_LEADS = frozenset({"OSH2_Switch2_C_Cterm", "OSH2_Switch2_D_Cterm_DEVDGGSP"})
+CANONICAL_BANK_DIPLOID_SITE_DECLARATIONS: dict[str, dict[str, frozenset[str]]] = {
+    "D-Open-v2": {
+        "OSH-1a": frozenset({"OSH1_Switch1"}),
+        "OSH-1b": frozenset({"OSH1_IL1RN"}),
+        "OSH-2a": OSH2_SWITCH2_CO_LEADS,
+        "OSH-2b": frozenset({"OSH2_FSP1"}),
+    },
+    "X-Open-v2": {
+        "OSH-1a": frozenset({"OSH1_Switch1"}),
+        "OSH-1b": frozenset({"OSH1_VTCN1"}),
+        "OSH-2a": OSH2_SWITCH2_CO_LEADS,
+        "OSH-2b": frozenset({"OSH2_FSP1"}),
+    },
+    "O-Null-v2": {
+        "OSH-1a": frozenset({"OSH1_Switch1"}),
+        "OSH-1b": frozenset({"OSH1_VTCN1"}),
+        "OSH-2a": OSH2_SWITCH2_CO_LEADS,
+        "OSH-2b": frozenset({"OSH2_DivGuard_ONullOnly"}),
+    },
+    "O-miR-Open": {
+        "OSH-1a": frozenset({"OSH1_Switch1"}),
+        "OSH-1b": frozenset({"OSH1_VTCN1"}),
+        "OSH-2a": OSH2_SWITCH2_CO_LEADS,
+        "OSH-2b": frozenset({"OSH2_FSP1"}),
+    },
+    "Arm-Z-Open-EP": {
+        "OSH-1a": frozenset({"OSH1_Switch1"}),
+        "OSH-1b": frozenset({"OSH1_VTCN1"}),
+        "OSH-2a": OSH2_SWITCH2_CO_LEADS,
+        "OSH-2b": frozenset({"OSH2_FSP1"}),
+    },
+}
+EXPLICIT_DIPLOID_SITE_KEY_TO_CANONICAL: dict[str, str] = {
+    "OSH-1a": "OSH-1a",
+    "OSH-1b": "OSH-1b",
+    "OSH-2a": "OSH-2a",
+    "OSH-2b": "OSH-2b",
+    "osh1_allele_a": "OSH-1a",
+    "osh1_allele_b": "OSH-1b",
+    "osh2_allele_a": "OSH-2a",
+    "osh2_allele_b": "OSH-2b",
+}
+GATE49_EDITOR_ALIAS_KEYS: tuple[str, ...] = (
+    "governed_editor_id",
+    "openfoki_variant",
+    "foki_variant",
+    "editor_id",
+)
+GATE49_ALLOWED_DELIVERY_MODALITIES = frozenset({"TRANSIENT_IVT_MRNA", "RECOMBINANT_RNP"})
+GATE49_FORBIDDEN_CONSTRUCT_TOKENS: tuple[str, ...] = (
+    "hetv2",
+    "hetv3",
+    "coda",
+    "spcas9",
+    "crispr",
+    "cas9",
+    "cas12",
+    "q531r",
+    "s446d",
+    "eldkkr",
+    "elkk",
+    "wo2018039448",
+)
+GATE50_ZERO_DRUG_REGIMENS = frozenset({"ZERO_DRUG_DEFAULT"})
+GATE50_ZERO_DRUG_DECLARED_DRUGS = frozenset({"NONE", "ZERO_DRUG"})
+GATE50_ALLOWED_THYMOGLOBULINE_DRUGS_NORM = frozenset(
+    {
+        "thymoglobuline",
+        "thymoglobulinesanofi",
+        "sanofithymoglobuline",
+        "thymoglobulineratg1day0p5mgkgmeldatgbiosimilarsubstitutionheld",
+    }
+)
+GATE47_DISALLOWED_LEAD_VALUES_NORM = frozenset(
+    {"none", "null", "held", "hold", "pending", "unpromoted", "na", "tbd", "fail", "blocked"}
+)
+GATE48_PRODUCT_ALIASES: dict[str, str] = {
+    "Open-S": "D-Open-v2",
+    "D-Open": "D-Open-v2",
+    "Open-N": "O-Null-v2",
+    "O-Null": "O-Null-v2",
+    "Open-C": "X-Open-v2",
+    "X-Open": "X-Open-v2",
+}
+DIPLOID_ALLELE_SLOT_UNION: dict[str, frozenset[str]] = {
+    site: frozenset().union(*(decl[site] for decl in CANONICAL_BANK_DIPLOID_SITE_DECLARATIONS.values()))
+    for site in G48_05_REQUIRED_OCCUPIED_SITES
+}
+EXPLICIT_DIPLOID_SITE_NORM_KEYS = frozenset(
+    {"osh1a", "osh1b", "osh2a", "osh2b", "osh1allelea", "osh1alleleb", "osh2allelea", "osh2alleleb"}
+)
+GY041_BLOCKED_BIOLOGIC_TOKENS: tuple[str, ...] = (
+    "shieldv3",
+    "isletshield",
+    "shieldfab",
+    "tier3fab03",
+    "ws5ashield",
+    "ws5cshield",
+    "donteat",
+    "t01seq8",
+    "v2looppack",
+    "v1d31e",
+    "v3sirpb1neg",
+    "fccap",
+    "ws5cfccap",
+    "nkcalm",
+    "ws5cnkcalm",
+    "e197clamp",
+    "hy33r",
+    "hd106r",
+    "pmaip1",
+    "noxa",
+    "dm1centered",
+    "dm1ctcf",
+    "cd64t",
+    "cd32t",
+    "cd16t",
+    "scb2mhla",
+    "eldkkr",
+    "elkk",
+    "gyrb",
+    "mlkl",
+    "gsdmd",
+)
+PRELAB_NON_AUTHORIZING_BOOL_KEYS: tuple[str, ...] = (
+    "cleared",
+    "qualified",
+    "qualification_authorized",
+    "archive_verified",
+    "live_ledger_authenticated",
+)
+TRACK2_OPEN_ARM_FORBIDDEN_TRACK1_GATES = frozenset(
+    {
+        "GATE-28",
+        "GATE-31",
+        "GATE-33",
+        "GATE-34",
+        "GATE-35",
+        "GATE-36",
+        "GATE-38",
+        "GATE-40",
+        "GATE-41",
+        "GATE-42",
+        "GATE-44",
+        "GATE-51",
     }
 )
 
@@ -319,6 +585,10 @@ def _clean_str(val: Any) -> str:
 
 def _is_unpadded_nonempty_str(val: Any) -> bool:
     return isinstance(val, str) and bool(val) and val == val.strip()
+
+
+def _norm_token(val: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", val.lower())
 
 
 def _find_trackb_atg_violations(obj: Any, path: str = "root") -> list[str]:
@@ -681,6 +951,323 @@ def _validate_gate51_fields(
             errs.append(f"{tag}_NO_WAIVER_VERDICT_WITH_SOFT_CLIFF_ACTIVE ({dm.get('cd47_soft_cliff_active')!r})")
         if cd47_l95 is not None and cd47_l95 < 200000.0:
             errs.append(f"{tag}_NO_WAIVER_VERDICT_WITH_CD47_BELOW_200K ({cd47_l95!r})")
+
+    return errs
+
+
+def _validate_gate47_hardware_fields(
+    rec: dict[str, Any],
+    *,
+    tag: str,
+    required: bool,
+) -> list[str]:
+    """Validate 4A-OpenV3 active-O2 hardware fields on GATE-47 (required on 4A-OpenV3; checked if present on passive routes)."""
+    errs: list[str] = []
+    if required or "g47_02_empirical_perifusion_passed" in rec:
+        if rec.get("g47_02_empirical_perifusion_passed") is not True:
+            errs.append(
+                f"{tag}_G47_02_EMPIRICAL_PERIFUSION_NOT_PASSED ({rec.get('g47_02_empirical_perifusion_passed')!r})"
+            )
+    if required or "g47_05_pressure_envelope_passed" in rec:
+        if rec.get("g47_05_pressure_envelope_passed") is not True:
+            errs.append(
+                f"{tag}_G47_05_PRESSURE_ENVELOPE_NOT_PASSED ({rec.get('g47_05_pressure_envelope_passed')!r})"
+            )
+    if required or "passes_assembled_stack_full_gate" in rec:
+        if rec.get("passes_assembled_stack_full_gate") is not True:
+            errs.append(
+                f"{tag}_ASSEMBLED_STACK_FULL_GATE_NOT_PASSED ({rec.get('passes_assembled_stack_full_gate')!r})"
+            )
+    if required or "aggregate_device_status" in rec:
+        ads = rec.get("aggregate_device_status")
+        if (
+            not _is_unpadded_nonempty_str(ads)
+            or not ads.startswith("QUALIFIED_")
+            or any(tok in ads.upper() for tok in GATE47_DISALLOWED_STATUS_TOKENS)
+        ):
+            errs.append(f"{tag}_AGGREGATE_DEVICE_STATUS_HELD_OR_INVALID ({ads!r})")
+    if required or "promoted_sole_buildable_lead" in rec:
+        psl = rec.get("promoted_sole_buildable_lead")
+        if (
+            not _is_unpadded_nonempty_str(psl)
+            or _norm_token(psl) in GATE47_DISALLOWED_LEAD_VALUES_NORM
+            or any(tok in psl.upper() for tok in GATE47_DISALLOWED_STATUS_TOKENS)
+        ):
+            errs.append(f"{tag}_PROMOTED_SOLE_BUILDABLE_LEAD_INVALID ({psl!r})")
+    return errs
+
+
+def _validate_track2_gate_fields(
+    gate_id: str,
+    rec: dict[str, Any],
+    *,
+    product_id: str,
+    raw_gate_source: str = "",
+    tag: str,
+) -> list[str]:
+    """Strictly validate Track-2 Open-Track gates GATE-46..50 (IIP-0069, IIP-0073..0076, IIP-0079 / DEC-161).
+
+    Rejects generic 'PASS', foreign-gate verdicts, decision-key shadowing, held pre-lab statuses,
+    Design-A exposure, cross-arm GATE-46 sub-gate laundering, drug/fallback/BLK/CCL22 firewall breaches,
+    missing Kyoto/CiRA licence on Open-C / X-Open-v2, passive vs 4A-OpenV3 GATE-47 violations,
+    3-site unoccupied-OSH-2b & non-canonical MHC-I+ DivGuard laundering on GATE-48,
+    US-held OpenFokI-Het-v2/v3 / CoDA_OPEN_6F_ZFP / integrating DNA on GATE-49,
+    and unearned GY-041/pre-GATE-49 lift or generic ATG substitutions on GATE-50.
+    """
+    errs: list[str] = []
+    allowed_verdicts = TRACK2_PASSING_VERDICTS_BY_GATE[gate_id]
+    seen_dec_items: list[tuple[str, Any]] = [(dk, rec[dk]) for dk in GATE51_DECISION_KEYS if dk in rec]
+    if not seen_dec_items:
+        errs.append(f"{tag}_MISSING_TRACK2_GATE_VERDICT")
+    else:
+        bad_verdicts = [
+            (dk, dv)
+            for dk, dv in seen_dec_items
+            if not isinstance(dv, str) or dv not in allowed_verdicts
+        ]
+        if bad_verdicts:
+            errs.append(f"{tag}_INVALID_OR_FOREIGN_PASSING_VERDICT ({dict(bad_verdicts)})")
+        str_vals = {dv for _, dv in seen_dec_items if isinstance(dv, str)}
+        if len(str_vals) > 1:
+            errs.append(f"{tag}_CONFLICTING_DECISION_KEYS ({dict(seen_dec_items)})")
+
+    if gate_id == "GATE-46":
+        if rec.get("design_a_exposed") is not False:
+            errs.append(f"{tag}_DESIGN_A_FIREWALL_VIOLATION ({rec.get('design_a_exposed')!r})")
+        if rec.get("fto_counsel_signed_off") is not True:
+            errs.append(f"{tag}_FTO_COUNSEL_NOT_SIGNED_OFF ({rec.get('fto_counsel_signed_off')!r})")
+        if rec.get("bms_deucravacitinib_absent") is not True:
+            errs.append(f"{tag}_BMS_DEUCRAVACITINIB_NOT_EXCLUDED ({rec.get('bms_deucravacitinib_absent')!r})")
+        if product_id in ("X-Open-v2", "ISLET1_OPEN_XOPEN_V1") and rec.get("kyoto_cira_licence_executed") is not True:
+            errs.append(f"{tag}_KYOTO_CIRA_LICENCE_NOT_EXECUTED ({rec.get('kyoto_cira_licence_executed')!r})")
+        if raw_gate_source == "GATE-46-DOPEN" and product_id not in GATE46_DOPEN_PRODUCTS:
+            errs.append(f"{tag}_SUBGATE_ARM_MISMATCH (GATE-46-DOPEN forbidden for product_id={product_id!r})")
+        if raw_gate_source == "GATE-46-OHAPLO" and product_id not in GATE46_OHAPLO_PRODUCTS:
+            errs.append(f"{tag}_SUBGATE_ARM_MISMATCH (GATE-46-OHAPLO forbidden for product_id={product_id!r})")
+        if "small_molecule_drugs" in rec:
+            smd = rec["small_molecule_drugs"]
+            if not isinstance(smd, list) or len(smd) > 0:
+                errs.append(f"{tag}_SMALL_MOLECULE_DRUGS_FORBIDDEN ({smd!r})")
+        if "contingency_fallback_gates" in rec:
+            cfg = rec["contingency_fallback_gates"]
+            if (
+                not isinstance(cfg, list)
+                or not all(_is_unpadded_nonempty_str(x) and x in GATE46_ALLOWED_CONTINGENCY_FALLBACKS for x in cfg)
+                or len(set(cfg)) != len(cfg)
+            ):
+                errs.append(f"{tag}_DISALLOWED_CONTINGENCY_FALLBACK_GATES ({cfg!r})")
+        for blk_k in GATE46_FORBIDDEN_TRUE_FLAGS:
+            if blk_k in rec and rec[blk_k] is not False:
+                errs.append(f"{tag}_FORBIDDEN_BLOCKLIST_FLAG_{blk_k.upper()} ({rec[blk_k]!r})")
+        ccl_vals: list[tuple[str, bool]] = []
+        for ck in ("ccl22_active", "ccl22_activated"):
+            if ck in rec:
+                cv = rec[ck]
+                if not isinstance(cv, bool):
+                    errs.append(f"{tag}_INVALID_{ck.upper()}_TYPE ({cv!r})")
+                else:
+                    ccl_vals.append((ck, cv))
+        if len(ccl_vals) == 2 and ccl_vals[0][1] != ccl_vals[1][1]:
+            errs.append(f"{tag}_CONFLICTING_CCL22_ACTIVE_KEYS ({dict(ccl_vals)})")
+        clr_vals: list[tuple[str, bool]] = []
+        for clrk in ("ccl22_counsel_clearance_executed", "ccl22_counsel_clearance_verified"):
+            if clrk in rec:
+                clrv = rec[clrk]
+                if not isinstance(clrv, bool):
+                    errs.append(f"{tag}_INVALID_{clrk.upper()}_TYPE ({clrv!r})")
+                else:
+                    clr_vals.append((clrk, clrv))
+        if len(clr_vals) == 2 and clr_vals[0][1] != clr_vals[1][1]:
+            errs.append(f"{tag}_CONFLICTING_CCL22_CLEARANCE_KEYS ({dict(clr_vals)})")
+        if any(v is True for _, v in ccl_vals):
+            if not any(v is True for _, v in clr_vals) or any(v is False for _, v in clr_vals):
+                errs.append(f"{tag}_CCL22_UNCLEARED_PENDING_COUNSEL")
+    elif gate_id == "GATE-47":
+        uses_4a_verdict = any(dv == "PASS_GATE47_4A_OPENV3" for _, dv in seen_dec_items)
+        if raw_gate_source == "GATE-47-4A-OPENV3":
+            errs.extend(_validate_gate47_hardware_fields(rec, tag=tag, required=True))
+            if "fto_2026_counsel_signed_off" in rec and rec["fto_2026_counsel_signed_off"] is not True:
+                errs.append(f"{tag}_FTO_2026_COUNSEL_NOT_SIGNED_OFF ({rec['fto_2026_counsel_signed_off']!r})")
+        else:
+            if raw_gate_source == "GATE-47-FTO-2026" and uses_4a_verdict:
+                errs.append(f"{tag}_FTO_SUBGATE_CANNOT_USE_4A_OPENV3_VERDICT")
+            if rec.get("fto_2026_counsel_signed_off") is not True:
+                errs.append(f"{tag}_FTO_2026_COUNSEL_NOT_SIGNED_OFF ({rec.get('fto_2026_counsel_signed_off')!r})")
+            errs.extend(_validate_gate47_hardware_fields(rec, tag=tag, required=uses_4a_verdict))
+    elif gate_id == "GATE-48":
+        if rec.get("bank_qualified") is not True:
+            errs.append(f"{tag}_BANK_QUALIFIED_REQUIRED_TRUE ({rec.get('bank_qualified')!r})")
+        if rec.get("diploid_4site_occupancy_verified") is not True:
+            errs.append(f"{tag}_DIPLOID_4SITE_OCCUPANCY_NOT_VERIFIED ({rec.get('diploid_4site_occupancy_verified')!r})")
+        if rec.get("openswitch2_dual_trigger_verified") is not True:
+            errs.append(f"{tag}_OPENSWITCH2_DUAL_TRIGGER_NOT_VERIFIED ({rec.get('openswitch2_dual_trigger_verified')!r})")
+        if "unoccupied_osh2b_3site_claimed" in rec and rec["unoccupied_osh2b_3site_claimed"] is not False:
+            errs.append(f"{tag}_3SITE_UNOCCUPIED_OSH2B_BLOCKED ({rec['unoccupied_osh2b_3site_claimed']!r})")
+        for cnt_k in ("occupied_sites_count", "total_targeted_single_copy_insertions"):
+            if cnt_k in rec:
+                cv = rec[cnt_k]
+                if not _is_strict_int(cv) or cv != 4:
+                    errs.append(f"{tag}_INVALID_4SITE_COUNT ({cnt_k}={cv!r})")
+
+        normalized_dict_containers: list[tuple[str, dict[str, str]]] = []
+        occ_containers: list[tuple[str, Any]] = [
+            (ck, rec[ck]) for ck in ("occupied_sites", "diploid_occupancy", "allele_occupancy") if ck in rec
+        ]
+        top_site_keys = [
+            k
+            for k in rec
+            if k in EXPLICIT_DIPLOID_SITE_KEY_TO_CANONICAL or _norm_token(k) in EXPLICIT_DIPLOID_SITE_NORM_KEYS
+        ]
+        if top_site_keys:
+            occ_containers.append(("top_level_site_keys", {k: rec[k] for k in top_site_keys}))
+
+        resolved_bank_pid = GATE48_PRODUCT_ALIASES.get(product_id, product_id)
+        bank_decl = CANONICAL_BANK_DIPLOID_SITE_DECLARATIONS.get(resolved_bank_pid)
+        for cname, cval in occ_containers:
+            if isinstance(cval, list):
+                if (
+                    len(cval) != 4
+                    or not all(_is_unpadded_nonempty_str(s) for s in cval)
+                    or set(cval) != G48_05_REQUIRED_OCCUPIED_SITES
+                ):
+                    errs.append(f"{tag}_OCCUPIED_SITES_INCOMPLETE_OR_INVALID ({cname}={cval!r})")
+            elif isinstance(cval, dict):
+                mapped: dict[str, str] = {}
+                container_ok = True
+                for raw_sk, raw_sv in cval.items():
+                    if not _is_unpadded_nonempty_str(raw_sk) or raw_sk not in EXPLICIT_DIPLOID_SITE_KEY_TO_CANONICAL:
+                        errs.append(f"{tag}_OCCUPIED_SITES_INCOMPLETE_OR_INVALID ({cname} unknown key {raw_sk!r})")
+                        container_ok = False
+                        continue
+                    canon_site = EXPLICIT_DIPLOID_SITE_KEY_TO_CANONICAL[raw_sk]
+                    if canon_site in mapped:
+                        errs.append(f"{tag}_OCCUPIED_SITES_DUPLICATE_SITE_KEY ({cname}.{raw_sk!r} -> {canon_site})")
+                        container_ok = False
+                        continue
+                    if not _is_unpadded_nonempty_str(raw_sv):
+                        errs.append(f"{tag}_OCCUPIED_SITES_INCOMPLETE_OR_INVALID ({cname}.{raw_sk}={raw_sv!r})")
+                        container_ok = False
+                        continue
+                    norm_v = _norm_token(raw_sv)
+                    if norm_v in UNOCCUPIED_SITE_MARKERS_NORM:
+                        errs.append(f"{tag}_3SITE_UNOCCUPIED_SITE_MARKER_BLOCKED ({cname}.{canon_site}={raw_sv!r})")
+                        container_ok = False
+                        continue
+                    if bank_decl is not None:
+                        allowed_c = bank_decl[canon_site]
+                        if raw_sv not in allowed_c:
+                            errs.append(
+                                f"{tag}_NON_CANONICAL_DIPLOID_SITE_CONSTRUCT ({cname}.{canon_site}={raw_sv!r} not in {sorted(allowed_c)} for {resolved_bank_pid!r})"
+                            )
+                            container_ok = False
+                            continue
+                    else:
+                        if "divguard" in norm_v or raw_sv not in DIPLOID_ALLELE_SLOT_UNION[canon_site]:
+                            errs.append(
+                                f"{tag}_NON_CANONICAL_DIPLOID_SITE_CONSTRUCT ({cname}.{canon_site}={raw_sv!r} not allowed for {product_id!r})"
+                            )
+                            container_ok = False
+                            continue
+                    mapped[canon_site] = raw_sv
+                if set(mapped.keys()) != G48_05_REQUIRED_OCCUPIED_SITES:
+                    if container_ok:
+                        errs.append(f"{tag}_OCCUPIED_SITES_INCOMPLETE_OR_INVALID ({cname} missing sites)")
+                else:
+                    normalized_dict_containers.append((cname, mapped))
+            else:
+                errs.append(f"{tag}_OCCUPIED_SITES_INVALID_TYPE ({cname}:{type(cval).__name__})")
+
+        if len(normalized_dict_containers) > 1:
+            base_name, base_map = normalized_dict_containers[0]
+            for other_name, other_map in normalized_dict_containers[1:]:
+                if other_map != base_map:
+                    errs.append(f"{tag}_CONFLICTING_DIPLOID_OCCUPANCY_CONTAINERS ({base_name} != {other_name})")
+    elif gate_id == "GATE-49":
+        if rec.get("bank_qualified") is not True:
+            errs.append(f"{tag}_BANK_QUALIFIED_REQUIRED_TRUE ({rec.get('bank_qualified')!r})")
+        ed = rec.get("governed_editor_id")
+        if not _is_unpadded_nonempty_str(ed) or ed != TRACK2_GOVERNED_PRIMARY_EDITOR_ID:
+            errs.append(f"{tag}_GOVERNED_EDITOR_NOT_OPENFOKI_HET_V1 ({ed!r})")
+        for ek in GATE49_EDITOR_ALIAS_KEYS:
+            if ek == "governed_editor_id" or ek not in rec:
+                continue
+            ev = rec[ek]
+            if not _is_unpadded_nonempty_str(ev) or ev != TRACK2_GOVERNED_PRIMARY_EDITOR_ID:
+                errs.append(f"{tag}_CONFLICTING_OR_FORBIDDEN_EDITOR_ALIAS ({ek}={ev!r})")
+        zfp_c = rec.get("zfp_chassis_id")
+        if not _is_unpadded_nonempty_str(zfp_c) or zfp_c != TRACK2_GOVERNED_ZFP_CHASSIS_ID:
+            errs.append(f"{tag}_ZFP_CHASSIS_NOT_MODULAR_6F_PRESELECTION ({zfp_c!r})")
+        if "zfp_array_id" in rec:
+            za = rec["zfp_array_id"]
+            if not _is_unpadded_nonempty_str(za) or "coda" in _norm_token(za):
+                errs.append(f"{tag}_FORBIDDEN_ZFP_ARRAY_ID ({za!r})")
+        if "declared_constructs" in rec:
+            dc = rec["declared_constructs"]
+            if not isinstance(dc, list) or not all(_is_unpadded_nonempty_str(x) for x in dc):
+                errs.append(f"{tag}_INVALID_DECLARED_CONSTRUCTS ({dc!r})")
+            else:
+                for item in dc:
+                    nt = _norm_token(item)
+                    if any(bad_tok in nt for bad_tok in GATE49_FORBIDDEN_CONSTRUCT_TOKENS):
+                        errs.append(f"{tag}_FORBIDDEN_US_HELD_OR_BLOCKED_CONSTRUCT ({item!r})")
+        if "delivery_modality" in rec:
+            dm = rec["delivery_modality"]
+            if not _is_unpadded_nonempty_str(dm) or dm not in GATE49_ALLOWED_DELIVERY_MODALITIES:
+                errs.append(f"{tag}_DISALLOWED_DELIVERY_MODALITY ({dm!r})")
+        if rec.get("g49_03_stage0_endpoint_qualified") is not True:
+            errs.append(f"{tag}_G49_03_STAGE0_ENDPOINT_NOT_QUALIFIED ({rec.get('g49_03_stage0_endpoint_qualified')!r})")
+        if rec.get("g49_05_foki_protein_clearance_passed") is not True:
+            errs.append(f"{tag}_G49_05_FOKI_PROTEIN_CLEARANCE_NOT_PASSED ({rec.get('g49_05_foki_protein_clearance_passed')!r})")
+    elif gate_id == "GATE-50":
+        if rec.get("gy041_zero_unearned_credit_enforced") is not True:
+            errs.append(f"{tag}_GY041_ZERO_UNEARNED_CREDIT_NOT_ENFORCED ({rec.get('gy041_zero_unearned_credit_enforced')!r})")
+        g49_emp = rec.get("gate49_empirical_qualified", False)
+        if not isinstance(g49_emp, bool):
+            errs.append(f"{tag}_INVALID_GATE49_EMPIRICAL_QUALIFIED_TYPE ({g49_emp!r})")
+        lift = rec.get("pre_gate49_editor_lift_pp")
+        if not _is_finite_real(lift) or float(lift) < 0.0:
+            errs.append(f"{tag}_INVALID_PRE_GATE49_EDITOR_LIFT_PP ({lift!r})")
+        elif abs(float(lift)) > 1e-12:
+            errs.append(f"{tag}_PRE_GATE49_NONZERO_EDITOR_LIFT_BLOCKED ({lift!r})")
+        t_act_raw = rec.get("thymoglobuline_meld_atg_active", False)
+        if not isinstance(t_act_raw, bool):
+            errs.append(f"{tag}_INVALID_THYMOGLOBULINE_ACTIVE_TYPE ({t_act_raw!r})")
+            t_act = False
+        else:
+            t_act = t_act_raw
+        if raw_gate_source == "GATE-50-MELD-ATG-CONSENT" and t_act is not True:
+            errs.append(f"{tag}_MELD_ATG_CONSENT_SUBGATE_REQUIRES_ACTIVE_TRUE ({rec.get('thymoglobuline_meld_atg_active')!r})")
+        if t_act is True or raw_gate_source == "GATE-50-MELD-ATG-CONSENT":
+            reg_id = rec.get("regimen_id")
+            if not _is_unpadded_nonempty_str(reg_id) or reg_id != TRACK2_THYMOGLOBULINE_CANONICAL_REGIMEN_ID:
+                errs.append(f"{tag}_THYMOGLOBULINE_REGIMEN_ID_INVALID ({reg_id!r})")
+            if rec.get("gate30_atg_xreact_passed") is not True:
+                errs.append(f"{tag}_GATE30_ATG_XREACT_NOT_PASSED ({rec.get('gate30_atg_xreact_passed')!r})")
+            if "declared_drug" in rec:
+                dd = rec["declared_drug"]
+                if not _is_unpadded_nonempty_str(dd) or _norm_token(dd) not in GATE50_ALLOWED_THYMOGLOBULINE_DRUGS_NORM:
+                    errs.append(f"{tag}_DECLARED_DRUG_NOT_THYMOGLOBULINE ({dd!r})")
+        else:
+            if "regimen_id" in rec and rec["regimen_id"] is not None:
+                reg_id = rec["regimen_id"]
+                if not _is_unpadded_nonempty_str(reg_id) or reg_id not in GATE50_ZERO_DRUG_REGIMENS:
+                    errs.append(f"{tag}_UNDECLARED_OR_GENERIC_REGIMEN_ID_BLOCKED ({reg_id!r})")
+            if "declared_drug" in rec and rec["declared_drug"] is not None:
+                dd = rec["declared_drug"]
+                if not _is_unpadded_nonempty_str(dd) or dd not in GATE50_ZERO_DRUG_DECLARED_DRUGS:
+                    errs.append(f"{tag}_UNDECLARED_OR_GENERIC_DRUG_BLOCKED ({dd!r})")
+            if "gate30_atg_xreact_passed" in rec and not isinstance(rec["gate30_atg_xreact_passed"], bool):
+                errs.append(f"{tag}_INVALID_GATE30_ATG_XREACT_PASSED_TYPE ({rec['gate30_atg_xreact_passed']!r})")
+        for bio_k in ("claimed_biologics", "declared_constructs"):
+            if bio_k in rec:
+                bv = rec[bio_k]
+                if not isinstance(bv, list) or not all(_is_unpadded_nonempty_str(x) for x in bv):
+                    errs.append(f"{tag}_INVALID_{bio_k.upper()} ({bv!r})")
+                else:
+                    for item in bv:
+                        nt = _norm_token(item)
+                        if nt == "dm1" or any(bad_tok in nt for bad_tok in GY041_BLOCKED_BIOLOGIC_TOKENS):
+                            errs.append(f"{tag}_GY041_BLOCKED_BIOLOGIC_REJECTED ({bio_k}:{item!r})")
 
     return errs
 
@@ -1126,20 +1713,25 @@ def adapt_gate_envelope(raw_receipt: dict[str, Any], topology: dict[str, Any]) -
     scope_violations.extend(dec_violations)
     decision_passes = decision_passes and cuff_aliases_ok
 
-    # S3-MEDIUM-03 + S3-MEDIUM-05: Reject non-list/non-empty hard_stops/holds/failures/hold_reasons & failure-prefixed reasons on passing top-level receipts
+    # S3-MEDIUM-03 + S3-MEDIUM-05 + IIP-0079 MEDIUM-01: Reject non-list/non-empty hard_stops/holds/failures/hold_reasons
+    # & failure-prefixed reasons whenever ANY decision/status/verdict key is passing (never bypassed by decision='FAIL')
     raw_decision_passes = decision_passes
+    any_passing_decision = raw_decision_passes or any(
+        isinstance(normalized_payload.get(dk), str) and normalized_payload[dk] in PASSING_DECISIONS
+        for dk in all_decision_keys
+    )
     top_stop_errs = _validate_stop_lists(
-        raw_receipt, tag=gate_id, require_empty=(decision_passes or decision in PASSING_DECISIONS)
+        raw_receipt, tag=gate_id, require_empty=any_passing_decision
     )
     top_reason_errs = _validate_reasons_field(
-        raw_receipt, tag=gate_id, check_failure_prefixes=(decision_passes or decision in PASSING_DECISIONS)
+        raw_receipt, tag=gate_id, check_failure_prefixes=any_passing_decision
     )
     if top_stop_errs or top_reason_errs:
         scope_violations.extend(top_stop_errs)
         scope_violations.extend(top_reason_errs)
         decision_passes = False
 
-    if gate_id == "GATE-45" and raw_decision_passes:
+    if gate_id == "GATE-45" and any_passing_decision:
         scope_violations.extend(_validate_gate45_quantitative_fields(normalized_payload, tag=gate_id))
 
     # HIGH-04 + HIGH-08: Strict scope validation & normalization
@@ -1206,9 +1798,19 @@ def adapt_gate_envelope(raw_receipt: dict[str, Any], topology: dict[str, Any]) -
     product_id = resolved_identities["product_id"]
     bank_id = resolved_identities["bank_id"]
 
-    if gate_id == "GATE-51" and (raw_decision_passes or decision in PASSING_DECISIONS):
+    if gate_id == "GATE-51" and any_passing_decision:
         scope_violations.extend(
             _validate_gate51_fields(normalized_payload, topology=topology, lot_id=lot_id, tag=gate_id)
+        )
+    elif gate_id in TRACK2_GATE_IDS and any_passing_decision:
+        scope_violations.extend(
+            _validate_track2_gate_fields(
+                gate_id,
+                normalized_payload,
+                product_id=product_id,
+                raw_gate_source=raw_source_gid,
+                tag=gate_id,
+            )
         )
 
     # MEDIUM-02 + MEDIUM-11 + S3-MEDIUM-01: Validate EVERY present digest key strictly BEFORE stripping across top-level AND nested identity/summary blocks
@@ -1351,6 +1953,16 @@ def adapt_gate_envelope(raw_receipt: dict[str, Any], topology: dict[str, Any]) -
             scope_violations.append(
                 f"{gate_id}: MODELED_QUALIFICATION_ONLY_BLOCKED (modeled_qualification_only=True rejected on clinical-tier/scope receipt)"
             )
+
+    for prelab_k in PRELAB_NON_AUTHORIZING_BOOL_KEYS:
+        if prelab_k in raw_receipt:
+            pv = raw_receipt[prelab_k]
+            if not isinstance(pv, bool):
+                scope_violations.append(f"{gate_id}: {prelab_k} must be strict bool")
+            elif pv is False and any_passing_decision:
+                scope_violations.append(
+                    f"{gate_id}: PRELAB_NON_AUTHORIZING_FLAG_FALSE ({prelab_k}=False rejected on passing receipt)"
+                )
 
     return {
         "gate_id": gate_id,
@@ -1732,6 +2344,47 @@ def _validate_nested_gate39_handoff(
     return errs
 
 
+def _lookup_canonical_arm_code(raw_clean: str, topology: dict[str, Any]) -> str | None:
+    """Resolve exact-case canonical arm code across Reference Track (A..Z) and Open Track (Open-S..Arm-Z-Open-EP + exact aliases)."""
+    arm_matrix = topology["arm_applicability_matrix"]
+    if raw_clean in arm_matrix:
+        return raw_clean
+    for canon_key, spec in arm_matrix.items():
+        t2_id = spec.get("track2_v2_arm_id")
+        if isinstance(t2_id, str) and raw_clean == t2_id:
+            return canon_key
+        for alias in spec.get("legacy_aliases", []):
+            if isinstance(alias, str) and raw_clean == alias:
+                return canon_key
+    return None
+
+
+def _lookup_arm_code_case_insensitive(raw_clean: str, topology: dict[str, Any]) -> str | None:
+    """Case-insensitive arm lookup used solely to diagnose NON_CANONICAL_ARM_CODE_CASING_REJECTED."""
+    upper_in = raw_clean.upper()
+    for canon_key, spec in topology["arm_applicability_matrix"].items():
+        if canon_key.upper() == upper_in:
+            return canon_key
+        t2_id = spec.get("track2_v2_arm_id")
+        if isinstance(t2_id, str) and t2_id.upper() == upper_in:
+            return canon_key
+        for alias in spec.get("legacy_aliases", []):
+            if isinstance(alias, str) and alias.upper() == upper_in:
+                return canon_key
+    return None
+
+
+def _resolve_canonical_route_id(raw_clean: str, arm_spec: dict[str, Any]) -> tuple[str, bool]:
+    """Return (resolved_route, is_non_canonical_casing). Rejects silent case-folding of mixed-case routes."""
+    if raw_clean in arm_spec["allowed_routes"]:
+        return raw_clean, False
+    upper_in = raw_clean.upper()
+    for allowed_r in arm_spec["allowed_routes"]:
+        if allowed_r.upper() == upper_in:
+            return allowed_r, True
+    return raw_clean, False
+
+
 def compute_required_gates(
     topology: dict[str, Any],
     *,
@@ -1744,9 +2397,12 @@ def compute_required_gates(
         raise ValueError(f"Unknown canonical arm_code: {arm_code!r}")
     if arm_code != arm_code.strip():
         raise ValueError(f"Whitespace-padded arm_code rejected: {arm_code!r}")
-    arm_clean = arm_code.upper()
+    arm_clean = _lookup_canonical_arm_code(arm_code, topology)
     arm_matrix = topology["arm_applicability_matrix"]
-    if arm_clean not in arm_matrix:
+    if arm_clean is None or arm_clean not in arm_matrix:
+        ci_match = _lookup_arm_code_case_insensitive(arm_code, topology)
+        if ci_match is not None:
+            raise ValueError(f"Non-canonical arm_code casing rejected: {arm_code!r} (expected canonical {ci_match!r})")
         raise ValueError(f"Unknown canonical arm_code: {arm_code!r}")
     arm_spec = arm_matrix[arm_clean]
 
@@ -1757,8 +2413,12 @@ def compute_required_gates(
     else:
         if route_id != route_id.strip():
             violations.append(f"WHITESPACE_PADDED_ROUTE_ID_REJECTED: {route_id!r}")
-        route_clean = route_id.strip().upper()
-        if route_clean not in arm_spec["allowed_routes"]:
+        route_clean, non_canon_rt = _resolve_canonical_route_id(route_id.strip(), arm_spec)
+        if non_canon_rt:
+            violations.append(
+                f"NON_CANONICAL_ROUTE_ID_CASING_REJECTED: {route_id!r} (expected {route_clean!r})"
+            )
+        elif route_clean not in arm_spec["allowed_routes"]:
             violations.append(
                 f"ROUTE_NOT_ALLOWED_FOR_ARM: arm={arm_clean} route={route_clean} allowed={arm_spec['allowed_routes']}"
             )
@@ -1838,14 +2498,37 @@ def evaluate_release_bundle(bundle: dict[str, Any], topology: dict[str, Any]) ->
     raw_route = bundle.get("route_id")
 
     lot_id = _clean_str(raw_lot)
-    arm_code = _clean_str(raw_arm).upper()
+    raw_arm_clean = _clean_str(raw_arm)
+    exact_arm = _lookup_canonical_arm_code(raw_arm_clean, topology) if raw_arm_clean else None
+    ci_arm = (
+        _lookup_arm_code_case_insensitive(raw_arm_clean, topology)
+        if (raw_arm_clean and exact_arm is None)
+        else None
+    )
+    arm_code = exact_arm if exact_arm is not None else (ci_arm if ci_arm is not None else raw_arm_clean)
     product_id = _clean_str(raw_pid)
-    route_id = _clean_str(raw_route).upper()
+    raw_route_clean = _clean_str(raw_route)
+    non_canon_route = False
+    if arm_code in topology["arm_applicability_matrix"] and raw_route_clean:
+        route_id, non_canon_route = _resolve_canonical_route_id(
+            raw_route_clean, topology["arm_applicability_matrix"][arm_code]
+        )
+    else:
+        route_id = raw_route_clean
     optional_modules = bundle.get("optional_modules", [])
     receipts = bundle.get("gate_receipts")
 
     hard_violations: list[str] = []
     hold_reasons: list[str] = []
+
+    if exact_arm is None and ci_arm is not None:
+        hard_violations.append(
+            f"NON_CANONICAL_ARM_CODE_CASING_REJECTED: {raw_arm!r} (expected canonical {ci_arm!r})"
+        )
+    if non_canon_route:
+        hard_violations.append(
+            f"NON_CANONICAL_ROUTE_ID_CASING_REJECTED: {raw_route!r} (expected {route_id!r})"
+        )
 
     if not lot_id:
         hard_violations.append("MISSING_BUNDLE_LOT_ID")
@@ -1902,6 +2585,7 @@ def evaluate_release_bundle(bundle: dict[str, Any], topology: dict[str, Any]) ->
 
     adapted_by_gate: dict[str, dict[str, Any]] = {}
     gate36_by_slot: dict[str, dict[str, Any]] = {}
+    gate47_by_slot: dict[str, dict[str, Any]] = {}
     for idx, raw_rec in enumerate(receipts):
         try:
             adapted = adapt_gate_envelope(raw_rec, topology)
@@ -1957,6 +2641,22 @@ def evaluate_release_bundle(bundle: dict[str, Any], topology: dict[str, Any]) ->
                             hard_violations.append("UNDECLARED_CUFF_V2_IN_GATE36_FOUNDRY_V2")
                         if "GATE-36-INS" in dfm36_set and "INS_L82I" not in req_info["optional_modules"]:
                             hard_violations.append("UNDECLARED_INS_L82I_IN_GATE36_FOUNDRY_V2")
+        elif gid == "GATE-47":
+            is_specific_g47_subgate = raw_src in GATE47_SLOTS
+            slot_key = raw_src if is_specific_g47_subgate else "GATE-47"
+            if slot_key in gate47_by_slot:
+                hard_violations.append(f"DUPLICATE_GATE_RECEIPT_REJECTED: {slot_key}")
+                continue
+            if (is_specific_g47_subgate and "GATE-47" in gate47_by_slot) or (
+                not is_specific_g47_subgate and len(gate47_by_slot) > 0
+            ):
+                hard_violations.append("DUPLICATE_GATE_RECEIPT_REJECTED: GATE-47")
+                continue
+            gate47_by_slot[slot_key] = adapted
+            if "GATE-47" not in adapted_by_gate or slot_key < adapted_by_gate["GATE-47"].get("_slot_key", ""):
+                adapted_rep47 = dict(adapted)
+                adapted_rep47["_slot_key"] = slot_key
+                adapted_by_gate["GATE-47"] = adapted_rep47
         else:
             slot_key = gid
             if gid in adapted_by_gate:
@@ -2020,6 +2720,16 @@ def evaluate_release_bundle(bundle: dict[str, Any], topology: dict[str, Any]) ->
         for tb_hit in _find_trackb_atg_violations(adapted["normalized_payload"], slot_key):
             hard_violations.append(f"TRACKB_ATG_FIREWALL_VIOLATION_ON_{gid}: {tb_hit}")
 
+        # Defense in depth: Open-C (X-Open-v2) ALWAYS requires executed Kyoto/CiRA licence on GATE-46,
+        # and arm-specific GATE-46 sub-gates cannot cross arm boundaries.
+        if gid == "GATE-46":
+            if arm_code == "Open-C" and adapted["normalized_payload"].get("kyoto_cira_licence_executed") is not True:
+                hard_violations.append("GATE-46_KYOTO_CIRA_LICENCE_NOT_EXECUTED_FOR_OPEN_C")
+            if raw_src == "GATE-46-DOPEN" and arm_code != "Open-S":
+                hard_violations.append(f"GATE-46_DOPEN_SUBGATE_FORBIDDEN_ON_ARM_{arm_code}")
+            if raw_src == "GATE-46-OHAPLO" and arm_code != "Open-M":
+                hard_violations.append(f"GATE-46_OHAPLO_SUBGATE_FORBIDDEN_ON_ARM_{arm_code}")
+
         if not adapted["decision_passes"]:
             hard_violations.append(f"GATE_DID_NOT_PASS: {slot_key} decision={adapted['decision']!r}")
 
@@ -2041,6 +2751,70 @@ def evaluate_release_bundle(bundle: dict[str, Any], topology: dict[str, Any]) ->
         for mod_name, sub_id in sorted(MODULE_TO_GATE36_SUBGATE.items()):
             if mod_name in req_info["optional_modules"] and sub_id not in gate36_by_slot:
                 hold_reasons.append(f"MISSING_REQUIRED_GATE: {sub_id}")
+
+    # Track-2 route-aware GATE-47 dual-slot & hardware enforcement (CRITICAL-01 + HIGH-03 + Stage-2 HIGH-02)
+    if gate47_by_slot and arm_code in arm_matrix:
+        if route_id != "4A-OpenV3":
+            if "GATE-47-4A-OPENV3" in gate47_by_slot:
+                hard_violations.append(
+                    f"GATE-47_4A_OPENV3_SUBGATE_FORBIDDEN_ON_PASSIVE_ROUTE: route={route_id!r}"
+                )
+            for slot_k47, ad47 in sorted(gate47_by_slot.items()):
+                dp47_p = ad47["normalized_payload"]
+                if any(dp47_p.get(dk) == "PASS_GATE47_4A_OPENV3" for dk in GATE51_DECISION_KEYS):
+                    hard_violations.append(
+                        f"GATE-47_4A_OPENV3_VERDICT_FORBIDDEN_ON_PASSIVE_ROUTE: slot={slot_k47}, route={route_id!r}"
+                    )
+        else:
+            if "GATE-47" in gate47_by_slot:
+                dp47 = gate47_by_slot["GATE-47"]["normalized_payload"]
+                if dp47.get("fto_2026_counsel_signed_off") is not True:
+                    hard_violations.append(
+                        f"GATE-47_FTO_2026_COUNSEL_NOT_SIGNED_OFF ({dp47.get('fto_2026_counsel_signed_off')!r})"
+                    )
+                hard_violations.extend(_validate_gate47_hardware_fields(dp47, tag="GATE-47", required=True))
+            else:
+                if "GATE-47-FTO-2026" not in gate47_by_slot:
+                    hold_reasons.append("MISSING_REQUIRED_GATE: GATE-47-FTO-2026")
+                if "GATE-47-4A-OPENV3" not in gate47_by_slot:
+                    hold_reasons.append("MISSING_REQUIRED_GATE: GATE-47-4A-OPENV3")
+
+    # Track-2 GATE-50 <-> GATE-30 (MELD_ATG_THYMOGLOBULINE) & GATE-49 cross-gate coupling (HIGH-02 + Stage-2 MEDIUM-03)
+    if arm_code in arm_matrix and arm_matrix[arm_code].get("track") == "open":
+        meld_atg_mod_declared = "MELD_ATG_THYMOGLOBULINE" in req_info["optional_modules"]
+        if "GATE-50" in adapted_by_gate:
+            ad50 = adapted_by_gate["GATE-50"]
+            p50 = ad50["normalized_payload"]
+            meld_atg_active_g50 = (p50.get("thymoglobuline_meld_atg_active") is True) or (
+                ad50["raw_gate_source"] == "GATE-50-MELD-ATG-CONSENT"
+            )
+            if meld_atg_active_g50:
+                if not meld_atg_mod_declared:
+                    hard_violations.append(
+                        "GATE-50_MELD_ATG_ACTIVE_WITHOUT_OPTIONAL_MODULE_MELD_ATG_THYMOGLOBULINE"
+                    )
+                if "GATE-30" not in adapted_by_gate:
+                    hard_violations.append(
+                        "GATE-50_MELD_ATG_ACTIVE_MISSING_MANDATORY_GATE-30_ATG_XREACT"
+                    )
+            elif meld_atg_mod_declared:
+                hard_violations.append(
+                    "MELD_ATG_THYMOGLOBULINE_MODULE_DECLARED_WITHOUT_GATE-50_ACTIVE_CONSENT"
+                )
+            if p50.get("gate49_empirical_qualified") is True:
+                ad49 = adapted_by_gate.get("GATE-49")
+                g49_truly_qualified = (
+                    ad49 is not None
+                    and ad49["decision_passes"]
+                    and not ad49["scope_violations"]
+                    and not ad49["is_synthetic"]
+                    and not ad49["is_diagnostic_only"]
+                    and ad49["evidence_tier"] in CLINICAL_EVIDENCE_TIERS
+                )
+                if not g49_truly_qualified:
+                    hard_violations.append(
+                        "GATE-50_CLAIMS_GATE49_EMPIRICAL_QUALIFIED_WITHOUT_PASSING_GATE-49"
+                    )
 
     # Cross-gate wrapped-gate and handoff invariants
     # 1. GATE-44 wraps GATE-31/P05 (HIGH-05, HIGH-08, MEDIUM-06/10, MEDIUM-11, S2-MEDIUM-03)
@@ -2311,7 +3085,7 @@ def evaluate_release_bundle(bundle: dict[str, Any], topology: dict[str, Any]) ->
         g42_has_fv2_dict = isinstance(g42_dp.get("foundry_v2_gate36_evidence"), dict)
         if g42_has_fv2_dict:
             fv2_rt = g42_dp["foundry_v2_gate36_evidence"].get("route_id")
-            if fv2_rt is not None and (not _is_unpadded_nonempty_str(fv2_rt) or (route_id and fv2_rt.upper() != route_id)):
+            if fv2_rt is not None and (not _is_unpadded_nonempty_str(fv2_rt) or (route_id and fv2_rt != route_id)):
                 hard_violations.append(f"GATE-42_FOUNDRY_V2_ROUTE_ID_MISMATCH: fv2_route={fv2_rt!r} != {route_id!r}")
         if g42_has_fv2_dict or "active_drug_free_modules" in g42_dp:
             if "CUFF_V2" in req_info["optional_modules"] and not g42_cuff_mod:
@@ -2449,10 +3223,12 @@ def evaluate_release_bundle(bundle: dict[str, Any], topology: dict[str, Any]) ->
     hold_reasons = sorted(set(hold_reasons))
 
     disposition_source: dict[str, dict[str, Any]] = {
-        gid: ad for gid, ad in adapted_by_gate.items() if gid != "GATE-36"
+        gid: ad for gid, ad in adapted_by_gate.items() if gid not in ("GATE-36", "GATE-47")
     }
     for slot_key, ad36 in gate36_by_slot.items():
         disposition_source[slot_key] = ad36
+    for slot_key, ad47 in gate47_by_slot.items():
+        disposition_source[slot_key] = ad47
 
     per_gate_dispositions = {
         dk: {
@@ -2555,10 +3331,16 @@ def _mk_gate_receipt(
     decision: str = "PASS",
     scope: str | None = None,
     tier: str = "AUTHENTICATED_ARCHIVED_WETLAB",
+    route_id: str | None = None,
+    gate_source: str | None = None,
     extra: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     eff_scope = scope if scope is not None else DEFAULT_GATE_SCOPES.get(gate_id, "CLINICAL_LOT_RELEASE")
-    seed = _sha256_bytes(f"{gate_id}:{lot_id}:{product_id}:{decision}:{eff_scope}:{tier}".encode("utf-8"))
+    seed = _sha256_bytes(
+        f"{gate_id}:{gate_source or ''}:{lot_id}:{product_id}:{route_id or ''}:{decision}:{eff_scope}:{tier}".encode(
+            "utf-8"
+        )
+    )
     rec: dict[str, Any] = {
         "gate_id": gate_id,
         "lot_id": lot_id,
@@ -2569,6 +3351,8 @@ def _mk_gate_receipt(
         "evidence_tier": tier,
         "archive_sha256": seed,
     }
+    if gate_source is not None:
+        rec["gate_source"] = gate_source
     if gate_id == "GATE-44":
         rec["gate31_co_check_executed"] = True
         rec["gate31_co_check_passed"] = True
@@ -2585,6 +3369,64 @@ def _mk_gate_receipt(
     elif gate_id == "GATE-39":
         rec["cuff_present"] = True
         rec["streptavidin_free_cuff_verified"] = True
+    elif gate_id == "GATE-46":
+        if decision == "PASS":
+            rec["decision"] = TRACK2_DEFAULT_PASS_VERDICT["GATE-46"]
+        rec["verdict"] = rec["decision"]
+        rec["design_a_exposed"] = False
+        rec["fto_counsel_signed_off"] = True
+        rec["bms_deucravacitinib_absent"] = True
+        if product_id in ("X-Open-v2", "ISLET1_OPEN_XOPEN_V1"):
+            rec["kyoto_cira_licence_executed"] = True
+    elif gate_id == "GATE-47":
+        if decision == "PASS":
+            rec["decision"] = TRACK2_DEFAULT_PASS_VERDICT["GATE-47"]
+        rec["verdict"] = rec["decision"]
+        if gate_source == "GATE-47-4A-OPENV3":
+            rec["g47_02_empirical_perifusion_passed"] = True
+            rec["g47_05_pressure_envelope_passed"] = True
+            rec["passes_assembled_stack_full_gate"] = True
+            rec["aggregate_device_status"] = "QUALIFIED_POST_G47_02_AND_G47_05"
+            rec["promoted_sole_buildable_lead"] = "4A-OpenV3-Lead"
+        elif gate_source == "GATE-47-FTO-2026" or (route_id is not None and route_id != "4A-OpenV3"):
+            rec["fto_2026_counsel_signed_off"] = True
+        else:
+            rec["fto_2026_counsel_signed_off"] = True
+            rec["g47_02_empirical_perifusion_passed"] = True
+            rec["g47_05_pressure_envelope_passed"] = True
+            rec["passes_assembled_stack_full_gate"] = True
+            rec["aggregate_device_status"] = "QUALIFIED_POST_G47_02_AND_G47_05"
+            rec["promoted_sole_buildable_lead"] = "4A-OpenV3-Lead"
+    elif gate_id == "GATE-48":
+        if decision == "PASS":
+            rec["decision"] = TRACK2_DEFAULT_PASS_VERDICT["GATE-48"]
+        rec["verdict"] = rec["decision"]
+        rec["bank_qualified"] = True
+        rec["diploid_4site_occupancy_verified"] = True
+        rec["openswitch2_dual_trigger_verified"] = True
+        rec["unoccupied_osh2b_3site_claimed"] = False
+    elif gate_id == "GATE-49":
+        if decision == "PASS":
+            rec["decision"] = TRACK2_DEFAULT_PASS_VERDICT["GATE-49"]
+        rec["verdict"] = rec["decision"]
+        rec["bank_qualified"] = True
+        rec["governed_editor_id"] = TRACK2_GOVERNED_PRIMARY_EDITOR_ID
+        rec["zfp_chassis_id"] = TRACK2_GOVERNED_ZFP_CHASSIS_ID
+        rec["g49_03_stage0_endpoint_qualified"] = True
+        rec["g49_05_foki_protein_clearance_passed"] = True
+    elif gate_id == "GATE-50":
+        if decision == "PASS":
+            rec["decision"] = TRACK2_DEFAULT_PASS_VERDICT["GATE-50"]
+        rec["verdict"] = rec["decision"]
+        rec["gy041_zero_unearned_credit_enforced"] = True
+        rec["pre_gate49_editor_lift_pp"] = 0.0
+        rec["gate49_empirical_qualified"] = False
+        if gate_source == "GATE-50-MELD-ATG-CONSENT":
+            rec["thymoglobuline_meld_atg_active"] = True
+            rec["regimen_id"] = TRACK2_THYMOGLOBULINE_CANONICAL_REGIMEN_ID
+            rec["gate30_atg_xreact_passed"] = True
+        else:
+            rec["thymoglobuline_meld_atg_active"] = False
     elif gate_id == "GATE-51":
         if decision == "PASS":
             rec["decision"] = "PASS_GATE51_NO_WAIVER_REQUIRED"
@@ -3105,6 +3947,127 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         f"s2a={ev_s2a['shadow_status']}|s2b={ev_s2b['shadow_status']}|s2c={ev_s2c['shadow_status']}|s2d={ev_s2d['shadow_status']}",
     )
 
+    # 21-26: Clean positive shadow bundles + order invariance for ALL 6 Open Track arms (IIP-0079 / DEC-161)
+    open_arm_cases = [
+        ("Open-S", "D-Open-v2", "R4-Open"),
+        ("Open-N", "O-Null-v2", "R2-Open"),
+        ("Open-C", "X-Open-v2", "R3P-Open"),
+        ("Open-M", "ISLET1_OPEN_OHAPLO_V1", "R3P-Open"),
+        ("O-miR-Open", "O-miR-Open", "4A-OpenV3"),
+        ("Arm-Z-Open-EP", "Arm-Z-Open-EP", "4A-OpenV3"),
+    ]
+    for o_arm, o_pid, o_rt in open_arm_cases:
+        o_lot = f"LOT-SHADOW-{o_arm}-001"
+        o_req = compute_required_gates(topology, arm_code=o_arm, route_id=o_rt)["required_gates"]
+        o_recs = [_mk_gate_receipt(g, o_lot, o_pid, route_id=o_rt) for g in o_req]
+        ev_o = evaluate_release_bundle(
+            {"lot_id": o_lot, "arm_code": o_arm, "product_id": o_pid, "route_id": o_rt, "gate_receipts": o_recs},
+            topology,
+        )
+        ev_o_rev = evaluate_release_bundle(
+            {"lot_id": o_lot, "arm_code": o_arm, "product_id": o_pid, "route_id": o_rt, "gate_receipts": list(reversed(o_recs))},
+            topology,
+        )
+        _rec(
+            f"21_open_arm_{o_arm}_clean_and_order_invariant",
+            ev_o["shadow_bundle_consistent"] is True
+            and ev_o["release_authorizing"] is False
+            and ev_o["authority_scope"] == "SHADOW_DIAGNOSTIC_ONLY"
+            and ev_o_rev["bundle_evaluation_sha256"] == ev_o["bundle_evaluation_sha256"],
+            ev_o["shadow_status"],
+        )
+
+    # 21b. Dual-slot GATE-47 (GATE-47-FTO-2026 + GATE-47-4A-OPENV3) + MELD_ATG_THYMOGLOBULINE/GATE-30 order-invariant pass
+    dual_lot = "LOT-SHADOW-OPEN-DUAL47-ATG"
+    req_dual = compute_required_gates(
+        topology, arm_code="Open-S", route_id="4A-OpenV3", optional_modules=["MELD_ATG_THYMOGLOBULINE"]
+    )["required_gates"]
+    dual_recs = [_mk_gate_receipt(g, dual_lot, "D-Open-v2", route_id="4A-OpenV3") for g in req_dual if g != "GATE-47"]
+    dual_recs.append(_mk_gate_receipt("GATE-47", dual_lot, "D-Open-v2", gate_source="GATE-47-FTO-2026"))
+    dual_recs.append(_mk_gate_receipt("GATE-47", dual_lot, "D-Open-v2", gate_source="GATE-47-4A-OPENV3"))
+    for r in dual_recs:
+        if r["gate_id"] == "GATE-50":
+            r["thymoglobuline_meld_atg_active"] = True
+            r["regimen_id"] = TRACK2_THYMOGLOBULINE_CANONICAL_REGIMEN_ID
+            r["gate30_atg_xreact_passed"] = True
+    ev_dual = evaluate_release_bundle(
+        {
+            "lot_id": dual_lot,
+            "arm_code": "Open-S",
+            "product_id": "D-Open-v2",
+            "route_id": "4A-OpenV3",
+            "optional_modules": ["MELD_ATG_THYMOGLOBULINE"],
+            "gate_receipts": dual_recs,
+        },
+        topology,
+    )
+    ev_dual_rev = evaluate_release_bundle(
+        {
+            "lot_id": dual_lot,
+            "arm_code": "Open-S",
+            "product_id": "D-Open-v2",
+            "route_id": "4A-OpenV3",
+            "optional_modules": ["MELD_ATG_THYMOGLOBULINE"],
+            "gate_receipts": list(reversed(dual_recs)),
+        },
+        topology,
+    )
+    _rec(
+        "21b_open_arm_dual_slot_gate47_and_meld_atg_gate30_order_invariant",
+        ev_dual["shadow_bundle_consistent"] is True
+        and "GATE-47-FTO-2026" in ev_dual["per_gate_dispositions"]
+        and "GATE-47-4A-OPENV3" in ev_dual["per_gate_dispositions"]
+        and "GATE-30" in ev_dual["per_gate_dispositions"]
+        and ev_dual_rev["bundle_evaluation_sha256"] == ev_dual["bundle_evaluation_sha256"],
+        ev_dual["shadow_status"],
+    )
+
+    # 22. Track-2 firewalls: pre-G48-08 allo R4-Open rejected, Open-C Kyoto/CiRA licence required,
+    #     GATE-49 Het-v2 rejected, GATE-46..50 scope promotion blocked, Track-1 <-> Track-2 isolation enforced.
+    req_allo_r4 = compute_required_gates(topology, arm_code="Open-N", route_id="R4-Open")
+    req_c_open = compute_required_gates(topology, arm_code="Open-C", route_id="R3P-Open")["required_gates"]
+    c_nolic_recs = [_mk_gate_receipt(g, "LOT-C-NOLIC", "X-Open-v2") for g in req_c_open]
+    for r in c_nolic_recs:
+        if r["gate_id"] == "GATE-46":
+            r["kyoto_cira_licence_executed"] = False
+    ev_c_nolic = evaluate_release_bundle(
+        {"lot_id": "LOT-C-NOLIC", "arm_code": "Open-C", "product_id": "X-Open-v2", "route_id": "R3P-Open", "gate_receipts": c_nolic_recs},
+        topology,
+    )
+    req_s_open = compute_required_gates(topology, arm_code="Open-S", route_id="R4-Open")["required_gates"]
+    s_bad_recs = [_mk_gate_receipt(g, "LOT-S-BAD", "D-Open-v2") for g in req_s_open]
+    for r in s_bad_recs:
+        if r["gate_id"] == "GATE-49":
+            r["governed_editor_id"] = "OpenFokI-Het-v2"
+            r["authority_scope"] = "CLINICAL_LOT_RELEASE"
+            r["release_authorizing"] = True
+        elif r["gate_id"] == "GATE-50":
+            r["pre_gate49_editor_lift_pp"] = 1.5
+    s_bad_recs.append(_mk_gate_receipt("GATE-41", "LOT-S-BAD", "D-Open-v2"))
+    ev_s_bad = evaluate_release_bundle(
+        {"lot_id": "LOT-S-BAD", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "R4-Open", "gate_receipts": s_bad_recs},
+        topology,
+    )
+    a_t2_recs = [_mk_gate_receipt(g, "LOT-A-T2", "ISLET1_DESIGN_A_V080_REF") for g in req_a]
+    a_t2_recs.append(_mk_gate_receipt("GATE-46", "LOT-A-T2", "ISLET1_DESIGN_A_V080_REF"))
+    ev_a_t2 = evaluate_release_bundle(
+        {"lot_id": "LOT-A-T2", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": a_t2_recs},
+        topology,
+    )
+    _rec(
+        "22_track2_firewalls_r4_hold_kyoto_hetv2_scope_and_track_isolation",
+        any("ROUTE_NOT_ALLOWED_FOR_ARM" in v for v in req_allo_r4["violations"])
+        and (not ev_c_nolic["shadow_bundle_consistent"])
+        and any("KYOTO_CIRA_LICENCE" in v for v in ev_c_nolic["hard_violations"])
+        and (not ev_s_bad["shadow_bundle_consistent"])
+        and any("GATE-49_GOVERNED_EDITOR_NOT_OPENFOKI_HET_V1" in v for v in ev_s_bad["hard_violations"])
+        and any("SCOPE_PROMOTION_BLOCKED" in v for v in ev_s_bad["hard_violations"])
+        and any("GATE-50_PRE_GATE49_NONZERO_EDITOR_LIFT_BLOCKED" in v for v in ev_s_bad["hard_violations"])
+        and any("FORBIDDEN_GATE_FOR_ARM_Open-S: GATE-41" in v for v in ev_s_bad["hard_violations"])
+        and (not ev_a_t2["shadow_bundle_consistent"])
+        and any("FORBIDDEN_GATE_FOR_ARM_A: GATE-46" in v for v in ev_a_t2["hard_violations"]),
+    )
+
     passed = sum(1 for r in results if r["passed"])
     return {
         "total": len(results),
@@ -3140,7 +4103,7 @@ def verify_topology_integrity(repo_root: Path = ROOT) -> dict[str, Any]:
     if pareto_sha != gov["pareto_json_sha256_pin"]:
         errors.append(f"Pareto JSON SHA mismatch: actual={pareto_sha} expected={gov['pareto_json_sha256_pin']}")
 
-    # 3. Gate counts & disk existence
+    # 3. Gate counts, disk existence, and bidirectional disk/inline-IIP coverage (IIP-0079 / DEC-161)
     gates = topology["gates"]
     companion_gates = [g for g in gates if g["gate_class"] == "STAGE0_COMPANION"]
     frozen_gates = [g for g in gates if g["gate_class"] == "FROZEN_CORE"]
@@ -3148,31 +4111,181 @@ def verify_topology_integrity(repo_root: Path = ROOT) -> dict[str, Any]:
         errors.append(f"Companion gate count mismatch: {len(companion_gates)} != {inv['stage0_companion_gate_count']}")
     if len(frozen_gates) != inv["frozen_core_gate_count"]:
         errors.append(f"Frozen core gate count mismatch: {len(frozen_gates)} != {inv['frozen_core_gate_count']}")
+    if len(gates) != inv["total_registered_gates"]:
+        errors.append(f"Total registered gates count mismatch: {len(gates)} != {inv['total_registered_gates']}")
 
     for g in gates:
-        for field in ("doc_path", "verifier_script", "side_contract_path"):
+        for field in ("doc_path", "verifier_script", "wave_verifier_script", "side_contract_path"):
             rel = g.get(field)
             if rel is not None and not (repo_root / rel).is_file():
                 errors.append(f"{g['gate_id']}: missing {field} on disk: {rel}")
+
+    gate_cov_errors: list[str] = []
+    docs_dir = repo_root / "docs"
+    all_registered_gate_ids = {g["gate_id"] for g in gates}
+    discovered_companion: dict[str, str] = {}
+    if not docs_dir.is_dir():
+        gate_cov_errors.append("Missing docs/ directory for bidirectional gate coverage check")
+    else:
+        for p in sorted(docs_dir.iterdir()):
+            if not p.is_file() or p.suffix.lower() != ".md":
+                continue
+            pname_up = p.name.upper()
+            if pname_up.startswith(("GATE-", "GATE_")):
+                m = GATE_DOC_RE.match(p.name)
+                if m is None:
+                    gate_cov_errors.append(f"Unparseable or non-canonical docs/GATE*.md filename: {p.name}")
+                    continue
+                gid = m.group(1)
+                rel = f"docs/{p.name}"
+                if gid in discovered_companion:
+                    gate_cov_errors.append(
+                        f"Duplicate standalone docs/GATE-*.md for {gid}: {discovered_companion[gid]} vs {rel}"
+                    )
+                else:
+                    discovered_companion[gid] = rel
+            if pname_up.startswith(("IIP_", "IIP-")):
+                txt = p.read_text(encoding="utf-8")
+                for m in INLINE_IIP_GATE_RE.finditer(txt):
+                    gid = m.group(1)
+                    rel = f"docs/{p.name}"
+                    if gid in discovered_companion and discovered_companion[gid] != rel:
+                        gate_cov_errors.append(f"Conflicting gate doc paths for {gid}: {discovered_companion[gid]} vs {rel}")
+                    else:
+                        discovered_companion[gid] = rel
+            if pname_up.startswith(("IIP", "DEC")) or p.name == "STAGE-0-EXECUTION-PLAYBOOK.md":
+                txt = p.read_text(encoding="utf-8")
+                for m in BROAD_GATE_HEADING_RE.finditer(txt):
+                    hgid = m.group(1)
+                    if hgid not in all_registered_gate_ids:
+                        gate_cov_errors.append(
+                            f"Heading in docs/{p.name} declares unregistered Stage-0 gate {hgid!r}"
+                        )
+
+    companion_by_id = {g["gate_id"]: g for g in companion_gates}
+    missing_disk_gates = sorted(set(discovered_companion.keys()) - set(companion_by_id.keys()))
+    extra_topo_gates = sorted(set(companion_by_id.keys()) - set(discovered_companion.keys()))
+    if missing_disk_gates:
+        gate_cov_errors.append(f"Declared companion gates on disk missing from topology: {missing_disk_gates}")
+    if extra_topo_gates:
+        gate_cov_errors.append(f"Registered STAGE0_COMPANION gates with no doc/inline protocol on disk: {extra_topo_gates}")
+    for gid, expected_doc in sorted(discovered_companion.items()):
+        if gid in companion_by_id and companion_by_id[gid]["doc_path"] != expected_doc:
+            gate_cov_errors.append(
+                f"{gid}: topology doc_path {companion_by_id[gid]['doc_path']!r} != discovered {expected_doc!r}"
+            )
+    errors.extend(gate_cov_errors)
 
     # 4. Acyclic DAG check
     dag = _check_dag_acyclicity(gates)
     if not dag["acyclic"]:
         errors.append(f"Gate topology DAG contains cycle: {dag['cycle_nodes']}")
 
-    # 5. Parity with wave6_canonical_arm_manifest.json
+    # 5. Bidirectional 12-arm parity against wave6_canonical_arm_manifest.json, blueprint_spec_registry.json, & ws7_open80_receipt.json
+    arm_cov_errors: list[str] = []
     arm_manifest = _load_json_strict(repo_root / MANIFEST_REL)
-    for arm_code in inv["canonical_arms"]:
+    spec_reg = _load_json_strict(repo_root / SPEC_REGISTRY_REL)
+    ws7_rcpt = _load_json_strict(repo_root / WS7_RECEIPT_REL)
+    arm_matrix = topology["arm_applicability_matrix"]
+
+    ref_track_blk = spec_reg["design_catalog"]["reference_track"]
+    open_track_blk = spec_reg["design_catalog"]["open_track"]
+    ref_list_keys = {k for k, v in ref_track_blk.items() if isinstance(v, list)}
+    open_list_keys = {k for k, v in open_track_blk.items() if isinstance(v, list)}
+    if ref_list_keys != {"core_3", "staged_3"}:
+        arm_cov_errors.append(
+            f"Unexpected list-valued arm catalog keys in blueprint_spec_registry reference_track: {sorted(ref_list_keys)}"
+        )
+    if open_list_keys != {"core_public_families", "track2_v2_staged_followons"}:
+        arm_cov_errors.append(
+            f"Unexpected list-valued arm catalog keys in blueprint_spec_registry open_track: {sorted(open_list_keys)}"
+        )
+    ref_entries = ref_track_blk["core_3"] + ref_track_blk["staged_3"]
+    open_entries = open_track_blk["core_public_families"] + open_track_blk["track2_v2_staged_followons"]
+    expected_ref_ids = {e["canonical_id"] for e in ref_entries}
+    expected_open_ids = {e["canonical_id"] for e in open_entries}
+    expected_all_ids = expected_ref_ids | expected_open_ids
+
+    if set(arm_manifest["arms"].keys()) != expected_ref_ids:
+        arm_cov_errors.append(
+            f"wave6_canonical_arm_manifest arms {sorted(arm_manifest['arms'].keys())} != spec registry reference arms {sorted(expected_ref_ids)}"
+        )
+    if set(inv["canonical_arms"]) != expected_ref_ids or set(inv.get("reference_track_canonical_arms", [])) != expected_ref_ids:
+        arm_cov_errors.append("Topology canonical_arms / reference_track_canonical_arms out of sync with Reference Track")
+    if set(inv.get("open_track_canonical_arms", [])) != expected_open_ids:
+        arm_cov_errors.append(
+            f"Topology open_track_canonical_arms {inv.get('open_track_canonical_arms')} != {sorted(expected_open_ids)}"
+        )
+    if set(arm_matrix.keys()) != expected_all_ids or len(arm_matrix) != inv.get("all_published_arms_count"):
+        arm_cov_errors.append(
+            f"Topology arm_applicability_matrix keys {sorted(arm_matrix.keys())} != expected 12 blueprint arms {sorted(expected_all_ids)}"
+        )
+
+    for entry in ref_entries:
+        arm_code = entry["canonical_id"]
+        if arm_code not in arm_matrix or arm_code not in arm_manifest["arms"]:
+            continue
         m_arm = arm_manifest["arms"][arm_code]
-        t_arm = topology["arm_applicability_matrix"][arm_code]
-        if t_arm["product_id"] != m_arm["product_id"]:
-            errors.append(f"Arm {arm_code} product_id mismatch: {t_arm['product_id']} != {m_arm['product_id']}")
-        if t_arm["allowed_routes"] != m_arm["allowed_routes"]:
-            errors.append(f"Arm {arm_code} allowed_routes mismatch: {t_arm['allowed_routes']} != {m_arm['allowed_routes']}")
+        t_arm = arm_matrix[arm_code]
+        if t_arm.get("track") != "reference":
+            arm_cov_errors.append(f"Reference arm {arm_code}: track must be 'reference'")
+        if t_arm["product_id"] != m_arm["product_id"] or t_arm["product_id"] != entry["product_id"]:
+            arm_cov_errors.append(f"Arm {arm_code} product_id mismatch: {t_arm['product_id']} != {m_arm['product_id']}")
+        if t_arm["allowed_routes"] != m_arm["allowed_routes"] or t_arm["allowed_routes"] != entry["allowed_routes"]:
+            arm_cov_errors.append(f"Arm {arm_code} allowed_routes mismatch: {t_arm['allowed_routes']} != {m_arm['allowed_routes']}")
+        if t_arm.get("home_route") != m_arm.get("home_route") or t_arm.get("home_route") != entry.get("home_route"):
+            arm_cov_errors.append(f"Arm {arm_code} home_route mismatch: {t_arm.get('home_route')} != {entry.get('home_route')}")
+        missing_t2_forb = sorted(TRACK2_GATE_IDS - set(t_arm.get("forbidden_gates", [])))
+        if missing_t2_forb:
+            arm_cov_errors.append(f"Reference arm {arm_code} must forbid Track-2 gates: missing {missing_t2_forb}")
         if arm_code == "A":
             for flag in ("r4_eligible", "shield_eligible", "invvax_eligible", "cuff_v2_eligible", "exvivo_rest_eligible", "ins_l82i_eligible"):
                 if m_arm.get(flag) is not False:
-                    errors.append(f"Design A manifest flag {flag} must be False")
+                    arm_cov_errors.append(f"Design A manifest flag {flag} must be False")
+
+    ws7_5arm = ws7_rcpt["earned_track2_v2_iip0073_0076"]["conditional_staged_follow_on_5arm"]["scenarios"][
+        "E3_Staged_5Arm_FollowOn_ZD"
+    ]["arm_marginals"]
+    expected_ws7_t2_ids = {e["track2_v2_arm_id"] for e in open_entries if e.get("track2_v2_arm_id") is not None}
+    if set(ws7_5arm.keys()) != expected_ws7_t2_ids:
+        arm_cov_errors.append(
+            f"WS7 5-arm keys {sorted(ws7_5arm.keys())} != blueprint_spec_registry track2_v2_arm_ids {sorted(expected_ws7_t2_ids)}"
+        )
+    for entry in open_entries:
+        arm_code = entry["canonical_id"]
+        if arm_code not in arm_matrix:
+            continue
+        t_arm = arm_matrix[arm_code]
+        if t_arm.get("track") != "open":
+            arm_cov_errors.append(f"Open arm {arm_code}: track must be 'open'")
+        if t_arm.get("tier") != entry.get("tier"):
+            arm_cov_errors.append(f"Open arm {arm_code} tier mismatch: {t_arm.get('tier')} != {entry.get('tier')}")
+        if t_arm["allowed_routes"] != entry["allowed_routes"]:
+            arm_cov_errors.append(f"Open arm {arm_code} allowed_routes mismatch: {t_arm['allowed_routes']} != {entry['allowed_routes']}")
+        if t_arm.get("home_route") != entry.get("home_route"):
+            arm_cov_errors.append(f"Open arm {arm_code} home_route mismatch: {t_arm.get('home_route')} != {entry.get('home_route')}")
+        t2_id = entry.get("track2_v2_arm_id")
+        if t2_id is not None:
+            if t_arm["product_id"] != t2_id:
+                arm_cov_errors.append(f"Open arm {arm_code} product_id {t_arm['product_id']!r} != {t2_id!r}")
+            if t2_id not in ws7_5arm:
+                arm_cov_errors.append(f"Open arm {arm_code} track2_v2_arm_id {t2_id!r} missing from WS7 receipt")
+            else:
+                if t_arm["allowed_routes"] != list(ws7_5arm[t2_id]["routes"]):
+                    arm_cov_errors.append(f"Open arm {arm_code} routes mismatch vs WS7 receipt")
+                if t_arm.get("home_route") != str(ws7_5arm[t2_id]["home"]):
+                    arm_cov_errors.append(f"Open arm {arm_code} home_route mismatch vs WS7 receipt")
+        else:
+            if arm_code == "Open-M":
+                if t_arm["product_id"] != "ISLET1_OPEN_OHAPLO_V1":
+                    arm_cov_errors.append(f"Open-M product_id must be 'ISLET1_OPEN_OHAPLO_V1', got {t_arm['product_id']!r}")
+                missing_v2_forb = sorted({"GATE-47", "GATE-48", "GATE-49", "GATE-50"} - set(t_arm.get("forbidden_gates", [])))
+                if missing_v2_forb:
+                    arm_cov_errors.append(f"Open-M regional fallback must forbid Track 2 v2 gates {missing_v2_forb}")
+        missing_t1_forb = sorted(TRACK2_OPEN_ARM_FORBIDDEN_TRACK1_GATES - set(t_arm.get("forbidden_gates", [])))
+        if missing_t1_forb:
+            arm_cov_errors.append(f"Open arm {arm_code} must forbid Track-1 commercial-IP gates: missing {missing_t1_forb}")
+    errors.extend(arm_cov_errors)
 
     # 6. Exact release-wide Idea Graveyard totals
     gy = _load_json_strict(repo_root / GRAVEYARD_REL)
@@ -3227,6 +4340,130 @@ def verify_topology_integrity(repo_root: Path = ROOT) -> dict[str, Any]:
         if DEFAULT_GATE_SCOPES.get(g["gate_id"]) != g["authority_scope"]:
             errors.append(f"DEFAULT_GATE_SCOPES mismatch for {g['gate_id']}: {DEFAULT_GATE_SCOPES.get(g['gate_id'])!r} != {g['authority_scope']!r}")
 
+    # HIGH-06: Bidirectional sub_gates <-> CANONICAL_SUBGATE_TO_GATE sync, blueprint_spec_registry freshness,
+    # Track-2 JSON/Python invariants, arm_applicability_matrix integrity, and alias collision-freedom.
+    json_subgate_map: dict[str, str] = {}
+    for g in gates:
+        gid = g["gate_id"]
+        for sg in g.get("sub_gates", []):
+            if sg in json_subgate_map:
+                errors.append(f"Duplicate sub_gate {sg!r} declared across {json_subgate_map[sg]} and {gid}")
+            else:
+                json_subgate_map[sg] = gid
+    if json_subgate_map != CANONICAL_SUBGATE_TO_GATE:
+        errors.append(
+            f"JSON sub_gates map out of sync with CANONICAL_SUBGATE_TO_GATE: "
+            f"extra_json={sorted(set(json_subgate_map) - set(CANONICAL_SUBGATE_TO_GATE))}, "
+            f"missing_json={sorted(set(CANONICAL_SUBGATE_TO_GATE) - set(json_subgate_map))}"
+        )
+
+    reg_counts = spec_reg.get("counts", {})
+    if reg_counts.get("stage0_shadow_topology_gates_count") != len(gates):
+        errors.append(
+            f"blueprint_spec_registry stage0_shadow_topology_gates_count={reg_counts.get('stage0_shadow_topology_gates_count')!r} != {len(gates)}"
+        )
+    if reg_counts.get("stage0_shadow_topology_arms_count") != len(arm_matrix):
+        errors.append(
+            f"blueprint_spec_registry stage0_shadow_topology_arms_count={reg_counts.get('stage0_shadow_topology_arms_count')!r} != {len(arm_matrix)}"
+        )
+    if reg_counts.get("track2_governance_gates_added") != len(TRACK2_GATE_IDS):
+        errors.append(
+            f"blueprint_spec_registry track2_governance_gates_added={reg_counts.get('track2_governance_gates_added')!r} != {len(TRACK2_GATE_IDS)}"
+        )
+    actual_topo_sha = _sha256_file(topo_path)
+    reg_topo_sha = spec_reg.get("source_sha256", {}).get(TOPOLOGY_REL)
+    if reg_topo_sha != actual_topo_sha:
+        errors.append(
+            f"blueprint_spec_registry source_sha256[{TOPOLOGY_REL!r}] stale: {reg_topo_sha!r} != {actual_topo_sha!r}"
+        )
+
+    json_t2_inv = set(inv.get("track2_governance_gates", []))
+    json_t2_gates = {g["gate_id"] for g in gates if g.get("track_scope") == "open_track"}
+    if not (
+        json_t2_inv
+        == TRACK2_GATE_IDS
+        == json_t2_gates
+        == set(TRACK2_PASSING_VERDICTS_BY_GATE.keys())
+        == set(TRACK2_DEFAULT_PASS_VERDICT.keys())
+    ):
+        errors.append("Track-2 governance gate sets out of sync across topology JSON and Python constants")
+    for t2g in sorted(TRACK2_GATE_IDS):
+        verdicts = TRACK2_PASSING_VERDICTS_BY_GATE[t2g]
+        if not verdicts.issubset(PASSING_DECISIONS):
+            errors.append(f"{t2g}: TRACK2_PASSING_VERDICTS_BY_GATE contains verdict missing from PASSING_DECISIONS")
+        if TRACK2_DEFAULT_PASS_VERDICT[t2g] not in verdicts:
+            errors.append(f"{t2g}: TRACK2_DEFAULT_PASS_VERDICT not in TRACK2_PASSING_VERDICTS_BY_GATE")
+        if DEFAULT_GATE_SCOPES.get(t2g) not in NON_RELEASE_SCOPES:
+            errors.append(f"{t2g}: authority_scope must remain strictly in NON_RELEASE_SCOPES")
+
+    seen_arm_tokens_ci: dict[str, str] = {}
+    for arm_k, a_spec in sorted(arm_matrix.items()):
+        req_base = set(a_spec.get("required_base_gates", []))
+        forb_set = set(a_spec.get("forbidden_gates", []))
+        extra_v090 = set(a_spec.get("v090_candidate_extra_gates", []))
+        allowed_rts = a_spec.get("allowed_routes", [])
+        rcg = a_spec.get("route_conditional_gates", {})
+        rcsg = a_spec.get("route_conditional_subgates", {})
+        omg = a_spec.get("optional_module_gates", {})
+        forb_mods = set(a_spec.get("forbidden_modules", []))
+
+        referenced_gates = set(req_base) | set(forb_set) | set(extra_v090)
+        for gl in rcg.values():
+            referenced_gates.update(gl)
+        for gl in omg.values():
+            referenced_gates.update(gl)
+        unknown_refs = sorted(referenced_gates - all_registered_gate_ids)
+        if unknown_refs:
+            errors.append(f"Arm {arm_k} references unregistered gates: {unknown_refs}")
+        if req_base & forb_set:
+            errors.append(f"Arm {arm_k} overlaps required_base_gates and forbidden_gates: {sorted(req_base & forb_set)}")
+        if extra_v090 & forb_set:
+            errors.append(f"Arm {arm_k} overlaps v090_candidate_extra_gates and forbidden_gates: {sorted(extra_v090 & forb_set)}")
+        if set(rcg.keys()) != set(allowed_rts):
+            errors.append(f"Arm {arm_k} route_conditional_gates keys {sorted(rcg.keys())} != allowed_routes {sorted(allowed_rts)}")
+        if a_spec.get("home_route") not in allowed_rts:
+            errors.append(f"Arm {arm_k} home_route {a_spec.get('home_route')!r} not in allowed_routes {allowed_rts}")
+        for rt_k, rt_gl in rcg.items():
+            rt_set = set(rt_gl)
+            if rt_set & forb_set:
+                errors.append(f"Arm {arm_k} route {rt_k} conditional gates overlap forbidden_gates: {sorted(rt_set & forb_set)}")
+            if rt_set & req_base:
+                errors.append(f"Arm {arm_k} route {rt_k} conditional gates redundantly duplicate required_base_gates: {sorted(rt_set & req_base)}")
+        for rt_k, sg_list in rcsg.items():
+            if rt_k not in allowed_rts:
+                errors.append(f"Arm {arm_k} route_conditional_subgates route {rt_k!r} not in allowed_routes")
+            for sg in sg_list:
+                if sg not in CANONICAL_SUBGATE_TO_GATE:
+                    errors.append(f"Arm {arm_k} route_conditional_subgates references unknown sub-gate {sg!r}")
+                else:
+                    parent_g = CANONICAL_SUBGATE_TO_GATE[sg]
+                    if parent_g in forb_set:
+                        errors.append(
+                            f"Arm {arm_k} route_conditional_subgates {sg!r} parent {parent_g!r} is in forbidden_gates"
+                        )
+                    if parent_g not in (req_base | set(rcg.get(rt_k, []))):
+                        errors.append(
+                            f"Arm {arm_k} route_conditional_subgates {sg!r} parent {parent_g!r} not in required_base_gates or route_conditional_gates[{rt_k!r}]"
+                        )
+        for mod_k, mod_gl in omg.items():
+            if mod_k in forb_mods:
+                errors.append(f"Arm {arm_k} optional module {mod_k!r} also in forbidden_modules")
+            if set(mod_gl) & forb_set:
+                errors.append(f"Arm {arm_k} optional module {mod_k!r} gates overlap forbidden_gates: {sorted(set(mod_gl) & forb_set)}")
+
+        arm_tokens = [arm_k]
+        if isinstance(a_spec.get("track2_v2_arm_id"), str) and a_spec["track2_v2_arm_id"]:
+            arm_tokens.append(a_spec["track2_v2_arm_id"])
+        arm_tokens.extend(a for a in a_spec.get("legacy_aliases", []) if isinstance(a, str) and a)
+        for tok in arm_tokens:
+            tok_ci = tok.upper()
+            if tok_ci in seen_arm_tokens_ci and seen_arm_tokens_ci[tok_ci] != arm_k:
+                errors.append(
+                    f"Case-insensitive arm alias collision for {tok!r}: {seen_arm_tokens_ci[tok_ci]} vs {arm_k}"
+                )
+            else:
+                seen_arm_tokens_ci[tok_ci] = arm_k
+
     # 8. Internal shadow-bundle self-tests
     self_tests = run_internal_self_tests(topology)
     if not self_tests["all_passed"]:
@@ -3236,6 +4473,7 @@ def verify_topology_integrity(repo_root: Path = ROOT) -> dict[str, Any]:
     return {
         "schema_version": "stage0_master_gate_topology_verification_v0.9.1",
         "decision_id": "DEC-150",
+        "latest_amendment_decision_id": "DEC-161",
         "mode": "READ_ONLY_SHADOW_MODE",
         "release_authorizing": False,
         "authority_scope": "SHADOW_DIAGNOSTIC_ONLY",
@@ -3246,6 +4484,11 @@ def verify_topology_integrity(repo_root: Path = ROOT) -> dict[str, Any]:
         "pareto_json_sha256": pareto_sha,
         "stage0_companion_gates_verified": len(companion_gates),
         "frozen_core_gates_verified": len(frozen_gates),
+        "reference_arms_verified": len(expected_ref_ids),
+        "open_track_arms_verified": len(expected_open_ids),
+        "total_arms_verified": len(arm_matrix),
+        "bidirectional_gate_coverage_verified": len(gate_cov_errors) == 0,
+        "bidirectional_arm_coverage_verified": len(arm_cov_errors) == 0,
         "graveyard_totals_verified": {"grid": n_grid, "off_grid": n_off, "total": n_grid + n_off},
         "dag_verification": dag,
         "self_tests_passed": self_tests["passed"],

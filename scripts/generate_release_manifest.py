@@ -812,6 +812,7 @@ def _generate_release_manifest() -> None:
         "data/extracted/stage0_master_gate_topology_verification_v0.9.1.json",
         "scripts/verify_stage0_master_gate_topology.py",
         "tests/test_stage0_master_gate_topology.py",
+        "tests/test_iip0079_master_gate_topology_coverage.py",
         "data/extracted/phase1_megawave_receipt.json",
         "data/protocols/phase1_megawave_receipt_v1_5_0.json",
         "scripts/verify_phase1_megawave_2p24.py",

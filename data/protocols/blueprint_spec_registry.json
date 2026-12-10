@@ -5,10 +5,10 @@
   "versioning": {
     "baseline_schema_version": "v0.8.0",
     "baseline_release_date": "2026-11-01",
-    "latest_iip": "IIP-0076",
-    "latest_decision": "DEC-158",
-    "draft_revision": "v0.8.0-iip0076",
-    "last_updated": "2026-12-09"
+    "latest_iip": "IIP-0079",
+    "latest_decision": "DEC-161",
+    "draft_revision": "v0.8.0-iip0079",
+    "last_updated": "2026-12-10"
   },
   "counts": {
     "ceg_studies": 1259,
@@ -32,7 +32,8 @@
     "open_designs_count": 4,
     "reference_designs_count": 6,
     "track2_v2_staged_followon_count": 2,
-    "stage0_shadow_topology_gates_count": 21,
+    "stage0_shadow_topology_gates_count": 26,
+    "stage0_shadow_topology_arms_count": 12,
     "track2_governance_gates_added": 5
   },
   "design_catalog": {
@@ -1220,7 +1221,7 @@
     "data/extracted/ws6_4a_openv3_results.json": "613bc7b28f07bbaddc9cb27c03965f514d10e1d9402ccd56ce17e93c613a34c6",
     "data/extracted/ws7_open80_receipt.json": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
     "data/graveyard/idea_graveyard_v0.5.json": "24742f4ad4d71c337025b8f6b5ea08e4eb1b683f1a5f047fa749eeb27eb27b99",
-    "data/protocols/stage0_master_gate_topology_v0.9.1.json": "424c32ae7ec4224a5b70894e8d60efe241af35c0fdca8a3c6855dfc07ebe08bd",
+    "data/protocols/stage0_master_gate_topology_v0.9.1.json": "db2201feaca094270f2313ed1e3f5b9f029ae244f8b8d3abba6a17a65e4028f9",
     "data/protocols/wave6_canonical_arm_manifest.json": "0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235"
   }
 }

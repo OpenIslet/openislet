@@ -1,6 +1,7 @@
 {
   "schema_version": "stage0_master_gate_topology_v0.9.1",
   "decision_id": "DEC-150",
+  "latest_amendment_decision_id": "DEC-161",
   "governance_mode": {
     "mode": "READ_ONLY_SHADOW_MODE",
     "release_authorizing": false,
@@ -13,16 +14,17 @@
     "layer1_2160_stack_canonical_digest_pin": "b312c63a4bbd8026e62fcd08cbda4cb09614a8d802a82198b49f8ce366b57254",
     "pareto_json_sha256_pin": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
     "canonical_arm_manifest_path": "data/protocols/wave6_canonical_arm_manifest.json",
+    "blueprint_spec_registry_path": "data/protocols/blueprint_spec_registry.json",
     "promotion_to_release_authority_requirements": [
-      "100% deterministic replay parity across positive, negative, duplicate, reordered, cross-lot, and interrupted release bundles for all 6 canonical arms (A, B, X, Y, D, Z).",
-      "Authenticated wet-lab LIMS/custody source-bound receipts (ARCHIVE_AUTH_VERIFIED) replacing synthetic fixtures.",
-      "Explicit maintainer and wet-lab lead sign-off via a dedicated DEC-151+ cutover decision."
+      "100% deterministic replay parity across positive, negative, duplicate, reordered, cross-lot, and interrupted release bundles for all 12 published arms (6 Reference Track A/B/X/Y/D/Z + 6 Open Track Open-S/Open-N/Open-C/Open-M/O-miR-Open/Arm-Z-Open-EP).",
+      "Authenticated wet-lab LIMS/custody source-bound receipts (ARCHIVE_AUTH_VERIFIED) replacing synthetic fixtures, plus signed GATE-46/47 legal FTO counsel opinions and Stage-0 empirical qualification across GATE-47..50 for Open Track lots.",
+      "Explicit maintainer and wet-lab lead sign-off via a dedicated cutover decision (post-DEC-151+)."
     ]
   },
   "release_wide_registry_invariants": {
-    "stage0_companion_gate_count": 19,
+    "stage0_companion_gate_count": 24,
     "frozen_core_gate_count": 2,
-    "total_registered_gates": 21,
+    "total_registered_gates": 26,
     "graveyard_grid_entries_exact": 10,
     "graveyard_off_grid_guardrails_exact": 31,
     "graveyard_total_rules_exact": 41,
@@ -33,6 +35,30 @@
       "Y",
       "D",
       "Z"
+    ],
+    "reference_track_canonical_arms": [
+      "A",
+      "B",
+      "X",
+      "Y",
+      "D",
+      "Z"
+    ],
+    "open_track_canonical_arms": [
+      "Open-S",
+      "Open-N",
+      "Open-C",
+      "Open-M",
+      "O-miR-Open",
+      "Arm-Z-Open-EP"
+    ],
+    "all_published_arms_count": 12,
+    "track2_governance_gates": [
+      "GATE-46",
+      "GATE-47",
+      "GATE-48",
+      "GATE-49",
+      "GATE-50"
     ],
     "universal_trackb_atg_firewall_gates": [
       "GATE-30",
@@ -46,7 +72,7 @@
   },
   "envelope_families": {
     "v2_round5_unified": {
-      "description": "Producer-owned Wave-6/GATE-45 unified evidence record with archive_sha256, canonical_arm_manifest_sha256, construct_manifest_sha256, evidence_tier, authority_scope, and trusted_evidence_store authentication.",
+      "description": "Producer-owned Wave-6/GATE-45 and Track-2 Open-Track (GATE-46..50) unified evidence record with archive_sha256, canonical_arm_manifest_sha256, construct_manifest_sha256, evidence_tier, authority_scope, and trusted_evidence_store authentication.",
       "canonical_key_aliases": {
         "gate36_live_gate32_debris_recall_record": "live_gate32_debris_recall_record"
       },
@@ -99,7 +125,8 @@
       "COMPANION_JOINT_COVERAGE_CHECK",
       "COMPANION_CUFF_STRATUM_COVERAGE",
       "PORTFOLIO_STRATIFICATION_ONLY",
-      "RESEARCH_PILOT_AND_GUARDRAIL"
+      "RESEARCH_PILOT_AND_GUARDRAIL",
+      "TRACK2_FTO_AND_COMPONENT_QUALIFICATION"
     ],
     "forbid_scope_promotion": true,
     "forbid_synthetic_fixture_as_clinical_release": true
@@ -122,7 +149,8 @@
       "wraps_or_supersedes": [],
       "feeds_downstream": [
         "GATE-34",
-        "GATE-37"
+        "GATE-37",
+        "GATE-48"
       ]
     },
     {
@@ -142,7 +170,9 @@
       "wraps_or_supersedes": [],
       "feeds_downstream": [
         "GATE-34",
-        "GATE-37"
+        "GATE-37",
+        "GATE-48",
+        "GATE-49"
       ]
     },
     {
@@ -156,6 +186,11 @@
       "side_contract_path": "data/protocols/gate0v_governed_trust_config.json",
       "envelope_family": "companion_dict",
       "authority_scope": "CLINICAL_LOT_RELEASE",
+      "sub_gates": [
+        "GATE-0V-KILL",
+        "GATE-0V-VIRAL",
+        "GATE-0V-WHOLEGRAFT"
+      ],
       "legacy_only": false,
       "forbidden_on_wave6_plus": false,
       "trackb_atg_can_trigger": false,
@@ -163,7 +198,8 @@
       "feeds_downstream": [
         "GATE-34",
         "GATE-35",
-        "GATE-37"
+        "GATE-37",
+        "GATE-48"
       ]
     },
     {
@@ -203,7 +239,8 @@
       "feeds_downstream": [
         "GATE-32",
         "GATE-37",
-        "GATE-45"
+        "GATE-45",
+        "GATE-50"
       ]
     },
     {
@@ -314,6 +351,13 @@
       "side_contract_path": "data/protocols/iip0057_foundry_v2_h3_side_contract_v0.9.0.json",
       "envelope_family": "v2_round5_unified",
       "authority_scope": "CLINICAL_LOT_RELEASE",
+      "sub_gates": [
+        "GATE-36-SHIELD",
+        "GATE-36-INS",
+        "GATE-36-CUFF",
+        "GATE-36-INVVAX",
+        "GATE-36-FOUNDRY-V2"
+      ],
       "legacy_only": false,
       "forbidden_on_wave6_plus": false,
       "trackb_atg_can_trigger": false,
@@ -338,7 +382,9 @@
       "forbidden_on_wave6_plus": false,
       "trackb_atg_can_trigger": false,
       "wraps_or_supersedes": [],
-      "feeds_downstream": []
+      "feeds_downstream": [
+        "GATE-50"
+      ]
     },
     {
       "gate_id": "GATE-38",
@@ -497,6 +543,132 @@
       ]
     },
     {
+      "gate_id": "GATE-46",
+      "gate_class": "STAGE0_COMPANION",
+      "track_scope": "open_track",
+      "canonical_name": "Open-Track Freedom-to-Operate (GATE-46-FTO: FTO-01..15 Legal Docket & POLY-01..06 Linear Zwitterionic Brush) & Track-2 Companion Sub-Gates (DOPEN, OHAPLO, CUFF-OPEN, CRISPR-OPEN)",
+      "source_iip": "IIP-0069",
+      "decision_id": "DEC-151",
+      "doc_path": "docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md",
+      "verifier_script": "scripts/verify_iip0069_open_track_fto.py",
+      "side_contract_path": null,
+      "envelope_family": "v2_round5_unified",
+      "authority_scope": "TRACK2_FTO_AND_COMPONENT_QUALIFICATION",
+      "sub_gates": [
+        "GATE-46-FTO",
+        "GATE-46-DOPEN",
+        "GATE-46-OHAPLO",
+        "GATE-46-CUFF-OPEN",
+        "GATE-46-CRISPR-OPEN"
+      ],
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": [
+        "GATE-47",
+        "GATE-48",
+        "GATE-49",
+        "GATE-50"
+      ]
+    },
+    {
+      "gate_id": "GATE-47",
+      "gate_class": "STAGE0_COMPANION",
+      "track_scope": "open_track",
+      "canonical_name": "Track 2 v2 4A-OpenV3 Non-Pumped Active-O2 Hardware (WIN_A-PosG Candidate Lead Held Pending G47-02 Perifusion & G47-05 Pressure/Aviation Envelope) & 2026 Scoped FTO Sign-Off (GATE-47-4A-OPENV3, GATE-47-FTO-2026)",
+      "source_iip": "IIP-0073",
+      "decision_id": "DEC-155",
+      "doc_path": "docs/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md",
+      "verifier_script": "scripts/verify_iip0073_0076_wave.py",
+      "side_contract_path": null,
+      "envelope_family": "v2_round5_unified",
+      "authority_scope": "COMPONENT_QUALIFICATION_ONLY",
+      "sub_gates": [
+        "GATE-47-4A-OPENV3",
+        "GATE-47-FTO-2026"
+      ],
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": [
+        "GATE-50"
+      ]
+    },
+    {
+      "gate_id": "GATE-48",
+      "gate_class": "STAGE0_COMPANION",
+      "track_scope": "open_track",
+      "canonical_name": "Track 2 v2 Candidate Safe Harbors OSH-1/OSH-2, Zero-Core-CpG PD4 AAV6 4-Allele Diploid Registry & 100% Human OpenSwitch-2 Wet-Lab Qualification (GATE-48-OSH-AAV6, GATE-48-OPENSWITCH2; Pre-G48-08 Allogeneic R4-Open Held)",
+      "source_iip": "IIP-0074",
+      "decision_id": "DEC-156",
+      "doc_path": "docs/IIP_0074_TRACK2_V2_OSH12_PD4_AAV6_AND_OPENSWITCH2.md",
+      "verifier_script": "scripts/verify_iip0073_0076_wave.py",
+      "side_contract_path": null,
+      "envelope_family": "v2_round5_unified",
+      "authority_scope": "BANK_QUALIFICATION_ONLY",
+      "sub_gates": [
+        "GATE-48-OSH-AAV6",
+        "GATE-48-OPENSWITCH2"
+      ],
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": [
+        "GATE-50"
+      ]
+    },
+    {
+      "gate_id": "GATE-49",
+      "gate_class": "STAGE0_COMPANION",
+      "track_scope": "open_track",
+      "canonical_name": "Track 2 v2 CRISPR-Free OpenFokI-Het-v1 + Modular_6F_C2H2_ZFP_PreSelection Editing, Homodimer Safety & Proposed ZFN Off-Target Protocol (GATE-49-OPENFOKI-HET, GATE-49-ZFP-OFFTARGET; Strictly +0.00 pp Pre-Lab Lift; Het-v2/v3 US-Held)",
+      "source_iip": "IIP-0075",
+      "decision_id": "DEC-157",
+      "doc_path": "docs/IIP_0075_TRACK2_V2_OPENFOKI_HET_V2_AND_CODA_OPEN_ZFP.md",
+      "verifier_script": "scripts/verify_iip0073_0076_wave.py",
+      "side_contract_path": null,
+      "envelope_family": "v2_round5_unified",
+      "authority_scope": "BANK_QUALIFICATION_ONLY",
+      "sub_gates": [
+        "GATE-49-OPENFOKI-HET",
+        "GATE-49-ZFP-OFFTARGET"
+      ],
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": [
+        "GATE-48",
+        "GATE-50"
+      ]
+    },
+    {
+      "gate_id": "GATE-50",
+      "gate_class": "STAGE0_COMPANION",
+      "track_scope": "open_track",
+      "canonical_name": "Track 2 v2 Earned-Only Portfolio Stratification (WS7 v2.14.0), Wave-3 Biologic Re-Entry Foundry Protocol (GY-041 Zero-Credit Enforcement) & Optional 1-Day Thymoglobuline MELD-ATG Consent Firewall (GATE-50-FOUNDRY-PROTOCOL, GATE-50-MELD-ATG-CONSENT)",
+      "source_iip": "IIP-0076",
+      "decision_id": "DEC-158",
+      "doc_path": "docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md",
+      "verifier_script": "scripts/verify_track2_v2_open80.py",
+      "wave_verifier_script": "scripts/verify_iip0073_0076_wave.py",
+      "side_contract_path": null,
+      "envelope_family": "v2_round5_unified",
+      "authority_scope": "PORTFOLIO_STRATIFICATION_ONLY",
+      "sub_gates": [
+        "GATE-50-FOUNDRY-PROTOCOL",
+        "GATE-50-MELD-ATG-CONSENT"
+      ],
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wraps_or_supersedes": [],
+      "feeds_downstream": []
+    },
+    {
       "gate_id": "GATE-51",
       "gate_class": "STAGE0_COMPANION",
       "canonical_name": "Resting CD47 Soft-Cliff Waiver Governance (GY-018 4-Part Scope, External Trusted QA Ledger, Non-Self QP, >=3-Donor Repeat Phagocytosis & SIRPalpha/TSP-1 Screen) & Strictly Non-Waivable Macrophage Phagocytosis (<=5.0% Point & Upper95)",
@@ -510,7 +682,7 @@
       "legacy_only": false,
       "forbidden_on_wave6_plus": false,
       "trackb_atg_can_trigger": false,
-      "wave6_execution_scope_note": "Required base gate across all 6 canonical arms (A/B/X/Y/D/Z). Under Zero-LIMS-Touch, governed v0.8.0 Design A (ISLET1_DESIGN_A_V080_REF <-> ISLET1_A4_ARM1B) is live-bridgeable today; Wave-6+ arms remain execution_supported=false in frozen wetlab_contract.py until v0.9.0 LIMS cutover (DEC-151+).",
+      "wave6_execution_scope_note": "Required base gate across all 6 Reference Track canonical arms (A/B/X/Y/D/Z); forbidden on CD47-free Open Track arms. Under Zero-LIMS-Touch, governed v0.8.0 Design A (ISLET1_DESIGN_A_V080_REF <-> ISLET1_A4_ARM1B) is live-bridgeable today; Wave-6+ arms remain execution_supported=false in frozen wetlab_contract.py until v0.9.0 LIMS cutover (DEC-151+).",
       "wraps_or_supersedes": [],
       "feeds_downstream": []
     }
@@ -534,6 +706,7 @@
   ],
   "arm_applicability_matrix": {
     "A": {
+      "track": "reference",
       "product_id": "ISLET1_DESIGN_A_V080_REF",
       "v090_hygiene_candidate_id": "ISLET1_DESIGN_A_V090_TBP_CANDIDATE",
       "v090_candidate_extra_gates": [
@@ -587,10 +760,16 @@
         "GATE-41",
         "GATE-42",
         "GATE-43",
-        "GATE-45"
+        "GATE-45",
+        "GATE-46",
+        "GATE-47",
+        "GATE-48",
+        "GATE-49",
+        "GATE-50"
       ]
     },
     "B": {
+      "track": "reference",
       "product_id": "ISLET1_DESIGN_B_V090",
       "allowed_routes": [
         "R1",
@@ -645,10 +824,16 @@
         "ADIPOQ_HEXAFASL"
       ],
       "forbidden_gates": [
-        "GATE-33"
+        "GATE-33",
+        "GATE-46",
+        "GATE-47",
+        "GATE-48",
+        "GATE-49",
+        "GATE-50"
       ]
     },
     "X": {
+      "track": "reference",
       "product_id": "ISLET1_DESIGN_X_V090",
       "allowed_routes": [
         "R1",
@@ -706,10 +891,16 @@
         "ADIPOQ_HEXAFASL"
       ],
       "forbidden_gates": [
-        "GATE-33"
+        "GATE-33",
+        "GATE-46",
+        "GATE-47",
+        "GATE-48",
+        "GATE-49",
+        "GATE-50"
       ]
     },
     "Y": {
+      "track": "reference",
       "product_id": "ISLET1_DESIGN_Y_V3",
       "allowed_routes": [
         "R3P",
@@ -765,10 +956,16 @@
         "ADIPOQ_HEXAFASL"
       ],
       "forbidden_gates": [
-        "GATE-33"
+        "GATE-33",
+        "GATE-46",
+        "GATE-47",
+        "GATE-48",
+        "GATE-49",
+        "GATE-50"
       ]
     },
     "D": {
+      "track": "reference",
       "product_id": "ISLET1_DESIGN_D1B_LEAN_K2",
       "allowed_routes": [
         "R3P",
@@ -825,10 +1022,16 @@
         "ADIPOQ_HEXAFASL"
       ],
       "forbidden_gates": [
-        "GATE-33"
+        "GATE-33",
+        "GATE-46",
+        "GATE-47",
+        "GATE-48",
+        "GATE-49",
+        "GATE-50"
       ]
     },
     "Z": {
+      "track": "reference",
       "product_id": "ISLET1_ARM_Z_ENSC_V090",
       "allowed_routes": [
         "R3P",
@@ -885,7 +1088,435 @@
         "ADIPOQ_HEXAFASL"
       ],
       "forbidden_gates": [
-        "GATE-33"
+        "GATE-33",
+        "GATE-46",
+        "GATE-47",
+        "GATE-48",
+        "GATE-49",
+        "GATE-50"
+      ]
+    },
+    "Open-S": {
+      "track": "open",
+      "canonical_id": "Open-S",
+      "track2_v2_arm_id": "D-Open-v2",
+      "legacy_aliases": [
+        "D-Open"
+      ],
+      "tier": "tier1_locked_core",
+      "product_id": "D-Open-v2",
+      "iip0069_v1_archival_product_id_not_interchangeable_with_v2": "ISLET1_OPEN_DOPEN_V1",
+      "allowed_routes": [
+        "R3P-Open",
+        "R2-Open",
+        "R4-Open",
+        "4A-OpenV3"
+      ],
+      "home_route": "R4-Open",
+      "route_policy": "PRE_G48_08_AUTOLOGOUS_4_ROUTE",
+      "wave6_plus_arm": true,
+      "required_base_gates": [
+        "GATE-5",
+        "GENOMIC-QC-GY006",
+        "GATE-0V",
+        "GATE-46",
+        "GATE-47",
+        "GATE-48",
+        "GATE-49",
+        "GATE-50"
+      ],
+      "route_conditional_gates": {
+        "R3P-Open": [],
+        "R2-Open": [],
+        "R4-Open": [],
+        "4A-OpenV3": []
+      },
+      "route_conditional_subgates": {
+        "4A-OpenV3": [
+          "GATE-47-4A-OPENV3"
+        ]
+      },
+      "optional_module_gates": {
+        "MELD_ATG_THYMOGLOBULINE": [
+          "GATE-30"
+        ]
+      },
+      "forbidden_modules": [
+        "PIRFENIDONE_H4",
+        "DEUCRAVACITINIB_TYK2",
+        "ADIPOQ_HEXAFASL",
+        "SA_FASL",
+        "CD47",
+        "CD64T",
+        "CSL040_SCR1_V2",
+        "SHIELD_V3_WAVE2",
+        "DONTEAT",
+        "FCCAP",
+        "NKCALM",
+        "PMAIP1_KO"
+      ],
+      "forbidden_gates": [
+        "GATE-28",
+        "GATE-31",
+        "GATE-33",
+        "GATE-34",
+        "GATE-35",
+        "GATE-36",
+        "GATE-37",
+        "GATE-38",
+        "GATE-40",
+        "GATE-41",
+        "GATE-42",
+        "GATE-44",
+        "GATE-51"
+      ]
+    },
+    "Open-N": {
+      "track": "open",
+      "canonical_id": "Open-N",
+      "track2_v2_arm_id": "O-Null-v2",
+      "legacy_aliases": [
+        "O-Null"
+      ],
+      "tier": "tier1_locked_core",
+      "product_id": "O-Null-v2",
+      "iip0069_v1_archival_product_id_not_interchangeable_with_v2": "ISLET1_OPEN_ONULL_V1",
+      "allowed_routes": [
+        "R3P-Open",
+        "R2-Open",
+        "4A-OpenV3"
+      ],
+      "home_route": "R2-Open",
+      "route_policy": "PRE_G48_08_ALLO_3_ROUTE_R4_HELD",
+      "wave6_plus_arm": true,
+      "required_base_gates": [
+        "GATE-5",
+        "GENOMIC-QC-GY006",
+        "GATE-0V",
+        "GATE-46",
+        "GATE-47",
+        "GATE-48",
+        "GATE-49",
+        "GATE-50"
+      ],
+      "route_conditional_gates": {
+        "R3P-Open": [],
+        "R2-Open": [],
+        "4A-OpenV3": []
+      },
+      "route_conditional_subgates": {
+        "4A-OpenV3": [
+          "GATE-47-4A-OPENV3"
+        ]
+      },
+      "optional_module_gates": {
+        "MELD_ATG_THYMOGLOBULINE": [
+          "GATE-30"
+        ]
+      },
+      "forbidden_modules": [
+        "PIRFENIDONE_H4",
+        "DEUCRAVACITINIB_TYK2",
+        "ADIPOQ_HEXAFASL",
+        "SA_FASL",
+        "CD47",
+        "CD64T",
+        "CSL040_SCR1_V2",
+        "SHIELD_V3_WAVE2",
+        "DONTEAT",
+        "FCCAP",
+        "NKCALM",
+        "PMAIP1_KO"
+      ],
+      "forbidden_gates": [
+        "GATE-28",
+        "GATE-31",
+        "GATE-33",
+        "GATE-34",
+        "GATE-35",
+        "GATE-36",
+        "GATE-37",
+        "GATE-38",
+        "GATE-40",
+        "GATE-41",
+        "GATE-42",
+        "GATE-44",
+        "GATE-51"
+      ]
+    },
+    "Open-C": {
+      "track": "open",
+      "canonical_id": "Open-C",
+      "track2_v2_arm_id": "X-Open-v2",
+      "legacy_aliases": [
+        "X-Open"
+      ],
+      "tier": "tier1_locked_core",
+      "product_id": "X-Open-v2",
+      "iip0069_v1_archival_product_id_not_interchangeable_with_v2": "ISLET1_OPEN_XOPEN_V1",
+      "requires_kyoto_cira_licence_under_gate46": true,
+      "allowed_routes": [
+        "R3P-Open",
+        "R2-Open",
+        "4A-OpenV3"
+      ],
+      "home_route": "R3P-Open",
+      "route_policy": "PRE_G48_08_ALLO_3_ROUTE_R4_HELD",
+      "wave6_plus_arm": true,
+      "required_base_gates": [
+        "GATE-5",
+        "GENOMIC-QC-GY006",
+        "GATE-0V",
+        "GATE-46",
+        "GATE-47",
+        "GATE-48",
+        "GATE-49",
+        "GATE-50"
+      ],
+      "route_conditional_gates": {
+        "R3P-Open": [],
+        "R2-Open": [],
+        "4A-OpenV3": []
+      },
+      "route_conditional_subgates": {
+        "4A-OpenV3": [
+          "GATE-47-4A-OPENV3"
+        ]
+      },
+      "optional_module_gates": {
+        "MELD_ATG_THYMOGLOBULINE": [
+          "GATE-30"
+        ]
+      },
+      "forbidden_modules": [
+        "PIRFENIDONE_H4",
+        "DEUCRAVACITINIB_TYK2",
+        "ADIPOQ_HEXAFASL",
+        "SA_FASL",
+        "CD47",
+        "CD64T",
+        "CSL040_SCR1_V2",
+        "SHIELD_V3_WAVE2",
+        "DONTEAT",
+        "FCCAP",
+        "NKCALM",
+        "PMAIP1_KO"
+      ],
+      "forbidden_gates": [
+        "GATE-28",
+        "GATE-31",
+        "GATE-33",
+        "GATE-34",
+        "GATE-35",
+        "GATE-36",
+        "GATE-37",
+        "GATE-38",
+        "GATE-40",
+        "GATE-41",
+        "GATE-42",
+        "GATE-44",
+        "GATE-51"
+      ]
+    },
+    "Open-M": {
+      "track": "open",
+      "canonical_id": "Open-M",
+      "track2_v2_arm_id": null,
+      "legacy_aliases": [
+        "O-Haplo"
+      ],
+      "tier": "regional_fallback_iip0069",
+      "product_id": "ISLET1_OPEN_OHAPLO_V1",
+      "allowed_routes": [
+        "R3P-Open",
+        "R2-Open"
+      ],
+      "home_route": "R3P-Open",
+      "route_policy": "REGIONAL_DONOR_BANK_FALLBACK_NON_ACTIVE_IN_TRACK2_V2_HEADLINES",
+      "wave6_plus_arm": true,
+      "required_base_gates": [
+        "GATE-5",
+        "GENOMIC-QC-GY006",
+        "GATE-0V",
+        "GATE-46"
+      ],
+      "route_conditional_gates": {
+        "R3P-Open": [],
+        "R2-Open": []
+      },
+      "optional_module_gates": {},
+      "forbidden_modules": [
+        "PIRFENIDONE_H4",
+        "DEUCRAVACITINIB_TYK2",
+        "ADIPOQ_HEXAFASL",
+        "SA_FASL",
+        "CD47",
+        "CD64T",
+        "CSL040_SCR1_V2",
+        "SHIELD_V3_WAVE2",
+        "DONTEAT",
+        "FCCAP",
+        "NKCALM",
+        "PMAIP1_KO"
+      ],
+      "forbidden_gates": [
+        "GATE-28",
+        "GATE-31",
+        "GATE-33",
+        "GATE-34",
+        "GATE-35",
+        "GATE-36",
+        "GATE-37",
+        "GATE-38",
+        "GATE-40",
+        "GATE-41",
+        "GATE-42",
+        "GATE-44",
+        "GATE-47",
+        "GATE-48",
+        "GATE-49",
+        "GATE-50",
+        "GATE-51"
+      ]
+    },
+    "O-miR-Open": {
+      "track": "open",
+      "canonical_id": "O-miR-Open",
+      "track2_v2_arm_id": "O-miR-Open",
+      "legacy_aliases": [],
+      "tier": "tier2_conditional_staged_followon",
+      "product_id": "O-miR-Open",
+      "allowed_routes": [
+        "R3P-Open",
+        "R2-Open",
+        "4A-OpenV3"
+      ],
+      "home_route": "R2-Open",
+      "route_policy": "PRE_G48_08_ALLO_3_ROUTE_R4_HELD",
+      "wave6_plus_arm": true,
+      "required_base_gates": [
+        "GATE-5",
+        "GENOMIC-QC-GY006",
+        "GATE-0V",
+        "GATE-46",
+        "GATE-47",
+        "GATE-48",
+        "GATE-49",
+        "GATE-50"
+      ],
+      "route_conditional_gates": {
+        "R3P-Open": [],
+        "R2-Open": [],
+        "4A-OpenV3": []
+      },
+      "route_conditional_subgates": {
+        "4A-OpenV3": [
+          "GATE-47-4A-OPENV3"
+        ]
+      },
+      "optional_module_gates": {
+        "MELD_ATG_THYMOGLOBULINE": [
+          "GATE-30"
+        ]
+      },
+      "forbidden_modules": [
+        "PIRFENIDONE_H4",
+        "DEUCRAVACITINIB_TYK2",
+        "ADIPOQ_HEXAFASL",
+        "SA_FASL",
+        "CD47",
+        "CD64T",
+        "CSL040_SCR1_V2",
+        "SHIELD_V3_WAVE2",
+        "DONTEAT",
+        "FCCAP",
+        "NKCALM",
+        "PMAIP1_KO"
+      ],
+      "forbidden_gates": [
+        "GATE-28",
+        "GATE-31",
+        "GATE-33",
+        "GATE-34",
+        "GATE-35",
+        "GATE-36",
+        "GATE-37",
+        "GATE-38",
+        "GATE-40",
+        "GATE-41",
+        "GATE-42",
+        "GATE-44",
+        "GATE-51"
+      ]
+    },
+    "Arm-Z-Open-EP": {
+      "track": "open",
+      "canonical_id": "Arm-Z-Open-EP",
+      "track2_v2_arm_id": "Arm-Z-Open-EP",
+      "legacy_aliases": [],
+      "tier": "tier2_conditional_staged_followon",
+      "product_id": "Arm-Z-Open-EP",
+      "allowed_routes": [
+        "R3P-Open",
+        "R2-Open",
+        "4A-OpenV3"
+      ],
+      "home_route": "4A-OpenV3",
+      "route_policy": "PRE_G48_08_ALLO_3_ROUTE_R4_HELD",
+      "wave6_plus_arm": true,
+      "required_base_gates": [
+        "GATE-5",
+        "GENOMIC-QC-GY006",
+        "GATE-0V",
+        "GATE-37",
+        "GATE-46",
+        "GATE-47",
+        "GATE-48",
+        "GATE-49",
+        "GATE-50"
+      ],
+      "route_conditional_gates": {
+        "R3P-Open": [],
+        "R2-Open": [],
+        "4A-OpenV3": []
+      },
+      "route_conditional_subgates": {
+        "4A-OpenV3": [
+          "GATE-47-4A-OPENV3"
+        ]
+      },
+      "optional_module_gates": {
+        "MELD_ATG_THYMOGLOBULINE": [
+          "GATE-30"
+        ]
+      },
+      "forbidden_modules": [
+        "PIRFENIDONE_H4",
+        "DEUCRAVACITINIB_TYK2",
+        "ADIPOQ_HEXAFASL",
+        "SA_FASL",
+        "CD47",
+        "CD64T",
+        "CSL040_SCR1_V2",
+        "SHIELD_V3_WAVE2",
+        "DONTEAT",
+        "FCCAP",
+        "NKCALM",
+        "PMAIP1_KO"
+      ],
+      "forbidden_gates": [
+        "GATE-28",
+        "GATE-31",
+        "GATE-33",
+        "GATE-34",
+        "GATE-35",
+        "GATE-36",
+        "GATE-38",
+        "GATE-40",
+        "GATE-41",
+        "GATE-42",
+        "GATE-44",
+        "GATE-51"
       ]
     }
   },
@@ -958,7 +1589,7 @@
     }
   ],
   "community_iip_provenance_registry": {
-    "merged_count": 28,
+    "merged_count": 29,
     "declined_count": 4,
     "merged_iips": [
       "IIP-0002",
@@ -988,9 +1619,10 @@
       "IIP-0067",
       "IIP-0068",
       "IIP-0077",
-      "IIP-0078"
+      "IIP-0078",
+      "IIP-0079"
     ],
-    "note": "Exact 28 merged community IIPs audited and registered through DEC-160 (0002, 0003, 0007-0010, 0027, 0036-0040, 0045-0051, 0054, 0059-0061, 0066-0068, 0077-0078); internal Wave-4/5/6/7/Mega/Track-2-v2 architectural programs are tracked directly in gates[] and release receipts.",
+    "note": "Exact 29 merged community IIPs audited and registered through DEC-161 (0002, 0003, 0007-0010, 0027, 0036-0040, 0045-0051, 0054, 0059-0061, 0066-0068, 0077-0079); internal Wave-4/5/6/7/Mega/Track-2-v2 architectural programs are tracked directly in gates[] and release receipts.",
     "declined_iips": [
       {
         "iip_id": "IIP-0013",

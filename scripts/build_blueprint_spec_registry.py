@@ -851,7 +851,8 @@ def compile_registry(root: Path) -> dict[str, Any]:
         "reference_designs_count": len(ref_core_3) + len(ref_staged_3),
         "track2_v2_staged_followon_count": len(open_staged_followons),
         "stage0_shadow_topology_gates_count": len(topology_gates),
-        "track2_governance_gates_added": 5,
+        "stage0_shadow_topology_arms_count": len(gate_topo.get("arm_applicability_matrix", {})),
+        "track2_governance_gates_added": len(gate_topo.get("release_wide_registry_invariants", {}).get("track2_governance_gates", [])),
     }
 
     registry: dict[str, Any] = {
@@ -868,10 +869,10 @@ def compile_registry(root: Path) -> dict[str, Any]:
         "versioning": {
             "baseline_schema_version": "v0.8.0",
             "baseline_release_date": "2026-11-01",
-            "latest_iip": "IIP-0076",
-            "latest_decision": "DEC-158",
-            "draft_revision": "v0.8.0-iip0076",
-            "last_updated": "2026-12-09",
+            "latest_iip": "IIP-0079",
+            "latest_decision": "DEC-161",
+            "draft_revision": "v0.8.0-iip0079",
+            "last_updated": "2026-12-10",
         },
         "counts": counts,
         "design_catalog": {

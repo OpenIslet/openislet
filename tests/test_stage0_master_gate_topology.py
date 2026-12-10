@@ -3,7 +3,7 @@
 End-to-End CI Regression Suite for Read-Only Shadow-Mode Master Stage-0 Gate Topology (DEC-150).
 
 Covers:
-  1. Static topology integrity, DAG acyclicity, disk paths, and release-wide exact totals (18+2 gates, 10+27=37 graveyard).
+  1. Static topology integrity, DAG acyclicity, disk paths, and release-wide exact totals (24+2 gates, 10+31=41 graveyard, 12 published arms).
   2. Pure-stdlib / zero-assert / zero-wetlab_contract AST enforcement + -B vs -O -B byte determinism.
   3. Live end-to-end cross-gate handoff tests wired to real companion verifiers:
        - GATE-45 (verify_iip0068) -> GATE-36 (verify_iip0057) & Shadow Aggregator
@@ -71,12 +71,17 @@ def test_02_topology_integrity_release_totals_and_shadow_governance() -> None:
     assert res["release_authorizing"] is False
     assert res["authority_scope"] == "SHADOW_DIAGNOSTIC_ONLY"
     assert res["live_odds_delta_pp"] == 0.0
-    assert res["stage0_companion_gates_verified"] == 19
+    assert res["stage0_companion_gates_verified"] == 24
     assert res["frozen_core_gates_verified"] == 2
+    assert res["reference_arms_verified"] == 6
+    assert res["open_track_arms_verified"] == 6
+    assert res["total_arms_verified"] == 12
+    assert res["bidirectional_gate_coverage_verified"] is True
+    assert res["bidirectional_arm_coverage_verified"] is True
     assert res["dag_verification"]["acyclic"] is True
-    assert res["dag_verification"]["node_count"] == 21
+    assert res["dag_verification"]["node_count"] == 26
     assert res["graveyard_totals_verified"] == {"grid": 10, "off_grid": 31, "total": 41}
-    assert res["self_tests_all_passed"] is True and res["self_tests_total"] >= 20
+    assert res["self_tests_all_passed"] is True and res["self_tests_total"] >= 37
     assert res["wetlab_contract_sha256"] == "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2"
 
     topo = json.loads(TOPO_PATH.read_text(encoding="utf-8"))

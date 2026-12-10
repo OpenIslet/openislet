@@ -556,7 +556,7 @@ def render_text(text, facts, filename):
         # Current count assertions must follow regenerated records, including
         # review reclassification; do not freeze values from a prior audit.
         for label, key in [('total arms', 'arms'), ('arms', 'arms'), ('atomic effects', 'atomic_effects'), ('atomic quantitative & qualitative effects', 'atomic_effects')]:
-            if label == 'arms' and any(tok in line for tok in ('Mode-B', 'islet1_locus1_s10_modeb_comparators', 'ASTAR_4143', 'ARM1B_3974', '6-Arm Deconvolution', 'Context–Evidence Graph', 'Context-Evidence Graph', 'context_evidence_graph', 'CEG')):
+            if label == 'arms' and any(tok in line for tok in ('Mode-B', 'islet1_locus1_s10_modeb_comparators', 'ASTAR_4143', 'ARM1B_3974', '6-Arm Deconvolution', 'Context–Evidence Graph', 'Context-Evidence Graph', 'context_evidence_graph', 'CEG', 'stage0_master_gate_topology', 'IIP-0079', 'DEC-161')):
                 continue
             line=re.sub(r'`[\d,]+`(?= '+label+r'\b)', '`'+f"{facts['corpus'][key]:,}"+'`', line)
         line=re.sub(r'`[\d,]+ / [\d,]+ = 100\.0%`(?= exact)', '`'+f"{facts['corpus']['atomic_effects']:,} / {facts['corpus']['atomic_effects']:,} = 100.0%"+'`', line)
