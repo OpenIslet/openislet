@@ -71,10 +71,10 @@ def test_02_topology_integrity_release_totals_and_shadow_governance() -> None:
     assert res["release_authorizing"] is False
     assert res["authority_scope"] == "SHADOW_DIAGNOSTIC_ONLY"
     assert res["live_odds_delta_pp"] == 0.0
-    assert res["stage0_companion_gates_verified"] == 18
+    assert res["stage0_companion_gates_verified"] == 19
     assert res["frozen_core_gates_verified"] == 2
     assert res["dag_verification"]["acyclic"] is True
-    assert res["dag_verification"]["node_count"] == 20
+    assert res["dag_verification"]["node_count"] == 21
     assert res["graveyard_totals_verified"] == {"grid": 10, "off_grid": 31, "total": 41}
     assert res["self_tests_all_passed"] is True and res["self_tests_total"] >= 20
     assert res["wetlab_contract_sha256"] == "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2"
@@ -2032,3 +2032,106 @@ def test_13_stage3_medium01_02_03_05_and_low02_03_05_regressions() -> None:
     ad68_dual = topo_mod.adapt_gate_envelope(raw68_dual, topo)
     assert any("REASONS_CONTAINS_FAILURE_OR_HOLD_CODE" in v for v in ad68_dual["scope_violations"])
     assert any("CHANNEL_A_CREDIT_CAP_F_INVALID_OR_NONPOSITIVE" in v for v in ad68_dual["scope_violations"])
+
+
+def test_stage4_real_gate51_producer_integration_and_tamper_rejection() -> None:
+    """Live cross-producer test: unmodified real GATE-51 receipts into master topology aggregator (CRITICAL-02)."""
+    topo_mod = _load_mod("scripts/verify_stage0_master_gate_topology.py", "openislet_master_topo_s4_g51")
+    g51_mod = _load_mod("scripts/verify_iip0077_cd47_phagocytosis_waiver_governance.py", "openislet_g51_s4_live")
+    topo = json.loads(TOPO_PATH.read_text(encoding="utf-8"))
+    req_a = topo_mod.compute_required_gates(topo, arm_code="A", route_id="R1")["required_gates"]
+    assert "GATE-51" in req_a
+
+    # 1. Real clean-pass GATE-51 receipt (Design A v0.8.0 canonical bridge) plugs directly into shadow bundle
+    obs_clean = g51_mod._baseline_passing_stage0_observations()
+    obs_clean["canonical_arm_product_id"] = "ISLET1_DESIGN_A_V080_REF"
+    res51_clean = g51_mod.evaluate_gate51_cd47_phagocytosis_waiver(obs_clean, repo_root=ROOT)
+    assert res51_clean["passed"] is True and res51_clean["verdict"] == "PASS_GATE51_NO_WAIVER_REQUIRED"
+    lot_clean = res51_clean["lot_id"]
+    recs_clean = [topo_mod._mk_gate_receipt(g, lot_clean, "ISLET1_DESIGN_A_V080_REF") for g in req_a if g != "GATE-51"]
+    recs_clean.append(res51_clean)
+    ev_clean = topo_mod.evaluate_release_bundle(
+        {"lot_id": lot_clean, "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": recs_clean},
+        topo,
+    )
+    assert ev_clean["shadow_bundle_consistent"] is True, ev_clean
+    assert ev_clean["release_authorizing"] is False
+
+    # 2. Real governed CD47 soft-cliff waiver GATE-51 receipt plugs directly into shadow bundle
+    obs_wav, led_wav = g51_mod._make_fully_governed_cd47_waiver_fixture(
+        185000.0, 1000.0, extra_obs={"canonical_arm_product_id": "ISLET1_DESIGN_A_V080_REF"}
+    )
+    res51_wav = g51_mod.evaluate_gate51_cd47_phagocytosis_waiver(obs_wav, trusted_waiver_ledger=led_wav, repo_root=ROOT)
+    assert res51_wav["passed"] is True and res51_wav["verdict"] == "PASS_GATE51_GOVERNED_CD47_SOFT_CLIFF_WAIVER"
+    recs_wav = [topo_mod._mk_gate_receipt(g, res51_wav["lot_id"], "ISLET1_DESIGN_A_V080_REF") for g in req_a if g != "GATE-51"]
+    recs_wav.append(res51_wav)
+    ev_wav = topo_mod.evaluate_release_bundle(
+        {"lot_id": res51_wav["lot_id"], "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": recs_wav},
+        topo,
+    )
+    assert ev_wav["shadow_bundle_consistent"] is True, ev_wav
+
+    # 3. Real failing GATE-51 receipt (10.0% phagocytosis) is rejected by shadow bundle
+    obs_fail = g51_mod._baseline_passing_stage0_observations()
+    obs_fail.update({
+        "canonical_arm_product_id": "ISLET1_DESIGN_A_V080_REF",
+        "obs_phagocytosis_index_pct": 10.0,
+        "obs_phagocytosis_index_se": 0.05,
+        "cd47_playbook_200k_and_5pct_phago_waiver_approved": True,
+    })
+    res51_fail = g51_mod.evaluate_gate51_cd47_phagocytosis_waiver(obs_fail, repo_root=ROOT)
+    assert res51_fail["passed"] is False
+    recs_fail = [topo_mod._mk_gate_receipt(g, res51_fail["lot_id"], "ISLET1_DESIGN_A_V080_REF") for g in req_a if g != "GATE-51"]
+    recs_fail.append(res51_fail)
+    ev_fail = topo_mod.evaluate_release_bundle(
+        {"lot_id": res51_fail["lot_id"], "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": recs_fail},
+        topo,
+    )
+    assert ev_fail["shadow_bundle_consistent"] is False
+    assert any("GATE_DID_NOT_PASS: GATE-51" in v for v in ev_fail["hard_violations"])
+
+    # 4. Tampered GATE-51 receipt claiming PASS with clean pass/passed=True but corrupted safety metadata is rejected
+    tamp = json.loads(json.dumps(res51_clean))
+    tamp["phagocytosis_nonwaivable"] = False
+    tamp["legacy_contract_lot_release_readiness_tier"] = "HOLD_FAILED_OR_INCOMPLETE_GATE"
+    tamp["legacy_contract_hold_components"] = ["locus1_construct"]
+    tamp["frozen_wetlab_contract_sha256"] = "0" * 64
+    tamp["derived_metrics"]["obs_phagocytosis_index_pct"] = 10.0
+    recs_tamp = [topo_mod._mk_gate_receipt(g, lot_clean, "ISLET1_DESIGN_A_V080_REF") for g in req_a if g != "GATE-51"]
+    recs_tamp.append(tamp)
+    ev_tamp = topo_mod.evaluate_release_bundle(
+        {"lot_id": lot_clean, "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": recs_tamp},
+        topo,
+    )
+    assert ev_tamp["shadow_bundle_consistent"] is False
+    for tok in (
+        "GATE-51_PHAGOCYTOSIS_NONWAIVABLE_NOT_TRUE",
+        "GATE-51_LEGACY_CONTRACT_TIER_NOT_READY",
+        "GATE-51_LEGACY_CONTRACT_HOLD_COMPONENTS_NONEMPTY_OR_INVALID",
+        "GATE-51_FROZEN_WETLAB_CONTRACT_SHA256_MISMATCH",
+        "GATE-51_PHAGOCYTOSIS_METRIC_EXCEEDS_5PCT_OR_INVALID",
+    ):
+        assert any(tok in v for v in ev_tamp["hard_violations"]), (tok, ev_tamp["hard_violations"])
+
+    # 5. Stage-2 red-team regressions: decision=PASS shadowing, foreign PASS_GATE_38, cross-lot scope, sub-50k CD47, inverted upper95
+    shad = json.loads(json.dumps(res51_wav))
+    shad["decision"] = "PASS"
+    shad["derived_metrics"]["bound_scope_key"] = "ISLET1_A4_ARM1B::MCB-01::BATCH-01::LOT-STOLEN-999"
+    shad["derived_metrics"]["obs_phagocytosis_index_pct"] = 4.9
+    shad["derived_metrics"]["obs_phagocytosis_index_upper95_pct"] = 3.1
+    recs_shad = [topo_mod._mk_gate_receipt(g, res51_wav["lot_id"], "ISLET1_DESIGN_A_V080_REF") for g in req_a if g != "GATE-51"]
+    recs_shad.append(shad)
+    ev_shad = topo_mod.evaluate_release_bundle(
+        {"lot_id": res51_wav["lot_id"], "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": recs_shad},
+        topo,
+    )
+    assert ev_shad["shadow_bundle_consistent"] is False
+    for tok in (
+        "GATE-51_INVALID_OR_FOREIGN_PASSING_VERDICT",
+        "GATE-51_CONFLICTING_DECISION_KEYS",
+        "GATE-51_INVERTED_PHAGOCYTOSIS_UPPER95_LT_MEAN",
+        "GATE-51_GOVERNED_WAIVER_CROSS_LOT_SCOPE_MISMATCH",
+    ):
+        assert any(tok in v for v in ev_shad["hard_violations"]), (tok, ev_shad["hard_violations"])
+
+

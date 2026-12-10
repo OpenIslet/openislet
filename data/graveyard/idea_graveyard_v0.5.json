@@ -304,8 +304,8 @@
   "off_grid_molecular_dead_end_guardrails": {
     "schema_role": "Non-grid Stage-0 molecular, bioconjugation, oxygen-transport, and statistical/epigenetic provenance guardrails (preserving exact 10 grid-firing graveyard_entries for CHK-05 while indexing all shipped IIP-0017..IIP-0033 Stage-0 dead ends and context-dependent traps)",
     "decision_id": "DEC-101",
-    "latest_update_decision_id": "DEC-158",
-    "contribution_id": "IIP-0017..IIP-0033 + IIP-0041 + IIP-0043 + IIP-0045 + IIP-0049 + IIP-0055..IIP-0058 + IIP-0065 + IIP-0070 + IIP-0072 + IIP-0073..IIP-0076",
+    "latest_update_decision_id": "DEC-159",
+    "contribution_id": "IIP-0017..IIP-0033 + IIP-0041 + IIP-0043 + IIP-0045 + IIP-0049 + IIP-0055..IIP-0058 + IIP-0065 + IIP-0070 + IIP-0072 + IIP-0073..IIP-0076 + IIP-0077",
     "consumed_by_validators": [
       "scripts/wetlab_contract.py (evaluate_stage0_decision_tree & evaluate_stage0_research_and_molecular_guardrails)",
       "tests/test_round3_supporting_boundaries.py (sections 47, 49, 50, and 51)",
@@ -452,7 +452,7 @@
         "evidence_basis_class": "mechanistic_precaution_or_non_islet_extrapolation",
         "contribution_id": "IIP-0024",
         "status": "BARRED_CROSS_LOT_BORROWING_MISSING_DENOMINATORS_AND_NAIVE_DEFF_SHORTCUTS",
-        "summary": "Carrying LOT_SCOPE or ASSEMBLED_DEVICE_LOT_SCOPE measurements forward across distinct differentiation lots or device assemblies lets an untested Stage-7 lot inherit prior clonal/functional clearance despite differentiation-emergent 1q32.1 MDM4 or 20q11.21 BCL2L1 subclonal takeover (PMID:38964325, PMID:24286026) and dynamic GSIS maturation drift (PMID:35241836). Likewise, omitting integer (k, n) denominators on zero-event rare-event gates, dropping k == 0 observed-zero hard vetoes, substituting floor(n * eta) or naive floor(n * eta / DEFF) on clustered rare events (where ICC = 0 can still carry P(K = 0) = 14.14% > 5.0%), omitting Gate P05 P04040 mass-coupled endotoxin or IgG-depleted CD16+ ADCC controls (PMID:27787618, PMID:35743287), or resetting safety stops without same-scope independent-unit washout QP verification (PMID:22047558) are permanently barred.",
+        "summary": "Carrying LOT_SCOPE or ASSEMBLED_DEVICE_LOT_SCOPE measurements forward across distinct differentiation lots or device assemblies lets an untested Stage-7 lot inherit prior clonal/functional clearance despite differentiation-emergent 1q32.1 MDM4 or 20q11.21 BCL2L1 subclonal takeover (PMID:38964325, PMID:24286026) and dynamic GSIS maturation drift (PMID:35241836). Likewise, omitting integer (k, n) denominators on zero-event rare-event gates, dropping k == 0 observed-zero hard vetoes, substituting floor(n * eta) or naive floor(n * eta / DEFF) on clustered rare events (where ICC = 0 can still carry P(K = 0) = 14.14% > 5.0%), omitting Gate P05 P04040 mass-coupled endotoxin or IgG-depleted CD16+ ADCC controls (PMID:27787618, PMID:35743287), resetting safety stops without same-scope independent-unit washout QP verification (PMID:22047558), or lifting the DEC-061 resting CD47 soft-cliff hold on a bare unattributed boolean without immutable 4-part batch scope, external single-use trusted QA waiver ledger custody, non-self QP approval, allowlisted reason code, independent repeat >= 3-donor macrophage phagocytosis confirmation, and paired SIRPalpha-Fc/TSP-1 functional screening (while macrophage phagocytosis > 5.0% or upper95 > 5.0% is strictly non-waivable; IIP-0077 / DEC-159 / GATE-51) are permanently barred.",
         "cheapest_falsification_assay": "Differential Stage-0 replay across 4/5/7-key MCB_SCOPE, LOT_SCOPE, and ASSEMBLED_DEVICE_LOT_SCOPE tuples with strict integer (k, n), k == 0 observed-zero vetoes, exact (1 - 0.05**(1/n)) / eta bounds, and latched adverse stop-reset audits.",
         "pmids": [
           "38964325",

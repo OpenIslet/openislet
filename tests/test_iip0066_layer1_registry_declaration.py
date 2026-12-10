@@ -156,8 +156,16 @@ def test_pw_base_scale_normative_prose_parity_across_all_three_docs() -> None:
         b_hi,
         b_sw,
         "scenario_a_remains_rank1_at_both_bounds = true",
+        "scenario_a_rank1_at_every_grid_point = true",
+        "[0.02, 0.20]",
+        "0.0294",
+        "0.4456",
+        "#1 / 2,160",
+        "exploratory replay interval",
         "Finding 083",
         "DEC-147",
+        "DEC-160",
+        "IIP-0078",
         "shared_parameter_registry_monte_carlo",
         "double-counting",
         "secondary_ranking_tie_break_and_display_constants",
@@ -183,6 +191,14 @@ def test_pw_base_scale_normative_prose_parity_across_all_three_docs() -> None:
         b_sw,
         "Finding 083",
         "DEC-147",
+        "DEC-160",
+        "IIP-0078",
+        "[0.02, 0.20]",
+        "0.0294",
+        "0.4456",
+        "#1 / 2,160",
+        "scenario_a_rank1_at_every_grid_point = true",
+        "exploratory replay interval",
         "shared_parameter_registry_monte_carlo",
         "secondary_ranking_tie_break_and_display_constants",
         "v0.6.9",
@@ -235,6 +251,25 @@ def test_live_pw_base_scale_oat_bounds_reproduce_generated_facts() -> None:
     assert hi_map[chassis_a_id]["composite_series_system_utility"] == pw_oat["scenario_a_composite_at_high"]
     assert lo_map[chassis_b_id]["composite_series_system_utility"] == pw_oat["scenario_b_composite_at_low"]
     assert hi_map[chassis_b_id]["composite_series_system_utility"] == pw_oat["scenario_b_composite_at_high"]
+
+    # IIP-0078 / DEC-160: replay the full declared plausible_range [0.05, 0.12] interior grid live
+    decl_grid = pw_oat["declared_plausible_range_grid"]
+    assert pw_oat["scenario_a_rank1_at_every_grid_point"] is True
+    assert pw_oat["first_pw_value_at_which_lead_changes"] is None
+    assert decl_grid["interval_status"] == "DECLARED_PLAUSIBLE_RANGE"
+    assert decl_grid["interval"] == [lo_val, hi_val]
+    assert decl_grid["n_grid_points"] >= 15
+    orig_pw_grid = copy.deepcopy(rank.COMPLETE_GATE_COEFFICIENT_REGISTRY["pw_base_scale"])
+    try:
+        for row in decl_grid["grid_points"]:
+            rank.COMPLETE_GATE_COEFFICIENT_REGISTRY["pw_base_scale"]["logit_value"] = float(row["pw"])
+            cur_map = {c["combination_id"]: c for c in rank.run_combinatorial_multi_gate_search(profiles)}
+            assert cur_map[chassis_a_id]["global_rank_among_all_combinations"] == 1
+            assert cur_map[chassis_a_id]["composite_series_system_utility"] == row["scenario_a_composite"]
+            assert cur_map[chassis_b_id]["global_rank_among_all_combinations"] == row["scenario_b_rank"]
+            assert cur_map[chassis_b_id]["composite_series_system_utility"] == row["scenario_b_composite"]
+    finally:
+        rank.COMPLETE_GATE_COEFFICIENT_REGISTRY["pw_base_scale"] = orig_pw_grid
 
 
 def test_iip0066_manifest_pin_and_dec147_provenance() -> None:

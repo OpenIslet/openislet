@@ -9,13 +9,13 @@ Operates strictly in read-only shadow mode:
   - live_odds_delta_pp  = 0.0 (ALWAYS)
 
 Verifies:
-  1. Static 18-companion + 2-frozen-core Stage-0 gate registry integrity on disk.
+  1. Static 19-companion + 2-frozen-core Stage-0 gate registry integrity on disk.
   2. Strict DAG acyclicity across wraps_or_supersedes and feeds_downstream edges.
   3. 1:1 parity with data/protocols/wave6_canonical_arm_manifest.json across all 6 arms (A/B/X/Y/D/Z).
   4. Frozen LIMS (scripts/wetlab_contract.py SHA 6bb39555...), Layer-1 Pareto SHA, and exact
-     release-wide Idea Graveyard totals (10 grid + 27 off-grid = 37).
+     release-wide Idea Graveyard totals (10 grid + 31 off-grid = 41).
   5. Provenance anchors for comparator notes (IIP-0046, IIP-0054, IIP-0037, IIP-0047, IIP-0049)
-     and the 26 merged + 4 declined community IIP provenance registry.
+     and the 28 merged + 4 declined community IIP provenance registry.
   6. Shadow-mode release-bundle consistency evaluation with lossless cross-envelope adapters,
      strict scope non-promotion, wrapped-gate non-bypassability (G44->G31, G45->G32, G39->G36),
      Design-A zero-biologic firewall, Wave-6+ GATE-33 prohibition, and Track-B ATG firewall.
@@ -91,6 +91,8 @@ PASSING_DECISIONS = frozenset(
         "CLEARED_NO_COMPLEMENT_OR_HEPATOCYTE_TOXICITY_SIGNAL",
         "PASS_GATE_44_PO2_EXCURSION_CADENCE",
         "PASS_GATE_45_STRATIFIED_DEBRIS_RECALL_AND_BRIDGE",
+        "PASS_GATE51_NO_WAIVER_REQUIRED",
+        "PASS_GATE51_GOVERNED_CD47_SOFT_CLIFF_WAIVER",
         "PASS_CLINICAL_LOT_RELEASE",
     }
 )
@@ -175,6 +177,7 @@ DEFAULT_GATE_SCOPES: dict[str, str] = {
     "GATE-43": "RESEARCH_PILOT_AND_GUARDRAIL",
     "GATE-44": "CLINICAL_LOT_RELEASE",
     "GATE-45": "CLINICAL_LOT_RELEASE",
+    "GATE-51": "COUPLED_WETLAB_CONTRACT_AND_GATE51_RELEASE",
 }
 
 NON_RELEASE_SCOPES = frozenset(
@@ -196,6 +199,7 @@ CLINICAL_RELEASE_SCOPES = frozenset(
     {
         "CLINICAL_LOT_RELEASE",
         "COUPLED_GATE31_AND_GATE44_RELEASE",
+        "COUPLED_WETLAB_CONTRACT_AND_GATE51_RELEASE",
     }
 )
 
@@ -371,18 +375,30 @@ def _check_decision_fields(
         violations.append(f"{tag}: CONTRADICTORY_DECISION_FIELDS ({dict(present)})")
 
     pass_flag_ok = True
-    if "pass" in record:
-        pf = record["pass"]
+    seen_pass_flags: list[tuple[str, bool]] = []
+    for pkey in ("pass", "passed"):
+        if pkey not in record:
+            continue
+        pf = record[pkey]
         if not isinstance(pf, bool):
-            violations.append(f"{tag}: pass field must be strict bool")
+            violations.append(f"{tag}: {pkey} field must be strict bool")
             pass_flag_ok = False
-        elif pf is False:
-            pass_flag_ok = False
-            if any(decision_flags):
-                violations.append(f"{tag}: CONTRADICTORY_DECISION_FIELDS (pass=False with passing decision={decision!r})")
-        elif pf is True and present and not all(decision_flags):
-            pass_flag_ok = False
-            violations.append(f"{tag}: CONTRADICTORY_DECISION_FIELDS (pass=True with non-passing decision={dict(present)})")
+        else:
+            seen_pass_flags.append((pkey, pf))
+            if pf is False:
+                pass_flag_ok = False
+                if any(decision_flags):
+                    violations.append(
+                        f"{tag}: CONTRADICTORY_DECISION_FIELDS ({pkey}=False with passing decision={decision!r})"
+                    )
+            elif pf is True and present and not all(decision_flags):
+                pass_flag_ok = False
+                violations.append(
+                    f"{tag}: CONTRADICTORY_DECISION_FIELDS ({pkey}=True with non-passing decision={dict(present)})"
+                )
+    if len(seen_pass_flags) == 2 and seen_pass_flags[0][1] != seen_pass_flags[1][1]:
+        pass_flag_ok = False
+        violations.append(f"{tag}: CONTRADICTORY_DECISION_FIELDS ({dict(seen_pass_flags)})")
 
     exit_code_ok = True
     if "exit_code" in record:
@@ -414,9 +430,9 @@ def _validate_stop_lists(
     tag: str,
     require_empty: bool = True,
 ) -> list[str]:
-    """Validate optional hard_stops / holds / failures lists (reject non-list unconditionally, non-empty when require_empty)."""
+    """Validate optional hard_stops / holds / failures / hold_reasons lists (reject non-list unconditionally, non-empty when require_empty)."""
     errs: list[str] = []
-    for stop_k in ("hard_stops", "holds", "failures"):
+    for stop_k in ("hard_stops", "holds", "failures", "hold_reasons"):
         if stop_k not in rec:
             continue
         sv = rec[stop_k]
@@ -521,6 +537,151 @@ def _validate_gate39_quantitative_fields(rec: dict[str, Any], *, tag: str) -> li
         hh = rec["high_anti_peg_donors_ge_1000ng_ml"]
         if not _is_strict_int(hh) or hh < 3 or (hp_n_ok is not None and hh > hp_n_ok):
             errs.append(f"{tag}_HIGH_ANTI_PEG_UPPER_TAIL_INVALID ({hh!r})")
+    return errs
+
+
+GATE51_ACCEPTED_LEGACY_READY_TIERS = frozenset(
+    {
+        "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+        "READY_WITH_RETAINED_PRIOR_S9_INVESTIGATION_HISTORY",
+    }
+)
+
+GATE51_PASSING_VERDICTS = frozenset(
+    {
+        "PASS_GATE51_NO_WAIVER_REQUIRED",
+        "PASS_GATE51_GOVERNED_CD47_SOFT_CLIFF_WAIVER",
+    }
+)
+
+GATE51_DECISION_KEYS: tuple[str, ...] = (
+    "decision",
+    "status",
+    "verdict",
+    "single_stratum_status",
+    "cuff_humoral_and_safety_status",
+    "cuff_humoral_and_hepatocyte_gate_status",
+    "cuff_stratum_verdict",
+    "debris_recall_verdict",
+)
+
+
+def _validate_gate51_fields(
+    rec: dict[str, Any],
+    *,
+    topology: dict[str, Any],
+    lot_id: str,
+    tag: str,
+) -> list[str]:
+    """Strictly validate GATE-51 (IIP-0077 / DEC-159) verdict set, safety flags, frozen-contract pin, CD47 bounds, lot-bound waiver scope, and non-waivable phagocytosis."""
+    errs: list[str] = []
+
+    # S2-HIGH-01: Reject generic "PASS", foreign-gate verdicts, and decision/verdict/status shadowing
+    seen_dec_items: list[tuple[str, Any]] = [(dk, rec[dk]) for dk in GATE51_DECISION_KEYS if dk in rec]
+    canonical_verdict = ""
+    if not seen_dec_items:
+        errs.append(f"{tag}_MISSING_GATE51_VERDICT")
+    else:
+        bad_verdicts = [
+            (dk, dv)
+            for dk, dv in seen_dec_items
+            if not isinstance(dv, str) or dv not in GATE51_PASSING_VERDICTS
+        ]
+        if bad_verdicts:
+            errs.append(f"{tag}_INVALID_OR_FOREIGN_PASSING_VERDICT ({dict(bad_verdicts)})")
+        str_vals = {dv for _, dv in seen_dec_items if isinstance(dv, str)}
+        if len(str_vals) > 1:
+            errs.append(f"{tag}_CONFLICTING_DECISION_KEYS ({dict(seen_dec_items)})")
+        elif not bad_verdicts:
+            canonical_verdict = next(iter(str_vals))
+
+    if rec.get("phagocytosis_nonwaivable") is not True:
+        errs.append(f"{tag}_PHAGOCYTOSIS_NONWAIVABLE_NOT_TRUE ({rec.get('phagocytosis_nonwaivable')!r})")
+    l_tier = rec.get("legacy_contract_lot_release_readiness_tier")
+    if not isinstance(l_tier, str) or l_tier not in GATE51_ACCEPTED_LEGACY_READY_TIERS:
+        errs.append(f"{tag}_LEGACY_CONTRACT_TIER_NOT_READY ({l_tier!r})")
+    l_holds = rec.get("legacy_contract_hold_components")
+    if not isinstance(l_holds, list) or len(l_holds) > 0:
+        errs.append(f"{tag}_LEGACY_CONTRACT_HOLD_COMPONENTS_NONEMPTY_OR_INVALID ({l_holds!r})")
+    expected_wc_sha = topology["governance_mode"]["wetlab_contract_sha256_pin"]
+    obs_wc_sha = rec.get("frozen_wetlab_contract_sha256")
+    if not isinstance(obs_wc_sha, str) or obs_wc_sha != expected_wc_sha:
+        errs.append(f"{tag}_FROZEN_WETLAB_CONTRACT_SHA256_MISMATCH ({obs_wc_sha!r})")
+    dm = rec.get("derived_metrics")
+    if not isinstance(dm, dict):
+        errs.append(f"{tag}_DERIVED_METRICS_MISSING_OR_INVALID")
+        return errs
+
+    # Non-waivable phagocytosis + C3b bounds AND upper95 >= mean consistency (S2-HIGH-02)
+    ph_vals: dict[str, float] = {}
+    for mk in (
+        "obs_phagocytosis_index_pct",
+        "obs_phagocytosis_index_upper95_pct",
+        "obs_complement_c3b_opsonized_phagocytosis_pct",
+        "obs_complement_c3b_opsonized_phagocytosis_upper95_pct",
+    ):
+        mv = dm.get(mk)
+        if not _is_finite_real(mv) or not (0.0 <= float(mv) <= 5.0):
+            errs.append(f"{tag}_PHAGOCYTOSIS_METRIC_EXCEEDS_5PCT_OR_INVALID:{mk}={mv!r}")
+        else:
+            ph_vals[mk] = float(mv)
+    if (
+        "obs_phagocytosis_index_pct" in ph_vals
+        and "obs_phagocytosis_index_upper95_pct" in ph_vals
+        and ph_vals["obs_phagocytosis_index_upper95_pct"] + 1e-9 < ph_vals["obs_phagocytosis_index_pct"]
+    ):
+        errs.append(f"{tag}_INVERTED_PHAGOCYTOSIS_UPPER95_LT_MEAN")
+    if (
+        "obs_complement_c3b_opsonized_phagocytosis_pct" in ph_vals
+        and "obs_complement_c3b_opsonized_phagocytosis_upper95_pct" in ph_vals
+        and ph_vals["obs_complement_c3b_opsonized_phagocytosis_upper95_pct"] + 1e-9
+        < ph_vals["obs_complement_c3b_opsonized_phagocytosis_pct"]
+    ):
+        errs.append(f"{tag}_INVERTED_C3B_UPPER95_LT_MEAN")
+
+    # Mandatory resting Hour-0 CD47 bounds & 50k hard floor (S2-HIGH-02)
+    cd47_mean_raw = dm.get("obs_cd47_hour0_molecules")
+    cd47_l95_raw = dm.get("obs_cd47_hour0_lower95_molecules")
+    cd47_l95: float | None = None
+    if not _is_finite_real(cd47_mean_raw) or float(cd47_mean_raw) < 0.0:
+        errs.append(f"{tag}_CD47_MEAN_MISSING_OR_INVALID ({cd47_mean_raw!r})")
+    if not _is_finite_real(cd47_l95_raw) or float(cd47_l95_raw) < 0.0:
+        errs.append(f"{tag}_CD47_LOWER95_MISSING_OR_INVALID ({cd47_l95_raw!r})")
+    else:
+        cd47_l95 = float(cd47_l95_raw)
+        if _is_finite_real(cd47_mean_raw) and cd47_l95 > float(cd47_mean_raw) + 1e-6:
+            errs.append(f"{tag}_INVERTED_CD47_LOWER95_GT_MEAN")
+        if cd47_l95 < 50000.0:
+            errs.append(f"{tag}_CD47_BELOW_50K_HARD_FLOOR ({cd47_l95!r})")
+
+    # Verdict-specific CD47 soft-cliff, DX-S, and 4-part GY-018 lot-bound scope checks (S2-HIGH-01 + S2-HIGH-02)
+    if canonical_verdict == "PASS_GATE51_GOVERNED_CD47_SOFT_CLIFF_WAIVER" or dm.get("waiver_requested") is True:
+        if dm.get("cd47_soft_cliff_active") is not True or dm.get("waiver_requested") is not True:
+            errs.append(f"{tag}_GOVERNED_WAIVER_FLAGS_INCONSISTENT")
+        if dm.get("dxs_verified") is not False:
+            errs.append(f"{tag}_GOVERNED_WAIVER_DXS_VERIFIED_NOT_FALSE ({dm.get('dxs_verified')!r})")
+        if cd47_l95 is not None and not (50000.0 <= cd47_l95 < 200000.0):
+            errs.append(f"{tag}_GOVERNED_WAIVER_CD47_OUTSIDE_SOFT_CLIFF ({cd47_l95!r})")
+        if not _is_hex64(dm.get("waiver_record_sha256")):
+            errs.append(f"{tag}_GOVERNED_WAIVER_MISSING_VALID_RECORD_SHA256")
+        bsk = dm.get("bound_scope_key")
+        if not _is_unpadded_nonempty_str(bsk):
+            errs.append(f"{tag}_GOVERNED_WAIVER_MISSING_BOUND_SCOPE_KEY")
+        else:
+            parts = bsk.split("::")
+            if len(parts) != 4 or not all(_is_unpadded_nonempty_str(p) for p in parts):
+                errs.append(f"{tag}_GOVERNED_WAIVER_SCOPE_KEY_NOT_4PART_GY018 ({bsk!r})")
+            elif not lot_id or parts[3] != lot_id:
+                errs.append(f"{tag}_GOVERNED_WAIVER_CROSS_LOT_SCOPE_MISMATCH (scope_lot={parts[3]!r}!=lot_id={lot_id!r})")
+
+    if canonical_verdict == "PASS_GATE51_NO_WAIVER_REQUIRED":
+        if dm.get("waiver_requested") is not False:
+            errs.append(f"{tag}_NO_WAIVER_VERDICT_WITH_WAIVER_REQUESTED ({dm.get('waiver_requested')!r})")
+        if dm.get("cd47_soft_cliff_active") is not False:
+            errs.append(f"{tag}_NO_WAIVER_VERDICT_WITH_SOFT_CLIFF_ACTIVE ({dm.get('cd47_soft_cliff_active')!r})")
+        if cd47_l95 is not None and cd47_l95 < 200000.0:
+            errs.append(f"{tag}_NO_WAIVER_VERDICT_WITH_CD47_BELOW_200K ({cd47_l95!r})")
+
     return errs
 
 
@@ -965,10 +1126,14 @@ def adapt_gate_envelope(raw_receipt: dict[str, Any], topology: dict[str, Any]) -
     scope_violations.extend(dec_violations)
     decision_passes = decision_passes and cuff_aliases_ok
 
-    # S3-MEDIUM-03 + S3-MEDIUM-05: Reject non-list/non-empty hard_stops/holds/failures & failure-prefixed reasons on passing top-level receipts
+    # S3-MEDIUM-03 + S3-MEDIUM-05: Reject non-list/non-empty hard_stops/holds/failures/hold_reasons & failure-prefixed reasons on passing top-level receipts
     raw_decision_passes = decision_passes
-    top_stop_errs = _validate_stop_lists(raw_receipt, tag=gate_id, require_empty=decision_passes)
-    top_reason_errs = _validate_reasons_field(raw_receipt, tag=gate_id, check_failure_prefixes=decision_passes)
+    top_stop_errs = _validate_stop_lists(
+        raw_receipt, tag=gate_id, require_empty=(decision_passes or decision in PASSING_DECISIONS)
+    )
+    top_reason_errs = _validate_reasons_field(
+        raw_receipt, tag=gate_id, check_failure_prefixes=(decision_passes or decision in PASSING_DECISIONS)
+    )
     if top_stop_errs or top_reason_errs:
         scope_violations.extend(top_stop_errs)
         scope_violations.extend(top_reason_errs)
@@ -1040,6 +1205,11 @@ def adapt_gate_envelope(raw_receipt: dict[str, Any], topology: dict[str, Any]) -
     lot_id = resolved_identities["lot_id"]
     product_id = resolved_identities["product_id"]
     bank_id = resolved_identities["bank_id"]
+
+    if gate_id == "GATE-51" and (raw_decision_passes or decision in PASSING_DECISIONS):
+        scope_violations.extend(
+            _validate_gate51_fields(normalized_payload, topology=topology, lot_id=lot_id, tag=gate_id)
+        )
 
     # MEDIUM-02 + MEDIUM-11 + S3-MEDIUM-01: Validate EVERY present digest key strictly BEFORE stripping across top-level AND nested identity/summary blocks
     primary_digest = ""
@@ -2415,6 +2585,28 @@ def _mk_gate_receipt(
     elif gate_id == "GATE-39":
         rec["cuff_present"] = True
         rec["streptavidin_free_cuff_verified"] = True
+    elif gate_id == "GATE-51":
+        if decision == "PASS":
+            rec["decision"] = "PASS_GATE51_NO_WAIVER_REQUIRED"
+        rec["verdict"] = rec["decision"]
+        rec["pass"] = True
+        rec["passed"] = True
+        rec["phagocytosis_nonwaivable"] = True
+        rec["legacy_contract_lot_release_readiness_tier"] = "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE"
+        rec["legacy_contract_hold_components"] = []
+        rec["frozen_wetlab_contract_sha256"] = "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2"
+        rec["hold_reasons"] = []
+        rec["derived_metrics"] = {
+            "obs_phagocytosis_index_pct": 3.5,
+            "obs_phagocytosis_index_upper95_pct": 4.322427,
+            "obs_complement_c3b_opsonized_phagocytosis_pct": 3.2,
+            "obs_complement_c3b_opsonized_phagocytosis_upper95_pct": 3.857942,
+            "obs_cd47_hour0_molecules": 220000.0,
+            "obs_cd47_hour0_lower95_molecules": 218355.146,
+            "dxs_verified": False,
+            "cd47_soft_cliff_active": False,
+            "waiver_requested": False,
+        }
     if extra:
         rec.update(extra)
     return rec
@@ -2714,6 +2906,203 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         "17_real_gate44_v67_schema_accepted",
         ev_g44_real["shadow_bundle_consistent"] is True and ev_g44_real["release_authorizing"] is False,
         ev_g44_real["shadow_status"],
+    )
+
+    # 18. Real GATE-51 verify_iip0077 schema (PASS_GATE51_GOVERNED_CD47_SOFT_CLIFF_WAIVER) passes shadow bundle
+    g51_real_recs = [_mk_gate_receipt(g, "LOT-G51-REAL", "ISLET1_DESIGN_A_V080_REF") for g in req_a if g != "GATE-51"]
+    g51_real_recs.append(
+        {
+            "gate_id": "GATE-51",
+            "decision_id": "DEC-159",
+            "iip_id": "IIP-0077",
+            "lot_id": "LOT-G51-REAL",
+            "product_id": "ISLET1_DESIGN_A_V080_REF",
+            "observation_sha256": _sha256_bytes(b"real-g51-lot"),
+            "verdict": "PASS_GATE51_GOVERNED_CD47_SOFT_CLIFF_WAIVER",
+            "pass": True,
+            "passed": True,
+            "release_authorizing": True,
+            "authority_scope": "COUPLED_WETLAB_CONTRACT_AND_GATE51_RELEASE",
+            "evidence_tier": "AUTHENTICATED_ARCHIVED_WETLAB",
+            "frozen_wetlab_contract_sha256": topology["governance_mode"]["wetlab_contract_sha256_pin"],
+            "legacy_contract_lot_release_readiness_tier": "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+            "legacy_contract_hold_components": [],
+            "phagocytosis_nonwaivable": True,
+            "derived_metrics": {
+                "obs_phagocytosis_index_pct": 3.5,
+                "obs_phagocytosis_index_upper95_pct": 4.322427,
+                "obs_complement_c3b_opsonized_phagocytosis_pct": 3.2,
+                "obs_complement_c3b_opsonized_phagocytosis_upper95_pct": 3.857942,
+                "obs_cd47_hour0_molecules": 185000.0,
+                "obs_cd47_hour0_lower95_molecules": 183355.146,
+                "dxs_verified": False,
+                "cd47_soft_cliff_active": True,
+                "waiver_requested": True,
+                "bound_scope_key": "ISLET1_A4_ARM1B::MCB-01::BATCH-01::LOT-G51-REAL",
+                "waiver_record_sha256": _sha256_bytes(b"real-g51-waiver"),
+            },
+            "hold_reasons": [],
+            "exit_code": 0,
+        }
+    )
+    ev_g51_real = evaluate_release_bundle(
+        {"lot_id": "LOT-G51-REAL", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": g51_real_recs},
+        topology,
+    )
+    _rec(
+        "18_real_gate51_v77_schema_accepted",
+        ev_g51_real["shadow_bundle_consistent"] is True and ev_g51_real["release_authorizing"] is False,
+        ev_g51_real["shadow_status"],
+    )
+
+    # 19. Tampered GATE-51 receipt (decision=PASS with passed=False, hold_reasons non-empty, phago_nonwaivable=False, bad SHA, phago > 5%) REJECTED
+    g51_bad_recs = [_mk_gate_receipt(g, "LOT-G51-BAD", "ISLET1_DESIGN_A_V080_REF") for g in req_a if g != "GATE-51"]
+    g51_bad_recs.append(
+        {
+            "gate_id": "GATE-51",
+            "lot_id": "LOT-G51-BAD",
+            "product_id": "ISLET1_DESIGN_A_V080_REF",
+            "decision": "PASS",
+            "passed": False,
+            "authority_scope": "COUPLED_WETLAB_CONTRACT_AND_GATE51_RELEASE",
+            "evidence_tier": "AUTHENTICATED_ARCHIVED_WETLAB",
+            "observation_sha256": _sha256_bytes(b"bad-g51-lot"),
+            "phagocytosis_nonwaivable": False,
+            "legacy_contract_lot_release_readiness_tier": "HOLD_FAILED_OR_INCOMPLETE_GATE",
+            "legacy_contract_hold_components": ["locus1_construct"],
+            "frozen_wetlab_contract_sha256": "0" * 64,
+            "hold_reasons": ["HOLD_DEC159_PHAGOCYTOSIS_NONWAIVABLE_ABOVE_5PCT:mean=10.0,u95=10.08"],
+            "derived_metrics": {
+                "obs_phagocytosis_index_pct": 10.0,
+                "obs_phagocytosis_index_upper95_pct": 10.08,
+                "obs_complement_c3b_opsonized_phagocytosis_pct": 3.2,
+                "obs_complement_c3b_opsonized_phagocytosis_upper95_pct": 3.85,
+            },
+        }
+    )
+    ev_g51_bad = evaluate_release_bundle(
+        {"lot_id": "LOT-G51-BAD", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": g51_bad_recs},
+        topology,
+    )
+    _rec(
+        "19_tampered_gate51_receipt_rejected",
+        (not ev_g51_bad["shadow_bundle_consistent"])
+        and any("CONTRADICTORY_DECISION_FIELDS" in v for v in ev_g51_bad["hard_violations"])
+        and any("CONTAINS_HOLD_REASONS" in v for v in ev_g51_bad["hard_violations"])
+        and any("GATE-51_INVALID_OR_FOREIGN_PASSING_VERDICT" in v for v in ev_g51_bad["hard_violations"])
+        and any("GATE-51_PHAGOCYTOSIS_NONWAIVABLE_NOT_TRUE" in v for v in ev_g51_bad["hard_violations"])
+        and any("GATE-51_LEGACY_CONTRACT_TIER_NOT_READY" in v for v in ev_g51_bad["hard_violations"])
+        and any("GATE-51_FROZEN_WETLAB_CONTRACT_SHA256_MISMATCH" in v for v in ev_g51_bad["hard_violations"])
+        and any("GATE-51_PHAGOCYTOSIS_METRIC_EXCEEDS_5PCT_OR_INVALID" in v for v in ev_g51_bad["hard_violations"]),
+        ev_g51_bad["shadow_status"],
+    )
+
+    # 20. Stage-2 GATE-51 exploits: decision=PASS shadowing, foreign PASS_GATE_38, unwaived soft-cliff/sub-50k CD47, cross-lot scope, inverted CI
+    g51_s2a = [_mk_gate_receipt(g, "LOT-S2A", "ISLET1_DESIGN_A_V080_REF") for g in req_a if g != "GATE-51"]
+    g51_s2a.append(
+        _mk_gate_receipt(
+            "GATE-51",
+            "LOT-S2A",
+            "ISLET1_DESIGN_A_V080_REF",
+            extra={
+                "decision": "PASS",
+                "verdict": "PASS_GATE51_GOVERNED_CD47_SOFT_CLIFF_WAIVER",
+            },
+        )
+    )
+    ev_s2a = evaluate_release_bundle(
+        {"lot_id": "LOT-S2A", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": g51_s2a},
+        topology,
+    )
+
+    g51_s2b = [_mk_gate_receipt(g, "LOT-S2B", "ISLET1_DESIGN_A_V080_REF") for g in req_a if g != "GATE-51"]
+    g51_s2b.append(
+        _mk_gate_receipt(
+            "GATE-51",
+            "LOT-S2B",
+            "ISLET1_DESIGN_A_V080_REF",
+            extra={
+                "decision": "PASS_GATE_38",
+                "verdict": "PASS_GATE_38",
+            },
+        )
+    )
+    ev_s2b = evaluate_release_bundle(
+        {"lot_id": "LOT-S2B", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": g51_s2b},
+        topology,
+    )
+
+    g51_s2c = [_mk_gate_receipt(g, "LOT-S2C", "ISLET1_DESIGN_A_V080_REF") for g in req_a if g != "GATE-51"]
+    g51_s2c.append(
+        _mk_gate_receipt(
+            "GATE-51",
+            "LOT-S2C",
+            "ISLET1_DESIGN_A_V080_REF",
+            extra={
+                "derived_metrics": {
+                    "obs_phagocytosis_index_pct": 3.5,
+                    "obs_phagocytosis_index_upper95_pct": 4.3,
+                    "obs_complement_c3b_opsonized_phagocytosis_pct": 3.2,
+                    "obs_complement_c3b_opsonized_phagocytosis_upper95_pct": 3.8,
+                    "obs_cd47_hour0_molecules": 12000.0,
+                    "obs_cd47_hour0_lower95_molecules": 10000.0,
+                    "dxs_verified": False,
+                    "cd47_soft_cliff_active": True,
+                    "waiver_requested": False,
+                },
+            },
+        )
+    )
+    ev_s2c = evaluate_release_bundle(
+        {"lot_id": "LOT-S2C", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": g51_s2c},
+        topology,
+    )
+
+    g51_s2d = [_mk_gate_receipt(g, "LOT-S2D", "ISLET1_DESIGN_A_V080_REF") for g in req_a if g != "GATE-51"]
+    g51_s2d.append(
+        _mk_gate_receipt(
+            "GATE-51",
+            "LOT-S2D",
+            "ISLET1_DESIGN_A_V080_REF",
+            extra={
+                "decision": "PASS_GATE51_GOVERNED_CD47_SOFT_CLIFF_WAIVER",
+                "verdict": "PASS_GATE51_GOVERNED_CD47_SOFT_CLIFF_WAIVER",
+                "derived_metrics": {
+                    "obs_phagocytosis_index_pct": 4.8,
+                    "obs_phagocytosis_index_upper95_pct": 3.0,
+                    "obs_complement_c3b_opsonized_phagocytosis_pct": 3.2,
+                    "obs_complement_c3b_opsonized_phagocytosis_upper95_pct": 3.8,
+                    "obs_cd47_hour0_molecules": 185000.0,
+                    "obs_cd47_hour0_lower95_molecules": 183355.0,
+                    "dxs_verified": True,
+                    "cd47_soft_cliff_active": True,
+                    "waiver_requested": True,
+                    "bound_scope_key": "ISLET1_A4_ARM1B::MCB-01::BATCH-01::LOT-STOLEN-999",
+                    "waiver_record_sha256": _sha256_bytes(b"stolen-scope"),
+                },
+            },
+        )
+    )
+    ev_s2d = evaluate_release_bundle(
+        {"lot_id": "LOT-S2D", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": g51_s2d},
+        topology,
+    )
+    _rec(
+        "20_gate51_s2_shadowing_foreign_verdict_softcliff_scope_and_inverted_ci_rejected",
+        (not ev_s2a["shadow_bundle_consistent"])
+        and any("GATE-51_INVALID_OR_FOREIGN_PASSING_VERDICT" in v for v in ev_s2a["hard_violations"])
+        and any("GATE-51_CONFLICTING_DECISION_KEYS" in v for v in ev_s2a["hard_violations"])
+        and (not ev_s2b["shadow_bundle_consistent"])
+        and any("GATE-51_INVALID_OR_FOREIGN_PASSING_VERDICT" in v for v in ev_s2b["hard_violations"])
+        and (not ev_s2c["shadow_bundle_consistent"])
+        and any("GATE-51_CD47_BELOW_50K_HARD_FLOOR" in v for v in ev_s2c["hard_violations"])
+        and any("GATE-51_NO_WAIVER_VERDICT_WITH_SOFT_CLIFF_ACTIVE" in v for v in ev_s2c["hard_violations"])
+        and any("GATE-51_NO_WAIVER_VERDICT_WITH_CD47_BELOW_200K" in v for v in ev_s2c["hard_violations"])
+        and (not ev_s2d["shadow_bundle_consistent"])
+        and any("GATE-51_INVERTED_PHAGOCYTOSIS_UPPER95_LT_MEAN" in v for v in ev_s2d["hard_violations"])
+        and any("GATE-51_GOVERNED_WAIVER_DXS_VERIFIED_NOT_FALSE" in v for v in ev_s2d["hard_violations"])
+        and any("GATE-51_GOVERNED_WAIVER_CROSS_LOT_SCOPE_MISMATCH" in v for v in ev_s2d["hard_violations"]),
+        f"s2a={ev_s2a['shadow_status']}|s2b={ev_s2b['shadow_status']}|s2c={ev_s2c['shadow_status']}|s2d={ev_s2d['shadow_status']}",
     )
 
     passed = sum(1 for r in results if r["passed"])

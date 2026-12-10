@@ -1,0 +1,186 @@
+{
+  "schema_version": "iip0077_cd47_phagocytosis_waiver_governance_side_contract_v0.9.1",
+  "iip_id": "IIP-0077",
+  "decision_id": "DEC-159",
+  "gate_id": "GATE-51",
+  "github_issue": 77,
+  "status": "ACTIVE_RELEASE_AUTHORIZING_COMPANION_GATE",
+  "zero_lims_touch_policy": {
+    "frozen_wetlab_contract_path": "scripts/wetlab_contract.py",
+    "frozen_wetlab_contract_sha256_pin": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
+    "mutates_frozen_wetlab_contract": false,
+    "wraps_gate": "wetlab_contract.evaluate_stage0_decision_tree (resting CD47 / phagocytosis soft-cliff waiver path)",
+    "accepted_legacy_ready_tiers": [
+      "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "READY_WITH_RETAINED_PRIOR_S9_INVESTIGATION_HISTORY"
+    ],
+    "live_odds_delta_pp": 0.0
+  },
+  "authority_scope": {
+    "clinical_release_scope": "COUPLED_WETLAB_CONTRACT_AND_GATE51_RELEASE",
+    "synthetic_self_test_scope": "SYNTHETIC_SELF_TEST",
+    "clinical_evidence_tiers": [
+      "AUTHENTICATED_ARCHIVED_WETLAB",
+      "ARCHIVE_AUTH_VERIFIED"
+    ],
+    "synthetic_evidence_tier": "SYNTHETIC_SELF_TEST",
+    "release_authorizing_on_clinical_pass": true,
+    "release_authorizing_on_synthetic_or_hold": false,
+    "can_override_frozen_contract_hold": false
+  },
+  "applicable_arms": [
+    "A",
+    "B",
+    "X",
+    "Y",
+    "D",
+    "Z"
+  ],
+  "wave6_topology_product_bridge": {
+    "canonical_arm_product_id_field": "canonical_arm_product_id",
+    "executable_v080_reference_bridges": {
+      "ISLET1_DESIGN_A_V080_REF": [
+        "ISLET1_A4_ARM1B"
+      ]
+    },
+    "non_executable_wave6_plus_product_ids": [
+      "ISLET1_DESIGN_A_V090_TBP_CANDIDATE",
+      "ISLET1_DESIGN_B_V090",
+      "ISLET1_DESIGN_X_V090",
+      "ISLET1_DESIGN_Y_V3",
+      "ISLET1_DESIGN_D1B_LEAN_K2",
+      "ISLET1_ARM_Z_ENSC_V090"
+    ],
+    "wave6_cutover_policy": "GATE-51 is a required base Stage-0 gate across all 6 canonical arms (A/B/X/Y/D/Z). Under Zero-LIMS-Touch, only governed v0.8.0 Design A (ISLET1_DESIGN_A_V080_REF <-> frozen executable ISLET1_A4_ARM1B) is live-bridgeable against frozen wetlab_contract.py today; Wave-6+ arms (B/X/Y/D/Z and ISLET1_DESIGN_A_V090_TBP_CANDIDATE) remain execution_supported=false in frozen wetlab_contract.py and fail closed under GATE-51 until v0.9.0 LIMS cutover (DEC-151+)."
+  },
+  "phagocytosis_nonwaivable_policy": {
+    "nonwaivable": true,
+    "primary_endpoint_key": "obs_phagocytosis_index_pct",
+    "primary_se_key": "obs_phagocytosis_index_se",
+    "max_point_estimate_pct": 5.0,
+    "max_upper95_pct": 5.0,
+    "max_explicit_se_pct": 2.5,
+    "c3b_endpoint_key": "obs_complement_c3b_opsonized_phagocytosis_pct",
+    "c3b_se_key": "obs_complement_c3b_opsonized_phagocytosis_se",
+    "c3b_max_point_estimate_pct": 5.0,
+    "c3b_max_upper95_pct": 5.0,
+    "c3b_max_explicit_se_pct": 2.5,
+    "ci_z_one_sided_95": 1.644854,
+    "student_t_when_replicates_n_ge_6": true,
+    "rationale": "Macrophage phagocytosis > 5.0% (or upper95 > 5.0%) is a direct functional Test-3 immune-clearance failure with zero unwaivable downstream backstop in frozen wetlab_contract.py. Making phagocytosis strictly non-waivable closes both the 10.0% bare-boolean release bypass and the perverse reporting asymmetry at line 4107 (where 4.8% +/- 0.5% was held while 10.0% +/- 0.05% was waivable)."
+  },
+  "resting_cd47_soft_cliff_waiver_governance": {
+    "legacy_boolean_key": "cd47_playbook_200k_and_5pct_phago_waiver_approved",
+    "cd47_endpoint_key": "obs_cd47_hour0_molecules",
+    "cd47_se_key": "obs_cd47_hour0_molecules_se",
+    "hard_floor_lower95_molecules": 50000.0,
+    "soft_cliff_upper_bound_lower95_molecules": 200000.0,
+    "forbid_spurious_waiver_flag_outside_soft_cliff": true,
+    "gy018_immutable_scope_fields": [
+      "product_variant_id",
+      "mcb_clone_id",
+      "batch_id",
+      "current_lot_id"
+    ],
+    "bound_scope_key_field": "cd47_waiver_bound_scope_key",
+    "bound_scope_key_format": "{product_variant_id}::{mcb_clone_id}::{batch_id}::{current_lot_id}",
+    "single_use_approval_id_field": "cd47_waiver_approval_id",
+    "min_approval_id_length": 6,
+    "submitter_id_field": "submitter_id",
+    "independent_qp_approver_id_field": "cd47_waiver_independent_qp_approver_id",
+    "min_identity_length": 3,
+    "require_explicit_nonempty_submitter_id": true,
+    "anti_self_approval_normalization": "casefold_and_strip_non_alnum",
+    "reason_code_field": "cd47_waiver_reason_code",
+    "allowed_reason_codes": [
+      "HOUR0_POST_THAW_RECOVERY_KINETICS_VERIFIED_AT_72H",
+      "CALIBRATED_ANTIBODY_LOT_SHIFT_CONFIRMED_BY_QIFIKIT_BEADS",
+      "ISLET_CLUSTER_SURFACE_ACCESSIBILITY_DISSOCIATION_ARTIFACT_VERIFIED",
+      "DONOR_SPECIFIC_B2M_BASAL_EXPRESSION_OFFSET_COMPENSATED_UNDER_HYPOXIA"
+    ],
+    "waiver_record_sha256_policy": {
+      "binds_full_canonical_observation_sha256": true,
+      "binds_all_primary_cd47_phagocytosis_c3b_cc2c6_and_hypoxic_measurements": true,
+      "binds_governance_and_companion_assay_records": true
+    },
+    "external_ledger_policy": {
+      "trusted_waiver_ledger_required_for_clinical_release": true,
+      "require_nonempty_authorized_qp_roster": true,
+      "require_strict_bool_revoked_false": true,
+      "require_consumed_bindings_dict": true,
+      "reject_malformed_ledger_entries": true,
+      "single_use_per_batch_and_approval_id": true,
+      "forbid_cross_batch_replay": true,
+      "normalize_approval_id_for_uniqueness_and_consumption": "casefold_and_strip_non_alnum",
+      "require_record_sha256_match": true
+    },
+    "mandatory_evidentiary_backstops": {
+      "mandatory_hypoxic_and_p10_floors": {
+        "obs_cd47_p10_single_cell_molecules": {
+          "se_key": "obs_cd47_p10_single_cell_se",
+          "min_point_and_lower95": 180000.0,
+          "max_val": 1000000.0
+        },
+        "obs_hypoxic_72h_cd47_p10_single_cell_molecules": {
+          "se_key": "obs_hypoxic_72h_cd47_p10_single_cell_se",
+          "min_point_and_lower95": 180000.0,
+          "max_val": 2000000.0
+        },
+        "obs_hypoxic_72h_cd47_retention_molecules": {
+          "se_key": "obs_hypoxic_72h_cd47_retention_se",
+          "min_point_and_lower95": 180000.0,
+          "max_val": 1000000.0
+        },
+        "obs_hypoxic_72h_hlae_p10_single_cell_molecules": {
+          "se_key": "obs_hypoxic_72h_hlae_p10_single_cell_se",
+          "min_point_and_lower95": 15000.0,
+          "max_val": 1000000.0
+        },
+        "obs_hypoxic_72h_hlae_retention_molecules": {
+          "se_key": "obs_hypoxic_72h_hlae_retention_se",
+          "min_point_and_lower95": 15000.0,
+          "max_val": 1000000.0
+        },
+        "obs_hypoxic_72h_five_transgene_joint_above_threshold_fraction": {
+          "se_key": "obs_hypoxic_72h_five_transgene_joint_above_threshold_se",
+          "min_point_and_lower95": 0.90,
+          "max_val": 1.0
+        },
+        "obs_hypoxic_15mmhg_f_isr_translation_ratio": {
+          "se_key": "obs_hypoxic_15mmhg_f_isr_translation_se",
+          "min_point_and_lower95": 0.50,
+          "max_val": 2.0
+        }
+      },
+      "repeat_macrophage_phagocytosis_assay": {
+        "field": "cd47_waiver_repeat_phagocytosis_assay",
+        "primary_run_id_field": "primary_phagocytosis_assay_run_id",
+        "repeat_run_id_field": "assay_run_id",
+        "macrophage_species_field": "macrophage_species",
+        "allowed_macrophage_species": [
+          "PRIMARY_HUMAN_MACROPHAGE"
+        ],
+        "require_distinct_run_id": true,
+        "min_independent_donors": 3,
+        "max_donor_phagocytosis_pct": 5.0,
+        "max_mean_phagocytosis_pct": 5.0,
+        "max_student_t_upper95_pct": 5.0,
+        "forbid_zero_interdonor_variance_above_zero": true
+      },
+      "functional_sirpa_and_tsp1_screen": {
+        "field": "cd47_waiver_functional_screen",
+        "cc2c6_over_b6h12_min_lower95": 0.90,
+        "cc2c6_over_b6h12_max_val": 2.0,
+        "sirpa_fc_binding_mfi_ratio_min_lower95": 0.85,
+        "tsp1_gsis_si_retention_ratio_min_lower95": 0.85,
+        "tsp1_hypoxic_viability_retention_ratio_min_lower95": 0.85,
+        "min_explicit_se": 1e-06
+      }
+    }
+  },
+  "verdict_codes": {
+    "pass_no_waiver": "PASS_GATE51_NO_WAIVER_REQUIRED",
+    "pass_governed_cd47_waiver": "PASS_GATE51_GOVERNED_CD47_SOFT_CLIFF_WAIVER",
+    "hold_prefix": "HOLD_DEC159_"
+  }
+}

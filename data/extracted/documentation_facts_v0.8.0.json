@@ -1,7 +1,7 @@
 {
   "schema_version": "0.8.0",
   "epistemic_status": "GENERATED_COMPUTATIONAL_FACTS_PHYSICAL_QUALIFICATION_PENDING",
-  "manifest_pin_count": 1781,
+  "manifest_pin_count": 1789,
   "discovery_manifest": {
     "jsonl_rows": 7733,
     "unique_pubmed_pmids": 7733,
@@ -660,7 +660,8 @@
     "data/extracted/9701263.json": "850d97e396adbbbb43f61f0c860244ed657ace2d5c5e191759a82126eaf0e740",
     "data/extracted/9734483.json": "7f01f228aad5898b9c2ae894dde4cf1727cb2ab519e9e63d73ffd2d458e4fbe8",
     "data/raw/layer2_genomic_and_jaspar_reference.json": "224409b79e6d37676b35f59e6061e6882b255a1afbd9d7ca8adfee2f33492756",
-    "data/protocols/blueprint_spec_registry.json": "918a04ad38daa62b95b50f256b1649caa7b0279c051d731924acaf7a2ffb17f9"
+    "data/protocols/blueprint_spec_registry.json": "45b84b18c2c0c24eeb8dd6f38dcf6216524356c0e91af52d88c97226fa53957d",
+    "data/extracted/iip0078_pw_base_scale_rank_invariance_v0.9.1.json": "fe703f0739ec3f64190856c2f1c2a2de74766fd82e17b987629abafb738ecbdb"
   },
   "blueprint_spec_registry": {
     "versioning": {
@@ -693,7 +694,7 @@
       "open_designs_count": 4,
       "reference_designs_count": 6,
       "track2_v2_staged_followon_count": 2,
-      "stage0_shadow_topology_gates_count": 20,
+      "stage0_shadow_topology_gates_count": 21,
       "track2_governance_gates_added": 5
     }
   },
@@ -2022,7 +2023,785 @@
           "scenario_b_composite_at_low": 0.0391,
           "scenario_b_composite_at_high": 0.1207,
           "scenario_b_composite_swing": 0.0816,
-          "scenario_a_remains_rank1_at_both_bounds": true
+          "scenario_a_remains_rank1_at_both_bounds": true,
+          "scenario_a_rank1_at_every_grid_point": true,
+          "first_pw_value_at_which_lead_changes": null,
+          "declared_plausible_range_grid": {
+            "first_pw_value_at_which_lead_changes": null,
+            "grid_points": [
+              {
+                "margin_unrounded": 0.0021122695,
+                "pw": 0.05,
+                "runner_up_composite": 0.0582,
+                "runner_up_composite_unrounded": 0.0582382889,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.0604,
+                "scenario_a_composite_unrounded": 0.0603505584,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0391,
+                "scenario_b_rank": 26
+              },
+              {
+                "margin_unrounded": 0.0023519222,
+                "pw": 0.055,
+                "runner_up_composite": 0.0649,
+                "runner_up_composite_unrounded": 0.0648458555,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.0672,
+                "scenario_a_composite_unrounded": 0.0671977777,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0431,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.0026097657,
+                "pw": 0.06,
+                "runner_up_composite": 0.072,
+                "runner_up_composite_unrounded": 0.0719549679,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.0746,
+                "scenario_a_composite_unrounded": 0.0745647336,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0474,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.002886084,
+                "pw": 0.065,
+                "runner_up_composite": 0.0796,
+                "runner_up_composite_unrounded": 0.079573458,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.0824,
+                "scenario_a_composite_unrounded": 0.0824595419,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.052,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.0031810511,
+                "pw": 0.07,
+                "runner_up_composite": 0.0877,
+                "runner_up_composite_unrounded": 0.0877061232,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.0909,
+                "scenario_a_composite_unrounded": 0.0908871743,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0568,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.0034947265,
+                "pw": 0.075,
+                "runner_up_composite": 0.0963,
+                "runner_up_composite_unrounded": 0.0963546012,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.0998,
+                "scenario_a_composite_unrounded": 0.0998493277,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0619,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.003827052,
+                "pw": 0.08,
+                "runner_up_composite": 0.1056,
+                "runner_up_composite_unrounded": 0.1055172913,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.1094,
+                "scenario_a_composite_unrounded": 0.1093443433,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0675,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.0041778512,
+                "pw": 0.085,
+                "runner_up_composite": 0.1152,
+                "runner_up_composite_unrounded": 0.1151893251,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.1194,
+                "scenario_a_composite_unrounded": 0.1193671762,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0731,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.0045468295,
+                "pw": 0.09,
+                "runner_up_composite": 0.1254,
+                "runner_up_composite_unrounded": 0.1253625853,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.1299,
+                "scenario_a_composite_unrounded": 0.1299094148,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0791,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.0049335772,
+                "pw": 0.095,
+                "runner_up_composite": 0.136,
+                "runner_up_composite_unrounded": 0.1360257721,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.1409,
+                "scenario_a_composite_unrounded": 0.1409593493,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0854,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.005337573,
+                "pw": 0.1,
+                "runner_up_composite": 0.1472,
+                "runner_up_composite_unrounded": 0.1471645138,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.1525,
+                "scenario_a_composite_unrounded": 0.1525020868,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.092,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.0057581898,
+                "pw": 0.105,
+                "runner_up_composite": 0.1588,
+                "runner_up_composite_unrounded": 0.1587615192,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.1645,
+                "scenario_a_composite_unrounded": 0.164519709,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0988,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.0061947014,
+                "pw": 0.11,
+                "runner_up_composite": 0.1708,
+                "runner_up_composite_unrounded": 0.1707967669,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.177,
+                "scenario_a_composite_unrounded": 0.1769914683,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.1058,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.0066462906,
+                "pw": 0.115,
+                "runner_up_composite": 0.1832,
+                "runner_up_composite_unrounded": 0.1832477263,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.1899,
+                "scenario_a_composite_unrounded": 0.1898940169,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.1132,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.0071120582,
+                "pw": 0.12,
+                "runner_up_composite": 0.1961,
+                "runner_up_composite_unrounded": 0.1960896058,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.2032,
+                "scenario_a_composite_unrounded": 0.2032016641,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.1207,
+                "scenario_b_rank": 24
+              }
+            ],
+            "grid_step": 0.005,
+            "interval": [
+              0.05,
+              0.12
+            ],
+            "interval_status": "DECLARED_PLAUSIBLE_RANGE",
+            "min_unrounded_margin_over_runner_up": 0.0021122695,
+            "min_unrounded_margin_pw": 0.05,
+            "min_unrounded_margin_runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+            "n_grid_points": 15,
+            "scenario_a_composite_at_high": 0.2032,
+            "scenario_a_composite_at_low": 0.0604,
+            "scenario_a_max_rank": 1,
+            "scenario_a_min_rank": 1,
+            "scenario_a_rank1_at_every_grid_point": true,
+            "scenario_b_composite_at_high": 0.1207,
+            "scenario_b_composite_at_low": 0.0391,
+            "scenario_b_rank_at_high": 24,
+            "scenario_b_rank_at_low": 26
+          },
+          "exploratory_replay_interval_grid": {
+            "first_pw_value_at_which_lead_changes": null,
+            "grid_points": [
+              {
+                "margin_unrounded": 0.0010284354,
+                "pw": 0.02,
+                "runner_up_composite": 0.0284,
+                "runner_up_composite_unrounded": 0.028355432,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.0294,
+                "scenario_a_composite_unrounded": 0.0293838674,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0205,
+                "scenario_b_rank": 77
+              },
+              {
+                "margin_unrounded": 0.0011701202,
+                "pw": 0.025,
+                "runner_up_composite": 0.0323,
+                "runner_up_composite_unrounded": 0.0322618868,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.0334,
+                "scenario_a_composite_unrounded": 0.033432007,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0229,
+                "scenario_b_rank": 48
+              },
+              {
+                "margin_unrounded": 0.0013264204,
+                "pw": 0.03,
+                "runner_up_composite": 0.0365,
+                "runner_up_composite_unrounded": 0.0365713056,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.0379,
+                "scenario_a_composite_unrounded": 0.037897726,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0257,
+                "scenario_b_rank": 42
+              },
+              {
+                "margin_unrounded": 0.001498105,
+                "pw": 0.035,
+                "runner_up_composite": 0.0413,
+                "runner_up_composite_unrounded": 0.0413048957,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.0428,
+                "scenario_a_composite_unrounded": 0.0428030007,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0287,
+                "scenario_b_rank": 37
+              },
+              {
+                "margin_unrounded": 0.0016858887,
+                "pw": 0.04,
+                "runner_up_composite": 0.0464,
+                "runner_up_composite_unrounded": 0.0464823587,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.0481,
+                "scenario_a_composite_unrounded": 0.0481682474,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0319,
+                "scenario_b_rank": 31
+              },
+              {
+                "margin_unrounded": 0.0018904197,
+                "pw": 0.045,
+                "runner_up_composite": 0.0522,
+                "runner_up_composite_unrounded": 0.0521215725,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.0541,
+                "scenario_a_composite_unrounded": 0.0540119923,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0354,
+                "scenario_b_rank": 27
+              },
+              {
+                "margin_unrounded": 0.0021122695,
+                "pw": 0.05,
+                "runner_up_composite": 0.0582,
+                "runner_up_composite_unrounded": 0.0582382889,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.0604,
+                "scenario_a_composite_unrounded": 0.0603505584,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0391,
+                "scenario_b_rank": 26
+              },
+              {
+                "margin_unrounded": 0.0023519222,
+                "pw": 0.055,
+                "runner_up_composite": 0.0649,
+                "runner_up_composite_unrounded": 0.0648458555,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.0672,
+                "scenario_a_composite_unrounded": 0.0671977777,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0431,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.0026097657,
+                "pw": 0.06,
+                "runner_up_composite": 0.072,
+                "runner_up_composite_unrounded": 0.0719549679,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.0746,
+                "scenario_a_composite_unrounded": 0.0745647336,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0474,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.002886084,
+                "pw": 0.065,
+                "runner_up_composite": 0.0796,
+                "runner_up_composite_unrounded": 0.079573458,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.0824,
+                "scenario_a_composite_unrounded": 0.0824595419,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.052,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.0031810511,
+                "pw": 0.07,
+                "runner_up_composite": 0.0877,
+                "runner_up_composite_unrounded": 0.0877061232,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.0909,
+                "scenario_a_composite_unrounded": 0.0908871743,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0568,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.0034947265,
+                "pw": 0.075,
+                "runner_up_composite": 0.0963,
+                "runner_up_composite_unrounded": 0.0963546012,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.0998,
+                "scenario_a_composite_unrounded": 0.0998493277,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0619,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.003827052,
+                "pw": 0.08,
+                "runner_up_composite": 0.1056,
+                "runner_up_composite_unrounded": 0.1055172913,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.1094,
+                "scenario_a_composite_unrounded": 0.1093443433,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0675,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.0041778512,
+                "pw": 0.085,
+                "runner_up_composite": 0.1152,
+                "runner_up_composite_unrounded": 0.1151893251,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.1194,
+                "scenario_a_composite_unrounded": 0.1193671762,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0731,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.0045468295,
+                "pw": 0.09,
+                "runner_up_composite": 0.1254,
+                "runner_up_composite_unrounded": 0.1253625853,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.1299,
+                "scenario_a_composite_unrounded": 0.1299094148,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0791,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.0049335772,
+                "pw": 0.095,
+                "runner_up_composite": 0.136,
+                "runner_up_composite_unrounded": 0.1360257721,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.1409,
+                "scenario_a_composite_unrounded": 0.1409593493,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0854,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.005337573,
+                "pw": 0.1,
+                "runner_up_composite": 0.1472,
+                "runner_up_composite_unrounded": 0.1471645138,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.1525,
+                "scenario_a_composite_unrounded": 0.1525020868,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.092,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.0057581898,
+                "pw": 0.105,
+                "runner_up_composite": 0.1588,
+                "runner_up_composite_unrounded": 0.1587615192,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.1645,
+                "scenario_a_composite_unrounded": 0.164519709,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.0988,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.0061947014,
+                "pw": 0.11,
+                "runner_up_composite": 0.1708,
+                "runner_up_composite_unrounded": 0.1707967669,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.177,
+                "scenario_a_composite_unrounded": 0.1769914683,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.1058,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.0066462906,
+                "pw": 0.115,
+                "runner_up_composite": 0.1832,
+                "runner_up_composite_unrounded": 0.1832477263,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.1899,
+                "scenario_a_composite_unrounded": 0.1898940169,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.1132,
+                "scenario_b_rank": 25
+              },
+              {
+                "margin_unrounded": 0.0071120582,
+                "pw": 0.12,
+                "runner_up_composite": 0.1961,
+                "runner_up_composite_unrounded": 0.1960896058,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.2032,
+                "scenario_a_composite_unrounded": 0.2032016641,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.1207,
+                "scenario_b_rank": 24
+              },
+              {
+                "margin_unrounded": 0.0075910329,
+                "pw": 0.125,
+                "runner_up_composite": 0.2093,
+                "runner_up_composite_unrounded": 0.2092956212,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.2169,
+                "scenario_a_composite_unrounded": 0.2168866541,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.1285,
+                "scenario_b_rank": 24
+              },
+              {
+                "margin_unrounded": 0.0080821811,
+                "pw": 0.13,
+                "runner_up_composite": 0.2228,
+                "runner_up_composite_unrounded": 0.2228372798,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.2309,
+                "scenario_a_composite_unrounded": 0.2309194609,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.1365,
+                "scenario_b_rank": 23
+              },
+              {
+                "margin_unrounded": 0.0085844182,
+                "pw": 0.135,
+                "runner_up_composite": 0.2367,
+                "runner_up_composite_unrounded": 0.2366846733,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.2452,
+                "scenario_a_composite_unrounded": 0.2452690915,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.1447,
+                "scenario_b_rank": 23
+              },
+              {
+                "margin_unrounded": 0.0090966188,
+                "pw": 0.14,
+                "runner_up_composite": 0.2508,
+                "runner_up_composite_unrounded": 0.2508067751,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.2599,
+                "scenario_a_composite_unrounded": 0.2599033939,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.1532,
+                "scenario_b_rank": 23
+              },
+              {
+                "margin_unrounded": 0.0096176277,
+                "pw": 0.145,
+                "runner_up_composite": 0.2651,
+                "runner_up_composite_unrounded": 0.265171736,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.2748,
+                "scenario_a_composite_unrounded": 0.2747893637,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.1618,
+                "scenario_b_rank": 23
+              },
+              {
+                "margin_unrounded": 0.0101462706,
+                "pw": 0.15,
+                "runner_up_composite": 0.2797,
+                "runner_up_composite_unrounded": 0.2797471738,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.2898,
+                "scenario_a_composite_unrounded": 0.2898934443,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.1704,
+                "scenario_b_rank": 23
+              },
+              {
+                "margin_unrounded": 0.0106813636,
+                "pw": 0.155,
+                "runner_up_composite": 0.2945,
+                "runner_up_composite_unrounded": 0.2945004532,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.3052,
+                "scenario_a_composite_unrounded": 0.3051818167,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.1794,
+                "scenario_b_rank": 23
+              },
+              {
+                "margin_unrounded": 0.0112217236,
+                "pw": 0.16,
+                "runner_up_composite": 0.3094,
+                "runner_up_composite_unrounded": 0.3093989514,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.3206,
+                "scenario_a_composite_unrounded": 0.320620675,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.1883,
+                "scenario_b_rank": 23
+              },
+              {
+                "margin_unrounded": 0.011766177,
+                "pw": 0.165,
+                "runner_up_composite": 0.3244,
+                "runner_up_composite_unrounded": 0.3244103076,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.3362,
+                "scenario_a_composite_unrounded": 0.3361764846,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.1975,
+                "scenario_b_rank": 23
+              },
+              {
+                "margin_unrounded": 0.0123135677,
+                "pw": 0.17,
+                "runner_up_composite": 0.3395,
+                "runner_up_composite_unrounded": 0.339502653,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.3518,
+                "scenario_a_composite_unrounded": 0.3518162208,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.2067,
+                "scenario_b_rank": 23
+              },
+              {
+                "margin_unrounded": 0.0128627655,
+                "pw": 0.175,
+                "runner_up_composite": 0.3547,
+                "runner_up_composite_unrounded": 0.3546448199,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.3675,
+                "scenario_a_composite_unrounded": 0.3675075854,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.216,
+                "scenario_b_rank": 22
+              },
+              {
+                "margin_unrounded": 0.013412672,
+                "pw": 0.18,
+                "runner_up_composite": 0.3698,
+                "runner_up_composite_unrounded": 0.3698065291,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.3832,
+                "scenario_a_composite_unrounded": 0.3832192011,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.2254,
+                "scenario_b_rank": 21
+              },
+              {
+                "margin_unrounded": 0.0139622274,
+                "pw": 0.185,
+                "runner_up_composite": 0.385,
+                "runner_up_composite_unrounded": 0.3849585541,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.3989,
+                "scenario_a_composite_unrounded": 0.3989207815,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.2349,
+                "scenario_b_rank": 21
+              },
+              {
+                "margin_unrounded": 0.0145104147,
+                "pw": 0.19,
+                "runner_up_composite": 0.4001,
+                "runner_up_composite_unrounded": 0.4000728634,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.4145,
+                "scenario_a_composite_unrounded": 0.4145832781,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.2443,
+                "scenario_b_rank": 21
+              },
+              {
+                "margin_unrounded": 0.0150562651,
+                "pw": 0.195,
+                "runner_up_composite": 0.4152,
+                "runner_up_composite_unrounded": 0.4151227383,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.4302,
+                "scenario_a_composite_unrounded": 0.4301790035,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.2539,
+                "scenario_b_rank": 21
+              },
+              {
+                "margin_unrounded": 0.0155988606,
+                "pw": 0.2,
+                "runner_up_composite": 0.4301,
+                "runner_up_composite_unrounded": 0.4300828707,
+                "runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+                "scenario_a_composite": 0.4456,
+                "scenario_a_composite_unrounded": 0.4456817313,
+                "scenario_a_rank": 1,
+                "scenario_b_composite": 0.2633,
+                "scenario_b_rank": 21
+              }
+            ],
+            "grid_step": 0.005,
+            "interval": [
+              0.02,
+              0.2
+            ],
+            "interval_status": "EXPLORATORY_REPLAY_NOT_DECLARED_PLAUSIBLE_RANGE",
+            "min_unrounded_margin_over_runner_up": 0.0010284354,
+            "min_unrounded_margin_pw": 0.02,
+            "min_unrounded_margin_runner_up_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+            "n_grid_points": 37,
+            "scenario_a_composite_at_high": 0.4456,
+            "scenario_a_composite_at_low": 0.0294,
+            "scenario_a_max_rank": 1,
+            "scenario_a_min_rank": 1,
+            "scenario_a_rank1_at_every_grid_point": true,
+            "scenario_b_composite_at_high": 0.2633,
+            "scenario_b_composite_at_low": 0.0205,
+            "scenario_b_rank_at_high": 21,
+            "scenario_b_rank_at_low": 77
+          },
+          "continuous_interval_proof": {
+            "affine_reconstruction_max_composite_error": 1.6653345369377348e-16,
+            "affine_reconstruction_max_logit_error": 4.440892098500626e-16,
+            "affine_reconstruction_verified_lt_1e12": true,
+            "bridge_above_crit_to_0p02_all_479_proof": {
+              "adaptive_leaves_verified": 174,
+              "competitors_checked": 479,
+              "initial_subintervals": 160,
+              "interval": [
+                0.00400464,
+                0.02
+              ],
+              "max_bisection_depth_used": 5,
+              "min_conservative_interval_gap_unrounded": 1.0697e-07,
+              "proved_strictly_rank1_everywhere_in_continuum": true,
+              "tightest_competitor_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_NONE__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_RNLS_KO__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_NONE",
+              "tightest_subinterval": [
+                0.00400464,
+                0.0040077641
+              ]
+            },
+            "crossover_winner_below_pw_crit": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_NONE__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_RNLS_KO__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_NONE",
+            "declared_plausible_range_all_479_proof": {
+              "competitors_checked": 479,
+              "interval": [
+                0.05,
+                0.12
+              ],
+              "min_conservative_interval_gap_unrounded": 0.0017936489,
+              "proved_strictly_rank1_everywhere_in_continuum": true,
+              "subinterval_width": 0.00025,
+              "subintervals": 280,
+              "tightest_competitor_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+              "tightest_subinterval": [
+                0.05,
+                0.05025
+              ]
+            },
+            "declared_plausible_range_nondominated_proof": {
+              "competitors_checked": 400,
+              "interval": [
+                0.05,
+                0.12
+              ],
+              "min_conservative_interval_gap_unrounded": 0.009685295,
+              "proved_strictly_rank1_everywhere_in_continuum": true,
+              "subinterval_width": 0.0005,
+              "subintervals": 140,
+              "tightest_competitor_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_NONE__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_NONE",
+              "tightest_subinterval": [
+                0.05,
+                0.0505
+              ]
+            },
+            "exact_lower_crossover_pw_crit": 0.00399464,
+            "exploratory_interval_all_479_proof": {
+              "competitors_checked": 479,
+              "interval": [
+                0.02,
+                0.2
+              ],
+              "min_conservative_interval_gap_unrounded": 0.0009355075,
+              "proved_strictly_rank1_everywhere_in_continuum": true,
+              "subinterval_width": 0.000125,
+              "subintervals": 1440,
+              "tightest_competitor_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+              "tightest_subinterval": [
+                0.02,
+                0.020125
+              ]
+            },
+            "exploratory_interval_nondominated_proof": {
+              "competitors_checked": 400,
+              "interval": [
+                0.02,
+                0.2
+              ],
+              "min_conservative_interval_gap_unrounded": 0.0022099329,
+              "proved_strictly_rank1_everywhere_in_continuum": true,
+              "subinterval_width": 0.00025,
+              "subintervals": 720,
+              "tightest_competitor_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_NONE__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_NONE",
+              "tightest_subinterval": [
+                0.02,
+                0.02025
+              ]
+            },
+            "feasible_stacks_total": 480,
+            "ieee754_outward_safety_pad": 1e-12,
+            "live_crossover_check_above_pw_crit_plus_1e5": {
+              "lead_confirmed": true,
+              "pw": 0.00400464,
+              "rank1_combination_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_NONE__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+              "scenario_a_rank": 1
+            },
+            "live_crossover_check_below_pw_crit_minus_1e5": {
+              "flip_confirmed": true,
+              "pw": 0.00398464,
+              "rank1_combination_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_NONE__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_RNLS_KO__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_NONE",
+              "scenario_a_rank": 2
+            },
+            "non_dominated_competitors": 400,
+            "strictly_gatewise_dominated_for_all_pw_ge_0": 79
+          }
         }
       },
       "uniform_grid_pooled_pediatric_gate_logit_variance_decomposition": {

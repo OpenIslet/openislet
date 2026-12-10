@@ -848,6 +848,14 @@ def _generate_release_manifest() -> None:
         "data/extracted/pubmed_14_verified_esummary.json",
         "data/protocols/blueprint_spec_registry.json",
         "scripts/build_blueprint_spec_registry.py",
+        "data/protocols/iip0077_cd47_phagocytosis_waiver_governance_side_contract_v0.9.1.json",
+        "data/extracted/iip0077_cd47_phagocytosis_waiver_governance_verification_v0.9.1.json",
+        "docs/GATE-51-CD47-PHAGOCYTOSIS-WAIVER-GOVERNANCE-AND-NONWAIVABLE-PHAGOCYTOSIS-PROTOCOL.md",
+        "scripts/verify_iip0077_cd47_phagocytosis_waiver_governance.py",
+        "tests/test_iip0077_cd47_phagocytosis_waiver_governance.py",
+        "data/extracted/iip0078_pw_base_scale_rank_invariance_v0.9.1.json",
+        "scripts/verify_iip0078_pw_base_scale_rank_invariance.py",
+        "tests/test_iip0078_pw_base_scale_rank_invariance.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:

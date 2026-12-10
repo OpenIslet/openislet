@@ -1,0 +1,158 @@
+{
+  "all_self_tests_passed": true,
+  "authority_scope": "SYNTHETIC_SELF_TEST",
+  "decision_id": "DEC-159",
+  "frozen_wetlab_contract_sha256": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
+  "gate_id": "GATE-51",
+  "iip_id": "IIP-0077",
+  "live_odds_delta_pp": 0.0,
+  "receipt_sha256": "d70eb5ceef3e5e3f97f85475fff42906ee8656414e10d741982ff50992208d5f",
+  "release_authorizing": false,
+  "schema_version": "iip0077_cd47_phagocytosis_waiver_governance_verification_v0.9.1",
+  "self_tests": [
+    {
+      "detail": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
+      "passed": true,
+      "test_id": "T01_frozen_wetlab_contract_sha256_intact"
+    },
+    {
+      "detail": "OK",
+      "passed": true,
+      "test_id": "T02_side_contract_json_python_parity"
+    },
+    {
+      "detail": "legacy_tier=READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE",
+      "passed": true,
+      "test_id": "T03_reproduce_legacy_10pct_phagocytosis_bare_boolean_bypass"
+    },
+    {
+      "detail": "HOLD_DEC159_PHAGOCYTOSIS_NONWAIVABLE_ABOVE_5PCT:mean=10.0000,u95=10.0822",
+      "passed": true,
+      "test_id": "T04_gate51_blocks_10pct_phagocytosis_nonwaivable"
+    },
+    {
+      "detail": "5.01%=HOLD_DEC159_PHAGOCYTOSIS_NONWAIVABLE_ABOVE_5PCT:mean=5.0100,u95=5.0264 | 4.8+/-0.5%=HOLD_DEC159_FROZEN_CONTRACT_NOT_READY:HOLD_FAILED_OR_INCOMPLETE_GATE",
+      "passed": true,
+      "test_id": "T05_gate51_eliminates_perverse_phagocytosis_asymmetry"
+    },
+    {
+      "detail": "HOLD_DEC159_FROZEN_CONTRACT_NOT_READY:HOLD_FAILED_OR_INCOMPLETE_GATE",
+      "passed": true,
+      "test_id": "T06_gate51_blocks_c3b_phagocytosis_upper95_above_5pct"
+    },
+    {
+      "detail": "PASS_GATE51_NO_WAIVER_REQUIRED (AUTHENTICATED_ARCHIVED_WETLAB)",
+      "passed": true,
+      "test_id": "T07_clean_lot_no_waiver_passes_clinical_release_with_topology_fields"
+    },
+    {
+      "detail": "SYNTHETIC_SELF_TEST",
+      "passed": true,
+      "test_id": "T08_synthetic_tier_never_release_authorizing"
+    },
+    {
+      "detail": "legacy=READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE | gate51_holds=6",
+      "passed": true,
+      "test_id": "T09a_bare_cd47_185k_blocked"
+    },
+    {
+      "detail": "legacy=READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE | gate51_holds=6",
+      "passed": true,
+      "test_id": "T09b_bare_cd47_55k_blocked"
+    },
+    {
+      "detail": "PASS_GATE51_GOVERNED_CD47_SOFT_CLIFF_WAIVER",
+      "passed": true,
+      "test_id": "T10_fully_governed_cd47_waiver_with_ledger_passes"
+    },
+    {
+      "detail": "HOLD_DEC159_WAIVER_RECORD_SHA256_MISMATCH_WITH_TRUSTED_LEDGER",
+      "passed": true,
+      "test_id": "T11_post_qp_primary_measurement_tampering_blocked"
+    },
+    {
+      "detail": "HOLD_DEC159_UNVERIFIED_EXTERNAL_WAIVER_LEDGER_MISSING",
+      "passed": true,
+      "test_id": "T12_clinical_waiver_without_external_ledger_blocked"
+    },
+    {
+      "detail": "no_roster=HOLD_DEC159_EXTERNAL_LEDGER_QP_ROSTER_MISSING_OR_MALFORMED|str_rev=HOLD_DEC159_WAIVER_APPROVAL_REVOKED_FIELD_INVALID:WAIVER-QP-2026-0001|case_cons=HOLD_DEC159_WAIVER_APPROVAL_ALREADY_CONSUMED_BY_DIFFERENT_BATCH|bad_entry=HOLD_DEC159_EXTERNAL_WAIVER_LEDGER_ENTRY_MALFORMED:idx=1",
+      "passed": true,
+      "test_id": "T13_all_four_external_ledger_bypasses_blocked"
+    },
+    {
+      "detail": "self=HOLD_DEC159_SELF_APPROVAL_OR_COLLIDING_IDENTITY_FORBIDDEN|nosub=HOLD_DEC159_SUBMITTER_ID_MISSING_OR_INVALID",
+      "passed": true,
+      "test_id": "T14_self_approval_and_missing_submitter_blocked"
+    },
+    {
+      "detail": "rc=HOLD_DEC159_WAIVER_REASON_CODE_NOT_ALLOWLISTED|replay=HOLD_DEC159_WAIVER_BOUND_SCOPE_KEY_MISMATCH|rev=HOLD_DEC159_WAIVER_APPROVAL_REVOKED:WAIVER-QP-2026-0001",
+      "passed": true,
+      "test_id": "T15_bad_reason_cross_batch_replay_and_revoked_blocked"
+    },
+    {
+      "detail": "sr=HOLD_DEC159_REPEAT_PHAGOCYTOSIS_NOT_INDEPENDENT_RUN|u95=HOLD_DEC159_REPEAT_PHAGOCYTOSIS_UPPER95_ABOVE_5PCT:5.4321|zvar=HOLD_DEC159_REPEAT_PHAGOCYTOSIS_ZERO_INTERDONOR_VARIANCE:mean=5.0000|mur=HOLD_DEC159_REPEAT_PHAGOCYTOSIS_NONHUMAN_OR_UNSPECIFIED_SPECIES",
+      "passed": true,
+      "test_id": "T16_repeat_phago_same_run_u95_zero_var_and_nonhuman_blocked"
+    },
+    {
+      "detail": "tsp1=HOLD_DEC159_FUNCTIONAL_SCREEN_BELOW_FLOOR:tsp1_gsis_si_retention_ratio:mean=0.8000,l95=0.7671<0.85|zse=HOLD_DEC159_EXPLICIT_SE_BELOW_MINIMUM:sirpa_fc_binding_mfi_ratio_se=0.0<1e-06",
+      "passed": true,
+      "test_id": "T17_functional_screen_tsp1_fail_and_zero_se_blocked"
+    },
+    {
+      "detail": "HOLD_DEC159_WAIVER_APPROVAL_ID_MISSING_OR_INVALID,HOLD_DEC159_PRIMARY_PHAGOCYTOSIS_RUN_ID_MISSING_OR_INVALID,HOLD_DEC159_REPEAT_PHAGOCYTOSIS_DONOR_ID_INVALID:idx=0",
+      "passed": true,
+      "test_id": "T18_punctuation_only_identifiers_blocked"
+    },
+    {
+      "detail": "HOLD_DEC159_SPURIOUS_WAIVER_FLAG_OUTSIDE_CD47_SOFT_CLIFF",
+      "passed": true,
+      "test_id": "T19_spurious_waiver_on_passing_lot_blocked"
+    },
+    {
+      "detail": "bool=HOLD_DEC159_FROZEN_CONTRACT_EXCEPTION:ValueError|nan_rep=HOLD_DEC159_NONFINITE_OR_NONJSON_OBSERVATIONS|inf_fn=HOLD_DEC159_NONFINITE_OR_NONJSON_OBSERVATIONS",
+      "passed": true,
+      "test_id": "T20_bool_and_companion_nan_inf_fail_closed_without_crash"
+    },
+    {
+      "detail": "hyp=HOLD_DEC159_FROZEN_CONTRACT_NOT_READY:HOLD_FAILED_OR_INCOMPLETE_GATE|low=HOLD_DEC159_FROZEN_CONTRACT_NOT_READY:HOLD_FAILED_OR_INCOMPLETE_GATE|qp=HOLD_DEC159_QP_APPROVER_NOT_IN_TRUSTED_ROSTER",
+      "passed": true,
+      "test_id": "T21_hypoxic_failure_50k_floor_and_rogue_qp_blocked"
+    },
+    {
+      "detail": "dxs_true=['HOLD_DEC159_FROZEN_CONTRACT_NOT_READY:CANDIDATE_FALLBACK_PROMOTED_PENDING_REPLACEMENT_QUALIFICATION', 'HOLD_DEC159_SPURIOUS_WAIVER_FLAG_UNDER_VERIFIED_DXS_PATH']|dxs_false=['HOLD_DEC159_FROZEN_CONTRACT_NOT_READY:CANDIDATE_FALLBACK_PROMOTED_PENDING_REPLACEMENT_QUALIFICATION']",
+      "passed": true,
+      "test_id": "T22_dxs_verified_detected_blocks_spurious_waiver_and_avoids_false_unwaived_hold"
+    },
+    {
+      "detail": "verdict=PASS_GATE51_GOVERNED_CD47_SOFT_CLIFF_WAIVER|crit=2.015048|l95=199784.9516",
+      "passed": true,
+      "test_id": "T23_replicates_n6_student_t_multiplier_eliminates_soft_cliff_deadlock"
+    },
+    {
+      "detail": "PASS_GATE51_GOVERNED_CD47_SOFT_CLIFF_WAIVER",
+      "passed": true,
+      "test_id": "T24_f_isr_ratio_1p05_accepted_within_frozen_2p0_bound"
+    },
+    {
+      "detail": "ok_pid=ISLET1_DESIGN_A_V080_REF|bad_br=HOLD_DEC159_INVALID_OR_NONEXECUTABLE_CANONICAL_ARM_BRIDGE:ISLET1_DESIGN_B_V090<-ISLET1_A4_ARM1B|w6_dir=HOLD_DEC159_FROZEN_CONTRACT_NOT_READY:RESEARCH_COMPARATOR_UNSUPPORTED_VARIANT_HOLD",
+      "passed": true,
+      "test_id": "T25_wave6_topology_bridge_design_a_ok_and_nonexec_wave6_held"
+    },
+    {
+      "detail": "legacy=READY_WITH_RETAINED_PRIOR_S9_INVESTIGATION_HISTORY|verdict=PASS_GATE51_NO_WAIVER_REQUIRED",
+      "passed": true,
+      "test_id": "T26_retained_prior_s9_investigation_history_tier_accepted"
+    },
+    {
+      "detail": "none=PASS_GATE51_NO_WAIVER_REQUIRED|unav=PASS_GATE51_NO_WAIVER_REQUIRED",
+      "passed": true,
+      "test_id": "T27_nullable_replicates_n_matches_frozen_contract"
+    }
+  ],
+  "self_tests_passed": 28,
+  "self_tests_total": 28,
+  "side_contract_path": "data/protocols/iip0077_cd47_phagocytosis_waiver_governance_side_contract_v0.9.1.json",
+  "side_contract_sha256": "a27f2a415bdc91b9372c6c50919e5ef37ee260e6ba5eb88535ed535b54b2a014"
+}

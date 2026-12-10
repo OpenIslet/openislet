@@ -42,6 +42,7 @@ RENDER_EXEMPT_DOCS = frozenset({
     'GATE-43-CELLGEMMA-WARN-GUARDRAILS-AND-PILOTS-PROTOCOL.md',
     'GATE-44-PO2-EXCURSION-CADENCE-AND-TRACE-PROTOCOL.md',
     'GATE-45-GATE32-PARTA-STRATIFIED-PANEL-AND-GATE36-BRIDGE-PROTOCOL.md',
+    'GATE-51-CD47-PHAGOCYTOSIS-WAIVER-GOVERNANCE-AND-NONWAIVABLE-PHAGOCYTOSIS-PROTOCOL.md',
     'IIP_DRAFT_A_PIRFENIDONE_LOCAL_ANTIFBR_IEC_H4.md',
     'IIP_DRAFT_B_DEUCRAVACITINIB_LOCAL_TYK2_IBMIR_NK.md',
     'IIP_DRAFT_C_BBC3_PMAIP1_JAK2_H3_CHANNEL_C_BYSTANDER.md',
@@ -154,6 +155,24 @@ def derive_facts(root: Path, manifest_pin_count: int) -> dict:
     ode=data['layer4'].get('part_b_24h_trihormonal_paracrine_and_whole_body_metabolic_ode',{})
     patient=data['layer5'].get('part_b_personalized_patient_compiler_and_10k_population_trial',{})
     spec_reg=load('data/protocols/blueprint_spec_registry.json',{})
+    iip78=load('data/extracted/iip0078_pw_base_scale_rank_invariance_v0.9.1.json',{})
+    l1_sens=json.loads(json.dumps(data['rankings'].get('direct_output_logit_sensitivity_and_variance_decomposition',{})))
+    if iip78 and isinstance(l1_sens,dict):
+        if iip78.get('all_checks_passed') is not True:
+            raise ValueError('Refusing to inject failing IIP-0078 receipt into documentation_facts_v0.8.0.json')
+        iip78_body={k:v for k,v in iip78.items() if k!='receipt_sha256'}
+        iip78_body_sha=hashlib.sha256(
+            json.dumps(iip78_body,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode('utf-8')
+        ).hexdigest()
+        if iip78_body_sha!=iip78.get('receipt_sha256'):
+            raise ValueError('IIP-0078 receipt body SHA-256 mismatch; refusing to inject corrupted receipt')
+        pw_oat=l1_sens.get('engineering_priors_plausible_range_tornado_diagnostics',{}).get('pw_base_scale')
+        if isinstance(pw_oat,dict):
+            pw_oat['scenario_a_rank1_at_every_grid_point']=iip78.get('scenario_a_rank1_at_every_grid_point')
+            pw_oat['first_pw_value_at_which_lead_changes']=iip78.get('first_pw_value_at_which_lead_changes')
+            pw_oat['declared_plausible_range_grid']=iip78.get('declared_plausible_range_grid')
+            pw_oat['exploratory_replay_interval_grid']=iip78.get('exploratory_replay_interval_grid')
+            pw_oat['continuous_interval_proof']=iip78.get('continuous_interval_proof')
     return {'schema_version':'0.8.0','epistemic_status':'GENERATED_COMPUTATIONAL_FACTS_PHYSICAL_QUALIFICATION_PENDING',
             'manifest_pin_count':manifest_pin_count,'discovery_manifest':discovery,
             'source_sha256':{path:hashlib.sha256(data).hexdigest() for path,data in source_bytes.items()},
@@ -165,7 +184,7 @@ def derive_facts(root: Path, manifest_pin_count: int) -> dict:
                       'heuristic_penalty_effects':sum(bool(e.get('secretome_or_differentiation_penalty_observed')) for s in studies for e in s.get('atomic_effects',[])),
                       **data['graph'].get('corpus_epistemic_and_fidelity_diagnostics',{})},
             'layer1':{'audit_ledger':ledger,'ranked_architectures':data['rankings'].get('ranked_candidate_architectures',[]),
-                      'sensitivity':data['rankings'].get('direct_output_logit_sensitivity_and_variance_decomposition',{}),
+                      'sensitivity':l1_sens,
                       'protocol':strip_trajectories(data['protocol'])},
             'layer2':{'summary':data['layer2'].get('summary',{}),'release_pairing':data['layer2'].get('ensembl_gencode_release_pairing'),
                       'constructs':construct.get('constructs',[]),'selected_gencode_models':selected_gencode_models,'regulatory_audits':construct.get('regulatory_element_audits',{}),

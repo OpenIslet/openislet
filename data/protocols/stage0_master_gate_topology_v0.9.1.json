@@ -20,9 +20,9 @@
     ]
   },
   "release_wide_registry_invariants": {
-    "stage0_companion_gate_count": 18,
+    "stage0_companion_gate_count": 19,
     "frozen_core_gate_count": 2,
-    "total_registered_gates": 20,
+    "total_registered_gates": 21,
     "graveyard_grid_entries_exact": 10,
     "graveyard_off_grid_guardrails_exact": 31,
     "graveyard_total_rules_exact": 41,
@@ -64,7 +64,7 @@
       ]
     },
     "companion_dict": {
-      "description": "Standalone companion evaluators (Gates 0V, 28, 30, 31, 32, 33, 38, 39, 44) normalized via lossless adapter fields without scope promotion.",
+      "description": "Standalone companion evaluators (Gates 0V, 28, 30, 31, 32, 33, 38, 39, 44, 51) normalized via lossless adapter fields without scope promotion.",
       "canonical_key_aliases": {
         "five_transgene_joint": "joint",
         "cuff_humoral_and_safety_status": "single_stratum_status",
@@ -86,7 +86,8 @@
   "scope_non_promotion_rules": {
     "allowed_clinical_release_scopes": [
       "CLINICAL_LOT_RELEASE",
-      "COUPLED_GATE31_AND_GATE44_RELEASE"
+      "COUPLED_GATE31_AND_GATE44_RELEASE",
+      "COUPLED_WETLAB_CONTRACT_AND_GATE51_RELEASE"
     ],
     "non_release_authorizing_scopes": [
       "SHADOW_DIAGNOSTIC_ONLY",
@@ -494,6 +495,24 @@
         "GATE-36",
         "GATE-42"
       ]
+    },
+    {
+      "gate_id": "GATE-51",
+      "gate_class": "STAGE0_COMPANION",
+      "canonical_name": "Resting CD47 Soft-Cliff Waiver Governance (GY-018 4-Part Scope, External Trusted QA Ledger, Non-Self QP, >=3-Donor Repeat Phagocytosis & SIRPalpha/TSP-1 Screen) & Strictly Non-Waivable Macrophage Phagocytosis (<=5.0% Point & Upper95)",
+      "source_iip": "IIP-0077",
+      "decision_id": "DEC-159",
+      "doc_path": "docs/GATE-51-CD47-PHAGOCYTOSIS-WAIVER-GOVERNANCE-AND-NONWAIVABLE-PHAGOCYTOSIS-PROTOCOL.md",
+      "verifier_script": "scripts/verify_iip0077_cd47_phagocytosis_waiver_governance.py",
+      "side_contract_path": "data/protocols/iip0077_cd47_phagocytosis_waiver_governance_side_contract_v0.9.1.json",
+      "envelope_family": "companion_dict",
+      "authority_scope": "COUPLED_WETLAB_CONTRACT_AND_GATE51_RELEASE",
+      "legacy_only": false,
+      "forbidden_on_wave6_plus": false,
+      "trackb_atg_can_trigger": false,
+      "wave6_execution_scope_note": "Required base gate across all 6 canonical arms (A/B/X/Y/D/Z). Under Zero-LIMS-Touch, governed v0.8.0 Design A (ISLET1_DESIGN_A_V080_REF <-> ISLET1_A4_ARM1B) is live-bridgeable today; Wave-6+ arms remain execution_supported=false in frozen wetlab_contract.py until v0.9.0 LIMS cutover (DEC-151+).",
+      "wraps_or_supersedes": [],
+      "feeds_downstream": []
     }
   ],
   "wrapped_gate_requirements": [
@@ -534,7 +553,8 @@
         "GATE-0V",
         "GATE-28",
         "GATE-30",
-        "GATE-38"
+        "GATE-38",
+        "GATE-51"
       ],
       "route_conditional_gates": {
         "R1": [
@@ -585,7 +605,8 @@
         "GATE-28",
         "GATE-30",
         "GATE-34",
-        "GATE-38"
+        "GATE-38",
+        "GATE-51"
       ],
       "route_conditional_gates": {
         "R1": [],
@@ -642,7 +663,8 @@
         "GATE-28",
         "GATE-30",
         "GATE-34",
-        "GATE-38"
+        "GATE-38",
+        "GATE-51"
       ],
       "route_conditional_gates": {
         "R1": [
@@ -701,7 +723,8 @@
         "GATE-0V",
         "GATE-30",
         "GATE-34",
-        "GATE-38"
+        "GATE-38",
+        "GATE-51"
       ],
       "route_conditional_gates": {
         "R3P": [],
@@ -760,7 +783,8 @@
         "GATE-0V",
         "GATE-30",
         "GATE-34",
-        "GATE-38"
+        "GATE-38",
+        "GATE-51"
       ],
       "route_conditional_gates": {
         "R3P": [],
@@ -819,7 +843,8 @@
         "GATE-30",
         "GATE-34",
         "GATE-37",
-        "GATE-38"
+        "GATE-38",
+        "GATE-51"
       ],
       "route_conditional_gates": {
         "R3P": [],
@@ -933,7 +958,7 @@
     }
   ],
   "community_iip_provenance_registry": {
-    "merged_count": 26,
+    "merged_count": 28,
     "declined_count": 4,
     "merged_iips": [
       "IIP-0002",
@@ -961,9 +986,11 @@
       "IIP-0061",
       "IIP-0066",
       "IIP-0067",
-      "IIP-0068"
+      "IIP-0068",
+      "IIP-0077",
+      "IIP-0078"
     ],
-    "note": "Exact 26 merged community IIPs audited in DEC-150 (0002, 0003, 0007-0010, 0027, 0036-0040, 0045-0051, 0054, 0059-0061, 0066-0068); internal Wave-4/5/6/7 architectural programs (IIP-0033..0035, 0041..0044, 0055..0058, 0062..0065) are tracked directly in gates[] and release receipts.",
+    "note": "Exact 28 merged community IIPs audited and registered through DEC-160 (0002, 0003, 0007-0010, 0027, 0036-0040, 0045-0051, 0054, 0059-0061, 0066-0068, 0077-0078); internal Wave-4/5/6/7/Mega/Track-2-v2 architectural programs are tracked directly in gates[] and release receipts.",
     "declined_iips": [
       {
         "iip_id": "IIP-0013",
