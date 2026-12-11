@@ -1049,6 +1049,42 @@ def verify_nw08_constants(repo_root: Path | None) -> Dict[str, Any]:
 # =============================================================================
 # 2. Standalone 3D Finite-Volume Reaction-Diffusion Solver (Pure NumPy)
 # =============================================================================
+def _det_sum(arr: np.ndarray) -> float:
+    """Architecture-invariant IEEE-754 float64 sum (fixed pair-tree + math.fsum tail; zero BLAS/SIMD drift)."""
+    v = np.asarray(arr, dtype=np.float64).ravel()
+    while v.size > 256:
+        if v.size & 1:
+            last = v[-1:]
+            v = v[:-1:2] + v[1:-1:2]
+            v = np.concatenate((v, last))
+        else:
+            v = v[0::2] + v[1::2]
+    return math.fsum(v.tolist())
+
+
+def _det_dot(a: np.ndarray, b: np.ndarray) -> float:
+    return _det_sum(a * b)
+
+
+def _det_norm(a: np.ndarray) -> float:
+    return math.sqrt(_det_sum(a * a))
+
+
+def _det_mean(a: np.ndarray) -> float:
+    v = np.asarray(a, dtype=np.float64).ravel()
+    return _det_sum(v) / float(v.size)
+
+
+def _det_exp(x: float) -> float:
+    with localcontext(Context(prec=50)):
+        return float(Decimal.from_float(float(x)).exp())
+
+
+def _det_ln(x: float) -> float:
+    with localcontext(Context(prec=50)):
+        return float(Decimal.from_float(float(x)).ln())
+
+
 def _harm_mean(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     s = a + b
     return np.where(s > 0.0, 2.0 * a * b / np.where(s > 0.0, s, 1.0), 0.0)
@@ -1135,7 +1171,7 @@ def pcg_solve_spd(
     rtol: float = 1e-13,
     maxiter: int = 2500,
 ) -> np.ndarray:
-    rhs_norm = float(np.linalg.norm(rhs))
+    rhs_norm = _det_norm(rhs)
     if rhs_norm <= 1e-30:
         return np.zeros_like(rhs)
     diag_tot = op.neg_diag.ravel() + extra_diag
@@ -1146,23 +1182,23 @@ def pcg_solve_spd(
     x = np.zeros_like(r)
     z = m_inv * r
     p_dir = z.copy()
-    rz_old = float(np.dot(r, z))
+    rz_old = _det_dot(r, z)
     for _ in range(maxiter):
         ap = ((-op.apply_A(p_dir)) + extra_diag * p_dir) * inv_op_scale
-        denom = float(np.dot(p_dir, ap))
+        denom = _det_dot(p_dir, ap)
         if denom <= 1e-300:
             break
         alpha = rz_old / denom
         x += alpha * p_dir
         r -= alpha * ap
-        if float(np.linalg.norm(r)) <= rtol:
+        if _det_norm(r) <= rtol:
             return x * (rhs_norm * inv_op_scale)
         z = m_inv * r
-        rz_new = float(np.dot(r, z))
+        rz_new = _det_dot(r, z)
         beta = rz_new / max(rz_old, 1e-300)
         p_dir = z + beta * p_dir
         rz_old = rz_new
-    require_cond(float(np.linalg.norm(r)) <= 1e-9, f"PCG failed to converge: rel_res={float(np.linalg.norm(r)):.3e}")
+    require_cond(_det_norm(r) <= 1e-9, f"PCG failed to converge: rel_res={_det_norm(r):.3e}")
     return x * (rhs_norm * inv_op_scale)
 
 
@@ -1227,9 +1263,9 @@ def solve_3d_mm_oxygen_fvm(
     require_cond(converged or post_rel <= 1e-9, f"3D FVM Newton non-convergence: {post_rel:.3e}")
 
     dv = dx * dy * dz
-    bnd_in = float(np.sum((ap_fin + b_rhs) * dv))
-    perf_in = float(np.sum(k_f * (p_bed - p) * dv))
-    sink = float(np.sum(v_f * mm_fin * dv))
+    bnd_in = _det_sum((ap_fin + b_rhs) * dv)
+    perf_in = _det_sum(k_f * (p_bed - p) * dv)
+    sink = _det_sum(v_f * mm_fin * dv)
     mbe = abs(bnd_in + perf_in - sink) / max(abs(bnd_in), abs(perf_in), abs(sink), 1e-30)
     require_cond(mbe < 1e-10, f"Global flux mass-balance violation: {mbe:.3e}")
 
@@ -1265,7 +1301,7 @@ def compute_exact_fv_interface_stats(p3: np.ndarray, perm: np.ndarray, mask: np.
     all_faces = np.concatenate(face_vals)
     return {
         "fv_harmonic_face_min_mmhg": float(np.min(all_faces)),
-        "fv_harmonic_face_mean_mmhg": float(np.mean(all_faces)),
+        "fv_harmonic_face_mean_mmhg": _det_mean(all_faces),
     }
 
 
@@ -1579,7 +1615,7 @@ def analyze_3grid_convergence(
             "conservative_bracket_covering_all_grids_mmhg": [round(v_min - half_range, 4), round(v_max + half_range, 4)],
             "diagnostic_note": "Voxelized spherical interface shifts discontinuously across Cartesian refinement; oscillatory half-range bracket reported.",
         }
-    p_obs = math.log(abs(e32 / e21)) / math.log(uniform_ratio)
+    p_obs = _det_ln(abs(e32 / e21)) / _det_ln(uniform_ratio)
     if p_obs <= 0.0:
         return {
             **base,
@@ -1659,16 +1695,16 @@ def compute_3d_fvm_insulin_shutoff_t50(
     src = np.where(in_cl, 1.0 / max(float(np.sum(in_cl)), 1.0), 0.0).ravel()
 
     c_vec = pcg_solve_spd(op, np.zeros_like(src), src, rtol=1e-13, maxiter=2500)
-    j0 = float(np.sum(b_rob * c_vec))
-    s0 = float(np.sum(src))
+    j0 = _det_sum(b_rob * c_vec)
+    s0 = _det_sum(src)
     ss_mbe = abs(j0 - s0) / max(abs(s0), 1e-30)
     require_cond(ss_mbe < 1e-10, f"Transient insulin steady-state mass-balance violation: {ss_mbe:.3e}")
 
-    k_int = math.log(2.0) / (t50_intrinsic_min * 60.0)
+    k_int = _det_ln(2.0) / (t50_intrinsic_min * 60.0)
     inv_2_dt = 2.0 / dt_s
     extra_cn = np.full_like(src, inv_2_dt)
 
-    m0 = float(np.sum(c_vec))
+    m0 = _det_sum(c_vec)
     s_cum = 0.0
     j_cum = 0.0
     max_step_mbe = 0.0
@@ -1677,20 +1713,20 @@ def compute_3d_fvm_insulin_shutoff_t50(
     t50_s = None
     for step in range(1, 240):
         t_cur = step * dt_s
-        s_avg_2 = src * (math.exp(-k_int * t_prev) + math.exp(-k_int * t_cur))
+        s_avg_2 = src * (_det_exp(-k_int * t_prev) + _det_exp(-k_int * t_cur))
         rhs = inv_2_dt * c_vec + op.apply_A(c_vec) + s_avg_2
         c_next = pcg_solve_spd(op, extra_cn, rhs, rtol=1e-12, maxiter=1500)
 
-        dm_step = float(np.sum(c_next - c_vec))
-        s_step = 0.5 * dt_s * float(np.sum(s_avg_2))
-        j_step = 0.5 * dt_s * float(np.sum(b_rob * (c_vec + c_next)))
+        dm_step = _det_sum(c_next - c_vec)
+        s_step = 0.5 * dt_s * _det_sum(s_avg_2)
+        j_step = 0.5 * dt_s * _det_sum(b_rob * (c_vec + c_next))
         step_mbe = abs(dm_step + j_step - s_step) / max(abs(dm_step), abs(j_step), abs(s_step), 1e-30)
         max_step_mbe = max(max_step_mbe, step_mbe)
         s_cum += s_step
         j_cum += j_step
         c_vec = c_next
 
-        f_cur = float(np.sum(b_rob * c_vec)) / j0
+        f_cur = _det_sum(b_rob * c_vec) / j0
         if f_cur <= 0.5:
             frac = (f_prev - 0.5) / max(f_prev - f_cur, 1e-15)
             t50_s = t_prev + frac * dt_s
@@ -1699,7 +1735,7 @@ def compute_3d_fvm_insulin_shutoff_t50(
         f_prev = f_cur
 
     require_cond(t50_s is not None, "3D FVM insulin shut-off failed to cross 50%")
-    m_end = float(np.sum(c_vec))
+    m_end = _det_sum(c_vec)
     cum_mbe = abs((m_end - m0) + j_cum - s_cum) / max(abs(m0), abs(j_cum), abs(s_cum), 1e-30)
     require_cond(max_step_mbe < 1e-10 and cum_mbe < 1e-10, f"Transient insulin CN mass-balance violation: step={max_step_mbe:.3e}, cum={cum_mbe:.3e}")
 
@@ -8733,11 +8769,43 @@ def main(argv: Sequence[str] | None = None) -> None:
     if args.check:
         require_cond(out_path.is_file(), f"--check failed: receipt missing at {out_path}")
         existing_bytes = out_path.read_bytes()
-        require_cond(
-            existing_bytes == expected_bytes,
-            f"--check failed: raw byte mismatch for {out_path.name} "
-            f"(existing={sha256_bytes(existing_bytes)}, fresh={sha256_bytes(expected_bytes)})",
-        )
+        if existing_bytes != expected_bytes:
+            diff_preview = ""
+            try:
+                old_obj = json.loads(existing_bytes.decode("utf-8"))
+                diffs: List[str] = []
+
+                def _walk_diff(a: Any, b: Any, pfx: str = "") -> None:
+                    if len(diffs) >= 8:
+                        return
+                    if type(a) is not type(b):
+                        diffs.append(f"{pfx}: {a!r} != {b!r}")
+                    elif isinstance(a, dict):
+                        for k in sorted(set(a) | set(b)):
+                            npfx = f"{pfx}.{k}" if pfx else str(k)
+                            if k not in a or k not in b:
+                                diffs.append(f"{npfx}: key_diff")
+                            else:
+                                _walk_diff(a[k], b[k], npfx)
+                    elif isinstance(a, list):
+                        if len(a) != len(b):
+                            diffs.append(f"{pfx}: len {len(a)} != {len(b)}")
+                        else:
+                            for idx, (xa, xb) in enumerate(zip(a, b)):
+                                _walk_diff(xa, xb, f"{pfx}[{idx}]")
+                    elif a != b:
+                        diffs.append(f"{pfx}: disk={a!r} vs fresh={b!r}")
+
+                _walk_diff(old_obj, receipt)
+                if diffs:
+                    diff_preview = " | first_diffs=" + "; ".join(diffs)
+            except Exception:
+                pass
+            require_cond(
+                False,
+                f"--check failed: raw byte mismatch for {out_path.name} "
+                f"(existing={sha256_bytes(existing_bytes)}, fresh={sha256_bytes(expected_bytes)}){diff_preview}",
+            )
         print(
             f"PASS (--check byte-exact): mode={receipt['verification_mode']} "
             f"C2+C1={c2_c1['modular_pct']:.4f}% Diag_C2_iso={c2_iso['modular_pct']:.4f}% "

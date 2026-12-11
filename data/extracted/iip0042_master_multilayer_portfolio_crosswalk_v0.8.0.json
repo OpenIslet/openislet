@@ -14,7 +14,7 @@
       3,
       12
     ],
-    "byte_exact_scope": "pinned_cpython_3_12_12_build_both_-B_and_-O_-B",
+    "byte_exact_scope": "cpython_3_12_both_-B_and_-O_-B",
     "parity_tolerance_policy": "24/24_displayed_scalar_parity_and_numeric_tolerance_le_1e-12_across_cpython_builds",
     "portable_comparison_ignored_fields": [
       "runtime_environment.python_version",
@@ -12164,7 +12164,7 @@
       "interpretation_notice": "Feasible cross-stage dependence sensitivity bounds (NOT sampling confidence intervals and NOT cure probabilities). Published cross-stage-independent points are retained; do NOT replace them with pessimistic endpoints as new point estimates. Policy comparisons between modular and locked use paired outcomes under the same joint distribution."
     }
   },
-  "portable_payload_sha256": "0340f0761c608faa568ff6cd5c8ea9a7d307cdb6cc2837d75f7dfa4ee17c4744",
+  "portable_payload_sha256": "39613474d3715e228677c267b484d9818eb96f55205a18d648cbc96ed53dce04",
   "gate30_tos_quarantine_audit": {
     "inventory_source": "manifest_json_verified",
     "manifest_scan_mode": "PUBLIC_ALLOWLIST_MANIFEST",

@@ -15349,7 +15349,7 @@ def run_all(
         "runtime_environment": {
             "python_version": f"{sys.version_info.major}.{sys.version_info.minor}",
             "python_version_info": [sys.version_info.major, sys.version_info.minor],
-            "byte_exact_scope": "pinned_cpython_3_12_12_build_both_-B_and_-O_-B",
+            "byte_exact_scope": "cpython_3_12_both_-B_and_-O_-B",
             "parity_tolerance_policy": "24/24_displayed_scalar_parity_and_numeric_tolerance_le_1e-12_across_cpython_builds",
             "portable_comparison_ignored_fields": ["runtime_environment.python_version", "portable_payload_sha256"],
             "portable_check_cli_flag": "--check-portable",
