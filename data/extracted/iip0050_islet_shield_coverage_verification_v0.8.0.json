@@ -38,7 +38,7 @@
     }
   },
   "exact_2pow20_2d_coverage_pk_sensitivity": {
-    "max_parity_error_vs_iip0042_receipt": 1.1102230246251565e-16,
+    "max_parity_error_vs_iip0042_receipt": 0.0,
     "all_anchor_parity_checks_passed": true,
     "anchor_parity_checks_count": 16,
     "regimes": {
@@ -663,7 +663,7 @@
     "gy010_logit_delta_preserved": true,
     "gy010_severity_preserved": true,
     "gy010_grid_entry_count": 10,
-    "offgrid_guardrail_count": 27,
+    "offgrid_guardrail_count": 32,
     "gy010_iip0050_addendum_synced": true,
     "decision_tree_gate32_block_synced": true
   },

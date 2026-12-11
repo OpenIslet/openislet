@@ -2519,7 +2519,7 @@ def test_08_schema_2160_stack_invariance_lims_0byte_and_public_reexport(tmp_path
         # stage the clean sealed public bundle files so re-export exercises the authentic sealed path.
         clean_pub = tmp_path / "clean_pub"
         for p in sorted(ROOT.rglob("*")):
-            if not p.is_file() or "__pycache__" in p.parts:
+            if not p.is_file() or "__pycache__" in p.parts or ".git" in p.parts:
                 continue
             rel_s = p.relative_to(ROOT).as_posix()
             if rel_s.startswith(("data/dossiers/", "data/curated/")):
@@ -2540,8 +2540,8 @@ def test_08_schema_2160_stack_invariance_lims_0byte_and_public_reexport(tmp_path
     assert len(list((reexp_out / "data" / "extracted").glob("[0-9]*.json"))) == 642
     # Idempotent byte-identical preservation across ALL public files in sealed public bundle re-export
     # (including 17375075.json, 39571901.json, and Sutherland 2642862.json factual arm_label!)
-    src_files = {p.relative_to(src_free).as_posix(): p.read_bytes() for p in src_free.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
-    re_files = {p.relative_to(reexp_out).as_posix(): p.read_bytes() for p in reexp_out.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
+    src_files = {p.relative_to(src_free).as_posix(): p.read_bytes() for p in src_free.rglob("*") if p.is_file() and "__pycache__" not in p.parts and ".git" not in p.parts}
+    re_files = {p.relative_to(reexp_out).as_posix(): p.read_bytes() for p in reexp_out.rglob("*") if p.is_file() and "__pycache__" not in p.parts and ".git" not in p.parts}
     assert set(src_files) == set(re_files)
     drifted = [k for k in sorted(src_files) if src_files[k] != re_files[k]]
     assert drifted == [], f"Sealed public bundle re-export modified {len(drifted)} file(s): {drifted[:5]}"

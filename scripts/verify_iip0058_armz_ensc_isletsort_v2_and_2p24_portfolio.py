@@ -11790,6 +11790,7 @@ def build_portable_receipt_payload(receipt: dict[str, Any]) -> dict[str, Any]:
     if isinstance(proj.get("runtime_environment"), dict):
         rt = dict(proj["runtime_environment"])
         rt.pop("python_version", None)
+        rt.pop("python_version_info", None)
         proj["runtime_environment"] = rt
     return proj
 
@@ -11884,7 +11885,7 @@ def run_all_verifications(
         "generated_date": GENERATED_DATE,
         "verification_mode": "STANDALONE_PURE_STDLIB" if standalone else "INTEGRATED_PURE_STDLIB",
         "runtime_environment": {
-            "python_version": sys.version,
+            "python_version": f"{sys.version_info.major}.{sys.version_info.minor}",
             "python_version_info": [sys.version_info.major, sys.version_info.minor],
             "numeric_tolerance_policy": (
                 "<1e-12 unrounded float64 exact parity (*_exact) AND 0.00e+00 4-decimal display parity (*_pct) "

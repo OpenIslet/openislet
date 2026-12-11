@@ -8,7 +8,7 @@
   "generated_date": "2026-12-01",
   "verification_mode": "STANDALONE_PURE_STDLIB",
   "runtime_environment": {
-    "python_version": "3.12.12 (main, Dec  9 2025, 19:05:33) [Clang 21.1.4 ]",
+    "python_version": "3.12",
     "python_version_info": [
       3,
       12
@@ -2969,5 +2969,5 @@
     "coord_row": true,
     "url_positive_control": true
   },
-  "portable_payload_sha256": "4a10a07055997ec38f1d7f6f3a9040da8c3205e94c85950e6df94bb89124505f"
+  "portable_payload_sha256": "306d5d1670c5e9baf9addfb4d7b0b8526e28fd628fed7e42a8cfc212a011fc14"
 }

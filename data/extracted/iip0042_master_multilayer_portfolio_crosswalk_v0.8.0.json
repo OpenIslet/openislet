@@ -9,10 +9,9 @@
   "live_headline_delta_pp_today": 0.0,
   "current_active_trackb_ev_pp": 0.0,
   "runtime_environment": {
-    "python_version": "3.12.12 (main, Dec  9 2025, 19:05:33) [Clang 21.1.4 ]",
+    "python_version": "3.12",
     "python_version_info": [
       3,
-      12,
       12
     ],
     "byte_exact_scope": "pinned_cpython_3_12_12_build_both_-B_and_-O_-B",
@@ -12165,16 +12164,16 @@
       "interpretation_notice": "Feasible cross-stage dependence sensitivity bounds (NOT sampling confidence intervals and NOT cure probabilities). Published cross-stage-independent points are retained; do NOT replace them with pessimistic endpoints as new point estimates. Policy comparisons between modular and locked use paired outcomes under the same joint distribution."
     }
   },
-  "portable_payload_sha256": "8fd006637981e8c1c7c81c4de115da7f378fe1b3cdc788fc48b31e9f94fd3762",
+  "portable_payload_sha256": "0340f0761c608faa568ff6cd5c8ea9a7d307cdb6cc2837d75f7dfa4ee17c4744",
   "gate30_tos_quarantine_audit": {
     "inventory_source": "manifest_json_verified",
     "manifest_scan_mode": "PUBLIC_ALLOWLIST_MANIFEST",
     "declared_manifest_sha256_and_disk_membership_verified": true,
-    "manifest_sha256_digests_verified_count": 961,
+    "manifest_sha256_digests_verified_count": 1010,
     "exact_public_disk_membership_verified": true,
     "public_disk_membership_scope": "PUBLIC_BUNDLE_ROOT_OR_ALLOWLIST_TREE_VERIFIED",
     "inventory_trust_boundary_note": "Verifies every manifest-declared public artifact's exact SHA-256 digest and byte size against manifest.json, enforces zero unmanifested extra files across the public bundle root (or across all allowlisted public paths in a local checkout), and independently verifies the 17 hardcoded pre-Wave-5 structure SHA-256 pins and 23 declared Wave-5 public files plus 4 DEC blocks; cryptographic authentication of the root manifest.json file itself depends on external release verification rather than self-reference.",
-    "public_manifest_files_scanned": 961,
+    "public_manifest_files_scanned": 1010,
     "authorized_pre_wave5_coordinate_files_expected_count": 17,
     "authorized_pre_wave5_coordinate_files_verified_count": 17,
     "authorized_pre_wave5_coordinate_sha256_verified": true,

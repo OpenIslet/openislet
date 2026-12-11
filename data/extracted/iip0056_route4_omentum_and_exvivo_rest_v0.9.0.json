@@ -22,13 +22,12 @@
     "all_canonical_arm_and_switch_definitions_verified": true
   },
   "runtime_environment": {
-    "python_version": "3.12.12 (main, Dec  9 2025, 19:05:33) [Clang 21.1.4 ]",
+    "python_version": "3.12",
     "python_version_info": [
       3,
-      12,
       12
     ],
-    "numpy_version": "2.5.5"
+    "numpy_version": "2.x"
   },
   "global_fvm_mass_balance_audit": {
     "max_raw_o2_rel_mass_balance_error": 6.165e-13,
@@ -5503,5 +5502,5 @@
     "NCT02213003",
     "NCT07503028"
   ],
-  "portable_payload_sha256": "78adc34701de5d8ff14c6f35289fa2fac42618ace628582e1e20b4266b766efe"
+  "portable_payload_sha256": "0b54e37cf94ff67598f203b1537c215504f68ec526d3247628e9067422302bec"
 }

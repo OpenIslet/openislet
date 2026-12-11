@@ -38,10 +38,9 @@
     "strict_invariants_verified": true
   },
   "runtime_environment": {
-    "python_version": "3.12.12 (main, Dec  9 2025, 19:05:33) [Clang 21.1.4 ]",
+    "python_version": "3.12",
     "python_version_info": [
       3,
-      12,
       12
     ]
   },
@@ -3912,5 +3911,5 @@
     "1317371",
     "22229122"
   ],
-  "portable_payload_sha256": "e932a98a658dbd774fda46aee2db0fba84baccb35d45b1d18394fd3caa8e28fe"
+  "portable_payload_sha256": "f7b436875800c307d9d1a4e83364f8ab2bf19ce14f30a188599a4c01d732e984"
 }

@@ -7938,6 +7938,8 @@ def build_portable_receipt_payload(receipt: Dict[str, Any]) -> Dict[str, Any]:
     if isinstance(proj.get("runtime_environment"), dict):
         rt = dict(proj["runtime_environment"])
         rt.pop("python_version", None)
+        rt.pop("python_version_info", None)
+        rt.pop("numpy_version", None)
         proj["runtime_environment"] = rt
     return proj
 
@@ -8512,9 +8514,9 @@ def run_verification(
             "all_canonical_arm_and_switch_definitions_verified": True,
         },
         "runtime_environment": {
-            "python_version": sys.version.splitlines()[0],
-            "python_version_info": list(sys.version_info[:3]),
-            "numpy_version": np.__version__,
+            "python_version": f"{sys.version_info.major}.{sys.version_info.minor}",
+            "python_version_info": [sys.version_info.major, sys.version_info.minor],
+            "numpy_version": f"{np.__version__.split('.')[0]}.x",
         },
         "global_fvm_mass_balance_audit": {
             "max_raw_o2_rel_mass_balance_error": _fmt_sci_float(max_o2_mbe),

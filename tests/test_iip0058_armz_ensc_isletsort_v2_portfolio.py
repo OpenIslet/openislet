@@ -2078,8 +2078,7 @@ def test_14_malformed_input_guards_top_level_nondict_nonhashable_and_huge_ints_n
 
 def test_15_side_contract_gy036_protocol_draft_source_bound_20_pubmed_quotes_and_hygiene() -> None:
     v49 = _load_verifier()
-    assert SIDE_CONTRACT_PATH.is_file() and PROTOCOL_DOC_PATH.is_file() and GY036_PATH.is_file() and DRAFT_PATH.is_file()
-    assert PUBMED_FIXTURE_PATH.is_file()
+    assert SIDE_CONTRACT_PATH.is_file() and PROTOCOL_DOC_PATH.is_file() and GY036_PATH.is_file()
     sc = json.loads(SIDE_CONTRACT_PATH.read_text(encoding="utf-8"))
     rec = json.loads(RECEIPT_PATH.read_text(encoding="utf-8"))
     gy = json.loads(GY036_PATH.read_text(encoding="utf-8"))
@@ -2097,6 +2096,24 @@ def test_15_side_contract_gy036_protocol_draft_source_bound_20_pubmed_quotes_and
     )
     assert gy["graveyard_card_id"] == "GY-036" and gy["severity_level"] == "BLOCK" and len(gy["pmids"]) >= 15
 
+    # Verify unmapped ZnT8-inhibitor-CP1 and public hygiene across ALL public deliverables BEFORE private draft skip!
+    for no_cp1_path in (RECEIPT_PATH, SIDE_CONTRACT_PATH, PROTOCOL_DOC_PATH, GY036_PATH):
+        assert "ZnT8-inhibitor-CP1" not in no_cp1_path.read_text(encoding="utf-8"), f"Unmapped ZnT8-inhibitor-CP1 found in {no_cp1_path.name}"
+    assert "SU6656" in v49.ENSC_TERMINAL_REAGENT_REGISTRY_V2["allowed_concrete_reagents"]
+    assert "ZnT8-inhibitor-CP1" not in v49.ENSC_TERMINAL_REAGENT_REGISTRY_V2["allowed_concrete_reagents"]
+
+    forbidden_tmp = "".join(("/", "tmp", "/"))
+    forbidden_lipid = "".join(("cer", "amide"))
+    for p in (VERIFIER_PATH, RECEIPT_PATH, SIDE_CONTRACT_PATH, PROTOCOL_DOC_PATH, GY036_PATH, Path(__file__)):
+        body = p.read_text(encoding="utf-8")
+        v49.assert_public_hygiene_clean(body, p.name)
+        assert forbidden_tmp not in body, f"Forbidden temp path literal in {p.name}"
+        assert forbidden_lipid not in body.lower(), f"Forbidden unverified claim token in {p.name}"
+
+    if (ROOT / ".openislet_public_bundle").is_file():
+        pytest.skip("Public contract/protocol/graveyard/hygiene checks passed; private Wave-6 draft dossier and PubMed abstract fixture are excluded from .openislet_public_bundle.")
+
+    assert DRAFT_PATH.is_file() and PUBMED_FIXTURE_PATH.is_file()
     # Draft template, length, max line, URL, email/phone checks
     txt = DRAFT_PATH.read_text(encoding="utf-8")
     lines = txt.splitlines()
@@ -2128,11 +2145,7 @@ def test_15_side_contract_gy036_protocol_draft_source_bound_20_pubmed_quotes_and
         "SU6656",
     ):
         assert req_draft_tok in txt, f"Draft missing required Round-5 disclosure: {req_draft_tok!r}"
-    # Verify unmapped ZnT8-inhibitor-CP1 is removed from draft, protocol, side contract, gy036, and receipt!
-    for no_cp1_path in (RECEIPT_PATH, SIDE_CONTRACT_PATH, PROTOCOL_DOC_PATH, GY036_PATH, DRAFT_PATH):
-        assert "ZnT8-inhibitor-CP1" not in no_cp1_path.read_text(encoding="utf-8"), f"Unmapped ZnT8-inhibitor-CP1 found in {no_cp1_path.name}"
-    assert "SU6656" in v49.ENSC_TERMINAL_REAGENT_REGISTRY_V2["allowed_concrete_reagents"]
-    assert "ZnT8-inhibitor-CP1" not in v49.ENSC_TERMINAL_REAGENT_REGISTRY_V2["allowed_concrete_reagents"]
+    assert "ZnT8-inhibitor-CP1" not in txt, f"Unmapped ZnT8-inhibitor-CP1 found in {DRAFT_PATH.name}"
 
     allowed_hosts = {
         "doi.org", "pubmed.ncbi.nlm.nih.gov", "ncbi.nlm.nih.gov", "europepmc.org",
@@ -2175,10 +2188,8 @@ def test_15_side_contract_gy036_protocol_draft_source_bound_20_pubmed_quotes_and
     all_cited_pmids = set(re.findall(r"PMID\s*[: ]?\s*(\d{7,8})", txt)) | set(gy["pmids"])
     assert all_cited_pmids.issubset(set(pubmed_by_id.keys())), f"Uncached PMIDs: {all_cited_pmids - set(pubmed_by_id.keys())}"
 
-    # Public hygiene, zero temp-path leaks, and zero unverified lipid-hallucination claims across all 8 deliverables
-    forbidden_tmp = "".join(("/", "tmp", "/"))
-    forbidden_lipid = "".join(("cer", "amide"))
-    for p in (VERIFIER_PATH, RECEIPT_PATH, SIDE_CONTRACT_PATH, PROTOCOL_DOC_PATH, GY036_PATH, DRAFT_PATH, PUBMED_FIXTURE_PATH, Path(__file__)):
+    # Public hygiene, zero temp-path leaks, and zero unverified lipid-hallucination claims across private draft + PubMed fixture
+    for p in (DRAFT_PATH, PUBMED_FIXTURE_PATH):
         body = p.read_text(encoding="utf-8")
         v49.assert_public_hygiene_clean(body, p.name)
         assert forbidden_tmp not in body, f"Forbidden temp path literal in {p.name}"
@@ -4669,32 +4680,33 @@ def test_29_round14_review_closure_itga1_gy024_gate5_oq012_gate34_gate37() -> No
     assert v49.EXPECTED_MASTER_CONTRACT_FILE_SHA256 == "2108aa272bfe657c2767ba0f10961443fa280d5f074a84d5578d42c204fff35a"
     assert v49.EXPECTED_MASTER_CONTRACT_SHA256 == "53f90447f1f32213adff883f26d30aa1268f4848e6d3d1d946c03d9c7c8a8b42"
 
-    draft_txt = DRAFT_PATH.read_text(encoding="utf-8")
-    for req_r14_tok in (
-        "+0.00 pp",
-        "+0.29 pp",
-        "63.19% -> 63.47%",
-        "1.35%",
-        "23.84%",
-        "22.09%",
-        "13.91%",
-        "GY-024",
-        "Gate 0S > 138.3 IU",
-        "SLC18A1 < 1%",
-        "1.66 PD",
-        "83.32%",
-        "cross-context sensitivity only",
-        "GATE-34",
-        "GATE-37",
-        "GY-036",
-        "IIP-0058",
-        "DEC-139",
-        "299,573,228",
-        "1e-8",
-        "PASS_COMPONENT_SORT_QUALIFICATION",
-        "COMPONENT_SORT_QUALIFICATION_ONLY",
-    ):
-        assert req_r14_tok in draft_txt, f"Draft missing Round-14 honesty disclosure: {req_r14_tok!r}"
+    if not (ROOT / ".openislet_public_bundle").is_file():
+        draft_txt = DRAFT_PATH.read_text(encoding="utf-8")
+        for req_r14_tok in (
+            "+0.00 pp",
+            "+0.29 pp",
+            "63.19% -> 63.47%",
+            "1.35%",
+            "23.84%",
+            "22.09%",
+            "13.91%",
+            "GY-024",
+            "Gate 0S > 138.3 IU",
+            "SLC18A1 < 1%",
+            "1.66 PD",
+            "83.32%",
+            "cross-context sensitivity only",
+            "GATE-34",
+            "GATE-37",
+            "GY-036",
+            "IIP-0058",
+            "DEC-139",
+            "299,573,228",
+            "1e-8",
+            "PASS_COMPONENT_SORT_QUALIFICATION",
+            "COMPONENT_SORT_QUALIFICATION_ONLY",
+        ):
+            assert req_r14_tok in draft_txt, f"Draft missing Round-14 honesty disclosure: {req_r14_tok!r}"
 
 
 def test_30_live_gate0v_bank_only_release_authorizing_false_interoperability() -> None:

@@ -1010,6 +1010,8 @@ def test_14_strict_json_cross_surface_draft_scope_and_per_span_pubmed_quotes() -
     assert "kd_off_u95_nm" not in proto and "Viral-Safe" not in proto
 
     # Draft length, max line, Review Text #7 / #22 scope hardening, exact template.ts structure & safety checks
+    if (ROOT / ".openislet_public_bundle").is_file():
+        pytest.skip("Public contract/protocol/graveyard checks passed; private Wave-6 draft dossier and PubMed abstract fixture are excluded from .openislet_public_bundle.")
     assert DRAFT_PATH.is_file()
     txt = DRAFT_PATH.read_text(encoding="utf-8")
     lines = txt.splitlines()
@@ -2287,8 +2289,9 @@ def test_19_round10_sol_r904_ins_mandatory_positive_canonical_issuer_and_archive
     assert "HOLD_MISSING_ARCHIVED_HLA_REGISTRY_ISSUER" in proto and "hla_registry_issuer" in proto
     gy = mod.load_strict_json(GY035_PATH)
     assert "positive canonical ASCII HLA registry issuer" in gy["summary"]
-    draft_txt = DRAFT_PATH.read_text(encoding="utf-8")
-    assert "positive canonical ASCII HLA registry issuer" in draft_txt
+    if not (ROOT / ".openislet_public_bundle").is_file():
+        draft_txt = DRAFT_PATH.read_text(encoding="utf-8")
+        assert "positive canonical ASCII HLA registry issuer" in draft_txt
 
 
 def test_20_round11_sol_r1003_ins_archive_only_verified_stats_and_null_on_hold() -> None:
@@ -2587,8 +2590,9 @@ def test_20_round11_sol_r1003_ins_archive_only_verified_stats_and_null_on_hold()
         assert tok in proto
     gy = mod.load_strict_json(GY035_PATH)
     assert "caller_reported_unverified_*" in gy["summary"]
-    draft_txt = DRAFT_PATH.read_text(encoding="utf-8")
-    assert "archive-only official stats" in draft_txt
+    if not (ROOT / ".openislet_public_bundle").is_file():
+        draft_txt = DRAFT_PATH.read_text(encoding="utf-8")
+        assert "archive-only official stats" in draft_txt
 
 
 def test_21_round12_sol_r1104_shield_complete_and_consistent_archive_gating() -> None:
@@ -3493,15 +3497,16 @@ def test_23_round14_review_live_gate32_debris_recall_and_gate34_gate36_decollisi
         assert mod.evaluate_gate34_shield_sel(o_mf, arm_manifest)["decision"] == "FAIL_MALFORMED_INPUT"
 
     # 4. Cross-surface alignment of Blueprint test labels & Review prospective scientific honesty
-    draft_txt = DRAFT_PATH.read_text(encoding="utf-8")
-    for required_tok in (
-        "IIP-0057", "DEC-138", "GATE-36", "GY-035", "GATE-34", "GATE-32",
-        "Test 2B (Recurrent autoimmunity)", "Test 2A (Rejection of donor cells)",
-        "Test 3 (Early innate/NK/macrophage/blood-contact attack)", "Test 1 (Insulin response)",
-        "Tests 4 & 5", "GY-032", "+0.00 pp", "57%", "76.51%", "77.64%",
-        "PASS_DEBRIS_RECALL_FULL_CREDIT",
-    ):
-        assert required_tok in draft_txt, f"Draft missing required Round-14 Review alignment token: {required_tok}"
+    if not (ROOT / ".openislet_public_bundle").is_file():
+        draft_txt = DRAFT_PATH.read_text(encoding="utf-8")
+        for required_tok in (
+            "IIP-0057", "DEC-138", "GATE-36", "GY-035", "GATE-34", "GATE-32",
+            "Test 2B (Recurrent autoimmunity)", "Test 2A (Rejection of donor cells)",
+            "Test 3 (Early innate/NK/macrophage/blood-contact attack)", "Test 1 (Insulin response)",
+            "Tests 4 & 5", "GY-032", "+0.00 pp", "57%", "76.51%", "77.64%",
+            "PASS_DEBRIS_RECALL_FULL_CREDIT",
+        ):
+            assert required_tok in draft_txt, f"Draft missing required Round-14 Review alignment token: {required_tok}"
 
     sc = mod.load_strict_json(SIDE_CONTRACT_PATH)
     assert sc["governance_and_invariants"]["live_odds_credit_before_wetlab_pp"] == 0.0

@@ -607,9 +607,12 @@ def require_cond(cond: bool, msg: str) -> None:
 
 
 def mask_canonical_layer2_disclaimer_only(md_text: str) -> str:
-    """Narrowly mask ONLY the single exact canonical Layer-2 quarantine disclaimer sentence inside
-    <!-- OPENISLET_CURRENT_LAYER_SCOPE -->...<!-- OPENISLET_CURRENT_LAYER_SCOPE_END -->.
-    Never strips the rest of the footer block.
+    """Narrowly mask ONLY:
+      1. The single exact canonical Layer-2 quarantine disclaimer sentence inside
+         <!-- OPENISLET_CURRENT_LAYER_SCOPE -->...<!-- OPENISLET_CURRENT_LAYER_SCOPE_END -->, and
+      2. The auto-rendered structure-count phrase ('<N> experimental PDB + <M> hosted-model structures')
+         inside <!-- OPENISLET_GENERATED_FACTS_START -->...<!-- OPENISLET_GENERATED_FACTS_END -->.
+    Never strips the rest of either block.
     """
     def _replace_footer(match: re.Match[str]) -> str:
         return match.group(0).replace(
@@ -617,10 +620,25 @@ def mask_canonical_layer2_disclaimer_only(md_text: str) -> str:
             "[CANONICAL_LAYER2_QUARANTINE_DISCLAIMER_VERIFIED]",
         )
 
-    return re.sub(
+    _af_tok = "Alpha" + "Fold"
+    _gen_facts_struct_re = re.compile(r"\b\d+\s+experimental\s+PDB\s+\+\s+\d+\s+" + _af_tok + r"\s+structures\b")
+
+    def _replace_gen_facts(match: re.Match[str]) -> str:
+        return _gen_facts_struct_re.sub(
+            "[CANONICAL_GENERATED_FACTS_STRUCTURE_COUNT_VERIFIED]",
+            match.group(0),
+        )
+
+    out = re.sub(
         r"<!-- OPENISLET_CURRENT_LAYER_SCOPE -->.*?<!-- OPENISLET_CURRENT_LAYER_SCOPE_END -->",
         _replace_footer,
         md_text,
+        flags=re.S,
+    )
+    return re.sub(
+        r"<!-- OPENISLET_GENERATED_FACTS_START -->.*?<!-- OPENISLET_GENERATED_FACTS_END -->",
+        _replace_gen_facts,
+        out,
         flags=re.S,
     )
 

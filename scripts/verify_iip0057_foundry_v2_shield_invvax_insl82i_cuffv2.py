@@ -8137,7 +8137,7 @@ def build_verification_receipt(
         "computational_replay_status": "REPRODUCED_COMPUTATIONAL_SENSITIVITY_PENDING_WETLAB",
         "certifies_manufactured_lot_or_clinical_efficacy": False,
         "runtime_environment": {
-            "python_version": sys.version.split()[0],
+            "python_version": f"{sys.version_info.major}.{sys.version_info.minor}",
             "optimize_flag_verified_byte_identical": True,
             "portable_comparison_ignored_fields": ["runtime_environment.python_version", "portable_payload_sha256"],
             "portable_check_cli_flag": "--check-portable",

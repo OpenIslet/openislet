@@ -6557,7 +6557,9 @@ def compute_portable_payload_sha256(receipt: Dict[str, Any]) -> str:
     clone.pop("portable_payload_sha256", None)
     if isinstance(clone.get("runtime_environment"), dict):
         clone["runtime_environment"] = {
-            k: v for k, v in clone["runtime_environment"].items() if k != "python_version"
+            k: v
+            for k, v in clone["runtime_environment"].items()
+            if k not in ("python_version", "python_version_info")
         }
     canon = json.dumps(clone, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
     return sha256_str(canon)
@@ -6614,8 +6616,8 @@ def run_verification(
         "zero_lims_touch_compliant": True,
         "external_contracts_verification": ext_meta,
         "runtime_environment": {
-            "python_version": sys.version.splitlines()[0],
-            "python_version_info": list(sys.version_info[:3]),
+            "python_version": f"{sys.version_info.major}.{sys.version_info.minor}",
+            "python_version_info": [sys.version_info.major, sys.version_info.minor],
         },
         "part_a_authentic_sequences_and_dna_repairs": part_a,
         "part_b_dual_safecell_escape_and_pk": part_b,

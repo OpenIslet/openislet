@@ -897,8 +897,6 @@ def test_14_clinical_fidelity_side_contract_gy034_protocol_draft_and_fail_closed
     gy = json.loads(GY034_PATH.read_text(encoding="utf-8"))
     doc = PROTOCOL_DOC_PATH.read_text(encoding="utf-8")
     rec = json.loads(RECEIPT_PATH.read_text(encoding="utf-8"))
-    txt = DRAFT_PATH.read_text(encoding="utf-8")
-    lines = txt.splitlines()
 
     assert sc["staged_slot_id"] == "IIP-0047" and sc["contribution_id"] == "IIP-0056" and sc["decision_id"] == "DEC-137" and sc["gate_id"] == "GATE-35"
     assert sc["canonical_wave6_contract_pins"]["canonical_arm_manifest_sha256"] == rec["canonical_contract_provenance"]["arm_manifest_sha256"]
@@ -915,8 +913,8 @@ def test_14_clinical_fidelity_side_contract_gy034_protocol_draft_and_fail_closed
     assert set(rec["verified_pmids"]) == set(sc["primary_citations"]["pmids"])
     assert set(gy["pmids"]).issubset(set(rec["verified_pmids"]))
 
-    # Zero retired CDK1p::hTMPK switch drift or unsubstantiated toxicity ratio claims
-    for text_blob in (SIDE_CONTRACT_PATH.read_text(encoding="utf-8"), GY034_PATH.read_text(encoding="utf-8"), doc, txt):
+    # Zero retired CDK1p::hTMPK switch drift or unsubstantiated toxicity ratio claims (public artifacts)
+    for text_blob in (SIDE_CONTRACT_PATH.read_text(encoding="utf-8"), GY034_PATH.read_text(encoding="utf-8"), doc):
         assert "cdk1p::htmpk" not in text_blob.lower() and "cdk1::htmpk" not in text_blob.lower(), "Retired CDK1p::hTMPK switch drift found"
         assert "14-29x toxic" not in text_blob.lower() and "14 to 29x toxic" not in text_blob.lower(), "Unsubstantiated toxicity ratio found"
         assert "blueprint gate 5" in text_blob.lower() or "gate-5" in text_blob.lower(), "Missing Blueprint Gate 5 OQ-012 attribution"
@@ -932,6 +930,15 @@ def test_14_clinical_fidelity_side_contract_gy034_protocol_draft_and_fail_closed
     assert clin["burke_2024_pmid38848367"]["autologous_graft_cohort_n"] == 2
     assert "partial pancreatectomy" in clin["burke_2024_pmid38848367"]["autologous_graft_model"].lower()
     assert "scenario parameter" in clin["c4_r4_route_cap_assumption_disclosure"].lower()
+
+    if (PKG_ROOT / ".openislet_public_bundle").is_file():
+        pytest.skip("Public contract/protocol/graveyard/clinical-fidelity checks passed; private Wave-6 draft dossier and PubMed abstract fixture are excluded from .openislet_public_bundle.")
+
+    txt = DRAFT_PATH.read_text(encoding="utf-8")
+    lines = txt.splitlines()
+    assert "cdk1p::htmpk" not in txt.lower() and "cdk1::htmpk" not in txt.lower(), "Retired CDK1p::hTMPK switch drift found"
+    assert "14-29x toxic" not in txt.lower() and "14 to 29x toxic" not in txt.lower(), "Unsubstantiated toxicity ratio found"
+    assert "blueprint gate 5" in txt.lower() or "gate-5" in txt.lower(), "Missing Blueprint Gate 5 OQ-012 attribution"
 
     # Exact draft length, line length, and template.ts structure
     assert 16000 <= len(txt) <= 24000, f"Draft length {len(txt)} outside [16000, 24000]"
@@ -2583,7 +2590,7 @@ def test_23_round14_review_closure_live_oq012_gate34_gate35_gy028_partial_extinc
     mod = _load_verifier()
     manifest_d = mod.load_strict_json_text(ARM_MANIFEST_PATH.read_text(encoding="utf-8"), ARM_MANIFEST_PATH.name)
     rec = json.loads(RECEIPT_PATH.read_text(encoding="utf-8"))
-    txt = DRAFT_PATH.read_text(encoding="utf-8")
+    txt = None if (PKG_ROOT / ".openislet_public_bundle").is_file() else DRAFT_PATH.read_text(encoding="utf-8")
 
     # 1. Round-14 canonical shared SHA pins & collision-free identifiers
     assert mod.EXPECTED_CANONICAL_MANIFEST_SHA256 == "0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235"
@@ -2787,7 +2794,8 @@ def test_23_round14_review_closure_live_oq012_gate34_gate35_gy028_partial_extinc
     assert port["live_odds_credit_today_pp"] == 0.0
     assert port["reachable_scenarios"]["W6_C1_standalone_over_honest_L1"]["modular_pct"] == 61.2934
     assert port["reachable_scenarios"]["W6_C2_plus_C1_R4Omentum_zeroRest"]["conditional_c2_given_c1_pct_pp"] == 4.4782
-    assert "+0.00 pp" in txt and "+4.4782 pp" in txt and "39.3%" in txt and "24.9%" in txt and "gate 0s" in txt.lower()
+    if txt is not None:
+        assert "+0.00 pp" in txt and "+4.4782 pp" in txt and "39.3%" in txt and "24.9%" in txt and "gate 0s" in txt.lower()
 
 
 

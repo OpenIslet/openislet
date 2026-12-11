@@ -24,8 +24,8 @@
   "checked_inputs_sha256": {
     "verifier_script": {
       "filename": "verify_iip0044_foundry_v1_3_biologics.py",
-      "sha256": "c399d51398dfccdd255a455293519eb0eac23f7e2c9ee2f482126c4e6b696d50",
-      "bytes": 634163
+      "sha256": "8f90e12075da09c16d869b932c1df44f88e650e48880f4e8a8a122e924b25ea2",
+      "bytes": 634912
     },
     "side_contract": {
       "filename": "iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json",
@@ -39,8 +39,8 @@
     },
     "protocol_doc": {
       "filename": "FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md",
-      "sha256": "f17685a2b00df5ee14f4813e2a08d0a0bc9aa91e6f19bacb5a5eb89630f82dbe",
-      "bytes": 61966
+      "sha256": "4c272ee365457c1164819b4b30990a9fe01531e87147c3665512c548cbbab769",
+      "bytes": 62451
     },
     "dec123_canonical_json": {
       "key": "foundry_v1_3_cleanroom_biologics_registration_iip_0044",
@@ -59,8 +59,8 @@
     },
     "iip0042_protocol_doc": {
       "filename": "GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md",
-      "sha256": "beebea590f38fd69cbb98ac9f701b130a5fa9fb8f9e4ab337bdf0fd6b5565b7f",
-      "bytes": 92749
+      "sha256": "a34ed31d25e05a37b4d1d5abb2cc28aff89685c722119f0bf12d234be6be3e5d",
+      "bytes": 93234
     }
   },
   "fasta_verification": {

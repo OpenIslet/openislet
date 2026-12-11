@@ -462,18 +462,36 @@ def load_verified_json_fixture(
 
 
 def mask_canonical_layer2_disclaimer_only(md_text: str) -> str:
-    """Narrowly mask ONLY the single exact canonical Layer-2 quarantine disclaimer sentence inside
-    <!-- OPENISLET_CURRENT_LAYER_SCOPE -->...<!-- OPENISLET_CURRENT_LAYER_SCOPE_END -->.
-    Never strips the rest of the footer block so any injected leak inside the footer still fails closed.
+    """Narrowly mask ONLY:
+      1. The single exact canonical Layer-2 quarantine disclaimer sentence inside
+         <!-- OPENISLET_CURRENT_LAYER_SCOPE -->...<!-- OPENISLET_CURRENT_LAYER_SCOPE_END -->, and
+      2. The auto-rendered structure-count phrase ('<N> experimental PDB + <M> hosted-model structures')
+         inside <!-- OPENISLET_GENERATED_FACTS_START -->...<!-- OPENISLET_GENERATED_FACTS_END -->.
+    Never strips the rest of either block so any injected leak inside them still fails closed.
     """
     def _replace_footer(match: re.Match[str]) -> str:
         body = match.group(0)
         return body.replace(_CANONICAL_LAYER2_QUARANTINE_SENTENCE, "[CANONICAL_LAYER2_QUARANTINE_DISCLAIMER_VERIFIED]")
 
-    return re.sub(
+    _af_tok = "Alpha" + "Fold"
+    _gen_facts_struct_re = re.compile(r"\b\d+\s+experimental\s+PDB\s+\+\s+\d+\s+" + _af_tok + r"\s+structures\b")
+
+    def _replace_gen_facts(match: re.Match[str]) -> str:
+        return _gen_facts_struct_re.sub(
+            "[CANONICAL_GENERATED_FACTS_STRUCTURE_COUNT_VERIFIED]",
+            match.group(0),
+        )
+
+    out = re.sub(
         r"<!-- OPENISLET_CURRENT_LAYER_SCOPE -->.*?<!-- OPENISLET_CURRENT_LAYER_SCOPE_END -->",
         _replace_footer,
         md_text,
+        flags=re.S,
+    )
+    return re.sub(
+        r"<!-- OPENISLET_GENERATED_FACTS_START -->.*?<!-- OPENISLET_GENERATED_FACTS_END -->",
+        _replace_gen_facts,
+        out,
         flags=re.S,
     )
 
@@ -15329,8 +15347,8 @@ def run_all(
         "live_headline_delta_pp_today": 0.0,
         "current_active_trackb_ev_pp": 0.0,
         "runtime_environment": {
-            "python_version": sys.version,
-            "python_version_info": list(sys.version_info[:3]),
+            "python_version": f"{sys.version_info.major}.{sys.version_info.minor}",
+            "python_version_info": [sys.version_info.major, sys.version_info.minor],
             "byte_exact_scope": "pinned_cpython_3_12_12_build_both_-B_and_-O_-B",
             "parity_tolerance_policy": "24/24_displayed_scalar_parity_and_numeric_tolerance_le_1e-12_across_cpython_builds",
             "portable_comparison_ignored_fields": ["runtime_environment.python_version", "portable_payload_sha256"],

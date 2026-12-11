@@ -641,7 +641,7 @@ def test_06_dual_safecell_frechet_bounds_exact_clopper_pearson_pk_and_citations(
         lp = math.log(u)
         lq = math.log1p(-u)
         tail = sum(
-            math.exp(math.lgamma(n + 1) - math.lgamma(i + 1) - math.lgamma(n - i + 1) + (i * lp if i else 0.0) + (n - i) * lq)
+            math.exp(math.log(math.comb(n, i)) + (i * lp if i else 0.0) + (n - i) * lq)
             for i in range(k + 1)
         )
         assert abs(tail - 0.05) < 1e-11, f"Clopper-Pearson tail mismatch for k={k}, n={n}: {tail}"
@@ -1837,6 +1837,8 @@ def test_10_side_contract_gy033_and_protocol_doc_alignment() -> None:
 
 
 def test_11_iip0055_draft_template_safety_and_per_span_quote_attribution() -> None:
+    if (PKG_ROOT / ".openislet_public_bundle").is_file():
+        pytest.skip("Private Wave-6 draft dossier and PubMed abstract fixture are excluded from .openislet_public_bundle.")
     txt = DRAFT_PATH.read_text(encoding="utf-8")
     lines = txt.splitlines()
 

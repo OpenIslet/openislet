@@ -19,7 +19,7 @@
   "computational_replay_status": "REPRODUCED_COMPUTATIONAL_SENSITIVITY_PENDING_WETLAB",
   "certifies_manufactured_lot_or_clinical_efficacy": false,
   "runtime_environment": {
-    "python_version": "3.12.12",
+    "python_version": "3.12",
     "optimize_flag_verified_byte_identical": true,
     "portable_comparison_ignored_fields": [
       "runtime_environment.python_version",
