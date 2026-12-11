@@ -112,8 +112,8 @@ def test_01_bidirectional_gate_doc_and_inline_iip_coverage() -> None:
         f"Unregistered gate IDs found in docs headings (IIP*/DEC*/PLAYBOOK): {unregistered_heading_gates}"
     )
     assert frozen_ids == {"GATE-5", "GENOMIC-QC-GY006"}
-    assert len(companion_ids) == 24
-    assert len(gates_by_id) == 26
+    assert len(companion_ids) == 25
+    assert len(gates_by_id) == 27
 
     json_subgates: dict[str, str] = {}
     for g in topo["gates"]:
@@ -127,7 +127,7 @@ def test_01_bidirectional_gate_doc_and_inline_iip_coverage() -> None:
             f"{gid}: doc_path {gates_by_id[gid]['doc_path']!r} != discovered {expected_doc!r}"
         )
 
-    for t2_gate in ("GATE-46", "GATE-47", "GATE-48", "GATE-49", "GATE-50"):
+    for t2_gate in ("GATE-46", "GATE-47", "GATE-48", "GATE-49", "GATE-50", "GATE-52"):
         assert t2_gate in gates_by_id
         assert gates_by_id[t2_gate].get("track_scope") == "open_track"
         assert (ROOT / gates_by_id[t2_gate]["verifier_script"]).is_file()
@@ -812,7 +812,7 @@ def test_05_zero_lims_touch_manifest_pin_and_dec161_provenance() -> None:
     reg = json.loads(REG_PATH.read_text(encoding="utf-8"))
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
 
-    assert reg["counts"]["stage0_shadow_topology_gates_count"] == 26
+    assert reg["counts"]["stage0_shadow_topology_gates_count"] == 27
     assert reg["counts"]["stage0_shadow_topology_arms_count"] == 12
     assert "IIP-0079" in topo["community_iip_provenance_registry"]["merged_iips"]
     assert "tests/test_iip0079_master_gate_topology_coverage.py" in manifest.get("artifacts", {})
@@ -821,19 +821,19 @@ def test_05_zero_lims_touch_manifest_pin_and_dec161_provenance() -> None:
     bp_path = ROOT / "ISLET-1-BLUEPRINT.md"
     if bp_path.exists():
         bp_text = bp_path.read_text(encoding="utf-8")
-        assert "`26` total gates across `12` published arms" in bp_text
-        assert "`26` total gates across `783` arms" not in bp_text
+        assert "`27` total gates across `12` published arms" in bp_text
+        assert "`27` total gates across `783` arms" not in bp_text
 
-    # MEDIUM-02 guard: stage0_decision_tree_v1.json includes GATE-46..51 & DEC-161+
+    # MEDIUM-02 guard: stage0_decision_tree_v1.json includes GATE-46..52 & DEC-161+
     dt_path = ROOT / "data" / "protocols" / "stage0_decision_tree_v1.json"
     if dt_path.exists():
         dt = json.loads(dt_path.read_text(encoding="utf-8"))
         w67 = dt["stage0_wave6_wave7_and_master_gate_topology_v0_9_1_dec150"]
         dec_str = str(w67["latest_amendment_decision_id"])
         assert dec_str.startswith("DEC-") and int(dec_str.split("-")[1]) >= 161
-        assert w67["total_registered_gates"] == 26
+        assert w67["total_registered_gates"] == 27
         assert w67["total_published_arms"] == 12
-        for g_exp in ("GATE-46", "GATE-47", "GATE-48", "GATE-49", "GATE-50", "GATE-51"):
+        for g_exp in ("GATE-46", "GATE-47", "GATE-48", "GATE-49", "GATE-50", "GATE-51", "GATE-52"):
             assert any(item.startswith(f"{g_exp} ") for item in w67["registered_companion_gates_wave6_to_postwave7"])
 
     if DECISIONS_LOG.exists():

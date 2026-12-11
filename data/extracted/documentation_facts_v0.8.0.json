@@ -1,7 +1,7 @@
 {
   "schema_version": "0.8.0",
   "epistemic_status": "GENERATED_COMPUTATIONAL_FACTS_PHYSICAL_QUALIFICATION_PENDING",
-  "manifest_pin_count": 1793,
+  "manifest_pin_count": 1797,
   "discovery_manifest": {
     "jsonl_rows": 7733,
     "unique_pubmed_pmids": 7733,
@@ -660,17 +660,17 @@
     "data/extracted/9701263.json": "850d97e396adbbbb43f61f0c860244ed657ace2d5c5e191759a82126eaf0e740",
     "data/extracted/9734483.json": "7f01f228aad5898b9c2ae894dde4cf1727cb2ab519e9e63d73ffd2d458e4fbe8",
     "data/raw/layer2_genomic_and_jaspar_reference.json": "224409b79e6d37676b35f59e6061e6882b255a1afbd9d7ca8adfee2f33492756",
-    "data/protocols/blueprint_spec_registry.json": "5c3dd324731eb7ce85b3ff222d953cf9e261ac2d72b306ede9200d99093ddff6",
+    "data/protocols/blueprint_spec_registry.json": "1312c93ef58999c948bfec87eaa9ca4a0755a68340401b1cfdb47f611b7fd355",
     "data/extracted/iip0078_pw_base_scale_rank_invariance_v0.9.1.json": "fe703f0739ec3f64190856c2f1c2a2de74766fd82e17b987629abafb738ecbdb"
   },
   "blueprint_spec_registry": {
     "versioning": {
       "baseline_schema_version": "v0.8.0",
       "baseline_release_date": "2026-11-01",
-      "latest_iip": "IIP-0080",
-      "latest_decision": "DEC-162",
-      "draft_revision": "v0.8.0-iip0080",
-      "last_updated": "2026-12-10"
+      "latest_iip": "IIP-0081",
+      "latest_decision": "DEC-163",
+      "draft_revision": "v0.8.0-iip0081",
+      "last_updated": "2026-12-11"
     },
     "counts": {
       "ceg_studies": 1259,
@@ -680,11 +680,11 @@
       "ceg_outcomes": 14397,
       "ceg_links": 2602,
       "ceg_screened": 4015,
-      "graveyard_total": 42,
+      "graveyard_total": 43,
       "graveyard_grid": 10,
-      "graveyard_offgrid": 32,
+      "graveyard_offgrid": 33,
       "graveyard_block": 28,
-      "graveyard_warn": 14,
+      "graveyard_warn": 15,
       "pdb_structures_verified": 15,
       "alphafold_structures_verified": 2,
       "designs_grid_total": 2160,
@@ -694,9 +694,9 @@
       "open_designs_count": 4,
       "reference_designs_count": 6,
       "track2_v2_staged_followon_count": 2,
-      "stage0_shadow_topology_gates_count": 26,
+      "stage0_shadow_topology_gates_count": 27,
       "stage0_shadow_topology_arms_count": 12,
-      "track2_governance_gates_added": 5
+      "track2_governance_gates_added": 6
     }
   },
   "corpus": {

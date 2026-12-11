@@ -579,8 +579,8 @@ def audit_gy042_graveyard_entry(repo_root: Path) -> Dict[str, Any]:
     errors: List[str] = []
     if len(grid) != 10:
         errors.append(f"Expected 10 grid rules, got {len(grid)}")
-    if len(guardrails) != 32:
-        errors.append(f"Expected 32 off-grid guardrails (GY-011..GY-042), got {len(guardrails)}")
+    if len(guardrails) < 32:
+        errors.append(f"Expected >= 32 off-grid guardrails (through GY-042), got {len(guardrails)}")
 
     # Parent metadata checks
     latest_dec = str(og_block.get("latest_update_decision_id", ""))

@@ -1,7 +1,7 @@
 {
  "_meta": {
   "purpose": "offline snapshot for tests/test_citations_resolve.py; bibliographic facts only (first author, year, journal, title)",
-  "retrieved": "2026-12-10",
+  "retrieved": "2026-12-11",
   "source": "NCBI E-utilities esummary (db=pubmed)"
  },
  "pmids": {
@@ -1318,6 +1318,12 @@
    "journal": "Cell Death Dis",
    "pubdate_year": "2012",
    "title": "Necrostatin-1 analogues: critical issues on the specificity, activity and in vivo use in experimental disease models."
+  },
+  "23228393": {
+   "first_author": "Zhao L",
+   "journal": "Hum Immunol",
+   "pubdate_year": "2013",
+   "title": "β2-Microglobulin-free HLA-G activates natural killer cells by increasing cytotoxicity and proinflammatory cytokine production."
   },
   "23274902": {
    "first_author": "Piemonti L",
@@ -2711,6 +2717,12 @@
    "pubdate_year": "2019",
    "title": "PD-L1:CD80 Cis-Heterodimer Triggers the Co-stimulatory Receptor CD28 While Repressing the Inhibitory PD-1 and CTLA-4 Pathways."
   },
+  "31767837": {
+   "first_author": "Koenig A",
+   "journal": "Nat Commun",
+   "pubdate_year": "2019",
+   "title": "Missing self triggers NK cell-mediated chronic vascular rejection of solid organ transplants."
+  },
   "31782946": {
    "first_author": "Verougstraete N",
    "journal": "Clin Chem Lab Med",
@@ -3539,6 +3551,12 @@
    "pubdate_year": "2023",
    "title": "BCL-XL Overexpression Protects Pancreatic β-Cells against Cytokine- and Palmitate-Induced Apoptosis."
   },
+  "37038186": {
+   "first_author": "Bogomiakova ME",
+   "journal": "Stem Cell Res Ther",
+   "pubdate_year": "2023",
+   "title": "iPSC-derived cells lack immune tolerance to autologous NK-cells due to imbalance in ligands for activating and inhibitory NK-cell receptors."
+  },
   "37040771": {
    "first_author": "Zhu H",
    "journal": "Dev Cell",
@@ -3976,6 +3994,12 @@
    "journal": "Cell",
    "pubdate_year": "2024",
    "title": "Transplantation of chemically induced pluripotent stem-cell-derived islets under abdominal anterior rectus sheath in a type 1 diabetes patient."
+  },
+  "39368806": {
+   "first_author": "Zhang SQ",
+   "journal": "Blood Adv",
+   "pubdate_year": "2025",
+   "title": "Universal protection of allogeneic T-cell therapies from natural killer cells via CD300a agonism."
   },
   "39382088": {
    "first_author": "Yan T",
@@ -4542,6 +4566,12 @@
    "journal": "N Engl J Med",
    "pubdate_year": "2026",
    "title": "Long-Term Survival of Hypoimmune Allogeneic Islets without Immunosuppression."
+  },
+  "42518355": {
+   "first_author": "Chang YH",
+   "journal": "Front Cell Dev Biol",
+   "pubdate_year": "2026",
+   "title": "Extending the residence period of allogeneic iPSC-derived invariant natural killer T cells in humanized mice by editing HLA class I expression."
   },
   "42523425": {
    "first_author": "Dattoli AA",

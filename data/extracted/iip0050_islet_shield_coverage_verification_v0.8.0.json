@@ -663,7 +663,7 @@
     "gy010_logit_delta_preserved": true,
     "gy010_severity_preserved": true,
     "gy010_grid_entry_count": 10,
-    "offgrid_guardrail_count": 32,
+    "offgrid_guardrail_count": 33,
     "gy010_iip0050_addendum_synced": true,
     "decision_tree_gate32_block_synced": true
   },

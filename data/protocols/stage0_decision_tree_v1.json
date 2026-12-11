@@ -4245,12 +4245,12 @@
   },
   "stage0_wave6_wave7_and_master_gate_topology_v0_9_1_dec150": {
     "decision_id": "DEC-150",
-    "latest_amendment_decision_id": "DEC-162",
+    "latest_amendment_decision_id": "DEC-163",
     "mode": "READ_ONLY_SHADOW_MODE",
     "release_authorizing": false,
     "authority_scope": "SHADOW_DIAGNOSTIC_ONLY",
     "live_odds_delta_pp": 0.0,
-    "total_registered_gates": 26,
+    "total_registered_gates": 27,
     "total_published_arms": 12,
     "master_topology_path": "data/protocols/stage0_master_gate_topology_v0.9.1.json",
     "verifier_script_path": "scripts/verify_stage0_master_gate_topology.py",
@@ -4274,7 +4274,8 @@
       "GATE-48 (IIP-0074 / DEC-156; amended IIP-0080 / DEC-162 / GY-042): Track 2 v2 Safe Harbors OSH-1/OSH-2, PD4 AAV6 4-Allele Diploid Registry & 100% Human OpenSwitch-2 — with additive G48-02 disaggregated per-switch-layer, paired per-clone Day-60 methylation/retention reporting (n >= 3 clones/bank), post-Day-60 longitudinal durability tracking, conditional EEF1A1_230_HARD_V2 backup promoter contingency (CDK1_300 barred under GY-002), and full phi in [0, 1] sensitivity verifier (scripts/verify_iip0080_shared_switch_promoter_phi_sensitivity.py; +0.00 pp live odds)",
       "GATE-49 (IIP-0075 / DEC-157): Track 2 v2 CRISPR-Free OpenFokI-Het-v1 + Modular_6F_C2H2_ZFP_PreSelection Editing & ZFN Off-Target Protocol",
       "GATE-50 (IIP-0076 / DEC-158): Track 2 v2 Earned-Only Portfolio Stratification, Wave-3 Biologic Re-Entry (GY-041) & Optional Thymoglobuline MELD-ATG Consent",
-      "GATE-51 (IIP-0077 / DEC-159): Resting CD47 Soft-Cliff Waiver Governance (GY-018 4-Part Scope, External QA Ledger) & Strictly Non-Waivable Macrophage Phagocytosis"
+      "GATE-51 (IIP-0077 / DEC-159): Resting CD47 Soft-Cliff Waiver Governance (GY-018 4-Part Scope, External QA Ledger) & Strictly Non-Waivable Macrophage Phagocytosis",
+      "GATE-52 (IIP-0081 / DEC-163 / GY-043 / OQ-021; sub-gate GATE-46-ONULL): Cloak-Free Class-I-Null Open-Arm (Open-N / O-Null-v2 & Arm-Z-Open-EP) Innate NK Cytotoxicity (Resting + IFN-gamma Primed, n >= 6 CMV-Serotyped Donors, <= 15% Point / <= 20% U95) & Strictly Non-Waivable Macrophage Phagocytosis (n >= 3 Donors, <= 10% Point / <= 15% U95), Mandatory Receptor/Ligand Stratification & Exact H2 x phi_inc Sensitivity Replay (scripts/verify_iip0081_onull_innate_gate_and_h2_sensitivity.py; +0.00 pp Live Odds)"
     ],
     "provenance_linked_comparator_notes": [
       "IIP-0037 (SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md)",

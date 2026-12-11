@@ -91,8 +91,8 @@
     "all_off_grid_ids_unique": true,
     "errors": [],
     "graveyard_grid_count": 10,
-    "graveyard_off_grid_count": 32,
-    "graveyard_total_count": 42,
+    "graveyard_off_grid_count": 33,
+    "graveyard_total_count": 43,
     "gy042_audit_verified": true,
     "gy042_guardrail_id": "OFFGRID_GUARD_031_SHARED_PROMOTER_SWITCH_CORRELATION_UNMEASURED",
     "gy042_pmids": [
@@ -104,11 +104,11 @@
     "gy042_present": true,
     "gy042_severity_level": "WARN",
     "parent_contribution_id_includes_iip0080": true,
-    "parent_latest_update_decision_id": "DEC-162"
+    "parent_latest_update_decision_id": "DEC-163"
   },
   "live_odds_delta_pp": 0.0,
   "mode": "READ_ONLY_SHADOW_MODE",
-  "portable_payload_sha256": "729ab52113b9f3d2542405dc9207c32fbfb8d3458db39ff4922d2950ad627f95",
+  "portable_payload_sha256": "260db8f480895cde39f5fdebd5d2455f5f627189878050de08169ee25a937e4b",
   "proposal_3_pre_lab_donor_mutation": "DEFERRED_CONDITIONAL_STAGE0_CONTINGENCY_EEF1A1_230_HARD_V2_ONLY",
   "proposal_4_numeric_gate48_penalty_pp": 0.0,
   "release_authorizing": false,

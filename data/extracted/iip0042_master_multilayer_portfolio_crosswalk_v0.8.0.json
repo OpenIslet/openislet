@@ -12164,16 +12164,16 @@
       "interpretation_notice": "Feasible cross-stage dependence sensitivity bounds (NOT sampling confidence intervals and NOT cure probabilities). Published cross-stage-independent points are retained; do NOT replace them with pessimistic endpoints as new point estimates. Policy comparisons between modular and locked use paired outcomes under the same joint distribution."
     }
   },
-  "portable_payload_sha256": "39613474d3715e228677c267b484d9818eb96f55205a18d648cbc96ed53dce04",
+  "portable_payload_sha256": "9a24e0bbc60a134288a9ba5c9ed2590768900caa1aec829a8f8d49478426537f",
   "gate30_tos_quarantine_audit": {
     "inventory_source": "manifest_json_verified",
     "manifest_scan_mode": "PUBLIC_ALLOWLIST_MANIFEST",
     "declared_manifest_sha256_and_disk_membership_verified": true,
-    "manifest_sha256_digests_verified_count": 1010,
+    "manifest_sha256_digests_verified_count": 1014,
     "exact_public_disk_membership_verified": true,
     "public_disk_membership_scope": "PUBLIC_BUNDLE_ROOT_OR_ALLOWLIST_TREE_VERIFIED",
     "inventory_trust_boundary_note": "Verifies every manifest-declared public artifact's exact SHA-256 digest and byte size against manifest.json, enforces zero unmanifested extra files across the public bundle root (or across all allowlisted public paths in a local checkout), and independently verifies the 17 hardcoded pre-Wave-5 structure SHA-256 pins and 23 declared Wave-5 public files plus 4 DEC blocks; cryptographic authentication of the root manifest.json file itself depends on external release verification rather than self-reference.",
-    "public_manifest_files_scanned": 1010,
+    "public_manifest_files_scanned": 1014,
     "authorized_pre_wave5_coordinate_files_expected_count": 17,
     "authorized_pre_wave5_coordinate_files_verified_count": 17,
     "authorized_pre_wave5_coordinate_sha256_verified": true,

@@ -1,0 +1,331 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""
+Permanent CI regression suite for IIP-0081 / DEC-163 / GATE-52 (`GATE-46-ONULL`) / GY-043 / OQ-021:
+Cloak-Free Class-I-Null Open-Arm (`Open-N` / `O-Null-v2` & `Arm-Z-Open-EP`) Innate NK Cytotoxicity &
+Macrophage Phagocytosis Companion Gate, Baseline A10 Reconciliation, and Exact `H2 x phi_inc` Replay.
+
+Verifies:
+  1. Pure-stdlib AST hygiene, zero `ast.Assert`, zero bare `except:`, and Zero-LIMS-Touch SHA pins.
+  2. Exact A10 baseline reconciliation (`63.7079` -> `63.71%` modular, `59.2798` -> `59.28%` locked),
+     verified Hurdle-2 ordinal inversion (`80% > 78%`), exact `H2 x phi_inc` sensitivity slopes &
+     2.85x 2-Arm No-X amplification, `GY-043` audit, and `52/52` shadow evaluator self-tests.
+  3. Byte-exact `-B` vs `-O -B` CLI determinism, read-only `--check`, CRLF rejection, and
+     adversarial `--evaluate-gate52-record` CLI checks (waiver/tamper/duplicate-key/NaN rejection).
+  4. Live cross-producer integration: raw `SHADOW_DIAGNOSTIC_ONLY` `verify_iip0081` output is held
+     until wrapped in an authenticated `COMPONENT_QUALIFICATION_ONLY` archive custody envelope,
+     then passes `verify_stage0_master_gate_topology.evaluate_release_bundle(...)` on `Open-N` and
+     `Arm-Z-Open-EP`, while omission, failing `GATE-52`, tampered `fail_reasons`/CMV sums/waivers/
+     `subgate_id`/`live_odds_delta_pp`, and cross-arm use on `Open-S` / `A` all fail closed.
+  5. Manifest pins, `blueprint_spec_registry.json`, `stage0_master_gate_topology_v0.9.1.json`,
+     `stage0_decision_tree_v1.json`, `docs/GATE-52-ONULL-INNATE-NK-MACROPHAGE-PROTOCOL.md`,
+     `ISLET-1-BLUEPRINT.md`, and `docs/PROJECT-DECISIONS-LOG.md` (`DEC-163`).
+"""
+from __future__ import annotations
+
+import ast
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPT_PATH = ROOT / "scripts" / "verify_iip0081_onull_innate_gate_and_h2_sensitivity.py"
+RECEIPT_PATH = ROOT / "data" / "extracted" / "iip0081_onull_innate_gate_and_h2_sensitivity_v0.9.1.json"
+TOPO_SCRIPT = ROOT / "scripts" / "verify_stage0_master_gate_topology.py"
+TOPO_PATH = ROOT / "data" / "protocols" / "stage0_master_gate_topology_v0.9.1.json"
+REG_PATH = ROOT / "data" / "protocols" / "blueprint_spec_registry.json"
+MANIFEST_PATH = ROOT / "manifest.json"
+GATE52_DOC = ROOT / "docs" / "GATE-52-ONULL-INNATE-NK-MACROPHAGE-PROTOCOL.md"
+DECISIONS_LOG = ROOT / "docs" / "PROJECT-DECISIONS-LOG.md"
+
+
+def _sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _load_mod(path: Path, name: str):
+    spec = importlib.util.spec_from_file_location(name, str(path))
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_01_ast_pure_stdlib_zero_assert_zero_bare_except_and_frozen_pins() -> None:
+    tree = ast.parse(SCRIPT_PATH.read_text(encoding="utf-8"), filename=str(SCRIPT_PATH))
+    allowed_stdlib = {
+        "__future__", "argparse", "hashlib", "importlib", "json", "math", "pathlib", "re", "sys", "typing",
+    }
+    for node in ast.walk(tree):
+        assert not isinstance(node, ast.Assert), "Production verifier must not contain ast.Assert"
+        if isinstance(node, ast.ExceptHandler):
+            assert node.type is not None, "Bare except: handler forbidden"
+        elif isinstance(node, ast.Import):
+            for alias in node.names:
+                top = alias.name.split(".")[0]
+                assert top in allowed_stdlib, f"Non-stdlib import rejected: {alias.name}"
+                assert "wetlab_contract" not in alias.name
+        elif isinstance(node, ast.ImportFrom):
+            mod = (node.module or "").split(".")[0]
+            assert mod in allowed_stdlib, f"Non-stdlib from-import rejected: {node.module}"
+            assert "wetlab_contract" not in (node.module or "")
+
+    mod = _load_mod(SCRIPT_PATH, "openislet_iip0081_ci_t01")
+    for rel, expected in mod.FROZEN_SHA256_PINS.items():
+        assert _sha256_file(ROOT / rel) == expected, f"Frozen SHA pin drifted: {rel}"
+
+
+def test_02_receipt_a10_reconciliation_h2_x_phi_sweep_and_gy043_audit() -> None:
+    mod = _load_mod(SCRIPT_PATH, "openislet_iip0081_ci_t02")
+    rec = mod.build_verification_receipt(ROOT)
+    assert rec["all_checks_passed"] is True
+    assert rec["mode"] == "READ_ONLY_SHADOW_MODE"
+    assert rec["release_authorizing"] is False
+    assert rec["authority_scope"] == "SHADOW_DIAGNOSTIC_ONLY"
+    assert rec["live_odds_delta_pp"] == 0.0
+    assert rec["zero_lims_touch_compliant"] is True
+
+    # Blueprint & topology alignment audit
+    al = rec["blueprint_and_topology_alignment_audit"]
+    assert al["alignment_audit_verified"] is True
+    assert al["ordinal_inversion_vs_design_a_confirmed"] is True
+    assert al["open_n_zero_nk_ligands_confirmed"] is True
+    assert al["gate46_protocol_hla_e_mentions"] == 0
+    assert al["gate46_fto13_present"] is True
+    assert al["gate46_fto14_present"] is True
+    assert al["hla_e_absent_from_open_n_forbidden_modules"] is True
+    assert al["gate51_forbidden_on_open_n"] is True
+    assert al["gate52_registered_in_master_topology"] is True
+    assert "GATE-46-ONULL" in al["gate52_subgates"]
+    assert al["gate52_required_on_open_n"] is True
+    assert al["gate52_required_on_arm_z_open_ep"] is True
+    assert al["gate52_forbidden_on_other_10_arms"] is True
+
+    # A10 reconciliation & exact H2 x phi_inc sweep
+    sw = rec["h2_x_phi_sensitivity_and_a10_reconciliation"]
+    a10 = sw["a10_baseline_reconciliation"]
+    assert a10["published_63p71_59p28_reconciles_exact_2dp"] is True
+    assert a10["e3_3arm_phi_0p50_receipt_modular_pct_4dp"] == 63.7079
+    assert a10["e3_3arm_phi_0p50_receipt_locked_pct_4dp"] == 59.2798
+    assert sw["all_baseline_parity_verified"] is True
+    assert sw["all_h2_monotone_verified"] is True
+    assert sw["all_phi_monotone_verified"] is True
+    assert sw["single_arm_affine_linearity_verified"] is True
+    assert abs(sw["nox_to_3arm_h2_sensitivity_ratio"] - 2.8506) < 1e-4
+
+    s3 = sw["scenarios"]["E3_Earned_3Arm_Locked_ZD"]
+    assert s3["h2_grid"]["h2_0p80"]["phi_sweep"]["phi_0p50"]["modular_pct"] == 63.7079
+    assert s3["h2_grid"]["h2_0p78"]["phi_sweep"]["phi_0p50"]["modular_pct"] == 63.6059
+    assert s3["h2_grid"]["h2_0p60"]["phi_sweep"]["phi_0p50"]["modular_pct"] == 62.6882
+    assert s3["h2_grid"]["h2_0p00"]["phi_sweep"]["phi_0p50"]["modular_pct"] == 59.629
+    assert s3["slope_per_minus_0p10_h2_at_phi_0p50_modular_pp"] == -0.5099
+    assert s3["joint_stress_h2_0p60_phi_0p75"]["modular_pct"] == 59.6498
+
+    s2 = sw["scenarios"]["E3_Earned_2Arm_noX_ZD"]
+    assert s2["h2_grid"]["h2_0p80"]["phi_sweep"]["phi_0p50"]["modular_pct"] == 61.8795
+    assert s2["h2_grid"]["h2_0p60"]["phi_sweep"]["phi_0p50"]["modular_pct"] == 58.9727
+    assert s2["h2_grid"]["h2_0p00"]["phi_sweep"]["phi_0p50"]["modular_pct"] == 50.2524
+    assert s2["slope_per_minus_0p10_h2_at_phi_0p50_modular_pp"] == -1.4534
+    assert s2["joint_stress_h2_0p60_phi_0p75"]["modular_pct"] == 57.3647
+
+    s5 = sw["scenarios"]["E3_Staged_5Arm_FollowOn_ZD"]
+    assert s5["h2_grid"]["h2_0p80"]["phi_sweep"]["phi_0p50"]["modular_pct"] == 66.8688
+    assert s5["h2_grid"]["h2_0p60"]["phi_sweep"]["phi_0p50"]["modular_pct"] == 65.9931
+    assert s5["h2_grid"]["h2_0p00"]["phi_sweep"]["phi_0p50"]["modular_pct"] == 62.8368
+    assert s5["single_arm_affine_max_err_pp"] is None
+
+    # GY-043 audit & internal self-tests
+    gy = rec["gy043_graveyard_audit"]
+    assert gy["gy043_audit_verified"] is True
+    assert gy["graveyard_grid_count"] == 10
+    assert gy["graveyard_off_grid_count"] >= 33
+    assert gy["graveyard_total_count"] >= 43
+    assert gy["gy043_severity_level"] == "WARN"
+    assert len(gy["gy043_pmids"]) == 9
+    assert rec["gate52_shadow_evaluator_self_tests"]["all_passed"] is True
+    assert rec["gate52_shadow_evaluator_self_tests"]["total"] >= 52
+    import re
+    assert not re.search(r":\s*-0\.0(?:,|\s|$)", RECEIPT_PATH.read_text(encoding="utf-8"))
+
+
+def test_03_b_vs_ob_determinism_crlf_guard_and_gate52_cli_adversarial(tmp_path: Path) -> None:
+    env = dict(os.environ)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    r_b = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT_PATH), "--check"],
+        cwd=str(ROOT), env=env, capture_output=True, text=True, check=False,
+    )
+    r_ob = subprocess.run(
+        [sys.executable, "-O", "-B", str(SCRIPT_PATH), "--check"],
+        cwd=str(ROOT), env=env, capture_output=True, text=True, check=False,
+    )
+    assert r_b.returncode == 0, r_b.stderr
+    assert r_ob.returncode == 0, r_ob.stderr
+    assert r_b.stdout == r_ob.stdout
+
+    # CRLF receipt must fail closed
+    crlf_copy = tmp_path / "crlf_receipt.json"
+    crlf_copy.write_bytes(RECEIPT_PATH.read_bytes().replace(b"\n", b"\r\n"))
+    r_crlf = subprocess.run(
+        [sys.executable, "-O", "-B", str(SCRIPT_PATH), "--check", "--out", str(crlf_copy)],
+        cwd=str(ROOT), env=env, capture_output=True, text=True, check=False,
+    )
+    assert r_crlf.returncode != 0
+
+    mod = _load_mod(SCRIPT_PATH, "openislet_iip0081_ci_t03")
+
+    def _run_eval(text: str, fname: str) -> subprocess.CompletedProcess:
+        p = tmp_path / fname
+        p.write_text(text, encoding="utf-8")
+        return subprocess.run(
+            [sys.executable, "-O", "-B", str(SCRIPT_PATH), "--evaluate-gate52-record", str(p)],
+            cwd=str(ROOT), env=env, capture_output=True, text=True, check=False,
+        )
+
+    # 1. Clean valid GATE-52 record passes via CLI
+    rc_ok = _run_eval(json.dumps(mod.make_synthetic_valid_gate52_record()), "good.json")
+    assert rc_ok.returncode == 0, rc_ok.stderr
+    out_ok = json.loads(rc_ok.stdout)
+    assert out_ok["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED"
+    assert out_ok["release_authorizing"] is False
+    assert out_ok["gy043_auto_revoked"] is False
+
+    # 2. NK waiver request rejected
+    bad_nk_wav = mod.make_synthetic_valid_gate52_record()
+    bad_nk_wav["nk_cytotoxicity"]["waiver_requested"] = True
+    rc_nkw = _run_eval(json.dumps(bad_nk_wav), "bad_nk_wav.json")
+    assert rc_nkw.returncode == 2
+    assert any("NK_CYTOTOXICITY_WAIVER_FORBIDDEN" in x for x in json.loads(rc_nkw.stdout)["fail_reasons"])
+
+    # 3. Donor-roster vs summary mean tampering rejected
+    bad_mean = mod.make_synthetic_valid_gate52_record()
+    for d in bad_mean["nk_cytotoxicity"]["donors"]:
+        d["ifng_primed_lysis_pct"] = 55.0
+    rc_mean = _run_eval(json.dumps(bad_mean), "bad_mean.json")
+    assert rc_mean.returncode == 2
+    assert any("MEAN_DISAGREES_WITH_DONORS" in x for x in json.loads(rc_mean.stdout)["fail_reasons"])
+
+    # 4. Duplicate keys & NaN rejected
+    assert _run_eval('{"lot_id": "A", "lot_id": "B"}', "dup.json").returncode != 0
+    assert _run_eval('{"lot_id": "A", "positive_control_nk_lysis_pct": NaN}', "nan.json").returncode != 0
+
+
+def test_04_live_cross_producer_gate52_into_master_topology_aggregator() -> None:
+    """Raw shadow GATE-52 output holds until wrapped in an authenticated COMPONENT_QUALIFICATION_ONLY custody envelope."""
+    mod81 = _load_mod(SCRIPT_PATH, "openislet_iip0081_ci_t04")
+    topo_mod = _load_mod(TOPO_SCRIPT, "openislet_topo_iip0081_ci_t04")
+    topo = json.loads(TOPO_PATH.read_text(encoding="utf-8"))
+
+    for arm_code, pid, route_id in (("Open-N", "O-Null-v2", "R2-Open"), ("Arm-Z-Open-EP", "Arm-Z-Open-EP", "4A-OpenV3")):
+        req = topo_mod.compute_required_gates(topo, arm_code=arm_code, route_id=route_id)["required_gates"]
+        assert "GATE-52" in req
+
+        lot_id = f"LOT-XPROD-{arm_code}"
+        raw_g52 = mod81.evaluate_gate52_onull_innate_record(
+            mod81.make_synthetic_valid_gate52_record(product_id=pid, lot_id=lot_id)
+        )
+        # 1. Unwrapped SHADOW_DIAGNOSTIC_ONLY record MUST be held (never silently promoted!)
+        shadow_only_rec = dict(raw_g52)
+        shadow_only_rec["evidence_tier"] = "AUTHENTICATED_ARCHIVED_WETLAB"
+        shadow_only_rec["archive_sha256"] = hashlib.sha256(f"xprod-shadow:{lot_id}".encode("utf-8")).hexdigest()
+        shadow_only_rec["bank_id"] = f"BANK-{pid[:12]}"
+        recs_sh = [topo_mod._mk_gate_receipt(g, lot_id, pid, route_id=route_id) for g in req if g != "GATE-52"]
+        recs_sh.append(shadow_only_rec)
+        ev_sh = topo_mod.evaluate_release_bundle(
+            {"lot_id": lot_id, "arm_code": arm_code, "product_id": pid, "route_id": route_id, "gate_receipts": recs_sh},
+            topo,
+        )
+        assert ev_sh["shadow_bundle_consistent"] is False
+        assert any("SHADOW_DIAGNOSTIC_ONLY" in x or "NON_CLINICAL_SCOPE" in x for x in ev_sh["hold_reasons"] + ev_sh["hard_violations"])
+
+        # 2. Wrapping in an authenticated COMPONENT_QUALIFICATION_ONLY custody envelope passes
+        wrapped_g52 = dict(raw_g52)
+        wrapped_g52["authority_scope"] = "COMPONENT_QUALIFICATION_ONLY"
+        wrapped_g52["evidence_tier"] = "AUTHENTICATED_ARCHIVED_WETLAB"
+        wrapped_g52["archive_sha256"] = hashlib.sha256(f"xprod:{lot_id}".encode("utf-8")).hexdigest()
+        wrapped_g52["bank_id"] = f"BANK-{pid[:12]}"
+
+        recs = [topo_mod._mk_gate_receipt(g, lot_id, pid, route_id=route_id) for g in req if g != "GATE-52"]
+        recs.append(wrapped_g52)
+        ev = topo_mod.evaluate_release_bundle(
+            {"lot_id": lot_id, "arm_code": arm_code, "product_id": pid, "route_id": route_id, "gate_receipts": recs},
+            topo,
+        )
+        assert ev["shadow_bundle_consistent"] is True, f"{arm_code}: {ev['hard_violations']} / {ev['hold_reasons']}"
+
+        # 3. Failing GATE-52 from verify_iip0081 rejected by topology
+        bad_in = mod81.make_synthetic_valid_gate52_record(product_id=pid, lot_id=f"{lot_id}-FAIL")
+        bad_in["macrophage_phagocytosis"]["mean_phagocytosis_pct"] = 18.0
+        bad_in["macrophage_phagocytosis"]["u95_phagocytosis_pct"] = 22.0
+        bad_g52 = mod81.evaluate_gate52_onull_innate_record(bad_in)
+        bad_g52["authority_scope"] = "COMPONENT_QUALIFICATION_ONLY"
+        bad_g52["evidence_tier"] = "AUTHENTICATED_ARCHIVED_WETLAB"
+        bad_g52["archive_sha256"] = hashlib.sha256(f"xprod-fail:{lot_id}".encode("utf-8")).hexdigest()
+        bad_g52["bank_id"] = f"BANK-{pid[:12]}"
+        recs_f = [topo_mod._mk_gate_receipt(g, f"{lot_id}-FAIL", pid, route_id=route_id) for g in req if g != "GATE-52"]
+        recs_f.append(bad_g52)
+        ev_f = topo_mod.evaluate_release_bundle(
+            {"lot_id": f"{lot_id}-FAIL", "arm_code": arm_code, "product_id": pid, "route_id": route_id, "gate_receipts": recs_f},
+            topo,
+        )
+        assert ev_f["shadow_bundle_consistent"] is False
+        assert any("GATE_DID_NOT_PASS: GATE-52" in v for v in ev_f["hard_violations"])
+
+        # 4. Tampered passing GATE-52 carrying fail_reasons / CMV sum mismatch / string waiver / spoofed subgate_id fails closed
+        tamp_g52 = dict(wrapped_g52)
+        tamp_g52["fail_reasons"] = ["FAIL_INJECTED"]
+        tamp_g52["nk_cmv_pos_donors"] = 2
+        tamp_g52["nk_cmv_neg_donors"] = 2
+        tamp_g52["waiver_requested"] = "true"
+        tamp_g52["subgate_id"] = "GATE-46-DOPEN"
+        tamp_g52["live_odds_delta_pp"] = 5.0
+        recs_t = [topo_mod._mk_gate_receipt(g, lot_id, pid, route_id=route_id) for g in req if g != "GATE-52"]
+        recs_t.append(tamp_g52)
+        ev_t = topo_mod.evaluate_release_bundle(
+            {"lot_id": lot_id, "arm_code": arm_code, "product_id": pid, "route_id": route_id, "gate_receipts": recs_t},
+            topo,
+        )
+        assert ev_t["shadow_bundle_consistent"] is False
+        assert any("CONTAINS_FAIL_REASONS" in v for v in ev_t["hard_violations"])
+        assert any("NK_CMV_DONOR_SUM_MISMATCH" in v for v in ev_t["hard_violations"])
+        assert any("WAIVER_FORBIDDEN_OR_INVALID_TYPE" in v for v in ev_t["hard_violations"])
+        assert any("SPOOFED_OR_FOREIGN_SUBGATE_ID" in v for v in ev_t["hard_violations"])
+        assert any("NONZERO_OR_INVALID_LIVE_ODDS_DELTA" in v for v in ev_t["hard_violations"])
+
+
+def test_05_manifest_pins_registry_topology_docs_and_dec163_provenance() -> None:
+    assert RECEIPT_PATH.is_file()
+    assert GATE52_DOC.is_file()
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    artifacts = manifest.get("artifacts", {})
+    for rel in (
+        "docs/GATE-52-ONULL-INNATE-NK-MACROPHAGE-PROTOCOL.md",
+        "data/extracted/iip0081_onull_innate_gate_and_h2_sensitivity_v0.9.1.json",
+        "scripts/verify_iip0081_onull_innate_gate_and_h2_sensitivity.py",
+        "tests/test_iip0081_onull_innate_gate_and_h2_sensitivity.py",
+    ):
+        assert rel in artifacts, f"Missing manifest pin for {rel}"
+        assert artifacts[rel]["sha256"] == _sha256_file(ROOT / rel)
+
+    reg = json.loads(REG_PATH.read_text(encoding="utf-8"))
+    assert reg["counts"]["graveyard_total"] >= 43
+    assert reg["counts"]["graveyard_offgrid"] >= 33
+    assert reg["counts"]["stage0_shadow_topology_gates_count"] >= 27
+    assert any(item["id"] == "GY-043" and item["severity_level"] == "WARN" for item in reg["graveyard_catalog"])
+
+    topo = json.loads(TOPO_PATH.read_text(encoding="utf-8"))
+    assert "IIP-0081" in topo["community_iip_provenance_registry"]["merged_iips"]
+    assert topo["release_wide_registry_invariants"]["total_registered_gates"] >= 27
+    assert topo["release_wide_registry_invariants"]["graveyard_total_rules_exact"] >= 43
+
+    if DECISIONS_LOG.exists():
+        log_txt = DECISIONS_LOG.read_text(encoding="utf-8")
+        assert "## DEC-163 —" in log_txt
+        assert "IIP-0081" in log_txt
+        assert "GATE-52" in log_txt
+        assert "GY-043" in log_txt

@@ -860,6 +860,10 @@ def _generate_release_manifest() -> None:
         "data/extracted/iip0080_shared_switch_promoter_phi_sensitivity_v0.9.1.json",
         "scripts/verify_iip0080_shared_switch_promoter_phi_sensitivity.py",
         "tests/test_iip0080_shared_switch_promoter_phi_sensitivity.py",
+        "docs/GATE-52-ONULL-INNATE-NK-MACROPHAGE-PROTOCOL.md",
+        "data/extracted/iip0081_onull_innate_gate_and_h2_sensitivity_v0.9.1.json",
+        "scripts/verify_iip0081_onull_innate_gate_and_h2_sensitivity.py",
+        "tests/test_iip0081_onull_innate_gate_and_h2_sensitivity.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:

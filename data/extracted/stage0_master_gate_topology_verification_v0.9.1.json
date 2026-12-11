@@ -6,8 +6,8 @@
   "dag_verification": {
     "acyclic": true,
     "cycle_nodes": [],
-    "edge_count": 45,
-    "node_count": 26,
+    "edge_count": 47,
+    "node_count": 27,
     "topological_order": [
       "GATE-0V",
       "GATE-28",
@@ -24,6 +24,7 @@
       "GATE-30",
       "GATE-44",
       "GATE-47",
+      "GATE-52",
       "GATE-34",
       "GATE-49",
       "GATE-32",
@@ -42,10 +43,10 @@
   "frozen_core_gates_verified": 2,
   "graveyard_totals_verified": {
     "grid": 10,
-    "off_grid": 32,
-    "total": 42
+    "off_grid": 33,
+    "total": 43
   },
-  "latest_amendment_decision_id": "DEC-162",
+  "latest_amendment_decision_id": "DEC-163",
   "live_odds_delta_pp": 0.0,
   "mode": "READ_ONLY_SHADOW_MODE",
   "open_track_arms_verified": 6,
@@ -54,11 +55,11 @@
   "release_authorizing": false,
   "schema_version": "stage0_master_gate_topology_verification_v0.9.1",
   "self_tests_all_passed": true,
-  "self_tests_passed": 38,
-  "self_tests_total": 38,
-  "stage0_companion_gates_verified": 24,
+  "self_tests_passed": 39,
+  "self_tests_total": 39,
+  "stage0_companion_gates_verified": 25,
   "topology_path": "data/protocols/stage0_master_gate_topology_v0.9.1.json",
-  "topology_sha256": "1751ab7e6f37057fbb852d6bb8d6f892c004be596fd06d5d7d2715c462d64061",
+  "topology_sha256": "c4d361b9c7721b4dd46db8ccda019887a51fe0ad4c24742bda6ba3eec320253a",
   "total_arms_verified": 12,
   "wetlab_contract_sha256": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2"
 }

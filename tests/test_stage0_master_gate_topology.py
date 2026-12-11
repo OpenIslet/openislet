@@ -71,7 +71,7 @@ def test_02_topology_integrity_release_totals_and_shadow_governance() -> None:
     assert res["release_authorizing"] is False
     assert res["authority_scope"] == "SHADOW_DIAGNOSTIC_ONLY"
     assert res["live_odds_delta_pp"] == 0.0
-    assert res["stage0_companion_gates_verified"] == 24
+    assert res["stage0_companion_gates_verified"] == 25
     assert res["frozen_core_gates_verified"] == 2
     assert res["reference_arms_verified"] == 6
     assert res["open_track_arms_verified"] == 6
@@ -79,9 +79,9 @@ def test_02_topology_integrity_release_totals_and_shadow_governance() -> None:
     assert res["bidirectional_gate_coverage_verified"] is True
     assert res["bidirectional_arm_coverage_verified"] is True
     assert res["dag_verification"]["acyclic"] is True
-    assert res["dag_verification"]["node_count"] == 26
-    assert res["graveyard_totals_verified"] == {"grid": 10, "off_grid": 32, "total": 42}
-    assert res["self_tests_all_passed"] is True and res["self_tests_total"] >= 37
+    assert res["dag_verification"]["node_count"] == 27
+    assert res["graveyard_totals_verified"] == {"grid": 10, "off_grid": 33, "total": 43}
+    assert res["self_tests_all_passed"] is True and res["self_tests_total"] >= 38
     assert res["wetlab_contract_sha256"] == "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2"
 
     topo = json.loads(TOPO_PATH.read_text(encoding="utf-8"))

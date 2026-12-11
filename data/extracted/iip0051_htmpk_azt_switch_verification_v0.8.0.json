@@ -81,7 +81,7 @@
     "gate0v_is_ap1903_panlineage_only_confirmed": true,
     "gy002_severity_preserved": true,
     "gy002_grid_entry_count": 10,
-    "offgrid_guardrail_count": 32,
+    "offgrid_guardrail_count": 33,
     "gy002_iip0051_addendum_synced": true,
     "blueprint_design_y_d_and_htmpk_synced": true,
     "decision_tree_gate33_block_synced": true

@@ -1,0 +1,1375 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""
+IIP-0081 / DEC-163 / GATE-52 (`GATE-46-ONULL`) / GY-043 (`OFFGRID_GUARD_032`):
+Cloak-Free Class-I-Null Open-Arm (`Open-N` / `O-Null-v2` & `Arm-Z-Open-EP`) Innate
+NK Cytotoxicity & Macrophage Phagocytosis Companion Gate Verifier, Baseline A10
+Reconciliation, and Exact `H2 x phi_inc` Track 2 v2 Sensitivity Replay.
+
+Pure Python stdlib ONLY, ZERO `ast.Assert` nodes, ZERO bare `except:` handlers,
+ZERO disk writes during `--check`, strict duplicate-key & non-finite JSON
+rejection, deterministic `-B` vs `-O -B` parity, and strict Zero-LIMS-Touch /
+immutable Track 2 v2 wave preservation:
+  1. Verifies SHA-256 pins of frozen `scripts/wetlab_contract.py`,
+     `scripts/rank_islet1_stacks.py`, `scripts/verify_track2_v2_open80.py`,
+     `data/extracted/ws7_open80_receipt.json`,
+     `data/extracted/ws3_public_section9p1_metadata.json`, and
+     `data/extracted/ws6_4a_openv3_results.json` (0-byte untouched).
+  2. Audits `data/protocols/blueprint_spec_registry.json`,
+     `data/protocols/stage0_master_gate_topology_v0.9.1.json`,
+     `docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md`, and
+     `data/graveyard/idea_graveyard_v0.5.json` (`GY-043` / `DEC-163` / `IIP-0081`,
+     all 9 verified PMIDs, accurate FTO-13 vs FTO-14 remedy-space bounds).
+  3. Reconciles Issue #81 item A10 directly against `ws7_open80_receipt.json`
+     (`E3_Earned_3Arm_Locked_ZD/phi_0p50`: `modular_pct = 63.7079` -> `63.71%`,
+     `locked_pct = 59.2798` -> `59.28%`; `0.000000 pp` exact replay parity) and
+     documents the verified Hurdle-2 ordinal inversion (`Open-N` & `Arm-Z-Open-EP`
+     at `H2 = 80%` > Reference Design A at `H2 = 78%`).
+  4. Replays frozen `evaluate_earned_track2_v2_portfolio(...)` across
+     `H2 in {0.80, 0.78, 0.75, 0.70, 0.65, 0.60, 0.50, 0.40, 0.20, 0.00}` and
+     `phi_inc in {0.00, 0.25, 0.50, 0.75, 1.00}` (sequenced jointly against
+     `GY-042`'s `PGK1_300` correlation band) for Tier-1 3-Arm Core
+     (`E3_Earned_3Arm_Locked_ZD`), Tier-1 2-Arm No-X (`E3_Earned_2Arm_noX_ZD`),
+     and Tier-2 5-Arm Staged (`E3_Staged_5Arm_FollowOn_ZD`, shifting both
+     `O-Null-v2` and `Arm-Z-Open-EP` together), proving exact monotonicity and
+     exact 3-Arm / 2-Arm affine linearity in `H2`.
+  5. Provides a fail-closed read-only shadow evaluator (`release_authorizing = False`,
+     `authority_scope = "SHADOW_DIAGNOSTIC_ONLY"`, `live_odds_delta_pp = 0.0`)
+     for `GATE-52` (`GATE-46-ONULL`), separating non-waivable NK cytotoxicity
+     (`n >= 6` CMV-serotyped donors, `>= 2` CMV+, `>= 2` CMV-, paired resting &
+     IFN-gamma-primed `<= 15.0%` point / `<= 20.0%` U95), strictly non-waivable
+     macrophage phagocytosis (`n >= 3` donors, `<= 10.0%` point / `<= 15.0%` U95),
+     and positive-control / B2M-null surface-flow controls from mandatory reportable
+     stratifications (`NKG2A+/NKG2C-`, `NKG2C+/NKG2A-`, `CD16+`/`CD16-dim`,
+     `CMV+`/`CMV-`, and activating-ligand flow `PVR`/`NECTIN2`/`MICA`/`B7-H3`),
+     plus 52 executable internal self-tests.
+
+Usage:
+  PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/verify_iip0081_onull_innate_gate_and_h2_sensitivity.py --write-receipt
+  PYTHONDONTWRITEBYTECODE=1 python3 -O -B scripts/verify_iip0081_onull_innate_gate_and_h2_sensitivity.py --check
+  PYTHONDONTWRITEBYTECODE=1 python3 -O -B scripts/verify_iip0081_onull_innate_gate_and_h2_sensitivity.py --evaluate-gate52-record <record.json>
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.util
+import json
+import math
+from pathlib import Path
+import re
+import sys
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
+
+sys.dont_write_bytecode = True
+
+SCHEMA_VERSION = "iip0081_onull_innate_gate_and_h2_sensitivity_v0.9.1"
+DECISION_ID = "DEC-163"
+CONTRIBUTION_ID = "IIP-0081"
+GATE_ID = "GATE-52"
+SUBGATE_ID = "GATE-46-ONULL"
+GRAVEYARD_CARD_ID = "GY-043"
+GUARDRAIL_ID = "OFFGRID_GUARD_032_CLASS_I_NULL_ZERO_NK_LIGAND_UNGATED"
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+REPO_ROOT = SCRIPT_DIR.parent
+DEFAULT_RECEIPT_REL = "data/extracted/iip0081_onull_innate_gate_and_h2_sensitivity_v0.9.1.json"
+
+FROZEN_SHA256_PINS: Dict[str, str] = {
+    "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
+    "scripts/rank_islet1_stacks.py": "c05d5fe606219e88a72ca8de49cb97bf1d2a4760d595e5eacb690c714a9e357e",
+    "scripts/verify_track2_v2_open80.py": "d15a22a28d4595d931f8e499106674602887fa6c626b4610de6304c1e5184e53",
+    "data/extracted/ws7_open80_receipt.json": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
+    "data/extracted/ws3_public_section9p1_metadata.json": "24582cbe37dd243bc879eb844d41382951940962b8c2ecdd1e9f31abd0af7d7f",
+    "data/extracted/ws6_4a_openv3_results.json": "613bc7b28f07bbaddc9cb27c03965f514d10e1d9402ccd56ce17e93c613a34c6",
+}
+
+H2_GRID: Tuple[float, ...] = (0.80, 0.78, 0.75, 0.70, 0.65, 0.60, 0.50, 0.40, 0.20, 0.00)
+PHI_GRID: Tuple[float, ...] = (0.00, 0.25, 0.50, 0.75, 1.00)
+
+SWEEP_SCENARIO_SPECS: Tuple[Tuple[str, str, str], ...] = (
+    ("E3_Earned_3Arm_Locked_ZD", "frozen_deliverable_earned_core_3arm", "scenarios"),
+    ("E3_Earned_2Arm_noX_ZD", "frozen_deliverable_earned_core_3arm", "sensitivities"),
+    ("E3_Staged_5Arm_FollowOn_ZD", "conditional_staged_follow_on_5arm", "scenarios"),
+)
+
+EXPECTED_GY043_PMIDS: Tuple[str, ...] = (
+    "34407395",
+    "28504668",
+    "36170817",
+    "39368806",
+    "42518355",
+    "31767837",
+    "37038186",
+    "23228393",
+    "40757665",
+)
+
+GATE52_ELIGIBLE_PRODUCTS = frozenset({"O-Null-v2", "Open-N", "Arm-Z-Open-EP"})
+GATE52_VALID_GATE_SOURCES = frozenset({"GATE-52", "GATE-46-ONULL"})
+REQUIRED_ACTIVATING_LIGANDS = ("PVR", "NECTIN2", "MICA", "B7-H3")
+REQUIRED_NK_SUBSETS = ("NKG2A_POS_NKG2C_NEG", "NKG2C_POS_NKG2A_NEG")
+REQUIRED_CD16_SUBSETS = ("CD16_POS", "CD16_DIM")
+REQUIRED_CMV_STRATA = ("CMV_POS", "CMV_NEG")
+
+MAX_NK_LYSIS_POINT_PCT = 15.0
+MAX_NK_LYSIS_U95_PCT = 20.0
+MIN_NK_DONORS = 6
+MIN_CMV_POS_DONORS = 2
+MIN_CMV_NEG_DONORS = 2
+MAX_PHAGO_POINT_PCT = 10.0
+MAX_PHAGO_U95_PCT = 15.0
+MIN_PHAGO_DONORS = 3
+MIN_POS_CTRL_LYSIS_PCT = 30.0
+MAX_SURFACE_RESIDUAL_HLA_PCT = 2.0
+
+_STUDENT_T_95_ONE_SIDED_TABLE: Dict[int, float] = {
+    1: 6.313752, 2: 2.919986, 3: 2.353363, 4: 2.131847, 5: 2.015048,
+    6: 1.943180, 7: 1.894579, 8: 1.859548, 9: 1.833113, 10: 1.812461,
+    11: 1.795885, 12: 1.782288, 13: 1.770933, 14: 1.761310, 15: 1.753050,
+    16: 1.745884, 17: 1.739607, 18: 1.734064, 19: 1.729133, 20: 1.724718,
+    21: 1.720743, 22: 1.717144, 23: 1.713872, 24: 1.710882, 25: 1.708141,
+    26: 1.705618, 27: 1.703288, 28: 1.701131, 29: 1.699127, 30: 1.697261,
+}
+
+
+def _student_t_95_one_sided(df: int) -> float:
+    if df <= 0:
+        return 1.644854
+    if df in _STUDENT_T_95_ONE_SIDED_TABLE:
+        return _STUDENT_T_95_ONE_SIDED_TABLE[df]
+    z = 1.6448536269514722
+    v = float(df)
+    return (
+        z
+        + (z**3 + z) / (4.0 * v)
+        + (5.0 * z**5 + 16.0 * z**3 + 3.0 * z) / (96.0 * v * v)
+        + (3.0 * z**7 + 19.0 * z**5 + 17.0 * z**3 - 15.0 * z) / (384.0 * v**3)
+    )
+
+
+def _empirical_mean_and_u95(vals: Sequence[float]) -> Tuple[float, float]:
+    n = len(vals)
+    mean_v = sum(vals) / n
+    if n < 2:
+        return mean_v, mean_v
+    var_v = sum((x - mean_v) ** 2 for x in vals) / (n - 1)
+    se_v = math.sqrt(var_v / n)
+    return mean_v, mean_v + _student_t_95_one_sided(n - 1) * se_v
+
+
+def require(cond: bool, msg: str) -> None:
+    if not cond:
+        raise RuntimeError(f"FAIL-CLOSED IIP-0081 ERROR: {msg}")
+
+
+def _sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _sha256_file(path: Path) -> str:
+    require(path.is_file(), f"Missing required file: {path}")
+    return _sha256_bytes(path.read_bytes())
+
+
+def _no_dup_object_pairs_hook(pairs: Sequence[Tuple[str, Any]]) -> Dict[str, Any]:
+    out: Dict[str, Any] = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"Duplicate JSON object key rejected: {k!r}")
+        out[k] = v
+    return out
+
+
+def _reject_non_finite_constant(token: str) -> Any:
+    raise ValueError(f"Non-finite JSON constant rejected: {token!r}")
+
+
+def _load_json_strict_text(raw: str, label: str = "<string>") -> Any:
+    try:
+        return json.loads(
+            raw,
+            object_pairs_hook=_no_dup_object_pairs_hook,
+            parse_constant=_reject_non_finite_constant,
+        )
+    except Exception as exc:
+        raise ValueError(f"Strict JSON parse failed for {label}: {exc}") from exc
+
+
+def _load_json_strict(path: Path) -> Any:
+    require(path.is_file(), f"Missing JSON file: {path}")
+    return _load_json_strict_text(path.read_text(encoding="utf-8"), str(path))
+
+
+def _is_finite_real(val: Any) -> bool:
+    return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(float(val))
+
+
+def _is_clean_nonempty_str(val: Any) -> bool:
+    return isinstance(val, str) and bool(val.strip()) and val == val.strip()
+
+
+def _verify_frozen_pins(repo_root: Path) -> Dict[str, Dict[str, Any]]:
+    out: Dict[str, Dict[str, Any]] = {}
+    for rel, expected in FROZEN_SHA256_PINS.items():
+        path = repo_root / rel
+        actual = _sha256_file(path)
+        require(
+            actual == expected,
+            f"Frozen pin SHA-256 mismatch for {rel}: actual={actual}, expected={expected}",
+        )
+        out[rel] = {"sha256": actual, "expected_sha256": expected, "matched": True}
+    return out
+
+
+def _load_ws7_module(repo_root: Path) -> Any:
+    script_path = repo_root / "scripts" / "verify_track2_v2_open80.py"
+    require(script_path.is_file(), f"Missing frozen Track 2 v2 verifier: {script_path}")
+    spec = importlib.util.spec_from_file_location("openislet_ws7_open80_iip0081", script_path)
+    require(spec is not None and spec.loader is not None, "Failed to load verify_track2_v2_open80 spec")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def audit_blueprint_and_topology_alignment(repo_root: Path) -> Dict[str, Any]:
+    reg = _load_json_strict(repo_root / "data" / "protocols" / "blueprint_spec_registry.json")
+    topo = _load_json_strict(repo_root / "data" / "protocols" / "stage0_master_gate_topology_v0.9.1.json")
+    g46_md = (repo_root / "docs" / "GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md").read_text(encoding="utf-8")
+
+    # 1. Registry open-track and reference-track audit
+    ot = reg["design_catalog"]["open_track"]
+    open_arms_list = list(ot.get("core_public_families", [])) + list(ot.get("track2_v2_staged_followons", []))
+    open_by_id = {str(a["canonical_id"]): a for a in open_arms_list}
+    require("Open-N" in open_by_id and "Arm-Z-Open-EP" in open_by_id, "Missing Open-N or Arm-Z-Open-EP in registry")
+
+    tier1_arms = [a["canonical_id"] for a in open_arms_list if a.get("tier") == "tier1_locked_core"]
+    open_n = open_by_id["Open-N"]
+    arm_z = open_by_id["Arm-Z-Open-EP"]
+    open_c = open_by_id["Open-C"]
+    open_s = open_by_id["Open-S"]
+    o_mir = open_by_id["O-miR-Open"]
+
+    open_n_h2 = float(open_n["hurdles_pct"][1])
+    arm_z_h2 = float(arm_z["hurdles_pct"][1])
+    open_c_h2 = float(open_c["hurdles_pct"][1])
+    o_mir_h2 = float(o_mir["hurdles_pct"][1])
+    open_s_h2 = float(open_s["hurdles_pct"][1])
+
+    # Reference Design A H2 read dynamically from wave6_canonical_arm_manifest.json (not hardcoded)
+    w6_manifest = _load_json_strict(repo_root / "data" / "protocols" / "wave6_canonical_arm_manifest.json")
+    design_a_tuple = w6_manifest["design_a_strict_policy"]["wave6_governed_probability_tuple"]
+    ref_design_a_h2 = round(float(design_a_tuple[1]) * 100.0, 4)
+    ordinal_inversion_confirmed = bool(open_n_h2 > ref_design_a_h2 and arm_z_h2 > ref_design_a_h2)
+
+    open_n_constructs = [str(c) for c in open_n.get("declared_constructs", [])]
+    open_n_is_b2m_ciita_null = any("B2M_KO_CIITA_KO" in c for c in open_n_constructs)
+    open_n_zero_nk_ligands_confirmed = open_n_is_b2m_ciita_null and not any(
+        tok in c.upper() for c in open_n_constructs for tok in ("HLA-E", "HLA_E", "CD47", "HLA-G", "HLA_G", "HLA-C", "HLA_C")
+    )
+
+    # 2. GATE-46 protocol FTO-13 / HLA-E / ONULL audit (verifying FTO-13 does NOT ban HLA-E, FTO-14 covers B2M/HLA-II)
+    g46_hla_e_count = len(re.findall(r"HLA-E", g46_md, flags=re.I))
+    g46_fto13_present = "FTO-13" in g46_md
+    g46_fto14_present = "FTO-14" in g46_md
+
+    # 3. Topology audit: GATE-52 required on Open-N & Arm-Z-Open-EP, forbidden on all other 10 arms
+    gates_by_id = {str(g["gate_id"]): g for g in topo["gates"]}
+    g52_registered = GATE_ID in gates_by_id
+    g52_subgates = list(gates_by_id[GATE_ID].get("sub_gates", [])) if g52_registered else []
+    arm_mat = topo["arm_applicability_matrix"]
+
+    req_on_open_n = GATE_ID in set(arm_mat["Open-N"].get("required_base_gates", []))
+    req_on_arm_z = GATE_ID in set(arm_mat["Arm-Z-Open-EP"].get("required_base_gates", []))
+    g51_forb_on_open_n = "GATE-51" in set(arm_mat["Open-N"].get("forbidden_gates", []))
+    hla_e_in_open_n_forb_mods = any("HLA-E" in str(m).upper() or "HLA_E" in str(m).upper() for m in arm_mat["Open-N"].get("forbidden_modules", []))
+
+    other_10_arms_forbid_g52 = all(
+        GATE_ID in set(arm_mat[k].get("forbidden_gates", []))
+        and GATE_ID not in set(arm_mat[k].get("required_base_gates", []))
+        for k in arm_mat
+        if k not in ("Open-N", "Arm-Z-Open-EP")
+    )
+
+    audit_ok = bool(
+        tier1_arms == ["Open-S", "Open-N", "Open-C"]
+        and open_n_h2 == 80.0
+        and arm_z_h2 == 80.0
+        and open_c_h2 == 82.0
+        and o_mir_h2 == 82.0
+        and open_s_h2 == 92.0
+        and ordinal_inversion_confirmed
+        and open_n_zero_nk_ligands_confirmed
+        and g46_hla_e_count == 0
+        and g46_fto13_present
+        and g46_fto14_present
+        and g52_registered
+        and SUBGATE_ID in g52_subgates
+        and req_on_open_n
+        and req_on_arm_z
+        and g51_forb_on_open_n
+        and not hla_e_in_open_n_forb_mods
+        and other_10_arms_forbid_g52
+    )
+
+    return {
+        "tier1_locked_core_arms": tier1_arms,
+        "hurdle2_pct_comparison": {
+            "Reference_Design_A_HLAE_CD47_G38_G51": ref_design_a_h2,
+            "Open-N_O-Null-v2_cloak_free": open_n_h2,
+            "Arm-Z-Open-EP_cloak_free_tier2": arm_z_h2,
+            "Open-C_X-Open-v2_HLA_C": open_c_h2,
+            "O-miR-Open_unfused_HLA_G1": o_mir_h2,
+            "Open-S_D-Open-v2_autologous": open_s_h2,
+        },
+        "ordinal_inversion_vs_design_a_confirmed": ordinal_inversion_confirmed,
+        "open_n_zero_nk_ligands_confirmed": open_n_zero_nk_ligands_confirmed,
+        "gate46_protocol_hla_e_mentions": g46_hla_e_count,
+        "gate46_fto13_present": g46_fto13_present,
+        "gate46_fto14_present": g46_fto14_present,
+        "hla_e_absent_from_open_n_forbidden_modules": not hla_e_in_open_n_forb_mods,
+        "gate51_forbidden_on_open_n": g51_forb_on_open_n,
+        "gate52_registered_in_master_topology": g52_registered,
+        "gate52_subgates": g52_subgates,
+        "gate52_required_on_open_n": req_on_open_n,
+        "gate52_required_on_arm_z_open_ep": req_on_arm_z,
+        "gate52_forbidden_on_other_10_arms": other_10_arms_forbid_g52,
+        "alignment_audit_verified": audit_ok,
+    }
+
+
+def audit_gy043_graveyard_entry(repo_root: Path) -> Dict[str, Any]:
+    gy_doc = _load_json_strict(repo_root / "data" / "graveyard" / "idea_graveyard_v0.5.json")
+    grid = gy_doc.get("graveyard_entries")
+    og_block = gy_doc.get("off_grid_molecular_dead_end_guardrails")
+    require(isinstance(grid, list) and isinstance(og_block, Mapping), "Invalid graveyard JSON structure")
+    guardrails = og_block.get("guardrails")
+    require(isinstance(guardrails, list), "Missing guardrails list")
+
+    errors: List[str] = []
+    if len(grid) != 10:
+        errors.append(f"Expected 10 grid rules, got {len(grid)}")
+    if len(guardrails) < 33:
+        errors.append(f"Expected >= 33 off-grid guardrails (through GY-043), got {len(guardrails)}")
+
+    latest_dec = str(og_block.get("latest_update_decision_id", ""))
+    contrib_str = str(og_block.get("contribution_id", ""))
+    dec_nums = [int(m.group(1)) for m in re.finditer(r"(?<![A-Za-z0-9])DEC[_-](\d+)(?![0-9])", latest_dec)]
+    if not dec_nums or max(dec_nums) < 163:
+        errors.append(f"Parent latest_update_decision_id={latest_dec!r} must be >= DEC-163")
+    if CONTRIBUTION_ID not in contrib_str:
+        errors.append(f"Parent contribution_id={contrib_str!r} must include {CONTRIBUTION_ID}")
+
+    card_ids = [str(g.get("graveyard_card_id", "")) for g in guardrails]
+    guardrail_ids = [str(g.get("guardrail_id", "")) for g in guardrails]
+    if len(card_ids) != len(set(card_ids)):
+        errors.append("Duplicate graveyard_card_id detected")
+    if len(guardrail_ids) != len(set(guardrail_ids)):
+        errors.append("Duplicate guardrail_id detected")
+
+    matches = [g for g in guardrails if g.get("graveyard_card_id") == GRAVEYARD_CARD_ID]
+    gy043 = matches[0] if len(matches) == 1 else None
+    if len(matches) != 1:
+        errors.append(f"Expected exactly 1 {GRAVEYARD_CARD_ID} entry, found {len(matches)}")
+    else:
+        if gy043.get("guardrail_id") != GUARDRAIL_ID:
+            errors.append(f"Unexpected guardrail_id: {gy043.get('guardrail_id')!r}")
+        if gy043.get("severity_level") != "WARN":
+            errors.append(f"Severity must be WARN, got {gy043.get('severity_level')!r}")
+        if gy043.get("contribution_id") != CONTRIBUTION_ID:
+            errors.append(f"contribution_id mismatch: {gy043.get('contribution_id')!r}")
+        if gy043.get("decision_id") != DECISION_ID:
+            errors.append(f"decision_id mismatch: {gy043.get('decision_id')!r}")
+        if gy043.get("gate_id") != GATE_ID:
+            errors.append(f"gate_id must be {GATE_ID}, got {gy043.get('gate_id')!r}")
+        if gy043.get("status") != "REVOCABLE_PRECAUTIONARY_WARN_ZERO_SCORING_PENALTY":
+            errors.append(f"Unexpected status: {gy043.get('status')!r}")
+        pmids = [str(x) for x in (gy043.get("pmids") or [])]
+        if len(pmids) != len(EXPECTED_GY043_PMIDS) or set(pmids) != set(EXPECTED_GY043_PMIDS):
+            errors.append(f"GY-043 PMIDs mismatch: {pmids} vs {EXPECTED_GY043_PMIDS}")
+        summary = str(gy043.get("summary", ""))
+        for tok in ("GATE-52", "GATE-46-ONULL", "FTO-13", "FTO-14", "GY-009", "GY-037", "GY-041", "GY-042", "OQ-021", "63.7079", "59.2798"):
+            if tok not in summary:
+                errors.append(f"GY-043 summary missing required token {tok!r}")
+
+    return {
+        "graveyard_grid_count": len(grid),
+        "graveyard_off_grid_count": len(guardrails),
+        "graveyard_total_count": len(grid) + len(guardrails),
+        "parent_latest_update_decision_id": latest_dec,
+        "parent_contribution_id_includes_iip0081": CONTRIBUTION_ID in contrib_str,
+        "all_off_grid_ids_unique": len(card_ids) == len(set(card_ids)) and len(guardrail_ids) == len(set(guardrail_ids)),
+        "gy043_present": gy043 is not None,
+        "gy043_guardrail_id": gy043.get("guardrail_id") if gy043 else None,
+        "gy043_severity_level": gy043.get("severity_level") if gy043 else None,
+        "gy043_pmids": list(gy043.get("pmids") or []) if gy043 else [],
+        "errors": errors,
+        "gy043_audit_verified": len(errors) == 0,
+    }
+
+
+def replay_h2_x_phi_sensitivity_and_a10_reconciliation(repo_root: Path) -> Dict[str, Any]:
+    ws7_mod = _load_ws7_module(repo_root)
+    ws6_ing = ws7_mod.ingest_and_verify_ws6_4a_json(repo_root / "data" / "extracted" / "ws6_4a_openv3_results.json")
+    h4_1b = ws6_ing["recomputed_h4_distributions"]["4R_TwoGate_c4u0p960__model_1b_plus_4a"]
+    receipt = _load_json_strict(repo_root / "data" / "extracted" / "ws7_open80_receipt.json")
+    earned_root = receipt["earned_track2_v2_iip0073_0076"]
+
+    # Explicit Issue #81 A10 reconciliation directly from ws7_open80_receipt.json
+    e3_3arm_phi50_disk = earned_root["frozen_deliverable_earned_core_3arm"]["scenarios"]["E3_Earned_3Arm_Locked_ZD"]["phi_0p50"]
+    e3_2arm_phi50_disk = earned_root["frozen_deliverable_earned_core_3arm"]["sensitivities"]["E3_Earned_2Arm_noX_ZD"]["phi_0p50"]
+    e3_5arm_phi50_disk = earned_root["conditional_staged_follow_on_5arm"]["scenarios"]["E3_Staged_5Arm_FollowOn_ZD"]["phi_0p50"]
+
+    a10_reconciliation = {
+        "e3_3arm_phi_0p50_receipt_modular_pct_4dp": float(e3_3arm_phi50_disk["modular_pct"]),
+        "e3_3arm_phi_0p50_receipt_locked_pct_4dp": float(e3_3arm_phi50_disk["locked_pct"]),
+        "e3_3arm_phi_0p50_published_2dp": {
+            "modular_pct": round(float(e3_3arm_phi50_disk["modular_pct"]), 2),
+            "locked_pct": round(float(e3_3arm_phi50_disk["locked_pct"]), 2),
+        },
+        "e3_2arm_nox_phi_0p50_receipt_modular_pct_4dp": float(e3_2arm_phi50_disk["modular_pct"]),
+        "e3_2arm_nox_phi_0p50_receipt_locked_pct_4dp": float(e3_2arm_phi50_disk["locked_pct"]),
+        "e3_5arm_staged_phi_0p50_receipt_modular_pct_4dp": float(e3_5arm_phi50_disk["modular_pct"]),
+        "e3_5arm_staged_phi_0p50_receipt_locked_pct_4dp": float(e3_5arm_phi50_disk["locked_pct"]),
+        "published_63p71_59p28_reconciles_exact_2dp": (
+            round(float(e3_3arm_phi50_disk["modular_pct"]), 2) == 63.71
+            and round(float(e3_3arm_phi50_disk["locked_pct"]), 2) == 59.28
+        ),
+        "a10_resolution_note": (
+            "Published Tier-1 3-Arm Core 63.71% modular / 59.28% locked reconciles exactly to "
+            "ws7_open80_receipt.json E3_Earned_3Arm_Locked_ZD/phi_0p50 (modular_pct=63.7079, locked_pct=59.2798); "
+            "literal string search for '59.28' / '63.71' missed the 4-decimal-place floats."
+        ),
+    }
+
+    scenarios_out: Dict[str, Any] = {}
+    all_baseline_parity_ok = True
+    all_h2_monotone_ok = True
+    all_phi_monotone_ok = True
+    affine_linearity_ok = True
+
+    for code, tier_key, container_key in SWEEP_SCENARIO_SPECS:
+        sc = earned_root[tier_key][container_key][code]
+        arm_names = list(sc["arm_names"])
+        arm_map = sc["arm_marginals"]
+        regimen = str(sc["drug_regimen"])
+        drugs = list(sc["declared_drugs"])
+        ceilings = dict(sc["ceilings"])
+
+        grid_rows: Dict[str, Any] = {}
+        mod50_by_h2: List[Tuple[float, float]] = []
+        lck50_by_h2: List[Tuple[float, float]] = []
+
+        for h2 in H2_GRID:
+            h2_key = f"h2_{h2:.2f}".replace(".", "p")
+            arms: List[Dict[str, Any]] = []
+            shifted_arms: List[str] = []
+            for nm in arm_names:
+                row = json.loads(json.dumps(arm_map[nm]))
+                row["name"] = nm
+                if nm in ("O-Null-v2", "Arm-Z-Open-EP"):
+                    row["h2"] = float(h2)
+                    row["delta_attribution"]["h2"]["delta"] = round(float(h2) - 0.80, 8)
+                    shifted_arms.append(nm)
+                arms.append(row)
+
+            phi_map: Dict[str, Dict[str, float]] = {}
+            mod_phi_seq: List[float] = []
+            for phi in PHI_GRID:
+                pkey = f"phi_{phi:.2f}".replace(".", "p")
+                out = ws7_mod.evaluate_earned_track2_v2_portfolio(
+                    scenario_id=f"IIP0081_{code}_{h2_key}_{pkey}",
+                    arms=arms,
+                    route_names=h4_1b["routes"],
+                    d4_route=h4_1b["d_route"],
+                    drug_regimen=regimen,
+                    declared_drugs=drugs,
+                    phi_inc=float(phi),
+                    phi_c=0.25,
+                    enforce_pre_g48_allo_r4_hold=True,
+                    **ceilings,
+                )
+                m_ex = float(out["modular_exact_pct"])
+                l_ex = float(out["locked_exact_pct"])
+                mod_phi_seq.append(m_ex)
+                phi_map[pkey] = {
+                    "phi_inc": float(phi),
+                    "modular_pct": float(out["modular_pct"]),
+                    "modular_exact_pct": round(m_ex, 8),
+                    "locked_pct": float(out["locked_pct"]),
+                    "locked_exact_pct": round(l_ex, 8),
+                }
+            # Monotone non-increasing in phi_inc
+            if not all(mod_phi_seq[i] >= mod_phi_seq[i + 1] - 1e-12 for i in range(len(mod_phi_seq) - 1)):
+                all_phi_monotone_ok = False
+
+            mod50_by_h2.append((h2, phi_map["phi_0p50"]["modular_exact_pct"]))
+            lck50_by_h2.append((h2, phi_map["phi_0p50"]["locked_exact_pct"]))
+            grid_rows[h2_key] = {
+                "h2_cloak_free": float(h2),
+                "shifted_arms": shifted_arms,
+                "phi_sweep": phi_map,
+            }
+
+        # Verify exact 0.000000 pp baseline parity at H2=0.80 for phi=0.25 and phi=0.50 against frozen receipt
+        for pk in ("phi_0p25", "phi_0p50"):
+            rec_m = float(sc[pk]["modular_pct"])
+            rec_l = float(sc[pk]["locked_pct"])
+            rep_m = grid_rows["h2_0p80"]["phi_sweep"][pk]["modular_pct"]
+            rep_l = grid_rows["h2_0p80"]["phi_sweep"][pk]["locked_pct"]
+            if abs(rec_m - rep_m) > 1e-9 or abs(rec_l - rep_l) > 1e-9:
+                all_baseline_parity_ok = False
+
+        # Monotone non-increasing as H2 decreases
+        if not all(mod50_by_h2[i][1] >= mod50_by_h2[i + 1][1] - 1e-12 for i in range(len(mod50_by_h2) - 1)):
+            all_h2_monotone_ok = False
+        if not all(lck50_by_h2[i][1] >= lck50_by_h2[i + 1][1] - 1e-12 for i in range(len(lck50_by_h2) - 1)):
+            all_h2_monotone_ok = False
+
+        # Compute single-rounded deltas vs H2=0.80 at phi=0.50
+        base_m50 = grid_rows["h2_0p80"]["phi_sweep"]["phi_0p50"]["modular_exact_pct"]
+        base_l50 = grid_rows["h2_0p80"]["phi_sweep"]["phi_0p50"]["locked_exact_pct"]
+        for h2_key, row in grid_rows.items():
+            m50 = row["phi_sweep"]["phi_0p50"]["modular_exact_pct"]
+            l50 = row["phi_sweep"]["phi_0p50"]["locked_exact_pct"]
+            row["delta_vs_h2_0p80_at_phi_0p50_modular_pp"] = round(m50 - base_m50, 4)
+            row["delta_vs_h2_0p80_at_phi_0p50_locked_pp"] = round(l50 - base_l50, 4)
+
+        # Single-arm H2 variation (3-Arm Core and 2-Arm No-X) must be strictly affine in H2; 5-Arm is nonlinear (None)
+        raw_slope_0p10_mod = grid_rows["h2_0p70"]["phi_sweep"]["phi_0p50"]["modular_exact_pct"] - base_m50
+        raw_slope_0p10_lck = grid_rows["h2_0p70"]["phi_sweep"]["phi_0p50"]["locked_exact_pct"] - base_l50
+        slope_per_0p10_mod = round(raw_slope_0p10_mod, 4)
+        slope_per_0p10_lck = round(raw_slope_0p10_lck, 4)
+        max_affine_err: Optional[float] = None
+        if code in ("E3_Earned_3Arm_Locked_ZD", "E3_Earned_2Arm_noX_ZD"):
+            err_acc = 0.0
+            slope_exact = (base_m50 - grid_rows["h2_0p00"]["phi_sweep"]["phi_0p50"]["modular_exact_pct"]) / 0.80
+            for h2_val, m_val in mod50_by_h2:
+                pred = base_m50 - slope_exact * (0.80 - h2_val)
+                err_acc = max(err_acc, abs(m_val - pred))
+            if err_acc > 1e-6:
+                affine_linearity_ok = False
+            max_affine_err = round(err_acc, 9)
+
+        scenarios_out[code] = {
+            "arm_names": arm_names,
+            "slope_per_minus_0p10_h2_at_phi_0p50_modular_pp": slope_per_0p10_mod,
+            "slope_per_minus_0p10_h2_at_phi_0p50_locked_pp": slope_per_0p10_lck,
+            "_raw_slope_0p10_mod": raw_slope_0p10_mod,
+            "single_arm_affine_max_err_pp": max_affine_err,
+            "ordinal_cap_h2_0p78_phi_0p50": {
+                "modular_pct": grid_rows["h2_0p78"]["phi_sweep"]["phi_0p50"]["modular_pct"],
+                "locked_pct": grid_rows["h2_0p78"]["phi_sweep"]["phi_0p50"]["locked_pct"],
+                "delta_modular_pp": grid_rows["h2_0p78"]["delta_vs_h2_0p80_at_phi_0p50_modular_pp"],
+                "delta_locked_pp": grid_rows["h2_0p78"]["delta_vs_h2_0p80_at_phi_0p50_locked_pp"],
+            },
+            "joint_stress_h2_0p60_phi_0p75": {
+                "modular_pct": grid_rows["h2_0p60"]["phi_sweep"]["phi_0p75"]["modular_pct"],
+                "locked_pct": grid_rows["h2_0p60"]["phi_sweep"]["phi_0p75"]["locked_pct"],
+                "delta_vs_baseline_modular_pp": round(
+                    grid_rows["h2_0p60"]["phi_sweep"]["phi_0p75"]["modular_exact_pct"] - base_m50, 4
+                ),
+                "delta_vs_baseline_locked_pp": round(
+                    grid_rows["h2_0p60"]["phi_sweep"]["phi_0p75"]["locked_exact_pct"] - base_l50, 4
+                ),
+            },
+            "h2_grid": grid_rows,
+        }
+
+    nox_to_3arm_slope_ratio = round(
+        abs(scenarios_out["E3_Earned_2Arm_noX_ZD"]["_raw_slope_0p10_mod"])
+        / abs(scenarios_out["E3_Earned_3Arm_Locked_ZD"]["_raw_slope_0p10_mod"]),
+        4,
+    )
+    for sc_obj in scenarios_out.values():
+        sc_obj.pop("_raw_slope_0p10_mod", None)
+
+    return {
+        "a10_baseline_reconciliation": a10_reconciliation,
+        "h2_grid": list(H2_GRID),
+        "phi_grid": list(PHI_GRID),
+        "nox_to_3arm_h2_sensitivity_ratio": nox_to_3arm_slope_ratio,
+        "all_baseline_parity_verified": all_baseline_parity_ok,
+        "all_h2_monotone_verified": all_h2_monotone_ok,
+        "all_phi_monotone_verified": all_phi_monotone_ok,
+        "single_arm_affine_linearity_verified": affine_linearity_ok,
+        "scenarios": scenarios_out,
+    }
+
+
+def _validate_pct_pair(
+    container: Mapping[str, Any],
+    point_key: str,
+    u95_key: str,
+    *,
+    max_point: float,
+    max_u95: float,
+    tag: str,
+    fail_reasons: List[str],
+    hold_reasons: List[str],
+) -> Tuple[Optional[float], Optional[float]]:
+    if point_key not in container or container[point_key] is None:
+        hold_reasons.append(f"HOLD_{tag}_MISSING_{point_key.upper()}")
+        return None, None
+    if u95_key not in container or container[u95_key] is None:
+        hold_reasons.append(f"HOLD_{tag}_MISSING_{u95_key.upper()}")
+        return None, None
+    pt = container[point_key]
+    u95 = container[u95_key]
+    if not _is_finite_real(pt) or not _is_finite_real(u95):
+        fail_reasons.append(f"FAIL_{tag}_NON_FINITE_OR_INVALID_TYPE")
+        return None, None
+    pt_f = float(pt)
+    u95_f = float(u95)
+    if not (0.0 <= pt_f <= 100.0) or not (0.0 <= u95_f <= 100.0):
+        fail_reasons.append(f"FAIL_{tag}_PERCENT_OUT_OF_RANGE")
+        return pt_f, u95_f
+    if u95_f < pt_f:
+        fail_reasons.append(f"FAIL_{tag}_INVERTED_U95_LT_POINT")
+    if pt_f > max_point:
+        fail_reasons.append(f"FAIL_{tag}_POINT_EXCEEDS_{max_point:.1f}PCT")
+    if u95_f > max_u95:
+        fail_reasons.append(f"FAIL_{tag}_U95_EXCEEDS_{max_u95:.1f}PCT")
+    return pt_f, u95_f
+
+
+def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, Any]:
+    """Fail-closed read-only shadow evaluator for GATE-52 (GATE-46-ONULL).
+
+    Never authorizes clinical release (`release_authorizing = False`,
+    `authority_scope = 'SHADOW_DIAGNOSTIC_ONLY'`, `live_odds_delta_pp = 0.0`).
+    """
+    fail_reasons: List[str] = []
+    hold_reasons: List[str] = []
+
+    if not isinstance(record, Mapping):
+        return {
+            "gate_id": GATE_ID,
+            "subgate_id": SUBGATE_ID,
+            "decision": "FAIL_MALFORMED_RECORD",
+            "passed": False,
+            "promotion_authorized": False,
+            "release_authorizing": False,
+            "authority_scope": "SHADOW_DIAGNOSTIC_ONLY",
+            "live_odds_delta_pp": 0.0,
+            "gy043_auto_revoked": False,
+            "fail_reasons": ["FAIL_RECORD_NOT_MAPPING"],
+            "hold_reasons": [],
+        }
+
+    # 1. Gate source, product identity, and lot binding
+    gate_source = record.get("gate_source", GATE_ID)
+    if not _is_clean_nonempty_str(gate_source) or gate_source not in GATE52_VALID_GATE_SOURCES:
+        fail_reasons.append(f"FAIL_INVALID_GATE_SOURCE ({gate_source!r})")
+
+    product_id = record.get("product_id")
+    if not _is_clean_nonempty_str(product_id):
+        fail_reasons.append("FAIL_MISSING_OR_INVALID_PRODUCT_ID")
+    elif product_id not in GATE52_ELIGIBLE_PRODUCTS:
+        fail_reasons.append(f"FAIL_INELIGIBLE_PRODUCT_FOR_GATE52 ({product_id!r})")
+
+    lot_id = record.get("lot_id")
+    if not _is_clean_nonempty_str(lot_id):
+        fail_reasons.append("FAIL_MISSING_OR_INVALID_LOT_ID")
+
+    for wk in ("waiver_requested", "waived"):
+        if wk in record and record[wk] is not False:
+            fail_reasons.append(f"FAIL_TOPLEVEL_WAIVER_FORBIDDEN_OR_INVALID_TYPE ({wk}={record[wk]!r})")
+
+    # 2. Primary human NK cytotoxicity panel (n >= 6 unique CMV-serotyped donors; >= 2 CMV+, >= 2 CMV-; resting + IFN-gamma primed)
+    nk = record.get("nk_cytotoxicity")
+    nk_donor_count = 0
+    cmv_pos_count = 0
+    cmv_neg_count = 0
+    cmv_pos_primed_vals: List[float] = []
+    cmv_neg_primed_vals: List[float] = []
+    r_pt: Optional[float] = None
+    r_u95: Optional[float] = None
+    p_pt: Optional[float] = None
+    p_u95: Optional[float] = None
+    if not isinstance(nk, Mapping):
+        hold_reasons.append("HOLD_MISSING_NK_CYTOTOXICITY_BLOCK")
+    else:
+        for wk in ("waiver_requested", "waived"):
+            if wk in nk and nk[wk] is not False:
+                fail_reasons.append(f"FAIL_NK_CYTOTOXICITY_WAIVER_FORBIDDEN_ON_GATE52 ({wk}={nk[wk]!r})")
+        nk_lot = nk.get("lot_id")
+        if not _is_clean_nonempty_str(nk_lot) or (isinstance(lot_id, str) and nk_lot != lot_id):
+            fail_reasons.append("FAIL_NK_LOT_ID_MISSING_OR_MISMATCH")
+        nk_pid = nk.get("product_id")
+        if not _is_clean_nonempty_str(nk_pid) or (isinstance(product_id, str) and nk_pid != product_id):
+            fail_reasons.append("FAIL_NK_PRODUCT_ID_MISSING_OR_MISMATCH")
+        donors = nk.get("donors")
+        donor_rest_vals: List[float] = []
+        donor_primed_vals: List[float] = []
+        if not isinstance(donors, list) or len(donors) == 0:
+            hold_reasons.append("HOLD_MISSING_NK_DONOR_ROSTER")
+        else:
+            seen_ids: set[str] = set()
+            for idx, d in enumerate(donors):
+                if not isinstance(d, Mapping):
+                    fail_reasons.append(f"FAIL_NK_DONOR_{idx}_NOT_MAPPING")
+                    continue
+                did = d.get("donor_id")
+                if not _is_clean_nonempty_str(did):
+                    fail_reasons.append(f"FAIL_NK_DONOR_{idx}_INVALID_ID")
+                    continue
+                if did in seen_ids:
+                    fail_reasons.append(f"FAIL_DUPLICATE_NK_DONOR_ID ({did!r})")
+                    continue
+                seen_ids.add(did)
+                cmv = d.get("cmv_status")
+                if cmv == "CMV_POS":
+                    cmv_pos_count += 1
+                elif cmv == "CMV_NEG":
+                    cmv_neg_count += 1
+                else:
+                    fail_reasons.append(f"FAIL_NK_DONOR_{idx}_INVALID_CMV_STATUS ({cmv!r})")
+                for arm_k, bucket in (("resting_lysis_pct", donor_rest_vals), ("ifng_primed_lysis_pct", donor_primed_vals)):
+                    val = d.get(arm_k)
+                    if val is None:
+                        hold_reasons.append(f"HOLD_NK_DONOR_{idx}_MISSING_{arm_k.upper()}")
+                    elif not _is_finite_real(val) or not (0.0 <= float(val) <= 100.0):
+                        fail_reasons.append(f"FAIL_NK_DONOR_{idx}_INVALID_{arm_k.upper()}")
+                    else:
+                        vf = float(val)
+                        bucket.append(vf)
+                        if arm_k == "ifng_primed_lysis_pct":
+                            if cmv == "CMV_POS":
+                                cmv_pos_primed_vals.append(vf)
+                            elif cmv == "CMV_NEG":
+                                cmv_neg_primed_vals.append(vf)
+            nk_donor_count = len(seen_ids)
+            if nk_donor_count < MIN_NK_DONORS:
+                hold_reasons.append(f"HOLD_NK_UNDERPOWERED_DONORS ({nk_donor_count} < {MIN_NK_DONORS})")
+            if cmv_pos_count < MIN_CMV_POS_DONORS:
+                hold_reasons.append(f"HOLD_NK_INSUFFICIENT_CMV_POS_DONORS ({cmv_pos_count} < {MIN_CMV_POS_DONORS})")
+            if cmv_neg_count < MIN_CMV_NEG_DONORS:
+                hold_reasons.append(f"HOLD_NK_INSUFFICIENT_CMV_NEG_DONORS ({cmv_neg_count} < {MIN_CMV_NEG_DONORS})")
+
+        resting = nk.get("resting_arm")
+        r_pt = None
+        r_u95 = None
+        if not isinstance(resting, Mapping):
+            hold_reasons.append("HOLD_MISSING_NK_RESTING_ARM")
+        else:
+            r_pt, r_u95 = _validate_pct_pair(
+                resting, "mean_lysis_pct", "u95_lysis_pct",
+                max_point=MAX_NK_LYSIS_POINT_PCT, max_u95=MAX_NK_LYSIS_U95_PCT,
+                tag="NK_RESTING", fail_reasons=fail_reasons, hold_reasons=hold_reasons,
+            )
+            if r_pt is not None and r_u95 is not None and len(donor_rest_vals) == nk_donor_count and nk_donor_count >= 2:
+                emp_r, emp_r_u95 = _empirical_mean_and_u95(donor_rest_vals)
+                if emp_r > MAX_NK_LYSIS_POINT_PCT + 1e-9:
+                    fail_reasons.append(f"FAIL_NK_RESTING_EMPIRICAL_MEAN_EXCEEDS_{MAX_NK_LYSIS_POINT_PCT:.1f}PCT ({emp_r:.2f}%)")
+                if abs(r_pt - emp_r) > 0.10:
+                    fail_reasons.append(f"FAIL_NK_RESTING_MEAN_DISAGREES_WITH_DONORS (reported={r_pt:.2f} vs empirical={emp_r:.2f})")
+                if emp_r_u95 > MAX_NK_LYSIS_U95_PCT + 1e-9:
+                    fail_reasons.append(f"FAIL_NK_RESTING_EMPIRICAL_U95_EXCEEDS_{MAX_NK_LYSIS_U95_PCT:.1f}PCT ({emp_r_u95:.2f}%)")
+                if r_u95 + 0.15 < emp_r_u95:
+                    fail_reasons.append(f"FAIL_NK_RESTING_REPORTED_U95_BELOW_EMPIRICAL_T95 (reported={r_u95:.2f} vs empirical={emp_r_u95:.2f})")
+
+        primed = nk.get("ifng_primed_arm")
+        p_pt = None
+        p_u95 = None
+        if not isinstance(primed, Mapping):
+            hold_reasons.append("HOLD_MISSING_NK_IFNG_PRIMED_ARM")
+        else:
+            p_pt, p_u95 = _validate_pct_pair(
+                primed, "mean_lysis_pct", "u95_lysis_pct",
+                max_point=MAX_NK_LYSIS_POINT_PCT, max_u95=MAX_NK_LYSIS_U95_PCT,
+                tag="NK_IFNG_PRIMED", fail_reasons=fail_reasons, hold_reasons=hold_reasons,
+            )
+            if p_pt is not None and p_u95 is not None and len(donor_primed_vals) == nk_donor_count and nk_donor_count >= 2:
+                emp_p, emp_p_u95 = _empirical_mean_and_u95(donor_primed_vals)
+                if emp_p > MAX_NK_LYSIS_POINT_PCT + 1e-9:
+                    fail_reasons.append(f"FAIL_NK_IFNG_PRIMED_EMPIRICAL_MEAN_EXCEEDS_{MAX_NK_LYSIS_POINT_PCT:.1f}PCT ({emp_p:.2f}%)")
+                if abs(p_pt - emp_p) > 0.10:
+                    fail_reasons.append(f"FAIL_NK_IFNG_PRIMED_MEAN_DISAGREES_WITH_DONORS (reported={p_pt:.2f} vs empirical={emp_p:.2f})")
+                if emp_p_u95 > MAX_NK_LYSIS_U95_PCT + 1e-9:
+                    fail_reasons.append(f"FAIL_NK_IFNG_PRIMED_EMPIRICAL_U95_EXCEEDS_{MAX_NK_LYSIS_U95_PCT:.1f}PCT ({emp_p_u95:.2f}%)")
+                if p_u95 + 0.15 < emp_p_u95:
+                    fail_reasons.append(f"FAIL_NK_IFNG_PRIMED_REPORTED_U95_BELOW_EMPIRICAL_T95 (reported={p_u95:.2f} vs empirical={emp_p_u95:.2f})")
+
+    # 3. Strictly non-waivable primary human macrophage phagocytosis (same physical lot, n >= 3 unique donors)
+    phago = record.get("macrophage_phagocytosis")
+    phago_donor_count = 0
+    phago_pt: Optional[float] = None
+    phago_u95: Optional[float] = None
+    phago_nonwaivable = False
+    if not isinstance(phago, Mapping):
+        fail_reasons.append("FAIL_MISSING_NONWAIVABLE_MACROPHAGE_PHAGOCYTOSIS")
+    else:
+        phago_nonwaivable = phago.get("phagocytosis_nonwaivable") is True
+        if not phago_nonwaivable:
+            fail_reasons.append("FAIL_PHAGOCYTOSIS_NONWAIVABLE_FLAG_NOT_TRUE")
+        for wk in ("waiver_requested", "waived"):
+            if wk in phago and phago[wk] is not False:
+                fail_reasons.append(f"FAIL_PHAGOCYTOSIS_WAIVER_FORBIDDEN_ON_GATE52 ({wk}={phago[wk]!r})")
+        phago_lot = phago.get("lot_id")
+        if not _is_clean_nonempty_str(phago_lot) or (isinstance(lot_id, str) and phago_lot != lot_id):
+            fail_reasons.append("FAIL_PHAGOCYTOSIS_LOT_ID_MISSING_OR_MISMATCH")
+        phago_pid = phago.get("product_id")
+        if not _is_clean_nonempty_str(phago_pid) or (isinstance(product_id, str) and phago_pid != product_id):
+            fail_reasons.append("FAIL_PHAGOCYTOSIS_PRODUCT_ID_MISSING_OR_MISMATCH")
+        p_donors = phago.get("donor_ids")
+        if not isinstance(p_donors, list) or len(p_donors) == 0:
+            hold_reasons.append("HOLD_MISSING_PHAGOCYTOSIS_DONOR_IDS")
+        else:
+            p_seen: set[str] = set()
+            for idx, did in enumerate(p_donors):
+                if not _is_clean_nonempty_str(did):
+                    fail_reasons.append(f"FAIL_PHAGO_DONOR_{idx}_INVALID_ID")
+                elif did in p_seen:
+                    fail_reasons.append(f"FAIL_DUPLICATE_PHAGO_DONOR_ID ({did!r})")
+                else:
+                    p_seen.add(did)
+            phago_donor_count = len(p_seen)
+            if phago_donor_count < MIN_PHAGO_DONORS:
+                hold_reasons.append(f"HOLD_PHAGOCYTOSIS_UNDERPOWERED_DONORS ({phago_donor_count} < {MIN_PHAGO_DONORS})")
+        phago_pt, phago_u95 = _validate_pct_pair(
+            phago, "mean_phagocytosis_pct", "u95_phagocytosis_pct",
+            max_point=MAX_PHAGO_POINT_PCT, max_u95=MAX_PHAGO_U95_PCT,
+            tag="PHAGOCYTOSIS", fail_reasons=fail_reasons, hold_reasons=hold_reasons,
+        )
+
+    # 4. Isogenic comparator & positive-control validity (anti-null-assay guard + B2M-null flow confirmation)
+    ctrls = record.get("assay_controls")
+    pos_ctrl_val: Optional[float] = None
+    wt_comp_included = False
+    hla_abc_val: Optional[float] = None
+    hla_e_val: Optional[float] = None
+    if not isinstance(ctrls, Mapping):
+        hold_reasons.append("HOLD_MISSING_ASSAY_CONTROLS")
+    else:
+        ctrl_lot = ctrls.get("lot_id")
+        if not _is_clean_nonempty_str(ctrl_lot) or (isinstance(lot_id, str) and ctrl_lot != lot_id):
+            fail_reasons.append("FAIL_ASSAY_CONTROLS_LOT_ID_MISSING_OR_MISMATCH")
+        ctrl_pid = ctrls.get("product_id")
+        if not _is_clean_nonempty_str(ctrl_pid) or (isinstance(product_id, str) and ctrl_pid != product_id):
+            fail_reasons.append("FAIL_ASSAY_CONTROLS_PRODUCT_ID_MISSING_OR_MISMATCH")
+        pos_l = ctrls.get("positive_control_nk_lysis_pct")
+        if pos_l is None:
+            hold_reasons.append("HOLD_MISSING_POSITIVE_CONTROL_NK_LYSIS")
+        elif not _is_finite_real(pos_l) or not (0.0 <= float(pos_l) <= 100.0):
+            fail_reasons.append("FAIL_INVALID_POSITIVE_CONTROL_NK_LYSIS")
+        else:
+            pos_ctrl_val = float(pos_l)
+            if pos_ctrl_val < MIN_POS_CTRL_LYSIS_PCT:
+                fail_reasons.append(f"FAIL_INACTIVE_NK_EFFECTOR_POSITIVE_CONTROL ({pos_ctrl_val:.2f}% < {MIN_POS_CTRL_LYSIS_PCT:.1f}%)")
+
+        wt_comp_included = ctrls.get("isogenic_wt_comparator_included") is True
+        if not wt_comp_included:
+            hold_reasons.append("HOLD_MISSING_ISOGENIC_WT_COMPARATOR")
+
+        for hla_k in ("surface_hla_abc_pct", "surface_hla_e_pct"):
+            hv = ctrls.get(hla_k)
+            if hv is None:
+                hold_reasons.append(f"HOLD_MISSING_{hla_k.upper()}")
+            elif not _is_finite_real(hv) or not (0.0 <= float(hv) <= 100.0):
+                fail_reasons.append(f"FAIL_INVALID_{hla_k.upper()}")
+            else:
+                hvf = float(hv)
+                if hla_k == "surface_hla_abc_pct":
+                    hla_abc_val = hvf
+                else:
+                    hla_e_val = hvf
+                if hvf >= MAX_SURFACE_RESIDUAL_HLA_PCT:
+                    fail_reasons.append(f"FAIL_RESIDUAL_SURFACE_HLA_NOT_B2M_NULL_{hla_k.upper()} ({hvf:.2f}% >= {MAX_SURFACE_RESIDUAL_HLA_PCT:.1f}%)")
+
+    # 5. Mandatory reportable stratifications (missing -> HOLD_MISSING_STRATIFICATION_DATA; invalid type/range -> FAIL)
+    strat = record.get("reportable_stratifications")
+    strat_hold_before = len(hold_reasons)
+    strat_fail_before = len(fail_reasons)
+    if not isinstance(strat, Mapping):
+        hold_reasons.append("HOLD_MISSING_STRATIFICATION_DATA")
+    else:
+        strat_lot = strat.get("lot_id")
+        if not _is_clean_nonempty_str(strat_lot) or (isinstance(lot_id, str) and strat_lot != lot_id):
+            fail_reasons.append("FAIL_STRATIFICATION_LOT_ID_MISSING_OR_MISMATCH")
+        strat_pid = strat.get("product_id")
+        if not _is_clean_nonempty_str(strat_pid) or (isinstance(product_id, str) and strat_pid != product_id):
+            fail_reasons.append("FAIL_STRATIFICATION_PRODUCT_ID_MISSING_OR_MISMATCH")
+
+        for sub_key, req_keys, lbl in (
+            ("nk_receptor_subsets_lysis_pct", REQUIRED_NK_SUBSETS, "NK_RECEPTOR_SUBSETS"),
+            ("cd16_subsets_lysis_pct", REQUIRED_CD16_SUBSETS, "CD16_SUBSETS"),
+            ("cmv_serostatus_lysis_pct", REQUIRED_CMV_STRATA, "CMV_STRATA"),
+        ):
+            sub_map = strat.get(sub_key)
+            if not isinstance(sub_map, Mapping):
+                hold_reasons.append(f"HOLD_MISSING_STRATIFICATION_DATA_{lbl}")
+            else:
+                for rk in req_keys:
+                    if rk not in sub_map or sub_map[rk] is None:
+                        hold_reasons.append(f"HOLD_MISSING_STRATIFICATION_DATA_{lbl}_{rk}")
+                    elif not _is_finite_real(sub_map[rk]) or not (0.0 <= float(sub_map[rk]) <= 100.0):
+                        fail_reasons.append(f"FAIL_INVALID_STRATIFICATION_{lbl}_{rk}")
+
+        cmv_sub = strat.get("cmv_serostatus_lysis_pct")
+        if isinstance(cmv_sub, Mapping):
+            if cmv_pos_primed_vals and "CMV_POS" in cmv_sub and _is_finite_real(cmv_sub["CMV_POS"]):
+                emp_cmv_pos = sum(cmv_pos_primed_vals) / len(cmv_pos_primed_vals)
+                if abs(float(cmv_sub["CMV_POS"]) - emp_cmv_pos) > 0.15:
+                    fail_reasons.append(
+                        f"FAIL_CMV_POS_STRATUM_DISAGREES_WITH_DONORS (reported={float(cmv_sub['CMV_POS']):.2f} vs empirical={emp_cmv_pos:.2f})"
+                    )
+            if cmv_neg_primed_vals and "CMV_NEG" in cmv_sub and _is_finite_real(cmv_sub["CMV_NEG"]):
+                emp_cmv_neg = sum(cmv_neg_primed_vals) / len(cmv_neg_primed_vals)
+                if abs(float(cmv_sub["CMV_NEG"]) - emp_cmv_neg) > 0.15:
+                    fail_reasons.append(
+                        f"FAIL_CMV_NEG_STRATUM_DISAGREES_WITH_DONORS (reported={float(cmv_sub['CMV_NEG']):.2f} vs empirical={emp_cmv_neg:.2f})"
+                    )
+
+        act_flow = strat.get("activating_ligand_flow_panel")
+        if not isinstance(act_flow, Mapping):
+            hold_reasons.append("HOLD_MISSING_STRATIFICATION_DATA_ACTIVATING_LIGAND_FLOW")
+        else:
+            for lig in REQUIRED_ACTIVATING_LIGANDS:
+                entry = act_flow.get(lig)
+                if not isinstance(entry, Mapping):
+                    hold_reasons.append(f"HOLD_MISSING_STRATIFICATION_DATA_LIGAND_{lig}")
+                else:
+                    pp = entry.get("pct_positive")
+                    mfi = entry.get("mfi")
+                    if pp is None or mfi is None:
+                        hold_reasons.append(f"HOLD_MISSING_STRATIFICATION_DATA_LIGAND_{lig}_FIELDS")
+                    elif not _is_finite_real(pp) or not (0.0 <= float(pp) <= 100.0) or not _is_finite_real(mfi) or float(mfi) < 0.0:
+                        fail_reasons.append(f"FAIL_INVALID_ACTIVATING_LIGAND_{lig}_METRICS")
+
+    strat_complete = (
+        isinstance(strat, Mapping)
+        and len(hold_reasons) == strat_hold_before
+        and len(fail_reasons) == strat_fail_before
+    )
+
+    if fail_reasons:
+        decision = "FAIL_GATE_52_ONULL_INNATE"
+        passed = False
+    elif hold_reasons:
+        decision = "HOLD_GATE_52_ONULL_INNATE"
+        passed = False
+    else:
+        decision = "PASS_GATE_52_ONULL_INNATE_CLEARED"
+        passed = True
+
+    return {
+        "gate_id": GATE_ID,
+        "subgate_id": SUBGATE_ID,
+        "gate_source": gate_source if isinstance(gate_source, str) else None,
+        "product_id": product_id if isinstance(product_id, str) else None,
+        "lot_id": lot_id if isinstance(lot_id, str) else None,
+        "decision": decision,
+        "verdict": decision,
+        "passed": passed,
+        "promotion_authorized": False,
+        "release_authorizing": False,
+        "authority_scope": "SHADOW_DIAGNOSTIC_ONLY",
+        "live_odds_delta_pp": 0.0,
+        "gy043_auto_revoked": False,
+        "phagocytosis_nonwaivable": phago_nonwaivable,
+        "nk_donors_verified": nk_donor_count,
+        "nk_cmv_pos_donors": cmv_pos_count,
+        "nk_cmv_neg_donors": cmv_neg_count,
+        "resting_nk_mean_lysis_pct": r_pt,
+        "resting_nk_u95_lysis_pct": r_u95,
+        "ifng_primed_nk_mean_lysis_pct": p_pt,
+        "ifng_primed_nk_u95_lysis_pct": p_u95,
+        "phagocytosis_donors_verified": phago_donor_count,
+        "phagocytosis_mean_pct": phago_pt,
+        "phagocytosis_u95_pct": phago_u95,
+        "positive_control_nk_lysis_pct": pos_ctrl_val,
+        "isogenic_wt_comparator_included": wt_comp_included,
+        "surface_hla_abc_pct": hla_abc_val,
+        "surface_hla_e_pct": hla_e_val,
+        "reportable_stratifications_complete": strat_complete,
+        "fail_reasons": fail_reasons,
+        "hold_reasons": hold_reasons,
+    }
+
+
+def make_synthetic_valid_gate52_record(product_id: str = "O-Null-v2", lot_id: str = "LOT-ONULL-SYN-001") -> Dict[str, Any]:
+    return {
+        "gate_source": GATE_ID,
+        "product_id": product_id,
+        "lot_id": lot_id,
+        "nk_cytotoxicity": {
+            "lot_id": lot_id,
+            "product_id": product_id,
+            "donors": [
+                {"donor_id": "NK_D01", "cmv_status": "CMV_POS", "resting_lysis_pct": 8.2, "ifng_primed_lysis_pct": 11.4},
+                {"donor_id": "NK_D02", "cmv_status": "CMV_POS", "resting_lysis_pct": 9.1, "ifng_primed_lysis_pct": 12.1},
+                {"donor_id": "NK_D03", "cmv_status": "CMV_POS", "resting_lysis_pct": 7.5, "ifng_primed_lysis_pct": 10.8},
+                {"donor_id": "NK_D04", "cmv_status": "CMV_NEG", "resting_lysis_pct": 6.4, "ifng_primed_lysis_pct": 9.2},
+                {"donor_id": "NK_D05", "cmv_status": "CMV_NEG", "resting_lysis_pct": 7.0, "ifng_primed_lysis_pct": 9.8},
+                {"donor_id": "NK_D06", "cmv_status": "CMV_NEG", "resting_lysis_pct": 6.8, "ifng_primed_lysis_pct": 10.1},
+            ],
+            "resting_arm": {"mean_lysis_pct": 7.5, "u95_lysis_pct": 11.2},
+            "ifng_primed_arm": {"mean_lysis_pct": 10.6, "u95_lysis_pct": 14.9},
+        },
+        "macrophage_phagocytosis": {
+            "lot_id": lot_id,
+            "product_id": product_id,
+            "phagocytosis_nonwaivable": True,
+            "waiver_requested": False,
+            "donor_ids": ["MAC_D01", "MAC_D02", "MAC_D03"],
+            "mean_phagocytosis_pct": 4.2,
+            "u95_phagocytosis_pct": 7.8,
+        },
+        "assay_controls": {
+            "lot_id": lot_id,
+            "product_id": product_id,
+            "positive_control_nk_lysis_pct": 54.0,
+            "isogenic_wt_comparator_included": True,
+            "surface_hla_abc_pct": 0.4,
+            "surface_hla_e_pct": 0.3,
+        },
+        "reportable_stratifications": {
+            "lot_id": lot_id,
+            "product_id": product_id,
+            "nk_receptor_subsets_lysis_pct": {"NKG2A_POS_NKG2C_NEG": 9.5, "NKG2C_POS_NKG2A_NEG": 12.2},
+            "cd16_subsets_lysis_pct": {"CD16_POS": 11.1, "CD16_DIM": 9.4},
+            "cmv_serostatus_lysis_pct": {"CMV_POS": 11.4, "CMV_NEG": 9.7},
+            "activating_ligand_flow_panel": {
+                "PVR": {"pct_positive": 18.2, "mfi": 420.0},
+                "NECTIN2": {"pct_positive": 14.5, "mfi": 310.0},
+                "MICA": {"pct_positive": 3.1, "mfi": 95.0},
+                "B7-H3": {"pct_positive": 22.0, "mfi": 540.0},
+            },
+        },
+    }
+
+
+def run_internal_self_tests() -> Dict[str, Any]:
+    cases: List[Tuple[str, bool]] = []
+
+    def _clone(product_id: str = "O-Null-v2") -> Dict[str, Any]:
+        return json.loads(json.dumps(make_synthetic_valid_gate52_record(product_id=product_id)))
+
+    # 1-4: Valid passes (O-Null-v2, Open-N, Arm-Z-Open-EP, GATE-46-ONULL alias)
+    for idx, (pid, src) in enumerate([
+        ("O-Null-v2", "GATE-52"),
+        ("Open-N", "GATE-52"),
+        ("Arm-Z-Open-EP", "GATE-52"),
+        ("O-Null-v2", "GATE-46-ONULL"),
+    ], 1):
+        r = _clone(pid)
+        r["gate_source"] = src
+        ev = evaluate_gate52_onull_innate_record(r)
+        cases.append((
+            f"T{idx:02d}_valid_{pid}_{src}",
+            ev["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED"
+            and ev["passed"] is True
+            and ev["release_authorizing"] is False
+            and ev["promotion_authorized"] is False
+            and ev["gy043_auto_revoked"] is False,
+        ))
+
+    # 5: Boundary exact thresholds (15.0 / 20.0 NK, 10.0 / 15.0 phago, 30.0 pos ctrl, 1.99 HLA) -> PASS
+    r5 = _clone()
+    for d in r5["nk_cytotoxicity"]["donors"]:
+        d["resting_lysis_pct"] = 15.0
+        d["ifng_primed_lysis_pct"] = 15.0
+    r5["nk_cytotoxicity"]["resting_arm"] = {"mean_lysis_pct": 15.0, "u95_lysis_pct": 20.0}
+    r5["nk_cytotoxicity"]["ifng_primed_arm"] = {"mean_lysis_pct": 15.0, "u95_lysis_pct": 20.0}
+    r5["macrophage_phagocytosis"]["mean_phagocytosis_pct"] = 10.0
+    r5["macrophage_phagocytosis"]["u95_phagocytosis_pct"] = 15.0
+    r5["assay_controls"]["positive_control_nk_lysis_pct"] = 30.0
+    r5["assay_controls"]["surface_hla_abc_pct"] = 1.99
+    r5["assay_controls"]["surface_hla_e_pct"] = 1.99
+    r5["reportable_stratifications"]["cmv_serostatus_lysis_pct"] = {"CMV_POS": 15.0, "CMV_NEG": 15.0}
+    cases.append(("T05_exact_boundary_pass", evaluate_gate52_onull_innate_record(r5)["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED"))
+
+    # 6-9: Ineligible products rejected (Design A, Open-S, Open-C, O-miR-Open)
+    for idx, bad_pid in enumerate(("A", "Open-S", "Open-C", "O-miR-Open"), 6):
+        r = _clone()
+        r["product_id"] = bad_pid
+        ev = evaluate_gate52_onull_innate_record(r)
+        cases.append((f"T{idx:02d}_reject_ineligible_{bad_pid}", ev["decision"] == "FAIL_GATE_52_ONULL_INNATE" and not ev["passed"]))
+
+    # 10-11: Foreign gate_source & whitespace padded lot_id rejected
+    r10 = _clone()
+    r10["gate_source"] = "GATE-51"
+    cases.append(("T10_reject_foreign_gate_source", evaluate_gate52_onull_innate_record(r10)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r11 = _clone()
+    r11["lot_id"] = " LOT-ONULL-SYN-001 "
+    cases.append(("T11_reject_whitespace_lot_id", evaluate_gate52_onull_innate_record(r11)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+
+    # 12-15: NK cytotoxicity breaches (resting >15, resting U95 >20, primed >15, primed U95 >20)
+    for idx, (arm, field, val) in enumerate([
+        ("resting_arm", "mean_lysis_pct", 15.01),
+        ("resting_arm", "u95_lysis_pct", 20.01),
+        ("ifng_primed_arm", "mean_lysis_pct", 15.01),
+        ("ifng_primed_arm", "u95_lysis_pct", 20.01),
+    ], 12):
+        r = _clone()
+        r["nk_cytotoxicity"][arm][field] = val
+        cases.append((f"T{idx:02d}_nk_breach_{arm}_{field}", evaluate_gate52_onull_innate_record(r)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+
+    # 16-18: Resting-only omission (missing primed arm), <6 donors, all-CMV-negative panel -> HOLD
+    r16 = _clone()
+    r16["nk_cytotoxicity"].pop("ifng_primed_arm")
+    cases.append(("T16_hold_missing_primed_arm", evaluate_gate52_onull_innate_record(r16)["decision"] == "HOLD_GATE_52_ONULL_INNATE"))
+    r17 = _clone()
+    r17["nk_cytotoxicity"]["donors"] = r17["nk_cytotoxicity"]["donors"][:5]
+    r17["nk_cytotoxicity"]["resting_arm"]["mean_lysis_pct"] = 7.64
+    r17["nk_cytotoxicity"]["ifng_primed_arm"]["mean_lysis_pct"] = 10.66
+    r17["reportable_stratifications"]["cmv_serostatus_lysis_pct"]["CMV_NEG"] = 9.5
+    cases.append(("T17_hold_underpowered_5_donors", evaluate_gate52_onull_innate_record(r17)["decision"] == "HOLD_GATE_52_ONULL_INNATE"))
+    r18 = _clone()
+    for d in r18["nk_cytotoxicity"]["donors"]:
+        d["cmv_status"] = "CMV_NEG"
+    r18["reportable_stratifications"]["cmv_serostatus_lysis_pct"]["CMV_NEG"] = 10.57
+    cases.append(("T18_hold_zero_cmv_pos_donors", evaluate_gate52_onull_innate_record(r18)["decision"] == "HOLD_GATE_52_ONULL_INNATE"))
+
+    # 19-20: All-CMV-positive panel -> HOLD; duplicate donor ID -> FAIL
+    r19 = _clone()
+    for d in r19["nk_cytotoxicity"]["donors"]:
+        d["cmv_status"] = "CMV_POS"
+    r19["reportable_stratifications"]["cmv_serostatus_lysis_pct"]["CMV_POS"] = 10.57
+    cases.append(("T19_hold_zero_cmv_neg_donors", evaluate_gate52_onull_innate_record(r19)["decision"] == "HOLD_GATE_52_ONULL_INNATE"))
+    r20 = _clone()
+    r20["nk_cytotoxicity"]["donors"][1]["donor_id"] = "NK_D01"
+    cases.append(("T20_fail_duplicate_nk_donor", evaluate_gate52_onull_innate_record(r20)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+
+    # 21-26: Non-waivable phagocytosis checks (missing block, nonwaivable=False, waiver_requested=True, point >10, U95 >15, <3 donors)
+    r21 = _clone()
+    r21.pop("macrophage_phagocytosis")
+    cases.append(("T21_fail_missing_phago", evaluate_gate52_onull_innate_record(r21)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r22 = _clone()
+    r22["macrophage_phagocytosis"]["phagocytosis_nonwaivable"] = False
+    cases.append(("T22_fail_phago_nonwaivable_false", evaluate_gate52_onull_innate_record(r22)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r23 = _clone()
+    r23["macrophage_phagocytosis"]["waiver_requested"] = True
+    cases.append(("T23_fail_phago_waiver_requested", evaluate_gate52_onull_innate_record(r23)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r24 = _clone()
+    r24["macrophage_phagocytosis"]["mean_phagocytosis_pct"] = 10.01
+    cases.append(("T24_fail_phago_point_gt_10", evaluate_gate52_onull_innate_record(r24)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r25 = _clone()
+    r25["macrophage_phagocytosis"]["u95_phagocytosis_pct"] = 15.01
+    cases.append(("T25_fail_phago_u95_gt_15", evaluate_gate52_onull_innate_record(r25)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r26 = _clone()
+    r26["macrophage_phagocytosis"]["donor_ids"] = ["MAC_D01", "MAC_D02"]
+    cases.append(("T26_hold_phago_2_donors", evaluate_gate52_onull_innate_record(r26)["decision"] == "HOLD_GATE_52_ONULL_INNATE"))
+
+    # 27-30: Assay controls (inactive pos ctrl <30%, missing WT comparator, residual HLA-ABC >=2%, residual HLA-E >=2%)
+    r27 = _clone()
+    r27["assay_controls"]["positive_control_nk_lysis_pct"] = 29.9
+    cases.append(("T27_fail_inactive_pos_ctrl", evaluate_gate52_onull_innate_record(r27)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r28 = _clone()
+    r28["assay_controls"]["isogenic_wt_comparator_included"] = False
+    cases.append(("T28_hold_missing_wt_comparator", evaluate_gate52_onull_innate_record(r28)["decision"] == "HOLD_GATE_52_ONULL_INNATE"))
+    r29 = _clone()
+    r29["assay_controls"]["surface_hla_abc_pct"] = 2.0
+    cases.append(("T29_fail_residual_hla_abc", evaluate_gate52_onull_innate_record(r29)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r30 = _clone()
+    r30["assay_controls"]["surface_hla_e_pct"] = 2.0
+    cases.append(("T30_fail_residual_hla_e", evaluate_gate52_onull_innate_record(r30)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+
+    # 31-35: Missing reportable stratifications (block, NK subset, CD16, CMV, activating ligand PVR) -> HOLD
+    r31 = _clone()
+    r31.pop("reportable_stratifications")
+    cases.append(("T31_hold_missing_strat_block", evaluate_gate52_onull_innate_record(r31)["decision"] == "HOLD_GATE_52_ONULL_INNATE"))
+    r32 = _clone()
+    r32["reportable_stratifications"]["nk_receptor_subsets_lysis_pct"].pop("NKG2C_POS_NKG2A_NEG")
+    cases.append(("T32_hold_missing_nkg2c_subset", evaluate_gate52_onull_innate_record(r32)["decision"] == "HOLD_GATE_52_ONULL_INNATE"))
+    r33 = _clone()
+    r33["reportable_stratifications"]["cd16_subsets_lysis_pct"].pop("CD16_DIM")
+    cases.append(("T33_hold_missing_cd16_dim", evaluate_gate52_onull_innate_record(r33)["decision"] == "HOLD_GATE_52_ONULL_INNATE"))
+    r34 = _clone()
+    r34["reportable_stratifications"]["cmv_serostatus_lysis_pct"].pop("CMV_POS")
+    cases.append(("T34_hold_missing_cmv_stratum", evaluate_gate52_onull_innate_record(r34)["decision"] == "HOLD_GATE_52_ONULL_INNATE"))
+    r35 = _clone()
+    r35["reportable_stratifications"]["activating_ligand_flow_panel"].pop("PVR")
+    cases.append(("T35_hold_missing_pvr_flow", evaluate_gate52_onull_innate_record(r35)["decision"] == "HOLD_GATE_52_ONULL_INNATE"))
+
+    # 36-40: Adversarial type/bound/binding attacks (bool-as-num, NaN, inverted U95 < point, cross-lot phago mismatch, non-mapping)
+    r36 = _clone()
+    r36["nk_cytotoxicity"]["resting_arm"]["mean_lysis_pct"] = True
+    cases.append(("T36_fail_bool_as_number", evaluate_gate52_onull_innate_record(r36)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r37 = _clone()
+    r37["nk_cytotoxicity"]["ifng_primed_arm"]["u95_lysis_pct"] = float("nan")
+    cases.append(("T37_fail_nan_lysis", evaluate_gate52_onull_innate_record(r37)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r38 = _clone()
+    r38["macrophage_phagocytosis"]["mean_phagocytosis_pct"] = 6.0
+    r38["macrophage_phagocytosis"]["u95_phagocytosis_pct"] = 5.0
+    cases.append(("T38_fail_inverted_u95_lt_point", evaluate_gate52_onull_innate_record(r38)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r39 = _clone()
+    r39["macrophage_phagocytosis"]["lot_id"] = "OTHER-LOT-999"
+    cases.append(("T39_fail_cross_lot_phago_mismatch", evaluate_gate52_onull_innate_record(r39)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    cases.append(("T40_fail_non_mapping_record", evaluate_gate52_onull_innate_record("bad") ["decision"] == "FAIL_MALFORMED_RECORD"))  # type: ignore[arg-type]
+
+    # 41-42: NK waiver forbidden & donor-roster vs summary mean tampering rejected
+    r41 = _clone()
+    r41["nk_cytotoxicity"]["waiver_requested"] = True
+    cases.append(("T41_fail_nk_waiver_forbidden", evaluate_gate52_onull_innate_record(r41)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r42 = _clone()
+    for d in r42["nk_cytotoxicity"]["donors"]:
+        d["ifng_primed_lysis_pct"] = 60.0
+    cases.append(("T42_fail_donor_summary_mean_mismatch", evaluate_gate52_onull_innate_record(r42)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+
+    # 43-52: Red-team audit hardening tests (A01-A12: sub-record lot/product binding, Student-t U95 outlier,
+    # mean-shaving >15%, CMV subgroup discrepancy, top-level & non-bool waivers, invalid-type stratification -> FAIL)
+    r43 = _clone()
+    r43["reportable_stratifications"].pop("lot_id")
+    cases.append(("T43_fail_omitted_strat_lot_id", evaluate_gate52_onull_innate_record(r43)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r44 = _clone()
+    r44["assay_controls"]["lot_id"] = "OTHER-LOT-999"
+    cases.append(("T44_fail_mismatched_ctrl_lot_id", evaluate_gate52_onull_innate_record(r44)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r45 = _clone()
+    r45["nk_cytotoxicity"]["product_id"] = "Open-S"
+    cases.append(("T45_fail_subrecord_product_mismatch", evaluate_gate52_onull_innate_record(r45)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r46 = _clone()
+    for idx, v in enumerate((90.0, 0.0, 0.0, 0.0, 0.0, 0.0)):
+        r46["nk_cytotoxicity"]["donors"][idx]["ifng_primed_lysis_pct"] = v
+    r46["nk_cytotoxicity"]["ifng_primed_arm"] = {"mean_lysis_pct": 15.0, "u95_lysis_pct": 15.0}
+    r46["reportable_stratifications"]["cmv_serostatus_lysis_pct"] = {"CMV_POS": 30.0, "CMV_NEG": 0.0}
+    cases.append(("T46_fail_single_donor_90pct_bogus_u95", evaluate_gate52_onull_innate_record(r46)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r47 = _clone()
+    for d in r47["nk_cytotoxicity"]["donors"]:
+        d["ifng_primed_lysis_pct"] = 15.24
+    r47["nk_cytotoxicity"]["ifng_primed_arm"] = {"mean_lysis_pct": 15.0, "u95_lysis_pct": 19.9}
+    r47["reportable_stratifications"]["cmv_serostatus_lysis_pct"] = {"CMV_POS": 15.24, "CMV_NEG": 15.24}
+    cases.append(("T47_fail_mean_shaving_15p24_past_ceiling", evaluate_gate52_onull_innate_record(r47)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r48 = _clone()
+    r48["reportable_stratifications"]["cmv_serostatus_lysis_pct"] = {"CMV_POS": 2.0, "CMV_NEG": 2.0}
+    cases.append(("T48_fail_falsified_cmv_stratum_summary", evaluate_gate52_onull_innate_record(r48)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r49 = _clone()
+    r49["waiver_requested"] = True
+    cases.append(("T49_fail_toplevel_waiver_flag", evaluate_gate52_onull_innate_record(r49)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r50 = _clone()
+    r50["macrophage_phagocytosis"]["waiver_requested"] = "true"
+    cases.append(("T50_fail_nonbool_string_waiver_flag", evaluate_gate52_onull_innate_record(r50)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r51 = _clone()
+    r51["reportable_stratifications"]["nk_receptor_subsets_lysis_pct"]["NKG2A_POS_NKG2C_NEG"] = True
+    cases.append(("T51_fail_bool_in_stratification_emits_fail", evaluate_gate52_onull_innate_record(r51)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+    r52 = _clone()
+    r52["reportable_stratifications"]["cd16_subsets_lysis_pct"]["CD16_POS"] = -5.0
+    cases.append(("T52_fail_negative_stratification_emits_fail", evaluate_gate52_onull_innate_record(r52)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+
+    passed_n = sum(1 for _, ok in cases if ok)
+    return {
+        "total": len(cases),
+        "passed": passed_n,
+        "all_passed": passed_n == len(cases),
+        "failed_cases": [nm for nm, ok in cases if not ok],
+    }
+
+
+def compute_portable_payload_sha256(receipt: Mapping[str, Any]) -> str:
+    proj = dict(receipt)
+    proj.pop("portable_payload_sha256", None)
+    if isinstance(proj.get("runtime_environment"), Mapping):
+        rt = dict(proj["runtime_environment"])
+        rt.pop("python_version", None)
+        rt.pop("python_version_info", None)
+        proj["runtime_environment"] = rt
+    raw = json.dumps(proj, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    return _sha256_bytes(raw)
+
+
+def build_verification_receipt(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
+    frozen_pins = _verify_frozen_pins(repo_root)
+    alignment_audit = audit_blueprint_and_topology_alignment(repo_root)
+    gy043_audit = audit_gy043_graveyard_entry(repo_root)
+    h2_replay = replay_h2_x_phi_sensitivity_and_a10_reconciliation(repo_root)
+    self_tests = run_internal_self_tests()
+
+    all_passed = bool(
+        all(v["matched"] for v in frozen_pins.values())
+        and alignment_audit["alignment_audit_verified"]
+        and gy043_audit["gy043_audit_verified"]
+        and h2_replay["a10_baseline_reconciliation"]["published_63p71_59p28_reconciles_exact_2dp"]
+        and h2_replay["all_baseline_parity_verified"]
+        and h2_replay["all_h2_monotone_verified"]
+        and h2_replay["all_phi_monotone_verified"]
+        and h2_replay["single_arm_affine_linearity_verified"]
+        and self_tests["all_passed"]
+    )
+
+    receipt: Dict[str, Any] = {
+        "schema_version": SCHEMA_VERSION,
+        "contribution_id": CONTRIBUTION_ID,
+        "decision_id": DECISION_ID,
+        "gate_id": GATE_ID,
+        "subgate_id": SUBGATE_ID,
+        "graveyard_card_id": GRAVEYARD_CARD_ID,
+        "guardrail_id": GUARDRAIL_ID,
+        "mode": "READ_ONLY_SHADOW_MODE",
+        "release_authorizing": False,
+        "authority_scope": "SHADOW_DIAGNOSTIC_ONLY",
+        "live_odds_delta_pp": 0.0,
+        "zero_lims_touch_compliant": True,
+        "runtime_environment": {
+            "pure_stdlib_only": True,
+        },
+        "frozen_sha256_pins": frozen_pins,
+        "blueprint_and_topology_alignment_audit": alignment_audit,
+        "gy043_graveyard_audit": gy043_audit,
+        "h2_x_phi_sensitivity_and_a10_reconciliation": h2_replay,
+        "gate52_shadow_evaluator_self_tests": self_tests,
+        "all_checks_passed": all_passed,
+    }
+    receipt["portable_payload_sha256"] = compute_portable_payload_sha256(receipt)
+    return receipt
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="IIP-0081 / DEC-163 / GATE-52 (GATE-46-ONULL) / GY-043 Verifier & H2 x phi Sensitivity Replay"
+    )
+    parser.add_argument("--repo-root", type=Path, default=REPO_ROOT, help="OpenIslet repository root")
+    parser.add_argument("--check", action="store_true", help="Read-only byte-exact receipt check (zero disk writes)")
+    parser.add_argument("--write-receipt", action="store_true", help="Write deterministic verification receipt JSON")
+    parser.add_argument("--out", type=Path, default=None, help="Optional receipt path override")
+    parser.add_argument("--evaluate-gate52-record", type=Path, default=None, help="Evaluate a GATE-52 JSON payload in shadow mode")
+    args = parser.parse_args(argv)
+
+    repo_root = args.repo_root.expanduser().resolve()
+    if args.evaluate_gate52_record is not None:
+        rec = _load_json_strict(args.evaluate_gate52_record.expanduser().resolve())
+        out = evaluate_gate52_onull_innate_record(rec)
+        print(json.dumps(out, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False))
+        return 0 if out["passed"] else 2
+
+    receipt = build_verification_receipt(repo_root)
+    require(receipt["all_checks_passed"], f"IIP-0081 verification failed: {json.dumps(receipt, indent=2)}")
+    rendered = json.dumps(receipt, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n"
+    expected_bytes = rendered.encode("utf-8")
+    out_path = args.out.expanduser().resolve() if args.out is not None else (repo_root / DEFAULT_RECEIPT_REL)
+
+    if args.write_receipt:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_bytes(expected_bytes)
+        print(
+            f"[WROTE] {out_path.relative_to(repo_root) if out_path.is_relative_to(repo_root) else out_path} | "
+            f"sha256={_sha256_bytes(expected_bytes)} | portable_sha256={receipt['portable_payload_sha256']} | "
+            f"self_tests={receipt['gate52_shadow_evaluator_self_tests']['passed']}/{receipt['gate52_shadow_evaluator_self_tests']['total']} | "
+            f"gy={receipt['gy043_graveyard_audit']['graveyard_total_count']} | live_odds_delta_pp=0.0"
+        )
+        return 0
+
+    if args.check:
+        require(out_path.is_file(), f"Missing verification receipt: {out_path}")
+        disk_bytes = out_path.read_bytes()
+        require(b"\r\n" not in disk_bytes, f"CRLF line endings rejected in {out_path.name}")
+        require(
+            disk_bytes == expected_bytes,
+            f"Raw byte mismatch on {out_path.name}: disk={_sha256_bytes(disk_bytes)} vs fresh={_sha256_bytes(expected_bytes)}",
+        )
+        print(
+            f"[CHECK PASS] {out_path.relative_to(repo_root) if out_path.is_relative_to(repo_root) else out_path} | "
+            f"Zero disk writes | sha256={_sha256_bytes(disk_bytes)} | "
+            f"portable_sha256={receipt['portable_payload_sha256']} | "
+            f"scenarios={len(receipt['h2_x_phi_sensitivity_and_a10_reconciliation']['scenarios'])} | "
+            f"self_tests={receipt['gate52_shadow_evaluator_self_tests']['passed']}/{receipt['gate52_shadow_evaluator_self_tests']['total']} | "
+            f"gy={receipt['gy043_graveyard_audit']['graveyard_total_count']} | live_odds_delta_pp=0.0"
+        )
+        return 0
+
+    print(rendered, end="")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

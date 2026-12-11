@@ -5,10 +5,10 @@
   "versioning": {
     "baseline_schema_version": "v0.8.0",
     "baseline_release_date": "2026-11-01",
-    "latest_iip": "IIP-0080",
-    "latest_decision": "DEC-162",
-    "draft_revision": "v0.8.0-iip0080",
-    "last_updated": "2026-12-10"
+    "latest_iip": "IIP-0081",
+    "latest_decision": "DEC-163",
+    "draft_revision": "v0.8.0-iip0081",
+    "last_updated": "2026-12-11"
   },
   "counts": {
     "ceg_studies": 1259,
@@ -18,11 +18,11 @@
     "ceg_outcomes": 14397,
     "ceg_links": 2602,
     "ceg_screened": 4015,
-    "graveyard_total": 42,
+    "graveyard_total": 43,
     "graveyard_grid": 10,
-    "graveyard_offgrid": 32,
+    "graveyard_offgrid": 33,
     "graveyard_block": 28,
-    "graveyard_warn": 14,
+    "graveyard_warn": 15,
     "pdb_structures_verified": 15,
     "alphafold_structures_verified": 2,
     "designs_grid_total": 2160,
@@ -32,9 +32,9 @@
     "open_designs_count": 4,
     "reference_designs_count": 6,
     "track2_v2_staged_followon_count": 2,
-    "stage0_shadow_topology_gates_count": 26,
+    "stage0_shadow_topology_gates_count": 27,
     "stage0_shadow_topology_arms_count": 12,
-    "track2_governance_gates_added": 5
+    "track2_governance_gates_added": 6
   },
   "design_catalog": {
     "open_track": {
@@ -1216,6 +1216,15 @@
       "title_or_summary": "Revocable precautionary WARN guardrail (zero scoring penalty; live and prospective odds delta = +0.00 pp; does NOT forbid Wunderlich-style biallelic single-switch redundancy at one locus [PMID:35795779] against monoallelic LOH/deletion...",
       "contribution_id": "IIP-0080",
       "decision_id": "DEC-162"
+    },
+    {
+      "id": "GY-043",
+      "source_id": "OFFGRID_GUARD_032_CLASS_I_NULL_ZERO_NK_LIGAND_UNGATED",
+      "severity_level": "WARN",
+      "grid_rule": false,
+      "title_or_summary": "Revocable precautionary WARN guardrail (zero scoring penalty; live and prospective odds delta = +0.00 pp): flags any HLA class-I-null (B2M-/- CIITA-/-) Open Track arm carrying zero NK-inhibitory ligand (Open-N / O-Null-v2 in Tier-1 locked...",
+      "contribution_id": "IIP-0081",
+      "decision_id": "DEC-163"
     }
   ],
   "source_sha256": {
@@ -1229,8 +1238,8 @@
     "data/extracted/ws3_public_section9p1_metadata.json": "24582cbe37dd243bc879eb844d41382951940962b8c2ecdd1e9f31abd0af7d7f",
     "data/extracted/ws6_4a_openv3_results.json": "613bc7b28f07bbaddc9cb27c03965f514d10e1d9402ccd56ce17e93c613a34c6",
     "data/extracted/ws7_open80_receipt.json": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
-    "data/graveyard/idea_graveyard_v0.5.json": "53fd8586242df2346dcec0d2ab2f6435346c7714f328eb2a96dd784b79b813a0",
-    "data/protocols/stage0_master_gate_topology_v0.9.1.json": "1751ab7e6f37057fbb852d6bb8d6f892c004be596fd06d5d7d2715c462d64061",
+    "data/graveyard/idea_graveyard_v0.5.json": "abf01439f8488faf237d8073723841d1b32993995b3a80798782853fd307c00e",
+    "data/protocols/stage0_master_gate_topology_v0.9.1.json": "c4d361b9c7721b4dd46db8ccda019887a51fe0ad4c24742bda6ba3eec320253a",
     "data/protocols/wave6_canonical_arm_manifest.json": "0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235"
   }
 }

@@ -9,22 +9,22 @@ Operates strictly in read-only shadow mode:
   - live_odds_delta_pp  = 0.0 (ALWAYS)
 
 Verifies:
-  1. Static 24-companion + 2-frozen-core (26 total) Stage-0 gate registry integrity on disk,
+  1. Static 25-companion + 2-frozen-core (27 total) Stage-0 gate registry integrity on disk,
      PLUS bidirectional disk coverage across every `docs/GATE-*.md` and inline `docs/IIP_*.md`
-     `## N. GATE-*` protocol definition (IIP-0079 / DEC-161).
+     `## N. GATE-*` protocol definition (IIP-0079 / DEC-161; expanded by IIP-0081 / DEC-163 / GATE-52).
   2. Strict DAG acyclicity across wraps_or_supersedes and feeds_downstream edges.
   3. 1:1 parity across ALL 12 published arms: 6 Reference Track arms (A/B/X/Y/D/Z) against
      `data/protocols/wave6_canonical_arm_manifest.json` + `data/protocols/blueprint_spec_registry.json`,
      and 6 Open Track arms (Open-S, Open-N, Open-C, Open-M, O-miR-Open, Arm-Z-Open-EP) against
      `data/protocols/blueprint_spec_registry.json` + `data/extracted/ws7_open80_receipt.json`.
   4. Frozen LIMS (scripts/wetlab_contract.py SHA 6bb39555...), Layer-1 Pareto SHA, and exact
-     release-wide Idea Graveyard totals (10 grid + 32 off-grid = 42).
+     release-wide Idea Graveyard totals (10 grid + 33 off-grid = 43).
   5. Provenance anchors for comparator notes (IIP-0046, IIP-0054, IIP-0037, IIP-0047, IIP-0049)
-     and the 30 merged + 4 declined community IIP provenance registry.
+     and the 31 merged + 4 declined community IIP provenance registry.
   6. Shadow-mode release-bundle consistency evaluation with lossless cross-envelope adapters,
      strict scope non-promotion, wrapped-gate non-bypassability (G44->G31, G45->G32, G39->G36),
      Design-A zero-biologic firewall, Wave-6+ GATE-33 prohibition, Track-B ATG firewall, and
-     bidirectional Track-1 <-> Track-2 Open-Track firewalls (GATE-46..50).
+     bidirectional Track-1 <-> Track-2 Open-Track firewalls (GATE-46..50, GATE-52).
 """
 
 from __future__ import annotations
@@ -114,6 +114,8 @@ PASSING_DECISIONS = frozenset(
         "PASS_GATE50_TRACK2_PORTFOLIO",
         "PASS_GATE51_NO_WAIVER_REQUIRED",
         "PASS_GATE51_GOVERNED_CD47_SOFT_CLIFF_WAIVER",
+        "PASS_GATE_52_ONULL_INNATE_CLEARED",
+        "PASS_GATE52_ONULL_INNATE",
         "PASS_CLINICAL_LOT_RELEASE",
     }
 )
@@ -146,6 +148,7 @@ CANONICAL_SUBGATE_TO_GATE: dict[str, str] = {
     "GATE-49-ZFP-OFFTARGET": "GATE-49",
     "GATE-50-FOUNDRY-PROTOCOL": "GATE-50",
     "GATE-50-MELD-ATG-CONSENT": "GATE-50",
+    "GATE-46-ONULL": "GATE-52",
 }
 
 GATE36_SUBGATE_TO_MODULE: dict[str, str] = {
@@ -217,6 +220,7 @@ DEFAULT_GATE_SCOPES: dict[str, str] = {
     "GATE-49": "BANK_QUALIFICATION_ONLY",
     "GATE-50": "PORTFOLIO_STRATIFICATION_ONLY",
     "GATE-51": "COUPLED_WETLAB_CONTRACT_AND_GATE51_RELEASE",
+    "GATE-52": "COMPONENT_QUALIFICATION_ONLY",
 }
 
 NON_RELEASE_SCOPES = frozenset(
@@ -235,13 +239,14 @@ NON_RELEASE_SCOPES = frozenset(
     }
 )
 
-TRACK2_GATE_IDS = frozenset({"GATE-46", "GATE-47", "GATE-48", "GATE-49", "GATE-50"})
+TRACK2_GATE_IDS = frozenset({"GATE-46", "GATE-47", "GATE-48", "GATE-49", "GATE-50", "GATE-52"})
 TRACK2_PASSING_VERDICTS_BY_GATE: dict[str, frozenset[str]] = {
     "GATE-46": frozenset({"PASS_GATE_46_FTO_AND_POLYMER_CLEARANCE", "PASS_GATE46_FTO_CLEARED"}),
     "GATE-47": frozenset({"PASS_GATE_47_4A_OPENV3_AND_FTO_2026", "PASS_GATE47_4A_OPENV3"}),
     "GATE-48": frozenset({"PASS_GATE_48_OSH_AAV6_AND_OPENSWITCH2", "PASS_GATE48_BANK_QUALIFIED"}),
     "GATE-49": frozenset({"PASS_GATE_49_OPENFOKI_HET_AND_ZFP_OFFTARGET", "PASS_GATE49_EDITOR_QUALIFIED"}),
     "GATE-50": frozenset({"PASS_GATE_50_EARNED_PORTFOLIO_AND_FOUNDRY_PROTOCOL", "PASS_GATE50_TRACK2_PORTFOLIO"}),
+    "GATE-52": frozenset({"PASS_GATE_52_ONULL_INNATE_CLEARED", "PASS_GATE52_ONULL_INNATE"}),
 }
 TRACK2_DEFAULT_PASS_VERDICT: dict[str, str] = {
     "GATE-46": "PASS_GATE_46_FTO_AND_POLYMER_CLEARANCE",
@@ -249,7 +254,9 @@ TRACK2_DEFAULT_PASS_VERDICT: dict[str, str] = {
     "GATE-48": "PASS_GATE_48_OSH_AAV6_AND_OPENSWITCH2",
     "GATE-49": "PASS_GATE_49_OPENFOKI_HET_AND_ZFP_OFFTARGET",
     "GATE-50": "PASS_GATE_50_EARNED_PORTFOLIO_AND_FOUNDRY_PROTOCOL",
+    "GATE-52": "PASS_GATE_52_ONULL_INNATE_CLEARED",
 }
+GATE52_ELIGIBLE_PRODUCTS = frozenset({"O-Null-v2", "Open-N", "Arm-Z-Open-EP"})
 TRACK2_GOVERNED_PRIMARY_EDITOR_ID = "OpenFokI_Het_v1_Provisional_Primary"
 TRACK2_GOVERNED_ZFP_CHASSIS_ID = "Modular_6F_C2H2_ZFP_PreSelection"
 TRACK2_THYMOGLOBULINE_CANONICAL_REGIMEN_ID = "OPTIONAL_1DAY_0P5MGKG_THYMOGLOBULINE_MELD_ATG_SUBSTITUTION_HELD"
@@ -700,9 +707,9 @@ def _validate_stop_lists(
     tag: str,
     require_empty: bool = True,
 ) -> list[str]:
-    """Validate optional hard_stops / holds / failures / hold_reasons lists (reject non-list unconditionally, non-empty when require_empty)."""
+    """Validate optional hard_stops / holds / failures / hold_reasons / fail_reasons lists (reject non-list unconditionally, non-empty when require_empty)."""
     errs: list[str] = []
-    for stop_k in ("hard_stops", "holds", "failures", "hold_reasons"):
+    for stop_k in ("hard_stops", "holds", "failures", "hold_reasons", "fail_reasons"):
         if stop_k not in rec:
             continue
         sv = rec[stop_k]
@@ -1005,7 +1012,7 @@ def _validate_track2_gate_fields(
     raw_gate_source: str = "",
     tag: str,
 ) -> list[str]:
-    """Strictly validate Track-2 Open-Track gates GATE-46..50 (IIP-0069, IIP-0073..0076, IIP-0079 / DEC-161).
+    """Strictly validate Track-2 Open-Track gates GATE-46..50 & GATE-52 (IIP-0069, IIP-0073..0076, IIP-0079 / DEC-161, IIP-0081 / DEC-163).
 
     Rejects generic 'PASS', foreign-gate verdicts, decision-key shadowing, held pre-lab statuses,
     Design-A exposure, cross-arm GATE-46 sub-gate laundering, drug/fallback/BLK/CCL22 firewall breaches,
@@ -1044,6 +1051,10 @@ def _validate_track2_gate_fields(
             errs.append(f"{tag}_SUBGATE_ARM_MISMATCH (GATE-46-DOPEN forbidden for product_id={product_id!r})")
         if raw_gate_source == "GATE-46-OHAPLO" and product_id not in GATE46_OHAPLO_PRODUCTS:
             errs.append(f"{tag}_SUBGATE_ARM_MISMATCH (GATE-46-OHAPLO forbidden for product_id={product_id!r})")
+        if "subgate_id" in rec:
+            sg46 = rec["subgate_id"]
+            if not _is_unpadded_nonempty_str(sg46) or CANONICAL_SUBGATE_TO_GATE.get(sg46) != "GATE-46":
+                errs.append(f"{tag}_SPOOFED_OR_FOREIGN_SUBGATE_ID ({sg46!r})")
         if "small_molecule_drugs" in rec:
             smd = rec["small_molecule_drugs"]
             if not isinstance(smd, list) or len(smd) > 0:
@@ -1268,6 +1279,71 @@ def _validate_track2_gate_fields(
                         nt = _norm_token(item)
                         if nt == "dm1" or any(bad_tok in nt for bad_tok in GY041_BLOCKED_BIOLOGIC_TOKENS):
                             errs.append(f"{tag}_GY041_BLOCKED_BIOLOGIC_REJECTED ({bio_k}:{item!r})")
+    elif gate_id == "GATE-52":
+        if product_id not in GATE52_ELIGIBLE_PRODUCTS:
+            errs.append(f"{tag}_INELIGIBLE_PRODUCT_FOR_GATE52 ({product_id!r})")
+        if "subgate_id" in rec and rec["subgate_id"] != "GATE-46-ONULL":
+            errs.append(f"{tag}_SPOOFED_OR_FOREIGN_SUBGATE_ID ({rec['subgate_id']!r})")
+        if rec.get("phagocytosis_nonwaivable") is not True:
+            errs.append(f"{tag}_PHAGOCYTOSIS_NONWAIVABLE_NOT_TRUE ({rec.get('phagocytosis_nonwaivable')!r})")
+        for wk in ("waiver_requested", "waived"):
+            if wk in rec and rec[wk] is not False:
+                errs.append(f"{tag}_WAIVER_FORBIDDEN_OR_INVALID_TYPE ({wk}={rec[wk]!r})")
+        if rec.get("gy043_auto_revoked") is not False:
+            errs.append(f"{tag}_GY043_AUTO_REVOKED_NOT_FALSE ({rec.get('gy043_auto_revoked')!r})")
+        if "live_odds_delta_pp" in rec:
+            ld = rec["live_odds_delta_pp"]
+            if not _is_finite_real(ld) or abs(float(ld)) > 1e-12:
+                errs.append(f"{tag}_NONZERO_OR_INVALID_LIVE_ODDS_DELTA ({ld!r})")
+
+        donor_counts: dict[str, int] = {}
+        for cnt_k, min_v in (
+            ("nk_donors_verified", 6),
+            ("nk_cmv_pos_donors", 2),
+            ("nk_cmv_neg_donors", 2),
+            ("phagocytosis_donors_verified", 3),
+        ):
+            cv = rec.get(cnt_k)
+            if not _is_strict_int(cv) or cv < min_v:
+                errs.append(f"{tag}_{cnt_k.upper()}_BELOW_MINIMUM ({cv!r} < {min_v})")
+            else:
+                donor_counts[cnt_k] = cv
+        if (
+            "nk_donors_verified" in donor_counts
+            and "nk_cmv_pos_donors" in donor_counts
+            and "nk_cmv_neg_donors" in donor_counts
+            and donor_counts["nk_cmv_pos_donors"] + donor_counts["nk_cmv_neg_donors"] != donor_counts["nk_donors_verified"]
+        ):
+            errs.append(
+                f"{tag}_NK_CMV_DONOR_SUM_MISMATCH "
+                f"({donor_counts['nk_cmv_pos_donors']}+{donor_counts['nk_cmv_neg_donors']}!={donor_counts['nk_donors_verified']})"
+            )
+
+        for pt_k, u95_k, max_pt, max_u95, lbl in (
+            ("resting_nk_mean_lysis_pct", "resting_nk_u95_lysis_pct", 15.0, 20.0, "RESTING_NK"),
+            ("ifng_primed_nk_mean_lysis_pct", "ifng_primed_nk_u95_lysis_pct", 15.0, 20.0, "IFNG_PRIMED_NK"),
+            ("phagocytosis_mean_pct", "phagocytosis_u95_pct", 10.0, 15.0, "PHAGOCYTOSIS"),
+        ):
+            pv = rec.get(pt_k)
+            uv = rec.get(u95_k)
+            if not _is_finite_real(pv) or not (0.0 <= float(pv) <= max_pt):
+                errs.append(f"{tag}_{lbl}_MEAN_EXCEEDS_LIMIT_OR_INVALID ({pv!r} > {max_pt})")
+            if not _is_finite_real(uv) or not (0.0 <= float(uv) <= max_u95):
+                errs.append(f"{tag}_{lbl}_U95_EXCEEDS_LIMIT_OR_INVALID ({uv!r} > {max_u95})")
+            if _is_finite_real(pv) and _is_finite_real(uv) and float(uv) + 1e-9 < float(pv):
+                errs.append(f"{tag}_{lbl}_INVERTED_U95_LT_MEAN ({uv!r} < {pv!r})")
+
+        pos_ctrl = rec.get("positive_control_nk_lysis_pct")
+        if not _is_finite_real(pos_ctrl) or not (30.0 <= float(pos_ctrl) <= 100.0):
+            errs.append(f"{tag}_POSITIVE_CONTROL_NK_LYSIS_BELOW_30PCT_OR_INVALID ({pos_ctrl!r})")
+        if rec.get("isogenic_wt_comparator_included") is not True:
+            errs.append(f"{tag}_ISOGENIC_WT_COMPARATOR_NOT_INCLUDED ({rec.get('isogenic_wt_comparator_included')!r})")
+        for hla_k in ("surface_hla_abc_pct", "surface_hla_e_pct"):
+            hv = rec.get(hla_k)
+            if not _is_finite_real(hv) or not (0.0 <= float(hv) < 2.0):
+                errs.append(f"{tag}_RESIDUAL_{hla_k.upper()}_NOT_B2M_NULL ({hv!r})")
+        if rec.get("reportable_stratifications_complete") is not True:
+            errs.append(f"{tag}_REPORTABLE_STRATIFICATIONS_INCOMPLETE ({rec.get('reportable_stratifications_complete')!r})")
 
     return errs
 
@@ -3449,6 +3525,30 @@ def _mk_gate_receipt(
             "cd47_soft_cliff_active": False,
             "waiver_requested": False,
         }
+    elif gate_id == "GATE-52":
+        if decision == "PASS":
+            rec["decision"] = TRACK2_DEFAULT_PASS_VERDICT["GATE-52"]
+        rec["verdict"] = rec["decision"]
+        rec["passed"] = True
+        rec["gy043_auto_revoked"] = False
+        rec["phagocytosis_nonwaivable"] = True
+        rec["nk_donors_verified"] = 6
+        rec["nk_cmv_pos_donors"] = 3
+        rec["nk_cmv_neg_donors"] = 3
+        rec["resting_nk_mean_lysis_pct"] = 7.5
+        rec["resting_nk_u95_lysis_pct"] = 11.2
+        rec["ifng_primed_nk_mean_lysis_pct"] = 10.6
+        rec["ifng_primed_nk_u95_lysis_pct"] = 14.9
+        rec["phagocytosis_donors_verified"] = 3
+        rec["phagocytosis_mean_pct"] = 4.2
+        rec["phagocytosis_u95_pct"] = 7.8
+        rec["positive_control_nk_lysis_pct"] = 54.0
+        rec["isogenic_wt_comparator_included"] = True
+        rec["surface_hla_abc_pct"] = 0.4
+        rec["surface_hla_e_pct"] = 0.3
+        rec["reportable_stratifications_complete"] = True
+        rec["fail_reasons"] = []
+        rec["hold_reasons"] = []
     if extra:
         rec.update(extra)
     return rec
@@ -4068,6 +4168,80 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         and any("FORBIDDEN_GATE_FOR_ARM_A: GATE-46" in v for v in ev_a_t2["hard_violations"]),
     )
 
+    # 23. GATE-52 (IIP-0081 / DEC-163 / GATE-46-ONULL): required on Open-N & Arm-Z-Open-EP,
+    #     rejects tampered NK/phagocytosis/HLA/stratification receipts, and forbidden on Open-S & Reference Track.
+    req_n_g52 = compute_required_gates(topology, arm_code="Open-N", route_id="R2-Open")["required_gates"]
+    n_missing_g52_recs = [_mk_gate_receipt(g, "LOT-N-NO52", "O-Null-v2", route_id="R2-Open") for g in req_n_g52 if g != "GATE-52"]
+    ev_n_no52 = evaluate_release_bundle(
+        {"lot_id": "LOT-N-NO52", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "gate_receipts": n_missing_g52_recs},
+        topology,
+    )
+    n_sub_g52_recs = [_mk_gate_receipt(g, "LOT-N-SUB52", "O-Null-v2", route_id="R2-Open") for g in req_n_g52 if g != "GATE-52"]
+    g52_sub_rec = _mk_gate_receipt("GATE-52", "LOT-N-SUB52", "O-Null-v2", gate_source="GATE-46-ONULL")
+    g52_sub_rec.pop("gate_id")
+    n_sub_g52_recs.append(g52_sub_rec)
+    ev_n_sub52 = evaluate_release_bundle(
+        {"lot_id": "LOT-N-SUB52", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "gate_receipts": n_sub_g52_recs},
+        topology,
+    )
+    n_bad_g52_recs = [_mk_gate_receipt(g, "LOT-N-BAD52", "O-Null-v2", route_id="R2-Open") for g in req_n_g52]
+    for r in n_bad_g52_recs:
+        if r["gate_id"] == "GATE-52":
+            r["phagocytosis_nonwaivable"] = False
+            r["nk_donors_verified"] = 4
+            r["ifng_primed_nk_mean_lysis_pct"] = 22.0
+            r["surface_hla_abc_pct"] = 4.5
+            r["reportable_stratifications_complete"] = False
+            r["fail_reasons"] = ["FAIL_INJECTED"]
+            r["nk_cmv_pos_donors"] = 2
+            r["nk_cmv_neg_donors"] = 2
+            r["waiver_requested"] = "true"
+            r["subgate_id"] = "GATE-46-DOPEN"
+            r["live_odds_delta_pp"] = 5.0
+            r.pop("gy043_auto_revoked", None)
+    ev_n_bad52 = evaluate_release_bundle(
+        {"lot_id": "LOT-N-BAD52", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "gate_receipts": n_bad_g52_recs},
+        topology,
+    )
+    n_cmv_bad52_recs = [_mk_gate_receipt(g, "LOT-N-CMV52", "O-Null-v2", route_id="R2-Open") for g in req_n_g52]
+    for r in n_cmv_bad52_recs:
+        if r["gate_id"] == "GATE-52":
+            r["nk_donors_verified"] = 6
+            r["nk_cmv_pos_donors"] = 2
+            r["nk_cmv_neg_donors"] = 2
+    ev_n_cmv52 = evaluate_release_bundle(
+        {"lot_id": "LOT-N-CMV52", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "gate_receipts": n_cmv_bad52_recs},
+        topology,
+    )
+    s_forb_g52_recs = [_mk_gate_receipt(g, "LOT-S-FORB52", "D-Open-v2", route_id="R4-Open") for g in req_s_open]
+    s_forb_g52_recs.append(_mk_gate_receipt("GATE-52", "LOT-S-FORB52", "D-Open-v2"))
+    ev_s_forb52 = evaluate_release_bundle(
+        {"lot_id": "LOT-S-FORB52", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "R4-Open", "gate_receipts": s_forb_g52_recs},
+        topology,
+    )
+    _rec(
+        "23_gate52_onull_innate_required_subgate_tamper_and_arm_firewall",
+        ("GATE-52" in req_n_g52)
+        and (not ev_n_no52["shadow_bundle_consistent"])
+        and ("MISSING_REQUIRED_GATE: GATE-52" in ev_n_no52["hold_reasons"])
+        and ev_n_sub52["shadow_bundle_consistent"]
+        and (not ev_n_bad52["shadow_bundle_consistent"])
+        and any("GATE-52_PHAGOCYTOSIS_NONWAIVABLE_NOT_TRUE" in v for v in ev_n_bad52["hard_violations"])
+        and any("GATE-52_NK_DONORS_VERIFIED_BELOW_MINIMUM" in v for v in ev_n_bad52["hard_violations"])
+        and any("GATE-52_IFNG_PRIMED_NK_MEAN_EXCEEDS_LIMIT_OR_INVALID" in v for v in ev_n_bad52["hard_violations"])
+        and any("GATE-52_RESIDUAL_SURFACE_HLA_ABC_PCT_NOT_B2M_NULL" in v for v in ev_n_bad52["hard_violations"])
+        and any("GATE-52_REPORTABLE_STRATIFICATIONS_INCOMPLETE" in v for v in ev_n_bad52["hard_violations"])
+        and any("CONTAINS_FAIL_REASONS" in v for v in ev_n_bad52["hard_violations"])
+        and any("GATE-52_WAIVER_FORBIDDEN_OR_INVALID_TYPE" in v for v in ev_n_bad52["hard_violations"])
+        and any("GATE-52_SPOOFED_OR_FOREIGN_SUBGATE_ID" in v for v in ev_n_bad52["hard_violations"])
+        and any("GATE-52_NONZERO_OR_INVALID_LIVE_ODDS_DELTA" in v for v in ev_n_bad52["hard_violations"])
+        and any("GATE-52_GY043_AUTO_REVOKED_NOT_FALSE" in v for v in ev_n_bad52["hard_violations"])
+        and (not ev_n_cmv52["shadow_bundle_consistent"])
+        and any("GATE-52_NK_CMV_DONOR_SUM_MISMATCH" in v for v in ev_n_cmv52["hard_violations"])
+        and (not ev_s_forb52["shadow_bundle_consistent"])
+        and any("FORBIDDEN_GATE_FOR_ARM_Open-S: GATE-52" in v for v in ev_s_forb52["hard_violations"]),
+    )
+
     passed = sum(1 for r in results if r["passed"])
     return {
         "total": len(results),
@@ -4396,6 +4570,16 @@ def verify_topology_integrity(repo_root: Path = ROOT) -> dict[str, Any]:
         if DEFAULT_GATE_SCOPES.get(t2g) not in NON_RELEASE_SCOPES:
             errors.append(f"{t2g}: authority_scope must remain strictly in NON_RELEASE_SCOPES")
 
+    for arm_k, a_spec in sorted(arm_matrix.items()):
+        req_b = set(a_spec.get("required_base_gates", []))
+        forb_b = set(a_spec.get("forbidden_gates", []))
+        if arm_k in ("Open-N", "Arm-Z-Open-EP"):
+            if "GATE-52" not in req_b:
+                errors.append(f"Cloak-free arm {arm_k} must require GATE-52 in required_base_gates")
+        else:
+            if "GATE-52" not in forb_b or "GATE-52" in req_b:
+                errors.append(f"Non-cloak-free arm {arm_k} must forbid GATE-52 and not require it")
+
     seen_arm_tokens_ci: dict[str, str] = {}
     for arm_k, a_spec in sorted(arm_matrix.items()):
         req_base = set(a_spec.get("required_base_gates", []))
@@ -4473,7 +4657,7 @@ def verify_topology_integrity(repo_root: Path = ROOT) -> dict[str, Any]:
     return {
         "schema_version": "stage0_master_gate_topology_verification_v0.9.1",
         "decision_id": "DEC-150",
-        "latest_amendment_decision_id": str(topology.get("latest_amendment_decision_id", "DEC-162")),
+        "latest_amendment_decision_id": str(topology.get("latest_amendment_decision_id", "DEC-163")),
         "mode": "READ_ONLY_SHADOW_MODE",
         "release_authorizing": False,
         "authority_scope": "SHADOW_DIAGNOSTIC_ONLY",

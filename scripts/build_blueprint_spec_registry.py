@@ -118,7 +118,7 @@ def _build_graveyard_catalog(gy_doc: Mapping[str, Any]) -> tuple[list[dict[str, 
     require(isinstance(grid_entries, list) and len(grid_entries) == 10, "Expected exactly 10 grid graveyard entries")
     require(isinstance(og_block, Mapping), "Missing off_grid_molecular_dead_end_guardrails")
     og_entries = og_block.get("guardrails")
-    require(isinstance(og_entries, list) and len(og_entries) >= 32, "Expected >= 32 off-grid guardrails (through GY-042)")
+    require(isinstance(og_entries, list) and len(og_entries) >= 33, "Expected >= 33 off-grid guardrails (through GY-043)")
 
     catalog: list[dict[str, Any]] = []
     block_count = 0
@@ -177,6 +177,7 @@ def _build_graveyard_catalog(gy_doc: Mapping[str, Any]) -> tuple[list[dict[str, 
     require(len(seen_ids) == len(set(seen_ids)), "Duplicate graveyard card IDs in catalog")
     require("GY-041" in set(seen_ids), "GY-041 missing from graveyard catalog")
     require("GY-042" in set(seen_ids), "GY-042 missing from graveyard catalog")
+    require("GY-043" in set(seen_ids), "GY-043 missing from graveyard catalog")
 
     counts = {
         "graveyard_total": len(catalog),
@@ -870,10 +871,10 @@ def compile_registry(root: Path) -> dict[str, Any]:
         "versioning": {
             "baseline_schema_version": "v0.8.0",
             "baseline_release_date": "2026-11-01",
-            "latest_iip": "IIP-0080",
-            "latest_decision": "DEC-162",
-            "draft_revision": "v0.8.0-iip0080",
-            "last_updated": "2026-12-10",
+            "latest_iip": "IIP-0081",
+            "latest_decision": "DEC-163",
+            "draft_revision": "v0.8.0-iip0081",
+            "last_updated": "2026-12-11",
         },
         "counts": counts,
         "design_catalog": {
