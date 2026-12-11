@@ -78,8 +78,8 @@
     "all_off_grid_ids_unique": true,
     "errors": [],
     "graveyard_grid_count": 10,
-    "graveyard_off_grid_count": 33,
-    "graveyard_total_count": 43,
+    "graveyard_off_grid_count": 34,
+    "graveyard_total_count": 44,
     "gy043_audit_verified": true,
     "gy043_guardrail_id": "OFFGRID_GUARD_032_CLASS_I_NULL_ZERO_NK_LIGAND_UNGATED",
     "gy043_pmids": [
@@ -96,7 +96,7 @@
     "gy043_present": true,
     "gy043_severity_level": "WARN",
     "parent_contribution_id_includes_iip0081": true,
-    "parent_latest_update_decision_id": "DEC-163"
+    "parent_latest_update_decision_id": "DEC-165"
   },
   "h2_x_phi_sensitivity_and_a10_reconciliation": {
     "a10_baseline_reconciliation": {
@@ -1575,7 +1575,7 @@
   },
   "live_odds_delta_pp": 0.0,
   "mode": "READ_ONLY_SHADOW_MODE",
-  "portable_payload_sha256": "f29342d1d54b8a153c7a1ad351aa8ddcaf8dfbf578d35ef7353511b442c1d98c",
+  "portable_payload_sha256": "91a836aa4d0fa9cfc7f434215b2ac92ba0f2dc047a0fcc8bbc02c923fd13e9c4",
   "release_authorizing": false,
   "runtime_environment": {
     "pure_stdlib_only": true

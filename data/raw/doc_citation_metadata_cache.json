@@ -5,6 +5,282 @@
   "source": "NCBI E-utilities esummary (db=pubmed)"
  },
  "pmids": {
+  "443421": {
+   "first_author": "Bergman RN",
+   "journal": "Am J Physiol",
+   "pubdate_year": "1979",
+   "title": "Quantitative estimation of insulin sensitivity."
+  },
+  "1317371": {
+   "first_author": "Aubert G",
+   "journal": "J Antimicrob Chemother",
+   "pubdate_year": "1992",
+   "title": "Emergence of quinolone-imipenem cross-resistance in Pseudomonas aeruginosa after fluoroquinolone therapy."
+  },
+  "1334978": {
+   "first_author": "Glaser CB",
+   "journal": "J Clin Invest",
+   "pubdate_year": "1992",
+   "title": "Oxidation of a specific methionine in thrombomodulin by activated neutrophil products blocks cofactor activity. A potential rapid mechanism for modulation of coagulation."
+  },
+  "1512546": {
+   "first_author": "Bix M",
+   "journal": "J Exp Med",
+   "pubdate_year": "1992",
+   "title": "Functionally conformed free class I heavy chains exist on the surface of beta 2 microglobulin negative cells."
+  },
+  "1644817": {
+   "first_author": "Goodwin EC",
+   "journal": "J Biol Chem",
+   "pubdate_year": "1992",
+   "title": "The 3'-flanking sequence of the bovine growth hormone gene contains novel elements required for efficient and accurate polyadenylation."
+  },
+  "1824699": {
+   "first_author": "Moran P",
+   "journal": "J Biol Chem",
+   "pubdate_year": "1991",
+   "title": "Glycophospholipid membrane anchor attachment. Molecular analysis of the cleavage/attachment site."
+  },
+  "1986378": {
+   "first_author": "Rock KL",
+   "journal": "Proc Natl Acad Sci U S A",
+   "pubdate_year": "1991",
+   "title": "Reassociation with beta 2-microglobulin is necessary for Db class I major histocompatibility complex binding of an exogenous influenza peptide."
+  },
+  "2124002": {
+   "first_author": "Vitiello A",
+   "journal": "Science",
+   "pubdate_year": "1990",
+   "title": "The role of beta 2-microglobulin in peptide binding by class I molecules."
+  },
+  "2139669": {
+   "first_author": "Arend WP",
+   "journal": "J Clin Invest",
+   "pubdate_year": "1990",
+   "title": "Biological properties of recombinant human monocyte-derived interleukin 1 receptor antagonist."
+  },
+  "2550826": {
+   "first_author": "Rorsman P",
+   "journal": "Nature",
+   "pubdate_year": "1989",
+   "title": "Glucose-inhibition of glucagon secretion involves activation of GABAA-receptor chloride channels."
+  },
+  "2570734": {
+   "first_author": "Levitt N",
+   "journal": "Genes Dev",
+   "pubdate_year": "1989",
+   "title": "Definition of an efficient synthetic poly(A) site."
+  },
+  "2642862": {
+   "first_author": "Sutherland DE",
+   "journal": "Diabetes",
+   "pubdate_year": "1989",
+   "title": "Recurrence of disease in pancreas transplants."
+  },
+  "3658675": {
+   "first_author": "Shapiro MB",
+   "journal": "Nucleic Acids Res",
+   "pubdate_year": "1987",
+   "title": "RNA splice junctions of different classes of eukaryotes: sequence statistics and functional implications in gene expression."
+  },
+  "3891471": {
+   "first_author": "Ferrannini E",
+   "journal": "Diabetes",
+   "pubdate_year": "1985",
+   "title": "The disposal of an oral glucose load in healthy subjects. A quantitative study."
+  },
+  "6862113": {
+   "first_author": "Katz LD",
+   "journal": "Diabetes",
+   "pubdate_year": "1983",
+   "title": "Splanchnic and peripheral disposal of oral glucose in man."
+  },
+  "7517044": {
+   "first_author": "Bergelson JM",
+   "journal": "Proc Natl Acad Sci U S A",
+   "pubdate_year": "1994",
+   "title": "Decay-accelerating factor (CD55), a glycosylphosphatidylinositol-anchored complement regulatory protein, is a receptor for several echoviruses."
+  },
+  "7531780": {
+   "first_author": "Bergelson JM",
+   "journal": "J Virol",
+   "pubdate_year": "1995",
+   "title": "Coxsackievirus B3 adapted to growth in RD cells binds to decay-accelerating factor (CD55)."
+  },
+  "7545436": {
+   "first_author": "Sugimoto N",
+   "journal": "Biochemistry",
+   "pubdate_year": "1995",
+   "title": "Thermodynamic parameters to predict stability of RNA/DNA hybrid duplexes."
+  },
+  "7594586": {
+   "first_author": "Burnett RC",
+   "journal": "J Immunol",
+   "pubdate_year": "1995",
+   "title": "Structure and expression of a divergent canine class I gene."
+  },
+  "7679117": {
+   "first_author": "Flotte TR",
+   "journal": "J Biol Chem",
+   "pubdate_year": "1993",
+   "title": "Expression of the cystic fibrosis transmembrane conductance regulator from a novel adeno-associated virus promoter."
+  },
+  "7739573": {
+   "first_author": "Seya T",
+   "journal": "Mol Immunol",
+   "pubdate_year": "1995",
+   "title": "Human factor H and C4b-binding protein serve as factor I-cofactors both encompassing inactivation of C3b and C4b."
+  },
+  "7859733": {
+   "first_author": "Davis W",
+   "journal": "EMBO J",
+   "pubdate_year": "1995",
+   "title": "Two distinct regions of FC gamma RI initiate separate signalling pathways involved in endocytosis and phagocytosis."
+  },
+  "7865457": {
+   "first_author": "Chicz RM",
+   "journal": "Int Immunol",
+   "pubdate_year": "1994",
+   "title": "Self-peptides bound to the type I diabetes associated class II MHC molecules HLA-DQ1 and HLA-DQ8."
+  },
+  "7988563": {
+   "first_author": "Ashfield R",
+   "journal": "EMBO J",
+   "pubdate_year": "1994",
+   "title": "MAZ-dependent termination between closely spaced human complement genes."
+  },
+  "8120026": {
+   "first_author": "Demaria S",
+   "journal": "J Biol Chem",
+   "pubdate_year": "1994",
+   "title": "Soluble beta 2-microglobulin-free class I heavy chains are released from the surface of activated and leukemia cells by a metalloprotease."
+  },
+  "8384206": {
+   "first_author": "Clarke JH",
+   "journal": "J Biol Chem",
+   "pubdate_year": "1993",
+   "title": "The short loop between epidermal growth factor-like domains 4 and 5 is critical for human thrombomodulin function."
+  },
+  "8663147": {
+   "first_author": "Bajzar L",
+   "journal": "J Biol Chem",
+   "pubdate_year": "1996",
+   "title": "TAFI, or plasma procarboxypeptidase B, couples the coagulation and fibrinolytic cascades through the thrombin-thrombomodulin complex."
+  },
+  "8720919": {
+   "first_author": "Lenzen S",
+   "journal": "Free Radic Biol Med",
+   "pubdate_year": "1996",
+   "title": "Low antioxidant enzyme gene expression in pancreatic islets compared with various other mouse tissues."
+  },
+  "8910377": {
+   "first_author": "Sun J",
+   "journal": "J Biol Chem",
+   "pubdate_year": "1996",
+   "title": "A cytosolic granzyme B inhibitor related to the viral apoptotic regulator cytokine response modifier A is present in cytotoxic lymphocytes."
+  },
+  "8971076": {
+   "first_author": "Kendall DM",
+   "journal": "Diabetes",
+   "pubdate_year": "1997",
+   "title": "Defective glucagon secretion during sustained hypoglycemia following successful islet allo- and autotransplantation in humans."
+  },
+  "9012826": {
+   "first_author": "Chung JH",
+   "journal": "Proc Natl Acad Sci U S A",
+   "pubdate_year": "1997",
+   "title": "Characterization of the chicken beta-globin insulator."
+  },
+  "9108084": {
+   "first_author": "Allison J",
+   "journal": "Proc Natl Acad Sci U S A",
+   "pubdate_year": "1997",
+   "title": "Transgenic expression of CD95 ligand on islet beta cells induces a granulocytic infiltration but does not confer immune privilege upon islet allografts"
+  },
+  "9184229": {
+   "first_author": "Muhlethaler-Mottet A",
+   "journal": "EMBO J",
+   "pubdate_year": "1997",
+   "title": "Expression of MHC class II molecules in different cellular and functional compartments is controlled by differential usage of multiple promoters of the transactivator CIITA."
+  },
+  "9486650": {
+   "first_author": "Braud VM",
+   "journal": "Nature",
+   "pubdate_year": "1998",
+   "title": "HLA-E binds to natural killer cell receptors CD94/NKG2A, B and C."
+  },
+  "9489946": {
+   "first_author": "Dietrich JB",
+   "journal": "Cell Mol Biol (Noisy-le-grand)",
+   "pubdate_year": "1997",
+   "title": "Expression of thyroid hormone receptors alpha and beta-1 messenger RNAs in human endothelial cells. The T3 hormone stimulates the synthesis of the messenger RNA of the intercellular adhesion molecule-1."
+  },
+  "9573279": {
+   "first_author": "Donello JE",
+   "journal": "J Virol",
+   "pubdate_year": "1998",
+   "title": "Woodchuck hepatitis virus contains a tripartite posttranscriptional regulatory element."
+  },
+  "9588443": {
+   "first_author": "Loweth AC",
+   "journal": "Diabetes",
+   "pubdate_year": "1998",
+   "title": "Human islets of Langerhans express Fas ligand and undergo apoptosis in response to interleukin-1beta and Fas ligation."
+  },
+  "9644970": {
+   "first_author": "Nagy E",
+   "journal": "Trends Biochem Sci",
+   "pubdate_year": "1998",
+   "title": "A rule for termination-codon position within intron-containing genes: when nonsense affects RNA abundance."
+  },
+  "9652824": {
+   "first_author": "Straumfors A",
+   "journal": "Scand J Immunol",
+   "pubdate_year": "1998",
+   "title": "A peptide-binding assay for the disease-associated HLA-DQ8 molecule."
+  },
+  "9660937": {
+   "first_author": "O'Callaghan CA",
+   "journal": "Mol Cell",
+   "pubdate_year": "1998",
+   "title": "Structural features impose tight peptide binding specificity in the nonclassical MHC molecule HLA-E."
+  },
+  "9724721": {
+   "first_author": "Clackson T",
+   "journal": "Proc Natl Acad Sci U S A",
+   "pubdate_year": "1998",
+   "title": "Redesigning an FKBP-ligand interface to generate chemical dimerizers with novel specificity."
+  },
+  "9724743": {
+   "first_author": "Wah DA",
+   "journal": "Proc Natl Acad Sci U S A",
+   "pubdate_year": "1998",
+   "title": "Structure of FokI has implications for DNA cleavage."
+  },
+  "9724744": {
+   "first_author": "Bitinaite J",
+   "journal": "Proc Natl Acad Sci U S A",
+   "pubdate_year": "1998",
+   "title": "FokI dimerization is required for DNA cleavage."
+  },
+  "9774654": {
+   "first_author": "Bird CH",
+   "journal": "Mol Cell Biol",
+   "pubdate_year": "1998",
+   "title": "Selective regulation of apoptosis: the cytotoxic lymphocyte serpin proteinase inhibitor 9 protects against granzyme B-mediated apoptosis without perturbing the Fas cell death pathway."
+  },
+  "9812896": {
+   "first_author": "Cardone MH",
+   "journal": "Science",
+   "pubdate_year": "1998",
+   "title": "Regulation of cell death protease caspase-9 by phosphorylation."
+  },
+  "9930704": {
+   "first_author": "Harding HP",
+   "journal": "Nature",
+   "pubdate_year": "1999",
+   "title": "Protein translation and folding are coupled by an endoplasmic-reticulum-resident kinase."
+  },
   "10074136": {
    "first_author": "Zufferey R",
    "journal": "J Virol",
@@ -59,11 +335,23 @@
    "pubdate_year": "1999",
    "title": "Furin mediates enhanced production of fibrillogenic ABri peptides in familial British dementia."
   },
+  "10529400": {
+   "first_author": "Fujita E",
+   "journal": "Biochem Biophys Res Commun",
+   "pubdate_year": "1999",
+   "title": "Akt phosphorylation site found in human caspase-9 is absent in mouse caspase-9."
+  },
   "10531307": {
    "first_author": "Krych-Goldberg M",
    "journal": "J Biol Chem",
    "pubdate_year": "1999",
    "title": "Decay accelerating activity of complement receptor type 1 (CD35). Two active sites are required for dissociating C5 convertases."
+  },
+  "10567572": {
+   "first_author": "Yamamoto K",
+   "journal": "Mol Cell Biol",
+   "pubdate_year": "1999",
+   "title": "BCL-2 is phosphorylated and inactivated by an ASK1/Jun N-terminal protein kinase pathway normally activated at G(2)/M."
   },
   "10611228": {
    "first_author": "Henis-Korenblit S",
@@ -245,11 +533,23 @@
    "pubdate_year": "2002",
    "title": "cFLIP protein prevents tumor necrosis factor-alpha-mediated induction of caspase-8-dependent apoptosis in insulin-secreting betaTc-Tet cells."
   },
+  "12138194": {
+   "first_author": "Lee H",
+   "journal": "Mol Cell Biol",
+   "pubdate_year": "2002",
+   "title": "Regulation of estrogen receptor nuclear export by ligand-induced and p38-mediated receptor phosphorylation."
+  },
   "12176911": {
    "first_author": "Mollnes TE",
    "journal": "Blood",
    "pubdate_year": "2002",
    "title": "Essential role of the C5a receptor in E coli-induced oxidative burst and phagocytosis revealed by a novel lepirudin-based human whole blood model of inflammation."
+  },
+  "12223490": {
+   "first_author": "Inoshita S",
+   "journal": "J Biol Chem",
+   "pubdate_year": "2002",
+   "title": "Phosphorylation and inactivation of myeloid cell leukemia 1 by JNK in response to oxidative stress."
   },
   "12345678": {
    "first_author": "Ministerial Meeting on Population of the Non-Aligned Movement (1993: Bali)",
@@ -299,17 +599,35 @@
    "pubdate_year": "2003",
    "title": "The soluble form of IL-1 receptor accessory protein enhances the ability of soluble type II IL-1 receptor to inhibit IL-1 action."
   },
+  "12591950": {
+   "first_author": "Lei K",
+   "journal": "Proc Natl Acad Sci U S A",
+   "pubdate_year": "2003",
+   "title": "JNK phosphorylation of Bim-related members of the Bcl2 family induces Bax-dependent apoptosis."
+  },
   "12620238": {
    "first_author": "Shiozaki EN",
    "journal": "Mol Cell",
    "pubdate_year": "2003",
    "title": "Mechanism of XIAP-mediated inhibition of caspase-9."
   },
+  "12633850": {
+   "first_author": "Basu A",
+   "journal": "FEBS Lett",
+   "pubdate_year": "2003",
+   "title": "Identification of a novel Bcl-xL phosphorylation site regulating the sensitivity of taxol- or 2-methoxyestradiol-induced apoptosis."
+  },
   "12702875": {
    "first_author": "Kayed R",
    "journal": "Science",
    "pubdate_year": "2003",
    "title": "Common structure of soluble amyloid oligomers implies common mechanism of pathogenesis."
+  },
+  "12792650": {
+   "first_author": "Allan LA",
+   "journal": "Nat Cell Biol",
+   "pubdate_year": "2003",
+   "title": "Inhibition of caspase-9 through phosphorylation at Thr 125 by ERK MAPK."
   },
   "12853576": {
    "first_author": "Shiroishi M",
@@ -335,17 +653,11 @@
    "pubdate_year": "2003",
    "title": "Aberrant cryptic responsiveness of the pCAT 3- and pGL3-promoter reporter vectors."
   },
-  "1317371": {
-   "first_author": "Aubert G",
-   "journal": "J Antimicrob Chemother",
-   "pubdate_year": "1992",
-   "title": "Emergence of quinolone-imipenem cross-resistance in Pseudomonas aeruginosa after fluoroquinolone therapy."
-  },
-  "1334978": {
-   "first_author": "Glaser CB",
-   "journal": "J Clin Invest",
-   "pubdate_year": "1992",
-   "title": "Oxidation of a specific methionine in thrombomodulin by activated neutrophil products blocks cofactor activity. A potential rapid mechanism for modulation of coagulation."
+  "14555991": {
+   "first_author": "Luciano F",
+   "journal": "Oncogene",
+   "pubdate_year": "2003",
+   "title": "Phosphorylation of Bim-EL by Erk1/2 on serine 69 promotes its degradation via the proteasome pathway and regulates its proapoptotic function."
   },
   "14566335": {
    "first_author": "Gaggar A",
@@ -371,6 +683,12 @@
    "pubdate_year": "2004",
    "title": "Jararhagin-derived RKKH peptides induce structural changes in alpha1I domain of human integrin alpha1beta1."
   },
+  "14970175": {
+   "first_author": "Alvarado-Kristensson M",
+   "journal": "J Exp Med",
+   "pubdate_year": "2004",
+   "title": "p38-MAPK signals survival by phosphorylation of caspase-8 and caspase-3 in human neutrophils."
+  },
   "14988090": {
    "first_author": "Shepherd BR",
    "journal": "Arterioscler Thromb Vasc Biol",
@@ -394,12 +712,6 @@
    "journal": "Nat Biotechnol",
    "pubdate_year": "2004",
    "title": "Correction of multi-gene deficiency in vivo using a single 'self-cleaving' 2A peptide-based retroviral vector."
-  },
-  "1512546": {
-   "first_author": "Bix M",
-   "journal": "J Exp Med",
-   "pubdate_year": "1992",
-   "title": "Functionally conformed free class I heavy chains exist on the surface of beta 2 microglobulin negative cells."
   },
   "15228089": {
    "first_author": "Tillmar L",
@@ -449,6 +761,12 @@
    "pubdate_year": "2004",
    "title": "The quantitative role of alternative pathway amplification in classical pathway induced terminal complement activation."
   },
+  "15703181": {
+   "first_author": "Martin MC",
+   "journal": "J Biol Chem",
+   "pubdate_year": "2005",
+   "title": "Protein kinase A regulates caspase-9 activation by Apaf-1 downstream of cytochrome c."
+  },
   "15728125": {
    "first_author": "Straathof KC",
    "journal": "Blood",
@@ -472,6 +790,12 @@
    "journal": "Diabetes",
    "pubdate_year": "2005",
    "title": "Pulsatile insulin secretion dictates systemic insulin delivery by regulating hepatic insulin extraction in humans."
+  },
+  "15963504": {
+   "first_author": "Sii-Felice K",
+   "journal": "FEBS Lett",
+   "pubdate_year": "2005",
+   "title": "MafA transcription factor is phosphorylated by p38 MAP kinase."
   },
   "16034111": {
    "first_author": "Whitelegg AM",
@@ -503,11 +827,11 @@
    "pubdate_year": "2006",
    "title": "Cryptic promoter activity in the coding region of the HMG-CoA reductase gene in Fusarium graminearum."
   },
-  "1644817": {
-   "first_author": "Goodwin EC",
+  "16407209": {
+   "first_author": "Boucher MJ",
    "journal": "J Biol Chem",
-   "pubdate_year": "1992",
-   "title": "The 3'-flanking sequence of the bovine growth hormone gene contains novel elements required for efficient and accurate polyadenylation."
+   "pubdate_year": "2006",
+   "title": "Phosphorylation marks IPF1/PDX1 protein for degradation by glycogen synthase kinase 3-dependent mechanisms."
   },
   "16455647": {
    "first_author": "Shiroishi M",
@@ -575,6 +899,12 @@
    "pubdate_year": "2007",
    "title": "Engineered human tmpk/AZT as a novel enzyme/prodrug axis for suicide gene therapy."
   },
+  "17466630": {
+   "first_author": "Allan LA",
+   "journal": "Mol Cell",
+   "pubdate_year": "2007",
+   "title": "Phosphorylation of caspase-9 by CDK1/cyclin B1 protects mitotic cells against apoptosis."
+  },
   "17475856": {
    "first_author": "Truscott SM",
    "journal": "J Immunol",
@@ -623,6 +953,12 @@
    "pubdate_year": "2007",
    "title": "Human islet function is not impaired by the sphingosine-1-phosphate receptor modulator FTY720."
   },
+  "17709380": {
+   "first_author": "Hutti JE",
+   "journal": "Mol Cell Biol",
+   "pubdate_year": "2007",
+   "title": "IkappaB kinase beta phosphorylates the K63 deubiquitinase A20 to cause feedback inhibition of the NF-kappaB pathway."
+  },
   "17804164": {
    "first_author": "Northup A",
    "journal": "J Hazard Mater",
@@ -665,6 +1001,12 @@
    "pubdate_year": "2008",
    "title": "Protein 4.1G binds to a unique motif within the Fc gamma RI cytoplasmic tail."
   },
+  "18042454": {
+   "first_author": "Rocques N",
+   "journal": "Mol Cell",
+   "pubdate_year": "2007",
+   "title": "GSK-3-mediated phosphorylation enhances Maf-transforming activity."
+  },
   "18052927": {
    "first_author": "Gomez E",
    "journal": "Biochem J",
@@ -676,12 +1018,6 @@
    "journal": "Immunity",
    "pubdate_year": "2007",
    "title": "The heterodimeric assembly of the CD94-NKG2 receptor family and implications for human leukocyte antigen-E recognition."
-  },
-  "1824699": {
-   "first_author": "Moran P",
-   "journal": "J Biol Chem",
-   "pubdate_year": "1991",
-   "title": "Glycophospholipid membrane anchor attachment. Molecular analysis of the cleavage/attachment site."
   },
   "18252895": {
    "first_author": "Erlich H",
@@ -718,6 +1054,12 @@
    "journal": "Proc Natl Acad Sci U S A",
    "pubdate_year": "2008",
    "title": "Structural basis for NKG2A/CD94 recognition of HLA-E."
+  },
+  "18498746": {
+   "first_author": "Hübner A",
+   "journal": "Mol Cell",
+   "pubdate_year": "2008",
+   "title": "Multisite phosphorylation regulates Bim stability and apoptotic activity."
   },
   "18552236": {
    "first_author": "Chen J",
@@ -797,6 +1139,12 @@
    "pubdate_year": "2009",
    "title": "Reduced adipose tissue oxygenation in human obesity: evidence for rarefaction, macrophage chemotaxis, and inflammation without an angiogenic response."
   },
+  "19135240": {
+   "first_author": "Sumara G",
+   "journal": "Cell",
+   "pubdate_year": "2009",
+   "title": "Regulation of PKD by the MAPK p38delta in insulin secretion and glucose homeostasis."
+  },
   "19262615": {
    "first_author": "Zanta-Boussif MA",
    "journal": "Gene Ther",
@@ -838,6 +1186,12 @@
    "journal": "Diabetes",
    "pubdate_year": "2009",
    "title": "PTPN2, a candidate gene for type 1 diabetes, modulates interferon-gamma-induced pancreatic beta-cell apoptosis."
+  },
+  "19407223": {
+   "first_author": "Kondo T",
+   "journal": "Mol Endocrinol",
+   "pubdate_year": "2009",
+   "title": "p38 MAPK is a major regulator of MafA protein stability under oxidative stress."
   },
   "19503104": {
    "first_author": "Wu J",
@@ -886,12 +1240,6 @@
    "journal": "Trends Immunol",
    "pubdate_year": "2009",
    "title": "MHC class I single-chain trimers as potent antigen-presenting molecules and inhibitors of natural killer cells."
-  },
-  "1986378": {
-   "first_author": "Rock KL",
-   "journal": "Proc Natl Acad Sci U S A",
-   "pubdate_year": "1991",
-   "title": "Reassociation with beta 2-microglobulin is necessary for Db class I major histocompatibility complex binding of an exogenous influenza peptide."
   },
   "19904234": {
    "first_author": "Wu Z",
@@ -946,6 +1294,12 @@
    "journal": "Proc Natl Acad Sci U S A",
    "pubdate_year": "2010",
    "title": "Islet amyloid deposition limits the viability of human islet grafts but not porcine islet grafts."
+  },
+  "20208071": {
+   "first_author": "Guo S",
+   "journal": "J Biol Chem",
+   "pubdate_year": "2010",
+   "title": "Phosphorylation within the MafA N terminus regulates C-terminal dimerization and DNA binding."
   },
   "20331478": {
    "first_author": "Ma Y",
@@ -1013,6 +1367,12 @@
    "pubdate_year": "2010",
    "title": "Complement receptor 1 is the host erythrocyte receptor for Plasmodium falciparum PfRh4 invasion ligand."
   },
+  "20937773": {
+   "first_author": "Matthess Y",
+   "journal": "Mol Cell Biol",
+   "pubdate_year": "2010",
+   "title": "Cdk1/cyclin B1 controls Fas-mediated apoptosis by regulating caspase-8 activity."
+  },
   "20980260": {
    "first_author": "Moore F",
    "journal": "J Biol Chem",
@@ -1031,11 +1391,11 @@
    "pubdate_year": "2011",
    "title": "APO010, a synthetic hexameric CD95 ligand, induces human glioma cell death in vitro and in vivo."
   },
-  "2124002": {
-   "first_author": "Vitiello A",
-   "journal": "Science",
-   "pubdate_year": "1990",
-   "title": "The role of beta 2-microglobulin in peptide binding by class I molecules."
+  "21183680": {
+   "first_author": "Peng C",
+   "journal": "J Biol Chem",
+   "pubdate_year": "2011",
+   "title": "Phosphorylation of caspase-8 (Thr-263) by ribosomal S6 kinase 2 (RSK2) mediates caspase-8 ubiquitination and stability."
   },
   "21248048": {
    "first_author": "Corrah TW",
@@ -1055,17 +1415,17 @@
    "pubdate_year": "2011",
    "title": "Heparan sulfate modification of the transmembrane receptor CD47 is necessary for inhibition of T cell receptor signaling by thrombospondin-1."
   },
+  "21364664": {
+   "first_author": "Fricker M",
+   "journal": "Cell Death Dis",
+   "pubdate_year": "2010",
+   "title": "Phosphorylation of Puma modulates its apoptotic function by regulating protein stability."
+  },
   "21368762": {
    "first_author": "Kaiser WJ",
    "journal": "Nature",
    "pubdate_year": "2011",
    "title": "RIP3 mediates the embryonic lethality of caspase-8-deficient mice."
-  },
-  "2139669": {
-   "first_author": "Arend WP",
-   "journal": "J Clin Invest",
-   "pubdate_year": "1990",
-   "title": "Biological properties of recombinant human monocyte-derived interleukin 1 receptor antagonist."
   },
   "21402720": {
    "first_author": "Mannes AM",
@@ -1114,6 +1474,12 @@
    "journal": "Diabetes",
    "pubdate_year": "2011",
    "title": "A low-oxygenated subpopulation of pancreatic islets constitutes a functional reserve of endocrine cells."
+  },
+  "21830322": {
+   "first_author": "Kanai K",
+   "journal": "J Mol Endocrinol",
+   "pubdate_year": "2011",
+   "title": "Proteasome activator PA28γ stimulates degradation of GSK3-phosphorylated insulin transcription activator MAFA."
   },
   "21841799": {
    "first_author": "Tang C",
@@ -1175,6 +1541,12 @@
    "pubdate_year": "2012",
    "title": "Long-range DNA looping and gene expression analyses identify DEXI as an autoimmune disease candidate gene."
   },
+  "21997190": {
+   "first_author": "Sandow JJ",
+   "journal": "Cell Death Differ",
+   "pubdate_year": "2012",
+   "title": "Cytokine receptor signaling activates an IKK-dependent phosphorylation of PUMA to prevent cell death."
+  },
   "22045598": {
    "first_author": "Gourraud PA",
    "journal": "Stem Cells",
@@ -1186,6 +1558,12 @@
    "journal": "N Engl J Med",
    "pubdate_year": "2011",
    "title": "Inducible apoptosis as a safety switch for adoptive cell therapy."
+  },
+  "22071694": {
+   "first_author": "Mac Fhearraigh S",
+   "journal": "Cell Cycle",
+   "pubdate_year": "2011",
+   "title": "Cyclin B1 interacts with the BH3-only protein Bim and mediates its phosphorylation by Cdk1 during mitosis."
   },
   "22099783": {
    "first_author": "Soleimanpour SA",
@@ -1270,6 +1648,12 @@
    "journal": "J Virol",
    "pubdate_year": "2012",
    "title": "Safer, silencing-resistant lentiviral vectors: optimization of the ubiquitous chromatin-opening element through elimination of aberrant splicing."
+  },
+  "22742832": {
+   "first_author": "Luo S",
+   "journal": "Mol Cell",
+   "pubdate_year": "2012",
+   "title": "Bim inhibits autophagy by recruiting Beclin 1 to microtubules."
   },
   "22773666": {
    "first_author": "Cunha DA",
@@ -1373,6 +1757,12 @@
    "pubdate_year": "2013",
    "title": "Structure and interactions of the human programmed cell death 1 receptor."
   },
+  "23453806": {
+   "first_author": "Wu N",
+   "journal": "Mol Cell",
+   "pubdate_year": "2013",
+   "title": "AMPK-dependent degradation of TXNIP upon energy stress leads to enhanced glucose uptake via GLUT1."
+  },
   "23539542": {
    "first_author": "Guerrero AD",
    "journal": "J Clin Cell Immunol",
@@ -1391,6 +1781,12 @@
    "pubdate_year": "2013",
    "title": "Proteolytic processing of the caspase-9 zymogen is required for apoptosome-mediated activation of caspase-9."
   },
+  "23599180": {
+   "first_author": "Turowec JP",
+   "journal": "Oncotarget",
+   "pubdate_year": "2013",
+   "title": "Characterizing the convergence of protein kinase CK2 and caspase-3 reveals isoform-specific phosphorylation of caspase-3 by CK2α': implications for pathological roles of CK2 in promoting cancer cell survival."
+  },
   "23616575": {
    "first_author": "Schmidt CQ",
    "journal": "J Immunol",
@@ -1402,6 +1798,12 @@
    "journal": "Autophagy",
    "pubdate_year": "2013",
    "title": "Harnessing autophagy for cell fate control gene therapy."
+  },
+  "23660596": {
+   "first_author": "El Khattabi I",
+   "journal": "Mol Endocrinol",
+   "pubdate_year": "2013",
+   "title": "Preventing p38 MAPK-mediated MafA degradation ameliorates β-cell dysfunction under oxidative stress."
   },
   "23666011": {
    "first_author": "Zhang L",
@@ -1529,6 +1931,18 @@
    "pubdate_year": "2014",
    "title": "Genome-wide parent-of-origin DNA methylation analysis reveals the intricacies of human imprinting and suggests a germline methylation-independent mechanism of establishment."
   },
+  "24442204": {
+   "first_author": "Herath NI",
+   "journal": "Blood Cancer J",
+   "pubdate_year": "2014",
+   "title": "GSK3-mediated MAF phosphorylation in multiple myeloma as a potential therapeutic target."
+  },
+  "24484936": {
+   "first_author": "Matthess Y",
+   "journal": "Mol Oncol",
+   "pubdate_year": "2014",
+   "title": "Sequential Cdk1 and Plk1 phosphorylation of caspase-8 triggers apoptotic cell death during mitosis."
+  },
   "24550292": {
    "first_author": "Zhang L",
    "journal": "Proc Natl Acad Sci U S A",
@@ -1576,6 +1990,12 @@
    "journal": "Mol Brain",
    "pubdate_year": "2014",
    "title": "Optimization of AAV expression cassettes to improve packaging capacity and transgene expression in neurons."
+  },
+  "24633305": {
+   "first_author": "Ardestani A",
+   "journal": "Nat Med",
+   "pubdate_year": "2014",
+   "title": "MST1 is a key regulator of beta cell apoptosis and dysfunction in diabetes."
   },
   "24658304": {
    "first_author": "Molina J",
@@ -1697,12 +2117,6 @@
    "pubdate_year": "2015",
    "title": "Different binding motifs of the celiac disease-associated HLA molecules DQ2.5, DQ2.2, and DQ7.5 revealed by relative quantitative proteomics of endogenous peptide repertoires."
   },
-  "2550826": {
-   "first_author": "Rorsman P",
-   "journal": "Nature",
-   "pubdate_year": "1989",
-   "title": "Glucose-inhibition of glucagon secretion involves activation of GABAA-receptor chloride channels."
-  },
   "25580597": {
    "first_author": "Liu M",
    "journal": "Nat Biotechnol",
@@ -1727,23 +2141,29 @@
    "pubdate_year": "2015",
    "title": "Unified representation of genetic variants."
   },
-  "2570734": {
-   "first_author": "Levitt N",
-   "journal": "Genes Dev",
-   "pubdate_year": "1989",
-   "title": "Definition of an efficient synthetic poly(A) site."
-  },
   "25745043": {
    "first_author": "Wollin L",
    "journal": "Eur Respir J",
    "pubdate_year": "2015",
    "title": "Mode of action of nintedanib in the treatment of idiopathic pulmonary fibrosis."
   },
+  "25751815": {
+   "first_author": "Wang P",
+   "journal": "Nat Med",
+   "pubdate_year": "2015",
+   "title": "A high-throughput chemical screen reveals that harmine-mediated inhibition of DYRK1A increases human pancreatic beta cell replication."
+  },
   "25782016": {
    "first_author": "Hilderink J",
    "journal": "J Cell Mol Med",
    "pubdate_year": "2015",
    "title": "Controlled aggregation of primary human pancreatic islet cells leads to glucose-responsive pseudoislets comparable to native islets."
+  },
+  "25865493": {
+   "first_author": "Niceta M",
+   "journal": "Am J Hum Genet",
+   "pubdate_year": "2015",
+   "title": "Mutations Impairing GSK3-Mediated MAF Phosphorylation Cause Cataract, Deafness, Intellectual Disability, Seizures, and a Down Syndrome-like Facies."
   },
   "25888699": {
    "first_author": "Kubagawa H",
@@ -1840,12 +2260,6 @@
    "journal": "Cell Transplant",
    "pubdate_year": "2015",
    "title": "CCL22 Prevents Rejection of Mouse Islet Allografts and Induces Donor-Specific Tolerance."
-  },
-  "2642862": {
-   "first_author": "Sutherland DE",
-   "journal": "Diabetes",
-   "pubdate_year": "1989",
-   "title": "Recurrence of disease in pancreas transplants."
   },
   "26450151": {
    "first_author": "Kaur S",
@@ -2123,6 +2537,12 @@
    "pubdate_year": "2017",
    "title": "Autoimmunity against a defective ribosomal insulin gene product in type 1 diabetes."
   },
+  "28306507": {
+   "first_author": "Stender JD",
+   "journal": "Mol Cell",
+   "pubdate_year": "2017",
+   "title": "Structural and Molecular Mechanisms of Cytokine-Mediated Endocrine Resistance in Human Breast Cancer Cells."
+  },
   "28319612": {
    "first_author": "Doloff JC",
    "journal": "Nat Mater",
@@ -2261,6 +2681,18 @@
    "pubdate_year": "2018",
    "title": "Regulation of programmed-death ligand in the human head and neck squamous cell carcinoma microenvironment is mediated through matrix metalloproteinase-mediated proteolytic cleavage."
   },
+  "29352269": {
+   "first_author": "Serrano BP",
+   "journal": "Cell Death Differ",
+   "pubdate_year": "2018",
+   "title": "Phosphorylation by protein kinase A disassembles the caspase-9 core."
+  },
+  "29414778": {
+   "first_author": "Thomas ME 3rd",
+   "journal": "J Biol Chem",
+   "pubdate_year": "2018",
+   "title": "Modifications to a common phosphorylation network provide individualized control in caspases."
+  },
   "29451021": {
    "first_author": "Visentin R",
    "journal": "J Diabetes Sci Technol",
@@ -2393,6 +2825,12 @@
    "pubdate_year": "2018",
    "title": "Pathogen-derived HLA-E bound epitopes reveal broad primary anchor pocket tolerability and conformationally malleable peptide binding."
   },
+  "30118680": {
+   "first_author": "Cha JH",
+   "journal": "Mol Cell",
+   "pubdate_year": "2018",
+   "title": "Metformin Promotes Antitumor Immunity via Endoplasmic-Reticulum-Associated Degradation of PD-L1."
+  },
   "30205746": {
    "first_author": "Papp K",
    "journal": "N Engl J Med",
@@ -2464,6 +2902,12 @@
    "journal": "Nature",
    "pubdate_year": "2019",
    "title": "Human blood vessel organoids as a model of diabetic vasculopathy."
+  },
+  "30659843": {
+   "first_author": "Kastrati I",
+   "journal": "Mol Cell Endocrinol",
+   "pubdate_year": "2019",
+   "title": "Insights into how phosphorylation of estrogen receptor at serine 305 modulates tamoxifen activity in breast cancer."
   },
   "30661993": {
    "first_author": "Velazco-Cruz L",
@@ -2687,6 +3131,12 @@
    "pubdate_year": "2019",
    "title": "Search-and-replace genome editing without double-strand breaks or donor DNA."
   },
+  "31676778": {
+   "first_author": "Ardestani A",
+   "journal": "Nat Commun",
+   "pubdate_year": "2019",
+   "title": "Neratinib protects pancreatic beta cells in diabetes."
+  },
   "31676859": {
    "first_author": "Dwivedi OP",
    "journal": "Nat Genet",
@@ -2758,6 +3208,12 @@
    "journal": "Nat Biotechnol",
    "pubdate_year": "2020",
    "title": "Targeting the cytoskeleton to direct pancreatic differentiation of human pluripotent stem cells."
+  },
+  "32127037": {
+   "first_author": "Chen J",
+   "journal": "Stem Cell Res Ther",
+   "pubdate_year": "2020",
+   "title": "Mesenchymal stem cell-derived exosomes protect beta cells against hypoxia-induced apoptosis via miR-21 by alleviating ER stress and inhibiting p38 MAPK phosphorylation."
   },
   "32134744": {
    "first_author": "Judge SJ",
@@ -3029,6 +3485,12 @@
    "pubdate_year": "2021",
    "title": "Structural plasticity of KIR2DL2 and KIR2DL3 enables altered docking geometries atop HLA-C."
   },
+  "33879767": {
+   "first_author": "Wu Y",
+   "journal": "Nat Commun",
+   "pubdate_year": "2021",
+   "title": "ARIH1 signaling promotes anti-tumor immunity by targeting PD-L1 for proteasomal degradation."
+  },
   "33990318": {
    "first_author": "Wang LH",
    "journal": "Sci Adv",
@@ -3082,6 +3544,12 @@
    "journal": "Free Radic Biol Med",
    "pubdate_year": "2021",
    "title": "Receptor-interacting serine/threonine-protein kinase 1 (RIPK1) inhibitors Necrostatin-1 (Nec-1) and 7-Cl-O-Nec-1 (Nec-1s) are potent inhibitors of NAD(P)H: Quinone oxidoreductase 1 (NQO1)."
+  },
+  "34315872": {
+   "first_author": "Zhang X",
+   "journal": "Nat Commun",
+   "pubdate_year": "2021",
+   "title": "NEK2 inhibition triggers anti-pancreatic cancer immunity by targeting PD-L1."
   },
   "34324441": {
    "first_author": "Dong S",
@@ -3281,6 +3749,12 @@
    "pubdate_year": "2022",
    "title": "GP2-enriched pancreatic progenitors give rise to functional beta cells in vivo and eliminate the risk of teratoma formation."
   },
+  "35385574": {
+   "first_author": "Zhao X",
+   "journal": "Cancer Res",
+   "pubdate_year": "2022",
+   "title": "Phosphorylation and Stabilization of PD-L1 by CK2 Suppresses Dendritic Cell Function."
+  },
   "35470158": {
    "first_author": "Saevarsdottir S",
    "journal": "Ann Rheum Dis",
@@ -3479,12 +3953,6 @@
    "pubdate_year": "2023",
    "title": "Inhibition of MRTF activation as a clinically achievable anti-fibrotic mechanism for pirfenidone."
   },
-  "3658675": {
-   "first_author": "Shapiro MB",
-   "journal": "Nucleic Acids Res",
-   "pubdate_year": "1987",
-   "title": "RNA splice junctions of different classes of eukaryotes: sequence statistics and functional implications in gene expression."
-  },
   "36591328": {
    "first_author": "Smink AM",
    "journal": "Transplant Direct",
@@ -3514,6 +3982,12 @@
    "journal": "Mol Metab",
    "pubdate_year": "2023",
    "title": "Inhibition of RIPK1 kinase does not affect diabetes development: β-Cells survive RIPK1 activation."
+  },
+  "36826844": {
+   "first_author": "Forlenza GP",
+   "journal": "JAMA",
+   "pubdate_year": "2023",
+   "title": "Effect of Verapamil on Pancreatic Beta Cell Function in Newly Diagnosed Pediatric Type 1 Diabetes: A Randomized Clinical Trial."
   },
   "36863336": {
    "first_author": "Deng H",
@@ -3551,6 +4025,12 @@
    "pubdate_year": "2023",
    "title": "BCL-XL Overexpression Protects Pancreatic β-Cells against Cytokine- and Palmitate-Induced Apoptosis."
   },
+  "37000627": {
+   "first_author": "Gao X",
+   "journal": "Cell Rep",
+   "pubdate_year": "2023",
+   "title": "Targeting protein tyrosine phosphatases for CDK6-induced immunotherapy resistance."
+  },
   "37038186": {
    "first_author": "Bogomiakova ME",
    "journal": "Stem Cell Res Ther",
@@ -3580,6 +4060,12 @@
    "journal": "Nat Biotechnol",
    "pubdate_year": "2024",
    "title": "A highly efficient transgene knock-in technology in clinically relevant cell types."
+  },
+  "37140910": {
+   "first_author": "He W",
+   "journal": "J Exp Med",
+   "pubdate_year": "2023",
+   "title": "Intracellular trafficking of HLA-E and its regulation."
   },
   "37156915": {
    "first_author": "Hu X",
@@ -3869,6 +4355,12 @@
    "pubdate_year": "2025",
    "title": "Efficient site-specific integration of large genes in mammalian cells via continuously evolved recombinases and prime editing."
   },
+  "38860154": {
+   "first_author": "Ekhlaspour L",
+   "journal": "J Clin Transl Endocrinol",
+   "pubdate_year": "2024",
+   "title": "Safety and prescribing recommendations for verapamil in newly diagnosed pediatric type 1 diabetes (T1D): The CLVer experience."
+  },
   "38864729": {
    "first_author": "Chen G",
    "journal": "Protein Sci",
@@ -3898,12 +4390,6 @@
    "journal": "Perfusion",
    "pubdate_year": "2025",
    "title": "Investigations of injection strategies to use heparinized normal saline instead of contrast media for intracoronary optical coherence tomography imaging."
-  },
-  "3891471": {
-   "first_author": "Ferrannini E",
-   "journal": "Diabetes",
-   "pubdate_year": "1985",
-   "title": "The disposal of an oral glucose load in healthy subjects. A quantitative study."
   },
   "38926615": {
    "first_author": "Durrant MG",
@@ -4153,6 +4639,12 @@
    "pubdate_year": "2025",
    "title": "Regulating islet stress responses through CD47 activation."
   },
+  "40234092": {
+   "first_author": "Cho MM",
+   "journal": "J Immunother Cancer",
+   "pubdate_year": "2025",
+   "title": "CD155 blockade enhances allogeneic natural killer cell-mediated antitumor response against osteosarcoma."
+  },
   "40251154": {
    "first_author": "Hu X",
    "journal": "Nat Commun",
@@ -4321,11 +4813,23 @@
    "pubdate_year": "2025",
    "title": "Neutrophil-enriched gene signature correlates with teplizumab therapy resistance in different stages of type 1 diabetes."
   },
+  "41053097": {
+   "first_author": "Geravandi S",
+   "journal": "Nat Commun",
+   "pubdate_year": "2025",
+   "title": "The Hippo terminal effector YAP boosts enterovirus replication in type 1 diabetes."
+  },
   "41118637": {
    "first_author": "Groegler J",
    "journal": "Diabetes",
    "pubdate_year": "2026",
    "title": "Strategic Reduction of Hybrid Insulin Peptide Formation Significantly Delays Diabetes Onset in NOD Mice."
+  },
+  "41134633": {
+   "first_author": "He W",
+   "journal": "Proc Natl Acad Sci U S A",
+   "pubdate_year": "2025",
+   "title": "A cytoplasmic motif in HLA-E that drives clathrin-mediated endocytosis and VCP-associated postendocytic trafficking."
   },
   "41196293": {
    "first_author": "Gitelman SE",
@@ -4399,6 +4903,12 @@
    "pubdate_year": "2025",
    "title": "Robust generation of clinically applicable human pluripotent stem cells from peripheral blood by chemical reprogramming."
   },
+  "41522348": {
+   "first_author": "Han Q",
+   "journal": "Int J Biol Sci",
+   "pubdate_year": "2026",
+   "title": "Dual Phosphorylation of STAT1 at Y701/S727 by TNFα Drives AIM2-Mediated PANoptosis of Renal Tubular Epithelial Cells and Fibrotic Progression in Renal Allografts."
+  },
   "41536981": {
    "first_author": "Jin M",
    "journal": "iScience",
@@ -4446,6 +4956,12 @@
    "journal": "Lancet Diabetes Endocrinol",
    "pubdate_year": "2026",
    "title": "Autologous and allogeneic stem cell-derived islet therapy in three recipients with type 1 diabetes and complete loss of endogenous pancreatic β-cell function pretransplant."
+  },
+  "41800033": {
+   "first_author": "Liu H",
+   "journal": "Front Oncol",
+   "pubdate_year": "2026",
+   "title": "The non-classical immune checkpoint HLA-G: a regulatory master switch governing tolerance, evasion, and translational frontiers."
   },
   "41840058": {
    "first_author": "Anderson R",
@@ -4549,17 +5065,35 @@
    "pubdate_year": "2026",
    "title": "Wireless battery-free oxygenation devices enable extended immunosuppression-free islet transplantation in minimally invasive sites."
   },
+  "42258315": {
+   "first_author": "Laboureur R",
+   "journal": "Cancer Immunol Res",
+   "pubdate_year": "2026",
+   "title": "ILT2 Identifies an Unexploited Pool of Intratumoral CD8+ Bystander T Cells with TCR-Independent Cytotoxicity in Renal Cell Carcinoma."
+  },
   "42268925": {
    "first_author": "Howard CJ",
    "journal": "Elife",
    "pubdate_year": "2026",
    "title": "Deep mutational scanning reveals pharmacologically relevant insights into TYK2 signaling and disease."
   },
+  "42346777": {
+   "first_author": "Zhong Y",
+   "journal": "Mar Drugs",
+   "pubdate_year": "2026",
+   "title": "Floridoside as a Hinge-Targeted Inhibitor of MAPK13: Atomistic Insights from Molecular Dynamics Simulations."
+  },
   "42425151": {
    "first_author": "Rosenberger C",
    "journal": "Biomed Mater",
    "pubdate_year": "2026",
    "title": "High-density microwell arrays enable controlled pseudoislet engineering for diabetes cell therapy."
+  },
+  "42430517": {
+   "first_author": "Al-Farhan A",
+   "journal": "J Med Chem",
+   "pubdate_year": "2026",
+   "title": "Suppression of Lipid Peroxidation by Necrostatins and Their Potential for Dual Targeting of Ferroptosis and Necroptosis."
   },
   "42430558": {
    "first_author": "Carlsson PO",
@@ -4597,6 +5131,12 @@
    "pubdate_year": "2026",
    "title": "β-Cell Function and Diabetes Outcomes 1 Year After Stopping Oral Baricitinib Immunotherapy for Type 1 Diabetes."
   },
+  "42650744": {
+   "first_author": "Mu-U-Min RBA",
+   "journal": "Biomolecules",
+   "pubdate_year": "2026",
+   "title": "MAFB in Pancreatic β-Cell Development and Dysfunction: Implications for Diabetes and Translational Applications."
+  },
   "42660457": {
    "first_author": "Mohammed Al-Amily I",
    "journal": "J Biol Chem",
@@ -4626,6 +5166,12 @@
    "journal": "Nature",
    "pubdate_year": "2026",
    "title": "Targeted genomic integration and rearrangement using prime assembly."
+  },
+  "42766004": {
+   "first_author": "Wang P",
+   "journal": "Diabetologia",
+   "pubdate_year": "2026",
+   "title": "Harmine selectively enhances human beta cell identity markers and function via protein kinase A pathways."
   },
   "42787837": {
    "first_author": "Veronese-Paniagua DA",
@@ -4675,6 +5221,12 @@
    "pubdate_year": "2026",
    "title": "Islet size, cellular composition, and spatial location are interconnected in the human pancreas."
   },
+  "42961465": {
+   "first_author": "Kuang B",
+   "journal": "Diabetologia",
+   "pubdate_year": "2026",
+   "title": "Extracellular vesicles from human umbilical cord mesenchymal stem cells protect grafted islets against endoplasmic reticulum stress-induced mitochondrial dysfunction via modulating XBP1-based calcium homeostasis."
+  },
   "42962661": {
    "first_author": "Zhao J",
    "journal": "Dev Cell",
@@ -4686,192 +5238,6 @@
    "journal": "Cells",
    "pubdate_year": "2026",
    "title": "A Compact CBX3-Derived UCOE Lacking a Second Promoter Supports Sustained Reporter Expression in Human iPSC Cultures Undergoing Cardiomyocyte Differentiation."
-  },
-  "443421": {
-   "first_author": "Bergman RN",
-   "journal": "Am J Physiol",
-   "pubdate_year": "1979",
-   "title": "Quantitative estimation of insulin sensitivity."
-  },
-  "6862113": {
-   "first_author": "Katz LD",
-   "journal": "Diabetes",
-   "pubdate_year": "1983",
-   "title": "Splanchnic and peripheral disposal of oral glucose in man."
-  },
-  "7517044": {
-   "first_author": "Bergelson JM",
-   "journal": "Proc Natl Acad Sci U S A",
-   "pubdate_year": "1994",
-   "title": "Decay-accelerating factor (CD55), a glycosylphosphatidylinositol-anchored complement regulatory protein, is a receptor for several echoviruses."
-  },
-  "7531780": {
-   "first_author": "Bergelson JM",
-   "journal": "J Virol",
-   "pubdate_year": "1995",
-   "title": "Coxsackievirus B3 adapted to growth in RD cells binds to decay-accelerating factor (CD55)."
-  },
-  "7545436": {
-   "first_author": "Sugimoto N",
-   "journal": "Biochemistry",
-   "pubdate_year": "1995",
-   "title": "Thermodynamic parameters to predict stability of RNA/DNA hybrid duplexes."
-  },
-  "7594586": {
-   "first_author": "Burnett RC",
-   "journal": "J Immunol",
-   "pubdate_year": "1995",
-   "title": "Structure and expression of a divergent canine class I gene."
-  },
-  "7679117": {
-   "first_author": "Flotte TR",
-   "journal": "J Biol Chem",
-   "pubdate_year": "1993",
-   "title": "Expression of the cystic fibrosis transmembrane conductance regulator from a novel adeno-associated virus promoter."
-  },
-  "7739573": {
-   "first_author": "Seya T",
-   "journal": "Mol Immunol",
-   "pubdate_year": "1995",
-   "title": "Human factor H and C4b-binding protein serve as factor I-cofactors both encompassing inactivation of C3b and C4b."
-  },
-  "7859733": {
-   "first_author": "Davis W",
-   "journal": "EMBO J",
-   "pubdate_year": "1995",
-   "title": "Two distinct regions of FC gamma RI initiate separate signalling pathways involved in endocytosis and phagocytosis."
-  },
-  "7865457": {
-   "first_author": "Chicz RM",
-   "journal": "Int Immunol",
-   "pubdate_year": "1994",
-   "title": "Self-peptides bound to the type I diabetes associated class II MHC molecules HLA-DQ1 and HLA-DQ8."
-  },
-  "7988563": {
-   "first_author": "Ashfield R",
-   "journal": "EMBO J",
-   "pubdate_year": "1994",
-   "title": "MAZ-dependent termination between closely spaced human complement genes."
-  },
-  "8120026": {
-   "first_author": "Demaria S",
-   "journal": "J Biol Chem",
-   "pubdate_year": "1994",
-   "title": "Soluble beta 2-microglobulin-free class I heavy chains are released from the surface of activated and leukemia cells by a metalloprotease."
-  },
-  "8384206": {
-   "first_author": "Clarke JH",
-   "journal": "J Biol Chem",
-   "pubdate_year": "1993",
-   "title": "The short loop between epidermal growth factor-like domains 4 and 5 is critical for human thrombomodulin function."
-  },
-  "8663147": {
-   "first_author": "Bajzar L",
-   "journal": "J Biol Chem",
-   "pubdate_year": "1996",
-   "title": "TAFI, or plasma procarboxypeptidase B, couples the coagulation and fibrinolytic cascades through the thrombin-thrombomodulin complex."
-  },
-  "8720919": {
-   "first_author": "Lenzen S",
-   "journal": "Free Radic Biol Med",
-   "pubdate_year": "1996",
-   "title": "Low antioxidant enzyme gene expression in pancreatic islets compared with various other mouse tissues."
-  },
-  "8910377": {
-   "first_author": "Sun J",
-   "journal": "J Biol Chem",
-   "pubdate_year": "1996",
-   "title": "A cytosolic granzyme B inhibitor related to the viral apoptotic regulator cytokine response modifier A is present in cytotoxic lymphocytes."
-  },
-  "8971076": {
-   "first_author": "Kendall DM",
-   "journal": "Diabetes",
-   "pubdate_year": "1997",
-   "title": "Defective glucagon secretion during sustained hypoglycemia following successful islet allo- and autotransplantation in humans."
-  },
-  "9012826": {
-   "first_author": "Chung JH",
-   "journal": "Proc Natl Acad Sci U S A",
-   "pubdate_year": "1997",
-   "title": "Characterization of the chicken beta-globin insulator."
-  },
-  "9108084": {
-   "first_author": "Allison J",
-   "journal": "Proc Natl Acad Sci U S A",
-   "pubdate_year": "1997",
-   "title": "Transgenic expression of CD95 ligand on islet beta cells induces a granulocytic infiltration but does not confer immune privilege upon islet allografts"
-  },
-  "9184229": {
-   "first_author": "Muhlethaler-Mottet A",
-   "journal": "EMBO J",
-   "pubdate_year": "1997",
-   "title": "Expression of MHC class II molecules in different cellular and functional compartments is controlled by differential usage of multiple promoters of the transactivator CIITA."
-  },
-  "9486650": {
-   "first_author": "Braud VM",
-   "journal": "Nature",
-   "pubdate_year": "1998",
-   "title": "HLA-E binds to natural killer cell receptors CD94/NKG2A, B and C."
-  },
-  "9489946": {
-   "first_author": "Dietrich JB",
-   "journal": "Cell Mol Biol (Noisy-le-grand)",
-   "pubdate_year": "1997",
-   "title": "Expression of thyroid hormone receptors alpha and beta-1 messenger RNAs in human endothelial cells. The T3 hormone stimulates the synthesis of the messenger RNA of the intercellular adhesion molecule-1."
-  },
-  "9573279": {
-   "first_author": "Donello JE",
-   "journal": "J Virol",
-   "pubdate_year": "1998",
-   "title": "Woodchuck hepatitis virus contains a tripartite posttranscriptional regulatory element."
-  },
-  "9588443": {
-   "first_author": "Loweth AC",
-   "journal": "Diabetes",
-   "pubdate_year": "1998",
-   "title": "Human islets of Langerhans express Fas ligand and undergo apoptosis in response to interleukin-1beta and Fas ligation."
-  },
-  "9644970": {
-   "first_author": "Nagy E",
-   "journal": "Trends Biochem Sci",
-   "pubdate_year": "1998",
-   "title": "A rule for termination-codon position within intron-containing genes: when nonsense affects RNA abundance."
-  },
-  "9652824": {
-   "first_author": "Straumfors A",
-   "journal": "Scand J Immunol",
-   "pubdate_year": "1998",
-   "title": "A peptide-binding assay for the disease-associated HLA-DQ8 molecule."
-  },
-  "9660937": {
-   "first_author": "O'Callaghan CA",
-   "journal": "Mol Cell",
-   "pubdate_year": "1998",
-   "title": "Structural features impose tight peptide binding specificity in the nonclassical MHC molecule HLA-E."
-  },
-  "9724721": {
-   "first_author": "Clackson T",
-   "journal": "Proc Natl Acad Sci U S A",
-   "pubdate_year": "1998",
-   "title": "Redesigning an FKBP-ligand interface to generate chemical dimerizers with novel specificity."
-  },
-  "9724743": {
-   "first_author": "Wah DA",
-   "journal": "Proc Natl Acad Sci U S A",
-   "pubdate_year": "1998",
-   "title": "Structure of FokI has implications for DNA cleavage."
-  },
-  "9724744": {
-   "first_author": "Bitinaite J",
-   "journal": "Proc Natl Acad Sci U S A",
-   "pubdate_year": "1998",
-   "title": "FokI dimerization is required for DNA cleavage."
-  },
-  "9774654": {
-   "first_author": "Bird CH",
-   "journal": "Mol Cell Biol",
-   "pubdate_year": "1998",
-   "title": "Selective regulation of apoptosis: the cytotoxic lymphocyte serpin proteinase inhibitor 9 protects against granzyme B-mediated apoptosis without perturbing the Fas cell death pathway."
   }
  }
 }

@@ -1,0 +1,1123 @@
+{
+  "authority_scope": "SHADOW_DIAGNOSTIC_ONLY",
+  "contribution_id": "IIP-0083",
+  "cross_species_audit": {
+    "affine_sensitivity_audit": {
+      "affine_optimal_tie_ambiguities": [
+        {
+          "all_optimal_affine_mappings": [
+            {
+              "target_aa": "S",
+              "target_next_aa": "S",
+              "target_pos_1based": 389
+            },
+            {
+              "target_aa": "S",
+              "target_next_aa": "H",
+              "target_pos_1based": 390
+            }
+          ],
+          "gap_ext": -1,
+          "gap_open": -10,
+          "gene": "CASP8",
+          "selected_deterministic_affine_trace": {
+            "status": "MOTIF_LOST(+1P->S)",
+            "target_pos_1based": 389,
+            "window": "EVDSSSHKN"
+          },
+          "site": "S387",
+          "species": "mouse"
+        },
+        {
+          "all_optimal_affine_mappings": [
+            {
+              "target_aa": "S",
+              "target_next_aa": "S",
+              "target_pos_1based": 389
+            },
+            {
+              "target_aa": "S",
+              "target_next_aa": "H",
+              "target_pos_1based": 390
+            }
+          ],
+          "gap_ext": -1,
+          "gap_open": -8,
+          "gene": "CASP8",
+          "selected_deterministic_affine_trace": {
+            "status": "MOTIF_LOST(+1P->S)",
+            "target_pos_1based": 389,
+            "window": "VD-SSSHKN"
+          },
+          "site": "S387",
+          "species": "mouse"
+        }
+      ],
+      "algorithm": "Pure-Python Gotoh affine-gap global DP (selected deterministic affine traces + exact forward-backward optimal-tie enumeration; gap_len k costs gap_open + (k-1)*gap_ext)",
+      "all_broad_classifications_invariant": true,
+      "flanking_window_differences": [
+        {
+          "affine_status": "MOTIF_LOST(+1P->S)",
+          "affine_target_pos": 389,
+          "affine_win": "EVDSSSHKN",
+          "gap_ext": -1,
+          "gap_open": -10,
+          "gene": "CASP8",
+          "linear_status": "MOTIF_LOST(+1P->S)",
+          "linear_target_pos": 389,
+          "linear_win": "VD-SSSHKN",
+          "site": "S387",
+          "species": "mouse"
+        }
+      ],
+      "mapped_target_position_mismatches_on_selected_traces": 0,
+      "persistent_affine_tie_note": "Mouse CASP8 S387 retains equally optimal placements S389(+1=S) and S390(+1=H) under BOTH (-10,-1) and (-8,-1) affine settings (both MOTIF_LOST), whereas Mouse CD274 S283 resolves uniquely to N283; broad trap classifications remain invariant across all optimal traces.",
+      "site_species_comparisons_checked_per_setting": 124,
+      "status_classification_mismatches_on_selected_traces": 0,
+      "tested_settings": [
+        {
+          "gap_ext": -1,
+          "gap_open": -10
+        },
+        {
+          "gap_ext": -1,
+          "gap_open": -8
+        }
+      ],
+      "unique_alignments_checked_per_setting": 38
+    },
+    "aligned_proteins_count": 19,
+    "aligned_sites_audited": 62,
+    "alignment_derived_traps": [
+      {
+        "alignment_derived": true,
+        "dog_acc": "Q8MKI5",
+        "dog_linear_tie_ambiguous": false,
+        "dog_status": "CONSERVED",
+        "dog_target_pos_1based": 32,
+        "dog_win": "DSGMSFDNS",
+        "gene": "CASP3",
+        "human_acc": "P42574",
+        "human_win": "DSGISLDNS",
+        "mouse_acc": "P70677",
+        "mouse_linear_tie_ambiguous": false,
+        "mouse_status": "LOST(S->Y)",
+        "mouse_target_pos_1based": 32,
+        "mouse_win": "DSGIYLDSS",
+        "pmids": [],
+        "provenance_tier": "EXPLORATORY_SEQUENCE_MOTIF",
+        "site": "S32",
+        "trap": true
+      },
+      {
+        "alignment_derived": true,
+        "dog_acc": "A0A8I3MAV6",
+        "dog_linear_tie_ambiguous": false,
+        "dog_status": "LOST(S->P)",
+        "dog_target_pos_1based": 562,
+        "dog_win": "RGGVPMEET",
+        "gene": "ESR1",
+        "human_acc": "P03372",
+        "human_win": "RGGASVEET",
+        "mouse_acc": "P19785",
+        "mouse_linear_tie_ambiguous": false,
+        "mouse_status": "LOST(S->P)",
+        "mouse_target_pos_1based": 563,
+        "mouse_win": "RMGVPPEEP",
+        "pmids": [],
+        "provenance_tier": "EXPLORATORY_SEQUENCE_MOTIF",
+        "site": "S559",
+        "trap": true
+      },
+      {
+        "alignment_derived": true,
+        "dog_acc": "Q38JA9",
+        "dog_linear_tie_ambiguous": false,
+        "dog_status": "CONSERVED",
+        "dog_target_pos_1based": 312,
+        "dog_win": "SMDHSSKDC",
+        "gene": "CASP8",
+        "human_acc": "Q14790",
+        "human_win": "LMDHSNMDC",
+        "mouse_acc": "O89110",
+        "mouse_linear_tie_ambiguous": false,
+        "mouse_status": "LOST(S->K)",
+        "mouse_target_pos_1based": 307,
+        "mouse_win": "SADHKNKDC",
+        "pmids": [
+          "24484936"
+        ],
+        "provenance_tier": "PUBLISHED_CANONICAL_ISOFORM_DIRECT_SITE",
+        "site": "S305",
+        "source_context_note": "Matthess 2014 (PMID:24484936) reports sequential Cdk1/Plk1 phosphorylation regulating mitotic cell death; cross-species and chimeric iCasp8 functional polarity remain unmeasured.",
+        "trap": true
+      },
+      {
+        "alignment_derived": true,
+        "dog_acc": "Q38JA9",
+        "dog_linear_tie_ambiguous": false,
+        "dog_status": "MOTIF_LOST(+1P->Y)",
+        "dog_target_pos_1based": 394,
+        "dog_win": "MD-SSYQKR",
+        "gene": "CASP8",
+        "human_acc": "Q14790",
+        "human_win": "MDLSSPQTR",
+        "mouse_acc": "O89110",
+        "mouse_linear_tie_ambiguous": true,
+        "mouse_status": "MOTIF_LOST(+1P->S)",
+        "mouse_target_pos_1based": 389,
+        "mouse_win": "VD-SSSHKN",
+        "pmids": [
+          "20937773",
+          "24484936"
+        ],
+        "provenance_tier": "PUBLISHED_CANONICAL_ISOFORM_DIRECT_SITE",
+        "site": "S387",
+        "source_context_note": "Matthess 2010/2014 (PMID:20937773, 24484936) report mitotic procaspase-8 regulation via Cdk1/cyclin B1; cross-species and chimeric iCasp8 functional polarity remain unmeasured.",
+        "trap": true
+      },
+      {
+        "alignment_derived": true,
+        "dog_acc": "A0A8I3MCG3",
+        "dog_linear_tie_ambiguous": false,
+        "dog_status": "LOST(T->V)",
+        "dog_target_pos_1based": 125,
+        "dog_win": "VRPSVPRPT",
+        "gene": "CASP9",
+        "human_acc": "P55211",
+        "human_win": "LRPETPRPV",
+        "mouse_acc": "Q8C3Q9",
+        "mouse_linear_tie_ambiguous": false,
+        "mouse_status": "CONSERVED",
+        "mouse_target_pos_1based": 163,
+        "mouse_win": "LRPETPRPV",
+        "pmids": [
+          "12792650",
+          "17466630"
+        ],
+        "provenance_tier": "PUBLISHED_CANONICAL_ISOFORM_DIRECT_SITE",
+        "site": "T125",
+        "trap": true
+      },
+      {
+        "alignment_derived": true,
+        "dog_acc": "A0A8I3MCG3",
+        "dog_linear_tie_ambiguous": false,
+        "dog_status": "LOST(S->C)",
+        "dog_target_pos_1based": 195,
+        "dog_win": "QRRFCLLRF",
+        "gene": "CASP9",
+        "human_acc": "P55211",
+        "human_win": "RRRFSSLHF",
+        "mouse_acc": "Q8C3Q9",
+        "mouse_linear_tie_ambiguous": false,
+        "mouse_status": "LOST(S->R)",
+        "mouse_target_pos_1based": 233,
+        "mouse_win": "EHRFRWLRF",
+        "pmids": [
+          "15703181",
+          "29352269"
+        ],
+        "provenance_tier": "PUBLISHED_CANONICAL_ISOFORM_DIRECT_SITE",
+        "site": "S195",
+        "source_context_note": "Martin et al. 2005 (J Biol Chem, PMID:15703181) directly reported human PKA phosphorylation at S195, while Serrano & Hardy 2018 (PMID:29352269) distinguish biochemical phosphorylation from functional inhibition; PDB 1JXQ REMARK 999 SER195 denotes canonical S196.",
+        "trap": true
+      },
+      {
+        "alignment_derived": true,
+        "dog_acc": "A0A8I3MCG3",
+        "dog_linear_tie_ambiguous": false,
+        "dog_status": "LOST(S->L)",
+        "dog_target_pos_1based": 196,
+        "dog_win": "RRFCLLRFT",
+        "gene": "CASP9",
+        "human_acc": "P55211",
+        "human_win": "RRFSSLHFM",
+        "mouse_acc": "Q8C3Q9",
+        "mouse_linear_tie_ambiguous": false,
+        "mouse_status": "LOST(S->W)",
+        "mouse_target_pos_1based": 234,
+        "mouse_win": "HRFRWLRFM",
+        "pmids": [
+          "9812896",
+          "10529400"
+        ],
+        "provenance_tier": "PUBLISHED_CANONICAL_ISOFORM_DIRECT_SITE",
+        "site": "S196",
+        "source_context_note": "Human-specific AKT site (PMID:9812896, 10529400); maps to Design A v0.8.0 aa 176 (396 aa) vs V090 aa 175 (395 aa).",
+        "trap": true
+      },
+      {
+        "alignment_derived": true,
+        "dog_acc": "A0A8I3MCG3",
+        "dog_linear_tie_ambiguous": false,
+        "dog_status": "LOST(T->A)",
+        "dog_target_pos_1based": 301,
+        "dog_win": "AVASASPED",
+        "gene": "CASP9",
+        "human_acc": "P55211",
+        "human_win": "EVASTSPED",
+        "mouse_acc": "Q8C3Q9",
+        "mouse_linear_tie_ambiguous": false,
+        "mouse_status": "CONSERVED",
+        "mouse_target_pos_1based": 339,
+        "mouse_win": "EVACTSSQG",
+        "pmids": [],
+        "provenance_tier": "EXPLORATORY_SEQUENCE_MOTIF",
+        "site": "T301",
+        "trap": true
+      },
+      {
+        "alignment_derived": true,
+        "dog_acc": "A0A8I3RZQ3",
+        "dog_linear_tie_ambiguous": false,
+        "dog_status": "CONSERVED",
+        "dog_target_pos_1based": 69,
+        "dog_win": "QSFQSLLAE",
+        "gene": "SERPINB9",
+        "human_acc": "P50453",
+        "human_win": "RAFQSLLTE",
+        "mouse_acc": "O08797",
+        "mouse_linear_tie_ambiguous": false,
+        "mouse_status": "LOST(S->L)",
+        "mouse_target_pos_1based": 72,
+        "mouse_win": "QGFQLLLRK",
+        "pmids": [],
+        "provenance_tier": "EXPLORATORY_SEQUENCE_MOTIF",
+        "site": "S72",
+        "trap": true
+      },
+      {
+        "alignment_derived": true,
+        "dog_acc": "E2RKZ5",
+        "dog_linear_tie_ambiguous": false,
+        "dog_status": "LOST(S->N)",
+        "dog_target_pos_1based": 282,
+        "dog_win": "SKKRNDIQF",
+        "gene": "CD274",
+        "human_acc": "Q9NZQ7",
+        "human_win": "SKKQSDTHL",
+        "mouse_acc": "Q9EP73",
+        "mouse_linear_tie_ambiguous": true,
+        "mouse_status": "LOST(S->N)",
+        "mouse_target_pos_1based": 283,
+        "mouse_win": "SKNRNDTQF",
+        "pmids": [
+          "33879767"
+        ],
+        "provenance_tier": "PUBLISHED_CANONICAL_ISOFORM_DIRECT_SITE",
+        "site": "S283",
+        "trap": true
+      },
+      {
+        "alignment_derived": true,
+        "dog_acc": "E2RKZ5",
+        "dog_linear_tie_ambiguous": false,
+        "dog_status": "LOST(T->I)",
+        "dog_target_pos_1based": 284,
+        "dog_win": "KRNDIQFEE",
+        "gene": "CD274",
+        "human_acc": "Q9NZQ7",
+        "human_win": "KQSDTHLEE",
+        "mouse_acc": "Q9EP73",
+        "mouse_linear_tie_ambiguous": false,
+        "mouse_status": "CONSERVED",
+        "mouse_target_pos_1based": 285,
+        "mouse_win": "NRNDTQFEE",
+        "pmids": [
+          "35385574"
+        ],
+        "provenance_tier": "PUBLISHED_CANONICAL_ISOFORM_DIRECT_SITE",
+        "site": "T285",
+        "trap": true
+      },
+      {
+        "alignment_derived": true,
+        "dog_acc": "A0A8I3PM61",
+        "dog_linear_tie_ambiguous": false,
+        "dog_status": "DELETED(S->-)",
+        "dog_target_pos_1based": null,
+        "dog_win": "---------",
+        "gene": "CD47",
+        "human_acc": "Q08722",
+        "human_win": "AFKESKGMM",
+        "mouse_acc": "A0A2R8VK70",
+        "mouse_linear_tie_ambiguous": false,
+        "mouse_status": "CONSERVED",
+        "mouse_target_pos_1based": 314,
+        "mouse_win": "AFKESKGMM",
+        "pmids": [],
+        "provenance_tier": "EXPLORATORY_SEQUENCE_MOTIF",
+        "site": "S316",
+        "source_context_note": "Canine accession A0A8I3PM61 (310 aa) is an unreviewed TrEMBL record terminating at KAVEEPLNE; a single unreviewed TrEMBL entry does not establish whole-species Form-4 exon absence without transcript or curated isoform evidence.",
+        "trap": true
+      },
+      {
+        "alignment_derived": true,
+        "dog_acc": "A0A8I3PX00",
+        "dog_linear_tie_ambiguous": false,
+        "dog_status": "LOST(S->G)",
+        "dog_target_pos_1based": 532,
+        "dog_win": "GPNAGPDGL",
+        "gene": "STAT1",
+        "human_acc": "P42224",
+        "human_win": "GPNASPDGL",
+        "mouse_acc": "P42225",
+        "mouse_linear_tie_ambiguous": false,
+        "mouse_status": "LOST(S->G)",
+        "mouse_target_pos_1based": 532,
+        "mouse_win": "GPNAGPDGL",
+        "pmids": [],
+        "provenance_tier": "EXPLORATORY_SEQUENCE_MOTIF",
+        "site": "S532",
+        "trap": true
+      }
+    ],
+    "alignment_derived_traps_detected": 13,
+    "alignment_method": {
+      "aligned_site_species_comparisons": 124,
+      "plus1_proline_adjacency_rule": "Evaluated directly on the next non-gap residue in the TARGET sequence after mapping the center site",
+      "primary_algorithm": "Pure-Python Needleman-Wunsch global pairwise DP (offline pinned UniProtKB)",
+      "scoring_parameters": {
+        "linear_gap": -4,
+        "match": 4,
+        "mismatch": -2,
+        "similar": 1
+      },
+      "tie_breaking_policy": "diag >= up (gap in target) >= left (gap in human)",
+      "unassessed_comparator_slots": 4,
+      "unique_human_vs_nonhuman_alignments": 38
+    },
+    "alignment_traps_exploratory_sequence_motifs": 6,
+    "alignment_traps_published_kinase_sites": 7,
+    "bim_isoform_crosswalk": {
+      "canonical_isoform": {
+        "aa_len": 198,
+        "accession": "O43521-1",
+        "isoform_name": "BimEL",
+        "sequence_sha256": "394475cc5b09e2e0e97717eb7efd8e3a9a9abe5840a270058955914e57651e87"
+      },
+      "downstream_coordinate_offset_el_minus_l": 60,
+      "short_isoform": {
+        "aa_len": 138,
+        "accession": "O43521-2",
+        "isoform_name": "BimL",
+        "sequence_sha256": "b93bad2d0b216633c3deea0332064fd2932ad74e2c6c83526628edfc0e45227f"
+      },
+      "sites": {
+        "S104_vs_S44": {
+          "canonical_9mer": "DTDRSPAPM",
+          "canonical_site": "O43521-1:S104",
+          "conserved_downstream_7mer": "DRSPAPM",
+          "pmids": [
+            "22071694"
+          ],
+          "provenance_tier": "CROSS_ISOFORM_MAPPED_CANDIDATE",
+          "short_isoform_9mer": "PQDRSPAPM",
+          "short_isoform_site": "O43521-2:S44",
+          "source_summary": "Mac Fhearraigh & Mc Gee 2011 (Cell Cycle, PMID:22071694) report in-vitro Cdk1/cyclin B1 phosphorylation of BimEL and BimL with exact site identification at BimL Ser44 (O43521-2:S44 -> O43521-1:S104 via +60 aa splice crosswalk; downstream DRSPAPM conserved, upstream -4..-3 spans the splice junction PQ vs DT).",
+          "upstream_splice_junction_flank": {
+            "O43521-1": "DT",
+            "O43521-2": "PQ"
+          }
+        },
+        "T116_vs_T56": {
+          "canonical_9mer": "KSTQTPSPP",
+          "canonical_site": "O43521-1:T116",
+          "identical_9mer_verified": true,
+          "pmids": [
+            "22742832",
+            "12591950"
+          ],
+          "provenance_tier": "PUBLISHED_CANONICAL_ISOFORM_DIRECT_SITE",
+          "short_isoform_9mer": "KSTQTPSPP",
+          "short_isoform_site": "O43521-2:T56",
+          "source_summary": "Luo et al. 2012 (Mol Cell, PMID:22742832, PMC3419265, Fig. 5E) provide canonical BIM_EL T116 (O43521-1:T116) site-level phosphorylation measurement during starvation (anti-pT116 blot on BimEL vs BimEL-T116A; Fig. 5E does not itself assign direct JNK1 enzyme causality); Lei & Davis 2003 (PNAS, PMID:12591950, PMC151358) established JNK-mediated phosphorylation mapped to short-isoform BIM_L T56 (O43521-2:T56 -> O43521-1:T116 via +60 aa splice crosswalk, identical 9-mer KSTQTPSPP)."
+        }
+      },
+      "splice_deletion_1based_in_o43521_1": "42..101",
+      "splice_deletion_aa_len": 60,
+      "splice_identity_verified": true
+    },
+    "casp8_isoform_crosswalk": {
+      "canonical_isoform": {
+        "aa_len": 479,
+        "accession": "Q14790-1",
+        "isoform_name": "CASP8_isoform_1",
+        "sequence_sha256": "a23099a3856f1e0ce5a8563a28fdc25422081c8f516879f23e98abf0da67ba8d"
+      },
+      "coordinate_offset_isoform4_minus_canonical": 17,
+      "mapped_isoform": {
+        "aa_len": 496,
+        "accession": "Q14790-4",
+        "isoform_name": "CASP8_isoform_4",
+        "sequence_sha256": "7fcb36afe4921f198328fef145e10e3b05efae0cb055a2fa28c8d57d9921aa6f"
+      },
+      "shared_catalytic_suffix_0based_slices": {
+        "Q14790-1": "198:479",
+        "Q14790-4": "215:496"
+      },
+      "shared_catalytic_suffix_aa_len": 281,
+      "shared_catalytic_suffix_identity_verified": true,
+      "sites": {
+        "S347_vs_S364": {
+          "canonical_9mer": "LKCPSLAGK",
+          "canonical_site": "Q14790-1:S347",
+          "identical_9mer_verified": true,
+          "mapped_isoform_9mer": "LKCPSLAGK",
+          "mapped_isoform_site": "Q14790-4:S364",
+          "pmids": [
+            "14970175"
+          ],
+          "provenance_tier": "CROSS_ISOFORM_MAPPED_CANDIDATE",
+          "source_summary": "Alvarado-Kristensson et al. 2004 (J Exp Med, PMID:14970175) identified p38-MAPK phosphorylation at S364 on human CASP8 isoform 4 (Q14790-4:S364, 496 aa), mapped to canonical CASP8 isoform 1 S347 (Q14790-1:S347, 479 aa) via the verified exact +17 aa shared catalytic-domain suffix Q14790-1[198:] == Q14790-4[215:] (identical 9-mer LKCPSLAGK)."
+        }
+      }
+    },
+    "conserved_aligned_sites_count": 49,
+    "conserved_cross_isoform_mapped_candidates_sec3a_isoform": 3,
+    "conserved_cross_species_paralog_or_multi_site_mapped_candidates_sec3a_species_paralog_multi": 8,
+    "conserved_exploratory_sequence_motifs_sec3b": 20,
+    "conserved_non_direct_mapped_site_provenance": [
+      {
+        "dog_acc": "E2RI92",
+        "dog_target_pos_1based": 65,
+        "gene": "PDX1",
+        "human_acc": "P52945",
+        "human_win": "PPDISPYEV",
+        "mouse_acc": "P52946",
+        "mouse_target_pos_1based": 66,
+        "pmids": [
+          "16407209"
+        ],
+        "provenance_tier": "PUBLISHED_CANDIDATE_AMBIGUOUS_SITE_LOCALIZATION",
+        "site": "S66",
+        "source_context_note": "Ambiguous site localization: Boucher et al. 2006 (J Biol Chem, PMID:16407209) report GSK3-dependent degradation mediated by phosphorylation on Ser61 and/or Ser66 in pancreatic beta-cells without resolving single-residue exclusivity; tracked in dedicated PUBLISHED_CANDIDATE_AMBIGUOUS_SITE_LOCALIZATION tier, and conserved alignment does not validate cross-species phosphorylation transfer."
+      },
+      {
+        "dog_acc": "Q38JA9",
+        "dog_target_pos_1based": 354,
+        "gene": "CASP8",
+        "human_acc": "Q14790",
+        "human_win": "LKCPSLAGK",
+        "mouse_acc": "O89110",
+        "mouse_target_pos_1based": 349,
+        "pmids": [
+          "14970175"
+        ],
+        "provenance_tier": "CROSS_ISOFORM_MAPPED_CANDIDATE",
+        "site": "S347",
+        "source_context_note": "Cross-isoform-mapped candidate: Alvarado-Kristensson et al. 2004 (J Exp Med, PMID:14970175) identified p38-MAPK phosphorylation at S364 on human CASP8 isoform 4 (UniProt Q14790-4:S364, 496 aa, 9-mer LKCPSLAGK), mapped via the verified exact +17 aa shared catalytic-domain suffix crosswalk (Q14790-1[198:] == Q14790-4[215:], 281 aa) to canonical CASP8 isoform 1 S347 (Q14790-1:S347, 479 aa, identical 9-mer LKCPSLAGK); direct canonical-isoform and chimeric iCasp8 transfer remain unvalidated."
+      },
+      {
+        "dog_acc": "A0A8I3N200",
+        "dog_target_pos_1based": 195,
+        "gene": "BCL2L11",
+        "human_acc": "O43521",
+        "human_win": "DTDRSPAPM",
+        "mouse_acc": "O54918",
+        "mouse_target_pos_1based": 100,
+        "pmids": [
+          "22071694"
+        ],
+        "provenance_tier": "CROSS_ISOFORM_MAPPED_CANDIDATE",
+        "site": "S104",
+        "source_context_note": "Cross-isoform-mapped candidate: Mac Fhearraigh & Mc Gee 2011 (Cell Cycle, PMID:22071694) report in-vitro Cdk1/cyclin B1 phosphorylation of BimEL and BimL with exact site identification at BimL Ser44 (UniProt O43521-2:S44, 138 aa, 9-mer PQDRSPAPM), mapped via the exact +60 aa splice crosswalk (O43521-1[42..101] spliced out) to canonical BimEL S104 (O43521-1:S104, 198 aa, 9-mer DTDRSPAPM; downstream DRSPAPM conserved, upstream -4..-3 spans the splice junction PQ vs DT); direct residue-resolved mapping on full-length BimEL and cross-species transfer remain unvalidated."
+      },
+      {
+        "dog_acc": "A0A8I3MZ64",
+        "dog_target_pos_1based": 52,
+        "gene": "PTPN2",
+        "human_acc": "P17706",
+        "human_win": "YRDVSPYDH",
+        "mouse_acc": "Q06180",
+        "mouse_target_pos_1based": 52,
+        "pmids": [
+          "37000627"
+        ],
+        "provenance_tier": "CROSS_ISOFORM_MAPPED_CANDIDATE",
+        "site": "S52",
+        "source_context_note": "Cross-isoform-mapped candidate: Gao et al. 2023 (Cell Rep, PMID:37000627, PMC10544673, Key Resources / Fig. 4) tested human TCPTP TC45 (UniProt P17706-2, 387 aa) plasmids rather than canonical TC48 (UniProt P17706-1, 415 aa). Both share the 381-residue shared N-terminal sequence containing the catalytic domain (P17706-1[:381] == P17706-2[:381]; UniProt phosphatase domain 5..275, extending into the regulatory tail) and identical 9-mer YRDVSPYDH at S52 (pinned under ptpn2_isoform_crosswalk), while the shared peptide does not resolve canonical TC48 in an endogenous sample without a TC48-specific assay."
+      },
+      {
+        "dog_acc": "A0A8I3N200",
+        "dog_target_pos_1based": 168,
+        "gene": "BCL2L11",
+        "human_acc": "O43521",
+        "human_win": "FATRSPLFI",
+        "mouse_acc": "O54918",
+        "mouse_target_pos_1based": 73,
+        "pmids": [
+          "18498746"
+        ],
+        "provenance_tier": "CROSS_SPECIES_PARALOG_OR_MULTI_SITE_MAPPED_CANDIDATE",
+        "site": "S77",
+        "source_context_note": "Cross-species / paralog / multi-site mapped candidate: Hubner et al. 2008 (Mol Cell, PMID:18498746, PMC2453504) tested mouse BimEL S73 (UniProt O54918:S73, 9-mer FATRSPLFI, aligned to canonical human O43521-1:S77, identical 9-mer FATRSPLFI) as part of a three-serine ERK1/2 phosphorylation-site knock-in mutant rather than as an isolated canonical human single-site mutation; isolated canonical human single-site characterization and cross-species transfer remain unvalidated."
+      },
+      {
+        "dog_acc": "A0A8I3NWP4",
+        "dog_target_pos_1based": 53,
+        "gene": "MAFA",
+        "human_acc": "Q8NHW3",
+        "human_win": "SLSSTPLST",
+        "mouse_acc": "Q8CF90",
+        "mouse_target_pos_1based": 53,
+        "pmids": [
+          "20208071",
+          "21830322",
+          "24442204"
+        ],
+        "provenance_tier": "CROSS_SPECIES_PARALOG_OR_MULTI_SITE_MAPPED_CANDIDATE",
+        "site": "T53",
+        "source_context_note": "Cross-species / paralog / multi-site mapped candidate: Guo et al. 2010 (J Biol Chem, PMID:20208071, Fig. 1) and Kanai et al. 2011 (J Mol Endocrinol, PMID:21830322, Methods p. 120) analyzed mouse MafA (UniProt Q8CF90:T53, SLSSTPLST) substrates mapped to conserved human MAFA Q8NHW3:T53; Herath et al. 2014 (Blood Cancer J, PMID:24442204, Fig. 1d) reported a joint T53/T57 phospho-readout on human MAFA rather than an isolated single-site human T53 measurement."
+      },
+      {
+        "dog_acc": "A0A8I3NWP4",
+        "dog_target_pos_1based": 57,
+        "gene": "MAFA",
+        "human_acc": "Q8NHW3",
+        "human_win": "TPLSTPCSS",
+        "mouse_acc": "Q8CF90",
+        "mouse_target_pos_1based": 57,
+        "pmids": [
+          "15963504",
+          "19407223",
+          "20208071",
+          "24442204"
+        ],
+        "provenance_tier": "CROSS_SPECIES_PARALOG_OR_MULTI_SITE_MAPPED_CANDIDATE",
+        "site": "T57",
+        "source_context_note": "Cross-species / paralog / multi-site mapped candidate: Sii-Felice et al. 2005 (FEBS Lett, PMID:15963504) mapped avian MafA T57 and T113, corresponding to human T57 and T134. Kondo et al. 2009 (Mol Endocrinol, PMID:19407223, citing Sii-Felice et al. as ref. 43) tested functional effects of substitutions in human MAFA on reporter activity, protein abundance, and degradation (leaving direct p38 action unresolved); Guo et al. 2010 (J Biol Chem, PMID:20208071) analyzed mouse MafA (Q8CF90); Herath et al. 2014 (Blood Cancer J, PMID:24442204, Fig. 1d) reported a joint T53/T57 phosphoepitope on human MAFA rather than an isolated single-site human T57 phosphosite measurement."
+      },
+      {
+        "dog_acc": "A0A8I3NWP4",
+        "dog_target_pos_1based": 61,
+        "gene": "MAFA",
+        "human_acc": "Q8NHW3",
+        "human_win": "TPCSSVPSS",
+        "mouse_acc": "Q8CF90",
+        "mouse_target_pos_1based": 61,
+        "pmids": [
+          "20208071",
+          "21830322"
+        ],
+        "provenance_tier": "CROSS_SPECIES_PARALOG_OR_MULTI_SITE_MAPPED_CANDIDATE",
+        "site": "S61",
+        "source_context_note": "Cross-species / paralog / multi-site mapped candidate: Guo et al. 2010 (J Biol Chem, PMID:20208071, Fig. 1) and Kanai et al. 2011 (J Mol Endocrinol, PMID:21830322, Methods p. 120) analyzed mouse MafA (UniProt Q8CF90:S61, TPCSSVPSS) substrates mapped to conserved human MAFA Q8NHW3:S61; direct single-site measurement on human MAFA remains pending."
+      },
+      {
+        "dog_acc": "A0A8I3NWP4",
+        "dog_target_pos_1based": 65,
+        "gene": "MAFA",
+        "human_acc": "Q8NHW3",
+        "human_win": "SVPSSPSFC",
+        "mouse_acc": "Q8CF90",
+        "mouse_target_pos_1based": 65,
+        "pmids": [
+          "20208071",
+          "21830322",
+          "23660596"
+        ],
+        "provenance_tier": "CROSS_SPECIES_PARALOG_OR_MULTI_SITE_MAPPED_CANDIDATE",
+        "site": "S65",
+        "source_context_note": "Cross-species / paralog / multi-site mapped candidate: Guo et al. 2010 (J Biol Chem, PMID:20208071, Fig. 1) and Kanai et al. 2011 (J Mol Endocrinol, PMID:21830322, Methods p. 120) analyzed mouse MafA (UniProt Q8CF90:S65, SVPSSPSFC) substrates mapped to conserved human MAFA Q8NHW3:S65; El Khattabi et al. 2013 (Mol Endocrinol, PMID:23660596) tested human MAFA S65 substitution functionally rather than direct site-specific human S65 phosphorylation measurement."
+      },
+      {
+        "dog_acc": "A0A8I3NWP4",
+        "dog_target_pos_1based": 134,
+        "gene": "MAFA",
+        "human_acc": "Q8NHW3",
+        "human_win": "ALNLTPEDA",
+        "mouse_acc": "Q8CF90",
+        "mouse_target_pos_1based": 132,
+        "pmids": [
+          "15963504",
+          "19407223",
+          "23660596"
+        ],
+        "provenance_tier": "CROSS_SPECIES_PARALOG_OR_MULTI_SITE_MAPPED_CANDIDATE",
+        "site": "T134",
+        "source_context_note": "Cross-species / paralog / multi-site mapped candidate: Sii-Felice et al. 2005 (FEBS Lett, PMID:15963504) mapped avian MafA T57 and T113, corresponding to human T57 and T134. Kondo et al. 2009 (Mol Endocrinol, PMID:19407223, citing Sii-Felice et al. as ref. 43) tested functional effects of substitutions in human MAFA on stability and degradation (leaving direct p38 action unresolved); El Khattabi & Sharma 2013 (Mol Endocrinol, PMID:23660596, Figs. 1, 4-6) demonstrated residue-dependent human MAFA degradation and ubiquitination responses rather than isolated direct human T134 phosphosite measurement."
+      },
+      {
+        "dog_acc": "A0A8I3Q7X9",
+        "dog_target_pos_1based": 70,
+        "gene": "MAFB",
+        "human_acc": "Q9Y5Q3",
+        "human_win": "SVPSSPSFS",
+        "mouse_acc": "P54841",
+        "mouse_target_pos_1based": 70,
+        "pmids": [
+          "18042454",
+          "24442204",
+          "25865493"
+        ],
+        "provenance_tier": "CROSS_SPECIES_PARALOG_OR_MULTI_SITE_MAPPED_CANDIDATE",
+        "site": "S70",
+        "source_context_note": "Cross-species / paralog / multi-site mapped candidate (paralog/family-mapped rationale): Rocques et al. 2007 (Mol Cell, PMID:18042454) mapped sequential GSK3 sites on paralog MAFA, Herath et al. 2014 (Blood Cancer J, PMID:24442204, Fig. 1c) measured two downstream phosphothreonines on human MAFB (not S70 directly), and Niceta et al. 2015 (Am J Hum Genet, PMID:25865493, Fig. 2) examined paralog c-MAF (including modeling its priming site). The priming-site interpretation FOR sequential GSK3 phosphorylation (not phosphorylated by GSK3 itself) is family-level; direct measurement of human MAFB S70 (Q9Y5Q3:S70, SVPSSPSFS) and cross-species transfer remain pending."
+      },
+      {
+        "dog_acc": "E2RI92",
+        "dog_target_pos_1based": 11,
+        "gene": "PDX1",
+        "human_acc": "P52945",
+        "human_win": "YYAATQLYK",
+        "mouse_acc": "P52946",
+        "mouse_target_pos_1based": 11,
+        "pmids": [
+          "24633305"
+        ],
+        "provenance_tier": "CROSS_SPECIES_PARALOG_OR_MULTI_SITE_MAPPED_CANDIDATE",
+        "site": "T11",
+        "source_context_note": "Cross-species / paralog / multi-site mapped candidate: Ardestani et al. 2014 (Nat Med, PMID:24633305) reported total-phosphate phosphorylation on purified human PDX1 (Suppl. Fig. 4f), whereas T11-specific localization (Suppl. Fig. 4h, GST-PDX1 WT/variants) used mouse Pdx1 (UniProt P52946:T11, YYAATQLYK) constructs mapped to conserved human PDX1 P52945:T11 (YYAATQLYK); site-resolved phosphorylation on human PDX1 substrate remains pending."
+      }
+    ],
+    "conserved_published_ambiguous_localization_sites_sec3a_ambiguous": 1,
+    "conserved_published_canonical_direct_sites_sec3a": 17,
+    "conserved_sec3a_ambiguous_ids": [
+      "PDX1:S66"
+    ],
+    "conserved_sec3a_ids": [
+      "CASP3:S150",
+      "CASP3:T174",
+      "CASP3:S176",
+      "ESR1:S305",
+      "ESR1:T311",
+      "CASP8:T263",
+      "CASP9:S183",
+      "CD274:S195",
+      "CD274:T210",
+      "CD274:S279",
+      "STAT1:S727",
+      "BCL2L11:S69",
+      "BCL2L11:T116",
+      "BBC3:S10",
+      "TXNIP:S308",
+      "TNFAIP3:S381",
+      "EIF2S1:S52"
+    ],
+    "conserved_sec3a_isoform_ids": [
+      "CASP8:S347",
+      "BCL2L11:S104",
+      "PTPN2:S52"
+    ],
+    "conserved_sec3a_species_paralog_multi_ids": [
+      "BCL2L11:S77",
+      "MAFA:T53",
+      "MAFA:T57",
+      "MAFA:S61",
+      "MAFA:S65",
+      "MAFA:T134",
+      "MAFB:S70",
+      "PDX1:T11"
+    ],
+    "conserved_sec3a_validation_caveat": "Conserved aligned sites partition into 17 PUBLISHED_CANONICAL_ISOFORM_DIRECT_SITE (incl. BCL2L11:T116 combining Luo et al. 2012 PMID:22742832 Fig. 5E canonical BimEL T116 starvation site-level measurement [without assigning direct JNK1 enzyme causality to Fig. 5E] with Lei & Davis 2003 PMID:12591950 JNK-mediated BimL T56 mapping), 1 PUBLISHED_CANDIDATE_AMBIGUOUS_SITE_LOCALIZATION (PDX1:S66, Boucher et al. 2006 PMID:16407209 S61 and/or S66), 3 CROSS_ISOFORM_MAPPED_CANDIDATE (CASP8:S347 mapped from Q14790-4:S364 via +17 aa shared catalytic-domain suffix in Alvarado-Kristensson et al. 2004 PMID:14970175; BCL2L11:S104 mapped from O43521-2 BimL S44 via +60 aa splice crosswalk in Mac Fhearraigh & Mc Gee 2011 PMID:22071694; PTPN2:S52 mapped from P17706-2 TC45 plasmids via the 381-residue shared N-terminal sequence containing the catalytic domain against canonical TC48 P17706-1 in Gao et al. 2023 PMID:37000627), 8 CROSS_SPECIES_PARALOG_OR_MULTI_SITE_MAPPED_CANDIDATE (BCL2L11:S77 mouse BimEL S73 three-serine knock-in in Hubner et al. 2008 PMID:18498746; MAFA:T53/T57/S61/S65/T134 avian MafA (T57/T113) mapping in Sii-Felice et al. 2005 PMID:15963504, mouse MafA mapping in Guo et al. 2010 PMID:20208071 & Kanai et al. 2011 PMID:21830322, and human functional or joint T53/T57 readouts in Kondo et al. 2009 PMID:19407223, El Khattabi & Sharma 2013 PMID:23660596, and Herath et al. 2014 PMID:24442204; MAFB:S70 family/paralog rationale across MAFA PMID:18042454, downstream human MAFB phosphothreonines PMID:24442204, and c-MAF PMID:25865493; PDX1:T11 human protein-level total-phosphate assay paired with mouse Pdx1 T11-localizing constructs in Ardestani et al. 2014 PMID:24633305), and 20 EXPLORATORY_SEQUENCE_MOTIF. Species-level phosphorylation transfer, exact-chimera response, antibody cross-reactivity, and functional equivalence remain unvalidated.",
+    "conserved_sec3b_ids": [
+      "CASP3:S29",
+      "ESR1:S341",
+      "FKBP1A:S9",
+      "FKBP1A:S78",
+      "FKBP1A:T86",
+      "SERPINB9:S366",
+      "STAT1:T54",
+      "STAT1:S745",
+      "BBC3:S96",
+      "BBC3:S106",
+      "TXNIP:S113",
+      "TXNIP:T153",
+      "TXNIP:S346",
+      "TXNIP:S358",
+      "TNFAIP3:S220",
+      "PTPN2:S72",
+      "EIF2S1:S86",
+      "SIRPA:S406",
+      "SIRPA:S407",
+      "SIRPA:T428"
+    ],
+    "curated_human_hlae_tail_landmarks": [
+      {
+        "alignment_derived": false,
+        "background_locus_pmids": [
+          "37140910",
+          "41134633"
+        ],
+        "dog_acc": null,
+        "dog_status": "UNASSESSED_NO_PINNED_ORTHOLOG",
+        "dog_win": null,
+        "gene": "HLA-E",
+        "human_acc": "P13747",
+        "human_mature_pos_1based": 326,
+        "human_precursor_pos_1based": 347,
+        "human_win": "KAEWSDSAQ",
+        "mouse_acc": null,
+        "mouse_status": "UNASSESSED_NO_PINNED_ORTHOLOG",
+        "mouse_win": null,
+        "provenance_tier": "CURATED_HUMAN_HLAE_TAIL_LANDMARK",
+        "site": "S347",
+        "source_context_note": "Curated human P13747 cytoplasmic-tail landmark (precursor S347 = mature S326; RefSeq NM_005516.6 mRNA 1062..1064 inside exon 7 [1060..1102], N-terminus of the conserved central cytoplasmic-tail subregion 347-353 / mature 326-332 in He et al. 2025 Fig. 1). Neither S347 nor S357 is the K/W determinant tested in He et al. 2025 (PMID:41134633 / PMC12582296); mouse H2-Qa1 and canine DLA-E are omitted from the 58-accession snapshot (UNASSESSED_NO_PINNED_ORTHOLOG)."
+      },
+      {
+        "alignment_derived": false,
+        "background_locus_pmids": [
+          "37140910",
+          "41134633"
+        ],
+        "dog_acc": null,
+        "dog_status": "UNASSESSED_NO_PINNED_ORTHOLOG",
+        "dog_win": null,
+        "gene": "HLA-E",
+        "human_acc": "P13747",
+        "human_mature_pos_1based": 336,
+        "human_precursor_pos_1based": 357,
+        "human_win": "SESHSL",
+        "mouse_acc": null,
+        "mouse_status": "UNASSESSED_NO_PINNED_ORTHOLOG",
+        "mouse_win": null,
+        "provenance_tier": "CURATED_HUMAN_HLAE_TAIL_LANDMARK",
+        "site": "S357",
+        "source_context_note": "Curated human P13747 C-terminal 6-mer landmark (precursor S357 = mature S336, SESHSL; RefSeq NM_005516.6 mRNA 1092..1094), lying INSIDE exon 7 (1060..1102) downstream of the conserved 347-353 (mature 326-332) central subregion. Neither S347 nor S357 is the K/W determinant tested in He et al. 2025 (PMID:41134633 / PMC12582296); mouse/dog comparators omitted from snapshot (UNASSESSED_NO_PINNED_ORTHOLOG)."
+      }
+    ],
+    "curated_human_hlae_tail_landmarks_count": 2,
+    "hlae_tail_coordinate_reconciliation": {
+      "baseline_blueprint_line139_reconciliation": "ISLET-1-BLUEPRINT.md:139 cites 'K332/W336', which differs from both UniProt P13747 precursor (K331/K343, W346) and mature He et al. 2025 (K310/K322, W325) numbering (discrepancy already noted in committed context_evidence_graph_v1.json M1894:L1); construct edits must align directly to the exact cassette.",
+      "curated_human_landmarks_disambiguation": {
+        "S347": "Precursor S347 = mature S326 (NM_005516.6 mRNA 1062..1064 inside exon 7 [1060..1102], N-terminal residue of the conserved central subregion 347-353 / mature 326-332); curated human sequence landmark only, NOT the K/W determinant tested in He et al. 2025.",
+        "S357": "Precursor S357 = mature S336 (NM_005516.6 mRNA 1092..1094 in C-terminal 6-mer SESHSL); lies INSIDE NM_005516.6 exon 7 (1060..1102) downstream of the conserved central subregion 347-353 / mature 326-332; curated human sequence landmark only, NOT the K/W determinant tested in He et al. 2025."
+      },
+      "design_a_model_framing_note": "Design A Arm 1B Hour-0 (11,772/cell) and 24-h IFN-gamma (75,456/cell) HLA-E densities are Layer-2 simulated model priors (ISLET-1-BLUEPRINT.md:53), Syn_5xISRE_minP promoter attribution is a model prediction, and 72-h hypoxic AP-2 turnover on exact SCT grafts is an unmeasured comparator hypothesis evaluated in Decision Experiment #1.",
+      "he_et_al_2025_model_context": "Human cell-line trafficking assays (HEK293T/HeLa/THP-1, 1-h internalization/recycling; no functional NK or SC-islet 72-h hypoxia challenge).",
+      "he_et_al_2025_pmcid": "PMC12582296",
+      "he_et_al_2025_pmid": "41134633",
+      "mature_aa_len": 337,
+      "mature_slice_0based": "21:358",
+      "precursor_aa_len": 358,
+      "refseq_nm_005516_6_coordinates": {
+        "K331_mature_K310_codon": "1014..1016 (AAG; exon 5 in NM_005516.6)",
+        "K332_mature_K311_codon": "1017..1019 (AAG; exon 5 in NM_005516.6)",
+        "K343_mature_K322_codon": "1050..1052 (AAG; exon 6 in NM_005516.6)",
+        "S347_mature_S326_codon": "1062..1064 (AGC; inside exon 7, N-terminus of conserved central subregion 347-353 / mature 326-332)",
+        "S357_mature_S336_codon": "1092..1094 (AGC; inside exon 7 [1060..1102], downstream of conserved central subregion 347-353 / mature 326-332)",
+        "W346_mature_W325_codon": "1059..1061 (TGG; straddles exon 6/exon 7 splice junction: nt 1059 in exon 6, nt 1060..1061 in exon 7)",
+        "cds_mrna_1based": "24..1100",
+        "conserved_central_subregion_347_353_mature_326_332_mrna": "1062..1082 (SDSAQGS; inside exon 7, NOT the entire exon 7)",
+        "exon_5_mrna_1based": "910..1026",
+        "exon_6_mrna_1based": "1027..1059",
+        "exon_7_mrna_1based": "1060..1102",
+        "mat_peptide_mrna_1based": "87..1097 (337 aa)",
+        "sig_peptide_mrna_1based": "24..86 (21 aa)"
+      },
+      "refseq_transcript_accession": "NM_005516.6",
+      "signal_peptide_aa_len": 21,
+      "tested_kw_determinants_mature_numbering": {
+        "conserved_central_subregion_he2025_fig1": "326-332 (SDSAQGS; inside NM_005516.6 exon 7 [1060..1102], NOT the entire exon 7)",
+        "double_lysine_E_2K": [
+          "K310 (NM_005516.6 exon 5)",
+          "K322 (NM_005516.6 exon 6)"
+        ],
+        "splice_junction_tryptophan": "W325 (mutated as W325S; straddles NM_005516.6 exon 6/7 junction 1059..1061)"
+      },
+      "tested_kw_determinants_p13747_precursor_numbering": {
+        "adjacent_lysine_also_present": "K332 (mature K311, exon 5)",
+        "conserved_central_subregion": "347-353 (SDSAQGS; inside NM_005516.6 exon 7 [1060..1102])",
+        "double_lysine_E_2K": [
+          "K331 (exon 5)",
+          "K343 (exon 6)"
+        ],
+        "splice_junction_tryptophan": "W346 (straddles NM_005516.6 exon 6/7 junction 1059..1061)"
+      },
+      "uniprot_accession": "P13747"
+    },
+    "linear_optimal_tie_ambiguities": [
+      {
+        "all_optimal_linear_mappings": [
+          {
+            "target_aa": "S",
+            "target_next_aa": "S",
+            "target_pos_1based": 389
+          },
+          {
+            "target_aa": "S",
+            "target_next_aa": "H",
+            "target_pos_1based": 390
+          }
+        ],
+        "gene": "CASP8",
+        "selected_by_tie_policy": {
+          "status": "MOTIF_LOST(+1P->S)",
+          "target_pos_1based": 389,
+          "window": "VD-SSSHKN"
+        },
+        "site": "S387",
+        "species": "mouse"
+      },
+      {
+        "all_optimal_linear_mappings": [
+          {
+            "target_aa": "-",
+            "target_next_aa": null,
+            "target_pos_1based": null
+          },
+          {
+            "target_aa": "N",
+            "target_next_aa": "D",
+            "target_pos_1based": 283
+          }
+        ],
+        "gene": "CD274",
+        "selected_by_tie_policy": {
+          "status": "LOST(S->N)",
+          "target_pos_1based": 283,
+          "window": "SKNRNDTQF"
+        },
+        "site": "S283",
+        "species": "mouse"
+      }
+    ],
+    "ptpn2_isoform_crosswalk": {
+      "canonical_isoform": {
+        "aa_len": 415,
+        "accession": "P17706-1",
+        "isoform_name": "PTPN2_TC48_isoform_1",
+        "sequence_sha256": "1071fbd3caaaaf97c0e106135d87f642c2b996e7a7798f2736239d3d62e99955"
+      },
+      "coordinate_offset_tc45_minus_tc48": 0,
+      "divergent_c_terminal_tails": {
+        "P17706-1_aa_382_to_415": "WLYWQPILTKMGFMSVILVGAFVGWTLFFQQNAL",
+        "P17706-2_aa_382_to_387": "PRLTDT"
+      },
+      "mapped_isoform": {
+        "aa_len": 387,
+        "accession": "P17706-2",
+        "isoform_name": "PTPN2_TC45_isoform_2",
+        "sequence_sha256": "b8ef29fabf5c79b589545cb673dcddd6d523416cbf720ccf3451fd051a542804"
+      },
+      "shared_n_terminal_sequence_0based_slices": {
+        "P17706-1": "0:381",
+        "P17706-2": "0:381"
+      },
+      "shared_n_terminal_sequence_aa_len": 381,
+      "shared_n_terminal_sequence_description": "381-residue shared N-terminal sequence containing the catalytic domain (UniProt P17706-1 phosphatase domain aa 5..275; shared region 1..381 extends into the regulatory tail)",
+      "shared_n_terminal_sequence_identity_verified": true,
+      "sites": {
+        "S52_vs_S52": {
+          "canonical_9mer": "YRDVSPYDH",
+          "canonical_site": "P17706-1:S52",
+          "identical_9mer_verified": true,
+          "mapped_isoform_9mer": "YRDVSPYDH",
+          "mapped_isoform_site": "P17706-2:S52",
+          "pmids": [
+            "37000627"
+          ],
+          "provenance_tier": "CROSS_ISOFORM_MAPPED_CANDIDATE",
+          "source_summary": "Gao et al. 2023 (Cell Rep, PMID:37000627, PMC10544673, Key Resources / Fig. 4) tested human TCPTP TC45 (UniProt P17706-2, 387 aa) plasmids rather than canonical TC48 (UniProt P17706-1, 415 aa). Both isoforms share the 381-residue shared N-terminal sequence containing the catalytic domain (P17706-1[:381] == P17706-2[:381], extending past phosphatase domain aa 5..275 into the regulatory tail) and identical 9-mer YRDVSPYDH at S52, while the shared peptide does not resolve canonical TC48 in an endogenous sample without a TC48-specific assay."
+        }
+      }
+    },
+    "st_swaps": [],
+    "total_entries_audited": 64,
+    "total_proteins": 20,
+    "unaligned_human_only_proteins_count": 1
+  },
+  "decision_id": "DEC-165",
+  "frozen_pins": {
+    "all_frozen_pins_verified": true,
+    "mismatches": [],
+    "pins": {
+      "data/extracted/ws3_public_section9p1_metadata.json": {
+        "actual_sha256": "24582cbe37dd243bc879eb844d41382951940962b8c2ecdd1e9f31abd0af7d7f",
+        "expected_sha256": "24582cbe37dd243bc879eb844d41382951940962b8c2ecdd1e9f31abd0af7d7f",
+        "match": true
+      },
+      "data/extracted/ws7_open80_receipt.json": {
+        "actual_sha256": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
+        "expected_sha256": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
+        "match": true
+      },
+      "scripts/rank_islet1_stacks.py": {
+        "actual_sha256": "c05d5fe606219e88a72ca8de49cb97bf1d2a4760d595e5eacb690c714a9e357e",
+        "expected_sha256": "c05d5fe606219e88a72ca8de49cb97bf1d2a4760d595e5eacb690c714a9e357e",
+        "match": true
+      },
+      "scripts/verify_track2_v2_open80.py": {
+        "actual_sha256": "d15a22a28d4595d931f8e499106674602887fa6c626b4610de6304c1e5184e53",
+        "expected_sha256": "d15a22a28d4595d931f8e499106674602887fa6c626b4610de6304c1e5184e53",
+        "match": true
+      },
+      "scripts/wetlab_contract.py": {
+        "actual_sha256": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
+        "expected_sha256": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
+        "match": true
+      }
+    }
+  },
+  "live_odds_delta_pp": 0.0,
+  "receipt_sha256": "b6306fc6bdbf725af0825370c43ee5edbbbb00b677d9152498212df8a98dbf74",
+  "release_authorizing": false,
+  "rule_c3_cleanroom": true,
+  "schema_version": "iip0083_cross_species_translation_traps_and_effector_priming_v0.9.1",
+  "supported_products_registry": [
+    {
+      "arm_id": "A",
+      "gate51_applicable": true,
+      "gate51_scope_basis": "LIVE_TOPOLOGY_GATE51_REFERENCE_PRODUCT",
+      "gate52_applicable": false,
+      "has_hla_e": true,
+      "omir_tcell_applicable": false,
+      "product_version": "ISLET1_DESIGN_A_V080_REF",
+      "track": "reference"
+    },
+    {
+      "arm_id": "A",
+      "gate51_applicable": true,
+      "gate51_scope_basis": "PROPOSED_SHADOW_EXTENSION_LEGACY_OR_CANDIDATE_VARIANT",
+      "gate52_applicable": false,
+      "has_hla_e": true,
+      "omir_tcell_applicable": false,
+      "product_version": "ISLET1_DESIGN_A_V090_TBP_CANDIDATE",
+      "track": "reference"
+    },
+    {
+      "arm_id": "Arm-Z-Open-EP",
+      "gate51_applicable": false,
+      "gate51_scope_basis": "INAPPLICABLE_OPEN_TRACK_EXCLUDED_BY_TOPOLOGY",
+      "gate52_applicable": true,
+      "has_hla_e": false,
+      "omir_tcell_applicable": false,
+      "product_version": "Arm-Z-Open-EP",
+      "track": "open"
+    },
+    {
+      "arm_id": "B",
+      "gate51_applicable": true,
+      "gate51_scope_basis": "PROPOSED_SHADOW_EXTENSION_LEGACY_OR_CANDIDATE_VARIANT",
+      "gate52_applicable": false,
+      "has_hla_e": false,
+      "omir_tcell_applicable": false,
+      "product_version": "ISLET1_DESIGN_B_V080_CORE",
+      "track": "reference"
+    },
+    {
+      "arm_id": "B",
+      "gate51_applicable": true,
+      "gate51_scope_basis": "LIVE_TOPOLOGY_GATE51_REFERENCE_PRODUCT",
+      "gate52_applicable": false,
+      "has_hla_e": false,
+      "omir_tcell_applicable": false,
+      "product_version": "ISLET1_DESIGN_B_V090",
+      "track": "reference"
+    },
+    {
+      "arm_id": "D",
+      "gate51_applicable": true,
+      "gate51_scope_basis": "LIVE_TOPOLOGY_GATE51_REFERENCE_PRODUCT",
+      "gate52_applicable": false,
+      "has_hla_e": false,
+      "omir_tcell_applicable": false,
+      "product_version": "ISLET1_DESIGN_D1B_LEAN_K2",
+      "track": "reference"
+    },
+    {
+      "arm_id": "O-miR-Open",
+      "gate51_applicable": false,
+      "gate51_scope_basis": "INAPPLICABLE_OPEN_TRACK_EXCLUDED_BY_TOPOLOGY",
+      "gate52_applicable": false,
+      "has_hla_e": false,
+      "omir_tcell_applicable": true,
+      "product_version": "O-miR-Open",
+      "track": "open"
+    },
+    {
+      "arm_id": "Open-C",
+      "gate51_applicable": false,
+      "gate51_scope_basis": "INAPPLICABLE_OPEN_TRACK_EXCLUDED_BY_TOPOLOGY",
+      "gate52_applicable": false,
+      "has_hla_e": false,
+      "omir_tcell_applicable": false,
+      "product_version": "X-Open-v2",
+      "track": "open"
+    },
+    {
+      "arm_id": "Open-M",
+      "gate51_applicable": false,
+      "gate51_scope_basis": "INAPPLICABLE_OPEN_TRACK_EXCLUDED_BY_TOPOLOGY",
+      "gate52_applicable": false,
+      "has_hla_e": false,
+      "omir_tcell_applicable": false,
+      "product_version": "ISLET1_OPEN_OHAPLO_V1",
+      "track": "open"
+    },
+    {
+      "arm_id": "Open-N",
+      "gate51_applicable": false,
+      "gate51_scope_basis": "INAPPLICABLE_OPEN_TRACK_EXCLUDED_BY_TOPOLOGY",
+      "gate52_applicable": true,
+      "has_hla_e": false,
+      "omir_tcell_applicable": false,
+      "product_version": "O-Null-v2",
+      "track": "open"
+    },
+    {
+      "arm_id": "Open-S",
+      "gate51_applicable": false,
+      "gate51_scope_basis": "INAPPLICABLE_OPEN_TRACK_EXCLUDED_BY_TOPOLOGY",
+      "gate52_applicable": false,
+      "has_hla_e": false,
+      "omir_tcell_applicable": false,
+      "product_version": "D-Open-v2",
+      "track": "open"
+    },
+    {
+      "arm_id": "X",
+      "gate51_applicable": true,
+      "gate51_scope_basis": "PROPOSED_SHADOW_EXTENSION_LEGACY_OR_CANDIDATE_VARIANT",
+      "gate52_applicable": false,
+      "has_hla_e": true,
+      "omir_tcell_applicable": false,
+      "product_version": "ISLET1_DESIGN_X_V080_REF",
+      "track": "reference"
+    },
+    {
+      "arm_id": "X",
+      "gate51_applicable": true,
+      "gate51_scope_basis": "LIVE_TOPOLOGY_GATE51_REFERENCE_PRODUCT",
+      "gate52_applicable": false,
+      "has_hla_e": false,
+      "omir_tcell_applicable": false,
+      "product_version": "ISLET1_DESIGN_X_V090",
+      "track": "reference"
+    },
+    {
+      "arm_id": "Y",
+      "gate51_applicable": true,
+      "gate51_scope_basis": "LIVE_TOPOLOGY_GATE51_REFERENCE_PRODUCT",
+      "gate52_applicable": false,
+      "has_hla_e": true,
+      "omir_tcell_applicable": false,
+      "product_version": "ISLET1_DESIGN_Y_V3",
+      "track": "reference"
+    },
+    {
+      "arm_id": "Z",
+      "gate51_applicable": true,
+      "gate51_scope_basis": "LIVE_TOPOLOGY_GATE51_REFERENCE_PRODUCT",
+      "gate52_applicable": false,
+      "has_hla_e": true,
+      "omir_tcell_applicable": false,
+      "product_version": "ISLET1_ARM_Z_ENSC_V090",
+      "track": "reference"
+    }
+  ],
+  "uniprot_snapshot": {
+    "canine_accessions": 19,
+    "canine_unreviewed_trembl_count": 18,
+    "fetched_utc": "2026-12-10T22:59:48Z",
+    "human_accessions": 20,
+    "mouse_accessions": 19,
+    "omitted_orthologs_note": "Mouse H2-Qa1 and canine non-classical MHC-E/DLA-79 comparators (DEC-009 names DLA-79 as the proposed cIslet-1 SCT component while leaving functional equivalence open; DLA-E is also unpinned) are omitted from the 58-accession snapshot; HLA-E comparator slots are labeled UNASSESSED_NO_PINNED_ORTHOLOG.",
+    "snapshot_file": "iip0083_uniprot_ortholog_sequences_v0.9.1.json",
+    "snapshot_sha256": "ab5a2326d5a87423ee670995383226feb267d040ac66c6316721f5e2a96bbb61",
+    "taxids_verified": true,
+    "total_accessions_verified": 58
+  }
+}

@@ -1,0 +1,1475 @@
+{
+  "authority_scope": "SHADOW_DIAGNOSTIC_ONLY",
+  "blueprint_spec_registry_sha256": "5bb35ec5d4bdf517cb8862df93b6960ff976889931f25caed9497dfc461496aa",
+  "contribution_id": "IIP-0082",
+  "decision_id": "DEC-164",
+  "design_12_kinase_orthogonality_matrix": {
+    "blueprint_spec_registry_sha256": "5bb35ec5d4bdf517cb8862df93b6960ff976889931f25caed9497dfc461496aa",
+    "double_common_mode_hypothesis_pgk1_plus_p38_arms": [
+      "Open-S",
+      "Open-N",
+      "Open-C",
+      "O-miR-Open",
+      "Arm-Z-Open-EP"
+    ],
+    "double_common_mode_hypothesis_without_dividing_backup": [
+      "Open-S",
+      "Open-C",
+      "O-miR-Open",
+      "Arm-Z-Open-EP"
+    ],
+    "evidence_status": "SEQUENCE_AND_ARCHITECTURE_VERIFIED_FUNCTIONAL_CORRELATION_UNMEASURED",
+    "harmine_pka_research_flagged_arms": [
+      "A",
+      "B",
+      "X",
+      "Y",
+      "Z",
+      "Open-S",
+      "Open-N",
+      "Open-C",
+      "Open-M",
+      "O-miR-Open",
+      "Arm-Z-Open-EP"
+    ],
+    "matrix": [
+      {
+        "arm": "A",
+        "backup_functional_kinase_independence_measured": false,
+        "endogenous_islet_pdl1_metformin_effect_tested": false,
+        "harmine_pka_research_flag": true,
+        "has_motif_distinct_dividing_cell_backup": false,
+        "metformin_engineered_pdl1_research_flag": true,
+        "paired_failure_correlation_measured": false,
+        "primary_kinase_hypotheses": [
+          "AKT(CASP9_S196_human_specific)",
+          "PKA(CASP9_S183_conserved;S195_human_biochemical_PMID15703181)"
+        ],
+        "registry_safety_switch_raw": "Single-layer AAVS1::iCasp9 (governed v0.8.0 ref; chr6 TBP::iCasp9 separately versioned under ISLET1_DESIGN_A_V090_TBP_CANDIDATE); GY-030 5-lineage whole-graft",
+        "shared_p38_motif_hypothesis": false,
+        "shared_pgk1_promoter_verified_iip0080": false,
+        "switch_layers": [
+          "Design_A_v080_AAVS1::iCasp9(396aa:S183=163,S195=175,S196=176)"
+        ]
+      },
+      {
+        "arm": "B",
+        "backup_functional_kinase_independence_measured": false,
+        "endogenous_islet_pdl1_metformin_effect_tested": false,
+        "harmine_pka_research_flag": true,
+        "has_motif_distinct_dividing_cell_backup": false,
+        "metformin_engineered_pdl1_research_flag": true,
+        "paired_failure_correlation_measured": false,
+        "primary_kinase_hypotheses": [
+          "AKT(CASP9_S196_human_specific)",
+          "PKA(CASP9_S183_conserved;S195_human_biochemical_PMID15703181)"
+        ],
+        "registry_safety_switch_raw": "Single-layer TBP::iCasp9; GY-030 5-lineage whole-graft",
+        "shared_p38_motif_hypothesis": false,
+        "shared_pgk1_promoter_verified_iip0080": false,
+        "switch_layers": [
+          "V090_TBP::iCasp9(395aa:S183=162,S195=174,S196=175)"
+        ]
+      },
+      {
+        "arm": "X",
+        "backup_functional_kinase_independence_measured": false,
+        "endogenous_islet_pdl1_metformin_effect_tested": false,
+        "harmine_pka_research_flag": true,
+        "has_motif_distinct_dividing_cell_backup": false,
+        "metformin_engineered_pdl1_research_flag": true,
+        "paired_failure_correlation_measured": false,
+        "primary_kinase_hypotheses": [
+          "AKT(CASP9_S196_human_specific)",
+          "PKA(CASP9_S183_conserved;S195_human_biochemical_PMID15703181)"
+        ],
+        "registry_safety_switch_raw": "Single-layer TBP::iCasp9; GY-030 5-lineage whole-graft",
+        "shared_p38_motif_hypothesis": false,
+        "shared_pgk1_promoter_verified_iip0080": false,
+        "switch_layers": [
+          "V090_TBP::iCasp9(395aa:S183=162,S195=174,S196=175)"
+        ]
+      },
+      {
+        "arm": "Y",
+        "backup_functional_kinase_independence_measured": false,
+        "endogenous_islet_pdl1_metformin_effect_tested": false,
+        "harmine_pka_research_flag": true,
+        "has_motif_distinct_dividing_cell_backup": true,
+        "metformin_engineered_pdl1_research_flag": true,
+        "motif_distinct_dividing_backup_layer": "CDK1::HSV-TK (dividing-cell viral nucleoside kinase; 0/7 human caspase/ESR1 motifs; functional independence unmeasured)",
+        "paired_failure_correlation_measured": false,
+        "primary_kinase_hypotheses": [
+          "AKT(CASP9_S196_human_specific)",
+          "PKA(CASP9_S183_conserved;S195_human_biochemical_PMID15703181)"
+        ],
+        "registry_safety_switch_raw": "Dual-FailSafe (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) required; GY-030 5-lineage whole-graft",
+        "shared_p38_motif_hypothesis": false,
+        "shared_pgk1_promoter_verified_iip0080": false,
+        "switch_layers": [
+          "V090_TBP::iCasp9(395aa:S183=162,S195=174,S196=175)",
+          "CDK1::HSV-TK(dividing_cell_only)"
+        ]
+      },
+      {
+        "arm": "D",
+        "backup_functional_kinase_independence_measured": false,
+        "endogenous_islet_pdl1_metformin_effect_tested": false,
+        "harmine_pka_research_flag": false,
+        "has_motif_distinct_dividing_cell_backup": false,
+        "metformin_engineered_pdl1_research_flag": true,
+        "paired_failure_correlation_measured": false,
+        "primary_kinase_hypotheses": [
+          "p38-MAPK(CASP8_S347)",
+          "RSK2(CASP8_T263)",
+          "CDK1/PLK1(CASP8_S387/S305)"
+        ],
+        "registry_safety_switch_raw": "Single-layer ACTB::iCasp8 (NOT dual-switch); GY-030 5-lineage whole-graft",
+        "shared_p38_motif_hypothesis": false,
+        "shared_pgk1_promoter_verified_iip0080": false,
+        "switch_layers": [
+          "ACTB::iCasp8"
+        ]
+      },
+      {
+        "arm": "Z",
+        "backup_functional_kinase_independence_measured": false,
+        "endogenous_islet_pdl1_metformin_effect_tested": false,
+        "harmine_pka_research_flag": true,
+        "has_motif_distinct_dividing_cell_backup": true,
+        "metformin_engineered_pdl1_research_flag": true,
+        "motif_distinct_dividing_backup_layer": "CDK1::HSV-TK (dividing-cell viral nucleoside kinase; 0/7 human caspase/ESR1 motifs; functional independence unmeasured)",
+        "paired_failure_correlation_measured": false,
+        "primary_kinase_hypotheses": [
+          "AKT(CASP9_S196_human_specific)",
+          "PKA(CASP9_S183_conserved;S195_human_biochemical_PMID15703181)"
+        ],
+        "registry_safety_switch_raw": "Dual-FailSafe (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) required; GY-030 5-lineage whole-graft",
+        "shared_p38_motif_hypothesis": false,
+        "shared_pgk1_promoter_verified_iip0080": false,
+        "switch_layers": [
+          "V090_TBP::iCasp9(395aa:S183=162,S195=174,S196=175)",
+          "CDK1::HSV-TK(dividing_cell_only)"
+        ]
+      },
+      {
+        "arm": "Open-S",
+        "backup_functional_kinase_independence_measured": false,
+        "endogenous_islet_pdl1_metformin_effect_tested": false,
+        "harmine_pka_research_flag": true,
+        "has_motif_distinct_dividing_cell_backup": false,
+        "metformin_engineered_pdl1_research_flag": false,
+        "paired_failure_correlation_measured": false,
+        "primary_kinase_hypotheses": [
+          "p38-MAPK_shared_motif_hypothesis(CASP8_S347+CASP3_S150)",
+          "IKKbeta/PKA/PAK1_hypothesis(ESR1_S305)",
+          "CDK1/PLK1(CASP8_S387/S305)"
+        ],
+        "registry_safety_switch_raw": "OpenSwitch-2 (OSH1_Switch1 + OSH2_Switch2_C_Cterm; 100% human, PD4 insulated)",
+        "shared_p38_motif_hypothesis": true,
+        "shared_pgk1_promoter_verified_iip0080": true,
+        "switch_layers": [
+          "OSH1_Switch1(PGK1_300::iCasp8)",
+          "OSH2_Switch2(PGK1_300::revCasp3-ERT2)"
+        ]
+      },
+      {
+        "arm": "Open-N",
+        "backup_functional_kinase_independence_measured": false,
+        "endogenous_islet_pdl1_metformin_effect_tested": false,
+        "harmine_pka_research_flag": true,
+        "has_motif_distinct_dividing_cell_backup": true,
+        "metformin_engineered_pdl1_research_flag": false,
+        "motif_distinct_dividing_backup_layer": "CDK1_300::FCY1::FUR1 (dividing-cell yeast 5-FC prodrug; 0/7 human caspase/ESR1 motifs; functional independence unmeasured)",
+        "paired_failure_correlation_measured": false,
+        "primary_kinase_hypotheses": [
+          "p38-MAPK_shared_motif_hypothesis(CASP8_S347+CASP3_S150)",
+          "IKKbeta/PKA/PAK1_hypothesis(ESR1_S305)",
+          "CDK1/PLK1(CASP8_S387/S305)"
+        ],
+        "registry_safety_switch_raw": "OpenSwitch-2 (OSH1_Switch1 + OSH2_Switch2_C_Cterm + OSH2_DivGuard_ONullOnly; 4-site diploid release pathway required)",
+        "shared_p38_motif_hypothesis": true,
+        "shared_pgk1_promoter_verified_iip0080": true,
+        "switch_layers": [
+          "OSH1_Switch1(PGK1_300::iCasp8)",
+          "OSH2_Switch2(PGK1_300::revCasp3-ERT2)",
+          "OSH2_DivGuard(CDK1_300::FCY1::FUR1;dividing_cell_only)"
+        ]
+      },
+      {
+        "arm": "Open-C",
+        "backup_functional_kinase_independence_measured": false,
+        "endogenous_islet_pdl1_metformin_effect_tested": false,
+        "harmine_pka_research_flag": true,
+        "has_motif_distinct_dividing_cell_backup": false,
+        "metformin_engineered_pdl1_research_flag": false,
+        "paired_failure_correlation_measured": false,
+        "primary_kinase_hypotheses": [
+          "p38-MAPK_shared_motif_hypothesis(CASP8_S347+CASP3_S150)",
+          "IKKbeta/PKA/PAK1_hypothesis(ESR1_S305)",
+          "CDK1/PLK1(CASP8_S387/S305)"
+        ],
+        "registry_safety_switch_raw": "OpenSwitch-2 (OSH1_Switch1 + OSH2_Switch2_C_Cterm; 100% human, PD4 insulated)",
+        "shared_p38_motif_hypothesis": true,
+        "shared_pgk1_promoter_verified_iip0080": true,
+        "switch_layers": [
+          "OSH1_Switch1(PGK1_300::iCasp8)",
+          "OSH2_Switch2(PGK1_300::revCasp3-ERT2)"
+        ]
+      },
+      {
+        "arm": "Open-M",
+        "backup_functional_kinase_independence_measured": false,
+        "endogenous_islet_pdl1_metformin_effect_tested": false,
+        "harmine_pka_research_flag": true,
+        "has_motif_distinct_dividing_cell_backup": false,
+        "metformin_engineered_pdl1_research_flag": false,
+        "paired_failure_correlation_measured": false,
+        "primary_kinase_hypotheses": [
+          "AKT(CASP9_S196_human_specific)",
+          "PKA(CASP9_S183_conserved;S195_human_biochemical_PMID15703181)"
+        ],
+        "registry_safety_switch_raw": "TBP::iCasp9 (chr6)",
+        "shared_p38_motif_hypothesis": false,
+        "shared_pgk1_promoter_verified_iip0080": false,
+        "switch_layers": [
+          "V090_TBP::iCasp9(395aa:S183=162,S195=174,S196=175)"
+        ]
+      },
+      {
+        "arm": "O-miR-Open",
+        "backup_functional_kinase_independence_measured": false,
+        "endogenous_islet_pdl1_metformin_effect_tested": false,
+        "harmine_pka_research_flag": true,
+        "has_motif_distinct_dividing_cell_backup": false,
+        "metformin_engineered_pdl1_research_flag": false,
+        "paired_failure_correlation_measured": false,
+        "primary_kinase_hypotheses": [
+          "p38-MAPK_shared_motif_hypothesis(CASP8_S347+CASP3_S150)",
+          "IKKbeta/PKA/PAK1_hypothesis(ESR1_S305)",
+          "CDK1/PLK1(CASP8_S387/S305)"
+        ],
+        "registry_safety_switch_raw": "diploid_occupancy:{'OSH-1a': 'OSH1_Switch1', 'OSH-1b': 'OSH1_VTCN1', 'OSH-2a': 'OSH2_Switch2_C_Cterm', 'OSH-2b': 'OSH2_FSP1'}",
+        "shared_p38_motif_hypothesis": true,
+        "shared_pgk1_promoter_verified_iip0080": true,
+        "switch_layers": [
+          "OSH1_Switch1(PGK1_300::iCasp8)",
+          "OSH2_Switch2(PGK1_300::revCasp3-ERT2)"
+        ]
+      },
+      {
+        "arm": "Arm-Z-Open-EP",
+        "backup_functional_kinase_independence_measured": false,
+        "endogenous_islet_pdl1_metformin_effect_tested": false,
+        "harmine_pka_research_flag": true,
+        "has_motif_distinct_dividing_cell_backup": false,
+        "metformin_engineered_pdl1_research_flag": false,
+        "paired_failure_correlation_measured": false,
+        "primary_kinase_hypotheses": [
+          "p38-MAPK_shared_motif_hypothesis(CASP8_S347+CASP3_S150)",
+          "IKKbeta/PKA/PAK1_hypothesis(ESR1_S305)",
+          "CDK1/PLK1(CASP8_S387/S305)"
+        ],
+        "registry_safety_switch_raw": "diploid_occupancy:{'OSH-1a': 'OSH1_Switch1', 'OSH-1b': 'OSH1_VTCN1', 'OSH-2a': 'OSH2_Switch2_C_Cterm', 'OSH-2b': 'OSH2_FSP1'}",
+        "shared_p38_motif_hypothesis": true,
+        "shared_pgk1_promoter_verified_iip0080": true,
+        "switch_layers": [
+          "OSH1_Switch1(PGK1_300::iCasp8)",
+          "OSH2_Switch2(PGK1_300::revCasp3-ERT2)"
+        ]
+      }
+    ],
+    "metformin_engineered_pdl1_research_flagged_arms": [
+      "A",
+      "B",
+      "X",
+      "Y",
+      "D",
+      "Z"
+    ],
+    "motif_distinct_dividing_cell_backup_arms": [
+      "Y",
+      "Z",
+      "Open-N"
+    ],
+    "total_designs_audited": 12
+  },
+  "direct_casp8_s347_casp3_s150_occupancy_measured_by_upstream_p38_panel": false,
+  "duplex_checkpoint_antibodies": {
+    "JNK1_2_pT183_Y185_AND_TOTAL_BIM_EL": [
+      "JNK1_2_pT183_Y185",
+      "TOTAL_BIM_EL"
+    ],
+    "TOTAL_MAFA_AND_MST1_pT183": [
+      "TOTAL_MAFA",
+      "MST1_pT183"
+    ]
+  },
+  "frozen_pins": {
+    "all_frozen_pins_verified": true,
+    "mismatches": [],
+    "pins": {
+      "data/constructs/islet1_scenario_a_constructs_v0.7.0.fasta": {
+        "actual_sha256": "b5ba4e2b4bbbcc7d6cf1138975c5fae5c6ab074dda43973f071c671cd8cd1d88",
+        "expected_sha256": "b5ba4e2b4bbbcc7d6cf1138975c5fae5c6ab074dda43973f071c671cd8cd1d88",
+        "match": true
+      },
+      "data/constructs/islet1_v090_repaired_safecell_minifh_d1bk2_v0.9.0.fasta": {
+        "actual_sha256": "9b3afd7a822d773a3652bcb6318d1e9489a3b0624212113dfb9d38dafc6e3568",
+        "expected_sha256": "9b3afd7a822d773a3652bcb6318d1e9489a3b0624212113dfb9d38dafc6e3568",
+        "match": true
+      },
+      "data/extracted/ws3_public_section9p1_metadata.json": {
+        "actual_sha256": "24582cbe37dd243bc879eb844d41382951940962b8c2ecdd1e9f31abd0af7d7f",
+        "expected_sha256": "24582cbe37dd243bc879eb844d41382951940962b8c2ecdd1e9f31abd0af7d7f",
+        "match": true
+      },
+      "data/extracted/ws6_4a_openv3_results.json": {
+        "actual_sha256": "613bc7b28f07bbaddc9cb27c03965f514d10e1d9402ccd56ce17e93c613a34c6",
+        "expected_sha256": "613bc7b28f07bbaddc9cb27c03965f514d10e1d9402ccd56ce17e93c613a34c6",
+        "match": true
+      },
+      "data/extracted/ws7_open80_receipt.json": {
+        "actual_sha256": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
+        "expected_sha256": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
+        "match": true
+      },
+      "scripts/rank_islet1_stacks.py": {
+        "actual_sha256": "c05d5fe606219e88a72ca8de49cb97bf1d2a4760d595e5eacb690c714a9e357e",
+        "expected_sha256": "c05d5fe606219e88a72ca8de49cb97bf1d2a4760d595e5eacb690c714a9e357e",
+        "match": true
+      },
+      "scripts/verify_track2_v2_open80.py": {
+        "actual_sha256": "d15a22a28d4595d931f8e499106674602887fa6c626b4610de6304c1e5184e53",
+        "expected_sha256": "d15a22a28d4595d931f8e499106674602887fa6c626b4610de6304c1e5184e53",
+        "match": true
+      },
+      "scripts/wetlab_contract.py": {
+        "actual_sha256": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
+        "expected_sha256": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
+        "match": true
+      }
+    }
+  },
+  "graveyard_card_id": "GY-044",
+  "guardrail_id": "OFFGRID_GUARD_033_POST_TRANSLATIONAL_DUAL_SWITCH_KINASE_CORRELATION_UNMEASURED",
+  "gy_tbd_graveyard_spec": {
+    "cheapest_falsification_assay": "Run the 4-condition Stressed Switch Kill-Parity assay per active whole-graft switch layer in paired specimens (Resting, High-Glucose/Exendin-4 AKT+PKA, 24-h IL-1b+TNF-a+IFN-g p38+IKKb +/- ligand, and G2/M CDK1/PLK1) paired with the 8-checkpoint (10-antibody) Stage-0 phospho-panel (planning-assumption cost estimate <$1,500/lot vs $15k-$30k untargeted phosphoproteomics; no dated vendor quote in this snapshot). Attestation-only shadow passes remain held at HOLD_ATTESTATION_ONLY_PENDING_INDEPENDENT_EVIDENCE_REVIEW; warning retirement requires independent evidence review scoped to the evaluated product version, bank/clone, switch constructs, and 4 stress conditions maintaining <=0.5-log10 attenuation, >=4-log10 acute kill, and <=2.0% ligand-free basal leak while preserving live GATE-48 and OQ-012.",
+    "contribution_id": "IIP-0082",
+    "decision_id": "DEC-164",
+    "gate_id": "GATE-48",
+    "graveyard_card_id": "GY-044",
+    "guardrail_id": "OFFGRID_GUARD_033_POST_TRANSLATIONAL_DUAL_SWITCH_KINASE_CORRELATION_UNMEASURED",
+    "live_odds_delta_pp": 0.0,
+    "pmids": [
+      "9812896",
+      "9930704",
+      "10529400",
+      "12138194",
+      "12591950",
+      "14970175",
+      "15703181",
+      "19135240",
+      "19407223",
+      "20937773",
+      "21183680",
+      "21830322",
+      "21937453",
+      "22742832",
+      "23599180",
+      "23660596",
+      "24484936",
+      "24633305",
+      "25751815",
+      "28306507",
+      "29352269",
+      "29414778",
+      "30118680",
+      "30269996",
+      "30659843",
+      "32711842",
+      "40133488",
+      "41522348",
+      "42766004"
+    ],
+    "severity_level": "WARN",
+    "status": "REVOCABLE_PRECAUTIONARY_WARN_ZERO_SCORING_PENALTY",
+    "summary": "Post-translational twin of IIP-0080 (GY-042): Track 2 v2 dual whole-graft switches OSH1_Switch1 (iCasp8) and OSH2_Switch2 (revCasp3-ERT2 / OpenSwitch-2) share not only verified PGK1_300 promoter sequence identity (correlation unmeasured in IIP-0080) but also an unmeasured shared p38-MAPK motif hypothesis across iCasp8 S347 (PMID:14970175) and CASP3 S150 (PMID:14970175, 29414778), alongside a candidate ESR1 S305 basal-leak/conformational-shift hypothesis (delta-AF1/DBD ERT2; full-length model PMID:28306507, review PMID:30659843) and iCasp9 motifs: human-specific AKT site CASP9 S196 (PMID:9812896, 10529400; Design A 396aa=176, V090 395aa=175), human PKA biochemical site CASP9 S195 (Martin 2005 PMID:15703181; Serrano & Hardy 2018 PMID:29352269 distinguish phosphorylation from functional inhibition), and cross-species conserved PKA site CASP9 S183 (PMID:29352269; Design A 396aa=163, V090 395aa=162). WT switches stay frozen pre-lab; conditional backup comparators require an identity/evidence-bound qualifying baseline stress failure plus MHCflurry (Apache-2.0, PMID:32711842) + IIP-0017 Swiss-Prot subtraction with canonical HLA alleles (NetMHCpan excluded)."
+  },
+  "live_odds_delta_pp": 0.0,
+  "mandatory_8_checkpoint_panel": [
+    "AKT1_pS473_AKT2_pS474",
+    "CASP9_pS196",
+    "ESR1_pS305",
+    "P38_pT180_Y182",
+    "STAT1_pS727",
+    "JNK1_2_pT183_Y185_AND_TOTAL_BIM_EL",
+    "EIF2S1_pS52",
+    "TOTAL_MAFA_AND_MST1_pT183"
+  ],
+  "panel_designed_antibody_capacity": 10,
+  "pdb_structural_geometry_pinned": {
+    "checks": [
+      {
+        "atom": "OG",
+        "chain": "B",
+        "check_kind": "MIN_ATOM_DISTANCE",
+        "expected_min_dist_A": 7.47,
+        "expected_nearest_ref_atom": "SG",
+        "max_tol_A": 0.05,
+        "numbering_note": "Canonical UniProt P55211 numbering; spatial proximity to catalytic Cys287.SG (NOT a direct H-bond)",
+        "pdb_id": "1NW9",
+        "pdb_sha256": "80f9688008201ba94c4da1841957839d924c6bd6d492a592a525f78a381a7428",
+        "pmid": "29352269",
+        "provenance_tier": "PUBLISHED_KINASE_SITE",
+        "ref_label": "catalytic_Cys287.SG",
+        "ref_record_type": "ATOM",
+        "ref_resname": "CYS",
+        "ref_resseq": 287,
+        "resname": "SER",
+        "resseq": 183,
+        "site": "CASP9_S183_to_catalytic_Cys287"
+      },
+      {
+        "atom": "OG",
+        "chain": "B",
+        "check_kind": "MIN_ATOM_DISTANCE",
+        "expected_min_dist_A": 2.64,
+        "expected_nearest_ref_atom": "ND2",
+        "max_tol_A": 0.05,
+        "numbering_note": "Hydrogen-bond-compatible heavy-atom contact (B:SER183.OG -> B:ASN167.ND2 = 2.64 A; donor geometry/occupancy unmeasured) supporting mandatory folding QC for S183A",
+        "pdb_id": "1NW9",
+        "pdb_sha256": "80f9688008201ba94c4da1841957839d924c6bd6d492a592a525f78a381a7428",
+        "pmid": "29352269",
+        "provenance_tier": "PUBLISHED_KINASE_SITE",
+        "ref_label": "hbond_compatible_contact_Asn167.ND2",
+        "ref_record_type": "ATOM",
+        "ref_resname": "ASN",
+        "ref_resseq": 167,
+        "resname": "SER",
+        "resseq": 183,
+        "site": "CASP9_S183_hbond_compatible_Asn167"
+      },
+      {
+        "atom": "OG",
+        "chain": "B",
+        "check_kind": "MIN_ATOM_DISTANCE",
+        "expected_min_dist_A": 2.76,
+        "expected_nearest_ref_atom": "NH2",
+        "max_tol_A": 0.05,
+        "numbering_note": "Hydrogen-bond-compatible heavy-atom contact (B:SER183.OG -> B:ARG180.NH2 = 2.76 A; donor geometry/occupancy unmeasured) supporting mandatory folding QC for S183A",
+        "pdb_id": "1NW9",
+        "pdb_sha256": "80f9688008201ba94c4da1841957839d924c6bd6d492a592a525f78a381a7428",
+        "pmid": "29352269",
+        "provenance_tier": "PUBLISHED_KINASE_SITE",
+        "ref_label": "hbond_compatible_contact_Arg180.NH2",
+        "ref_record_type": "ATOM",
+        "ref_resname": "ARG",
+        "ref_resseq": 180,
+        "resname": "SER",
+        "resseq": 183,
+        "site": "CASP9_S183_hbond_compatible_Arg180"
+      },
+      {
+        "atom": "OG",
+        "chain": "B",
+        "check_kind": "MIN_ATOM_DISTANCE",
+        "expected_min_dist_A": 22.89,
+        "expected_nearest_ref_atom": "SG",
+        "max_tol_A": 0.05,
+        "numbering_note": "Canonical UniProt P55211 numbering (B:SER196.OG -> B:CYS287.SG)",
+        "pdb_id": "1NW9",
+        "pdb_sha256": "80f9688008201ba94c4da1841957839d924c6bd6d492a592a525f78a381a7428",
+        "pmid": "9812896",
+        "provenance_tier": "PUBLISHED_KINASE_SITE",
+        "ref_label": "catalytic_Cys287.SG",
+        "ref_record_type": "ATOM",
+        "ref_resname": "CYS",
+        "ref_resseq": 287,
+        "resname": "SER",
+        "resseq": 196,
+        "site": "CASP9_S196"
+      },
+      {
+        "atom": "OG",
+        "chain": "A",
+        "check_kind": "MIN_ATOM_DISTANCE",
+        "expected_min_dist_A": 26.19,
+        "expected_nearest_ref_atom": "N",
+        "max_tol_A": 0.05,
+        "numbering_note": "Caspase-1 REMARK 999 numbering: crystal SER195=canonical S196, CYS285=canonical Cys287 (nearest atom backbone N)",
+        "pdb_id": "1JXQ",
+        "pdb_sha256": "25991ebd4e0f36abdca6525679f06538754337ae20842f438450aa84f6a78a76",
+        "pmid": "9812896",
+        "provenance_tier": "PUBLISHED_KINASE_SITE",
+        "ref_label": "catalytic_Cys287(1JXQ_CYS285.N)",
+        "ref_record_type": "ATOM",
+        "ref_resname": "CYS",
+        "ref_resseq": 285,
+        "resname": "SER",
+        "resseq": 195,
+        "site": "CASP9_S196_1JXQ_Casp1_SER195"
+      },
+      {
+        "atom": "OG1",
+        "chain": "A",
+        "check_kind": "MIN_ATOM_DISTANCE",
+        "expected_min_dist_A": 8.06,
+        "expected_nearest_ref_atom": "N",
+        "max_tol_A": 0.05,
+        "numbering_note": "Canonical UniProt Q14790-1 numbering (A:THR263.OG1 -> A:HIS317.N backbone minimum)",
+        "pdb_id": "1QTN",
+        "pdb_sha256": "baceea5bb6d557ae4ea527f2940660b4f1fb10b534e6288ecb1c2ab491f32432",
+        "pmid": "21183680",
+        "provenance_tier": "PUBLISHED_KINASE_SITE",
+        "ref_label": "catalytic_His317.N",
+        "ref_record_type": "ATOM",
+        "ref_resname": "HIS",
+        "ref_resseq": 317,
+        "resname": "THR",
+        "resseq": 263,
+        "site": "CASP8_T263"
+      },
+      {
+        "atom": "OG",
+        "chain": "A",
+        "check_kind": "MIN_ATOM_DISTANCE",
+        "expected_min_dist_A": 29.48,
+        "expected_nearest_ref_atom": "O",
+        "max_tol_A": 0.05,
+        "numbering_note": "Canonical Q14790-1 S347 (= isoform Q14790-4 S364 in PMID:14970175; nearest atom CYS360.O backbone)",
+        "pdb_id": "1QTN",
+        "pdb_sha256": "baceea5bb6d557ae4ea527f2940660b4f1fb10b534e6288ecb1c2ab491f32432",
+        "pmid": "14970175",
+        "provenance_tier": "PUBLISHED_KINASE_SITE",
+        "ref_label": "catalytic_Cys360.O",
+        "ref_record_type": "ATOM",
+        "ref_resname": "CYS",
+        "ref_resseq": 360,
+        "resname": "SER",
+        "resseq": 347,
+        "site": "CASP8_S347"
+      },
+      {
+        "atom": "OG",
+        "chain": "A",
+        "check_kind": "MIN_ATOM_DISTANCE",
+        "expected_min_dist_A": 28.95,
+        "expected_nearest_ref_atom": "O",
+        "max_tol_A": 0.05,
+        "numbering_note": "Canonical UniProt P42574 numbering (A:SER150.OG -> A:CYS163.O backbone minimum)",
+        "pdb_id": "2J30",
+        "pdb_sha256": "78672fb883fe9430a107c526bd244f1bf1ef446c3b35974ddd3afb383faa1e95",
+        "pmid": "14970175",
+        "provenance_tier": "PUBLISHED_KINASE_SITE",
+        "ref_label": "catalytic_Cys163.O",
+        "ref_record_type": "ATOM",
+        "ref_resname": "CYS",
+        "ref_resseq": 163,
+        "resname": "SER",
+        "resseq": 150,
+        "site": "CASP3_S150"
+      },
+      {
+        "atom": "OG1",
+        "chain": "A",
+        "check_kind": "MIN_ATOM_DISTANCE",
+        "expected_min_dist_A": 3.72,
+        "expected_nearest_ref_atom": "O",
+        "max_tol_A": 0.05,
+        "numbering_note": "Exploratory / unverified structural context (post-Met1 crystal THR85.OG1 -> TYR82.O backbone minimum; no published PTM)",
+        "pdb_id": "1BL4",
+        "pdb_sha256": "ee87018cb8a87f29f445e910a9e28e071972aa50813c22f7a1523b2772fb85d3",
+        "pmid": null,
+        "provenance_tier": "EXPLORATORY_UNVERIFIED_STRUCTURAL_CONTEXT",
+        "ref_label": "binding_pocket_Tyr82.O",
+        "ref_record_type": "ATOM",
+        "ref_resname": "TYR",
+        "ref_resseq": 82,
+        "resname": "THR",
+        "resseq": 85,
+        "site": "FKBP12_T86_crystal_T85"
+      },
+      {
+        "atom": "OG",
+        "chain": "A",
+        "check_kind": "MIN_ATOM_DISTANCE",
+        "expected_min_dist_A": 9.97,
+        "expected_nearest_ref_atom": "C19",
+        "max_tol_A": 0.05,
+        "numbering_note": "Exploratory / unverified ERalpha LBD S341 (A:SER341.OG -> HETATM A:OHT600.C19 minimum distance = 9.97 A)",
+        "pdb_id": "3ERT",
+        "pdb_sha256": "9810b43b6956ef1d85d0e3760a1c24189d58f0ea956820927549b56e7f44b5f3",
+        "pmid": null,
+        "provenance_tier": "EXPLORATORY_UNVERIFIED_STRUCTURAL_CONTEXT",
+        "ref_label": "4OHT_ligand_OHT600.C19",
+        "ref_record_type": "HETATM",
+        "ref_resname": "OHT",
+        "ref_resseq": 600,
+        "resname": "SER",
+        "resseq": 341,
+        "site": "ESR1_S341_to_4OHT"
+      },
+      {
+        "atom": null,
+        "chain": "A",
+        "check_kind": "REMARK_465_UNRESOLVED",
+        "expected_min_dist_A": null,
+        "expected_nearest_ref_atom": null,
+        "max_tol_A": null,
+        "numbering_note": "Present in 3ERT construct DBREF 294..554 but listed in REMARK 465 missing residues; pocket contacts are UNASSESSABLE from 3ERT",
+        "pdb_id": "3ERT",
+        "pdb_sha256": "9810b43b6956ef1d85d0e3760a1c24189d58f0ea956820927549b56e7f44b5f3",
+        "pmid": "28306507",
+        "provenance_tier": "PUBLISHED_KINASE_SITE",
+        "ref_label": "REMARK_465_missing_in_crystal",
+        "ref_record_type": null,
+        "ref_resname": null,
+        "ref_resseq": null,
+        "resname": "SER",
+        "resseq": 305,
+        "site": "ESR1_S305",
+        "status": "UNRESOLVED_IN_CRYSTAL_REMARK_465_CONTACTS_UNASSESSABLE"
+      },
+      {
+        "atom": null,
+        "chain": "A",
+        "check_kind": "OUTSIDE_DBREF_CONSTRUCT",
+        "expected_min_dist_A": null,
+        "expected_nearest_ref_atom": null,
+        "max_tol_A": null,
+        "numbering_note": "Outside 3ERT crystallized construct (DBREF chain A spans P03372 residues 294..554); structural order/contacts cannot be inferred from 3ERT",
+        "pdb_id": "3ERT",
+        "pdb_sha256": "9810b43b6956ef1d85d0e3760a1c24189d58f0ea956820927549b56e7f44b5f3",
+        "pmid": null,
+        "provenance_tier": "EXPLORATORY_UNVERIFIED_STRUCTURAL_CONTEXT",
+        "ref_label": "DBREF_construct_294_554_boundary",
+        "ref_record_type": null,
+        "ref_resname": null,
+        "ref_resseq": null,
+        "resname": "SER",
+        "resseq": 559,
+        "site": "ESR1_S559",
+        "status": "OUTSIDE_CRYSTALLIZED_CONSTRUCT_DBREF_294_554"
+      }
+    ],
+    "note": "Pinned offline RCSB PDB geometry with explicit atom endpoints, REMARK 465 and DBREF bounds; pass --pdb-dir to recompute live from disk without mutating receipt_sha256",
+    "total_pinned_pdb_checks": 12
+  },
+  "receipt_sha256": "3fa16423704f2fe6045c0ae04c03fd0e411e96ac0eeeb75069cb9713de72ad7b",
+  "release_authorizing": false,
+  "rule_c3_cleanroom_scan_scope": "RUNTIME_VERIFIED_VIA_CLEANROOM_DIR_AND_OPTIONAL_MANIFEST",
+  "rule_c3_policy_declared": true,
+  "schema_version": "iip0082_posttranslational_switch_escape_and_phospho_panel_v0.9.1",
+  "supported_products_registry": [
+    {
+      "allowed_constructs": {
+        "Design_A_v080_AAVS1_iCasp9_396aa": [
+          "Design_A_v080_AAVS1_iCasp9_396aa"
+        ]
+      },
+      "arm_id": "A",
+      "layers": [
+        "Design_A_v080_AAVS1_iCasp9_396aa"
+      ],
+      "mhc1_tier": "PRECAUTIONARY_CROSS_PRESENTATION",
+      "product_version": "ISLET1_DESIGN_A_V080_REF"
+    },
+    {
+      "allowed_constructs": {
+        "V090_TBP_iCasp9_395aa": [
+          "V090_PROT_ICASP9_WT_395aa",
+          "V090_TBP_iCasp9_395aa"
+        ]
+      },
+      "arm_id": "A",
+      "layers": [
+        "V090_TBP_iCasp9_395aa"
+      ],
+      "mhc1_tier": "PRECAUTIONARY_CROSS_PRESENTATION",
+      "product_version": "ISLET1_DESIGN_A_V090_TBP_CANDIDATE"
+    },
+    {
+      "allowed_constructs": {
+        "OSH1_Switch1": [
+          "OSH1_Switch1"
+        ],
+        "OSH2_Switch2": [
+          "OSH2_Switch2_C_Cterm",
+          "OSH2_Switch2_D_Cterm_DEVDGGSP"
+        ]
+      },
+      "arm_id": "Arm-Z-Open-EP",
+      "layers": [
+        "OSH1_Switch1",
+        "OSH2_Switch2"
+      ],
+      "mhc1_tier": "PRECAUTIONARY_CROSS_PRESENTATION",
+      "product_version": "Arm-Z-Open-EP"
+    },
+    {
+      "allowed_constructs": {
+        "V090_TBP_iCasp9_395aa": [
+          "V090_PROT_ICASP9_WT_395aa",
+          "V090_TBP_iCasp9_395aa"
+        ]
+      },
+      "arm_id": "B",
+      "layers": [
+        "V090_TBP_iCasp9_395aa"
+      ],
+      "mhc1_tier": "PRECAUTIONARY_CROSS_PRESENTATION",
+      "product_version": "ISLET1_DESIGN_B_V090"
+    },
+    {
+      "allowed_constructs": {
+        "ACTB_iCasp8": [
+          "ACTB_iCasp8",
+          "V090_PROT_ICASP8_WT_CAT_376aa"
+        ]
+      },
+      "arm_id": "D",
+      "layers": [
+        "ACTB_iCasp8"
+      ],
+      "mhc1_tier": "MANDATORY_DIRECT_MHC1_INTACT",
+      "product_version": "ISLET1_DESIGN_D1B_LEAN_K2"
+    },
+    {
+      "allowed_constructs": {
+        "OSH1_Switch1": [
+          "OSH1_Switch1"
+        ],
+        "OSH2_Switch2": [
+          "OSH2_Switch2_C_Cterm",
+          "OSH2_Switch2_D_Cterm_DEVDGGSP"
+        ]
+      },
+      "arm_id": "O-miR-Open",
+      "layers": [
+        "OSH1_Switch1",
+        "OSH2_Switch2"
+      ],
+      "mhc1_tier": "PRECAUTIONARY_CROSS_PRESENTATION",
+      "product_version": "O-miR-Open"
+    },
+    {
+      "allowed_constructs": {
+        "OSH1_Switch1": [
+          "OSH1_Switch1"
+        ],
+        "OSH2_Switch2": [
+          "OSH2_Switch2_C_Cterm",
+          "OSH2_Switch2_D_Cterm_DEVDGGSP"
+        ]
+      },
+      "arm_id": "Open-C",
+      "layers": [
+        "OSH1_Switch1",
+        "OSH2_Switch2"
+      ],
+      "mhc1_tier": "MANDATORY_DIRECT_RETAINED_HLA_C",
+      "product_version": "X-Open-v2"
+    },
+    {
+      "allowed_constructs": {
+        "V090_TBP_iCasp9_395aa": [
+          "V090_PROT_ICASP9_WT_395aa",
+          "V090_TBP_iCasp9_395aa"
+        ]
+      },
+      "arm_id": "Open-M",
+      "layers": [
+        "V090_TBP_iCasp9_395aa"
+      ],
+      "mhc1_tier": "MANDATORY_DIRECT_MHC1_INTACT",
+      "product_version": "ISLET1_OPEN_OHAPLO_V1"
+    },
+    {
+      "allowed_constructs": {
+        "OSH1_Switch1": [
+          "OSH1_Switch1"
+        ],
+        "OSH2_Switch2": [
+          "OSH2_Switch2_C_Cterm",
+          "OSH2_Switch2_D_Cterm_DEVDGGSP"
+        ]
+      },
+      "arm_id": "Open-N",
+      "layers": [
+        "OSH1_Switch1",
+        "OSH2_Switch2"
+      ],
+      "mhc1_tier": "PRECAUTIONARY_CROSS_PRESENTATION",
+      "product_version": "O-Null-v2"
+    },
+    {
+      "allowed_constructs": {
+        "OSH1_Switch1": [
+          "OSH1_Switch1"
+        ],
+        "OSH2_Switch2": [
+          "OSH2_Switch2_C_Cterm",
+          "OSH2_Switch2_D_Cterm_DEVDGGSP"
+        ]
+      },
+      "arm_id": "Open-S",
+      "layers": [
+        "OSH1_Switch1",
+        "OSH2_Switch2"
+      ],
+      "mhc1_tier": "MANDATORY_DIRECT_MHC1_INTACT",
+      "product_version": "D-Open-v2"
+    },
+    {
+      "allowed_constructs": {
+        "Design_A_v080_AAVS1_iCasp9_396aa": [
+          "Design_A_v080_AAVS1_iCasp9_396aa"
+        ]
+      },
+      "arm_id": "X",
+      "layers": [
+        "Design_A_v080_AAVS1_iCasp9_396aa"
+      ],
+      "mhc1_tier": "PRECAUTIONARY_CROSS_PRESENTATION",
+      "product_version": "ISLET1_DESIGN_X_V080_REF"
+    },
+    {
+      "allowed_constructs": {
+        "V090_TBP_iCasp9_395aa": [
+          "V090_PROT_ICASP9_WT_395aa",
+          "V090_TBP_iCasp9_395aa"
+        ]
+      },
+      "arm_id": "X",
+      "layers": [
+        "V090_TBP_iCasp9_395aa"
+      ],
+      "mhc1_tier": "MANDATORY_DIRECT_RETAINED_HLA_C",
+      "product_version": "ISLET1_DESIGN_X_V090"
+    },
+    {
+      "allowed_constructs": {
+        "V090_TBP_iCasp9_395aa": [
+          "V090_PROT_ICASP9_WT_395aa",
+          "V090_TBP_iCasp9_395aa"
+        ]
+      },
+      "arm_id": "Y",
+      "layers": [
+        "V090_TBP_iCasp9_395aa"
+      ],
+      "mhc1_tier": "PRECAUTIONARY_CROSS_PRESENTATION",
+      "product_version": "ISLET1_DESIGN_Y_V3"
+    },
+    {
+      "allowed_constructs": {
+        "V090_TBP_iCasp9_395aa": [
+          "V090_PROT_ICASP9_WT_395aa",
+          "V090_TBP_iCasp9_395aa"
+        ]
+      },
+      "arm_id": "Z",
+      "layers": [
+        "V090_TBP_iCasp9_395aa"
+      ],
+      "mhc1_tier": "PRECAUTIONARY_CROSS_PRESENTATION",
+      "product_version": "ISLET1_ARM_Z_ENSC_V090"
+    }
+  ],
+  "switch_dna_and_protein_audit": {
+    "checks": [
+      {
+        "aa_pos": null,
+        "codon": null,
+        "construct": "OSH1_Switch1(iCasp8)",
+        "itr_nt_1based": null,
+        "kinase_axis": "Truncated by delta-DED (Q14790[1..216] deleted)",
+        "motif": "MTISDSPRE",
+        "pmid": null,
+        "present": false,
+        "residue": null,
+        "site": "CASP8_S211"
+      },
+      {
+        "aa_pos": 116,
+        "codon": "TCT",
+        "construct": "OSH1_Switch1(iCasp8)",
+        "itr_nt_1based": "1280..1282",
+        "kinase_axis": "Exploratory / unverified retained Q14790-1 S219 at N-terminal junction",
+        "motif": "SESQTLDKV",
+        "pmid": null,
+        "present": true,
+        "residue": "S",
+        "site": "CASP8_S219"
+      },
+      {
+        "aa_pos": 160,
+        "codon": "ACT",
+        "construct": "OSH1_Switch1(iCasp8)",
+        "itr_nt_1based": "1412..1414",
+        "kinase_axis": "RSK2 -> Ub/degradation (primary human/cell-line procaspase-8)",
+        "motif": "DRNGTHLDA",
+        "pmid": "21183680",
+        "present": true,
+        "residue": "T",
+        "site": "CASP8_T263"
+      },
+      {
+        "aa_pos": 202,
+        "codon": "TCC",
+        "construct": "OSH1_Switch1(iCasp8)",
+        "itr_nt_1based": "1538..1540",
+        "kinase_axis": "PLK1 mitotic procaspase-8 regulation (chimera polarity unmeasured)",
+        "motif": "LMDHSNMDC",
+        "pmid": "24484936",
+        "present": true,
+        "residue": "S",
+        "site": "CASP8_S305"
+      },
+      {
+        "aa_pos": 244,
+        "codon": "AGC",
+        "construct": "OSH1_Switch1(iCasp8)",
+        "itr_nt_1based": "1664..1666",
+        "kinase_axis": "p38-MAPK direct inhibition in primary human neutrophils (Q14790-4 S364)",
+        "motif": "LKCPSLAGK",
+        "pmid": "14970175",
+        "present": true,
+        "residue": "S",
+        "site": "CASP8_S347"
+      },
+      {
+        "aa_pos": 284,
+        "codon": "TCT",
+        "construct": "OSH1_Switch1(iCasp8)",
+        "itr_nt_1based": "1784..1786",
+        "kinase_axis": "CDK1 mitotic procaspase-8 phosphorylation (priming for PLK1)",
+        "motif": "MDLSSPQTR",
+        "pmid": "20937773",
+        "present": true,
+        "residue": "S",
+        "site": "CASP8_S387"
+      },
+      {
+        "aa_pos": 9,
+        "codon": "TCC",
+        "construct": "OSH1_Switch1(iCasp8)",
+        "itr_nt_1based": "959..961",
+        "kinase_axis": "Exploratory / unverified structural context",
+        "motif": "VETISPGDG",
+        "pmid": null,
+        "present": true,
+        "residue": "S",
+        "site": "FKBP12_S9"
+      },
+      {
+        "aa_pos": 78,
+        "codon": "AGT",
+        "construct": "OSH1_Switch1(iCasp8)",
+        "itr_nt_1based": "1166..1168",
+        "kinase_axis": "Exploratory / unverified structural context",
+        "motif": "KLTISPDYA",
+        "pmid": null,
+        "present": true,
+        "residue": "S",
+        "site": "FKBP12_S78"
+      },
+      {
+        "aa_pos": 86,
+        "codon": "ACC",
+        "construct": "OSH1_Switch1(iCasp8)",
+        "itr_nt_1based": "1190..1192",
+        "kinase_axis": "Exploratory / unverified structural context",
+        "motif": "AYGATGHPG",
+        "pmid": null,
+        "present": true,
+        "residue": "T",
+        "site": "FKBP12_T86"
+      },
+      {
+        "aa_pos": null,
+        "codon": null,
+        "construct": "Design_A_v080_AAVS1_iCasp9_396aa",
+        "itr_nt_1based": null,
+        "kinase_axis": "Truncated by delta-CARD (1..134)",
+        "motif": "LRPETPRPV",
+        "pmid": null,
+        "present": false,
+        "residue": null,
+        "site": "CASP9_T125"
+      },
+      {
+        "aa_pos": 163,
+        "codon": "AGC",
+        "construct": "Design_A_v080_AAVS1_iCasp9_396aa",
+        "itr_nt_1based": "2031..2033",
+        "kinase_axis": "PKA site conserved across Human/Mouse/Dog (PMID:29352269 separates biochemical phosphorylation from functional inhibition; 1NW9 hydrogen-bond-compatible heavy-atom contacts Asn167.ND2 2.64A & Arg180.NH2 2.76A)",
+        "motif": "TRTGSNIDC",
+        "pmid": "29352269",
+        "present": true,
+        "residue": "S",
+        "site": "CASP9_S183"
+      },
+      {
+        "aa_pos": 175,
+        "codon": "AGC",
+        "construct": "Design_A_v080_AAVS1_iCasp9_396aa",
+        "itr_nt_1based": "2067..2069",
+        "kinase_axis": "Human PKA biochemical phosphorylation site reported by Martin et al. 2005 (PMID:15703181); Serrano & Hardy 2018 (PMID:29352269) distinguish biochemical phosphorylation from functional inhibition; PDB 1JXQ REMARK 999 SER195 maps to canonical S196",
+        "motif": "RRRFSSLHF",
+        "pmid": "15703181",
+        "present": true,
+        "residue": "S",
+        "site": "CASP9_S195"
+      },
+      {
+        "aa_pos": 176,
+        "codon": "AGC",
+        "construct": "Design_A_v080_AAVS1_iCasp9_396aa",
+        "itr_nt_1based": "2070..2072",
+        "kinase_axis": "AKT human-specific inhibition (PMID:9812896, PMID:10529400)",
+        "motif": "RRFSSLHFM",
+        "pmid": "9812896",
+        "present": true,
+        "residue": "S",
+        "site": "CASP9_S196"
+      },
+      {
+        "aa_pos": 281,
+        "codon": "ACC",
+        "construct": "Design_A_v080_AAVS1_iCasp9_396aa",
+        "itr_nt_1based": "2385..2387",
+        "kinase_axis": "Exploratory / unverified catalytic motif",
+        "motif": "EVASTSPED",
+        "pmid": null,
+        "present": true,
+        "residue": "T",
+        "site": "CASP9_T301"
+      },
+      {
+        "aa_pos": 9,
+        "codon": "AGC",
+        "construct": "Design_A_v080_AAVS1_iCasp9_396aa",
+        "itr_nt_1based": "1569..1571",
+        "kinase_axis": "Exploratory / unverified structural context",
+        "motif": "VETISPGDG",
+        "pmid": null,
+        "present": true,
+        "residue": "S",
+        "site": "FKBP12_S9"
+      },
+      {
+        "aa_pos": 78,
+        "codon": "AGC",
+        "construct": "Design_A_v080_AAVS1_iCasp9_396aa",
+        "itr_nt_1based": "1776..1778",
+        "kinase_axis": "Exploratory / unverified structural context",
+        "motif": "KLTISPDYA",
+        "pmid": null,
+        "present": true,
+        "residue": "S",
+        "site": "FKBP12_S78"
+      },
+      {
+        "aa_pos": 86,
+        "codon": "ACC",
+        "construct": "Design_A_v080_AAVS1_iCasp9_396aa",
+        "itr_nt_1based": "1800..1802",
+        "kinase_axis": "Exploratory / unverified structural context",
+        "motif": "AYGATGHPG",
+        "pmid": null,
+        "present": true,
+        "residue": "T",
+        "site": "FKBP12_T86"
+      },
+      {
+        "aa_pos": null,
+        "codon": null,
+        "construct": "V090_PROT_ICASP9_WT_395aa",
+        "itr_nt_1based": null,
+        "kinase_axis": "Truncated by delta-CARD (1..134)",
+        "motif": "LRPETPRPV",
+        "pmid": null,
+        "present": false,
+        "residue": null,
+        "site": "CASP9_T125"
+      },
+      {
+        "aa_pos": 162,
+        "codon": null,
+        "construct": "V090_PROT_ICASP9_WT_395aa",
+        "itr_nt_1based": null,
+        "kinase_axis": "PKA site conserved across Human/Mouse/Dog (PMID:29352269 separates biochemical phosphorylation from functional inhibition; 1NW9 hydrogen-bond-compatible heavy-atom contacts Asn167.ND2 2.64A & Arg180.NH2 2.76A)",
+        "motif": "TRTGSNIDC",
+        "pmid": "29352269",
+        "present": true,
+        "residue": "S",
+        "site": "CASP9_S183"
+      },
+      {
+        "aa_pos": 174,
+        "codon": null,
+        "construct": "V090_PROT_ICASP9_WT_395aa",
+        "itr_nt_1based": null,
+        "kinase_axis": "Human PKA biochemical phosphorylation site reported by Martin et al. 2005 (PMID:15703181); Serrano & Hardy 2018 (PMID:29352269) distinguish biochemical phosphorylation from functional inhibition; PDB 1JXQ REMARK 999 SER195 maps to canonical S196",
+        "motif": "RRRFSSLHF",
+        "pmid": "15703181",
+        "present": true,
+        "residue": "S",
+        "site": "CASP9_S195"
+      },
+      {
+        "aa_pos": 175,
+        "codon": null,
+        "construct": "V090_PROT_ICASP9_WT_395aa",
+        "itr_nt_1based": null,
+        "kinase_axis": "AKT human-specific inhibition (PMID:9812896, PMID:10529400)",
+        "motif": "RRFSSLHFM",
+        "pmid": "9812896",
+        "present": true,
+        "residue": "S",
+        "site": "CASP9_S196"
+      },
+      {
+        "aa_pos": 280,
+        "codon": null,
+        "construct": "V090_PROT_ICASP9_WT_395aa",
+        "itr_nt_1based": null,
+        "kinase_axis": "Exploratory / unverified catalytic motif",
+        "motif": "EVASTSPED",
+        "pmid": null,
+        "present": true,
+        "residue": "T",
+        "site": "CASP9_T301"
+      },
+      {
+        "aa_pos": 9,
+        "codon": null,
+        "construct": "V090_PROT_ICASP9_WT_395aa",
+        "itr_nt_1based": null,
+        "kinase_axis": "Exploratory / unverified structural context",
+        "motif": "VETISPGDG",
+        "pmid": null,
+        "present": true,
+        "residue": "S",
+        "site": "FKBP12_S9"
+      },
+      {
+        "aa_pos": 78,
+        "codon": null,
+        "construct": "V090_PROT_ICASP9_WT_395aa",
+        "itr_nt_1based": null,
+        "kinase_axis": "Exploratory / unverified structural context",
+        "motif": "KLTISPDYA",
+        "pmid": null,
+        "present": true,
+        "residue": "S",
+        "site": "FKBP12_S78"
+      },
+      {
+        "aa_pos": 86,
+        "codon": null,
+        "construct": "V090_PROT_ICASP9_WT_395aa",
+        "itr_nt_1based": null,
+        "kinase_axis": "Exploratory / unverified structural context",
+        "motif": "AYGATGHPG",
+        "pmid": null,
+        "present": true,
+        "residue": "T",
+        "site": "FKBP12_T86"
+      },
+      {
+        "aa_pos": 132,
+        "codon": "TCT",
+        "construct": "OSH2_Switch2_C_Cterm",
+        "itr_nt_1based": "1328..1330",
+        "kinase_axis": "Exploratory / unverified prodomain S29",
+        "motif": "ESMDSGISL",
+        "pmid": null,
+        "present": true,
+        "residue": "S",
+        "site": "CASP3_S29"
+      },
+      {
+        "aa_pos": 135,
+        "codon": "TCC",
+        "construct": "OSH2_Switch2_C_Cterm",
+        "itr_nt_1based": "1337..1339",
+        "kinase_axis": "Exploratory / unverified prodomain S32",
+        "motif": "DSGISLDNS",
+        "pmid": null,
+        "present": true,
+        "residue": "S",
+        "site": "CASP3_S32"
+      },
+      {
+        "aa_pos": 253,
+        "codon": "AGT",
+        "construct": "OSH2_Switch2_C_Cterm",
+        "itr_nt_1based": "1691..1693",
+        "kinase_axis": "p38-MAPK inhibition (PMID:14970175; PMID:29414778 reduces activity)",
+        "motif": "DRCRSLTGK",
+        "pmid": "14970175",
+        "present": true,
+        "residue": "S",
+        "site": "CASP3_S150"
+      },
+      {
+        "aa_pos": null,
+        "codon": null,
+        "construct": "OSH2_Switch2_C_Cterm",
+        "itr_nt_1based": null,
+        "kinase_axis": "Split by circular permutation (GIETD-SGGGS)",
+        "motif": "IETDSGVDD",
+        "pmid": "23599180",
+        "present": false,
+        "residue": null,
+        "site": "CASP3_T174_S176_WT"
+      },
+      {
+        "aa_pos": 307,
+        "codon": "AGC",
+        "construct": "OSH2_Switch2_C_Cterm",
+        "itr_nt_1based": "1853..1855",
+        "kinase_axis": "IKKbeta/PKA/PAK1 full-length breast-cancer ERalpha site (delta-AF1/DBD ERT2 basal-leak/kill-shift hypothesis unmeasured; review PMID:30659843)",
+        "motif": "SKKNSLALS",
+        "pmid": "28306507",
+        "present": true,
+        "residue": "S",
+        "site": "ESR1_S305"
+      },
+      {
+        "aa_pos": 313,
+        "codon": "ACG",
+        "construct": "OSH2_Switch2_C_Cterm",
+        "itr_nt_1based": "1871..1873",
+        "kinase_axis": "p38-MAPK pathway-mediated ERalpha nuclear-localization site (PMID:12138194 considers direct p38 phosphorylation unlikely; preserves ligand binding)",
+        "motif": "ALSLTADQM",
+        "pmid": "12138194",
+        "present": true,
+        "residue": "T",
+        "site": "ESR1_T311"
+      },
+      {
+        "aa_pos": 343,
+        "codon": "TCG",
+        "construct": "OSH2_Switch2_C_Cterm",
+        "itr_nt_1based": "1961..1963",
+        "kinase_axis": "Exploratory / unverified ERalpha LBD S341 (9.97A SER341.OG -> OHT600.C19 in 3ERT)",
+        "motif": "FSEASMMGL",
+        "pmid": null,
+        "present": true,
+        "residue": "S",
+        "site": "ESR1_S341"
+      },
+      {
+        "aa_pos": 561,
+        "codon": "TCC",
+        "construct": "OSH2_Switch2_C_Cterm",
+        "itr_nt_1based": "2615..2617",
+        "kinase_axis": "Exploratory / unverified ERalpha F-domain S559 (outside 3ERT crystallized construct DBREF 294..554)",
+        "motif": "RGGASVEET",
+        "pmid": null,
+        "present": true,
+        "residue": "S",
+        "site": "ESR1_S559"
+      },
+      {
+        "aa_pos": 140,
+        "codon": "TCT",
+        "construct": "OSH2_Switch2_D_Cterm_DEVDGGSP",
+        "itr_nt_1based": "1352..1354",
+        "kinase_axis": "Exploratory / unverified prodomain S29",
+        "motif": "ESMDSGISL",
+        "pmid": null,
+        "present": true,
+        "residue": "S",
+        "site": "CASP3_S29"
+      },
+      {
+        "aa_pos": 143,
+        "codon": "TCC",
+        "construct": "OSH2_Switch2_D_Cterm_DEVDGGSP",
+        "itr_nt_1based": "1361..1363",
+        "kinase_axis": "Exploratory / unverified prodomain S32",
+        "motif": "DSGISLDNS",
+        "pmid": null,
+        "present": true,
+        "residue": "S",
+        "site": "CASP3_S32"
+      },
+      {
+        "aa_pos": 261,
+        "codon": "AGT",
+        "construct": "OSH2_Switch2_D_Cterm_DEVDGGSP",
+        "itr_nt_1based": "1715..1717",
+        "kinase_axis": "p38-MAPK inhibition (PMID:14970175; PMID:29414778 reduces activity)",
+        "motif": "DRCRSLTGK",
+        "pmid": "14970175",
+        "present": true,
+        "residue": "S",
+        "site": "CASP3_S150"
+      },
+      {
+        "aa_pos": null,
+        "codon": null,
+        "construct": "OSH2_Switch2_D_Cterm_DEVDGGSP",
+        "itr_nt_1based": null,
+        "kinase_axis": "Split by circular permutation (GIETD-SGGGS)",
+        "motif": "IETDSGVDD",
+        "pmid": "23599180",
+        "present": false,
+        "residue": null,
+        "site": "CASP3_T174_S176_WT"
+      },
+      {
+        "aa_pos": 315,
+        "codon": "AGC",
+        "construct": "OSH2_Switch2_D_Cterm_DEVDGGSP",
+        "itr_nt_1based": "1877..1879",
+        "kinase_axis": "IKKbeta/PKA/PAK1 full-length breast-cancer ERalpha site (delta-AF1/DBD ERT2 basal-leak/kill-shift hypothesis unmeasured; review PMID:30659843)",
+        "motif": "SKKNSLALS",
+        "pmid": "28306507",
+        "present": true,
+        "residue": "S",
+        "site": "ESR1_S305"
+      },
+      {
+        "aa_pos": 321,
+        "codon": "ACG",
+        "construct": "OSH2_Switch2_D_Cterm_DEVDGGSP",
+        "itr_nt_1based": "1895..1897",
+        "kinase_axis": "p38-MAPK pathway-mediated ERalpha nuclear-localization site (PMID:12138194 considers direct p38 phosphorylation unlikely; preserves ligand binding)",
+        "motif": "ALSLTADQM",
+        "pmid": "12138194",
+        "present": true,
+        "residue": "T",
+        "site": "ESR1_T311"
+      },
+      {
+        "aa_pos": 351,
+        "codon": "TCG",
+        "construct": "OSH2_Switch2_D_Cterm_DEVDGGSP",
+        "itr_nt_1based": "1985..1987",
+        "kinase_axis": "Exploratory / unverified ERalpha LBD S341 (9.97A SER341.OG -> OHT600.C19 in 3ERT)",
+        "motif": "FSEASMMGL",
+        "pmid": null,
+        "present": true,
+        "residue": "S",
+        "site": "ESR1_S341"
+      },
+      {
+        "aa_pos": 569,
+        "codon": "TCC",
+        "construct": "OSH2_Switch2_D_Cterm_DEVDGGSP",
+        "itr_nt_1based": "2639..2641",
+        "kinase_axis": "Exploratory / unverified ERalpha F-domain S559 (outside 3ERT crystallized construct DBREF 294..554)",
+        "motif": "RGGASVEET",
+        "pmid": null,
+        "present": true,
+        "residue": "S",
+        "site": "ESR1_S559"
+      },
+      {
+        "aa_pos": null,
+        "codon": null,
+        "construct": "OSH2_DivGuard_ONullOnly(FCY1::FUR1)",
+        "itr_nt_1based": null,
+        "kinase_axis": "Distinct non-human dividing-cell prodrug chemistry lacking the 7 listed human caspase/ESR1 motifs (functional kinase independence unmeasured; CDK1-dividing cells only)",
+        "motif": "7_HUMAN_SWITCH_MOTIFS",
+        "pmid": null,
+        "present": false,
+        "residue": null,
+        "site": "MOTIF_ABSENCE_ZERO_7_HUMAN_CASP_ESR1_MOTIFS"
+      },
+      {
+        "aa_pos": null,
+        "codon": null,
+        "construct": "V090_PROT_HSV1_TK_376aa",
+        "itr_nt_1based": null,
+        "kinase_axis": "Distinct non-human dividing-cell prodrug chemistry lacking the 7 listed human caspase/ESR1 motifs (functional kinase independence unmeasured; CDK1-dividing cells only)",
+        "motif": "7_HUMAN_SWITCH_MOTIFS",
+        "pmid": null,
+        "present": false,
+        "residue": null,
+        "site": "MOTIF_ABSENCE_ZERO_7_HUMAN_CASP_ESR1_MOTIFS"
+      }
+    ],
+    "design_a_396aa_matches_v090_395aa_plus_1gly_linker": true,
+    "osh1_switch1_matches_v090_icasp8_aa_100pct": true,
+    "protein_digests": {
+      "Design_A_v080_AAVS1_iCasp9_396aa": {
+        "aa_len": 396,
+        "aa_sha256": "9c658142531fb4fbad7b80d7c94d412118e2a878122ab6795bbac88035e836de",
+        "cds_0based_slice": [
+          1544,
+          2735
+        ],
+        "cds_bp": 1191,
+        "fasta_record": "ISLET1_LOCUS4_AAVS1_CHS4_455BP_CBX3_A2UCOE_EEF1A1_ICASP9_3457bp",
+        "linker_difference_vs_v090": "+1 Gly insertion at aa 114 immediately upstream of CASP9 Gly135 (true linker SGGGSG [6 aa] in Design A v0.8.0 vs SGGGS [5 aa] in V090 TBP::iCasp9; the following Gly is P55211 Gly135), shifting all delta-CARD CASP9 coordinates by +1 aa",
+        "linker_sequence_design_a_v080": "SGGGSG",
+        "linker_sequence_v090": "SGGGS",
+        "source": "islet1_scenario_a_constructs_v0.7.0.fasta (DNA->AA)"
+      },
+      "OSH1_Switch1": {
+        "aa_len": 376,
+        "aa_sha256": "79839025d7c609aace2d7bd0d68a4a7d37d947d482b71f6b03c5be7d042008ca",
+        "cds_bp": 1131,
+        "locus": "OSH-1",
+        "part_name": "ICASP8_1131_SYN",
+        "promoter": "PGK1_300",
+        "source": "ws3_public_section9p1_metadata.json (DNA->AA)"
+      },
+      "OSH2_DivGuard_ONullOnly": {
+        "aa_len": 373,
+        "aa_sha256": "65177102a05e10001a5d2dbcd82985769099ecb505f0e223e3f21d91bcc98cbe",
+        "cds_bp": 1122,
+        "locus": "OSH-2",
+        "part_name": "FCY1_FUR1_1122_SYN",
+        "promoter": "CDK1_300",
+        "source": "ws3_public_section9p1_metadata.json (DNA->AA)"
+      },
+      "OSH2_Switch2_C_Cterm": {
+        "aa_len": 597,
+        "aa_sha256": "55bb4c198d21233e109be2ffa75593d42c704710b175351c72f3e68795d63314",
+        "cds_bp": 1794,
+        "locus": "OSH-2",
+        "part_name": "REVCASP3_ERT2_CTERM_1794_SYN",
+        "promoter": "PGK1_300",
+        "source": "ws3_public_section9p1_metadata.json (DNA->AA)"
+      },
+      "OSH2_Switch2_D_Cterm_DEVDGGSP": {
+        "aa_len": 605,
+        "aa_sha256": "b3f552069a7a717c00902707a00f76a566887dedae14295ce99ca90cc0b32673",
+        "cds_bp": 1818,
+        "locus": "OSH-2",
+        "part_name": "REVCASP3_DEVDGGSP_ERT2_CTERM_1818_SYN",
+        "promoter": "PGK1_300",
+        "source": "ws3_public_section9p1_metadata.json (DNA->AA)"
+      },
+      "V090_PROT_HSV1_TK_376aa": {
+        "aa_len": 376,
+        "aa_sha256": "9f6cf9a5b9ebc0d250a236f567a57a3f6719888c83c2407d1fd4282616d019b1",
+        "source": "islet1_v090_repaired_safecell_minifh_d1bk2_v0.9.0.fasta"
+      },
+      "V090_PROT_ICASP8_WT_CAT_376aa": {
+        "aa_len": 376,
+        "aa_sha256": "79839025d7c609aace2d7bd0d68a4a7d37d947d482b71f6b03c5be7d042008ca",
+        "source": "islet1_v090_repaired_safecell_minifh_d1bk2_v0.9.0.fasta"
+      },
+      "V090_PROT_ICASP9_WT_395aa": {
+        "aa_len": 395,
+        "aa_sha256": "d8e035ceb9429d8a5ec73ceca5339e4872e050a24da1e202159e1e407351e4ee",
+        "source": "islet1_v090_repaired_safecell_minifh_d1bk2_v0.9.0.fasta"
+      },
+      "V090_PROT_SERPINB9_WT_376aa": {
+        "aa_len": 376,
+        "aa_sha256": "5941182405e96639c6b0faccdeee7b72d773cd2ab67405bb49143592bebc6567",
+        "source": "islet1_v090_repaired_safecell_minifh_d1bk2_v0.9.0.fasta"
+      }
+    },
+    "total_construct_site_checks": 43
+  }
+}

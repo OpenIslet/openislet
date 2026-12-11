@@ -304,8 +304,8 @@
   "off_grid_molecular_dead_end_guardrails": {
     "schema_role": "Non-grid Stage-0 molecular, bioconjugation, oxygen-transport, and statistical/epigenetic provenance guardrails (preserving exact 10 grid-firing graveyard_entries for CHK-05 while indexing all shipped IIP-0017..IIP-0033 Stage-0 dead ends and context-dependent traps)",
     "decision_id": "DEC-101",
-    "latest_update_decision_id": "DEC-163",
-    "contribution_id": "IIP-0017..IIP-0033 + IIP-0041 + IIP-0043 + IIP-0045 + IIP-0049 + IIP-0055..IIP-0058 + IIP-0065 + IIP-0070 + IIP-0072 + IIP-0073..IIP-0076 + IIP-0077 + IIP-0080 + IIP-0081",
+    "latest_update_decision_id": "DEC-165",
+    "contribution_id": "IIP-0017..IIP-0033 + IIP-0041 + IIP-0043 + IIP-0045 + IIP-0049 + IIP-0055..IIP-0058 + IIP-0065 + IIP-0070 + IIP-0072 + IIP-0073..IIP-0076 + IIP-0077 + IIP-0080 + IIP-0081 + IIP-0082 + IIP-0083",
     "consumed_by_validators": [
       "scripts/wetlab_contract.py (evaluate_stage0_decision_tree & evaluate_stage0_research_and_molecular_guardrails)",
       "tests/test_round3_supporting_boundaries.py (sections 47, 49, 50, and 51)",
@@ -1221,6 +1221,46 @@
           "37038186",
           "23228393",
           "40757665"
+        ]
+      },
+      {
+        "guardrail_id": "OFFGRID_GUARD_033_POST_TRANSLATIONAL_DUAL_SWITCH_KINASE_CORRELATION_UNMEASURED",
+        "graveyard_card_id": "GY-044",
+        "severity_level": "WARN",
+        "curation_status": "revocable_precautionary_stage0_posttranslational_switch_guardrail",
+        "evidence_basis_class": "direct_construct_translation_pdb_geometry_and_literature_kinase_audit",
+        "contribution_id": "IIP-0082",
+        "decision_id": "DEC-164",
+        "gate_id": "GATE-48",
+        "status": "REVOCABLE_PRECAUTIONARY_WARN_ZERO_SCORING_PENALTY",
+        "summary": "Revocable precautionary WARN guardrail (zero scoring penalty; live and prospective odds delta = +0.00 pp; 0 new Gate IDs; release_authorizing = False): post-translational twin of IIP-0080 (GY-042). Direct DNA-to-protein translation of OpenIslet's locked safety-switch donors shows that Track 2 v2 dual whole-graft switches OSH1_Switch1 (iCasp8) and OSH2_Switch2 (OpenSwitch-2 co-leads C/D, revCasp3-ERT2) share not only the identical 300-bp PGK1 promoter (GY-042) but also conserved candidate p38-MAPK phosphorylation motifs (CASP8 S347 at Switch1 aa 244 and CASP3 S150 at Switch2 aa 253/261, Alvarado-Kristensson et al. 2004 PMID:14970175; PMID:29414778), alongside ESR1 S305 on OpenSwitch-2 (aa 307/315; full-length context PMID:28306507, review PMID:30659843) and version-specific CASP9 S183/S195/S196 coordinates on Reference iCasp9 (Design A v0.8.0 396 aa = 163/175/176 vs. V090 395 aa = 162/174/175; PMID:9812896, 10529400, 15703181, 29352269). Unchanged WT switches remain frozen pre-lab pending a per-layer 4-condition Stressed Switch Kill-Parity pilot paired with the 8-checkpoint (10-antibody capacity) Stage-0 phospho-panel (explicitly noting upstream p-p38 leaves direct CASP8 S347 / CASP3 S150 occupancy unmeasured until construct-resolved targeted phospho-occupancy is paired with G48-07) and pre-lab harmine/metformin research interaction flags (scripts/verify_iip0082_posttranslational_switch_escape_and_phospho_panel.py). Conditional backup mutagenesis requires a construct-bound qualifying baseline stress failure plus Rule C3-compliant MHCflurry (Apache-2.0, PMID:32711842) + IIP-0017 Swiss-Prot neoepitope screening.",
+        "falsification_or_retirement_criteria": "Independent evidence review of matched resting-versus-inflammatory 4-condition Stressed Switch Kill-Parity pilot on unchanged locked switches across independent clones maintaining >=4-log10 acute kill, <=0.5-log10 stressed attenuation, and <=2.0% ligand-free basal leak with construct-resolved switch abundance/phospho-occupancy while preserving live GATE-48 and OQ-012.",
+        "cross_references": [
+          "GY-042",
+          "GY-030",
+          "GY-033",
+          "GY-002",
+          "GY-043",
+          "GATE-48",
+          "GATE-34",
+          "OQ-012",
+          "IIP-0080",
+          "IIP-0083"
+        ],
+        "pmids": [
+          "14970175",
+          "29414778",
+          "28306507",
+          "30659843",
+          "9812896",
+          "10529400",
+          "15703181",
+          "29352269",
+          "25751815",
+          "42766004",
+          "30118680",
+          "30269996",
+          "32711842"
         ]
       }
     ]

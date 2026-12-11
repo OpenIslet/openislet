@@ -43,10 +43,10 @@
   "frozen_core_gates_verified": 2,
   "graveyard_totals_verified": {
     "grid": 10,
-    "off_grid": 33,
-    "total": 43
+    "off_grid": 34,
+    "total": 44
   },
-  "latest_amendment_decision_id": "DEC-163",
+  "latest_amendment_decision_id": "DEC-165",
   "live_odds_delta_pp": 0.0,
   "mode": "READ_ONLY_SHADOW_MODE",
   "open_track_arms_verified": 6,
@@ -59,7 +59,7 @@
   "self_tests_total": 39,
   "stage0_companion_gates_verified": 25,
   "topology_path": "data/protocols/stage0_master_gate_topology_v0.9.1.json",
-  "topology_sha256": "c4d361b9c7721b4dd46db8ccda019887a51fe0ad4c24742bda6ba3eec320253a",
+  "topology_sha256": "07a90fa48dae78cea2c0af4a8c3d137c8a812355fd40fc63ed4fd7c41dc8488a",
   "total_arms_verified": 12,
   "wetlab_contract_sha256": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2"
 }

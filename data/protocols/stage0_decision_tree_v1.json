@@ -4245,7 +4245,7 @@
   },
   "stage0_wave6_wave7_and_master_gate_topology_v0_9_1_dec150": {
     "decision_id": "DEC-150",
-    "latest_amendment_decision_id": "DEC-163",
+    "latest_amendment_decision_id": "DEC-165",
     "mode": "READ_ONLY_SHADOW_MODE",
     "release_authorizing": false,
     "authority_scope": "SHADOW_DIAGNOSTIC_ONLY",
@@ -4282,7 +4282,9 @@
       "IIP-0046 (fcmr_pre_screen_proliferation_and_ceg_fixes_iip_0046)",
       "IIP-0047 (CD47-DENSITY-CEILING-AND-HYPOXIC-TSP1-QUALIFICATION-NOTE.md)",
       "IIP-0049 (TNFA-IFNG-INTRINSIC-APOPTOSIS-QUALIFICATION-NOTE.md)",
-      "IIP-0054 (PREDIFF-HYPOXIA-PRIMING-QUALIFICATION-NOTE.md)"
+      "IIP-0054 (PREDIFF-HYPOXIA-PRIMING-QUALIFICATION-NOTE.md)",
+      "IIP-0082 (DEC-164 / GY-044: IIP-0082-POSTTRANSLATIONAL-SWITCH-ESCAPE-AND-PHOSPHO-PANEL.md; +0.00 pp, 0 new gates, shadow diagnostic)",
+      "IIP-0083 (DEC-165: IIP-0083-CROSS-SPECIES-TRANSLATION-TRAPS-AND-EFFECTOR-PRIMING.md; +0.00 pp, 0 new gates, shadow attestation)"
     ]
   }
 }

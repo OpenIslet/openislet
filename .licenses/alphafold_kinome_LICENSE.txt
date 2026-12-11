@@ -1,0 +1,11 @@
+Resource: AlphaFold Kinome (Google DeepMind / EMBL-EBI)
+Classification: External non-commercial hypothesis-triage tool only — NO numeric model outputs, confidence tiers, or predicted kinase-substrate tables redistributed in public bundle
+Audit Timestamp (UTC): 2026-12-10T20:36:24Z
+Upstream Source & Terms: CC BY-NC 4.0 (Non-commercial research use only; incompatible with OpenIslet CC BY 4.0 / Apache-2.0 public redistribution)
+Shipped Public Artifacts:
+  - None (zero AlphaFold Kinome numeric scores, confidence labels, API endpoints, or private triage receipts are shipped in OpenIslet)
+Provenance & Redistribution Boundary (Rule C3 Clean-Room Quarantine):
+  1. Consistent with OpenIslet's existing AlphaGenome non-commercial boundary (.licenses/alphagenome_single_variant_analysis_LICENSE.txt) and Rule C3, AlphaFold Kinome predictions may be used strictly in private, non-redistributed exploratory triage to generate testable biological hypotheses.
+  2. No AlphaFold Kinome numerical probability, percentile, qualitative confidence-tier paraphrase, API URL, or private archive hash may appear in any public OpenIslet document, JSON receipt, website copy, MCP payload, or verification script.
+  3. Every phosphosite, kinase axis, or assay requirement promoted into OpenIslet (e.g., IIP-TBD-A / GY-TBD and IIP-TBD-B) MUST be independently re-grounded in: (a) peer-reviewed primary literature with verified NCBI PubMed PMIDs, (b) deterministic sequence/codon audits of OpenIslet's locked FASTA/DNA constructs or public UniProt orthologs, and/or (c) public RCSB PDB atomic crystal coordinates.
+  4. Sequence-level conserved S/T motifs lacking published empirical kinase-site validation remain explicitly labeled exploratory and are never promoted as confirmed kinase-substrate assignments or active odds-scoring weights (+0.00 pp live odds impact).
