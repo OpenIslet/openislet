@@ -320,7 +320,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39824805 field=verbatim_evidence_quote genes=HLA-B,INS,TXNIP pert=NONE quote_sha256=6b64ae7050730acc73d15b1e557cc9ea7fdcba6b66a68f38941150f4162b5697]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39824805 field=verbatim_evidence_quote genes=HLA-B,TXNIP pert=NONE quote_sha256=6b64ae7050730acc73d15b1e557cc9ea7fdcba6b66a68f38941150f4162b5697]",
       "focal_arm_id": "pmid39824805_arm1",
       "comparator_arm_id": null,
       "dispersion_type": "Not_Reported_in_Source_Sentence",
@@ -376,7 +376,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39824805 field=verbatim_evidence_quote genes=HLA-B,INS,TXNIP pert=NONE quote_sha256=6587bd27ffba8e45f5f9d7690882ca8853f33929b1e7403b1c44f576cc032042]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39824805 field=verbatim_evidence_quote genes=HLA-B,TXNIP pert=NONE quote_sha256=6587bd27ffba8e45f5f9d7690882ca8853f33929b1e7403b1c44f576cc032042]",
       "focal_arm_id": "pmid39824805_arm1",
       "comparator_arm_id": null,
       "dispersion_type": "Not_Reported_in_Source_Sentence",

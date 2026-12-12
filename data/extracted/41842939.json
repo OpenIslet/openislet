@@ -381,7 +381,7 @@
         "Z7_promoter_and_epigenetic_context": "Transient streptavidin-biotin surface protein display (no genomic edit)",
         "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
-      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:41842939 field=verbatim_evidence_quote genes=CD47,CD55,CD59,THBD pert=NONE quote_sha256=f099f4d0d2941064cb38b126ab4b08c964cb7bf5d386ac5a8f02899e8c0c5e9e]",
+      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:41842939 field=verbatim_evidence_quote genes=CD47 pert=NONE quote_sha256=f099f4d0d2941064cb38b126ab4b08c964cb7bf5d386ac5a8f02899e8c0c5e9e]",
       "focal_arm_id": "pmid41842939_arm1",
       "comparator_arm_id": "pmid41842939_arm4",
       "dispersion_type": "Not_Reported_in_Source_Sentence",
@@ -442,7 +442,7 @@
         "Z7_promoter_and_epigenetic_context": "Transient streptavidin-biotin surface protein display (no genomic edit)",
         "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
-      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:41842939 field=verbatim_evidence_quote genes=CD55,CD59,THBD pert=NONE quote_sha256=59ff2cb57d41d9ffb7625c936239e677d583309fac6e854c8dc08085fb961ec4]",
+      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:41842939 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=59ff2cb57d41d9ffb7625c936239e677d583309fac6e854c8dc08085fb961ec4]",
       "focal_arm_id": "pmid41842939_arm2",
       "comparator_arm_id": "pmid41842939_arm4",
       "dispersion_type": "Not_Reported_in_Source_Sentence",
@@ -564,7 +564,7 @@
         "Z7_promoter_and_epigenetic_context": "Transient streptavidin-biotin surface protein display (no genomic edit)",
         "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
-      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:41842939 field=verbatim_evidence_quote genes=CD47,CD55,CD59,THBD pert=NONE quote_sha256=a2d20358aba3576fbc05e1259b08f668a5dfdd39ee10a18cec1a4df38e0434a0]",
+      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:41842939 field=verbatim_evidence_quote genes=CD47,THBD pert=NONE quote_sha256=a2d20358aba3576fbc05e1259b08f668a5dfdd39ee10a18cec1a4df38e0434a0]",
       "focal_arm_id": "pmid41842939_arm1",
       "comparator_arm_id": null,
       "dispersion_type": "Not_Reported_in_Source_Sentence",
@@ -625,7 +625,7 @@
         "Z7_promoter_and_epigenetic_context": "Transient streptavidin-biotin surface protein display (no genomic edit)",
         "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
-      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:41842939 field=verbatim_evidence_quote genes=CD47,CD55,CD59,THBD pert=NONE quote_sha256=37db94b63ec85c4e5b53a2f1de1f359c9c1b2c5cde25de2c4927963e49bbbac1]",
+      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:41842939 field=verbatim_evidence_quote genes=CD47,THBD pert=NONE quote_sha256=37db94b63ec85c4e5b53a2f1de1f359c9c1b2c5cde25de2c4927963e49bbbac1]",
       "focal_arm_id": "pmid41842939_arm1",
       "comparator_arm_id": "pmid41842939_arm4",
       "dispersion_type": "Not_Reported_in_Source_Sentence",
@@ -686,7 +686,7 @@
         "Z7_promoter_and_epigenetic_context": "Transient streptavidin-biotin surface protein display (no genomic edit)",
         "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
-      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:41842939 field=verbatim_evidence_quote genes=CD47,CD55,CD59,THBD pert=NONE quote_sha256=191a905a02fc867ce10471f06effa1686c4564463cca134fd4c6e37a22682a9f]",
+      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:41842939 field=verbatim_evidence_quote genes=CD47,THBD pert=NONE quote_sha256=191a905a02fc867ce10471f06effa1686c4564463cca134fd4c6e37a22682a9f]",
       "focal_arm_id": "pmid41842939_arm1",
       "comparator_arm_id": "pmid41842939_arm4",
       "dispersion_type": "Not_Reported_in_Source_Sentence",
@@ -747,7 +747,7 @@
         "Z7_promoter_and_epigenetic_context": "Transient streptavidin-biotin surface protein display (no genomic edit)",
         "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
-      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:41842939 field=verbatim_evidence_quote genes=CD55,CD59,THBD pert=NONE quote_sha256=fca1c371ab62a1c701e60c4b4d5cad02bd3e8ee7197478502f4788b7f322c320]",
+      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:41842939 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=fca1c371ab62a1c701e60c4b4d5cad02bd3e8ee7197478502f4788b7f322c320]",
       "focal_arm_id": "pmid41842939_arm1",
       "comparator_arm_id": "pmid41842939_arm4",
       "dispersion_type": "Not_Reported_in_Source_Sentence",
@@ -808,7 +808,7 @@
         "Z7_promoter_and_epigenetic_context": "Transient streptavidin-biotin surface protein display (no genomic edit)",
         "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
-      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:41842939 field=verbatim_evidence_quote genes=CD47,CD55,CD59,THBD pert=NONE quote_sha256=2463173eeacd6d3c8f90f91244837fc72ee60d236fa6fb50e533fedcef405f2f]",
+      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:41842939 field=verbatim_evidence_quote genes=CD47 pert=NONE quote_sha256=2463173eeacd6d3c8f90f91244837fc72ee60d236fa6fb50e533fedcef405f2f]",
       "focal_arm_id": "pmid41842939_arm1",
       "comparator_arm_id": "pmid41842939_arm4",
       "dispersion_type": "Not_Reported_in_Source_Sentence",

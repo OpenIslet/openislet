@@ -7026,8 +7026,8 @@
     "input_provenance": {
       "ring1_atomic_effects": {
         "path": "data/extracted/ring1_atomic_effects_v0.5.jsonl",
-        "sha256": "a3e67d1c56ed4d268b599038edb7c5a35c7ddab2bd78912ff6c8696da9c25c2b",
-        "bytes": 9217489,
+        "sha256": "f790224c5dc6013a08af355b52ed5cf4a9e89aabdbdb4a7fb51afd9ecc1fa354",
+        "bytes": 9217149,
         "unique_effect_records": 3220
       },
       "raw_reference_object_sha256": "2bca3ea5672c333cad530fa14b3d86a240fb4a44ea7e4f427274e60984b9d99b",

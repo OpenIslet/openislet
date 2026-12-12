@@ -231,7 +231,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42523425 field=verbatim_evidence_quote genes=CD274 pert=GOF_OE quote_sha256=9fc5c5776621e615aab7331afe772c005103d755c6769326f25a68727adc280e]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42523425 field=verbatim_evidence_quote genes=NONE pert=GOF_OE quote_sha256=9fc5c5776621e615aab7331afe772c005103d755c6769326f25a68727adc280e]",
       "focal_arm_id": "pmid42523425_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -287,7 +287,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42523425 field=verbatim_evidence_quote genes=CD274 pert=NONE quote_sha256=211192423d3907237163410f11fc9b03f3ab9806e0ac54bdb3a4027e8372bba7]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42523425 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=211192423d3907237163410f11fc9b03f3ab9806e0ac54bdb3a4027e8372bba7]",
       "focal_arm_id": "pmid42523425_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -343,7 +343,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42523425 field=verbatim_evidence_quote genes=CD274 pert=NONE quote_sha256=3acc0d9787fc972e515770695ca807737455102fa333e354e794204dbc4bb554]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42523425 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=3acc0d9787fc972e515770695ca807737455102fa333e354e794204dbc4bb554]",
       "focal_arm_id": "pmid42523425_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -399,7 +399,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42523425 field=verbatim_evidence_quote genes=CD274 pert=NONE quote_sha256=cec9f88570a4b765c8387df735a8bdcd9d9d8c1cb9545aabf89296d89c205652]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42523425 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=cec9f88570a4b765c8387df735a8bdcd9d9d8c1cb9545aabf89296d89c205652]",
       "focal_arm_id": "pmid42523425_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -455,7 +455,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42523425 field=verbatim_evidence_quote genes=CD274 pert=NONE quote_sha256=73656adf4579afdbc6c56464024c71d8de7cfe4f17b69d1506d09b6039e175da]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42523425 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=73656adf4579afdbc6c56464024c71d8de7cfe4f17b69d1506d09b6039e175da]",
       "focal_arm_id": "pmid42523425_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,

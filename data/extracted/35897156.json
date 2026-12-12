@@ -190,7 +190,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35897156 field=verbatim_evidence_quote genes=CD274 pert=NONE quote_sha256=9c06bb16f92aa0f623f81cba49ea4fa0829ff715b4ba711e2b727de72726d216]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35897156 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=9c06bb16f92aa0f623f81cba49ea4fa0829ff715b4ba711e2b727de72726d216]",
       "focal_arm_id": "pmid35897156_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -302,7 +302,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35897156 field=verbatim_evidence_quote genes=CD274 pert=NONE quote_sha256=360aa737b6017a244dcd079f29d1bfeff495006acbd4d4606cf652cb772c6664]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35897156 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=360aa737b6017a244dcd079f29d1bfeff495006acbd4d4606cf652cb772c6664]",
       "focal_arm_id": "pmid35897156_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,

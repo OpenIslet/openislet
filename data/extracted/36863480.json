@@ -173,7 +173,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:36863480 field=verbatim_evidence_quote genes=CD55,CD59,THBD pert=NONE quote_sha256=1db2e806e594edb23b5320df0b15a41728584cf17e6c3f4ea550138ef5339e03]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:36863480 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=1db2e806e594edb23b5320df0b15a41728584cf17e6c3f4ea550138ef5339e03]",
       "focal_arm_id": "pmid36863480_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,

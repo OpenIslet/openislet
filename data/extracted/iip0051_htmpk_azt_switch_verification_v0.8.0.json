@@ -31,8 +31,8 @@
         "matched": true
       },
       "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": {
-        "expected_sha256": "acd3e6889a3ba3f057637f799f1b538516d39d96debebe2bdf65dd9e5076791c",
-        "actual_sha256": "acd3e6889a3ba3f057637f799f1b538516d39d96debebe2bdf65dd9e5076791c",
+        "expected_sha256": "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea",
+        "actual_sha256": "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea",
         "matched": true
       }
     }

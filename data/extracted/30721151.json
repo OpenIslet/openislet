@@ -231,7 +231,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:30721151 field=verbatim_evidence_quote genes=TET2 pert=NONE quote_sha256=3c9b4fbd41b2d618bd2fb2f406e4c896bae136a9bb0a22c2a386e02a104f84c9]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:30721151 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=3c9b4fbd41b2d618bd2fb2f406e4c896bae136a9bb0a22c2a386e02a104f84c9]",
       "focal_arm_id": "pmid30721151_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -287,7 +287,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:30721151 field=verbatim_evidence_quote genes=TET2 pert=GOF_OE quote_sha256=30ac191b70cbe265d184fed4ca72df6f01424523d352a8b61404ba3b32975f5f]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:30721151 field=verbatim_evidence_quote genes=NONE pert=GOF_OE quote_sha256=30ac191b70cbe265d184fed4ca72df6f01424523d352a8b61404ba3b32975f5f]",
       "focal_arm_id": "pmid30721151_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,

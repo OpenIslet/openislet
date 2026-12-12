@@ -517,7 +517,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:36961507 field=verbatim_evidence_quote genes=G6PC2 pert=NONE quote_sha256=71647315720bdd9dc4e6af90af63c80539059ea4c144764afd7535ecd83d61fe]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:36961507 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=71647315720bdd9dc4e6af90af63c80539059ea4c144764afd7535ecd83d61fe]",
       "focal_arm_id": "pmid36961507_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,

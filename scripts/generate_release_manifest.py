@@ -2046,36 +2046,51 @@ def _export_public_bundle_locked(dest_dir: Path, publication_lease=None) -> list
                 }
                 eff_redaction_meta: dict[str, tuple[str, str]] = {}
                 eff_focal_redaction_meta: dict[str, tuple[str, str]] = {}
+                _generic_pathway_re = re.compile(
+                    r"\b[A-Za-z0-9]+_[A-Za-z0-9_]+(?:Inflammasome|Axis|Pathway|Challenge|Identity|Coupling|Scaffolds|Attack|Checkpoint|Protection|Stealth|Shield|Block)\b",
+                    flags=re.IGNORECASE,
+                )
+                _bracketed_readout_re = re.compile(r"\[[A-Za-z0-9_-]{2,15}\]")
                 for eff in doc.get("atomic_effects", []):
                     focal_only = eff.get("focal_factor_X") or ""
-                    focal_only_u = focal_only.upper()
+                    focal_clean = _generic_pathway_re.sub(" ", _bracketed_readout_re.sub(" ", focal_only))
+                    focal_clean_u = focal_clean.upper()
                     q_orig = eff.get("verbatim_evidence_quote") or ""
-                    fx_orig = focal_only + " " + q_orig
+                    fx_orig = focal_clean + " " + q_orig
                     fx_orig_u = fx_orig.upper()
+                    focal_is_pure_pathway = bool(
+                        focal_only.strip()
+                        and not focal_clean.strip()
+                        and _generic_pathway_re.search(focal_only)
+                    )
                     matched_g = set()
                     for g in known_genes:
-                        txt_g = focal_only if (g in marker_readout_genes and g not in study_genes) else fx_orig
-                        txt_g_u = focal_only_u if (g in marker_readout_genes and g not in study_genes) else fx_orig_u
+                        if focal_is_pure_pathway and g not in study_genes:
+                            continue
+                        txt_g = focal_clean if (g in marker_readout_genes and g not in study_genes) else fx_orig
+                        txt_g_u = focal_clean_u if (g in marker_readout_genes and g not in study_genes) else fx_orig_u
                         if g.upper() in txt_g_u and _strict_gene_match(g, txt_g):
                             matched_g.add(g)
                     for al, can in alias_map.items():
-                        txt_a = focal_only if (can in marker_readout_genes and can not in study_genes) else fx_orig
-                        txt_a_u = focal_only_u if (can in marker_readout_genes and can not in study_genes) else fx_orig_u
+                        if focal_is_pure_pathway and can not in study_genes:
+                            continue
+                        txt_a = focal_clean if (can in marker_readout_genes and can not in study_genes) else fx_orig
+                        txt_a_u = focal_clean_u if (can in marker_readout_genes and can not in study_genes) else fx_orig_u
                         if al in txt_a_u and _strict_gene_match(al, txt_a):
                             matched_g.add(can)
                     if not matched_g and len(study_genes) == 1:
                         matched_g = set(study_genes)
-                    has_gof = any(tok in focal_only_u or tok in fx_orig_u for tok in gof_tokens)
-                    has_ko = any(tok in focal_only_u or tok in fx_orig_u for tok in ko_tokens)
+                    has_gof = any(tok in focal_clean_u or tok in fx_orig_u for tok in gof_tokens)
+                    has_ko = any(tok in focal_clean_u or tok in fx_orig_u for tok in ko_tokens)
                     pert_tag = "BOTH" if (has_gof and has_ko) else ("GOF_OE" if has_gof else ("KO_LOF" if has_ko else "NONE"))
                     genes_val = ",".join(sorted(matched_g)) if matched_g else "NONE"
                     effect_key = str(eff.get("effect_id") or "")
                     eff_redaction_meta[effect_key] = (genes_val, pert_tag)
                     # Focal metadata must not acquire additional readout genes
                     # from the evidence quote when public wording is redacted.
-                    focal_genes = {g for g in known_genes if _strict_gene_match(g, focal_only)}
+                    focal_genes = {g for g in known_genes if (not focal_is_pure_pathway or g in study_genes) and _strict_gene_match(g, focal_clean)}
                     focal_genes.update(can for alias, can in alias_map.items()
-                                       if can in known_genes and _strict_gene_match(alias, focal_only))
+                                       if can in known_genes and (not focal_is_pure_pathway or can in study_genes) and _strict_gene_match(alias, focal_clean))
                     focal_genes_val = ",".join(sorted(focal_genes)) if focal_genes else "NONE"
                     eff_focal_redaction_meta[effect_key] = (focal_genes_val, pert_tag)
 

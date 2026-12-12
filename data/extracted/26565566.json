@@ -406,7 +406,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:26565566 field=verbatim_evidence_quote genes=CD55,CD59,THBD pert=KO_LOF quote_sha256=1bcf83f7d20e1e778c8ab8e03ff914c6e3bfb3ada87348a6cd653213e3ae6b58]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:26565566 field=verbatim_evidence_quote genes=NONE pert=KO_LOF quote_sha256=1bcf83f7d20e1e778c8ab8e03ff914c6e3bfb3ada87348a6cd653213e3ae6b58]",
       "focal_arm_id": "pmid26565566_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -462,7 +462,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:26565566 field=verbatim_evidence_quote genes=CD55,CD59,THBD pert=KO_LOF quote_sha256=f924f36e319bc1664552d5377d22388659b622b60c125c3b987be604a27779d0]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:26565566 field=verbatim_evidence_quote genes=NONE pert=KO_LOF quote_sha256=f924f36e319bc1664552d5377d22388659b622b60c125c3b987be604a27779d0]",
       "focal_arm_id": "pmid26565566_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,

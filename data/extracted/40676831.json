@@ -398,7 +398,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:40676831 field=verbatim_evidence_quote genes=G6PC2 pert=NONE quote_sha256=eaa6fd4d96e0a1f3aa5a19cbae43fc2dd06916a7d02961c8f4a05ce30281e29b]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:40676831 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=eaa6fd4d96e0a1f3aa5a19cbae43fc2dd06916a7d02961c8f4a05ce30281e29b]",
       "focal_arm_id": "pmid40676831_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,

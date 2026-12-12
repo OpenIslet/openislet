@@ -175,4 +175,4 @@ def test_iip0048_2160_stack_scores_and_penalties_bit_invariant_except_gy009_reas
         json.dumps(stacks, sort_keys=True, separators=(",", ":")).encode("utf-8")
     ).hexdigest()
     # Same corrected inputs with the 432 former GY-009 reasons restored.
-    assert reverted_digest == "091b3e60e047dc47f93a47739a6516029f9144250d7056558e912d08ac236c3d"
+    assert reverted_digest == "8a1d05c4e1e4f7a4f7d1be72e85fe31035bed8b113aa72f5ad6285e2847503ff"

@@ -237,7 +237,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:23086037 field=verbatim_evidence_quote genes=IAPP pert=NONE quote_sha256=1633556ec619bc9d47910eb3997407cbf0382301bcd6e2c4b9e2bd271d42db84]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:23086037 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=1633556ec619bc9d47910eb3997407cbf0382301bcd6e2c4b9e2bd271d42db84]",
       "focal_arm_id": "pmid23086037_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -293,7 +293,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:23086037 field=verbatim_evidence_quote genes=IAPP pert=NONE quote_sha256=7df3437c33d50cf0e8bb91a49ff22663fb3f8d5673cf5b90c431f8a0d338bf62]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:23086037 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=7df3437c33d50cf0e8bb91a49ff22663fb3f8d5673cf5b90c431f8a0d338bf62]",
       "focal_arm_id": "pmid23086037_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -349,7 +349,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:23086037 field=verbatim_evidence_quote genes=IAPP pert=NONE quote_sha256=a4f0b923b07366a8f99b5d472b4fb37a62a2fa61e70f2f143a78ddbded06a7f1]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:23086037 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=a4f0b923b07366a8f99b5d472b4fb37a62a2fa61e70f2f143a78ddbded06a7f1]",
       "focal_arm_id": "pmid23086037_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -405,7 +405,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:23086037 field=verbatim_evidence_quote genes=IAPP pert=BOTH quote_sha256=4bbeaaa664db17d4971499666cde230af0ae1e08eb0688cfa03681027fae322e]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:23086037 field=verbatim_evidence_quote genes=NONE pert=BOTH quote_sha256=4bbeaaa664db17d4971499666cde230af0ae1e08eb0688cfa03681027fae322e]",
       "focal_arm_id": "pmid23086037_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -461,7 +461,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:23086037 field=verbatim_evidence_quote genes=IAPP pert=NONE quote_sha256=99c0c390905213b6cf45243a9ed3a9a8c190451ead797870b0b3d4b01a3740d0]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:23086037 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=99c0c390905213b6cf45243a9ed3a9a8c190451ead797870b0b3d4b01a3740d0]",
       "focal_arm_id": "pmid23086037_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -517,7 +517,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:23086037 field=verbatim_evidence_quote genes=IAPP pert=NONE quote_sha256=7ff46a83efc82e127250bbb132db5f9554c0429366381313995b642728639052]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:23086037 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=7ff46a83efc82e127250bbb132db5f9554c0429366381313995b642728639052]",
       "focal_arm_id": "pmid23086037_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,

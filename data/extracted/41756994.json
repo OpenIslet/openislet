@@ -191,7 +191,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41756994 field=verbatim_evidence_quote genes=HLA-A pert=NONE quote_sha256=68bb69731eed101f51b29683f26a3807cbfa1e68ee67640fe295750e8a965bc5]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41756994 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=68bb69731eed101f51b29683f26a3807cbfa1e68ee67640fe295750e8a965bc5]",
       "focal_arm_id": "pmid41756994_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -247,7 +247,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41756994 field=verbatim_evidence_quote genes=HLA-A pert=NONE quote_sha256=dac70661fc1a7f5ee2118ce551d9ba2e521ba4472fb92a885a37c928ff25e720]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41756994 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=dac70661fc1a7f5ee2118ce551d9ba2e521ba4472fb92a885a37c928ff25e720]",
       "focal_arm_id": "pmid41756994_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -303,7 +303,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41756994 field=verbatim_evidence_quote genes=HLA-A pert=NONE quote_sha256=6aecfd60976118610722c74ea110c778c77979e15dd32db37e27e6f164ec03d0]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41756994 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=6aecfd60976118610722c74ea110c778c77979e15dd32db37e27e6f164ec03d0]",
       "focal_arm_id": "pmid41756994_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,

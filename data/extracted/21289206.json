@@ -191,7 +191,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:21289206 field=verbatim_evidence_quote genes=CXCL10 pert=NONE quote_sha256=9c7f0b07b72d5e0ec7cf757a4d99ab727cb753185ef40fdcd34841e78513d8b7]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:21289206 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=9c7f0b07b72d5e0ec7cf757a4d99ab727cb753185ef40fdcd34841e78513d8b7]",
       "focal_arm_id": "pmid21289206_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,

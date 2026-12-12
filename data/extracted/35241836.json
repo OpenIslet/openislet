@@ -365,7 +365,7 @@
         "Z7_promoter_and_epigenetic_context": "[REDACTED_NON_OA_EXCERPT: see PMID:35241836 field=omitted_text quote_sha256=dd48f3e0678608dde59e8dca9770231b26761fae34721b81829dbf7c9e2e0110]",
         "Z8_species_age_and_sex_context": "Human hESC"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35241836 field=verbatim_evidence_quote genes=INS pert=NONE quote_sha256=7e1a993a288697329319272c98ca3f4442b39f80ed3e28ffe0086945a00b2df2]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35241836 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=7e1a993a288697329319272c98ca3f4442b39f80ed3e28ffe0086945a00b2df2]",
       "focal_arm_id": "pmid35241836_arm2",
       "comparator_arm_id": null,
       "dispersion_type": "Not_Reported_in_Source_Sentence",

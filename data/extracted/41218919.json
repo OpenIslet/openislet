@@ -368,7 +368,7 @@
         "Z7_promoter_and_epigenetic_context": "Endogenous_Native_Promoter",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41218919 field=verbatim_evidence_quote genes=INS pert=NONE quote_sha256=a87ec515f2d989bd4046d6a5975da153c575800245a1296bb5f98527502e80c1]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41218919 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=a87ec515f2d989bd4046d6a5975da153c575800245a1296bb5f98527502e80c1]",
       "focal_arm_id": "pmid41218919_arm3",
       "comparator_arm_id": null,
       "dispersion_type": "Not_Reported_in_Source_Sentence",

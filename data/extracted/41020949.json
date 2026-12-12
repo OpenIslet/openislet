@@ -343,7 +343,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41020949 field=verbatim_evidence_quote genes=SLC30A8 pert=NONE quote_sha256=7d0794935766cdb2a6e82e4fd1f8515554497c95d2f9a564b36e4c0a8bee4c59]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41020949 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=7d0794935766cdb2a6e82e4fd1f8515554497c95d2f9a564b36e4c0a8bee4c59]",
       "focal_arm_id": "pmid41020949_arm1",
       "comparator_arm_id": null,
       "p_value_relation": "=",
