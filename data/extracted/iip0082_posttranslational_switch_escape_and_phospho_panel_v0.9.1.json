@@ -1,10 +1,10 @@
 {
   "authority_scope": "SHADOW_DIAGNOSTIC_ONLY",
-  "blueprint_spec_registry_sha256": "5b3ab277b36f6f0838c40be2f4ddc8f179712322b60bec04778516d1011644cd",
+  "blueprint_spec_registry_sha256": "2ef08257efff6a6a9af9243cf647ee96d80984432de60bb86d1c794a0878fc79",
   "contribution_id": "IIP-0082",
   "decision_id": "DEC-164",
   "design_12_kinase_orthogonality_matrix": {
-    "blueprint_spec_registry_sha256": "5b3ab277b36f6f0838c40be2f4ddc8f179712322b60bec04778516d1011644cd",
+    "blueprint_spec_registry_sha256": "2ef08257efff6a6a9af9243cf647ee96d80984432de60bb86d1c794a0878fc79",
     "double_common_mode_hypothesis_pgk1_plus_p38_arms": [
       "Open-S",
       "Open-N",
@@ -656,7 +656,7 @@
     "note": "Pinned offline RCSB PDB geometry with explicit atom endpoints, REMARK 465 and DBREF bounds; pass --pdb-dir to recompute live from disk without mutating receipt_sha256",
     "total_pinned_pdb_checks": 12
   },
-  "receipt_sha256": "559e3984dbb86661b255e3389f8ca06493fc0fc940b9bcc79efef966926a20a9",
+  "receipt_sha256": "210571f65ad202e7f73070914d52033079fda3f42e91a73361de48a2904fb534",
   "release_authorizing": false,
   "rule_c3_cleanroom_scan_scope": "RUNTIME_VERIFIED_VIA_CLEANROOM_DIR_AND_OPTIONAL_MANIFEST",
   "rule_c3_policy_declared": true,

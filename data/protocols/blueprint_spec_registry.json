@@ -398,7 +398,7 @@
           "standalone_pct": 26.9961,
           "layer1_grid_rank": 1,
           "layer1_composite_score": 0.1091,
-          "layer1_child_score": 0.1075,
+          "layer1_child_score": 0.1076,
           "layer1_adult_score": 0.1106
         },
         {
@@ -429,8 +429,8 @@
           "ins_l82i_retired_by_iip0072": true,
           "layer1_grid_rank": 25,
           "layer1_composite_score": 0.067,
-          "layer1_child_score": 0.0661,
-          "layer1_adult_score": 0.068
+          "layer1_child_score": 0.066,
+          "layer1_adult_score": 0.0679
         },
         {
           "canonical_id": "X",
@@ -460,7 +460,7 @@
           "distinct_from_open_design": "Open-C / X-Open-v2 (Track 2 open-access arm)",
           "ins_l82i_retired_by_iip0072": true,
           "layer1_grid_rank": 2,
-          "layer1_composite_score": 0.1052,
+          "layer1_composite_score": 0.1053,
           "layer1_child_score": 0.1038,
           "layer1_adult_score": 0.1067
         }

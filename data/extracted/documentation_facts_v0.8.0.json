@@ -660,7 +660,7 @@
     "data/extracted/9701263.json": "850d97e396adbbbb43f61f0c860244ed657ace2d5c5e191759a82126eaf0e740",
     "data/extracted/9734483.json": "30c3a7e5a29fddecfcf8363cc5403b7c6155756d7f1d9a7ba0666588c7aa070b",
     "data/raw/layer2_genomic_and_jaspar_reference.json": "cb256a5002389ee5f3184a728cd55248d751a903a65ab16aa6659601179b2e24",
-    "data/protocols/blueprint_spec_registry.json": "5b3ab277b36f6f0838c40be2f4ddc8f179712322b60bec04778516d1011644cd",
+    "data/protocols/blueprint_spec_registry.json": "2ef08257efff6a6a9af9243cf647ee96d80984432de60bb86d1c794a0878fc79",
     "data/extracted/iip0078_pw_base_scale_rank_invariance_v0.9.1.json": "f0540c6bc0dd7290d5d2ee023828faffa1399dd7424bf7abf837560d6f31d590"
   },
   "blueprint_spec_registry": {

@@ -729,7 +729,7 @@
       "bytes": 8966
     },
     "data/extracted/documentation_facts_v0.8.0.json": {
-      "sha256": "ff989345ed3de6a6914abaaa34dd81e2b6845e125e40b8119f49057c6e43823e",
+      "sha256": "667fbbd23abbcef07154ac0c808f705e4e64a530cfcc6f4f8fdc35fab6191bb4",
       "bytes": 1674519
     },
     "data/extracted/iip0033_bilayer_and_respirometry_verification_v0.8.0.json": {
@@ -1453,7 +1453,7 @@
       "bytes": 6194
     },
     "data/protocols/blueprint_spec_registry.json": {
-      "sha256": "5b3ab277b36f6f0838c40be2f4ddc8f179712322b60bec04778516d1011644cd",
+      "sha256": "2ef08257efff6a6a9af9243cf647ee96d80984432de60bb86d1c794a0878fc79",
       "bytes": 60759
     },
     "scripts/build_blueprint_spec_registry.py": {
@@ -1529,7 +1529,7 @@
       "bytes": 16429
     },
     "data/extracted/iip0082_posttranslational_switch_escape_and_phospho_panel_v0.9.1.json": {
-      "sha256": "7bf64b7c7313794845c35d5ce5808414f433c8e6314290400a88f1974dc8bc17",
+      "sha256": "3d88d9ccea6cc3ab35b7e19866195f1c4fcfb81cf321f43f2ff43f33ad325869",
       "bytes": 54648
     },
     "scripts/verify_iip0082_posttranslational_switch_escape_and_phospho_panel.py": {
