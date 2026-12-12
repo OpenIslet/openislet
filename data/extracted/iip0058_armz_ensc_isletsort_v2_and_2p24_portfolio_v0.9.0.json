@@ -25,7 +25,7 @@
   "verified_canonical_manifest_canon_sha256": "9e84e0b64925f9fdeb9450b364728a4076fa43cf8b46085ba2215722541f0d50",
   "pinned_companion_artifact_sha256s": {
     "side_contract_sha256": "7e5f523b145a5611d89b4abcaaad52479d3bf29f7f260b287fb6860e80d448b6",
-    "protocol_doc_sha256": "bb34386a1ec6ff2aa485bebe9c0cf6583921b6761128742a31eb05ad7a15cf4c",
+    "protocol_doc_sha256": "629406040dd2cb3686f294722c66f0034baa8af3fd5284d8550244d7bc36afcd",
     "gy036_sha256": "eaa35e07c8b70b70d6fe452b26d04c404de99dc0fcfac4bf7171df5530584ba4"
   },
   "ensc_terminal_reagent_registry_version": "ENSC_TERMINAL_REAGENT_REGISTRY_V2",
@@ -2969,5 +2969,5 @@
     "coord_row": true,
     "url_positive_control": true
   },
-  "portable_payload_sha256": "306d5d1670c5e9baf9addfb4d7b0b8526e28fd628fed7e42a8cfc212a011fc14"
+  "portable_payload_sha256": "8022b1fa9fbb2b464292e6663779bf9b9a5e5c0b5c464f34cee5dfe72d660c9d"
 }

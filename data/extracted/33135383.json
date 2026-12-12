@@ -16,7 +16,7 @@
       "Pillar1_Differentiation_Maturation_Cytoarchitecture",
       "Pillar4_Engraftment_Vascularization_Oxygenation_Devices"
     ],
-    "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+    "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only"
   },
   "screening_decision": {
     "included": true,
@@ -32,8 +32,8 @@
       "sample_size_n": null,
       "sample_size_unit": null,
       "gate1_substrate_and_differentiation": {
-        "cell_source_class": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1",
-        "cell_line_id": "MIN6",
+        "cell_source_class": "Rodent_Primary_Islet",
+        "cell_line_id": null,
         "donor_hla_profile": null,
         "protocol_backbone": null,
         "canonical_differentiation_stage_evaluated": "Primary_Mature_Islet",
@@ -109,13 +109,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1",
+        "Z2_genetic_background_and_allelic_dose": "Rodent_Primary_Islet",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Subcutaneous_Prevascularized_or_Device",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:33135383 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=207556b7bde6b68ef6fdfc98af27824e4dd6ae6749f8db89ac039ead9ff55fae]",
       "focal_arm_id": "pmid33135383_arm1",
@@ -140,7 +140,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1 (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Rodent_Primary_Islet (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "%",
         "contrast_type": "right_censored_followup_observation"
       }
@@ -165,13 +165,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1",
+        "Z2_genetic_background_and_allelic_dose": "Rodent_Primary_Islet",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Subcutaneous_Prevascularized_or_Device",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "Scale bar: 150 µm.Quantitative analysis of the diameter (µm) of FI, CI, PI, and PI + MVF (n = 15 each).",
       "focal_arm_id": "pmid33135383_arm1",
@@ -196,7 +196,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1 (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Rodent_Primary_Islet (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -221,13 +221,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1",
+        "Z2_genetic_background_and_allelic_dose": "Rodent_Primary_Islet",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Subcutaneous_Prevascularized_or_Device",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "Scale bar: 100 µm.Length distribution of MVF (%) (n = 3).",
       "focal_arm_id": "pmid33135383_arm1",
@@ -252,7 +252,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1 (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Rodent_Primary_Islet (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -277,13 +277,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1",
+        "Z2_genetic_background_and_allelic_dose": "Rodent_Primary_Islet",
         "Z3_immune_effector_and_stressor_pathway": "Metabolic_and_Biphasic_GSIS_Maturation",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Subcutaneous_Prevascularized_or_Device",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:33135383 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=df6b36fa388ef3218ea99be918ee9a75af2c27fcae67e198897beb6921bd2f43]",
       "focal_arm_id": "pmid33135383_arm1",
@@ -308,7 +308,7 @@
         "comparator_label": null,
         "endpoint_name": "Metabolic_and_Biphasic_GSIS_Maturation",
         "timepoint": null,
-        "population_or_model": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1 (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Rodent_Primary_Islet (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -333,13 +333,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1",
+        "Z2_genetic_background_and_allelic_dose": "Rodent_Primary_Islet",
         "Z3_immune_effector_and_stressor_pathway": "Metabolic_and_Biphasic_GSIS_Maturation",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Subcutaneous_Prevascularized_or_Device",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:33135383 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=0a44a88309aaca3147de85c17d7adfc040006c3ce1e2342caa6cb60408ddb573]",
       "focal_arm_id": "pmid33135383_arm1",
@@ -364,7 +364,7 @@
         "comparator_label": null,
         "endpoint_name": "Metabolic_and_Biphasic_GSIS_Maturation",
         "timepoint": null,
-        "population_or_model": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1 (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Rodent_Primary_Islet (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -389,13 +389,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1",
+        "Z2_genetic_background_and_allelic_dose": "Rodent_Primary_Islet",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Subcutaneous_Prevascularized_or_Device",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:33135383 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=4ce193e380ba8489f20d75b60359e35353779bf6748705a18403e7dedb1ede0d]",
       "focal_arm_id": "pmid33135383_arm1",
@@ -420,7 +420,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1 (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Rodent_Primary_Islet (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -445,13 +445,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1",
+        "Z2_genetic_background_and_allelic_dose": "Rodent_Primary_Islet",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Subcutaneous_Prevascularized_or_Device",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:33135383 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=0b44208d947ed42316da977ec495350170f6b71e4365525bde41cc8689b7f38e]",
       "focal_arm_id": "pmid33135383_arm1",
@@ -476,7 +476,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1 (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Rodent_Primary_Islet (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -501,13 +501,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1",
+        "Z2_genetic_background_and_allelic_dose": "Rodent_Primary_Islet",
         "Z3_immune_effector_and_stressor_pathway": "Alpha_Delta_Paracrine_CounterRegulation",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Subcutaneous_Prevascularized_or_Device",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:33135383 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=b0a8927da3d0a2f182a1160da22ada2101d769de1a8bdbbdf044ac50d0d5ce3c]",
       "focal_arm_id": "pmid33135383_arm1",
@@ -532,7 +532,7 @@
         "comparator_label": null,
         "endpoint_name": "Alpha_Delta_Paracrine_CounterRegulation",
         "timepoint": null,
-        "population_or_model": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1 (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Rodent_Primary_Islet (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }

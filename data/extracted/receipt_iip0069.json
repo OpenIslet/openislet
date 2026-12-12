@@ -421,10 +421,22 @@
         "passed_assertion": true,
         "test_id": "T54",
         "verdict": "EXACT_0P75_ANALYTICAL_CEILING_VERIFIED"
+      },
+      {
+        "description": "R2-LATE-03 18-pair Open-Track topology coverage (D-Open-v2/4A-OpenV3, Arm-Z-Open-EP/4A-OpenV3, ISLET1_OPEN_OHAPLO_V1/R2-Open) with strict v1/v2 construct isolation and allo R4-Open rejection",
+        "passed_assertion": true,
+        "test_id": "T55",
+        "verdict": "TRACK2_V2_18PAIR_COVERAGE_AND_ISOLATION_VERIFIED"
+      },
+      {
+        "description": "R2-LEGAL-01/02/03 & R2-FTO-02 docket bindings verified (FTO-11 2039-05-16/UW, FTO-12 US 6,911,227 withdrawn, FTO-14 US 9,540,626 B2/UPenn, FTO-15 port-welding rationale rejected)",
+        "passed_assertion": true,
+        "test_id": "T56",
+        "verdict": "FTO_DOCKET_REMEDIATION_BINDINGS_VERIFIED"
       }
     ],
-    "passed_tests": 54,
-    "total_tests": 54
+    "passed_tests": 56,
+    "total_tests": 56
   },
   "governance_ids": {
     "decision_id": "DEC-151",
@@ -458,14 +470,17 @@
       "exact_conjunction_h_weq_max_at_0p65_mmhg_um": 4.59225731408,
       "exact_conjunction_h_weq_max_at_0p65_mmhg_um_fraction": "181610/39547",
       "planar_face_ieq_cm2": 750.0,
-      "q_ieq_1p097x_pmol_min": 4.3383,
+      "q_ieq_1p097x_pmol_min": 3.9547,
+      "q_ieq_above_cap_stress_only_pmol_min": 4.3383059,
+      "q_ieq_nominal_pure_pmol_min": 3.60497757,
       "q_ieq_pmol_min": 3.9547,
       "q_ieq_whole_prep_pmol_min": 4.5479,
       "rounded_2dec_display_target_at_0p75_pw_um": 3.44
     },
     "illustrative_partition_sensitivity_d0p80_kO2_0p80": {
       "diffusivity_ratio_d_over_dw": 0.8,
-      "dp_o2_1p097x_pure_mmhg": 0.7278,
+      "dp_o2_1p097x_pure_mmhg": 0.6635,
+      "dp_o2_above_cap_stress_only_mmhg": 0.7278,
       "dp_o2_mmhg": 0.6635,
       "dp_o2_whole_prep_mmhg": 0.763,
       "effective_relative_permeability_p_over_pw": 0.64,
@@ -481,7 +496,8 @@
     },
     "operating_points": {
       "conservative_cap_3p44um_0p75Pw": {
-        "dp_o2_1p097x_pure_mmhg": 0.7122,
+        "dp_o2_1p097x_pure_mmhg": 0.6492,
+        "dp_o2_above_cap_stress_only_mmhg": 0.7122,
         "dp_o2_mmhg": 0.6492,
         "dp_o2_whole_prep_mmhg": 0.7466,
         "effective_relative_permeability_p_over_pw": 0.75,
@@ -494,7 +510,8 @@
         "planar_fickian_diagnostic_only": true
       },
       "conservative_stress_3p50um_0p75Pw": {
-        "dp_o2_1p097x_pure_mmhg": 0.7246,
+        "dp_o2_1p097x_pure_mmhg": 0.6605,
+        "dp_o2_above_cap_stress_only_mmhg": 0.7246,
         "dp_o2_mmhg": 0.6605,
         "dp_o2_whole_prep_mmhg": 0.7596,
         "effective_relative_permeability_p_over_pw": 0.75,
@@ -507,7 +524,8 @@
         "planar_fickian_diagnostic_only": true
       },
       "max_spec_3p50um_0p80Pw": {
-        "dp_o2_1p097x_pure_mmhg": 0.6793,
+        "dp_o2_1p097x_pure_mmhg": 0.6192,
+        "dp_o2_above_cap_stress_only_mmhg": 0.6793,
         "dp_o2_mmhg": 0.6192,
         "dp_o2_whole_prep_mmhg": 0.7121,
         "effective_relative_permeability_p_over_pw": 0.8,
@@ -520,7 +538,8 @@
         "planar_fickian_diagnostic_only": true
       },
       "nominal_3p00um_0p80Pw": {
-        "dp_o2_1p097x_pure_mmhg": 0.5823,
+        "dp_o2_1p097x_pure_mmhg": 0.5308,
+        "dp_o2_above_cap_stress_only_mmhg": 0.5823,
         "dp_o2_mmhg": 0.5308,
         "dp_o2_whole_prep_mmhg": 0.6104,
         "effective_relative_permeability_p_over_pw": 0.8,
@@ -533,7 +552,8 @@
         "planar_fickian_diagnostic_only": true
       },
       "rejected_5p00um_0p75Pw": {
-        "dp_o2_1p097x_pure_mmhg": 1.0351,
+        "dp_o2_1p097x_pure_mmhg": 0.9436,
+        "dp_o2_above_cap_stress_only_mmhg": 1.0351,
         "dp_o2_mmhg": 0.9436,
         "dp_o2_whole_prep_mmhg": 1.0852,
         "effective_relative_permeability_p_over_pw": 0.75,
@@ -546,7 +566,8 @@
         "planar_fickian_diagnostic_only": true
       },
       "retired_pirfenidone_10p0um_0p40Pw": {
-        "dp_o2_1p097x_pure_mmhg": 3.8818,
+        "dp_o2_1p097x_pure_mmhg": 3.5386,
+        "dp_o2_above_cap_stress_only_mmhg": 3.8818,
         "dp_o2_mmhg": 3.5386,
         "dp_o2_whole_prep_mmhg": 4.0693,
         "effective_relative_permeability_p_over_pw": 0.4,
@@ -559,7 +580,8 @@
         "planar_fickian_diagnostic_only": true
       },
       "unmitigated_fbr_100p0um_0p30Pw": {
-        "dp_o2_1p097x_pure_mmhg": 51.7574,
+        "dp_o2_1p097x_pure_mmhg": 47.1809,
+        "dp_o2_above_cap_stress_only_mmhg": 51.7574,
         "dp_o2_mmhg": 47.1809,
         "dp_o2_whole_prep_mmhg": 54.2579,
         "effective_relative_permeability_p_over_pw": 0.3,
@@ -578,17 +600,17 @@
   },
   "live_ledger_authenticated": false,
   "normative_doc_sha256": {
-    "GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md": "a789337035bf34bcb01bf6e9ecb77c5bdade7450fcdc387e4576f5c2f0566e53",
-    "IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md": "a0de8dad471ac475d4feaa82a25c6f4a7ab0a0fcfe64257d330dae0bb362afe4"
+    "GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md": "8980d433ef953f69ae25fabdf99c8ab981feb57293f998d172357aa22459c9b5",
+    "IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md": "af5dbd55c0e5e8eb2e579a1d42458d114e0407d8b2e72c30aa7571cff6c968b0"
   },
   "pinned_live_owning_gate_files": {
-    "data/protocols/iip0060_cuff_stratum_coverage_side_contract_v0.9.0.json": "e75d73f005345c32a516957be88f657445947f91b58e64466c4d9b425eb483aa",
+    "data/protocols/iip0060_cuff_stratum_coverage_side_contract_v0.9.0.json": "6f70620ac31fa06445738f4bb503c920cef805c9c3db8547b2511b0899d1d920",
     "data/protocols/iip0068_gate32_parta_stratified_and_gate36_bridge_side_contract_v0.9.0.json": "4078b1b035e967710fa06ce09746faebd601ad82a12b54eb497b347c3d7bbd7a",
-    "scripts/verify_iip0050_islet_shield_coverage_and_debris_gate.py": "ea6d4b36b8ba37b6120c14580c00dddd393fbe72085506235b2f32a6870f3a87",
-    "scripts/verify_iip0060_cuff_stratum_coverage_gate.py": "42d336ac35f5f9da15aaca08ece77ba7f0442d6fb1ff2f33943068d0ee7acffb",
-    "scripts/verify_iip0068_gate32_parta_stratified_and_gate36_bridge.py": "ebdc92833b4028b1c9d6e43c9b730baabd2f6ab1a5e21a82e9959439336d202f"
+    "scripts/verify_iip0050_islet_shield_coverage_and_debris_gate.py": "6a1666b0b6776b596c93ca7d3341efad19095b4e2ae0193bdec6ce22ef8791d8",
+    "scripts/verify_iip0060_cuff_stratum_coverage_gate.py": "7f052f003812e24e6c2b0a59c15d79c3d5623b5a9a44554a0d247b3be2c5ce9c",
+    "scripts/verify_iip0068_gate32_parta_stratified_and_gate36_bridge.py": "a4a5073f003a8ebddb0f06c86607d300b62a9e493ec53119d1a895d23dda14f0"
   },
-  "portable_payload_sha256": "a6cddf9caeaf1ec32e6daee5eff92972ff6ef5eba34959253dfcb7f0d9eac61e",
+  "portable_payload_sha256": "b5664cb35ff6b4b5400742943cbb0c67d41ba10c5e80dd7b695f4c43b76e603f",
   "pre_lab_verifier_scope": {
     "closed_track2_fallback_allowlist": [
       "TRACK2_FACTOR_H_C4BP_CUFF_BACKUP",
@@ -608,10 +630,15 @@
         "CUFF_V2_OPEN_FACTOR_H_C4BP_BACKUP"
       ],
       "unregistered_track2_product_ids": [
+        "Arm-Z-Open-EP",
+        "D-Open-v2",
         "ISLET1_OPEN_DOPEN_V1",
         "ISLET1_OPEN_OHAPLO_V1",
         "ISLET1_OPEN_ONULL_V1",
-        "ISLET1_OPEN_XOPEN_V1"
+        "ISLET1_OPEN_XOPEN_V1",
+        "O-Null-v2",
+        "O-miR-Open",
+        "X-Open-v2"
       ]
     },
     "legal_fto_clearance_deferred_to": "Post-counsel per-family, per-jurisdiction executed claim charts & license grants (GATE-46-FTO-LEGAL)",
@@ -646,6 +673,44 @@
       "arithmetic": "exact_rational_Fraction_with_50digit_outward_isqrt_SE",
       "max_abs_decimal_exponent": 100,
       "max_significant_decimal_digits": 120
+    },
+    "topology_product_route_reconciliation": {
+      "active_topology_open_track_pair_count": 18,
+      "qualification_credit": 0.0,
+      "release_authorizing": false,
+      "topology_file_reconciled_in_installed_mode": true,
+      "v1_archival_non_interchangeable_pairs": [
+        "ISLET1_OPEN_DOPEN_V1|R3P-Open",
+        "ISLET1_OPEN_DOPEN_V1|R4",
+        "ISLET1_OPEN_OHAPLO_V1|R4",
+        "ISLET1_OPEN_ONULL_V1|R3P-Open",
+        "ISLET1_OPEN_ONULL_V1|R4",
+        "ISLET1_OPEN_XOPEN_V1|R3P-Open",
+        "ISLET1_OPEN_XOPEN_V1|R4"
+      ],
+      "v1_regional_fallback_supported_pairs": [
+        "ISLET1_OPEN_OHAPLO_V1|R2-Open",
+        "ISLET1_OPEN_OHAPLO_V1|R3P-Open"
+      ],
+      "v2_active_supported_pairs": [
+        "Arm-Z-Open-EP|4A-OpenV3",
+        "Arm-Z-Open-EP|R2-Open",
+        "Arm-Z-Open-EP|R3P-Open",
+        "D-Open-v2|4A-OpenV3",
+        "D-Open-v2|R2-Open",
+        "D-Open-v2|R3P-Open",
+        "D-Open-v2|R4-Open",
+        "O-Null-v2|4A-OpenV3",
+        "O-Null-v2|R2-Open",
+        "O-Null-v2|R3P-Open",
+        "O-miR-Open|4A-OpenV3",
+        "O-miR-Open|R2-Open",
+        "O-miR-Open|R3P-Open",
+        "X-Open-v2|4A-OpenV3",
+        "X-Open-v2|R2-Open",
+        "X-Open-v2|R3P-Open"
+      ],
+      "v2_gate39_registration_status": "UNRESOLVED_DEFERRED_TO_GOVERNED_GATE39_AMENDMENT"
     }
   },
   "release_authorizing": false,
@@ -657,6 +722,12 @@
         "JP": 44.88,
         "UK": 45.36,
         "US": 44.19
+      },
+      "T2A-2_gain_by_ancestry_pp": {
+        "AA": 0.36,
+        "JP": 1.11,
+        "UK": 1.6,
+        "US": 0.42
       },
       "T2A-4_by_ancestry_pct": {
         "AA": 50.51,
@@ -690,7 +761,7 @@
         "x_eligible_fto13_excluded_pct": 61.8007,
         "x_eligible_pct": 63.4301
       },
-      "epistemic_note": "Conditional modeled scenarios only (NOT clinical coverage or completed FTO clearance). PMID:30853558 >90% coverage was modeled for 12 HLA-A/B-KO HLA-C-retained + HLA-II-KO lines, not measured for SP-1C-restricted X-Open. X-eligible Track 2C totals are exposed separately from independent no-X universal totals, and the four conditional +Salk PD-L1 O-Null rows (T2C-2-noX 59.8592%, T2C-2 60.8210%, T2C-3-noX 62.2319%, T2C-3 63.4301%, carrying separate pending FTO-13 CRISPR Tx/ViaCyte B2M+PD-L1 dependency) are reported alongside paired FTO-13-excluded comparisons keeping O-Null PD-L1-free (57.9137%, 59.5131%, 59.8083%, 61.8007%; -1.3079 to -2.4236 pp). Documentary and accounting dependency disclosure only; establishes no legal conclusion regarding infringement, expiry, licensing, or formal clearance.",
+      "epistemic_note": "Conditional modeled scenarios only (NOT clinical coverage or completed FTO clearance). Track 2A ancestry_f uses illustrative independent products (UK 0.49, JP 0.34, US 0.13, AA 0.11). Source estimates differ by population and bank: Japan CiRA 27 lines ~40% (PMID:36395757), UK model 150 lines 93% (PMID:22862941), African American model 20/100 lines 22%/45% (PMID:22045598), California simulation ~207 lines >50% cis matching (PMID:25926330). No joint rates are established. Same-population marginals a,b permit Frechet overlap [max(0,a+b-1),min(a,b)], e.g. 0-22% for 22% and 50%. The Track 2B US overlap exercise is separate. PMID:30853558 >90% coverage was modeled for 12 HLA-A/B-KO HLA-C-retained + HLA-II-KO lines, not measured for SP-1C-restricted X-Open. X-eligible Track 2C totals are exposed separately from independent no-X universal totals, and the four conditional +Salk PD-L1 O-Null rows (T2C-2-noX 59.8592%, T2C-2 60.8210%, T2C-3-noX 62.2319%, T2C-3 63.4301%, carrying separate pending FTO-13 CRISPR Therapeutics AG B2M+PD-L1 dependency) are reported alongside paired FTO-13-excluded comparisons keeping O-Null PD-L1-free (57.9137%, 59.5131%, 59.8083%, 61.8007%; -1.3079 to -2.4236 pp). Documentary and accounting dependency disclosure only; establishes no legal conclusion regarding infringement, expiry, licensing, or formal clearance.",
       "fto_13_b2m_pdl1_sensitivity": {
         "affected_conditional_scenarios": [
           "T2C-2-noX",

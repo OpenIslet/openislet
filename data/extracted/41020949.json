@@ -17,7 +17,8 @@
       "Pillar3_Intrinsic_BetaCell_Genetic_Resilience_Amyloid_Viral",
       "Pillar4_Engraftment_Vascularization_Oxygenation_Devices"
     ],
-    "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+    "max_biological_fidelity_tier": "Tier_1_Human_InVivo",
+    "evidence_scope_limits": "TIER1_OBSERVATIONAL_HUMAN_GERMLINE_GENETICS: Human biobank (PGR/UK Biobank) exome/WGS SLC30A8 LoF variant recall-by-genotype association study (non-interventional germline genetics; no CRISPR/Cas9 editing; distinct from interventional T1D recipient clinical trials)."
   },
   "screening_decision": {
     "included": true,
@@ -37,7 +38,7 @@
         "cell_line_id": null,
         "donor_hla_profile": null,
         "protocol_backbone": null,
-        "canonical_differentiation_stage_evaluated": "Primary_Mature_Islet",
+        "canonical_differentiation_stage_evaluated": null,
         "stage_small_molecules_and_factors": [],
         "cluster_mean_diameter_um": null,
         "pct_nkx6_1_cpeptide_double_pos": null,
@@ -46,25 +47,7 @@
         "pct_delta_sst_pos": null,
         "pct_off_target_enterochromaffin_slc18a1": null
       },
-      "gate2_3_4_genetic_and_epitope_edits": [
-        {
-          "gene_symbol_hgnc": "SLC30A8",
-          "ensembl_gene_id": "ENSG00000164756",
-          "sub_molecular_coordinate": {
-            "region_class": "Whole_Gene_Coding_CDS",
-            "exact_variant_or_swap_description": "[REDACTED_NON_OA_EXCERPT: see PMID:41020949 field=exact_variant_or_swap_description mod=CRISPR_Cas9_KO genes=SLC30A8 quote_sha256=f50e60f42d3a7e41c57716d12b24984b304411c260cab51b3b7c903649018ba3]"
-          },
-          "functional_gate": "Gate2_Autoantigen_or_Neoantigen_Stealth",
-          "target_autoantibody_or_tcr_evaded": [
-            "ZnT8A_SLC30A8"
-          ],
-          "edit_modality": "CRISPR_Cas9_KO",
-          "promoter_or_locus_context": "Not_Applicable_KO",
-          "zygosity_or_allelic_state": null,
-          "protein_or_surface_expression_fold_vs_wt": null,
-          "perturbation_class": "Loss_of_Function_KO_or_KD"
-        }
-      ],
+      "gate2_3_4_genetic_and_epitope_edits": [],
       "gate5_engraftment_niche": {
         "transplant_site": "InVitro_Only",
         "prevascularization_lead_time_days": null,
@@ -111,7 +94,7 @@
     {
       "effect_id": "pmid41020949_eff1",
       "source_figure_or_table": "Results para 1",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -127,14 +110,14 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
+        "Z1_developmental_stage_and_timing": null,
         "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
       },
       "verbatim_evidence_quote": "A total of six exome-wide (p<5×10–7) significant hits were identified, including SLC30A8 (p=5×10−10, OR=0.63; 95% CI 0.55, 0.73), with consistent effect size across the UK Biobank and PGR (pheterogeneity=0.83).",
       "focal_arm_id": "pmid41020949_arm1",
@@ -155,11 +138,11 @@
       "quote_source_dossier_pmid": "41020949",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+        "intervention_label": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Unspecified_In_Source_Abstract (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Unspecified_In_Source_Abstract (Tier_1_Human_InVivo)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -183,16 +166,16 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
+        "Z1_developmental_stage_and_timing": null,
         "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41020949 field=verbatim_evidence_quote genes=SLC30A8 pert=NONE quote_sha256=79b718fc95d36404dd50fcd5e9abcf8235ed8f84de7d43c25e7cfbb3dd7d0430]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41020949 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=79b718fc95d36404dd50fcd5e9abcf8235ed8f84de7d43c25e7cfbb3dd7d0430]",
       "focal_arm_id": "pmid41020949_arm1",
       "comparator_arm_id": null,
       "p_value_relation": "=",
@@ -215,7 +198,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Unspecified_In_Source_Abstract (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Unspecified_In_Source_Abstract (Tier_1_Human_InVivo)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -239,16 +222,16 @@
       "effect_direction": "Protective_or_Improved",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
+        "Z1_developmental_stage_and_timing": null,
         "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41020949 field=verbatim_evidence_quote genes=SLC30A8 pert=KO_LOF quote_sha256=1fb5820a5d86f10bb68d8a6a2f2b3ede4daf61b37c1367aa22aa4538b283941a]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41020949 field=verbatim_evidence_quote genes=NONE pert=KO_LOF quote_sha256=1fb5820a5d86f10bb68d8a6a2f2b3ede4daf61b37c1367aa22aa4538b283941a]",
       "focal_arm_id": "pmid41020949_arm1",
       "comparator_arm_id": null,
       "p_value_relation": "=",
@@ -271,7 +254,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Unspecified_In_Source_Abstract (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Unspecified_In_Source_Abstract (Tier_1_Human_InVivo)",
         "units": "%",
         "contrast_type": "single_arm_descriptive_only"
       }
@@ -295,16 +278,16 @@
       "effect_direction": "Protective_or_Improved",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
+        "Z1_developmental_stage_and_timing": null,
         "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41020949 field=verbatim_evidence_quote genes=SLC30A8 pert=NONE quote_sha256=9c0dbe84b0643d8d05a3a626b2ea20e462e030cdb9ca2255fbecc584388ab672]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41020949 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=9c0dbe84b0643d8d05a3a626b2ea20e462e030cdb9ca2255fbecc584388ab672]",
       "focal_arm_id": "pmid41020949_arm1",
       "comparator_arm_id": null,
       "p_value_relation": "=",
@@ -327,7 +310,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Unspecified_In_Source_Abstract (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Unspecified_In_Source_Abstract (Tier_1_Human_InVivo)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -335,7 +318,7 @@
     {
       "effect_id": "pmid41020949_eff5",
       "source_figure_or_table": "Results para 11",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "Biphasic_GSIS_and_Calcium_Coupling",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: InVivo_Glycemic_Cure_and_Graft_Longevity | polarity=Lower_Is_Better_Hazard_Endpoint | orientation_sign=-1 | unit=%]",
       "outcome_domain": "InVivo_Glycemic_Cure_and_Graft_Longevity",
@@ -351,14 +334,14 @@
       "effect_direction": "Protective_or_Improved",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
+        "Z1_developmental_stage_and_timing": null,
         "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
         "Z3_immune_effector_and_stressor_pathway": "InVivo_Glycemic_Cure_and_Graft_Longevity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41020949 field=verbatim_evidence_quote genes=SLC30A8 pert=NONE quote_sha256=7d0794935766cdb2a6e82e4fd1f8515554497c95d2f9a564b36e4c0a8bee4c59]",
       "focal_arm_id": "pmid41020949_arm1",
@@ -379,11 +362,11 @@
       "quote_source_dossier_pmid": "41020949",
       "statistic_type": "single_arm_descriptive_only",
       "contrast_metadata": {
-        "intervention_label": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+        "intervention_label": "Biphasic_GSIS_and_Calcium_Coupling",
         "comparator_label": null,
         "endpoint_name": "InVivo_Glycemic_Cure_and_Graft_Longevity",
         "timepoint": null,
-        "population_or_model": "Unspecified_In_Source_Abstract (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Unspecified_In_Source_Abstract (Tier_1_Human_InVivo)",
         "units": "%",
         "contrast_type": "single_arm_descriptive_only"
       }
@@ -391,7 +374,7 @@
     {
       "effect_id": "pmid41020949_eff6",
       "source_figure_or_table": "Results para 11",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=%]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -407,14 +390,14 @@
       "effect_direction": "Protective_or_Improved",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
+        "Z1_developmental_stage_and_timing": null,
         "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41020949 field=verbatim_evidence_quote genes=SLC30A8 pert=NONE quote_sha256=b23fbc8cd70fad1f1bc673426b2af4b6490b86ab11d74b32aaed7667e50799eb]",
       "focal_arm_id": "pmid41020949_arm1",
@@ -435,11 +418,11 @@
       "quote_source_dossier_pmid": "41020949",
       "statistic_type": "single_arm_descriptive_only",
       "contrast_metadata": {
-        "intervention_label": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+        "intervention_label": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Unspecified_In_Source_Abstract (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Unspecified_In_Source_Abstract (Tier_1_Human_InVivo)",
         "units": "%",
         "contrast_type": "single_arm_descriptive_only"
       }
@@ -463,16 +446,16 @@
       "effect_direction": "Protective_or_Improved",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
+        "Z1_developmental_stage_and_timing": null,
         "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41020949 field=verbatim_evidence_quote genes=SLC30A8 pert=KO_LOF quote_sha256=57fd876786362a39f170ccd788aef37f6e0b86635fbc539152b80e9309349fce]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41020949 field=verbatim_evidence_quote genes=NONE pert=KO_LOF quote_sha256=57fd876786362a39f170ccd788aef37f6e0b86635fbc539152b80e9309349fce]",
       "focal_arm_id": "pmid41020949_arm1",
       "comparator_arm_id": null,
       "p_value_relation": "=",
@@ -495,7 +478,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Unspecified_In_Source_Abstract (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Unspecified_In_Source_Abstract (Tier_1_Human_InVivo)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -519,16 +502,16 @@
       "effect_direction": "Protective_or_Improved",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
+        "Z1_developmental_stage_and_timing": null,
         "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41020949 field=verbatim_evidence_quote genes=SLC30A8 pert=NONE quote_sha256=05bc4e3b835903855e991368cbbc9b91232e6cf37407b9a67f571cea8c9a2d16]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41020949 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=05bc4e3b835903855e991368cbbc9b91232e6cf37407b9a67f571cea8c9a2d16]",
       "focal_arm_id": "pmid41020949_arm1",
       "comparator_arm_id": null,
       "p_value_relation": "=",
@@ -551,7 +534,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Unspecified_In_Source_Abstract (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Unspecified_In_Source_Abstract (Tier_1_Human_InVivo)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -561,7 +544,7 @@
     {
       "interaction_id": "pmid41020949_int1",
       "source_figure_or_table": "Fig. 3",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
       "modifier_variable_Z": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen vs. Condition_2",
       "modifier_class": "Z4_Metabolic_Glucose_or_ER_Secretory_Load",
@@ -587,7 +570,7 @@
     {
       "interaction_id": "pmid41020949_int3",
       "source_figure_or_table": "Results para 13",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
       "modifier_variable_Z": "Regime dependency on Biphasic_GSIS_and_Calcium_Coupling",
       "modifier_class": "Z2_Genetic_Background_Zygosity_or_Surface_MFI_Dose",
@@ -631,7 +614,7 @@
         "complementary_lever_needed": "Empirical head-to-head comparison required"
       },
       {
-        "arm_or_intervention": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+        "arm_or_intervention": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
         "residual_loss_or_limitation": "[REDACTED_NON_OA_EXCERPT: see PMID:41020949 field=omitted_text quote_sha256=41c925b7ab6f03b7dd0ebb4685ccf54fc06a0866e493a5f68f6786735c065a55]",
         "escape_mechanism_identified": "[REDACTED_NON_OA_EXCERPT: see PMID:41020949 field=omitted_text quote_sha256=d8113907f3892cc462502076f62214aeae2bdfe03313e2c4f0d7d1de140c35a6]",
         "complementary_lever_needed": "Empirical head-to-head comparison required"

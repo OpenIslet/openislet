@@ -3,7 +3,7 @@
 """
 IIP-0080 / DEC-162 / GY-042 (`OFFGRID_GUARD_031`):
 Track 2 v2 Shared `PGK1_300` Switch-Promoter Audit, Full `phi_inc in [0, 1]` &
-All-Couplings Comonotone Sensitivity Replay, and Fail-Closed Additive `G48-02`
+Maximum Mixing and Nested H1-H3 Sensitivity Replay, and Fail-Closed Additive `G48-02`
 Paired-Clone Reporting Verifier.
 
 Pure Python stdlib ONLY, ZERO `ast.Assert` nodes, ZERO bare `except:` handlers,
@@ -20,13 +20,15 @@ immutable Track 2 v2 wave preservation:
      `phi_inc in {0.00, 0.25, 0.50, 0.75, 1.00}` (holding common-shock ceilings
      `c_k`, H2 auto/allo coupling `phi_c = 0.25`, and 5-arm Arm-Z couplings
      `(phi_z_h1=0.55, phi_z_h2=0.80, phi_z_h3=0.80)` fixed) AND computes the
-     companion `all_couplings_comonotone_upper_bound` (`phi_inc = phi_c = 1.0`,
-     plus `phi_z_h1 = phi_z_h2 = phi_z_h3 = 1.0` on Arm-Z scenarios) for all 10
+     maximum within-model mixing-weight sensitivity (independent cross-block
+     residuals) and separate nested H1-H3 comonotone comparator (one independent
+     uniform per hurdle shared across arms), both with fixed H4, for all 10
      canonical non-AE `Model 1b` scenarios, asserting `0.000000 pp` exact parity
      at `phi_inc = 0.25` and `0.50` against `ws7_open80_receipt.json`, single-
      rounded deltas from unrounded `modular_exact_pct` / `locked_exact_pct`,
      monotonicity, exact 2-arm affine linearity (`|d2| < 1e-12`), and smooth
-     multi-arm convexity.
+     multi-arm convexity. A separate O-miR reporting check replays six staged
+     attribution gaps from unrounded inputs without modifying the WS7 archive.
   3. Audits `scripts/verify_track2_v2_open80.py` source code (`G48-02` = 0,
      `PGK1` = 5 all `DIAG_OSH1_PGK1_VTCN1_PD4`, `phi_0p75` = 0, `1.0 - phi` = 3)
      and audits exact nucleotide DNA in `ws3_public_section9p1_metadata.json`:
@@ -76,8 +78,8 @@ DEFAULT_RECEIPT_REL = "data/extracted/iip0080_shared_switch_promoter_phi_sensiti
 
 FROZEN_SHA256_PINS: Dict[str, str] = {
     "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
-    "scripts/rank_islet1_stacks.py": "c05d5fe606219e88a72ca8de49cb97bf1d2a4760d595e5eacb690c714a9e357e",
-    "scripts/verify_track2_v2_open80.py": "d15a22a28d4595d931f8e499106674602887fa6c626b4610de6304c1e5184e53",
+    "scripts/rank_islet1_stacks.py": "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85",
+    "scripts/verify_track2_v2_open80.py": "8490c7b2ffe1fa9c96b684bb88dedb03fa1dd351fb6faae88f61d737dbe5d61b",
     "data/extracted/ws7_open80_receipt.json": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
     "data/extracted/ws3_public_section9p1_metadata.json": "24582cbe37dd243bc879eb844d41382951940962b8c2ecdd1e9f31abd0af7d7f",
     "data/extracted/ws6_4a_openv3_results.json": "613bc7b28f07bbaddc9cb27c03965f514d10e1d9402ccd56ce17e93c613a34c6",
@@ -643,21 +645,120 @@ def audit_gy042_graveyard_entry(repo_root: Path) -> Dict[str, Any]:
     }
 
 
-def replay_track2_v2_phi_sensitivity(repo_root: Path) -> Dict[str, Any]:
+def _nested_hurdle(marginals: Sequence[float]) -> Dict[int, float]:
+    """Arm i succeeds exactly when one shared uniform is <= its marginal."""
+    require(all(0.0 <= p <= 1.0 for p in marginals), "Invalid nested marginal")
+    cuts = sorted({0.0, 1.0, *marginals})
+    mass = {
+        sum(1 << i for i, p in enumerate(marginals) if p >= hi): hi - lo
+        for lo, hi in zip(cuts, cuts[1:])
+    }
+    require(abs(math.fsum(mass.values()) - 1.0) < 1e-12, "Nested mass drift")
+    for i, p in enumerate(marginals):
+        for j in range(i + 1):  # Diagonal checks each marginal too.
+            pair = (1 << i) | (1 << j)
+            joint = math.fsum(w for mask, w in mass.items() if mask & pair == pair)
+            require(abs(joint - min(p, marginals[j])) < 1e-12, f"Nested pair drift at {i}, {j}")
+    return mass
+
+
+def _nested_h1_h3_percentages(
+    arms: Sequence[Mapping[str, Any]], h4: Mapping[str, Any]
+) -> Tuple[float, float]:
+    """Independent draws across hurdles, nested arms within H1-H3, frozen route law at H4."""
+    survivors = {(1 << len(arms)) - 1: 1.0}
+    for hurdle in ("h1", "h2", "h3"):
+        law = _nested_hurdle([float(arm[hurdle]) for arm in arms])
+        combined: Dict[int, float] = {}
+        for mask, w in survivors.items():
+            for passing, v in law.items():
+                joint = mask & passing
+                combined[joint] = combined.get(joint, 0.0) + w * v
+        survivors = combined
+
+    modular, locked = [], []
+    for mask, weight in enumerate(h4["d_route"]):
+        routes = {r for i, r in enumerate(h4["routes"]) if mask & (1 << i)}
+        mod = sum(1 << i for i, a in enumerate(arms) if routes.intersection(a["routes"]))
+        lock = sum(1 << i for i, a in enumerate(arms) if a["home"] in routes)
+        modular.append(weight * math.fsum(w for m, w in survivors.items() if m & mod))
+        locked.append(weight * math.fsum(w for m, w in survivors.items() if m & lock))
+    p_mod, p_lock = math.fsum(modular), math.fsum(locked)
+    require(0.0 <= p_lock <= p_mod + 1e-12 and p_mod <= 1.0 + 1e-12, "Invalid nested portfolio")
+    return 100.0 * p_mod, 100.0 * p_lock
+
+
+def _earned_inputs(repo_root: Path) -> Tuple[Any, Mapping[str, Any], Mapping[str, Any]]:
     ws7_mod, _ = _load_ws7_module(repo_root)
     ws6_path = repo_root / "data" / "extracted" / "ws6_4a_openv3_results.json"
     receipt_path = repo_root / "data" / "extracted" / "ws7_open80_receipt.json"
 
     ws6_ing = ws7_mod.ingest_and_verify_ws6_4a_json(ws6_path)
-    h4_1b = ws6_ing["recomputed_h4_distributions"]["4R_TwoGate_c4u0p960__model_1b_plus_4a"]
     receipt = _load_json_strict(receipt_path)
-    earned_root = receipt["earned_track2_v2_iip0073_0076"]
+    return ws7_mod, ws6_ing["recomputed_h4_distributions"], receipt["earned_track2_v2_iip0073_0076"]
 
+
+def replay_omir_gap_reporting(repo_root: Path) -> Dict[str, Any]:
+    """Recompute the staged O-miR attribution gap before rounding either operand."""
+    ws7, h4_laws, earned = _earned_inputs(repo_root)
+    staged = earned["conditional_staged_follow_on_5arm"]
+    full = staged["scenarios"]["E3_Staged_5Arm_FollowOn_ZD"]
+    reduced = staged["sensitivities"]["E3_Staged_4Arm_without_OmiR_ZD"]
+    archived = staged["fixed_joint_exclusive_vs_rebuilt_4arm_contrast"]
+    arm = "O-miR-Open"
+
+    def evaluate(sc: Mapping[str, Any], law: Mapping[str, Any], phi: float) -> Dict[str, Any]:
+        return ws7.evaluate_earned_track2_v2_portfolio(
+            scenario_id=sc["code"],
+            arms=[dict(sc["arm_marginals"][nm], name=nm) for nm in sc["arm_names"]],
+            route_names=law["routes"],
+            d4_route=law["d_route"],
+            drug_regimen=sc["drug_regimen"],
+            declared_drugs=sc["declared_drugs"],
+            phi_inc=phi,
+            phi_c=0.25,
+            enforce_pre_g48_allo_r4_hold=True,
+            return_joint_distributions=True,
+            **sc["ceilings"],
+        )
+
+    rows: Dict[str, Any] = {}
+    for model in ("fixed_c4u0p950_baseline", "model_1a_conservative", "model_1b_central"):
+        source = full["ws6_source_model_keys"][model]
+        law = h4_laws[source.get("ws7_recomputed_outcome_key", source["ws6_source_scenario_id"])]
+        rows[model] = {}
+        for key, phi in (("phi_0p25", 0.25), ("phi_0p50", 0.50)):
+            full_result = evaluate(full, law, phi)
+            reduced_result = evaluate(reduced, law, phi)
+            joint = full_result["_joint_distributions"]
+            exclusive = 100.0 * joint["d1234_mod"][1 << joint["arm_names"].index(arm)]
+            contrast = full_result["modular_exact_pct"] - reduced_result["modular_exact_pct"]
+            gap = abs(contrast - exclusive)
+            frozen = archived[model][key]
+            require(
+                full_result["modular_pct"] == full[model][key]["modular_pct"]
+                and reduced_result["modular_pct"] == reduced[model][key]["modular_pct"]
+                and round(exclusive, 4) == frozen["fixed_joint_exclusive_arm_pp"][arm]
+                and round(contrast, 4) == frozen["rebuilt_4arm_scenario_contrasts_pp"][arm],
+                f"O-miR attribution input drift for {model} {key}",
+            )
+            rows[model][key] = {
+                "fixed_joint_exclusive_pp": round(exclusive, 10),
+                "rebuilt_removal_contrast_pp": round(contrast, 10),
+                "abs_diff_pp": round(gap, 4),
+                "archived_ws7_abs_diff_pp": frozen["abs_diff_exclusive_vs_rebuilt_pp"][arm],
+            }
+    return rows
+
+
+def replay_track2_v2_phi_sensitivity(repo_root: Path) -> Dict[str, Any]:
+    ws7_mod, h4_laws, earned_root = _earned_inputs(repo_root)
+    h4_1b = h4_laws["4R_TwoGate_c4u0p960__model_1b_plus_4a"]
     scenarios_out: Dict[str, Dict[str, Any]] = {}
     all_parity_ok = True
     all_monotone_ok = True
     all_shape_ok = True
-    all_comonotone_le_phi_inc_1p00 = True
+    all_maximum_mixing_le_phi_inc_1p00 = True
 
     for code, tier_key, container_key in CANONICAL_SCENARIO_SPECS:
         sc = earned_root[tier_key][container_key][code]
@@ -703,15 +804,15 @@ def replay_track2_v2_phi_sensitivity(repo_root: Path) -> Dict[str, Any]:
                 "locked_exact_pct": round(lock_exact, 8),
             }
 
-        # Companion true all-couplings comonotone upper bound (phi_inc=1.0, phi_c=1.0, and phi_z=1.0 if Arm-Z present)
-        comono_ceilings = dict(ceilings)
+        # Maximum WS7 mixing weights still leave independent cross-block residuals.
+        max_mix_ceilings = dict(ceilings)
         has_arm_z = any(bool(a.get("is_ep_z")) for a in arms)
         if has_arm_z:
-            comono_ceilings["phi_z_h1"] = 1.0
-            comono_ceilings["phi_z_h2"] = 1.0
-            comono_ceilings["phi_z_h3"] = 1.0
-        out_comono = ws7_mod.evaluate_earned_track2_v2_portfolio(
-            scenario_id=f"IIP0080_{code}_all_couplings_comonotone",
+            max_mix_ceilings["phi_z_h1"] = 1.0
+            max_mix_ceilings["phi_z_h2"] = 1.0
+            max_mix_ceilings["phi_z_h3"] = 1.0
+        out_max_mix = ws7_mod.evaluate_earned_track2_v2_portfolio(
+            scenario_id=f"IIP0080_{code}_maximum_mixing",
             arms=arms,
             route_names=h4_1b["routes"],
             d4_route=h4_1b["d_route"],
@@ -720,12 +821,14 @@ def replay_track2_v2_phi_sensitivity(repo_root: Path) -> Dict[str, Any]:
             phi_inc=1.0,
             phi_c=1.0,
             enforce_pre_g48_allo_r4_hold=True,
-            **comono_ceilings,
+            **max_mix_ceilings,
         )
-        comono_mod_exact = float(out_comono["modular_exact_pct"])
-        comono_lock_exact = float(out_comono["locked_exact_pct"])
-        if comono_mod_exact > exact_mod_seq[4] + 1e-12:
-            all_comonotone_le_phi_inc_1p00 = False
+        max_mix_mod_exact = float(out_max_mix["modular_exact_pct"])
+        max_mix_lock_exact = float(out_max_mix["locked_exact_pct"])
+        if max_mix_mod_exact > exact_mod_seq[4] + 1e-12:
+            all_maximum_mixing_le_phi_inc_1p00 = False
+
+        nested_mod, nested_lock = _nested_h1_h3_percentages(arms, h4_1b)
 
         # Exact 0.000000 pp parity against frozen ws7_open80_receipt.json at phi_inc=0.25 and 0.50
         pinned_25_mod = float(sc["phi_0p25"]["modular_pct"])
@@ -780,19 +883,27 @@ def replay_track2_v2_phi_sensitivity(repo_root: Path) -> Dict[str, Any]:
             "delta_phi_inc_0p25_to_0p75_modular_pp": round(exact_mod_seq[3] - exact_mod_seq[1], 4),
             "delta_phi_inc_0p50_to_1p00_locked_pp": round(exact_lock_seq[4] - exact_lock_seq[2], 4),
             "delta_phi_inc_0p00_to_1p00_locked_pp": round(exact_lock_seq[4] - exact_lock_seq[0], 4),
-            "all_couplings_comonotone_upper_bound": {
+            "maximum_within_model_mixing": {
                 "couplings_set_to_1p00": (
                     ["phi_inc", "phi_c", "phi_z_h1", "phi_z_h2", "phi_z_h3"]
                     if has_arm_z
                     else ["phi_inc", "phi_c"]
                 ),
-                "modular_pct": float(out_comono["modular_pct"]),
-                "modular_exact_pct": round(comono_mod_exact, 8),
-                "locked_pct": float(out_comono["locked_pct"]),
-                "locked_exact_pct": round(comono_lock_exact, 8),
-                "delta_vs_phi_inc_0p50_modular_pp": round(comono_mod_exact - exact_mod_seq[2], 4),
-                "gap_below_phi_inc_1p00_modular_pp": round(comono_mod_exact - exact_mod_seq[4], 4),
-                "delta_vs_phi_inc_0p50_locked_pp": round(comono_lock_exact - exact_lock_seq[2], 4),
+                "modular_pct": float(out_max_mix["modular_pct"]),
+                "modular_exact_pct": round(max_mix_mod_exact, 8),
+                "locked_pct": float(out_max_mix["locked_pct"]),
+                "locked_exact_pct": round(max_mix_lock_exact, 8),
+                "delta_vs_phi_inc_0p50_modular_pp": round(max_mix_mod_exact - exact_mod_seq[2], 4),
+                "gap_below_phi_inc_1p00_modular_pp": round(max_mix_mod_exact - exact_mod_seq[4], 4),
+                "delta_vs_phi_inc_0p50_locked_pp": round(max_mix_lock_exact - exact_lock_seq[2], 4),
+            },
+            "nested_h1_h3_comonotone": {
+                "modular_pct": round(nested_mod, 4),
+                "modular_exact_pct": round(nested_mod, 8),
+                "locked_pct": round(nested_lock, 4),
+                "locked_exact_pct": round(nested_lock, 8),
+                "delta_vs_maximum_mixing_modular_pp": round(nested_mod - max_mix_mod_exact, 8),
+                "pairwise_minimum_checks_per_hurdle": len(arms) * (len(arms) - 1) // 2,
             },
             "first_differences_modular_pp": [round(x, 8) + 0.0 for x in d1_raw],
             "second_differences_modular_pp": [round(x, 8) + 0.0 for x in d2_raw],
@@ -812,17 +923,19 @@ def replay_track2_v2_phi_sensitivity(repo_root: Path) -> Dict[str, Any]:
         "all_pinned_parity_exact_zero_drift": all_parity_ok,
         "all_scenarios_monotone_non_increasing": all_monotone_ok,
         "all_curve_shapes_verified": all_shape_ok,
-        "all_comonotone_bounds_le_phi_inc_1p00": all_comonotone_le_phi_inc_1p00,
+        "all_maximum_mixing_le_phi_inc_1p00": all_maximum_mixing_le_phi_inc_1p00,
         "modeling_scope_note": (
             "The primary phi_inc grid is a within-incumbent Fréchet mixing sensitivity sweep "
             "across Hurdles 1-3 in scripts/verify_track2_v2_open80.py holding common-shock "
             "ceilings c_k, H2 auto/allo coupling phi_c = 0.25, and 5-arm Arm-Z couplings "
             "(phi_z_h1=0.55, phi_z_h2=0.80, phi_z_h3=0.80) fixed (on E3_Earned_2Arm_noX_ZD, "
             "phi_inc enters Hurdle 3 only because O-Null h1 == c1_psc and H2 auto/allo is governed "
-            "by phi_c = 0.25). Each scenario additionally publishes an explicit companion "
-            "all_couplings_comonotone_upper_bound setting phi_inc = phi_c = 1.0 (and phi_z = 1.0 "
-            "on Arm-Z scenarios) to bound the full comonotone correlation floor inside the 4-hurdle "
-            "model while Gate 48 remains a Stage-0 conditioning event (+0.00 pp live odds)."
+            "by phi_c = 0.25). The maximum within-model mixing-weight sensitivity sets "
+            "phi_inc = phi_c = 1.0 (and phi_z = 1.0 where applicable), retaining independent "
+            "cross-block residuals. The separate nested H1-H3 comonotone comparator uses one "
+            "independent uniform per hurdle shared across arms, preserving each marginal. "
+            "Both retain the fixed Model 1b H4 law. Neither gives a universal probability bound. "
+            "Gate 48 remains a Stage-0 conditioning event (+0.00 pp live odds)."
         ),
         "scenarios": scenarios_out,
     }
@@ -2039,7 +2152,7 @@ def build_verification_receipt(repo_root: Path) -> Dict[str, Any]:
         and phi_replay["all_pinned_parity_exact_zero_drift"]
         and phi_replay["all_scenarios_monotone_non_increasing"]
         and phi_replay["all_curve_shapes_verified"]
-        and phi_replay["all_comonotone_bounds_le_phi_inc_1p00"]
+        and phi_replay["all_maximum_mixing_le_phi_inc_1p00"]
         and self_tests["all_passed"]
     )
 
@@ -2060,6 +2173,7 @@ def build_verification_receipt(repo_root: Path) -> Dict[str, Any]:
         "ws3_pgk1_sequence_identity_audit": seq_audit,
         "gy042_graveyard_audit": gy042_audit,
         "track2_v2_phi_sensitivity_replay": phi_replay,
+        "staged_omir_single_rounding_report": replay_omir_gap_reporting(repo_root),
         "g48_02_paired_reporting_self_tests": {
             "total": self_tests["total"],
             "passed": self_tests["passed"],

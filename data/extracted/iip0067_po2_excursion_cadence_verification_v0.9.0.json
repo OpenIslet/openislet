@@ -4,11 +4,11 @@
   "contribution_id": "IIP-0067",
   "decision_id": "DEC-148",
   "overall_status": "PASSED",
-  "self_tests_passed": 30,
-  "self_tests_total": 30,
+  "self_tests_passed": 31,
+  "self_tests_total": 31,
   "live_odds_delta_pp": 0.0,
   "zero_lims_touch_wetlab_contract_not_imported": true,
-  "side_contract_sha256": "cb9db61d8ed9c144309b9f3f740b2c1d1ec3a56ca62b0621ccab44e3e8c3726c",
+  "side_contract_sha256": "19cfe5f669c11825a005f35cba8ac8f6a685d2e7a0df2c945bf186062cb85a3c",
   "fvm_decimation_summary": {
     "published_json_granularity": "data/extracted/iip0045_cao2_coupled_gate31_verification_v0.8.0.json stores 6 discrete sampled hours (0, 12, 18, 24, 36, 60 h) per BPR-14 branch rather than a 73-point hourly vector; maintainer ran the exact 3D FVM solver directly across the full 0-72 h bridge to pin crossings to 1.0 h precision.",
     "corner_68h_att0p70_60h_branch": {
@@ -195,6 +195,11 @@
       "test": "T30_p05_g31_g44_binding_mismatch_hard_stop",
       "passed": true,
       "detail": "lot=FAIL_HARD_STOP_GATE_44_PO2_EXCURSION_OR_FLOOR, d99=FAIL_HARD_STOP_GATE_44_PO2_EXCURSION_OR_FLOOR"
+    },
+    {
+      "test": "T31_multisite_raw_min_used_for_15mmhg_and_10mmhg_both_directions",
+      "passed": true,
+      "detail": "15_up=3, 10_up=3, 15_dn=0, 10_dn=0"
     }
   ]
 }

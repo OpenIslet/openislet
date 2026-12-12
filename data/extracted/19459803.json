@@ -16,7 +16,7 @@
       "Pillar2_Immune_Cloaking_Autoantigen_Neoantigen_Stealth",
       "Pillar4_Engraftment_Vascularization_Oxygenation_Devices"
     ],
-    "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+    "max_biological_fidelity_tier": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
   },
   "screening_decision": {
     "included": true,
@@ -32,7 +32,7 @@
       "sample_size_n": null,
       "sample_size_unit": null,
       "gate1_substrate_and_differentiation": {
-        "cell_source_class": "Primary_Human_Islet",
+        "cell_source_class": "Mixed_Species",
         "cell_line_id": null,
         "donor_hla_profile": null,
         "protocol_backbone": null,
@@ -47,7 +47,7 @@
       },
       "gate2_3_4_genetic_and_epitope_edits": [],
       "gate5_engraftment_niche": {
-        "transplant_site": "Unspecified_InVivo_or_Source_Site",
+        "transplant_site": "Portal_Vein_Intrahepatic",
         "prevascularization_lead_time_days": null,
         "in_dish_vascular_assembly": "None_Avascular_Islet",
         "oxygen_bridge_72h_carrier": "None",
@@ -117,13 +117,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Mouse intraportal allo-islet transplant (rodent panel)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "In contrast, a single infusion of lipo-TM led to euglycemia in 83% of recipients (p = 0.0019).",
       "focal_arm_id": "pmid19459803_arm1",
@@ -148,7 +148,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Mouse intraportal allo-islet transplant (rodent panel) (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -169,17 +169,17 @@
       "measurement_unit": "qualitative_statement",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Protective_or_Improved",
+      "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Background clinical IBMIR rationale",
         "Z3_immune_effector_and_stressor_pathway": "Complement_or_IBMIR_Coagulation_Block",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "No_direct_specimen_observation"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:19459803 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=f032cab0752cf9410407eb77dad7f3a0a0d3ffee729ef6168c82ec8be5a6b882]",
       "focal_arm_id": "pmid19459803_arm1",
@@ -204,7 +204,7 @@
         "comparator_label": null,
         "endpoint_name": "Complement_or_IBMIR_Coagulation_Block",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Background clinical IBMIR rationale (No_direct_specimen_observation)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -225,17 +225,17 @@
       "measurement_unit": "qualitative_statement",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Protective_or_Improved",
+      "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Author postulate (non-measured)",
         "Z3_immune_effector_and_stressor_pathway": "Allo_T_Cell_or_DSA_Survival",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "No_direct_specimen_observation"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:19459803 field=verbatim_evidence_quote genes=CD55,CD59,THBD pert=NONE quote_sha256=6754967706ec38373719fabd01ac7a611700739b63a8072bec726705ffb4b934]",
       "focal_arm_id": "pmid19459803_arm1",
@@ -260,7 +260,7 @@
         "comparator_label": null,
         "endpoint_name": "Allo_T_Cell_or_DSA_Survival",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Author postulate (non-measured) (No_direct_specimen_observation)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -285,13 +285,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Mouse intraportal allo-islet transplant (rodent panel)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "In the absence of treatment, conversion to euglycemia was observed among 29% of mice receiving 250 allo-islets.",
       "focal_arm_id": "pmid19459803_arm1",
@@ -316,7 +316,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Mouse intraportal allo-islet transplant (rodent panel) (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -341,13 +341,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Mouse intraportal allo-islet transplant (rodent panel)",
         "Z3_immune_effector_and_stressor_pathway": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:19459803 field=verbatim_evidence_quote genes=CD55,CD59,THBD pert=NONE quote_sha256=e99d0e90a56cf6dfc076796f93afea971eb1365b281875996336f71d759cf630]",
       "focal_arm_id": "pmid19459803_arm1",
@@ -372,7 +372,7 @@
         "comparator_label": null,
         "endpoint_name": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Mouse intraportal allo-islet transplant (rodent panel) (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -397,13 +397,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Human islets in human whole blood IBMIR assay (Tier_2B)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:19459803 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=8fd0a5aa3772566ef5a99fb11d5373e0d9293ffef87704d26ce5f5722cf2c86b]",
       "focal_arm_id": "pmid19459803_arm1",
@@ -428,7 +428,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Human islets in human whole blood IBMIR assay (Tier_2B) (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -453,13 +453,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Mouse intraportal allo-islet conclusion (rodent panel)",
         "Z3_immune_effector_and_stressor_pathway": "Allo_T_Cell_or_DSA_Survival",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:19459803 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=36c69527f658e19d95130d0000df77faf183d9f7268b83e79453066a245de535]",
       "focal_arm_id": "pmid19459803_arm1",
@@ -484,7 +484,7 @@
         "comparator_label": null,
         "endpoint_name": "Allo_T_Cell_or_DSA_Survival",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Mouse intraportal allo-islet conclusion (rodent panel) (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }

@@ -17,7 +17,8 @@
       "Pillar2_Immune_Cloaking_Autoantigen_Neoantigen_Stealth",
       "Pillar4_Engraftment_Vascularization_Oxygenation_Devices"
     ],
-    "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+    "max_biological_fidelity_tier": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture",
+    "evidence_scope_limits": "TIER2B_HUMAN_MICROFLUIDIC_GINS_ORGANOIDS: Human gastric insulin-secreting organoids (GINS, iPSC/gastric-derived, not primary mature islets) evaluated under engineered human Avatar Teff microfluidic co-culture (Tier_2B)."
   },
   "screening_decision": {
     "included": true,
@@ -116,7 +117,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
       "verbatim_evidence_quote": "In same-donor comparisons with induced pluripotent stem cell-derived islets (iPSC-islets), GINS displayed robust glucose responsiveness and reduced expression of key T1D autoantigens.",
       "focal_arm_id": "pmid42523425_arm1",
@@ -141,7 +142,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "iPSC_healthy_donor (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "iPSC_healthy_donor (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -172,7 +173,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42523425 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=91c6986a3d40f51697c68da439c2a7ab3a53c1d8ed52013bf5bcc4571c6eed4d]",
       "focal_arm_id": "pmid42523425_arm1",
@@ -197,7 +198,7 @@
         "comparator_label": null,
         "endpoint_name": "Surface_HLA_or_Transgene_Expression_Level",
         "timepoint": null,
-        "population_or_model": "iPSC_healthy_donor (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "iPSC_healthy_donor (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -228,7 +229,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42523425 field=verbatim_evidence_quote genes=CD274 pert=GOF_OE quote_sha256=9fc5c5776621e615aab7331afe772c005103d755c6769326f25a68727adc280e]",
       "focal_arm_id": "pmid42523425_arm1",
@@ -253,7 +254,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "iPSC_healthy_donor (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "iPSC_healthy_donor (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -284,7 +285,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42523425 field=verbatim_evidence_quote genes=CD274 pert=NONE quote_sha256=211192423d3907237163410f11fc9b03f3ab9806e0ac54bdb3a4027e8372bba7]",
       "focal_arm_id": "pmid42523425_arm1",
@@ -309,7 +310,7 @@
         "comparator_label": null,
         "endpoint_name": "Allo_T_Cell_or_DSA_Survival",
         "timepoint": null,
-        "population_or_model": "iPSC_healthy_donor (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "iPSC_healthy_donor (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -340,7 +341,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42523425 field=verbatim_evidence_quote genes=CD274 pert=NONE quote_sha256=3acc0d9787fc972e515770695ca807737455102fa333e354e794204dbc4bb554]",
       "focal_arm_id": "pmid42523425_arm1",
@@ -365,7 +366,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "iPSC_healthy_donor (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "iPSC_healthy_donor (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -396,7 +397,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42523425 field=verbatim_evidence_quote genes=CD274 pert=NONE quote_sha256=cec9f88570a4b765c8387df735a8bdcd9d9d8c1cb9545aabf89296d89c205652]",
       "focal_arm_id": "pmid42523425_arm1",
@@ -421,7 +422,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "iPSC_healthy_donor (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "iPSC_healthy_donor (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -452,7 +453,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42523425 field=verbatim_evidence_quote genes=CD274 pert=NONE quote_sha256=73656adf4579afdbc6c56464024c71d8de7cfe4f17b69d1506d09b6039e175da]",
       "focal_arm_id": "pmid42523425_arm1",
@@ -477,7 +478,7 @@
         "comparator_label": null,
         "endpoint_name": "Allo_T_Cell_or_DSA_Survival",
         "timepoint": null,
-        "population_or_model": "iPSC_healthy_donor (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "iPSC_healthy_donor (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }

@@ -74,8 +74,8 @@ FROZEN_SHA256_PINS: Dict[str, str] = {
     "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
     "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
     "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f",
-    "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json": "200adc3881c3f870905e4a184954742b3f784620d623ba36bd18cac27e5fe417",
-    "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
+    "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json": "2003eab3e9e41e7752498029e781ea21f39b257a2d9cfcb809bfe6f7f794ad1c",
+    "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea",
 }
 EXPECTED_PLAYBOOK_SEC4120_SHA256 = "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8"
 
@@ -891,13 +891,37 @@ def evaluate_gate32_debris_recall(observation: Mapping[str, Any]) -> Dict[str, A
             f"Part B submitted donors {sorted(seen_ids)} do not match enrollment_roster INCLUDED_IN_ASSAY set {sorted(enrolled_included_ids)}."
         )
         return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
-    if len(enrolled_included_ids) / len(enrolled_list) < 0.50:
-        reasons.append(
-            f"Part B enrollment inclusion rate {len(enrolled_included_ids)}/{len(enrolled_list)} < 50% (excessive pre-assay attrition)."
-        )
-        return _result("HOLD_INSUFFICIENT_BASELINE_RECALL", 2, 0.0, False, {})
 
+    # R2-MATH-02: Compute schema-neutral donor membership digest & verify optional Gate-30 cross-gate roster
+    enrolled_donor_ids_sha256 = hashlib.sha256(
+        json.dumps(sorted(enrolled_seen), separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    g30_partb = part_b.get("gate30_preregistered_roster")
+    g30_top = observation.get("gate30_preregistered_roster")
+    if g30_partb is not None and g30_top is not None and g30_partb != g30_top:
+        reasons.append("Conflicting gate30_preregistered_roster objects between top-level and part_b_six_arm_deconvolution.")
+        return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
+    g30_roster_obj = g30_partb if g30_partb is not None else g30_top
+    gate30_cohort_pairing_verified = False
+    gate30_cohort_pairing_status = "EXTERNAL_QA_PREREQUISITE_NOT_SOFTWARE_VERIFIED"
+    gate30_roster_sha256: Optional[str] = None
+    if g30_roster_obj is not None:
+        g30_sha, g30_ids, g30_err = _compute_gate30_donor_roster_sha256(g30_roster_obj)
+        if g30_err is not None or g30_sha is None or g30_ids is None:
+            reasons.append(f"Part B Gate-30 cohort pairing verification failed: {g30_err}")
+            return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
+        if set(g30_ids) != enrolled_seen:
+            reasons.append(
+                f"Part B enrolled_donors {sorted(enrolled_seen)} do not match committed Gate-30 roster_donor_ids {sorted(g30_ids)}."
+            )
+            return _result("HOLD_INVALID_OR_MISSING_INPUT", 2, 0.0, False, {})
+        gate30_cohort_pairing_verified = True
+        gate30_cohort_pairing_status = "VERIFIED_AGAINST_GATE30_PREREGISTERED_ROSTER"
+        gate30_roster_sha256 = g30_sha
+
+    enrollment_inclusion_frac = len(enrolled_included_ids) / len(enrolled_list)
     valid_frac = len(valid_f_vals) / len(donors)
+    valid_of_enrolled_frac = len(valid_f_vals) / len(enrolled_list)
     derived: Dict[str, Any] = {
         "part_a_panel_total_lines": n_panel_total,
         "part_a_panel_unblocked_lines": k_unblocked_total,
@@ -907,9 +931,15 @@ def evaluate_gate32_debris_recall(observation: Mapping[str, Any]) -> Dict[str, A
         "part_b_enrolled_donors_total": len(enrolled_list),
         "part_b_enrolled_excluded_or_missing_ids": enrolled_excluded_or_missing,
         "enrollment_roster_sha256": roster_sha.lower(),
+        "enrolled_donor_ids_sha256": enrolled_donor_ids_sha256,
+        "gate30_cohort_pairing_verified": gate30_cohort_pairing_verified,
+        "gate30_cohort_pairing_status": gate30_cohort_pairing_status,
+        "gate30_roster_sha256": gate30_roster_sha256,
         "part_b_rostered_donors": len(donors),
+        "part_b_enrollment_inclusion_fraction": round(enrollment_inclusion_frac, 4),
         "part_b_valid_baseline_recall_donors": len(valid_f_vals),
         "part_b_valid_baseline_recall_fraction": round(valid_frac, 4),
+        "part_b_valid_of_enrolled_fraction": round(valid_of_enrolled_frac, 4),
         "part_b_valid_dq25_donors": valid_dq25_count,
         "part_b_valid_dq8_donors": valid_dq8_count,
         "part_b_invalid_baseline_recall_donor_ids": invalid_baseline_donor_ids,
@@ -921,6 +951,12 @@ def evaluate_gate32_debris_recall(observation: Mapping[str, Any]) -> Dict[str, A
             "native-HLA autologous debris bridging before full Channel-A extrapolation (REM-28)."
         ),
     }
+
+    if enrollment_inclusion_frac < 0.50:
+        reasons.append(
+            f"Part B enrollment inclusion rate {len(enrolled_included_ids)}/{len(enrolled_list)} < 50% (excessive pre-assay attrition)."
+        )
+        return _result("HOLD_INSUFFICIENT_BASELINE_RECALL", 2, 0.0, False, derived)
 
     if flare_donor_ids:
         reasons.append(
@@ -936,11 +972,19 @@ def evaluate_gate32_debris_recall(observation: Mapping[str, Any]) -> Dict[str, A
         )
         return _result("HOLD_SHIELD_CYTOTOXIC_BELOW_PAN_CLASS_II_FLOOR", 2, 0.0, False, derived)
 
-    # Fail-closed baseline recall validity floor BEFORE reading suppression (Policy Default #6: >=6 valid, >=50%, >=3 DQ2.5, >=3 DQ8)
-    if len(valid_f_vals) < 6 or valid_frac < 0.50 or valid_dq25_count < 3 or valid_dq8_count < 3:
+    # Fail-closed baseline recall validity floor BEFORE reading suppression (Policy Default #6 + R2-MATH-02:
+    # >=6 valid, >=50% of included, >=50% of total enrolled, >=3 DQ2.5, >=3 DQ8)
+    if (
+        len(valid_f_vals) < 6
+        or valid_frac < 0.50
+        or valid_of_enrolled_frac < 0.50
+        or valid_dq25_count < 3
+        or valid_dq8_count < 3
+    ):
         reasons.append(
-            f"Cohort failed baseline validity/stratification floor: {len(valid_f_vals)}/{len(donors)} valid "
-            f"({100.0 * valid_frac:.1f}%, require >= 6 and >= 50%), valid DQ2.5={valid_dq25_count} (require >= 3), "
+            f"Cohort failed baseline validity/stratification floor: {len(valid_f_vals)}/{len(donors)} valid of included "
+            f"({100.0 * valid_frac:.1f}%, require >= 6 and >= 50%), {len(valid_f_vals)}/{len(enrolled_list)} valid of enrolled "
+            f"({100.0 * valid_of_enrolled_frac:.1f}%, require >= 50%), valid DQ2.5={valid_dq25_count} (require >= 3), "
             f"valid DQ8={valid_dq8_count} (require >= 3) to prevent PBMC false-clean passes per PMID:27920090."
         )
         return _result("HOLD_INSUFFICIENT_BASELINE_RECALL", 2, 0.0, False, derived)
@@ -1026,6 +1070,83 @@ def _build_donor(
             "pan_class_ii_ceiling": pan_ii,
         },
     }
+
+
+def _compute_gate30_donor_roster_sha256(
+    roster_obj: Mapping[str, Any],
+) -> Tuple[Optional[str], Optional[List[str]], Optional[str]]:
+    """
+    Validate a Gate-30 pre-registered donor roster object against verify_iip0042's exact
+    _shield_compute_donor_roster_sha256 schema (R2-MATH-02).
+    Returns (verified_roster_sha256, roster_donor_ids, error_reason).
+    """
+    if not isinstance(roster_obj, Mapping):
+        return None, None, "gate30_preregistered_roster must be an object."
+    raw_sha = roster_obj.get("roster_sha256")
+    if (
+        not isinstance(raw_sha, str)
+        or len(raw_sha) != 64
+        or not all(c in "0123456789abcdef" for c in raw_sha)
+    ):
+        return None, None, f"gate30_preregistered_roster.roster_sha256 must be lowercase 64-hex, got {raw_sha!r}."
+    roster_id = roster_obj.get("roster_id")
+    ts_utc = roster_obj.get("preregistration_timestamp_utc")
+    ids_raw = roster_obj.get("roster_donor_ids")
+    looks = roster_obj.get("planned_analysis_looks")
+    locked = roster_obj.get("single_look_fixed_horizon_plan_locked")
+    if (
+        not isinstance(roster_id, str)
+        or not roster_id.strip()
+        or not isinstance(ts_utc, str)
+        or not ts_utc.strip()
+        or not isinstance(ids_raw, list)
+        or len(ids_raw) < 9
+        or isinstance(looks, bool)
+        or not isinstance(looks, int)
+        or looks < 1
+        or not isinstance(locked, bool)
+    ):
+        return None, None, "gate30_preregistered_roster missing or malformed required Gate-30 metadata."
+    ids_list: List[str] = []
+    seen_g30: set[str] = set()
+    for did in ids_raw:
+        if not isinstance(did, str) or not did.strip() or did != did.strip() or did in seen_g30:
+            return None, None, f"gate30_preregistered_roster invalid or duplicate donor_id={did!r}."
+        ids_list.append(did)
+        seen_g30.add(did)
+    per_counts = roster_obj.get("predeclared_per_donor_unit_counts")
+    fixed_n = roster_obj.get("predeclared_per_donor_unit_count_n")
+    if isinstance(per_counts, Mapping):
+        if set(per_counts.keys()) != seen_g30:
+            return None, None, "gate30_preregistered_roster.predeclared_per_donor_unit_counts keys must match roster_donor_ids."
+        per_donor_map: Dict[str, int] = {}
+        for did in ids_list:
+            v = per_counts[did]
+            if isinstance(v, bool) or not isinstance(v, int) or v <= 0:
+                return None, None, f"gate30_preregistered_roster invalid unit count for {did}: {v!r}."
+            per_donor_map[did] = int(v)
+    elif fixed_n is not None and not isinstance(fixed_n, bool) and isinstance(fixed_n, int) and fixed_n > 0:
+        per_donor_map = {did: int(fixed_n) for did in ids_list}
+    else:
+        return None, None, "gate30_preregistered_roster requires positive predeclared_per_donor_unit_count(s)."
+    payload: Dict[str, Any] = {
+        "planned_analysis_looks": int(looks),
+        "predeclared_per_donor_unit_counts": per_donor_map,
+        "preregistration_timestamp_utc": str(ts_utc),
+        "roster_donor_ids": ids_list,
+        "roster_id": str(roster_id),
+        "single_look_fixed_horizon_plan_locked": bool(locked),
+    }
+    if fixed_n is not None:
+        if isinstance(fixed_n, bool) or not isinstance(fixed_n, int) or fixed_n <= 0:
+            return None, None, f"gate30_preregistered_roster invalid predeclared_per_donor_unit_count_n={fixed_n!r}."
+        payload["predeclared_per_donor_unit_count_n"] = int(fixed_n)
+    recomputed = hashlib.sha256(
+        json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    if recomputed != raw_sha:
+        return None, None, f"gate30_preregistered_roster.roster_sha256 mismatch: declared={raw_sha!r} != recomputed={recomputed!r}."
+    return raw_sha, ids_list, None
 
 
 def _build_enrollment_roster(donors: List[Dict[str, Any]], extra_excluded: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
@@ -1158,7 +1279,64 @@ def run_gate32_decision_table_self_tests() -> Dict[str, Any]:
     except StrictJsonError:
         dup_rejected = True
 
-    all_res = [r_pass, r_partial, r_zero, r_low_base, r_r3_fail, r_syn, r_nodr, r_untyped, r_short]
+    # 11 (R2-MATH-02): Compound attrition (24 enrolled -> 12 included [50%] -> 6 valid [50% of included, 25% of enrolled]) -> HOLD!
+    obs_24_12_6 = _build_valid_gate32_observation(shield_ifng=80.0)
+    donors_12 = []
+    for i in range(1, 13):
+        dq_i = "DQ2.5" if i % 2 == 0 else "DQ8"
+        dr_i = "DR3" if i % 2 == 0 else "DR4"
+        if i <= 6:
+            donors_12.append(_build_donor(i, veh=25.0, unstim=20.0, veh_si=1.25, shield=22.0, s_dq=20.0, s_dr=20.0, s_dp=20.0, pan_ii=20.0, dq=dq_i, dr=dr_i))
+        else:
+            donors_12.append(_build_donor(i, veh=510.0, unstim=25.0, shield=80.0, s_dq=65.0, s_dr=55.0, s_dp=70.0, pan_ii=30.0, dq=dq_i, dr=dr_i))
+    extra_12_excl = [
+        {"donor_id": f"T1D_DEBRIS_DONOR_{i:02d}", "hla_dq_haplotype": "DQ2.5" if i % 2 == 0 else "DQ8", "disposition": "EXCLUDED_PRE_ASSAY", "exclusion_reason": "insufficient_pbmc_yield"}
+        for i in range(13, 25)
+    ]
+    obs_24_12_6["part_b_six_arm_deconvolution"]["donors"] = donors_12
+    obs_24_12_6["part_b_six_arm_deconvolution"]["enrollment_roster"] = _build_enrollment_roster(donors_12, extra_excluded=extra_12_excl)
+    r_compound = evaluate_gate32_debris_recall(obs_24_12_6)
+
+    # 12 (R2-MATH-02): Cross-gate Gate-30 pre-registered roster match, disjoint mismatch, tampered SHA, and external-QA label
+    obs_g30_ok = _build_valid_gate32_observation(shield_ifng=80.0)
+    g30_ids_ok = [d["donor_id"] for d in obs_g30_ok["part_b_six_arm_deconvolution"]["donors"]]
+    g30_payload_ok = {
+        "planned_analysis_looks": 1,
+        "predeclared_per_donor_unit_count_n": 66,
+        "predeclared_per_donor_unit_counts": {did: 66 for did in g30_ids_ok},
+        "preregistration_timestamp_utc": "2026-11-28T00:00:00Z",
+        "roster_donor_ids": g30_ids_ok,
+        "roster_id": "ROSTER_SHIELD_T1D_PREREG_V1",
+        "single_look_fixed_horizon_plan_locked": True,
+    }
+    g30_sha_ok = hashlib.sha256(
+        json.dumps(g30_payload_ok, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    g30_roster_ok = {**g30_payload_ok, "roster_sha256": g30_sha_ok}
+    obs_g30_ok["part_b_six_arm_deconvolution"]["gate30_preregistered_roster"] = g30_roster_ok
+    r_g30_ok = evaluate_gate32_debris_recall(obs_g30_ok)
+
+    obs_g30_disjoint = _build_valid_gate32_observation(shield_ifng=80.0)
+    disjoint_ids = [f"DISJOINT_G30_DONOR_{i:02d}" for i in range(1, 10)]
+    g30_payload_disj = {
+        **g30_payload_ok,
+        "roster_donor_ids": disjoint_ids,
+        "predeclared_per_donor_unit_counts": {did: 66 for did in disjoint_ids},
+    }
+    g30_sha_disj = hashlib.sha256(
+        json.dumps(g30_payload_disj, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    obs_g30_disjoint["part_b_six_arm_deconvolution"]["gate30_preregistered_roster"] = {**g30_payload_disj, "roster_sha256": g30_sha_disj}
+    r_g30_disjoint = evaluate_gate32_debris_recall(obs_g30_disjoint)
+
+    obs_g30_tamper = _build_valid_gate32_observation(shield_ifng=80.0)
+    obs_g30_tamper["part_b_six_arm_deconvolution"]["gate30_preregistered_roster"] = {
+        **g30_roster_ok,
+        "roster_sha256": ("0" if g30_sha_ok[0] != "0" else "1") + g30_sha_ok[1:],
+    }
+    r_g30_tamper = evaluate_gate32_debris_recall(obs_g30_tamper)
+
+    all_res = [r_pass, r_partial, r_zero, r_low_base, r_r3_fail, r_syn, r_nodr, r_untyped, r_short, r_compound, r_g30_ok, r_g30_disjoint, r_g30_tamper]
     # Exact Clopper-Pearson check: 6/12 unblocked -> U95 = 0.7547 (exact beta.ppf(0.95, 7, 6) = 0.754700; comment fixed under IIP-0068 / DEC-149)
     _, cp_u95_6_12 = clopper_pearson_one_sided_95(6, 12)
 
@@ -1169,6 +1347,8 @@ def run_gate32_decision_table_self_tests() -> Dict[str, Any]:
             and r_pass["channel_a_credit_cap_f"] == 1.0
             and r_pass["trackb_retirement_authorized"] is True
             and r_pass["trackb_atg_triggered"] is False
+            and r_pass["derived_summary"]["gate30_cohort_pairing_verified"] is False
+            and r_pass["derived_summary"]["gate30_cohort_pairing_status"] == "EXTERNAL_QA_PREREQUISITE_NOT_SOFTWARE_VERIFIED"
             and abs(r_pass["derived_summary"]["part_a_panel_unblocked_clopper_pearson_u95"] - round(cp_u95_6_12, 4)) < 1e-6
         ),
         "02_partial_coverage_emits_graded_cap_hold_never_atg_fail": (
@@ -1212,6 +1392,23 @@ def run_gate32_decision_table_self_tests() -> Dict[str, Any]:
             nan_rejected
             and dup_rejected
             and all(r["trackb_atg_triggered"] is False for r in all_res)
+        ),
+        "11_r2_math_02_compound_attrition_24_12_6_valid_of_enrolled_25pct_held": (
+            r_compound["verdict"] == "HOLD_INSUFFICIENT_BASELINE_RECALL"
+            and r_compound["exit_code"] == 2
+            and r_compound["trackb_atg_triggered"] is False
+            and r_compound["derived_summary"]["part_b_enrolled_donors_total"] == 24
+            and r_compound["derived_summary"]["part_b_rostered_donors"] == 12
+            and r_compound["derived_summary"]["part_b_valid_baseline_recall_donors"] == 6
+            and r_compound["derived_summary"]["part_b_valid_of_enrolled_fraction"] == 0.25
+        ),
+        "12_r2_math_02_gate30_preregistered_roster_cross_gate_match_and_mismatch": (
+            r_g30_ok["verdict"] == "PASS_DEBRIS_RECALL_FULL_CREDIT"
+            and r_g30_ok["derived_summary"]["gate30_cohort_pairing_verified"] is True
+            and r_g30_ok["derived_summary"]["gate30_cohort_pairing_status"] == "VERIFIED_AGAINST_GATE30_PREREGISTERED_ROSTER"
+            and r_g30_ok["derived_summary"]["gate30_roster_sha256"] == g30_sha_ok
+            and r_g30_disjoint["verdict"] == "HOLD_INVALID_OR_MISSING_INPUT"
+            and r_g30_tamper["verdict"] == "HOLD_INVALID_OR_MISSING_INPUT"
         ),
     }
     if not all(cases.values()):

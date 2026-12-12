@@ -16,7 +16,8 @@
       "Pillar3_Intrinsic_BetaCell_Genetic_Resilience_Amyloid_Viral",
       "Pillar4_Engraftment_Vascularization_Oxygenation_Devices"
     ],
-    "max_biological_fidelity_tier": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+    "max_biological_fidelity_tier": "Tier_1_Human_InVivo",
+    "evidence_scope_limits": "TIER1_OBSERVATIONAL_HUMAN_COHORT: Observational human donor cohort/histology study (non-interventional; distinct from interventional T1D recipient clinical trials)."
   },
   "screening_decision": {
     "included": true,
@@ -32,11 +33,11 @@
       "sample_size_n": null,
       "sample_size_unit": null,
       "gate1_substrate_and_differentiation": {
-        "cell_source_class": "Unspecified_In_Source_Abstract",
+        "cell_source_class": "Primary_Human_Islet",
         "cell_line_id": null,
         "donor_hla_profile": null,
         "protocol_backbone": null,
-        "canonical_differentiation_stage_evaluated": "Primary_Mature_Islet",
+        "canonical_differentiation_stage_evaluated": null,
         "stage_small_molecules_and_factors": [],
         "cluster_mean_diameter_um": null,
         "pct_nkx6_1_cpeptide_double_pos": null,
@@ -108,14 +109,14 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:20699420 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=f853cf1c924b83a50b9b1a6aa7de63ec66f85eac932463b444eddd2355cd5194]",
       "focal_arm_id": "pmid20699420_arm1",
@@ -140,7 +141,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Unspecified_In_Source_Abstract (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "Primary_Human_Islet (Tier_1_Human_InVivo)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -164,14 +165,14 @@
       "effect_direction": "Protective_or_Improved",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
       },
       "verbatim_evidence_quote": "The group with sustained levels of random C-peptide had a much higher mean of age at diagnosis (16.2 ± 8.6 years) compared with each of the other groups (mean of 10.9 years in each of the other groups, ANOVA P = 0.02).",
       "focal_arm_id": "pmid20699420_arm1",
@@ -196,7 +197,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Unspecified_In_Source_Abstract (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "Primary_Human_Islet (Tier_1_Human_InVivo)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -220,14 +221,14 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:20699420 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=e9af0d4e3b4cae745d3ce183a914b61f516d332e03d92dde9b1f65f01ac5c224]",
       "focal_arm_id": "pmid20699420_arm1",
@@ -252,7 +253,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": "[REDACTED_NON_OA_EXCERPT: see PMID:20699420 field=omitted_text quote_sha256=9ae2278148b31a221520e695ce5314992e82d00f2920180d0037177f3db80713]",
-        "population_or_model": "Unspecified_In_Source_Abstract (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "Primary_Human_Islet (Tier_1_Human_InVivo)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -276,14 +277,14 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:20699420 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=becaa79f8f222893685559b08d60bf12635a5fa8fe70d7e547e2139dc3e4b0b7]",
       "focal_arm_id": "pmid20699420_arm1",
@@ -308,7 +309,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": "[REDACTED_NON_OA_EXCERPT: see PMID:20699420 field=omitted_text quote_sha256=9ae2278148b31a221520e695ce5314992e82d00f2920180d0037177f3db80713]",
-        "population_or_model": "Unspecified_In_Source_Abstract (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "Primary_Human_Islet (Tier_1_Human_InVivo)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -332,14 +333,14 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:20699420 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=77a9afe2148fd771a38075e1485d499dccbcdaa9db989a7faeec4184fb97ddaa]",
       "focal_arm_id": "pmid20699420_arm1",
@@ -364,7 +365,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Unspecified_In_Source_Abstract (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "Primary_Human_Islet (Tier_1_Human_InVivo)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -388,14 +389,14 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:20699420 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=76f175f6b15c4688a34ed905c24001d55c33c1ae6e4ac5eae0ec844dc9abe97f]",
       "focal_arm_id": "pmid20699420_arm1",
@@ -420,7 +421,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Unspecified_In_Source_Abstract (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "Primary_Human_Islet (Tier_1_Human_InVivo)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -444,14 +445,14 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:20699420 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=e0a35a2e40e21f3e56826cbe589f667b056fffb64bd00d4941a9c9c01f38491c]",
       "focal_arm_id": "pmid20699420_arm1",
@@ -476,7 +477,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Unspecified_In_Source_Abstract (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "Primary_Human_Islet (Tier_1_Human_InVivo)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -500,14 +501,14 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
         "Z3_immune_effector_and_stressor_pathway": "Amyloid_hIAPP_or_Enterovirus_Protection",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_1_Human_InVivo"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:20699420 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=9220da5d41ec5b9c3dd364e50f089c371df0195d34720a496120092f1ea26ff0]",
       "focal_arm_id": "pmid20699420_arm1",
@@ -532,7 +533,7 @@
         "comparator_label": null,
         "endpoint_name": "Amyloid_hIAPP_or_Enterovirus_Protection",
         "timepoint": null,
-        "population_or_model": "Unspecified_In_Source_Abstract (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "Primary_Human_Islet (Tier_1_Human_InVivo)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }

@@ -33,7 +33,7 @@
       "sample_size_n": null,
       "sample_size_unit": null,
       "gate1_substrate_and_differentiation": {
-        "cell_source_class": "hESC",
+        "cell_source_class": "Mixed_Species",
         "cell_line_id": null,
         "donor_hla_profile": null,
         "protocol_backbone": null,
@@ -95,8 +95,8 @@
       "source_figure_or_table": "Abstract",
       "focal_factor_X": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "comparator_X0": "Qualitative abstract observation (no quantitative Results sentence matched)",
-      "outcome_variable_Y": "[Endpoint: Metabolic_and_Biphasic_GSIS_Maturation | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
-      "outcome_domain": "Metabolic_and_Biphasic_GSIS_Maturation",
+      "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
+      "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
       "treatment_mean": null,
       "treatment_sd_or_sem": null,
       "treatment_n": null,
@@ -110,7 +110,7 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Stage5_EndocrineProgenitor_NEUROG3",
-        "Z2_genetic_background_and_allelic_dose": "hESC",
+        "Z2_genetic_background_and_allelic_dose": "Mixed_Species",
         "Z3_immune_effector_and_stressor_pathway": "Hypoxia_72h_or_Vascular_Inosculation",
         "Z4_metabolic_and_glucose_load_state": "Reported in study",
         "Z5_cytoarchitecture_and_cluster_diameter": "Islet / beta-cell preparation",
@@ -118,7 +118,7 @@
         "Z7_promoter_and_epigenetic_context": "Reported in study",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "While pancreatic beta cells have been shown to originate from endocrine progenitors in ductal regions, it remains unclear precisely where beta cells emerge from and which transcripts define newborn beta cells.",
+      "verbatim_evidence_quote": "We therefore investigated characteristics of newborn beta cells extracted by a time-resolved reporter system.",
       "focal_arm_id": "pmid35243521_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -133,15 +133,15 @@
         "matched_lexicon_term": "none_or_mixed"
       },
       "dossier_sha256": "8684ca57afd00915abaa1aa72ff21470d45b343c38a6312351fdd8098e52af84",
-      "source_span": "abstract[0:209]|norm=exact",
+      "source_span": "abstract[210:319]|norm=exact",
       "quote_source_dossier_pmid": "35243521",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
         "intervention_label": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
         "comparator_label": null,
-        "endpoint_name": "Metabolic_and_Biphasic_GSIS_Maturation",
+        "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "hESC (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Mixed_Species (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }

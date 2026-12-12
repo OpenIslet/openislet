@@ -16,7 +16,7 @@
       "Pillar2_Immune_Cloaking_Autoantigen_Neoantigen_Stealth",
       "Pillar4_Engraftment_Vascularization_Oxygenation_Devices"
     ],
-    "max_biological_fidelity_tier": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+    "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only"
   },
   "screening_decision": {
     "included": false,

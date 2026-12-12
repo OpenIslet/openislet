@@ -46,8 +46,8 @@ def test_01_verifier_self_tests_and_receipt_parity() -> None:
     disk_receipt = json.loads(RECEIPT_PATH.read_text(encoding="utf-8"))
 
     assert live_receipt["overall_status"] == "PASSED"
-    assert live_receipt["self_tests_total"] == 32
-    assert live_receipt["self_tests_passed"] == 32
+    assert live_receipt["self_tests_total"] == 33
+    assert live_receipt["self_tests_passed"] == 33
     assert live_receipt["live_odds_delta_pp"] == 0.0
     assert live_receipt["zero_lims_touch_wetlab_contract_not_imported"] is True
     assert live_receipt == disk_receipt

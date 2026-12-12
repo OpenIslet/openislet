@@ -6,7 +6,7 @@ Enforces:
      `scripts/verify_iip0080_shared_switch_promoter_phi_sensitivity.py`.
   2. Strict Zero-LIMS-Touch and immutable Track 2 v2 wave SHA-256 preservation.
   3. Exact read-only Track 2 v2 `phi_inc in {0.00, 0.25, 0.50, 0.75, 1.00}` replay
-     via `evaluate_earned_track2_v2_portfolio` AND companion `all_couplings_comonotone_upper_bound`
+     via `evaluate_earned_track2_v2_portfolio` plus maximum mixing and nested H1-H3
      across all 10 canonical non-AE `Model 1b` scenarios (`0.000000 pp` drift at
      `phi_inc=0.25/0.50`, single-rounded locked deltas, monotonicity, exact 2-arm
      affine linearity, smooth multi-arm convexity).
@@ -28,6 +28,7 @@ import ast
 import hashlib
 import importlib.util
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -83,7 +84,7 @@ def test_01_ast_pure_stdlib_zero_assert_and_zero_bare_except() -> None:
             assert top in allowed_stdlib, f"Unexpected from-import: {node.module}"
 
 
-def test_02_receipt_parity_phi_curves_comonotone_bounds_and_dna_audit() -> None:
+def test_02_receipt_parity_phi_curves_and_comparators_and_dna_audit() -> None:
     mod = _load_mod()
     rec = mod.build_verification_receipt(ROOT)
     assert rec["all_checks_passed"] is True
@@ -124,13 +125,13 @@ def test_02_receipt_parity_phi_curves_comonotone_bounds_and_dna_audit() -> None:
     assert sa["sole_constitutive_non_pgk1_donor_in_frozen_registry"] == ["OSH1_VTCN1"]
     assert sa["cell_cycle_restricted_gy002_barred_donor"] == ["OSH2_DivGuard_ONullOnly"]
 
-    # Full 10-scenario phi_inc + all-couplings comonotone replay assertions
+    # Full 10-scenario phi_inc sweep and maximum within-model mixing
     pr = rec["track2_v2_phi_sensitivity_replay"]
     assert pr["scenario_count"] == 10
     assert pr["all_pinned_parity_exact_zero_drift"] is True
     assert pr["all_scenarios_monotone_non_increasing"] is True
     assert pr["all_curve_shapes_verified"] is True
-    assert pr["all_comonotone_bounds_le_phi_inc_1p00"] is True
+    assert pr["all_maximum_mixing_le_phi_inc_1p00"] is True
 
     e3_3 = pr["scenarios"]["E3_Earned_3Arm_Locked_ZD"]
     assert e3_3["phi_inc_grid"]["phi_0p00"]["modular_pct"] == 70.1852
@@ -139,15 +140,15 @@ def test_02_receipt_parity_phi_curves_comonotone_bounds_and_dna_audit() -> None:
     assert e3_3["phi_inc_grid"]["phi_0p75"]["modular_pct"] == 60.6331
     assert e3_3["phi_inc_grid"]["phi_1p00"]["modular_pct"] == 57.6754
     assert e3_3["delta_phi_inc_0p50_to_1p00_modular_pp"] == -6.0325
-    assert e3_3["all_couplings_comonotone_upper_bound"]["modular_pct"] == 56.9835
-    assert e3_3["all_couplings_comonotone_upper_bound"]["gap_below_phi_inc_1p00_modular_pp"] == -0.6919
+    assert e3_3["maximum_within_model_mixing"]["modular_pct"] == 56.9835
+    assert e3_3["maximum_within_model_mixing"]["gap_below_phi_inc_1p00_modular_pp"] == -0.6919
     assert e3_3["curve_shape_classification"] == "SMOOTH_STRICTLY_CONVEX_IN_PHI_INC"
 
     e3_2 = pr["scenarios"]["E3_Earned_2Arm_noX_ZD"]
     assert e3_2["phi_inc_grid"]["phi_0p00"]["modular_pct"] == 66.1675
     assert e3_2["phi_inc_grid"]["phi_0p50"]["modular_pct"] == 61.8795
     assert e3_2["phi_inc_grid"]["phi_1p00"]["modular_pct"] == 57.5915
-    assert e3_2["all_couplings_comonotone_upper_bound"]["modular_pct"] == 56.9165
+    assert e3_2["maximum_within_model_mixing"]["modular_pct"] == 56.9165
     assert e3_2["curve_shape_classification"] == "EXACT_AFFINE_LINEAR_IN_PHI_INC"
 
     e3_5 = pr["scenarios"]["E3_Staged_5Arm_FollowOn_ZD"]
@@ -155,13 +156,18 @@ def test_02_receipt_parity_phi_curves_comonotone_bounds_and_dna_audit() -> None:
     assert e3_5["phi_inc_grid"]["phi_0p50"]["modular_pct"] == 66.8688
     assert e3_5["phi_inc_grid"]["phi_1p00"]["modular_pct"] == 60.9968
     assert e3_5["delta_phi_inc_0p50_to_1p00_modular_pp"] == -5.8720
-    assert e3_5["all_couplings_comonotone_upper_bound"]["modular_pct"] == 57.0651
-    assert e3_5["all_couplings_comonotone_upper_bound"]["gap_below_phi_inc_1p00_modular_pp"] == -3.9317
-    assert e3_5["all_couplings_comonotone_upper_bound"]["delta_vs_phi_inc_0p50_modular_pp"] == -9.8036
+    assert e3_5["maximum_within_model_mixing"]["modular_pct"] == 57.0651
+    assert e3_5["maximum_within_model_mixing"]["gap_below_phi_inc_1p00_modular_pp"] == -3.9317
+    assert e3_5["maximum_within_model_mixing"]["delta_vs_phi_inc_0p50_modular_pp"] == -9.8036
 
     e3_4 = pr["scenarios"]["E3_Staged_4Arm_noX_ZD"]
     assert e3_4["phi_inc_grid"]["phi_0p50"]["modular_pct"] == 66.4919
-    assert e3_4["all_couplings_comonotone_upper_bound"]["modular_pct"] == 57.0802
+    assert e3_4["maximum_within_model_mixing"]["modular_pct"] == 57.0802
+
+    assert e3_2["nested_h1_h3_comonotone"]["modular_exact_pct"] == 56.45177093
+    assert e3_3["nested_h1_h3_comonotone"]["modular_exact_pct"] == 56.50717600
+    assert e3_4["nested_h1_h3_comonotone"]["modular_exact_pct"] == 56.56258108
+    assert e3_5["nested_h1_h3_comonotone"]["modular_exact_pct"] == 56.56258108
 
     # Single-rounded locked delta check (eliminates 0.0001 pp double-rounding drift)
     assert pr["scenarios"]["E4_Earned_3Arm_Locked_ATG"]["delta_phi_inc_0p50_to_1p00_locked_pp"] == -4.4935
@@ -288,3 +294,61 @@ def test_04_manifest_pins_registry_and_dec162_provenance() -> None:
         assert "## DEC-162 —" in log_txt
         assert "IIP-0080" in log_txt
         assert "GY-042" in log_txt
+
+
+def test_nested_hurdles_and_independent_inclusion_exclusion() -> None:
+    mod = _load_mod()
+    # Ties and endpoints must switch together, including at zero and one.
+    assert mod._nested_hurdle([0.0, 0.25, 0.25, 1.0]) == {14: 0.25, 8: 0.75}
+
+    receipt = json.loads(RECEIPT_PATH.read_text(encoding="utf-8"))
+    scenarios = receipt["track2_v2_phi_sensitivity_replay"]["scenarios"]
+    ws7, _ = mod._load_ws7_module(ROOT)
+    inputs = ROOT / "data" / "extracted"
+    earned = json.loads((inputs / "ws7_open80_receipt.json").read_text())["earned_track2_v2_iip0073_0076"]
+    ws6 = ws7.ingest_and_verify_ws6_4a_json(inputs / "ws6_4a_openv3_results.json")
+    h4 = ws6["recomputed_h4_distributions"]["4R_TwoGate_c4u0p960__model_1b_plus_4a"]
+    for code, tier, group in mod.CANONICAL_SCENARIO_SPECS:
+        sc = earned[tier][group][code]
+        arms = list(sc["arm_marginals"].values())
+        result = scenarios[code]["nested_h1_h3_comonotone"]
+        n = len(arms)
+        assert result["pairwise_minimum_checks_per_hurdle"] == n * (n - 1) // 2
+        # In a nested law every subset intersection equals its smallest marginal.
+        # Compute the union directly from those intersections, without success masks.
+        recomputed = mod._nested_h1_h3_percentages(arms, h4)
+        for mode, actual in zip(("modular", "locked"), recomputed):
+            terms = []
+            for subset in range(1, 1 << n):
+                group_arms = [arm for i, arm in enumerate(arms) if subset & (1 << i)]
+                p123 = math.prod(min(a[h] for a in group_arms) for h in ("h1", "h2", "h3"))
+                access = [a["routes"] if mode == "modular" else [a["home"]] for a in group_arms]
+                p4 = math.fsum(
+                    weight for mask, weight in enumerate(h4["d_route"])
+                    if all(any(mask & (1 << h4["routes"].index(r)) for r in allowed) for allowed in access)
+                )
+                terms.append((-1) ** (len(group_arms) + 1) * p123 * p4)
+            assert abs(actual - 100 * math.fsum(terms)) < 1e-12, (code, mode)
+            assert result[f"{mode}_exact_pct"] == round(actual, 8), (code, mode)
+
+
+def test_staged_omir_gap_uses_unrounded_inputs() -> None:
+    rows = _load_mod().replay_omir_gap_reporting(ROOT)
+    expected = {
+        "fixed_c4u0p950_baseline": (0.0321, 0.0180),
+        "model_1a_conservative": (0.0324, 0.0182),
+        "model_1b_central": (0.0324, 0.0182),
+    }
+    assert rows.keys() == expected.keys()
+    changed = set()
+    for model, gaps in expected.items():
+        for key, gap in zip(("phi_0p25", "phi_0p50"), gaps):
+            cell = rows[model][key]
+            assert cell["abs_diff_pp"] == gap
+            if cell["archived_ws7_abs_diff_pp"] != gap:
+                changed.add((model, key))
+    assert changed == {
+        ("fixed_c4u0p950_baseline", "phi_0p50"),
+        ("model_1b_central", "phi_0p25"),
+        ("model_1b_central", "phi_0p50"),
+    }

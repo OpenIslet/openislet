@@ -16,7 +16,7 @@
       "Pillar1_Differentiation_Maturation_Cytoarchitecture",
       "Pillar4_Engraftment_Vascularization_Oxygenation_Devices"
     ],
-    "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only"
+    "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
   },
   "screening_decision": {
     "included": true,
@@ -32,7 +32,7 @@
       "sample_size_n": null,
       "sample_size_unit": null,
       "gate1_substrate_and_differentiation": {
-        "cell_source_class": "Unspecified_In_Source_Abstract",
+        "cell_source_class": "hPSC_Derived_Unspecified_Line",
         "cell_line_id": null,
         "donor_hla_profile": null,
         "protocol_backbone": null,
@@ -109,13 +109,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
+        "Z2_genetic_background_and_allelic_dose": "hPSC_Derived_Unspecified_Line",
         "Z3_immune_effector_and_stressor_pathway": "Hypoxia_72h_or_Vascular_Inosculation",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Anterior_Chamber_Eye",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
+        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42778726 field=verbatim_evidence_quote genes=NONE pert=KO_LOF quote_sha256=4807ace8fbe983d2aa957146e108f8cdd3af29534a826ad224cabf2036551237]",
       "focal_arm_id": "pmid42778726_arm1",
@@ -140,7 +140,7 @@
         "comparator_label": null,
         "endpoint_name": "Hypoxia_72h_or_Vascular_Inosculation",
         "timepoint": null,
-        "population_or_model": "Unspecified_In_Source_Abstract (Tier_4_Rodent_or_Xenogeneic_Only)",
+        "population_or_model": "hPSC_Derived_Unspecified_Line (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -165,13 +165,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
+        "Z2_genetic_background_and_allelic_dose": "hPSC_Derived_Unspecified_Line",
         "Z3_immune_effector_and_stressor_pathway": "Hypoxia_72h_or_Vascular_Inosculation",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Anterior_Chamber_Eye",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
+        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42778726 field=verbatim_evidence_quote genes=NONE pert=KO_LOF quote_sha256=a8732e7ede665dad0f2d7106530d71fde97b4ae6b08d97703a29f14e17d4fb4e]",
       "focal_arm_id": "pmid42778726_arm1",
@@ -196,7 +196,7 @@
         "comparator_label": null,
         "endpoint_name": "Hypoxia_72h_or_Vascular_Inosculation",
         "timepoint": null,
-        "population_or_model": "Unspecified_In_Source_Abstract (Tier_4_Rodent_or_Xenogeneic_Only)",
+        "population_or_model": "hPSC_Derived_Unspecified_Line (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -221,13 +221,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
+        "Z2_genetic_background_and_allelic_dose": "hPSC_Derived_Unspecified_Line",
         "Z3_immune_effector_and_stressor_pathway": "Hypoxia_72h_or_Vascular_Inosculation",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Anterior_Chamber_Eye",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
+        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
       "verbatim_evidence_quote": "These findings position NaW, and potentially other phosphatase inhibitors, as promising adjuncts to improve vascularization, survival, and therapeutic efficacy in clinical cell-based transplantation protocols for diabetes.",
       "focal_arm_id": "pmid42778726_arm1",
@@ -252,7 +252,7 @@
         "comparator_label": null,
         "endpoint_name": "Hypoxia_72h_or_Vascular_Inosculation",
         "timepoint": null,
-        "population_or_model": "Unspecified_In_Source_Abstract (Tier_4_Rodent_or_Xenogeneic_Only)",
+        "population_or_model": "hPSC_Derived_Unspecified_Line (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }

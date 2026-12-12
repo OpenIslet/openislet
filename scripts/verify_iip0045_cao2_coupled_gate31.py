@@ -133,7 +133,7 @@ FROZEN_LIMS_SHA256: Dict[str, str] = {
     "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
     "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f",
 }
-EXPECTED_PARETO_SHA256 = "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40"
+EXPECTED_PARETO_SHA256 = "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea"
 EXPECTED_PLAYBOOK_SEC4120_SHA256 = "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8"
 
 ALLOWED_CAO2_ROUTES = frozenset({
@@ -471,6 +471,10 @@ def run_live_3d_fvm_conserved_inventory_coupled_sweeps() -> Dict[str, Any]:
         worst_face_mean = float(min(fv_top["fv_harmonic_face_mean_mmhg"], fv_bot["fv_harmonic_face_mean_mmhg"]))
         h2o2_interface_max = plane_recon["interface_h2o2_max_uM"]
         h2o2_cell_center_max = plane_recon["first_tissue_cell_center_h2o2_max_uM"]
+        # R2-OXY-02 & R2-OXY-04: Explicit lumped-source capacity & joint-attenuation inventory accounting
+        assumed_initial_mg = float(CONSERVED_CAO2_MG_TARGET)
+        effective_injected_mg = assumed_initial_mg * float(o2_attenuation_factor)
+        unrepresented_remainder_mg = assumed_initial_mg - effective_injected_mg
         return {
             "t_half_h": t_half_h,
             "t_eval_h": t_eval_h,
@@ -478,6 +482,11 @@ def run_live_3d_fvm_conserved_inventory_coupled_sweeps() -> Dict[str, Any]:
             "dz_um": dz_um,
             "catalase_retention_frac": round(cat_ret_t, 6),
             "o2_attenuation_factor": o2_attenuation_factor,
+            "source_spatial_model_class": "LUMPED_PERIODIC_UNIT_CELL_SOURCE_SENSITIVITY",
+            "source_attenuation_semantics": "IMPOSED_JOINT_PRECURSOR_H2O2_AND_O2_SOURCE_SCALING",
+            "assumed_initial_patient_cao2_mg": round(assumed_initial_mg, 4),
+            "effective_injected_patient_cao2_equivalent_mg": round(effective_injected_mg, 4),
+            "unrepresented_or_retained_inventory_remainder_mg": round(unrepresented_remainder_mg, 4),
             "islet_plane_observation_site": "barrier_tissue_interface_z70um_linear_reconstructed",
             "islet_plane_observation_coordinate_um": plane_recon["interface_z_um"],
             "islet_plane_h2o2_max_uM": round(h2o2_interface_max, 4),
@@ -566,6 +575,19 @@ def run_live_3d_fvm_conserved_inventory_coupled_sweeps() -> Dict[str, Any]:
         0.45 * (comp_factor * (rel_0_24 - rel_16_20) + 0.80 * (math.exp(-k68 * 24.0) - math.exp(-k68 * 72.0))) / (k68 * 72.0)
     )
 
+    # R2-OXY-02: Compute explicit per-unit-cell lumped-source vs single-bead capacity check
+    nom_rad_cm = 0.5 * 80.0 * 1e-4
+    nom_vol_sph = (4.0 / 3.0) * math.pi * (nom_rad_cm ** 3)
+    nom_n_face = 0.5 * ((1500.0 * l4.VOL_1_IEQ_CM3) / nom_vol_sph)
+    nom_unit_cell_area_cm2 = 1.0 / nom_n_face
+    nom_device_area_cm2 = 500000.0 / 1500.0  # 333.3333 cm^2 at 500k IEQ, 1500 IEQ/cm^2
+    unit_cell_cao2_share_ug = (CONSERVED_CAO2_MG_TARGET * 1000.0) * (nom_unit_cell_area_cm2 / nom_device_area_cm2)
+    rho_cao2_g_cm3 = 2.91
+    r_b_cm = 0.0025
+    dz_c_cm = 5.0e-4
+    single_50um_pure_cao2_ug = (4.0 / 3.0) * math.pi * (r_b_cm ** 3) * rho_cao2_g_cm3 * 1e6
+    outer_shell_pure_cao2_ug = (4.0 / 3.0) * math.pi * ((r_b_cm + 0.65 * dz_c_cm) ** 3) * rho_cao2_g_cm3 * 1e6
+
     return {
         "geometry_spec": {
             "slab_thickness_um": 390.0,
@@ -581,18 +603,41 @@ def run_live_3d_fvm_conserved_inventory_coupled_sweeps() -> Dict[str, Any]:
             "nx_lateral": 36,
             "nz_vertical": 78,
         },
+        "lumped_source_capacity_and_mass_balance_provenance": {
+            "source_spatial_model_class": "LUMPED_PERIODIC_UNIT_CELL_SOURCE_SENSITIVITY",
+            "resolved_single_physical_bead_claim": False,
+            "source_attenuation_semantics": "IMPOSED_JOINT_PRECURSOR_H2O2_AND_O2_SOURCE_SCALING",
+            "unit_cell_area_cm2": round(nom_unit_cell_area_cm2, 9),
+            "nominal_device_area_cm2": round(nom_device_area_cm2, 4),
+            "unit_cell_cao2_share_at_unit_delivery_ug": round(unit_cell_cao2_share_ug, 5),
+            "single_50um_pure_cao2_sphere_max_capacity_ug": round(single_50um_pure_cao2_ug, 5),
+            "outer_numerical_shell_pure_cao2_max_capacity_ug": round(outer_shell_pure_cao2_ug, 5),
+            "lumped_source_to_single_50um_sphere_capacity_ratio": round(unit_cell_cao2_share_ug / single_50um_pure_cao2_ug, 4),
+            "lumped_source_to_outer_shell_capacity_ratio": round(unit_cell_cao2_share_ug / outer_shell_pure_cao2_ug, 4),
+            "mass_balance_scope_note": (
+                "R2-OXY-02 / R2-OXY-04 disclosure: Each periodic unit cell assigns the full areal mean precursor source into "
+                "one representative numerical bead shell (~2.52x pure solid 50 um CaO2 sphere capacity, ~1.75x outer shell), "
+                "so these 3D FVM sweeps are lumped-source periodic sensitivities rather than resolved single-bead physical "
+                "inventory simulations. In attenuation sweeps, o2_attenuation_factor applies imposed joint H2O2+O2 precursor "
+                "scaling; per-case effective_injected_patient_cao2_equivalent_mg and unrepresented_or_retained_inventory_remainder_mg "
+                "separate injected source from assumed initial 791.5 mg stock, while max_relative_mass_balance_error checks "
+                "steady-state PDE conservation after source assignment."
+            ),
+        },
         "max_relative_mass_balance_error": max_mb_err,
         "hour0_burst_h2o2_100pct_catalase_sweep": burst_t0_100pct,
         "hour0_burst_h2o2_50pct_catalase_washout_sweep": burst_t0_50pct,
         "hour18_acute_bridge_coupled_sweep": acute_t18_100pct,
         "third_coupling_barrier_o2_lag_attenuation_t18h_sweep": third_coupling_o2_lag,
         "third_coupling_t18h_scope_note": (
-            "Conditional on vascular_midpoint_horizon_h=36.0 at t=18.0 h; does NOT qualify the permitted 60 h delayed vascular branch "
-            "(see bpr14_time_by_vascular_timing_by_delivery_matrix)."
+            "Imposed joint precursor-source attenuation lumped-source sensitivity conditional on vascular_midpoint_horizon_h=36.0 "
+            "at t=18.0 h (effective injected source = o2_attenuation_factor * 791.5 mg, remainder unrepresented/retained); "
+            "does NOT qualify the permitted 60 h delayed vascular branch (see bpr14_time_by_vascular_timing_by_delivery_matrix)."
         ),
         "bpr14_time_by_vascular_timing_by_delivery_matrix": {
             "scope_note": (
-                "Quasi-steady 3D FVM worst-face pO2 (mmHg) across sampled hours at conserved 791.5 mg CaO2 inventory. "
+                "Quasi-steady lumped-source 3D FVM worst-face pO2 (mmHg) sensitivity across sampled hours under imposed joint "
+                "precursor-source attenuation relative to the 791.5 mg reference CaO2 inventory (see per-row injected vs remainder mg). "
                 "Hour-18 clearance at 36 h / 0.70 (15.22 mmHg) does NOT carry over to the 60 h delayed branch (13.68 mmHg at hour 36). "
                 "Acceptable sub-15 mmHg exposure duration and physical qualification require device-owner decision and measured whole-assembly traces."
             ),
@@ -909,13 +954,24 @@ def evaluate_gate31c_paired_ratio_contrast_bpr17(
     }
 
 
+def _component_status(passed: bool) -> Dict[str, Any]:
+    """DEC-166 separates component qualification from the coupled GATE-44 decision."""
+    return {
+        "authority_decision_id": "DEC-166",
+        "authority_scope": "COMPONENT_QUALIFICATION_ONLY",
+        "component_qualification_passed": passed,
+        "release_authorizing": False,
+    }
+
+
 def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
     """
     Fail-closed executable Stage-0 Gate 31 lot evaluator.
     Returns structured dict with:
       - verdict: 'PASS_GATE_31_COUPLED_CAO2_LOT' | 'HOLD_...' | 'FAIL_HARD_STOP_...'
       - exit_code: 0 (PASS), 2 (HOLD), 3 (FAIL_HARD_STOP)
-      - release_authorizing: bool (True ONLY on PASS_GATE_31_COUPLED_CAO2_LOT)
+      - component_qualification_passed: True only for PASS_GATE_31_COUPLED_CAO2_LOT
+      - release_authorizing: always False, including on a component pass
     """
     hard_stops: List[str] = []
     holds: List[str] = []
@@ -928,7 +984,7 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
             "decision_id": DECISION_ID,
             "verdict": "HOLD_GATE31_INVALID_PAYLOAD_TYPE",
             "exit_code": 2,
-            "release_authorizing": False,
+            **_component_status(False),
             "hard_stops": [],
             "holds": ["PAYLOAD_MUST_BE_JSON_OBJECT"],
             "diagnostics": {},
@@ -945,7 +1001,7 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
             "decision_id": DECISION_ID,
             "verdict": "HOLD_GATE31_NONFINITE_OR_UNSERIALIZABLE_PAYLOAD",
             "exit_code": 2,
-            "release_authorizing": False,
+            **_component_status(False),
             "hard_stops": [],
             "holds": [f"HOLD_GATE31_NONFINITE_OR_UNSERIALIZABLE_PAYLOAD:{exc}"],
             "diagnostics": {},
@@ -961,7 +1017,7 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
             "decision_id": DECISION_ID,
             "verdict": "HOLD_GATE31_OUT_OF_SCOPE_NON_CAO2_ROUTE",
             "exit_code": 2,
-            "release_authorizing": False,
+            **_component_status(False),
             "hard_stops": [],
             "holds": [f"OUT_OF_SCOPE_NON_CAO2_ROUTE:design={design!r},route={route!r}"],
             "diagnostics": {"design_family": design, "product_route_id": route},
@@ -1249,7 +1305,7 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
             "decision_id": DECISION_ID,
             "verdict": "FAIL_HARD_STOP_GATE_31_COUPLED_CAO2_LOT",
             "exit_code": 3,
-            "release_authorizing": False,
+            **_component_status(False),
             "hard_stops": hard_stops,
             "holds": holds,
             "diagnostics": diagnostics,
@@ -1261,7 +1317,7 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
             "decision_id": DECISION_ID,
             "verdict": "HOLD_GATE_31_INCOMPLETE_OR_TIER1_MARGIN",
             "exit_code": 2,
-            "release_authorizing": False,
+            **_component_status(False),
             "hard_stops": [],
             "holds": holds,
             "diagnostics": diagnostics,
@@ -1272,7 +1328,7 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
         "decision_id": DECISION_ID,
         "verdict": "PASS_GATE_31_COUPLED_CAO2_LOT",
         "exit_code": 0,
-        "release_authorizing": True,
+        **_component_status(True),
         "hard_stops": [],
         "holds": [],
         "diagnostics": diagnostics,
@@ -1458,7 +1514,7 @@ def evaluate_gate31_stage0_release_dec134(payload: Any) -> Dict[str, Any]:
             "policy_decision_id": "DEC-134",
             "verdict": "FAIL_HARD_STOP_GATE_31_COUPLED_CAO2_LOT",
             "exit_code": 3,
-            "release_authorizing": False,
+            **_component_status(False),
             "hard_stops": hard_stops,
             "holds": holds,
             "diagnostics": diag,
@@ -1471,7 +1527,7 @@ def evaluate_gate31_stage0_release_dec134(payload: Any) -> Dict[str, Any]:
             "policy_decision_id": "DEC-134",
             "verdict": "HOLD_GATE_31_INCOMPLETE_OR_TIER1_MARGIN",
             "exit_code": 2,
-            "release_authorizing": False,
+            **_component_status(False),
             "hard_stops": [],
             "holds": holds,
             "diagnostics": diag,
@@ -1483,7 +1539,7 @@ def evaluate_gate31_stage0_release_dec134(payload: Any) -> Dict[str, Any]:
         "policy_decision_id": "DEC-134",
         "verdict": "PASS_GATE_31_COUPLED_CAO2_LOT",
         "exit_code": 0,
-        "release_authorizing": True,
+        **_component_status(True),
         "hard_stops": [],
         "holds": [],
         "diagnostics": diag,
@@ -1523,7 +1579,7 @@ def build_verification_artifact(repo_root: Path) -> Dict[str, Any]:
     fvm_sweeps = run_live_3d_fvm_conserved_inventory_coupled_sweeps()
 
     ref_pass = evaluate_gate31_coupled_cao2_lot(_reference_passing_lot_fixture())
-    if ref_pass["exit_code"] != 0:
+    if ref_pass["exit_code"] != 0 or ref_pass["component_qualification_passed"] is not True or ref_pass["release_authorizing"] is not False:
         raise RuntimeError(f"Reference Gate 31 fixture unexpectedly failed: {ref_pass}")
 
     # Deterministic negative controls verifying fail-closed coupling
@@ -1541,18 +1597,19 @@ def build_verification_artifact(repo_root: Path) -> Dict[str, Any]:
     }
     for name, fx in neg_specs.items():
         res = evaluate_gate31_coupled_cao2_lot(fx)
-        if res["release_authorizing"] is not False or res["exit_code"] == 0:
+        if res["component_qualification_passed"] is not False or res["release_authorizing"] is not False or res["exit_code"] == 0:
             raise RuntimeError(f"Negative control {name} unexpectedly authorized release!")
         neg_cases[name] = {
             "verdict": res["verdict"],
             "exit_code": res["exit_code"],
+            "component_qualification_passed": res["component_qualification_passed"],
             "release_authorizing": res["release_authorizing"],
             "hard_stops": res["hard_stops"],
             "holds": res["holds"],
         }
 
     dec134_ref_pass = evaluate_gate31_stage0_release_dec134(_reference_dec134_stage0_release_lot_fixture())
-    if dec134_ref_pass["exit_code"] != 0 or not dec134_ref_pass["release_authorizing"]:
+    if dec134_ref_pass["exit_code"] != 0 or dec134_ref_pass["component_qualification_passed"] is not True or dec134_ref_pass["release_authorizing"] is not False:
         raise RuntimeError(f"DEC-134 reference Stage-0 release fixture failed: {dec134_ref_pass}")
     dec134_base = _reference_dec134_stage0_release_lot_fixture()
     dec134_neg_specs = {
@@ -1575,11 +1632,12 @@ def build_verification_artifact(repo_root: Path) -> Dict[str, Any]:
     dec134_neg_cases: Dict[str, Dict[str, Any]] = {}
     for name, fx in dec134_neg_specs.items():
         r_d = evaluate_gate31_stage0_release_dec134(fx)
-        if r_d["release_authorizing"] is not False or r_d["exit_code"] == 0:
+        if r_d["component_qualification_passed"] is not False or r_d["release_authorizing"] is not False or r_d["exit_code"] == 0:
             raise RuntimeError(f"DEC-134 negative control {name} unexpectedly authorized release!")
         dec134_neg_cases[name] = {
             "verdict": r_d["verdict"],
             "exit_code": r_d["exit_code"],
+            "component_qualification_passed": r_d["component_qualification_passed"],
             "release_authorizing": r_d["release_authorizing"],
             "hard_stops": r_d["hard_stops"],
             "holds": r_d["holds"],
@@ -1631,7 +1689,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 "decision_id": DECISION_ID,
                 "verdict": "HOLD_GATE31_STRICT_JSON_PARSE_ERROR",
                 "exit_code": 2,
-                "release_authorizing": False,
+                **_component_status(False),
                 "hard_stops": [],
                 "holds": [str(exc)],
                 "diagnostics": {},

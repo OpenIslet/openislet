@@ -42,7 +42,7 @@
       "sample_size_n": null,
       "sample_size_unit": null,
       "gate1_substrate_and_differentiation": {
-        "cell_source_class": "Unspecified_In_Source_Abstract",
+        "cell_source_class": "hPSC_Derived_Unspecified_Line",
         "cell_line_id": null,
         "donor_hla_profile": null,
         "protocol_backbone": null,
@@ -104,8 +104,8 @@
       "source_figure_or_table": "Abstract",
       "focal_factor_X": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "comparator_X0": "Qualitative abstract observation (no quantitative Results sentence matched)",
-      "outcome_variable_Y": "[Endpoint: Hypoxia_72h_or_Vascular_Inosculation | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
-      "outcome_domain": "Hypoxia_72h_or_Vascular_Inosculation",
+      "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
+      "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
       "treatment_mean": null,
       "treatment_sd_or_sem": null,
       "treatment_n": null,
@@ -115,11 +115,11 @@
       "measurement_unit": "qualitative_statement",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Neutral_or_NonInferior",
+      "effect_direction": "Protective_or_Improved",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Stage6_Immature_SC_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
+        "Z2_genetic_background_and_allelic_dose": "hPSC_Derived_Unspecified_Line",
         "Z3_immune_effector_and_stressor_pathway": "Hypoxia_72h_or_Vascular_Inosculation",
         "Z4_metabolic_and_glucose_load_state": "Reported in study",
         "Z5_cytoarchitecture_and_cluster_diameter": "Islet / beta-cell preparation",
@@ -127,7 +127,7 @@
         "Z7_promoter_and_epigenetic_context": "Reported in study",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "Blood vessels play a critical role in pancreatic islet function, yet current methods for deriving islet organoids from human pluripotent stem cells (SC-islets) lack vasculature.",
+      "verbatim_evidence_quote": "We show that vasculature leads to the formation of an islet-like basement membrane that contributes to the functional improvement of SC-β cells.",
       "focal_arm_id": "pmid40412386_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -142,15 +142,15 @@
         "matched_lexicon_term": "none_or_mixed"
       },
       "dossier_sha256": "9c2eadcb6fcb890475f53870c7d344c132cb9953584a02b42a55dc32164fde40",
-      "source_span": "abstract[0:177]|norm=exact",
+      "source_span": "abstract[669:813]|norm=exact",
       "quote_source_dossier_pmid": "40412386",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
         "intervention_label": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
         "comparator_label": null,
-        "endpoint_name": "Hypoxia_72h_or_Vascular_Inosculation",
+        "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Unspecified_In_Source_Abstract (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "hPSC_Derived_Unspecified_Line (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }

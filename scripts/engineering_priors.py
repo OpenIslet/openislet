@@ -1,8 +1,19 @@
-"""Shared conditional engineering utility accounting; never a measured yield."""
+"""Shared engineering reference values and conditional utility accounting."""
 from __future__ import annotations
 
 import math
-from decimal import Decimal, localcontext, MAX_EMAX
+from decimal import Context, Decimal, localcontext, MAX_EMAX, ROUND_HALF_EVEN
+
+
+# Gate Resp-1 oxygen consumption, pmol/(min*IEQ). Both caps already
+# include 1.097 times nominal. Round each independently at the last step.
+RESP1_NOMINAL_PURE = Decimal("3.60497757")
+with localcontext(Context(prec=28, rounding=ROUND_HALF_EVEN)):
+    _pure = RESP1_NOMINAL_PURE * Decimal("1.097")
+    RESP1_PURE_CAP = _pure.quantize(Decimal("0.0001"))
+    RESP1_WHOLE_CAP = (_pure * Decimal("1.15")).quantize(Decimal("0.0001"))
+# Above-limit historical transport sensitivity only. Never a lot limit.
+BRUSH_STRESS_OCR = Decimal("4.3383059")
 
 
 def engineering_complexity_discount(

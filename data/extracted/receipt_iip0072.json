@@ -1,6 +1,7 @@
 {
   "all_checks_passed": true,
   "biophysics_verification": {
+    "above_cap_stress_only_ocr_pmol_min_ieq": 4.3383059,
     "fbr_collagen_100um_030Prel": {
       "d_rel": 0.3,
       "dp_o2_mmhg": 47.180864,
@@ -68,6 +69,14 @@
     },
     "linear_zwit_brush_3p5um_075Prel_1p097x_ocr": {
       "d_rel": 0.75,
+      "dp_o2_mmhg": 0.660532,
+      "h_um": 3.5,
+      "h_weq_um": 4.666667,
+      "p_rel": 0.75,
+      "q_pmol_min_ieq": 3.9547
+    },
+    "linear_zwit_brush_3p5um_075Prel_above_cap_stress_only": {
+      "d_rel": 0.75,
       "dp_o2_mmhg": 0.724604,
       "h_um": 3.5,
       "h_weq_um": 4.666667,
@@ -92,6 +101,14 @@
     },
     "linear_zwit_brush_3p5um_080Prel_1p097x_ocr": {
       "d_rel": 0.8,
+      "dp_o2_mmhg": 0.619249,
+      "h_um": 3.5,
+      "h_weq_um": 4.375,
+      "p_rel": 0.8,
+      "q_pmol_min_ieq": 3.9547
+    },
+    "linear_zwit_brush_3p5um_080Prel_above_cap_stress_only": {
+      "d_rel": 0.8,
       "dp_o2_mmhg": 0.679316,
       "h_um": 3.5,
       "h_weq_um": 4.375,
@@ -114,8 +131,9 @@
       "p_rel": 0.8,
       "q_pmol_min_ieq": 4.5479
     },
+    "nominal_pure_ocr_pmol_min_ieq": 3.60497757,
     "ocr_denominator_caps_pmol_min_ieq": {
-      "PURE_ENDOCRINE_1P097X_LOT_CAP": 4.338306,
+      "PURE_ENDOCRINE_1P097X_LOT_CAP": 3.9547,
       "PURE_ENDOCRINE_BASELINE": 3.9547,
       "WHOLE_PREP": 4.5479
     },
@@ -319,9 +337,9 @@
     "scale_invariant_approximate_welch_fieller_verified": true,
     "strict_duplicate_key_lossless_decimal_json_verified": true,
     "submission_markdown_sha256s": {
-      "DEC_154_ENTRY.md": "0524603505a5ecbb3b6ce55b1f85f1efbd20e6a2233cfddb79d2b8bd7227e921",
-      "IIP_0072_SIMPLIFICATION_LINEAR_ZWIT_BRUSH_AND_DESIGN_D_IBMIR.md": "3508cdf4764077fdeee5ebe04cfd7182c6d5c0026775533e397ae2f90edaaa9a",
-      "WEBSITE_BOOKING_A_DELTA_SPEC.md": "fa5fabf380e6a9eaec2b3c94c41b1afb3c72debdac659de32118a667d5b99576"
+      "DEC_154_ENTRY.md": "43fb666ae14d1f3e165a6d684e9ee812277bf9c202f8da060d04d562bac4cd26",
+      "IIP_0072_SIMPLIFICATION_LINEAR_ZWIT_BRUSH_AND_DESIGN_D_IBMIR.md": "6590577db61474fe1d0e3dad64d2aaf390a73326bcd98011de8289cb6c51b3c5",
+      "WEBSITE_BOOKING_A_DELTA_SPEC.md": "6d962eaa07ec7b9e45ee5abe719f98e4f017cc7b7c7e607c0d9f8ca91f6f7c32"
     },
     "zero_disk_io_check_mode_verified": true,
     "zero_unauthorized_gate_ids": true
@@ -375,7 +393,7 @@
     "ratio_estimand_method": "SCALE_INVARIANT_OVERFLOW_SAFE_APPROXIMATE_TWO_SAMPLE_WELCH_FIELLER_EXACT_IBETA_STUDENT_T",
     "uncalibrated_0p05_nominal_4ep_fwer_pct": 18.5494
   },
-  "pinned_live_gate41_script_sha256": "dec2b98b1ad53212ad9f75ee366ccf7ed6ff62483981ba95a432d23fc96f1d23",
+  "pinned_live_gate41_script_sha256": "045ee338590a31dcde1bd7a06c47c4b6d65091c59d2d34c3a40c44ea41ff0d71",
   "policy_evaluator_self_tests": {
     "all_passed": true,
     "offline_precheck_permanently_non_authorizing": true,
@@ -383,7 +401,7 @@
     "total_cases": 146,
     "zero_fake_test_doubles": true
   },
-  "portable_payload_sha256": "788efc1de04aba0aaabb004a36a660b59096a922990279e4d5cc84bc359f60bd",
+  "portable_payload_sha256": "b640ddac5bf4a3cd2703856c0a10f4d8c8b00759d97bc1635952aa6c1e3030f5",
   "schema_version": "openislet_iip0072_verification_receipt_v1.6.0",
   "stage0_ev_verification": {
     "design_d_h2_0p92_held_fixed_live_replayed_ev_comparison": {
@@ -734,7 +752,7 @@
     "file_sha256": "00632b86f0f4b183f52a657668358cce3310889ff92084cf38a6a05806b6af3c",
     "live_design_d_h2_0p92_held_fixed_replay_verified": true,
     "live_evaluator_receipt_parity_max_abs_err_le_1e_12": true,
-    "pinned_phase1_script_sha256": "d884276e3073e374d1dd6b05aa2173849bc09d199a7631becd90edcc3aedde03",
+    "pinned_phase1_script_sha256": "3c47a6a5dc98fd21b6ed91d24f1c6ea559d3fa892b4fb0813212c7acd7ce7dbf",
     "portable_payload_sha256": "b50d6c6ff524ce9c271307979a0ffac3801aad0ba5938c9c3cfb562fe9b0e454",
     "schema_version": "openislet_phase1_megawave_w8_w9_receipt_v1.5.0"
   }

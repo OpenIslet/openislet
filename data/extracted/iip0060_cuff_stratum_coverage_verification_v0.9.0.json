@@ -6,19 +6,19 @@
   "generated_date": "2026-12-03",
   "overall_status": "PASSED",
   "live_odds_delta_pp": 0.0,
-  "side_contract_sha256": "e75d73f005345c32a516957be88f657445947f91b58e64466c4d9b425eb483aa",
-  "self_tests_passed": 20,
-  "self_tests_total": 20,
+  "side_contract_sha256": "6f70620ac31fa06445738f4bb503c920cef805c9c3db8547b2511b0899d1d920",
+  "self_tests_passed": 22,
+  "self_tests_total": 22,
   "self_tests": [
     {
       "test": "T01_exact_u95_and_yang2016_expected_draw",
       "passed": true,
-      "detail": "U95(12)=0.220922, U95(6)=0.393038, E[hi_PEG]=0.84"
+      "detail": "U95(12)=0.22092219, U95(6)=0.39303777, E[hi_PEG]=0.84"
     },
     {
       "test": "T02_full_4stratum_sa_cuff_lot_passes",
       "passed": true,
-      "detail": "PASS_GATE39_CUFF_STRATUM_COVERAGE"
+      "detail": "PASS_GATE39_CUFF_STRATUM_COVERAGE mode=DAY28_COMPANION_ADJUDICATED_N_6_TO_11"
     },
     {
       "test": "T03_single_normal_stratum_blocked",
@@ -43,7 +43,7 @@
     {
       "test": "T07_n6_baseline_stratum_underpowered_blocked",
       "passed": true,
-      "detail": "HOLD_CUFF_STRATUM_UNDERPOWERED_N_LT_12"
+      "detail": "FAIL_CUFF_INCONSISTENT_DIRECT_CLEARED_BELOW_PRODUCER_FLOOR"
     },
     {
       "test": "T08_clustered_anti_peg_upper_tail_blocked",
@@ -109,6 +109,16 @@
       "test": "T20_anti_peg_upper_tail_count_gt_n_rejected",
       "passed": true,
       "detail": "FAIL_CUFF_INVALID_UPPER_TAIL_COUNT"
+    },
+    {
+      "test": "T21_forged_day28_n6_direct_cleared_without_safety_panel_blocked",
+      "passed": true,
+      "detail": "FAIL_CUFF_INCONSISTENT_DIRECT_CLEARED_BELOW_PRODUCER_FLOOR"
+    },
+    {
+      "test": "T22_high_anti_peg_strict_gt_500_boundary_enforced",
+      "passed": true,
+      "detail": "HOLD_CUFF_ANTI_PEG_TITER_VECTOR_MISSING_OR_INVALID"
     }
   ]
 }

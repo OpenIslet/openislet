@@ -16,7 +16,7 @@
       "Pillar2_Immune_Cloaking_Autoantigen_Neoantigen_Stealth",
       "Pillar3_Intrinsic_BetaCell_Genetic_Resilience_Amyloid_Viral"
     ],
-    "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+    "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only"
   },
   "screening_decision": {
     "included": true,
@@ -115,7 +115,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "Deletion of Zip14 resulted in greater glucose-stimulated insulin secretion, increased energy expenditure, and shifted energy metabolism toward fatty acid utilization.",
       "focal_arm_id": "pmid38019082_arm1",
@@ -140,7 +140,7 @@
         "comparator_label": null,
         "endpoint_name": "Metabolic_and_Biphasic_GSIS_Maturation",
         "timepoint": null,
-        "population_or_model": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1 (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1 (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }

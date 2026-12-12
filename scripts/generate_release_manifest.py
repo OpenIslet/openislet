@@ -311,8 +311,8 @@ def _build_public_combinatorial_pareto_and_ladder(ranking_payload: dict) -> dict
     the 8-row best-design table at each exact edit count K = 0..7 (where K = 0..4 form the 5-point non-dominated
     Pareto frontier and K = 5..7 are dominated by K = 4), and one-way engineering-prior tornado swings.
 
-    Terminology note (ASTRA-29 / ASTRA-33 / DEC-132): The 96.79% / 3.06% / 0.15% variance shares (and 99.8488%
-    structural share of component variance sum) describe 12,960 pooled pediatric gate logits (2,160 designs x 6
+    Terminology note (ASTRA-29 / ASTRA-33 / DEC-132): The variance shares and the structural share of
+    component variance describe 12,960 pooled pediatric gate logits (2,160 designs x 6
     pediatric gates), NOT composite-score variance. Formal DEC-132 refresh supersedes pre-IIP-0039 pin 591ddeb9..."""
     stacks = ranking_payload.get("all_evaluated_combinatorial_stacks") or []
     by_id = {s["combination_id"]: s for s in stacks}
@@ -417,11 +417,12 @@ def _build_public_combinatorial_pareto_and_ladder(ranking_payload: dict) -> dict
     pareto_rows = []
     for pf in ranking_payload.get("pareto_frontier_by_locus_budget_K") or []:
         best_st = by_id[pf["best_combination_id"]]
-        sw_st = by_id[pf["clinical_switched_best_combination_id"]]
+        sw_id = pf.get("clinical_switched_best_combination_id")
+        sw_st = by_id[sw_id] if sw_id is not None else None
         pareto_rows.append({
             "K": int(pf["total_genomic_cuts_K"]),
             "overall_best": _compact_stack(best_st),
-            "clinical_switched_best": _compact_stack(sw_st),
+            "clinical_switched_best": _compact_stack(sw_st) if sw_st is not None else None,
         })
 
     tornado_raw = vd.get("engineering_priors_plausible_range_tornado_diagnostics") or {}
@@ -445,8 +446,8 @@ def _build_public_combinatorial_pareto_and_ladder(ranking_payload: dict) -> dict
             }
 
     # DEC-132 refreshed v0.8.0 payload strings (superseding pre-IIP-0039 pin 591ddeb9...):
-    # - ASTRA-29: assumptions_pct (96.79%) / overlap_pct (3.06%) / findings_pct (0.15%) (and 99.8488% structural
-    #   share of component variance sum) describe 12,960 pooled pediatric gate logits (2,160 designs x 6 pediatric gates),
+    # - ASTRA-29: assumptions_pct / overlap_pct / findings_pct and the structural share of component
+    #   variance describe 12,960 pooled pediatric gate logits (2,160 designs x 6 pediatric gates),
     #   NOT composite-score variance.
     # - ASTRA-33: pareto_frontier_by_edit_count_K (8 rows) reports the best design at each exact edit count K = 0..7,
     #   with K = 0..4 forming the 5-point non-dominated Pareto frontier and K = 5..7 dominated by K = 4.
@@ -835,6 +836,9 @@ def _generate_release_manifest() -> None:
         "docs/IIP_0071_GATE43_STAGE7_MATURATION_COMPARATORS.md",
         "scripts/verify_iip0071_gate43_maturation_comparators.py",
         "data/extracted/receipt_iip0072.json",
+        "tests/test_iip0071_model_provenance.py",
+        "docs/DEC_151_ENTRY.md",
+        "docs/DEC_152_ENTRY.md",
         "docs/DEC_154_ENTRY.md",
         "docs/IIP_0072_SIMPLIFICATION_LINEAR_ZWIT_BRUSH_AND_DESIGN_D_IBMIR.md",
         "docs/WEBSITE_BOOKING_A_DELTA_SPEC.md",
@@ -946,6 +950,10 @@ def _generate_release_manifest() -> None:
     layer5_atlas = json.loads((EXTRACTED_DIR / "layer5_personalized_patient_and_crispr_atlas.json").read_text())
     layer1_ceg_atlas = json.loads((EXTRACTED_DIR / "layer1_context_evidence_graph_atlas.json").read_text(encoding="utf-8"))
 
+    displayed_shares = json.loads(public_pareto_bytes)["variance_decomposition"]
+    grid_variance = ranking_payload["direct_output_logit_sensitivity_and_variance_decomposition"][
+        "uniform_grid_pooled_pediatric_gate_logit_variance_decomposition"
+    ]
     manifest = {
         "schema_version": "openislet_release_manifest_v0.8.0",
         "release_date": "2026-11-01",
@@ -959,9 +967,12 @@ def _generate_release_manifest() -> None:
         },
         "variance_decomposition_and_pareto_terminology_note": {
             "pooled_pediatric_gate_logit_variance_scope": (
-                "The 96.79% structural / 3.06% assumption-evidence covariance / 0.15% empirical gene-signal variance shares "
-                "(and 99.8488% structural share of component variance sum) describe 12,960 pooled pediatric gate logits "
-                "(2,160 designs x 6 pediatric gates), NOT composite-score variance."
+                f"The {displayed_shares['starting_assumptions_pct']:.2f}% structural / "
+                f"{displayed_shares['overlap_pct']:.2f}% assumption-evidence covariance / "
+                f"{displayed_shares['published_findings_pct']:.2f}% empirical gene-signal variance shares "
+                f"(and {grid_variance['structural_share_of_component_variance_sum']:.4%} structural share of component variance sum) "
+                "describe 12,960 pooled pediatric gate logits (2,160 designs x 6 pediatric gates). "
+                "The public table reports covariance as the remainder after rounding the other two shares."
             ),
             "edit_count_table_vs_nondominated_pareto_frontier": (
                 "The 8-row edit-count table (pareto_frontier_by_edit_count_K in islet1_combinatorial_pareto_and_ladder_v0.8.0.json) "

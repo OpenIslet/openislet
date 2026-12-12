@@ -33,7 +33,7 @@
       "sample_size_n": null,
       "sample_size_unit": null,
       "gate1_substrate_and_differentiation": {
-        "cell_source_class": "hESC",
+        "cell_source_class": "Mixed_Species",
         "cell_line_id": null,
         "donor_hla_profile": null,
         "protocol_backbone": null,
@@ -110,13 +110,13 @@
       "secretome_or_differentiation_penalty_observed": true,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Stage5_EndocrineProgenitor_NEUROG3",
-        "Z2_genetic_background_and_allelic_dose": "hESC",
+        "Z2_genetic_background_and_allelic_dose": "Rodent preparation (per-effect species guard)",
         "Z3_immune_effector_and_stressor_pathway": "Alpha_Delta_Paracrine_CounterRegulation",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:32467243 field=verbatim_evidence_quote genes=NONE pert=GOF_OE quote_sha256=78eaf59bc08d7caa61021f9dc2190f6c853c0b4736d151f446d6a24cefd177a5]",
       "focal_arm_id": "pmid32467243_arm1",
@@ -141,7 +141,7 @@
         "comparator_label": null,
         "endpoint_name": "Alpha_Delta_Paracrine_CounterRegulation",
         "timepoint": null,
-        "population_or_model": "hESC (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Rodent preparation (per-effect species guard) (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -166,7 +166,7 @@
       "secretome_or_differentiation_penalty_observed": true,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Stage5_EndocrineProgenitor_NEUROG3",
-        "Z2_genetic_background_and_allelic_dose": "hESC",
+        "Z2_genetic_background_and_allelic_dose": "Mixed_Species",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
@@ -197,7 +197,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "hESC (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Mixed_Species (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }

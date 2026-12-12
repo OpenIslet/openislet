@@ -295,8 +295,20 @@ def evaluate_gate39_cuff_coverage(lot_manifest: dict[str, Any], side_contract: d
     reasons: list[str] = []
     warnings: list[str] = []
 
+    def _gate39_out(payload: dict[str, Any], *, pid: Any = None, lid: Any = None) -> dict[str, Any]:
+        out = {
+            "gate_id": "GATE-39",
+            "producer_gate_id": "GATE-39",
+        }
+        if isinstance(lid, str) and lid.strip() and lid == lid.strip():
+            out["lot_id"] = lid
+        if isinstance(pid, str) and pid.strip() and pid == pid.strip():
+            out["product_id"] = pid
+        out.update(payload)
+        return out
+
     if not isinstance(lot_manifest, dict):
-        return {
+        return _gate39_out({
             "verdict": "HOLD_MALFORMED_LOT_MANIFEST",
             "pass": False,
             "release_authorizing": False,
@@ -304,7 +316,7 @@ def evaluate_gate39_cuff_coverage(lot_manifest: dict[str, Any], side_contract: d
             "reasons": ["HOLD_MALFORMED_LOT_MANIFEST: lot_manifest must be a JSON object."],
             "warnings": [],
             "diagnostics": {},
-        }
+        })
 
     rules = side_contract["cuff_arm_and_product_binding_rules"]
     design_a_ids = set(rules["design_a_product_ids"])
@@ -313,8 +325,9 @@ def evaluate_gate39_cuff_coverage(lot_manifest: dict[str, Any], side_contract: d
     arm_aliases = dict(rules.get("cuff_arm_canonical_aliases", {}))
 
     raw_product_id = lot_manifest.get("product_id")
+    raw_lot_id = lot_manifest.get("lot_id")
     if not isinstance(raw_product_id, str) or not raw_product_id.strip():
-        return {
+        return _gate39_out({
             "verdict": "HOLD_UNDECLARED_PRODUCT_ID",
             "pass": False,
             "release_authorizing": False,
@@ -322,7 +335,7 @@ def evaluate_gate39_cuff_coverage(lot_manifest: dict[str, Any], side_contract: d
             "reasons": ["HOLD_UNDECLARED_PRODUCT_ID: product_id must be a non-empty canonical string."],
             "warnings": [],
             "diagnostics": {"product_id": raw_product_id},
-        }
+        }, lid=raw_lot_id)
     product_id = raw_product_id.strip()
     cuff_present = lot_manifest.get("cuff_present")
     raw_cuff_arm = lot_manifest.get("cuff_bioconjugation_arm")
@@ -344,7 +357,7 @@ def evaluate_gate39_cuff_coverage(lot_manifest: dict[str, Any], side_contract: d
         or lot_manifest.get("peg_free_verification_evidence") is not None
     )
     if product_id in design_a_ids and has_any_cuff_evidence:
-        return {
+        return _gate39_out({
             "verdict": "BLOCK_DESIGN_A_ZERO_ADDITIONAL_BIOLOGIC_BOUNDARY",
             "pass": False,
             "release_authorizing": False,
@@ -355,10 +368,10 @@ def evaluate_gate39_cuff_coverage(lot_manifest: dict[str, Any], side_contract: d
             ],
             "warnings": [],
             "diagnostics": {"product_id": product_id, "raw_product_id": raw_product_id, "cuff_bioconjugation_arm": cuff_arm},
-        }
+        }, pid=product_id, lid=raw_lot_id)
 
     if raw_product_id != product_id:
-        return {
+        return _gate39_out({
             "verdict": "HOLD_MALFORMED_PRODUCT_ID_WHITESPACE",
             "pass": False,
             "release_authorizing": False,
@@ -366,10 +379,10 @@ def evaluate_gate39_cuff_coverage(lot_manifest: dict[str, Any], side_contract: d
             "reasons": [f"HOLD_MALFORMED_PRODUCT_ID_WHITESPACE: product_id {raw_product_id!r} contains leading/trailing whitespace."],
             "warnings": [],
             "diagnostics": {"product_id": product_id, "raw_product_id": raw_product_id},
-        }
+        }, lid=raw_lot_id)
 
     if allowed_products and product_id not in allowed_products:
-        return {
+        return _gate39_out({
             "verdict": "HOLD_UNDECLARED_PRODUCT_ID",
             "pass": False,
             "release_authorizing": False,
@@ -377,12 +390,12 @@ def evaluate_gate39_cuff_coverage(lot_manifest: dict[str, Any], side_contract: d
             "reasons": [f"HOLD_UNDECLARED_PRODUCT_ID: {product_id!r} not in canonical OpenIslet product registry."],
             "warnings": [],
             "diagnostics": {"product_id": product_id},
-        }
+        }, pid=product_id, lid=raw_lot_id)
 
     # S2-MEDIUM-04: Require strict bool whenever streptavidin_free_cuff_verified or peg_free_cuff_verified is present (BOTH cuff_present=False and cuff_present=True)
     for flag_k in ("streptavidin_free_cuff_verified", "peg_free_cuff_verified"):
         if flag_k in lot_manifest and not isinstance(lot_manifest[flag_k], bool):
-            return {
+            return _gate39_out({
                 "verdict": "FAIL_CUFF_INVALID_BOOLEAN_FLAG",
                 "pass": False,
                 "release_authorizing": False,
@@ -392,13 +405,13 @@ def evaluate_gate39_cuff_coverage(lot_manifest: dict[str, Any], side_contract: d
                 ],
                 "warnings": [],
                 "diagnostics": {"product_id": product_id, "cuff_present": cuff_present, flag_k: lot_manifest[flag_k]},
-            }
+            }, pid=product_id, lid=raw_lot_id)
 
     # 2. Explicit non-cuff protection (never bypass when cuff fields, receipts, or malformed non-list batches are present)
     if cuff_present is False:
         malformed_batches = batches is not None and not isinstance(batches, list)
         if malformed_batches or has_any_cuff_evidence or (cuff_arm is not None and cuff_arm != ""):
-            return {
+            return _gate39_out({
                 "verdict": "FAIL_CUFF_CONTRADICTORY_NON_CUFF_DECLARATION",
                 "pass": False,
                 "release_authorizing": False,
@@ -408,8 +421,8 @@ def evaluate_gate39_cuff_coverage(lot_manifest: dict[str, Any], side_contract: d
                 ],
                 "warnings": [],
                 "diagnostics": {"product_id": product_id, "cuff_present": False, "cuff_bioconjugation_arm": cuff_arm},
-            }
-        return {
+            }, pid=product_id, lid=raw_lot_id)
+        return _gate39_out({
             "verdict": "NOT_APPLICABLE_NON_CUFF_LOT",
             "pass": True,
             "release_authorizing": False,
@@ -417,10 +430,10 @@ def evaluate_gate39_cuff_coverage(lot_manifest: dict[str, Any], side_contract: d
             "reasons": [],
             "warnings": [],
             "diagnostics": {"product_id": product_id, "cuff_present": False},
-        }
+        }, pid=product_id, lid=raw_lot_id)
 
     if cuff_present is not True:
-        return {
+        return _gate39_out({
             "verdict": "HOLD_UNDECLARED_CUFF_PRESENCE",
             "pass": False,
             "release_authorizing": False,
@@ -428,14 +441,14 @@ def evaluate_gate39_cuff_coverage(lot_manifest: dict[str, Any], side_contract: d
             "reasons": ["HOLD_UNDECLARED_CUFF_PRESENCE: lot manifest must explicitly declare boolean cuff_present."],
             "warnings": [],
             "diagnostics": {"product_id": product_id},
-        }
+        }, pid=product_id, lid=raw_lot_id)
 
     if isinstance(raw_cuff_arm, str) and raw_cuff_arm != cuff_arm:
         reasons.append(f"HOLD_MALFORMED_CUFF_ARM_WHITESPACE: cuff_bioconjugation_arm {raw_cuff_arm!r} contains leading/trailing whitespace.")
 
     # 3. Permanently retired cuff arm check (GY-013 / R4O-02)
     if cuff_arm in retired_arms:
-        return {
+        return _gate39_out({
             "verdict": "FAIL_CUFF_PERMANENTLY_RETIRED_ARM",
             "pass": False,
             "release_authorizing": False,
@@ -445,7 +458,7 @@ def evaluate_gate39_cuff_coverage(lot_manifest: dict[str, Any], side_contract: d
             ],
             "warnings": [],
             "diagnostics": {"product_id": product_id, "cuff_bioconjugation_arm": cuff_arm},
-        }
+        }, pid=product_id, lid=raw_lot_id)
 
     canonical_cuff_arm = arm_aliases.get(cuff_arm, cuff_arm) if isinstance(cuff_arm, str) else cuff_arm
 
@@ -459,7 +472,7 @@ def evaluate_gate39_cuff_coverage(lot_manifest: dict[str, Any], side_contract: d
         )
 
     if not isinstance(batches, list) or len(batches) == 0:
-        return {
+        return _gate39_out({
             "verdict": "HOLD_CUFF_OMISSION_BYPASS_BLOCKED",
             "pass": False,
             "release_authorizing": False,
@@ -469,7 +482,7 @@ def evaluate_gate39_cuff_coverage(lot_manifest: dict[str, Any], side_contract: d
             ],
             "warnings": [],
             "diagnostics": {"product_id": product_id, "cuff_present": True, "submitted_strata": []},
-        }
+        }, pid=product_id, lid=lot_id)
 
     allowed_strata = set(side_contract["allowed_cuff_serum_challenge_strata"])
     sa_bearing_set = set(rules["streptavidin_bearing_cuff_arms"])
@@ -628,7 +641,16 @@ def evaluate_gate39_cuff_coverage(lot_manifest: dict[str, Any], side_contract: d
             if status_err is not None:
                 reasons.append(status_err)
             elif status_val == CLEARED_STATUS:
-                if st == "DAY28_SA_FASL_PRIMED_SERA":
+                if n_donors < min_base_n:
+                    # R2-MATH-01: Frozen wetlab_contract.py (L5307) unconditionally holds whenever
+                    # n_donors < min_base_n (12), so CLEARED_STATUS with n < 12 is impossible and
+                    # cannot be allowed to bypass the 14-field DAY28 companion safety panel.
+                    reasons.append(
+                        f"FAIL_CUFF_INCONSISTENT_DIRECT_CLEARED_BELOW_PRODUCER_FLOOR: {st} reported {CLEARED_STATUS!r} "
+                        f"with n={n_donors} < producer floor {min_base_n} (frozen wetlab_contract.py holds n < {min_base_n}; "
+                        f"DAY28 n in [{min_day28_n}, {min_base_n - 1}] requires {WETLAB_DAY28_N_HOLD_STATUS!r} + 14-field companion safety panel)."
+                    )
+                elif st == "DAY28_SA_FASL_PRIMED_SERA":
                     day28_adjudication_mode = "DIRECT_CLEARED"
             elif (
                 st == "DAY28_SA_FASL_PRIMED_SERA"
@@ -691,11 +713,11 @@ def evaluate_gate39_cuff_coverage(lot_manifest: dict[str, Any], side_contract: d
                 if (
                     not isinstance(titers, list)
                     or len(titers) != n_donors
-                    or not all(_is_strict_finite_real(v) and 500.0 <= float(v) <= 1e7 for v in titers)
+                    or not all(_is_strict_finite_real(v) and 500.0 < float(v) <= 1e7 for v in titers)
                 ):
                     reasons.append(
                         f"HOLD_CUFF_ANTI_PEG_TITER_VECTOR_MISSING_OR_INVALID: HIGH_ANTI_PEG_IGG_GT_500NG_ML requires "
-                        f"{n_donors} donor anti-PEG IgG titres >= 500.0 ng/mL."
+                        f"{n_donors} donor anti-PEG IgG titres > 500.0 ng/mL."
                     )
                 else:
                     s_titers = sorted(float(v) for v in titers)
@@ -743,7 +765,7 @@ def evaluate_gate39_cuff_coverage(lot_manifest: dict[str, Any], side_contract: d
                 u95_by_stratum[st] = round(clopper_pearson_u95_zero_failures(n_donors), 6)
 
     passed = len(reasons) == 0
-    return {
+    return _gate39_out({
         "verdict": "PASS_GATE39_CUFF_STRATUM_COVERAGE" if passed else reasons[0].split(":")[0],
         "pass": passed,
         "release_authorizing": False,
@@ -762,11 +784,11 @@ def evaluate_gate39_cuff_coverage(lot_manifest: dict[str, Any], side_contract: d
             "u95_zero_failure_by_stratum": u95_by_stratum,
             "distribution_summaries_by_stratum": titer_summary_by_stratum,
         },
-    }
+    }, pid=product_id, lid=lot_id)
 
 
 def run_self_tests(side_contract: dict[str, Any]) -> list[dict[str, Any]]:
-    """Run 20 deterministic adversarial self-tests for hardened GATE-39."""
+    """Run 22 deterministic adversarial self-tests for hardened GATE-39."""
     results: list[dict[str, Any]] = []
     valid_sha = "a" * 64
 
@@ -778,18 +800,42 @@ def run_self_tests(side_contract: dict[str, Any]) -> list[dict[str, Any]]:
     u6 = clopper_pearson_u95_zero_failures(6)
     _rec(
         "T01_exact_u95_and_yang2016_expected_draw",
-        math.isclose(u12, 0.22092222, abs_tol=1e-6)
-        and math.isclose(u6, 0.39303776, abs_tol=1e-6)
+        math.isclose(u12, 1 - 0.05 ** (1 / 12), rel_tol=0, abs_tol=1e-15)
+        and math.isclose(u6, 1 - 0.05 ** (1 / 6), rel_tol=0, abs_tol=1e-15)
+        and side_contract["stratum_requirements"]["u95_at_n12_k0_eta1"] == round(u12, 8)
+        and side_contract["stratum_requirements"]["u95_at_n6_k0_eta1"] == round(u6, 8)
         and math.isclose(12 * 0.07, 0.84, abs_tol=1e-9),
-        f"U95(12)={u12:.6f}, U95(6)={u6:.6f}, E[hi_PEG]=0.84",
+        f"U95(12)={u12:.8f}, U95(6)={u6:.8f}, E[hi_PEG]=0.84",
     )
 
+    _default_day28_panel = {
+        "dpr_ring_hydrolysis_lcms_verified": True,
+        "dpr_ring_hydrolysis_pct_l95": 98.7,
+        "surface_c3b_deposition_pct_u95": 2.8,
+        "soluble_sc5b9_pct_u95": 3.1,
+        "macrophage_fcgammar_cytokine_fold_u95": 1.25,
+        "primed_serum_thbd_apc_retention_pct_l95": 86.5,
+        "primed_serum_cfh_c3b_cleavage_retention_pct_l95": 87.0,
+        "hepatocyte_72h_caspase37_fold_u95": 1.09,
+        "hepatocyte_72h_alt_ldh_fold_u95": 1.10,
+        "hexafasl_inventory_within_provisional_cap_verified": True,
+        "shed_14d_hsa_bioactive_fasl_pct_u95": 2.3,
+        "primed_serum_fasl_ec50_fold_shift_u95": 1.42,
+        "primed_serum_fasl_ec50_fold_shift_l95": 1.08,
+        "primed_serum_fasl_emax_apoptosis_pct_l95": 85.5,
+    }
+
     def _mk_batch(st: str, n: int = 12, fail: int = 0, lot: str = "LOT-001", scope: str = "DEV-SCOPE-001", **kw: Any) -> dict[str, Any]:
+        default_status = (
+            WETLAB_DAY28_N_HOLD_STATUS
+            if (st == "DAY28_SA_FASL_PRIMED_SERA" and isinstance(n, int) and not isinstance(n, bool) and 6 <= n < 12)
+            else CLEARED_STATUS
+        )
         rec: dict[str, Any] = {
             "cuff_serum_challenge_stratum": st,
             "lot_id": lot,
             "assembled_device_lot_scope": scope,
-            "single_stratum_status": CLEARED_STATUS,
+            "single_stratum_status": default_status,
             "obs_cuff_serum_donor_count": n,
             "obs_cuff_serum_failing_donor_count": fail,
         }
@@ -800,6 +846,8 @@ def run_self_tests(side_contract: dict[str, Any]) -> list[dict[str, Any]]:
         if st == "DAY28_SA_FASL_PRIMED_SERA":
             rec.setdefault("paired_pre_vs_day28_anti_sa_fold_values", [3.2 + 0.4 * i for i in range(max(0, n))])
             rec.setdefault("paired_pre_vs_day28_anti_sa_fold_documented", True)
+            if isinstance(n, int) and not isinstance(n, bool) and 6 <= n < 12:
+                rec.setdefault("day28_companion_safety_panel", dict(_default_day28_panel))
         rec.update(kw)
         return rec
 
@@ -817,9 +865,15 @@ def run_self_tests(side_contract: dict[str, Any]) -> list[dict[str, Any]]:
         ],
     }
 
-    # T02: Complete 4-stratum SA cuff lot passes (with Day-28 n=6 warning disclosed)
+    # T02: Complete 4-stratum SA cuff lot passes via legitimate DAY28 n=6 companion adjudication (with n<12 warning disclosed)
     r2 = evaluate_gate39_cuff_coverage(full_sa_lot, side_contract)
-    _rec("T02_full_4stratum_sa_cuff_lot_passes", r2["pass"] and len(r2["warnings"]) == 1, r2["verdict"])
+    _rec(
+        "T02_full_4stratum_sa_cuff_lot_passes",
+        r2["pass"]
+        and len(r2["warnings"]) == 1
+        and r2["diagnostics"]["day28_adjudication_mode"] == "DAY28_COMPANION_ADJUDICATED_N_6_TO_11",
+        f"{r2['verdict']} mode={r2['diagnostics']['day28_adjudication_mode']}",
+    )
 
     # T03: NORMAL_DONOR_SERA alone fails closed naming 3 missing strata
     single_norm = dict(full_sa_lot, stratum_batch_receipts=[_mk_batch("NORMAL_DONOR_SERA", 12)])
@@ -850,7 +904,7 @@ def run_self_tests(side_contract: dict[str, Any]) -> list[dict[str, Any]]:
     r6 = evaluate_gate39_cuff_coverage(da_cuffv2, side_contract)
     _rec("T06_design_a_cuff_v2_blocked", not r6["pass"] and r6["verdict"] == "BLOCK_DESIGN_A_ZERO_ADDITIONAL_BIOLOGIC_BOUNDARY", r6["verdict"])
 
-    # T07: Lowering HIGH_ANTI_PEG_IGG_GT_500NG_ML to n=6 blocked
+    # T07: Lowering HIGH_ANTI_PEG_IGG_GT_500NG_ML to n=6 blocked (both underpowered and impossible direct-cleared)
     underpowered = dict(
         full_sa_lot,
         stratum_batch_receipts=[
@@ -861,7 +915,13 @@ def run_self_tests(side_contract: dict[str, Any]) -> list[dict[str, Any]]:
         ],
     )
     r7 = evaluate_gate39_cuff_coverage(underpowered, side_contract)
-    _rec("T07_n6_baseline_stratum_underpowered_blocked", not r7["pass"] and r7["verdict"] == "HOLD_CUFF_STRATUM_UNDERPOWERED_N_LT_12", r7["verdict"])
+    _rec(
+        "T07_n6_baseline_stratum_underpowered_blocked",
+        (not r7["pass"])
+        and any("HOLD_CUFF_STRATUM_UNDERPOWERED_N_LT_12" in x for x in r7["reasons"])
+        and any("FAIL_CUFF_INCONSISTENT_DIRECT_CLEARED_BELOW_PRODUCER_FLOOR" in x for x in r7["reasons"]),
+        r7["verdict"],
+    )
 
     # T08: Clustered anti-PEG cohort (0 donors >= 1,000 ng/mL, no verified waiver) blocked
     clustered = dict(
@@ -1059,6 +1119,47 @@ def run_self_tests(side_contract: dict[str, Any]) -> list[dict[str, Any]]:
     r20 = evaluate_gate39_cuff_coverage(inflated_tail, side_contract)
     _rec("T20_anti_peg_upper_tail_count_gt_n_rejected", not r20["pass"] and r20["verdict"] == "FAIL_CUFF_INVALID_UPPER_TAIL_COUNT", r20["verdict"])
 
+    # T21 (R2-MATH-01): Forged impossible (n=6, CLEARED_STATUS) DAY28 batch without 14-field safety panel BLOCKED
+    forged_day28_n6 = _mk_batch("DAY28_SA_FASL_PRIMED_SERA", 6, single_stratum_status=CLEARED_STATUS)
+    forged_day28_n6.pop("day28_companion_safety_panel", None)
+    forged_lot = dict(
+        full_sa_lot,
+        stratum_batch_receipts=[
+            _mk_batch("NORMAL_DONOR_SERA", 12),
+            _mk_batch("HIGH_ANTI_PEG_IGG_GT_500NG_ML", 12),
+            _mk_batch("ANTI_SA_POSITIVE_HUMAN_SERA", 12),
+            forged_day28_n6,
+        ],
+    )
+    r21 = evaluate_gate39_cuff_coverage(forged_lot, side_contract)
+    _rec(
+        "T21_forged_day28_n6_direct_cleared_without_safety_panel_blocked",
+        (not r21["pass"]) and r21["verdict"] == "FAIL_CUFF_INCONSISTENT_DIRECT_CLEARED_BELOW_PRODUCER_FLOOR",
+        r21["verdict"],
+    )
+
+    # T22 (R2-IIPC-06): Exact 500.0 ng/mL boundary rejected for strictly > 500 ng/mL stratum
+    exact_500_lot = dict(
+        full_sa_lot,
+        stratum_batch_receipts=[
+            _mk_batch("NORMAL_DONOR_SERA", 12),
+            _mk_batch(
+                "HIGH_ANTI_PEG_IGG_GT_500NG_ML",
+                12,
+                donor_anti_peg_igg_ng_ml=[500.0] + [600.0] * 7 + [1050.0, 1250.0, 1600.0, 2400.0],
+                anti_peg_donors_ge_1000ng_ml=4,
+            ),
+            _mk_batch("ANTI_SA_POSITIVE_HUMAN_SERA", 12),
+            _mk_batch("DAY28_SA_FASL_PRIMED_SERA", 6),
+        ],
+    )
+    r22 = evaluate_gate39_cuff_coverage(exact_500_lot, side_contract)
+    _rec(
+        "T22_high_anti_peg_strict_gt_500_boundary_enforced",
+        (not r22["pass"]) and r22["verdict"] == "HOLD_CUFF_ANTI_PEG_TITER_VECTOR_MISSING_OR_INVALID",
+        r22["verdict"],
+    )
+
     return results
 
 
@@ -1099,6 +1200,8 @@ def main() -> int:
             lot_payload = _load_strict_json_text(args.evaluate_lot.read_text(encoding="utf-8"))
         except Exception as exc:
             err_out = {
+                "gate_id": "GATE-39",
+                "producer_gate_id": "GATE-39",
                 "verdict": "HOLD_MALFORMED_LOT_MANIFEST",
                 "pass": False,
                 "release_authorizing": False,

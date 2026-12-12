@@ -1,7 +1,7 @@
 {
   "schema_version": "stage0_master_gate_topology_v0.9.1",
   "decision_id": "DEC-150",
-  "latest_amendment_decision_id": "DEC-165",
+  "latest_amendment_decision_id": "DEC-166",
   "governance_mode": {
     "mode": "READ_ONLY_SHADOW_MODE",
     "release_authorizing": false,
@@ -11,8 +11,8 @@
     "core_3design_baseline_modular_pct": 54.1163,
     "wetlab_contract_path": "scripts/wetlab_contract.py",
     "wetlab_contract_sha256_pin": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
-    "layer1_2160_stack_canonical_digest_pin": "b312c63a4bbd8026e62fcd08cbda4cb09614a8d802a82198b49f8ce366b57254",
-    "pareto_json_sha256_pin": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
+    "layer1_2160_stack_canonical_digest_pin": "57c8ac1fd66c422be1da9083af15f245df076754c466d6d9e30f860ea1b9aff5",
+    "pareto_json_sha256_pin": "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea",
     "canonical_arm_manifest_path": "data/protocols/wave6_canonical_arm_manifest.json",
     "blueprint_spec_registry_path": "data/protocols/blueprint_spec_registry.json",
     "promotion_to_release_authority_requirements": [
@@ -68,7 +68,8 @@
     ],
     "safecell_2_0_canonical_architecture": "TBP::iCasp9 + B2M-/- CDK1::HSV-TK",
     "legacy_only_gates": [
-      "GATE-33"
+      "GATE-33",
+      "GATE-40"
     ]
   },
   "envelope_families": {
@@ -431,7 +432,7 @@
     {
       "gate_id": "GATE-40",
       "gate_class": "STAGE0_COMPANION",
-      "canonical_name": "Optional Non-Design-A 14-Day Local Pirfenidone Anti-Fibrotic Coating Feasibility Protocol (H4; Route-1 CaO2 Delegated to GATE-44)",
+      "canonical_name": "Historical counterfactual only, Non-Design-A 14-Day Local Pirfenidone Anti-Fibrotic Coating Feasibility Protocol (H4; Route-1 CaO2 Delegated to GATE-44)",
       "source_iip": "IIP-0062",
       "decision_id": "DEC-143",
       "doc_path": "docs/GATE-40-PIRFENIDONE-LOCAL-ANTIFBR-H4-PROTOCOL.md",
@@ -439,18 +440,19 @@
       "side_contract_path": null,
       "envelope_family": "wave7_receipt_sha256",
       "authority_scope": "COMPONENT_QUALIFICATION_ONLY",
-      "legacy_only": false,
-      "forbidden_on_wave6_plus": false,
+      "legacy_only": true,
+      "forbidden_on_wave6_plus": true,
       "trackb_atg_can_trigger": false,
       "wraps_or_supersedes": [],
       "feeds_downstream": [
         "GATE-42"
-      ]
+      ],
+      "retired_by": "DEC-154"
     },
     {
       "gate_id": "GATE-41",
       "gate_class": "STAGE0_COMPANION",
-      "canonical_name": "Optional Non-Design-A 10-Day Local Deucravacitinib (TYK2) IBMIR & NK Shield Protocol",
+      "canonical_name": "Track 1 cold-storage contingency only, Non-Design-A 10-Day Local Deucravacitinib (TYK2) IBMIR & NK Shield Protocol",
       "source_iip": "IIP-0063",
       "decision_id": "DEC-144",
       "doc_path": "docs/GATE-41-DEUCRAVACITINIB-LOCAL-TYK2-IBMIR-NK-PROTOCOL.md",
@@ -730,6 +732,82 @@
       "rule": "GATE-33 (hTMPK/AZT) is strictly LEGACY_V080_COMPARATOR_ONLY and forbidden on all Wave-6+ arms; Wave-6+ SafeCell-2.0 qualification requires GATE-34 (TBP::iCasp9 + B2M-/- CDK1::HSV-TK)."
     }
   ],
+  "historical_replay_overlay": {
+    "retired_by": "DEC-154",
+    "graveyard_id": "GY-040",
+    "release_authorizing": false,
+    "allowed_arms": [
+      "B",
+      "X",
+      "Y",
+      "D",
+      "Z"
+    ],
+    "module_gates": {
+      "INS_L82I": [
+        "GATE-36"
+      ],
+      "PIRFENIDONE_H4": [
+        "GATE-40"
+      ]
+    }
+  },
+  "wave7_module_scopes": {
+    "PIRFENIDONE_H4": {
+      "policy": "HISTORICAL_COUNTERFACTUAL_ONLY",
+      "route_family": "coating"
+    },
+    "DEUCRAVACITINIB_TYK2": {
+      "policy": "TRACK1_COLD_STORAGE_CONTINGENCY_ONLY",
+      "route_family": "coating"
+    },
+    "GY032_CHANNEL_C": {
+      "policy": "COMPARATOR_ONLY",
+      "route_family": "channel_c"
+    }
+  },
+  "wave7_route_tracks": {
+    "coating": {
+      "B": {
+        "R2": "PRIMARY"
+      },
+      "X": {
+        "R1": "DEFERRED_NON_PRIMARY"
+      },
+      "Y": {
+        "R3P": "PRIMARY",
+        "R4": "SEPARATE_ROUTE4_VEHICLE"
+      },
+      "D": {
+        "R4": "SEPARATE_ROUTE4_VEHICLE"
+      },
+      "Z": {
+        "R3P": "SENSITIVITY_Z_R3P",
+        "R4": "SEPARATE_ROUTE4_VEHICLE"
+      }
+    },
+    "channel_c": {
+      "B": {
+        "R1": "COMPARATOR_ONLY",
+        "R2": "COMPARATOR_ONLY"
+      },
+      "X": {
+        "R1": "COMPARATOR_ONLY"
+      },
+      "Y": {
+        "R3P": "COMPARATOR_ONLY",
+        "R4": "COMPARATOR_ONLY"
+      },
+      "D": {
+        "R3P": "COMPARATOR_ONLY",
+        "R4": "COMPARATOR_ONLY"
+      },
+      "Z": {
+        "R3P": "COMPARATOR_ONLY",
+        "R4": "COMPARATOR_ONLY"
+      }
+    }
+  },
   "arm_applicability_matrix": {
     "A": {
       "track": "reference",
@@ -831,14 +909,8 @@
         "INVVAX": [
           "GATE-36"
         ],
-        "INS_L82I": [
-          "GATE-36"
-        ],
         "EXVIVO_REST": [
           "GATE-35"
-        ],
-        "PIRFENIDONE_H4": [
-          "GATE-40"
         ],
         "DEUCRAVACITINIB_TYK2": [
           "GATE-41"
@@ -852,6 +924,7 @@
       ],
       "forbidden_gates": [
         "GATE-33",
+        "GATE-40",
         "GATE-46",
         "GATE-47",
         "GATE-48",
@@ -899,14 +972,8 @@
         "INVVAX": [
           "GATE-36"
         ],
-        "INS_L82I": [
-          "GATE-36"
-        ],
         "EXVIVO_REST": [
           "GATE-35"
-        ],
-        "PIRFENIDONE_H4": [
-          "GATE-40"
         ],
         "DEUCRAVACITINIB_TYK2": [
           "GATE-41"
@@ -920,6 +987,7 @@
       ],
       "forbidden_gates": [
         "GATE-33",
+        "GATE-40",
         "GATE-46",
         "GATE-47",
         "GATE-48",
@@ -965,14 +1033,8 @@
         "INVVAX": [
           "GATE-36"
         ],
-        "INS_L82I": [
-          "GATE-36"
-        ],
         "EXVIVO_REST": [
           "GATE-35"
-        ],
-        "PIRFENIDONE_H4": [
-          "GATE-40"
         ],
         "DEUCRAVACITINIB_TYK2": [
           "GATE-41"
@@ -986,6 +1048,7 @@
       ],
       "forbidden_gates": [
         "GATE-33",
+        "GATE-40",
         "GATE-46",
         "GATE-47",
         "GATE-48",
@@ -1032,14 +1095,8 @@
         "INVVAX": [
           "GATE-36"
         ],
-        "INS_L82I": [
-          "GATE-36"
-        ],
         "EXVIVO_REST": [
           "GATE-35"
-        ],
-        "PIRFENIDONE_H4": [
-          "GATE-40"
         ],
         "DEUCRAVACITINIB_TYK2": [
           "GATE-41"
@@ -1053,6 +1110,7 @@
       ],
       "forbidden_gates": [
         "GATE-33",
+        "GATE-40",
         "GATE-46",
         "GATE-47",
         "GATE-48",
@@ -1099,14 +1157,8 @@
         "INVVAX": [
           "GATE-36"
         ],
-        "INS_L82I": [
-          "GATE-36"
-        ],
         "EXVIVO_REST": [
           "GATE-35"
-        ],
-        "PIRFENIDONE_H4": [
-          "GATE-40"
         ],
         "DEUCRAVACITINIB_TYK2": [
           "GATE-41"
@@ -1120,6 +1172,7 @@
       ],
       "forbidden_gates": [
         "GATE-33",
+        "GATE-40",
         "GATE-46",
         "GATE-47",
         "GATE-48",

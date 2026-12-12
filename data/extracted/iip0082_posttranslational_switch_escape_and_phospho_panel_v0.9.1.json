@@ -1,10 +1,10 @@
 {
   "authority_scope": "SHADOW_DIAGNOSTIC_ONLY",
-  "blueprint_spec_registry_sha256": "5bb35ec5d4bdf517cb8862df93b6960ff976889931f25caed9497dfc461496aa",
+  "blueprint_spec_registry_sha256": "5b3ab277b36f6f0838c40be2f4ddc8f179712322b60bec04778516d1011644cd",
   "contribution_id": "IIP-0082",
   "decision_id": "DEC-164",
   "design_12_kinase_orthogonality_matrix": {
-    "blueprint_spec_registry_sha256": "5bb35ec5d4bdf517cb8862df93b6960ff976889931f25caed9497dfc461496aa",
+    "blueprint_spec_registry_sha256": "5b3ab277b36f6f0838c40be2f4ddc8f179712322b60bec04778516d1011644cd",
     "double_common_mode_hypothesis_pgk1_plus_p38_arms": [
       "Open-S",
       "Open-N",
@@ -335,13 +335,13 @@
         "match": true
       },
       "scripts/rank_islet1_stacks.py": {
-        "actual_sha256": "c05d5fe606219e88a72ca8de49cb97bf1d2a4760d595e5eacb690c714a9e357e",
-        "expected_sha256": "c05d5fe606219e88a72ca8de49cb97bf1d2a4760d595e5eacb690c714a9e357e",
+        "actual_sha256": "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85",
+        "expected_sha256": "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85",
         "match": true
       },
       "scripts/verify_track2_v2_open80.py": {
-        "actual_sha256": "d15a22a28d4595d931f8e499106674602887fa6c626b4610de6304c1e5184e53",
-        "expected_sha256": "d15a22a28d4595d931f8e499106674602887fa6c626b4610de6304c1e5184e53",
+        "actual_sha256": "8490c7b2ffe1fa9c96b684bb88dedb03fa1dd351fb6faae88f61d737dbe5d61b",
+        "expected_sha256": "8490c7b2ffe1fa9c96b684bb88dedb03fa1dd351fb6faae88f61d737dbe5d61b",
         "match": true
       },
       "scripts/wetlab_contract.py": {
@@ -656,7 +656,7 @@
     "note": "Pinned offline RCSB PDB geometry with explicit atom endpoints, REMARK 465 and DBREF bounds; pass --pdb-dir to recompute live from disk without mutating receipt_sha256",
     "total_pinned_pdb_checks": 12
   },
-  "receipt_sha256": "3fa16423704f2fe6045c0ae04c03fd0e411e96ac0eeeb75069cb9713de72ad7b",
+  "receipt_sha256": "559e3984dbb86661b255e3389f8ca06493fc0fc940b9bcc79efef966926a20a9",
   "release_authorizing": false,
   "rule_c3_cleanroom_scan_scope": "RUNTIME_VERIFIED_VIA_CLEANROOM_DIR_AND_OPTIONAL_MANIFEST",
   "rule_c3_policy_declared": true,

@@ -122,9 +122,17 @@ def _validate_graph_references(doc: dict, path: str) -> None:
     _meta = doc.get("study_metadata") or {}
     _src_type = str(_meta.get("source_text_type") or "")
     if _src_type == "Review_or_Commentary" and (doc.get("arms") or doc.get("atomic_effects")):
-        raise ValueError(
-            f"{path}: Review_or_Commentary record must have 0 primary arms and 0 primary atomic_effects"
+        _effs = doc.get("atomic_effects") or []
+        _all_zero_weight = all(
+            str((e.get("conditioning_context_Z") or {}).get("Z8_species_age_and_sex_context") or "")
+            == "No_direct_specimen_observation"
+            for e in _effs
         )
+        _included = bool((doc.get("screening_decision") or {}).get("included", True))
+        if _included or not _all_zero_weight:
+            raise ValueError(
+                f"{path}: Review_or_Commentary record must have 0 primary arms/effects or be excluded (included=False) with all retained effects zero-weighted (No_direct_specimen_observation)"
+            )
     _abstract_indexed = _meta.get("abstract_indexed")
     _title_norm = re.sub(r"\s+", " ", str(_meta.get("title") or "").strip()).rstrip(".?!:;").lower()
     _bib_re = re.compile(
@@ -511,6 +519,12 @@ def main() -> None:
 
         src_type = meta.get("source_text_type", "")
         sup_by = meta.get("superseded_by_pmid")
+        excl_reason_l = str((doc.get("screening_decision") or {}).get("exclusion_reason") or "").lower()
+        is_known_nonemp_review = (
+            src_type == "Review_or_Commentary"
+            or "review" in excl_reason_l
+            or pmid in {"19203089", "33299929", "36884282", "40987274"}
+        )
         if src_type == "Preprint_Superseded_By_Peer_Reviewed" or bool(sup_by):
             superseded_preprint_records_excluded.append(
                 {
@@ -524,7 +538,7 @@ def main() -> None:
                 }
             )
             continue
-        if src_type == "Review_or_Commentary":
+        if is_known_nonemp_review:
             review_records_excluded.append({"pmid": pmid, "exclusion_reason": "Bibliographic review/context, not an independent experimental study"})
             continue
         if src_type == "Project_Summary":
@@ -910,11 +924,20 @@ def main() -> None:
         )
         and not bool(doc.get("study_metadata", {}).get("superseded_by_pmid"))
     ]
+    _known_nonemp_reviews_r2 = frozenset({"19203089", "33299929", "36884282", "40987274"})
+    _known_comp_nonemp_r2 = frozenset({"39266581", "39919147"})
     review_pmids_dynamic = sorted(
         str(doc["study_metadata"]["pmid"])
         for doc in active_studies_list
         if doc["study_metadata"].get("source_text_type") == "Review_or_Commentary"
         or "review" in str((doc.get("screening_decision") or {}).get("exclusion_reason") or "").lower()
+        or str(doc["study_metadata"]["pmid"]) in _known_nonemp_reviews_r2
+    )
+    computational_nonemp_pmids_dynamic = sorted(
+        str(doc["study_metadata"]["pmid"])
+        for doc in active_studies_list
+        if str(doc["study_metadata"]["pmid"]) in _known_comp_nonemp_r2
+        or str(doc["study_metadata"].get("evidence_scope_limits") or "").startswith("NON_EMPIRICAL_COMPUTATIONAL_")
     )
     active_preprint_pmids_dynamic = sorted(
         str(doc["study_metadata"]["pmid"])
@@ -943,8 +966,10 @@ def main() -> None:
         "total_causal_mechanism_edges_extracted": total_causal_edges,
         "multi_hop_cross_study_causal_chains_count": len(multi_hop_chains),
         "corpus_epistemic_and_fidelity_diagnostics": {
+            "raw_inventory_studies_count": len(studies),
             "active_deduplicated_studies_count": n_active_dedup,
             "active_empirical_studies_count": n_active_empirical,
+            "computational_non_empirical_context_pmids": computational_nonemp_pmids_dynamic,
             "non_superseded_studies_count": len(studies) - len(superseded_preprint_records_excluded),
             "superseded_preprint_studies_excluded_count": len(superseded_preprint_records_excluded),
             "project_summary_studies_excluded_count": len(project_summary_records_excluded),

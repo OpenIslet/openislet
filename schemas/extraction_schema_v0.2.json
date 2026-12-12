@@ -269,6 +269,8 @@
                   "CiPSC_chemically_induced",
                   "hPSC_Derived_Unspecified_Line",
                   "Primary_Human_Islet",
+                  "Porcine_Primary_Islet",
+                  "Mixed_Species",
                   "NHP_Primary_Islet",
                   "EndoC_betaH1_or_H2_H3",
                   "Rodent_Primary_Islet",

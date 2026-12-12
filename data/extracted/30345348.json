@@ -17,7 +17,7 @@
       "Pillar2_Immune_Cloaking_Autoantigen_Neoantigen_Stealth",
       "Pillar4_Engraftment_Vascularization_Oxygenation_Devices"
     ],
-    "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only"
+    "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
   },
   "screening_decision": {
     "included": true,
@@ -116,7 +116,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
+        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
       "verbatim_evidence_quote": "Type I diabetes mellitus, which affects an estimated 1.5 million Americans, is caused by autoimmune destruction of the pancreatic beta cells that results in the need for life-long insulin therapy.",
       "focal_arm_id": "pmid30345348_arm1",
@@ -141,7 +141,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "iPSC_healthy_donor (Tier_4_Rodent_or_Xenogeneic_Only)",
+        "population_or_model": "iPSC_healthy_donor (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -172,7 +172,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
+        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:30345348 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=b565efecb081ce048a767df0032167463a19e38046fd4ae3768c4ec69cfbb23b]",
       "focal_arm_id": "pmid30345348_arm1",
@@ -197,7 +197,7 @@
         "comparator_label": null,
         "endpoint_name": "Allo_T_Cell_or_DSA_Survival",
         "timepoint": null,
-        "population_or_model": "iPSC_healthy_donor (Tier_4_Rodent_or_Xenogeneic_Only)",
+        "population_or_model": "iPSC_healthy_donor (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -228,7 +228,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
+        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:30345348 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=0b52935ac957310bf9766b66c56d76579ca1c8e0d4c8d140dbe953b2e88ae294]",
       "focal_arm_id": "pmid30345348_arm1",
@@ -253,7 +253,7 @@
         "comparator_label": null,
         "endpoint_name": "InVivo_Glycemic_Cure_and_Graft_Longevity",
         "timepoint": null,
-        "population_or_model": "iPSC_healthy_donor (Tier_4_Rodent_or_Xenogeneic_Only)",
+        "population_or_model": "iPSC_healthy_donor (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -284,7 +284,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
+        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:30345348 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=dfaa4d5e3105ed8405cfede399de306d5130fd28bc9ce918ef1dd2b0d2010f7d]",
       "focal_arm_id": "pmid30345348_arm1",
@@ -309,7 +309,7 @@
         "comparator_label": null,
         "endpoint_name": "Alpha_Delta_Paracrine_CounterRegulation",
         "timepoint": null,
-        "population_or_model": "iPSC_healthy_donor (Tier_4_Rodent_or_Xenogeneic_Only)",
+        "population_or_model": "iPSC_healthy_donor (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }

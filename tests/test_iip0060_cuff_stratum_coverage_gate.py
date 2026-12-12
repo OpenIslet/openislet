@@ -24,7 +24,7 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def test_iip0060_verifier_passes_all_20_self_tests_and_matches_receipt():
+def test_iip0060_verifier_passes_all_22_self_tests_and_matches_receipt():
     for flags in (["-B"], ["-O", "-B"]):
         proc = subprocess.run(
             [sys.executable, *flags, str(VERIFIER_PATH), "--check"],
@@ -33,14 +33,26 @@ def test_iip0060_verifier_passes_all_20_self_tests_and_matches_receipt():
             text=True,
             check=True,
         )
-        assert "PASS: GATE-39 (IIP-0060 / DEC-141) self_tests=20/20" in proc.stdout
+        assert "PASS: GATE-39 (IIP-0060 / DEC-141) self_tests=22/22" in proc.stdout
 
     receipt = json.loads(RECEIPT_PATH.read_text(encoding="utf-8"))
     assert receipt["overall_status"] == "PASSED"
-    assert receipt["self_tests_passed"] == 20
-    assert receipt["self_tests_total"] == 20
+    assert receipt["self_tests_passed"] == 22
+    assert receipt["self_tests_total"] == 22
     assert receipt["live_odds_delta_pp"] == 0.0
     assert receipt["side_contract_sha256"] == _sha256(SIDE_CONTRACT_PATH)
+
+
+def test_iip0060_zero_event_references_match_exact_binomial_bound():
+    from decimal import Decimal
+    from scripts import verify_iip0060_cuff_stratum_coverage_gate as verifier
+
+    side = json.loads(SIDE_CONTRACT_PATH.read_text(encoding="utf-8"))
+    for n in (6, 12):
+        exact = 1 - Decimal("0.05") ** (Decimal(1) / n)
+        reference = side["stratum_requirements"][f"u95_at_n{n}_k0_eta1"]
+        assert Decimal(str(reference)) == round(exact, 8)
+        assert abs(verifier.clopper_pearson_u95_zero_failures(n) - float(exact)) < 1e-15
 
 
 def test_iip0060_live_wetlab_contract_audit_facts_reproduced_and_bridged():
@@ -380,3 +392,74 @@ def test_iip0060_red_team_zerosha_crossarm_cli_dup_and_overflow(tmp_path):
             m_c[flag_k] = bad_v
             r_c = v60.evaluate_gate39_cuff_coverage(m_c, side39)
             assert r_c["pass"] is False and r_c["verdict"] == "FAIL_CUFF_INVALID_BOOLEAN_FLAG", (flag_k, bad_v, r_c)
+
+
+def test_iip0060_r2_math_01_iipc_06_and_gates_02_regressions():
+    """R2-MATH-01: reject forged (n<12, CLEARED_STATUS); R2-IIPC-06: strict > 500 ng/mL; R2-GATES-02: producer_gate_id."""
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from scripts import verify_iip0060_cuff_stratum_coverage_gate as v60
+
+    sc = json.loads(SIDE_CONTRACT_PATH.read_text(encoding="utf-8"))
+    titers_valid = [540.0 + 30.0 * i for i in range(8)] + [1050.0, 1250.0, 1600.0, 2400.0]
+
+    def _b(st: str, n: int, status: str = v60.CLEARED_STATUS, **kw):
+        rec = {
+            "cuff_serum_challenge_stratum": st,
+            "lot_id": "LOT-R2-39",
+            "assembled_device_lot_scope": "DEV-R2-39",
+            "single_stratum_status": status,
+            "obs_cuff_serum_donor_count": n,
+            "obs_cuff_serum_failing_donor_count": 0,
+        }
+        if st == "HIGH_ANTI_PEG_IGG_GT_500NG_ML":
+            rec["donor_anti_peg_igg_ng_ml"] = list(titers_valid)
+            rec["anti_peg_donors_ge_1000ng_ml"] = 4
+        if st == "DAY28_SA_FASL_PRIMED_SERA":
+            rec["paired_pre_vs_day28_anti_sa_fold_values"] = [3.2 + 0.4 * i for i in range(n)]
+        rec.update(kw)
+        return rec
+
+    # Forged DAY28 n=6 CLEARED_STATUS with zero companion safety panel MUST fail
+    forged_lot = {
+        "product_id": "ISLET1_DESIGN_X_V090",
+        "lot_id": "LOT-R2-39",
+        "assembled_device_lot_scope": "DEV-R2-39",
+        "cuff_present": True,
+        "cuff_bioconjugation_arm": "SA_FASL_SA_THBD_PEG_MICROGEL_CUFF",
+        "stratum_batch_receipts": [
+            _b("NORMAL_DONOR_SERA", 12),
+            _b("HIGH_ANTI_PEG_IGG_GT_500NG_ML", 12),
+            _b("ANTI_SA_POSITIVE_HUMAN_SERA", 12),
+            _b("DAY28_SA_FASL_PRIMED_SERA", 6, status=v60.CLEARED_STATUS),
+        ],
+    }
+    res_forged = v60.evaluate_gate39_cuff_coverage(forged_lot, sc)
+    assert res_forged["pass"] is False
+    assert res_forged["verdict"] == "FAIL_CUFF_INCONSISTENT_DIRECT_CLEARED_BELOW_PRODUCER_FLOOR"
+    assert res_forged["gate_id"] == "GATE-39" and res_forged["producer_gate_id"] == "GATE-39"
+    assert res_forged["lot_id"] == "LOT-R2-39" and res_forged["product_id"] == "ISLET1_DESIGN_X_V090"
+
+    # Strict > 500.0 ng/mL rejects 500.0 exactly
+    lot_500 = {
+        "product_id": "ISLET1_DESIGN_B_V090",
+        "lot_id": "LOT-R2-39B",
+        "assembled_device_lot_scope": "DEV-R2-39B",
+        "cuff_present": True,
+        "cuff_bioconjugation_arm": "CUFF_V2_ACELLULAR_SCR1_THBD_CD200",
+        "streptavidin_free_cuff_verified": True,
+        "streptavidin_free_verification_evidence": {"residual_sa_ng_per_cm2": 0.0, "assay_receipt_sha256": "a" * 64},
+        "stratum_batch_receipts": [
+            _b("NORMAL_DONOR_SERA", 12, lot_id="LOT-R2-39B", assembled_device_lot_scope="DEV-R2-39B"),
+            _b(
+                "HIGH_ANTI_PEG_IGG_GT_500NG_ML",
+                12,
+                lot_id="LOT-R2-39B",
+                assembled_device_lot_scope="DEV-R2-39B",
+                donor_anti_peg_igg_ng_ml=[500.0] + titers_valid[1:],
+            ),
+        ],
+    }
+    res_500 = v60.evaluate_gate39_cuff_coverage(lot_500, sc)
+    assert res_500["pass"] is False
+    assert res_500["verdict"] == "HOLD_CUFF_ANTI_PEG_TITER_VECTOR_MISSING_OR_INVALID"

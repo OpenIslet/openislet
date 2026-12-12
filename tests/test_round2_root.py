@@ -2,6 +2,9 @@
 import copy
 import importlib.util
 import json
+import re
+import subprocess
+import sys
 from pathlib import Path
 import pytest
 ROOT=Path(__file__).resolve().parents[1]
@@ -41,3 +44,91 @@ def test_renderer_retains_authored_table_parameters_and_mermaid(row):
     for marker in ['n=17','n=19','0.1234 A','0.5678 A','27 residues','31 residues','GSIS >=3','25,000 molecules','dose=250','count n=17','split 30/70','variance17','per-batch n=19']:
         if marker in row:required(marker in output,'authored engineering parameter erased: '+marker)
     required(diagram in output,'authored Mermaid diagram changed')
+
+
+def test_current_documentation_means_and_exempt_footer():
+    current = facts()
+    patient = current['layer5']['patient']
+    details = patient['editing_complexity_and_manufacturing_sensitivity_audit_v80_009']
+    expected = tuple(f"{details['conditional_on_release_qc_mean_' + name + '_survival_pct']:.4f}"
+                     for name in ('personalized', 'standardized_plan_a'))
+    required(render._analytic_means(patient) == expected, "precision must come from QC-conditional means")
+    required(all(value + '%' in render.narratives(current)['layer5'] for value in expected), "summary dropped precision")
+    sample = "Personalized analytic expectation is 11.12%, standardized Plan A analytic 12.34%"
+    text = sample + "\n<!-- OPENISLET_CURRENT_LAYER_SCOPE -->\n" + sample + "\n<!-- OPENISLET_CURRENT_LAYER_SCOPE_END -->"
+    new = render._refresh_exempt_scope(text, current)
+    required(new.startswith(sample) and new.count(sample) == 1, "authored prose modified or generated scope stale")
+    required(all(value + '%' in new for value in expected), "exempt footer differs from generated means")
+    required(render._refresh_exempt_scope(new, current) == new, "footer update changed on repeat")
+    details.clear()
+    patient.update(global_analytic_expected_5yr_survival_personalized_compiled_pct=91.5,
+                   global_analytic_expected_5yr_survival_standardized_plan_a_pct=81.02)
+    required(render._analytic_means(patient) == ('91.50', '81.02'), "legacy fields gained precision")
+
+
+def test_registry_summary_refresh_preserves_historical_totals():
+    current = facts()
+    spec = current['blueprint_spec_registry']
+    spec['versioning'].update(draft_revision="v9.9.9-fixture", latest_iip="IIP-9999", latest_decision="DEC-999")
+    spec['counts'].update(graveyard_total=99, graveyard_offgrid=89)
+    for name, hits in [('ISLET-1-BLUEPRINT.md', 2), ('README.md', 2), ('CLAUDE.md', 1)]:
+        path = ROOT / name
+        if not path.exists():
+            continue
+        original = path.read_text().splitlines() + ["Dated milestone (2010): `31` Idea Graveyard rules"]
+        refreshed = [render._current_summary(line, current, name) for line in original]
+        required(sum("GY-099" in line for line in refreshed) == hits, "stale Graveyard total in " + name)
+        required(refreshed[-1] == original[-1], "historical milestone overwritten")
+        if name != 'CLAUDE.md':
+            required(any("v9.9.9-fixture" in line and "DEC-999" in line for line in refreshed), "revision mismatch")
+        required(all(render._current_summary(x, current, name) == x for x in refreshed), "summary drift on repeat")
+
+
+def test_audit_guide_uses_full_and_active_counts():
+    current = facts()
+    current['corpus'].update(studies=631, quantitative_lrr_effects_count=17)
+    current['layer1']['audit_ledger']['profile_counts']['candidate_target_profiles_with_typed_numeric_lrr'] = 3
+    guide = "ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md"
+    source = (ROOT/'docs'/guide).read_text()
+    rendered = render.render_text(source, current, guide)
+    row = next(s for s in rendered.splitlines() if '**Anonymous Read Access:**' in s)
+    required(all(v in row for v in ('631 studies', '17 numeric LRR', '3 auxiliary non-stack')), "scope mismatch")
+    required('extract all 589' not in rendered, "obsolete extraction target")
+
+
+def test_readme_points_to_public_inventory():
+    readme = (ROOT/'README.md').read_text()
+    key = 'public_export_file_inventory'
+    required(any(key in row and '](manifest.json)' in row for row in readme.splitlines()), "missing public inventory link")
+    required(not re.search(r'[\d,]+`? public bundle artifacts', readme), "static public bundle size")
+    if (ROOT/'.openislet_public_bundle').is_file():
+        manifest = json.loads((ROOT/'manifest.json').read_text())
+        required('README.md' in manifest[key], "public manifest lacks documented inventory")
+
+
+def test_renderer_cli_strict_imports(tmp_path):
+    root = tmp_path.resolve()
+    (root/'data/raw').mkdir(parents=True)
+    (root/'data/extracted').mkdir()
+    (root/'data/raw/corpus_manifest_all_sources.jsonl').write_text('{"pmid":"1"}\n')
+    subprocess.run([sys.executable, '-B', '-O', '-W', 'error', str(MODULE),
+                    '--root', str(root), '--manifest-pin-count', '1'], cwd=root, check=True)
+    generated = json.loads((root/'data/extracted/documentation_facts_v0.8.0.json').read_text())
+    required(generated['discovery_manifest']['jsonl_rows'] == 1, "strict CLI publication failed")
+
+
+def test_playbook_decision_index_and_contract_links():
+    log = ROOT/'docs/PROJECT-DECISIONS-LOG.md'
+    if not log.exists():
+        pytest.skip("Private index is excluded from the public bundle")
+    text = log.read_text()
+    playbook = (ROOT/'docs/STAGE-0-EXECUTION-PLAYBOOK.md').read_text()
+    for section, decision in [(7,99), (8,100), (9,101), (10,102), (18,112), (19,113)]:
+        key = f"DEC-{decision:03d}"
+        heading = f"4.1.{section}"
+        required(any(line.startswith("## " + key + " ") and heading in line for line in text.splitlines()), key)
+        required(any(line.startswith("#### " + heading + " ") and key in line for line in playbook.splitlines()), heading)
+    for entry in (95,96):
+        body = text.split(f"## DEC-{entry:03d} —", 1)[1].split("\n## ", 1)[0]
+        contracts = re.findall(r"\]\((\.\./data/protocols/wetlab_[^()]+\.json)\)", body)
+        required(contracts and all((log.parent/p).is_file() for p in contracts), "unresolved contract reference")

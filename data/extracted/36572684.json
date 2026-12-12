@@ -33,7 +33,7 @@
       "sample_size_n": 5,
       "sample_size_unit": "unspecified_in_source",
       "gate1_substrate_and_differentiation": {
-        "cell_source_class": "Primary_Human_Islet",
+        "cell_source_class": "Mixed_Species",
         "cell_line_id": null,
         "donor_hla_profile": null,
         "protocol_backbone": null,
@@ -134,7 +134,7 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Mixed_Species",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
@@ -165,7 +165,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": "6 weeks",
-        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
+        "population_or_model": "Mixed_Species (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -190,7 +190,7 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Mixed_Species",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
@@ -221,7 +221,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": "[REDACTED_NON_OA_EXCERPT: see PMID:36572684 field=omitted_text quote_sha256=7e27a865600b1bfd5c99106413e49ccd02d36102d64ade73add21aa31ea30c19]",
-        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
+        "population_or_model": "Mixed_Species (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -246,7 +246,7 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Mixed_Species",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
@@ -277,7 +277,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
+        "population_or_model": "Mixed_Species (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -302,7 +302,7 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Mixed_Species",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
@@ -333,7 +333,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
+        "population_or_model": "Mixed_Species (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -358,7 +358,7 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Mixed_Species",
         "Z3_immune_effector_and_stressor_pathway": "Hypoxia_72h_or_Vascular_Inosculation",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
@@ -389,7 +389,7 @@
         "comparator_label": null,
         "endpoint_name": "Hypoxia_72h_or_Vascular_Inosculation",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
+        "population_or_model": "Mixed_Species (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -414,7 +414,7 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Mixed_Species",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
@@ -445,7 +445,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
+        "population_or_model": "Mixed_Species (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -470,13 +470,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Rodent preparation (per-effect species guard)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:36572684 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=1bfbb54d7670be323d528ea1d212eab4551c379fd537cff3d457663f344c8bad]",
       "focal_arm_id": "pmid36572684_arm1",
@@ -501,7 +501,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": "[REDACTED_NON_OA_EXCERPT: see PMID:36572684 field=omitted_text quote_sha256=4343085bb01951bcf8ed4f04c36ceaa8d64a52769fc7c73bdb8ee4a6848e4e51]",
-        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
+        "population_or_model": "Rodent preparation (per-effect species guard) (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -526,7 +526,7 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Mixed_Species",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
@@ -557,7 +557,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
+        "population_or_model": "Mixed_Species (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }

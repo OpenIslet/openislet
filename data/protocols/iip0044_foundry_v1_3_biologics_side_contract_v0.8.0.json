@@ -20,7 +20,7 @@
     "stage0_execution_playbook_sec4120_body_untouched": true,
     "playbook_sec4120_invariant": true,
     "playbook_sec4120_sha256": "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8",
-    "playbook_rendered_footer_sha256": "2377b9ca900090493d537884ecc0906eb3e17562eb8bb686cee7480b00846117",
+    "playbook_rendered_footer_sha256": "a7c7a27c7d6e28f22d0c131d61debcc627387c0720d0e75aa7d13a352041324c",
     "companion_protocol_doc": "docs/FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md",
     "companion_doc_render_rule": "Run scripts/render_documentation.py BEFORE pinning final post-render SHA-256 at Stage S5.",
     "tier1_summary_json": "data/extracted/iip0044_tier1_metrics_cleanroom_summary_v0.8.0.json",

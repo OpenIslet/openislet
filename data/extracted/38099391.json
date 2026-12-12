@@ -16,7 +16,7 @@
       "Pillar2_Immune_Cloaking_Autoantigen_Neoantigen_Stealth",
       "Pillar3_Intrinsic_BetaCell_Genetic_Resilience_Amyloid_Viral"
     ],
-    "max_biological_fidelity_tier": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+    "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only"
   },
   "screening_decision": {
     "included": false,

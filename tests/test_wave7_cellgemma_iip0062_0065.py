@@ -129,6 +129,203 @@ def test_wave7_ordering_monotone_192state_and_single_pair_decomposition():
     assert bd["discount_0pct_B2_base_WT_TYK2_CENTRAL"]["modular_exact"] > bd["discount_50pct_partial_overlap_CENTRAL"]["modular_exact"] > bd["discount_100pct_full_redundancy_CENTRAL"]["modular_exact"]
 
 
+def _with_z(mod, five, cap, z, target):
+    conditional = [p / cap for p in five]
+    conditional[0] -= (1 - cap) / cap
+    six = [cap * p for p in mod.frechet_couple(conditional, z / cap, 0.8, target)]
+    six[0] += 1 - cap
+    return six
+
+
+def _central_h2_h4(mod, gate40, gate41):
+    """Reconstruct the two exposure laws independently of the reported cap fields."""
+    p = mod._tier_params("CENTRAL")
+    h2 = _with_z(mod, mod.build_h2_5arm(.78, .80, .83, .85, .92)[0], .95, .83, lambda m: bool(m & 15))
+    h2 = mod.couple_coated_overlay_2arm(
+        h2, 1, 3, gate41 * p["db_b2"], gate41 * p["db_y2"], gate41 * p["db_c2u"], .25, 6
+    )
+    # R1 is shared by A and X, R4 by D and Z. Route draws are conditionally
+    # independent given the three availability indicators for pouch, R3P and R4.
+    availability = mod.frechet_couple(mod.frechet_joint([85 / 95, 85 / 95], .25), 87 / 95, .30, bool)
+    h4 = [0.] * 64
+    h4[0] = .05
+    for states, weight in enumerate(availability):
+        q = [69 / 85 if states & 1 else 0., 70 / 85 if states & 1 else 0.,
+             72 / 85 if states & 2 else 0., 80 / 87 if states & 4 else 0.]
+        for routes, mass in enumerate(mod.frechet_joint(q, 0.)):
+            mask = sum(bit for i, bit in enumerate((5, 2, 8, 48)) if routes & (1 << i))
+            h4[mask] += .95 * weight * mass
+
+    def gain(base, a, b):
+        return mod.subadditive_overlap(base, gate40 * p[a], gate41 * p[b], .50) - base
+
+    h4 = mod.couple_coated_overlay_2arm(
+        h4, 1, 3, gain(.70, "da_h4", "db_b4"), gain(.72, "da_h4", "db_y4"),
+        gain(.95, "da_c4u", "db_c4u"), .25, 6
+    )
+    return h2, h4
+
+
+def _x_r2_only(mod, h2, h4, enhanced, phase=None):
+    """Mass with R1 absent and X the only surviving compatible path on uncoated R2."""
+    p = mod._tier_params("CENTRAL")
+
+    cap0 = .942 + (phase.channel_a_delta_c3_full(0., include_ins_l82i=False) if phase else 0.)
+    scale = (1 - cap0) / (1 - .942)
+    shift = -.005 if phase else 0.
+    d1 = 82 / 88 if phase else 78 / 88
+
+    def h3(cap, b, x, ydz):
+        five, _ = mod.build_h3_5arm(
+            .57, .73 + shift + b, .80 + shift + x, .85 + shift + ydz, .78 + shift + ydz, c3=cap
+        )
+        return _with_z(mod, five, cap, .82 + shift + ydz, lambda m: bool(m & 8))
+
+    bx = scale * p["dc_abx"]
+    h3_unc = h3(cap0 + scale * p["dc_c3"], bx, enhanced * bx, scale * p["dc_ydz"])
+    h3_all = mod.couple_h3_uncoated_c_vs_coated_base(h3(cap0, 0., 0., 0.), h3_unc, 1, 3, 6)
+    # Condition on X passing H1. B and Y share that outcome, including their
+    # coated variants. D is conditional on that group and Z retains its coupling.
+    cells = {}
+    for (shared, z), prob in mod.biv_bern(88 / 92.5, 84 / 92.5, .55).items():
+        if not shared:
+            continue
+        for d, mass in ((0, 1 - d1), (16, d1)):
+            h1 = 15 | d | (32 * z) | 64 | 128
+            for m, p2 in enumerate(h2):
+                if p2 and m & 4:
+                    for n, p3 in enumerate(h3_all):
+                        if p3 and n & 4:
+                            mask = h1 & m & n
+                            cells[mask] = cells.get(mask, 0.) + .925 * prob * mass * p2 * p3
+    result = 0.
+    for routes, prob in enumerate(h4):
+        if routes & 2 and not routes & 5:
+            eligible = 6 | (56 if routes & 56 else 0) | (routes & 192)
+            result += prob * sum(mass for mask, mass in cells.items() if mask & eligible == 4)
+    return result * 100
+
+
+def test_gate42_x_r2_increment():
+    mod, _ = _load_wave7_module()
+    h2, h4 = _central_h2_h4(mod, True, True)
+    enhanced = _x_r2_only(mod, h2, h4, True)
+    ordinary = _x_r2_only(mod, h2, h4, False)
+    full = mod._eval_wave7_in_wave6_state("full", a_on=True, b_on=True, c_on=True)
+    assert round(enhanced, 8) == .06598105
+    assert round(ordinary, 8) == .06444266
+    assert round(enhanced - ordinary, 8) == .00153839
+    assert round(full["modular_exact"] - enhanced + ordinary, 4) == 73.5224
+    note = next((ROOT / "docs").glob("GATE-42-*.md")).read_text()
+    assert f"+{enhanced - ordinary:.5f} pp" in note
+
+    # Strict Phase 1 holds D H2 at 0.92 and uses the same central H4
+    # increments as the Gate 40 comparator, with no H2 overlay gain.
+    phase = _load_phase1()
+    h2, h4 = _central_h2_h4(mod, True, False)
+    extra = _x_r2_only(mod, h2, h4, True, phase) - _x_r2_only(mod, h2, h4, False, phase)
+    strict = phase.eval_megawave_state(
+        "held", w7_c_on=True, mw_c3_mode="strict_gate28a", retire_ins_l82i=True,
+        hold_w6_ccl22=True, mw_c5_zwit_on=True, mw_c5_dimbir_on=False,
+    )
+    assert round(extra, 8) == .00162970
+    assert round(strict["modular_exact"] - extra, 4) == 73.0481
+    assert f"+{extra:.5f} pp" in note
+
+
+def test_wave7_single_pair_ceilings():
+    mod, _ = _load_wave7_module()
+    for gate in (40, 41):
+        options = dict(a_on=gate == 40, b_on=gate == 41)
+        h2, h4 = _central_h2_h4(mod, gate == 40, gate == 41)
+        both = mod._eval_wave7_in_wave6_state("both", **options)
+        caps = both["hurdle_caps_exact_pct"]
+
+        def projected(pairs):
+            allowed = 63 | pairs
+            c2, c4 = (sum(p for m, p in enumerate(h) if m & allowed) for h in (h2, h4))
+            return caps[0] * c2 * caps[2] * c4 / 100
+
+        assert abs(projected(192) - both["ceiling_exact"]) < 1e-10
+        text = next((ROOT / "docs").glob(f"GATE-{gate}-*.md")).read_text()
+        row = next(s for s in text.splitlines() if "Single-Pair Decomposition" in s)
+        assert f"`{projected(128):.4f}%` / `{projected(64):.4f}%`" in row
+        assert f"both-pair bound of `{projected(192):.4f}%`" in text
+
+
+def test_wave7_protocol_diagnostic_tables():
+    receipt = ROOT / "data/extracted/wave7_cellgemma_iip0062_0065_2p24_portfolio_v0.9.0.json"
+    cw = json.loads(receipt.read_bytes())
+    p25 = cw["primary_6arm_2p24_rebased"]["phi_0p25_central"]
+    sens = cw["audit_sensitivities"]
+    held = sens["h2_ceiling_held_diagnostic"]["COMBINED_ABC_CENTRAL"]
+    gates = [next((ROOT / "docs").glob(f"GATE-{n}-*.md")).read_text() for n in (40, 41)]
+    for text in gates:
+        row = next(s for s in text.splitlines() if "Combined Wave-7 — Zero-H2-Ceiling-Lift" in s)
+        assert f"`{held['locked_exact']:.4f}%`" in row
+        assert f"`{held['modular_exact']:.4f}%`" in row
+    line37 = (ROOT / "ISLET-1-BLUEPRINT.md").read_text().splitlines()[36]
+    assert f"`{held['modular_exact']:.2f}%` zero-H2-ceiling-lift" in line37
+    fixed = [p25[f"COMBINED_ABC_OMEGA_0P50_FIXED_CEIL_{t}"] for t in ("LOW", "CENTRAL", "HIGH")]
+    ref = p25["WAVE6_6ARM_BASELINE"]["modular_exact"]
+    row = next(s for s in gates[0].splitlines() if "Combined Wave-7 — Conservative Fixed-Ceiling" in s)
+    assert " / ".join(f"`{x['modular_exact']:.4f}%`" for x in fixed) in row
+    assert " / ".join(f"`{x['modular_exact'] - ref:+.4f}`" for x in fixed) in row
+    assert f"`{fixed[1]['locked_exact']:.4f}%`" in row
+    row = next(s for s in gates[0].splitlines() if "Pre-Wet-Lab Average" in s)
+    for profile in ("Conservative", "Central", "Upper"):
+        ev = sens["exact_192state_prelab_scenario_average"][profile]
+        assert f"`{ev['wave7_192state_exact_modular_exact']:.4f}%`" in row
+
+
+def test_wave7_fixed_cap_is_independent_of_design_a_route():
+    mod, _ = _load_wave7_module()
+    restricted, both = [
+        mod._eval_wave7_in_wave6_state(
+            "fixed", a_on=True, b_on=True, c_on=True, ceiling_lift=False,
+            design_a_r1_only_when_coated=restrict,
+        ) for restrict in (True, False)
+    ]
+    assert restricted["ceiling_exact"] == both["ceiling_exact"]
+    assert round(restricted["ceiling_exact"], 4) == 74.6272
+    assert round(restricted["modular_exact"] - both["modular_exact"], 4) == -.0223
+
+
+def _load_phase1():
+    path = ROOT / "scripts/verify_phase1_megawave_2p24.py"
+    spec = importlib.util.spec_from_file_location("phase1_regression", path)
+    phase = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(phase)
+    return phase
+
+
+def test_phase1_receipt_math_and_profile_captions():
+    import sys
+    # Ensure Phase 1 keeps isolated receipt math even when Wave 7 is already imported.
+    w7_mod, _ = _load_wave7_module()
+    prev_w7 = sys.modules.get("verify_wave7_cellgemma_2p24_rebase")
+    sys.modules["verify_wave7_cellgemma_2p24_rebase"] = w7_mod
+    try:
+        phase = _load_phase1()
+    finally:
+        if prev_w7 is None:
+            sys.modules.pop("verify_wave7_cellgemma_2p24_rebase", None)
+        else:
+            sys.modules["verify_wave7_cellgemma_2p24_rebase"] = prev_w7
+    archived = json.loads((ROOT / "data/extracted/phase1_megawave_receipt.json").read_bytes())
+    assert phase.w7.__name__ == "_phase1_receipt_math"
+    # The unrounded locked value differs by two ulps with Python 3.12's sum.
+    assert phase.w7.eval_core_3arm_l0() == archived["live_baseline_parity"]["L0_core_3arm"]
+    assert phase._receipt_sum([1., 2.0 ** -54, 2.0 ** -54, 2.0 ** -54]) == 1.
+    lines = next((ROOT / "docs").glob("IIP_0072_*.md")).read_text().splitlines()
+    for key, regime in (("3.3A", "Wave7_Parity_Honest"), ("3.3B", "Optimistic_Sensitivity")):
+        caption = next(s for s in lines if s.startswith(f"**Table {key} "))
+        assert regime in caption and "(p3, p4, p5a, p5b)" in caption
+        for profile, weights in phase.MEGAWAVE_PRIOR_REGIMES[regime].items():
+            values = ", ".join(f"{p:.2f}" for p in weights)
+            assert f"{profile} `({values})`" in caption
+
+
 def test_wave7_readout2_live_wetlab_contract_parity():
     """Differential parity check against live scripts/wetlab_contract.py STAGE0_IIP0029_CONSTANTS when present."""
     import os

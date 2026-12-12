@@ -573,15 +573,15 @@
       "source_figure_or_table": "[REDACTED_NON_OA_EXCERPT: see PMID:38766166 field=omitted_text quote_sha256=c1f4ad59adc459616a40cff1414475a996f444f4eec767fa4b4203c3b2bf693c]",
       "focal_factor_X": "TYK2 (SmallMolecule_Pharmacological_Modulator — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
-      "outcome_variable_Y": "[Endpoint: Cytokine_IFN_NFkB_or_ER_Stress_Survival | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=h]",
+      "outcome_variable_Y": "[Endpoint: Cytokine_IFN_NFkB_or_ER_Stress_Survival | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
-      "treatment_mean": 2.0,
+      "treatment_mean": null,
       "treatment_sd_or_sem": null,
       "treatment_n": null,
       "control_mean": null,
       "control_sd_or_sem": null,
       "control_n": null,
-      "measurement_unit": "h",
+      "measurement_unit": "qualitative_statement",
       "log_response_ratio_or_smd": null,
       "p_value": null,
       "effect_direction": "Protective_or_Improved",
@@ -604,7 +604,7 @@
       "direction_adjudication_method": "rule_based_heuristic",
       "dispersion_type": "Not_Reported_in_Source_Sentence",
       "n_unit": "unspecified_in_source",
-      "censoring_note": "Right-censored at last reported follow-up timepoint if graft remained functional",
+      "censoring_note": "No treatment event time reported",
       "endpoint_polarity_registry": {
         "polarity_class": "Qualitative_or_Unoriented_Endpoint",
         "orientation_sign": 0,
@@ -613,15 +613,15 @@
       "dossier_sha256": "ac1d84fb630d819b3cfd2d2222e7c6b709432f95e5d5facd3de7259d37e78656",
       "source_span": "fulltext_data_sections.figure_legends[0].caption[0:279]|norm=exact",
       "quote_source_dossier_pmid": "38766166",
-      "statistic_type": "single_arm_descriptive_only",
+      "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
         "intervention_label": "TYK2 (SmallMolecule_Pharmacological_Modulator — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
         "comparator_label": null,
         "endpoint_name": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
-        "timepoint": "2 h",
+        "timepoint": "Pre-treatment for 2 hours",
         "population_or_model": "iPSC_healthy_donor (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
-        "units": "h",
-        "contrast_type": "right_censored_followup_observation"
+        "units": "qualitative_statement",
+        "contrast_type": "qualitative_statement_only"
       }
     }
   ],

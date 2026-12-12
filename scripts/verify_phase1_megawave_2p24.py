@@ -69,13 +69,46 @@ import math
 import os
 import sys
 from pathlib import Path
-from typing import Any, FrozenSet, Optional, Sequence
+from types import ModuleType
+from typing import Any, FrozenSet, Iterable, Optional, Sequence
 
-OPENISLET_ROOT = Path(os.environ.get("OPENISLET_ROOT", str(Path.home() / "Developer" / "OpenIslet")))
-SCRIPTS_DIR = OPENISLET_ROOT / "scripts"
-sys.path.insert(0, str(SCRIPTS_DIR))
+OPENISLET_ROOT = Path(os.environ.get("OPENISLET_ROOT", Path(__file__).resolve().parent.parent))
+WAVE7_SHA256 = "045ee338590a31dcde1bd7a06c47c4b6d65091c59d2d34c3a40c44ea41ff0d71"
 
-import verify_wave7_cellgemma_2p24_rebase as w7  # noqa: E402
+
+def _receipt_sum(values: Iterable[float], start: float = 0) -> float:
+    """Preserve Phase 1's left-to-right additions across the Python 3.12 sum change."""
+    total = start  # Integer masks must also retain their integer type.
+    for value in values:
+        total += value
+    return total
+
+
+def _load_receipt_math() -> ModuleType:
+    """Use an isolated arithmetic namespace for the archived Phase 1 calculation.
+
+    R2-ORDER-03: Never falls back implicitly to sys.modules (eliminating import-order
+    dependence on incomplete explicit OPENISLET_ROOT trees). Staged callers may inject
+    an explicit verified path via _OPENISLET_EXPLICIT_WAVE7_SCRIPT_PATH in module globals.
+    """
+    explicit_w7 = globals().get("_OPENISLET_EXPLICIT_WAVE7_SCRIPT_PATH")
+    if explicit_w7:
+        path = Path(explicit_w7)
+    else:
+        path = OPENISLET_ROOT / "scripts" / "verify_wave7_cellgemma_2p24_rebase.py"
+    source = path.read_bytes()
+    if hashlib.sha256(source).hexdigest() != WAVE7_SHA256:
+        raise RuntimeError("Phase 1 requires the pinned Wave 7 evaluator")
+    # The standalone Wave 7 receipt uses a different summation convention.
+    # Bind the reduction before loading these verified bytes. Leave the shared
+    # evaluator, builtins and the module cache unchanged.
+    module = ModuleType("_phase1_receipt_math")
+    module.__dict__.update(__file__=str(path), sum=_receipt_sum)
+    exec(compile(source, str(path), "exec"), module.__dict__)
+    return module
+
+
+w7 = _load_receipt_math()
 
 DESIGN_A_TUPLE = (0.88, 0.78, 0.57, 0.69)
 DESIGN_A_STANDALONE = 0.88 * 0.78 * 0.57 * 0.69  # 0.26996112
@@ -351,7 +384,7 @@ def couple_single_arm_monotonic_lift(
     d_out[0] -= u0
     d_out[bit_mask] += u0
     rem = max(0.0, delta_arm - u0)
-    avail = sum(float(d_base[m]) for m in range(1, n_st) if not (m & bit_mask))
+    avail = _receipt_sum(float(d_base[m]) for m in range(1, n_st) if not (m & bit_mask))
     require(rem <= avail + 1e-12, f"Single-arm lift {rem} > available mass {avail}")
     q = (rem / avail) if avail > 0.0 else 0.0
     for m in range(1, n_st):
@@ -1958,10 +1991,10 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     ]:
         caps_route = row["hurdle_caps_route_level_exact_pct"]
         logs_route = [-math.log(c / 100.0) for c in caps_route]
-        tot_route = sum(logs_route)
+        tot_route = _receipt_sum(logs_route)
         caps_w7_arm = row["hurdle_caps_exact_pct"]
         logs_w7_arm = [-math.log(c / 100.0) for c in caps_w7_arm]
-        tot_w7_arm = sum(logs_w7_arm)
+        tot_w7_arm = _receipt_sum(logs_w7_arm)
         ceiling_analysis[tag] = {
             "modular_pct": row["modular_pct"],
             "ceiling_route_level_pct": round(row["ceiling_route_level_exact"], 4),

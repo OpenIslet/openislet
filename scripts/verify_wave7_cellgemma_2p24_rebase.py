@@ -46,12 +46,34 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import builtins
 import hashlib
 import importlib.util
 import json
 import math
 from pathlib import Path
 from typing import Any, Callable, FrozenSet, Mapping, Optional, Sequence
+
+_BUILTIN_SUM = builtins.sum
+
+
+def _wave7_deterministic_sum(values: Any, start: Any = 0) -> Any:
+    """Cross-version deterministic float reduction (R2-ORDER-01): uses math.fsum on float
+    reductions to match CPython 3.12+ identically on 3.9/3.11/3.12/3.13 while keeping integer
+    bitmasks, Decimal, and Fraction sums exact. Preserves Phase 1's explicit sum override."""
+    items = list(values)
+    if (
+        isinstance(start, (int, float))
+        and not isinstance(start, bool)
+        and any(isinstance(x, float) for x in items)
+        and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in items)
+    ):
+        return math.fsum(items) if start == 0 else math.fsum([float(start), *items])
+    return _BUILTIN_SUM(items, start)
+
+
+if "sum" not in globals():
+    sum = _wave7_deterministic_sum  # type: ignore[assignment]
 
 _GATE44_MOD_CACHE: Any = None
 
@@ -2441,6 +2463,14 @@ def censor_aware_t_bound(
             groups.setdefault(key, []).append((lo, hi))
             uncert_count += 1
     if uncert_count == 0:
+        # R2-MATH-03: Consistent with sample_t_one_sided_bounds — zero between-unit variance
+        # on uncensored observations is unestimable (returns None -> HOLD), never SE=0 -> mean!
+        if all(v == fixed_vals[0] for v in fixed_vals):
+            return None
+        m0 = sum(fixed_vals) / n
+        v0 = sum((x - m0) ** 2 for x in fixed_vals) / (n - 1)
+        if v0 <= 0.0:
+            return None
         return _eval_t_bound_from_vec(fixed_vals, tcrit, upper=upper)
     group_items = list(groups.values())
     total_states = 1
@@ -19746,6 +19776,11 @@ def main() -> None:
     ap.add_argument("--wave6-contract", type=Path, default=None, help="Path to wave6_master_contract.json")
     ap.add_argument("--cellgemma-receipt", type=Path, default=None, help="Path to cellgemma_islet_v0_1_receipt.json")
     ap.add_argument("--output", type=Path, default=None, help="Path to crosswalk JSON output/check target")
+    ap.add_argument(
+        "--allow-partial-inputs",
+        action="store_true",
+        help="Explicit opt-in for non-certifying partial staging checks when an upstream input is absent (emits status=PARTIAL_PASS).",
+    )
     ap.add_argument("--json", action="store_true", help="Emit concise JSON verification summary")
     args = ap.parse_args()
 
@@ -19753,6 +19788,21 @@ def main() -> None:
     w6_path = args.wave6_contract if args.wave6_contract is not None else auto_w6
     cg_path = args.cellgemma_receipt if args.cellgemma_receipt is not None else auto_cg
     out_path = args.output if args.output is not None else auto_out
+
+    if args.wave6_contract is not None and not args.wave6_contract.is_file():
+        raise RuntimeError(f"Explicit --wave6-contract file missing: {args.wave6_contract}")
+    if args.cellgemma_receipt is not None and not args.cellgemma_receipt.is_file():
+        raise RuntimeError(f"Explicit --cellgemma-receipt file missing: {args.cellgemma_receipt}")
+
+    partial_inputs = w6_path is None or cg_path is None
+    if args.check and partial_inputs and not args.allow_partial_inputs:
+        missing_names = [
+            nm for nm, p in (("wave6_master_contract.json", w6_path), ("cellgemma_islet_v0_1_receipt.json", cg_path)) if p is None
+        ]
+        raise RuntimeError(
+            f"R2-ORDER-02 fail-closed: --check requires BOTH upstream files (missing: {', '.join(missing_names)}). "
+            "Pass --allow-partial-inputs for a non-certifying PARTIAL_PASS staging check."
+        )
 
     fresh = build_wave7_crosswalk(w6_path, cg_path)
 
@@ -19769,7 +19819,7 @@ def main() -> None:
             f_sha = f_cmp.pop("portable_payload_sha256", None)
             require(isinstance(d_sha, str) and len(d_sha) == 64, "Missing disk portable_payload_sha256")
             require(sha256_bytes(canonical_json_bytes(d_cmp)) == d_sha, "Disk receipt self-hash tamper detected")
-            if w6_path is not None and cg_path is not None:
+            if not partial_inputs:
                 require(d_sha == f_sha, f"Wave-7 receipt drift: disk={d_sha} != fresh={f_sha}")
             else:
                 require(d_cmp["headline_summary"] == f_cmp["headline_summary"], "Headline summary mismatch")
@@ -19781,7 +19831,8 @@ def main() -> None:
     hs = fresh["headline_summary"]
     gt = fresh["executable_gate_self_tests"]
     summary = {
-        "status": "PASS",
+        "status": "PARTIAL_PASS" if partial_inputs else "PASS",
+        "partial_inputs_warning": partial_inputs,
         "portable_payload_sha256": fresh["portable_payload_sha256"],
         "iip_ids": fresh["iip_ids"],
         "gate_ids": fresh["gate_ids"],

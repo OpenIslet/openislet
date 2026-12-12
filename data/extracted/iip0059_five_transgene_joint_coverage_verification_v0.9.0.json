@@ -7,8 +7,8 @@
   "overall_status": "PASSED",
   "live_odds_delta_pp": 0.0,
   "side_contract_sha256": "2a8cf495486d1eecc29c05f1f753fcb85f2d9f8092feb00dcd6e0616be93d321",
-  "self_tests_passed": 20,
-  "self_tests_total": 20,
+  "self_tests_passed": 21,
+  "self_tests_total": 21,
   "self_tests": [
     {
       "test": "T01_exact_frechet_and_independence_identities",
@@ -109,6 +109,11 @@
       "test": "T20_unphysical_f_isr_gt_2p0_rejected",
       "passed": true,
       "detail": "HOLD_F_ISR_UNPHYSICAL_GT_2P0"
+    },
+    {
+      "test": "T21_exact_frechet_upper_and_lower_boundary_equality_no_rounding_false_fail",
+      "passed": true,
+      "detail": "hi_1200_1260=PASS_GATE38_JOINT_COVERAGE_AND_DEPENDENCE|lo_65_70=PASS_GATE38_JOINT_COVERAGE_AND_DEPENDENCE"
     }
   ],
   "quantitative_audit": {

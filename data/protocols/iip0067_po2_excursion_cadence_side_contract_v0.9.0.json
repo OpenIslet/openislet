@@ -116,8 +116,8 @@
       "CONSERVATIVE_CEIL_UPPER_BOUND"
     ],
     "adjudication_basis": {
-      "excursion_cap_metric": "conservative_upper_bound_h (interval-union upper bound over lower-95% pO2 envelope p_low = max(0, po2 - u95), rounded upward to 1e-4 h; strictly >= linear_crossing_l95_h >= linear_crossing_nominal_h)",
-      "hypoxia_floor_metric": "min_po2_l95_mmhg (minimum over lower-95% pO2 envelope p_low across the full trace, rounded downward to 1e-4 mmHg)",
+      "excursion_cap_metric": "conservative_upper_bound_h bounds sub-threshold duration for piecewise-linear interpolation of sampled p_low = max(0, po2 - u95). The interval union is rounded upward to 1e-4 h and is >= linear_crossing_l95_h >= linear_crossing_nominal_h. The maximum gap limits each interval individually. Sensor u95 describes measurement uncertainty and cannot bound cumulative dips missed between samples.",
+      "hypoxia_floor_metric": "min_po2_l95_mmhg is the minimum sampled p_low across the full trace, rounded downward to 1e-4 mmHg. A lower minimum between samples remains unresolved without a validated temporal bound.",
       "scalar_parity_tolerance_h": 0.001,
       "scalar_parity_tolerance_mmhg": 0.01
     },

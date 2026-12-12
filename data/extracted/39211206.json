@@ -17,7 +17,7 @@
       "Pillar3_Intrinsic_BetaCell_Genetic_Resilience_Amyloid_Viral",
       "Pillar4_Engraftment_Vascularization_Oxygenation_Devices"
     ],
-    "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only",
+    "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse",
     "superseded_by_pmid": "40892543"
   },
   "screening_decision": {
@@ -34,7 +34,7 @@
       "sample_size_n": null,
       "sample_size_unit": null,
       "gate1_substrate_and_differentiation": {
-        "cell_source_class": "Primary_Human_Islet",
+        "cell_source_class": "hPSC_Derived_Unspecified_Line",
         "cell_line_id": null,
         "donor_hla_profile": null,
         "protocol_backbone": null,
@@ -111,13 +111,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "hPSC_Derived_Unspecified_Line",
         "Z3_immune_effector_and_stressor_pathway": "Amyloid_hIAPP_or_Enterovirus_Protection",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
+        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
       "verbatim_evidence_quote": "Coxsackievirus B (CVB) infection has long been considered an environmental factor precipitating Type 1 diabetes (T1D), an autoimmune disease marked by loss of insulin-producing β cells within pancreatic islets.",
       "focal_arm_id": "pmid39211206_arm1",
@@ -142,7 +142,7 @@
         "comparator_label": null,
         "endpoint_name": "Amyloid_hIAPP_or_Enterovirus_Protection",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_4_Rodent_or_Xenogeneic_Only)",
+        "population_or_model": "hPSC_Derived_Unspecified_Line (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -167,13 +167,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "hPSC_Derived_Unspecified_Line",
         "Z3_immune_effector_and_stressor_pathway": "Amyloid_hIAPP_or_Enterovirus_Protection",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
+        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39211206 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=951d20374f6f179aa8e69a035383c7ea05343a263e5f4de062a2bbd73dbafbef]",
       "focal_arm_id": "pmid39211206_arm1",
@@ -198,7 +198,7 @@
         "comparator_label": null,
         "endpoint_name": "Amyloid_hIAPP_or_Enterovirus_Protection",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_4_Rodent_or_Xenogeneic_Only)",
+        "population_or_model": "hPSC_Derived_Unspecified_Line (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -223,13 +223,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "hPSC_Derived_Unspecified_Line",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
+        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39211206 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=0bd3b9e1e32bfc087bbb353f691b3a8168aca47f1630789d70eb6a4e71676362]",
       "focal_arm_id": "pmid39211206_arm1",
@@ -254,7 +254,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_4_Rodent_or_Xenogeneic_Only)",
+        "population_or_model": "hPSC_Derived_Unspecified_Line (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }

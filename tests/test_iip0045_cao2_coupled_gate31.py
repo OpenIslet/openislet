@@ -93,24 +93,43 @@ def test_04_pinned_3d_fvm_burst_cliff_and_third_coupling_o2_lag() -> None:
     assert lag[0.5]["worst_face_po2_min_mmhg"] < 14.0
     assert lag[0.0]["worst_face_po2_min_mmhg"] < 10.0
 
+    # R2-OXY-02 & R2-OXY-04: Lumped-source per-cell capacity check & joint source-attenuation balance provenance
+    prov = fvm["lumped_source_capacity_and_mass_balance_provenance"]
+    assert prov["source_spatial_model_class"] == "LUMPED_PERIODIC_UNIT_CELL_SOURCE_SENSITIVITY"
+    assert prov["resolved_single_physical_bead_claim"] is False
+    assert prov["source_attenuation_semantics"] == "IMPOSED_JOINT_PRECURSOR_H2O2_AND_O2_SOURCE_SCALING"
+    assert prov["lumped_source_to_single_50um_sphere_capacity_ratio"] > 2.5
+    assert prov["lumped_source_to_outer_shell_capacity_ratio"] > 1.7
+    for att_val, row in lag.items():
+        assert row["source_spatial_model_class"] == "LUMPED_PERIODIC_UNIT_CELL_SOURCE_SENSITIVITY"
+        assert row["source_attenuation_semantics"] == "IMPOSED_JOINT_PRECURSOR_H2O2_AND_O2_SOURCE_SCALING"
+        assert row["effective_injected_patient_cao2_equivalent_mg"] + row["unrepresented_or_retained_inventory_remainder_mg"] == pytest.approx(
+            row["assumed_initial_patient_cao2_mg"], abs=1e-3
+        )
+
 
 def test_05_gate31_lot_evaluator_pass_hold_fail_matrix() -> None:
     res_pass = v45.evaluate_gate31_coupled_cao2_lot(_base_lot())
     assert res_pass["verdict"] == "PASS_GATE_31_COUPLED_CAO2_LOT"
     assert res_pass["exit_code"] == 0
-    assert res_pass["release_authorizing"] is True
+    assert res_pass["component_qualification_passed"] is True
+    assert res_pass["release_authorizing"] is False
+    assert res_pass["authority_scope"] == "COMPONENT_QUALIFICATION_ONLY"
 
     # Design A passes too
     res_a = v45.evaluate_gate31_coupled_cao2_lot({**_base_lot(), "design_family": "A"})
-    assert res_a["exit_code"] == 0 and res_a["release_authorizing"] is True
+    assert res_a["exit_code"] == 0 and res_a["component_qualification_passed"] is True
+    assert res_a["release_authorizing"] is False
 
     # Design B carries no CaO2 -> out-of-scope HOLD
     res_b = v45.evaluate_gate31_coupled_cao2_lot({**_base_lot(), "design_family": "B"})
     assert res_b["verdict"] == "HOLD_GATE31_OUT_OF_SCOPE_NON_CAO2_ROUTE"
+    assert res_b["component_qualification_passed"] is False
     assert res_b["exit_code"] == 2 and res_b["release_authorizing"] is False
 
     # Decoupled lot ID between bead PSD and kinetics -> FAIL_HARD_STOP
     res_decoupled = v45.evaluate_gate31_coupled_cao2_lot({**_base_lot(), "kinetics_336h_lot_id": "LOT-OTHER"})
+    assert res_decoupled["component_qualification_passed"] is False
     assert res_decoupled["exit_code"] == 3 and res_decoupled["release_authorizing"] is False
     assert any("DECOUPLED_LOT_MISMATCH" in x for x in res_decoupled["hard_stops"])
 
@@ -184,7 +203,8 @@ def test_06_strict_json_and_cli_evaluate_lot(tmp_path: Path) -> None:
         check=False,
     )
     assert proc_ok.returncode == 0
-    assert json.loads(proc_ok.stdout)["release_authorizing"] is True
+    assert json.loads(proc_ok.stdout)["component_qualification_passed"] is True
+    assert json.loads(proc_ok.stdout)["release_authorizing"] is False
 
     # Duplicate keys rejected fail-closed with exit 2 (zero traceback)
     dup = tmp_path / "dup.json"

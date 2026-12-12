@@ -31,8 +31,8 @@
   "stratum_requirements": {
     "baseline_prevalence_strata_min_donors": 12,
     "baseline_prevalence_strata_max_failing_donors": 0,
-    "u95_at_n12_k0_eta1": 0.22092222,
-    "u95_at_n6_k0_eta1": 0.39303776,
+    "u95_at_n12_k0_eta1": 0.22092219,
+    "u95_at_n6_k0_eta1": 0.39303777,
     "yang2016_high_anti_peg_prevalence": 0.07,
     "expected_high_anti_peg_in_unstratified_n12": 0.84,
     "high_anti_peg_upper_tail_policy": {

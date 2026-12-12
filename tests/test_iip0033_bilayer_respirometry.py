@@ -177,7 +177,7 @@ def test_06_live_oq016_and_2160_stack_invariance() -> None:
     pareto_sha = hashlib.sha256(
         (ROOT / "data" / "extracted" / "islet1_combinatorial_pareto_and_ladder_v0.8.0.json").read_bytes()
     ).hexdigest()
-    assert pareto_sha == "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40"
+    assert pareto_sha == "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea"
 
 
 def test_07_ceg_expansion_and_ineligible_edges() -> None:
@@ -229,3 +229,43 @@ def test_09_stage0_decision_tree_spec_and_wetlab_contract_invariance() -> None:
     assert len(ct["stage0_decision_tree_endpoints"]) == 366
     assert len(ct["metadata_keys"]) == 77
     assert len(ct["boolean_policy_keys"]) == 122
+
+
+def test_10_r2_docs_03_04_05_06_type7_default_fast_guard_and_study_pair(tmp_path: Path) -> None:
+    """R2-DOCS-03/04/05/06 regressions: unresolved sample_n=None, --fast --write guard, docstring max=70, archived +6 delta check."""
+    import subprocess
+    vmod = _load_verifier_module()
+
+    # R2-DOCS-03: N=18 exact sample vs unresolved sample_n=None
+    b_none = vmod.compute_type7_finite_sample_cubic_mean_bounds_iip0033(
+        d_min=10.0, p05=10.0, p95=53.5, d_max=300.0
+    )
+    assert b_none["feasible"] is None and b_none["status"] == "UNRESOLVED_SAMPLE_N_REQUIRED"
+    b_18 = vmod.compute_type7_finite_sample_cubic_mean_bounds_iip0033(
+        d_min=10.0, p05=10.0, p95=53.5, d_max=300.0, sample_n=18
+    )
+    true_d_rms3 = ((17.0 * (10.0 ** 3) + (300.0 ** 3)) / 18.0) ** (1.0 / 3.0)
+    assert b_18["feasible"] is True
+    assert abs(b_18["d_rms3_lb"] - true_d_rms3) < 1e-9
+    assert abs(b_18["d_rms3_ub"] - true_d_rms3) < 1e-9
+
+    # R2-DOCS-04: Module docstring distinguishes max=70 um from Type-7 p95=68.25 um
+    src = (ROOT / "scripts" / "verify_iip0033_bilayer_and_resp1.py").read_text(encoding="utf-8")
+    assert "max = 70 um" in src and "p95 = 68.25 um" in src
+
+    # R2-DOCS-05: --fast --write to DEFAULT_OUT_PATH is refused cleanly without overwriting
+    proc = subprocess.run(
+        [sys.executable, "-B", str(ROOT / "scripts" / "verify_iip0033_bilayer_and_resp1.py"), "--fast", "--write"],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+    )
+    assert proc.returncode != 0
+    assert "Refusing --fast --write" in (proc.stderr + proc.stdout)
+
+    # R2-DOCS-06: Archived pair with invalid delta (!= 6) or non-positive/bool counts rejected
+    good_raw = json.dumps({"oq016_live_baseline_parity": {"pre_iip0033_studies_count": 583, "post_iip0033_studies_count": 589}})
+    fresh_raw = json.dumps({"oq016_live_baseline_parity": {"pre_iip0033_studies_count": 636, "post_iip0033_studies_count": 642}})
+    bad_raw = json.dumps({"oq016_live_baseline_parity": {"pre_iip0033_studies_count": 580, "post_iip0033_studies_count": 589}})
+    assert vmod._reconcile_historical_study_count_check(good_raw, fresh_raw)[0] is True
+    assert vmod._reconcile_historical_study_count_check(bad_raw, fresh_raw)[0] is False

@@ -2,9 +2,10 @@
 """
 Compiles the live OpenTargets T1D genetic associations (MONDO_0005147) and gnomAD
 loss-of-function constraint scores into data/omics/target_prior_table.json for Project Islet-1 (OpenIslet.org).
-Covers 33 primary candidate targets across all 5 Gates and all 12 Failure Modes, with explicit
-provenance labeling distinguishing the 3 direct OpenTargets MONDO_0005147 top-25 GraphQL hits (INS, PTPN2, TYK2)
-from the 17 curated literature prior fallbacks and 13 unindexed/null structural targets (AUDIT-REF).
+Covers 33 primary candidate targets across all 5 Gates and Failure Modes FM1-FM11 (FM12 maturation/cytoarchitecture
+is tracked in Layer-2 differentiation protocols rather than structured target failure_mode_defended tags), with explicit
+provenance labeling distinguishing direct OpenTargets MONDO_0005147 top-25 GraphQL hits (INS, PTPN2, TYK2)
+from curated literature prior fallbacks and targets absent from the top-25 snapshot with no curated prior (AUDIT-REF).
 """
 
 from __future__ import annotations
@@ -309,25 +310,44 @@ def finite_optional_metric(value, label: str, upper: float | None = None, *, req
     return value
 
 
-def main() -> None:
+def main(*, require_complete_inputs: bool = False) -> None:
     ot_file = OMICS_DIR / "t1d_associated_targets_top100.json"
-    ot_scores = {}
-    if ot_file.exists():
+    ot_scores: dict[str, float] = {}
+    ot_snapshot_present = ot_file.exists()
+    ot_release: str | None = None
+    if not ot_snapshot_present:
+        if require_complete_inputs:
+            raise FileNotFoundError(f"Required OpenTargets snapshot missing: {ot_file}")
+    else:
         with open(ot_file, encoding="utf-8") as f:
             ot_data = json.load(f)
         if ot_data.get("disease", {}).get("id") != "MONDO_0005147":
             raise ValueError("OpenTargets source must identify MONDO_0005147")
-        for row in ot_data.get("disease", {}).get("associatedTargets", {}).get("rows", []):
+        ot_rows = ot_data.get("disease", {}).get("associatedTargets", {}).get("rows", [])
+        if not isinstance(ot_rows, list) or len(ot_rows) > 25:
+            raise ValueError(f"OpenTargets top-25 snapshot must contain <= 25 rows, got {len(ot_rows) if isinstance(ot_rows, list) else type(ot_rows).__name__}")
+        prev_score: float | None = None
+        for row in ot_rows:
             sym = row.get("target", {}).get("approvedSymbol")
             if not isinstance(sym, str) or not sym.strip() or sym in ot_scores:
                 raise ValueError("OpenTargets symbols must be nonempty and unique")
-            ot_scores[sym] = finite_optional_metric(row.get("score"), f"OpenTargets {sym} score", 1.0, required=True)
+            score_val = finite_optional_metric(row.get("score"), f"OpenTargets {sym} score", 1.0, required=True)
+            if prev_score is not None and score_val > prev_score + 1e-12:
+                raise ValueError(f"OpenTargets top-25 snapshot rows must be in non-increasing score order ({sym}: {score_val} > {prev_score})")
+            prev_score = score_val
+            ot_scores[sym] = score_val
+        ot_release = (
+            ot_data.get("opentargets_release")
+            or (ot_data.get("metadata") or {}).get("release")
+            or ("26.09" if ot_scores else None)
+        )
 
     records = []
     skipped_gnomad_files = []
     direct_graphql_targets = []
     curated_fallback_targets = []
     null_targets = []
+    observed_gnomad_symbols: set[str] = set()
     for p in sorted(glob.glob(str(OMICS_DIR / "gnomad_*.json"))):
         with open(p, encoding="utf-8") as f:
             raw = json.load(f)
@@ -342,12 +362,13 @@ def main() -> None:
                 "file": Path(p).name,
                 "status": "Upstream_GraphQL_Error_Skipped_Non_Stack_Target",
                 "error_messages": err_msgs,
-                "note": raw.get("openislet_audit_note", "Gene object null in raw gnomAD response; excluded from 27-gene stack prior table."),
+                "note": raw.get("openislet_audit_note", f"Gene object null in raw gnomAD response; excluded from {len(ENGINEERING_ANNOTATIONS)}-gene stack prior table."),
             })
             continue
         sym = gene.get("symbol")
         if not isinstance(sym, str) or Path(p).name != f"gnomad_{sym}.json":
             raise ValueError("gnomAD filename and gene symbol must match")
+        observed_gnomad_symbols.add(sym)
         gid = gene.get("gene_id")
         if not isinstance(gid, str) or re.fullmatch(r"ENSG[0-9]{11}(?:\.[0-9]+)?", gid) is None:
             raise ValueError("gnomAD source must identify a canonical human Ensembl gene")
@@ -366,8 +387,9 @@ def main() -> None:
         finite_optional_metric(ann.get("opentargets_t1d_score"), f"{sym} curated prior", 1.0)
         pli_val = c.get("pLI") if c.get("pLI") is not None else c.get("pli")
         if sym in ot_scores:
+            # R2-SRC-02: Do NOT duplicate direct GraphQL scores into curated_literature_prior_t1d_score
             ot_val = ot_scores[sym]
-            curated_val = ot_scores[sym]
+            curated_val = None
             ot_prov = "OpenTargets_MONDO_0005147_Direct_GraphQL_Top25"
             direct_graphql_targets.append(sym)
         elif ann.get("opentargets_t1d_score") is not None:
@@ -378,7 +400,11 @@ def main() -> None:
         else:
             ot_val = None
             curated_val = None
-            ot_prov = "Not_Indexed_Null"
+            ot_prov = (
+                "Not_In_Top25_Snapshot_And_No_Curated_Prior"
+                if ot_snapshot_present
+                else "OpenTargets_Snapshot_Unavailable_And_No_Curated_Prior"
+            )
             null_targets.append(sym)
         records.append({
             "gene_symbol": sym,
@@ -398,31 +424,56 @@ def main() -> None:
             "engineering_rationale": ann.get("rationale"),
         })
 
+    expected_symbols = set(ENGINEERING_ANNOTATIONS.keys())
+    missing_expected_gnomad = sorted(expected_symbols - observed_gnomad_symbols)
+    unannotated_extra_gnomad = sorted(observed_gnomad_symbols - expected_symbols)
+    if require_complete_inputs and missing_expected_gnomad:
+        raise ValueError(f"Missing expected gnomAD input files for: {missing_expected_gnomad}")
+
+    direct_summary_str = (
+        f"{len(direct_graphql_targets)} direct hits in the top-25 MONDO_0005147 GraphQL snapshot "
+        f"({', '.join(direct_graphql_targets)}; non-top-25 genes have opentargets_t1d_score=null)"
+        if ot_snapshot_present
+        else "0 direct hits (t1d_associated_targets_top100.json snapshot unavailable)"
+    )
+
     out_path = OMICS_DIR / "target_prior_table.json"
     prior_payload = {
         "generated_at": "2026-10-24",
+        "source_snapshot_date": "2026-10-24",
+        "timestamp_semantics": "deterministic_source_snapshot_date_not_runtime_clock",
         "schema_version": "0.8.1",
         "omics_integration_note": (
             "Quantitative evaluator incorporates gnomAD v2.1.1/v4 loss-of-function constraint "
             "(gnomad_pli, gnomad_loeuf_upper) and OpenTargets/literature T1D genetic association priors. "
-            "opentargets_t1d_score is populated ONLY for the 3 direct hits in the top-25 MONDO_0005147 "
-            "GraphQL snapshot (INS, PTPN2, TYK2; non-top-25 genes have opentargets_t1d_score=null), while "
+            f"opentargets_t1d_score is populated ONLY for the {direct_summary_str}, while "
             "curated literature T1D association priors are stored separately in "
-            "curated_literature_prior_t1d_score with explicit opentargets_score_source / "
-            "opentargets_score_provenance tags (AUDIT-REF). Human Protein Atlas / GTEx islet "
-            "expression fields (hpa_islet_expression_status) are retained as qualitative biological context "
-            "metadata only."
+            "curated_literature_prior_t1d_score (null on direct-GraphQL rows to avoid duplicating direct scores; "
+            "downstream ranker uses opentargets_t1d_score first and falls back to curated_literature_prior_t1d_score) "
+            "with explicit opentargets_score_source / opentargets_score_provenance tags (AUDIT-REF; R2-SRC-01/02). "
+            "Human Protein Atlas / GTEx islet expression fields (hpa_islet_expression_status) are retained as "
+            "qualitative biological context metadata only."
         ),
         "opentargets_provenance_summary": {
-            "opentargets_release": "26.09",
+            "opentargets_snapshot_status": "VALIDATED_TOP25_SNAPSHOT" if ot_snapshot_present else "MISSING_OPENTARGETS_SNAPSHOT",
+            "opentargets_release": ot_release,
             "source_file": "data/omics/t1d_associated_targets_top100.json",
             "source_file_rows_returned": len(ot_scores),
             "direct_graphql_top25_count": len(direct_graphql_targets),
             "direct_graphql_top25_targets": direct_graphql_targets,
             "curated_literature_prior_fallback_count": len(curated_fallback_targets),
             "curated_literature_prior_fallback_targets": curated_fallback_targets,
+            "not_in_top25_and_no_curated_prior_count": len(null_targets),
+            "not_in_top25_and_no_curated_prior_targets": null_targets,
             "not_indexed_null_count": len(null_targets),
             "not_indexed_null_targets": null_targets,
+        },
+        "gnomad_target_coverage_audit": {
+            "expected_target_count": len(expected_symbols),
+            "observed_target_count": len(observed_gnomad_symbols),
+            "target_coverage_complete": len(missing_expected_gnomad) == 0,
+            "missing_expected_gnomad_targets": missing_expected_gnomad,
+            "unannotated_extra_gnomad_targets": unannotated_extra_gnomad,
         },
         "skipped_gnomad_files_audit": skipped_gnomad_files,
         "targets": records,
@@ -431,13 +482,18 @@ def main() -> None:
     extracted_summary_path = BASE_DIR / "data" / "extracted" / "omics_baseline_summary.json"
     summary_payload = {
         "generated_at": "2026-10-24",
+        "source_snapshot_date": "2026-10-24",
+        "timestamp_semantics": "deterministic_source_snapshot_date_not_runtime_clock",
         "schema_version": "0.8.1",
+        "opentargets_snapshot_status": "VALIDATED_TOP25_SNAPSHOT" if ot_snapshot_present else "MISSING_OPENTARGETS_SNAPSHOT",
         "raw_opentargets_file": "data/omics/t1d_associated_targets_top100.json",
         "raw_opentargets_rows_returned": len(ot_scores),
         "raw_opentargets_symbols": sorted(ot_scores.keys()),
         "direct_graphql_top25_targets_in_prior_table": direct_graphql_targets,
         "curated_literature_prior_fallback_targets": curated_fallback_targets,
+        "not_in_top25_and_no_curated_prior_targets": null_targets,
         "not_indexed_null_targets": null_targets,
+        "gnomad_target_coverage_audit": prior_payload["gnomad_target_coverage_audit"],
         "skipped_gnomad_files_audit": skipped_gnomad_files,
         "target_count": len(records),
         "targets": records,

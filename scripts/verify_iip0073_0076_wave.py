@@ -321,6 +321,17 @@ EXPECTED_STAGED_WAVE_SHA256: dict[str, str] = {
     "iip_wave_drafts/WEBSITE_TRACK2_V2_DELTA_SPEC.md": "5452c46d58fe0b4fc4610bb79778ab50f49c6f707c58b85f4587733644a154f9",
 }
 
+ARCHIVED_PORTABLE_SHA256 = "042602af9654c2dc3af08d2fe8ebc7ea09a40b3662caf5782cf540889b46e5f5"
+DEC167_INSTALLED_PINS = {
+    "docs/DEC_155_156_ENTRIES.md": "bff339efd1168697ec87178ac5fe1518c9295cff7e2d1af5d37a12b71dfa6af2",
+    "docs/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md": "87ecd4ba872f07b6a39ef23c0a4df790a4cb6984e2054c6a7966e92561ad96bb",
+    "docs/IIP_0074_TRACK2_V2_OSH12_PD4_AAV6_AND_OPENSWITCH2.md": "2b58ed2dd8af10a356c685d5434109effdecfbddac0df938ddbb21f6739ec175",
+    "docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md": "5b4bedb651939791789999fe4baae462ae32c70a335317882e2564371c00cbac",
+}
+DEC167_INSTALLED_UPSTREAM_PINS = {
+    "scripts/verify_track2_v2_open80.py": "8490c7b2ffe1fa9c96b684bb88dedb03fa1dd351fb6faae88f61d737dbe5d61b",
+}
+
 # Staging-only private evidence archive for verbatim US 11,788,101 B2 Table 2 cross-check
 # (NOT required in installed/public mode and never alters portable_payload_sha256).
 STAGING_US11788101_TABLE2_EXCERPT_REL = "ws1_patent_claim_charts/us11788101b2_table2_verbatim_excerpt.json"
@@ -1807,7 +1818,16 @@ def run_gate_w1(
         name = p.name
         if p.parent == docs_dir:
             m_top = iip_top_re.match(name)
-            if m_top is not None:
+            if name == "IIP-0082-THERAPEUTICS-AND-JUST-DIAGNOSED-KINASE-UPDATE.md":
+                # The public site brief is ancillary. Its primary proposal must
+                # still exist, and every other duplicate remains an error.
+                main_doc = docs_dir / "IIP-0082-POSTTRANSLATIONAL-SWITCH-ESCAPE-AND-PHOSPHO-PANEL.md"
+                require(main_doc.is_file() and main_doc.read_text(encoding="utf-8").startswith("# IIP-0082:"),
+                        "INSTALLED_MISSING_IIP_0082_PRIMARY")
+                require(p.read_text(encoding="utf-8").startswith("# OpenIslet ") and
+                        "Kinome-Wave Update Brief" in p.read_text(encoding="utf-8").splitlines()[0],
+                        "INSTALLED_INVALID_IIP_0082_COMPANION")
+            elif m_top is not None:
                 iip_doc_files_by_id.setdefault(int(m_top.group(1)), []).append(p)
         for m in iip_rx.finditer(name):
             live_iips.append(int(m.group(1)))
@@ -8012,21 +8032,172 @@ def audit_website_spec_five_distinct_arms(
     return arms_verified
 
 
+def _verify_live_website_components_v2(
+    odds_src: str,
+    ot_src: str,
+    sp_doc: Mapping[str, Any] | None,
+    w7_doc: Mapping[str, Any] | None,
+    live_p4: str,
+    live_len: int,
+) -> str:
+    """
+    R2-OPEN-03: Versioned live website parity check for the current apples-to-apples
+    central (phi=0.25) staged 5-arm Open vs Reference comparison across BOTH
+    `Odds.astro` and `OpenTrack.astro` (plus `success-probability.json` vs WS7).
+    Explicitly catches swapped Reference/Open, staged/core, or phi=0.25/phi=0.50 bindings.
+    """
+    require(not HARDCODED_PCT_RE.search(live_p4), "LIVE_ODDS_ASTRO_P4_CONTAINS_HARDCODED_PCT")
+    live_p4_stripped = _strip_tags_and_exprs(live_p4)
+    for rx in WEBSITE_BANNED_PUBLIC_JARGON:
+        require(not rx.search(live_p4_stripped), f"LIVE_ODDS_ASTRO_P4_BANNED_JARGON:{rx.pattern}")
+
+    # 1. Verify Odds.astro frontmatter bindings (no swapped Reference / Open / coupling fields)
+    odds_fm_match = re.match(r"\A---\s*\n([\s\S]*?)\n---", odds_src)
+    require(odds_fm_match is not None, "LIVE_ODDS_ASTRO_MISSING_FRONTMATTER")
+    odds_fm = odds_fm_match.group(1) if odds_fm_match is not None else ""
+    expected_odds_bindings = (
+        ("wave7SixArmCentralModularVal", "wholePercent(oddsPortfolioScenarios.wave7SixArmCentralModularPct)"),
+        ("wave7SixArmCentralModularExact", "oddsPortfolioScenarios.wave7SixArmCentralModularPct.toFixed(2)"),
+        ("t2v2Staged5ArmPhi025Whole", "wholePercent(oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugPhi025ModularPct)"),
+        ("t2v2Staged5ArmPhi025Exact", "oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugPhi025ModularPct.toFixed(2)"),
+        ("t2v2Core3ArmZdExact", "oddsPortfolioScenarios.track2V2EarnedCore3ArmZeroDrugModularPct.toFixed(2)"),
+    )
+    for var_name, expr_rhs in expected_odds_bindings:
+        pat = rf"const\s+{re.escape(var_name)}\s*=\s*{re.escape(expr_rhs)}\s*;"
+        require(re.search(pat, odds_fm) is not None, f"LIVE_ODDS_ASTRO_BINDING_MISMATCH:{var_name}")
+
+    # Assert exact slot ordering & non-swapped Reference vs Open staged/core wording in live_p4
+    require(
+        re.search(
+            r"about\s*\{wave7SixArmCentralModularVal\}%\s*</strong>\s*\(\{wave7SixArmCentralModularExact\}%\)",
+            live_p4,
+        )
+        is not None,
+        "LIVE_ODDS_ASTRO_P4_REFERENCE_SLOT_MISMATCH",
+    )
+    require(
+        re.search(
+            r"Open designs</a>\s+reach\s+about\s*\{t2v2Staged5ArmPhi025Whole\}%\s*"
+            r"\(\{t2v2Staged5ArmPhi025Exact\}%\s+staged;\s*\{t2v2Core3ArmZdExact\}%\s+stricter core\)",
+            live_p4,
+        )
+        is not None,
+        "LIVE_ODDS_ASTRO_P4_OPEN_SLOT_OR_SWAPPED_LABEL_MISMATCH",
+    )
+
+    # 2. Verify OpenTrack.astro frontmatter + hero & stats markup (catching swapped labels or mixing weights)
+    require("<style>" in ot_src, "Live OpenTrack.astro missing <style> block")
+    ot_fm_match = re.match(r"\A---\s*\n([\s\S]*?)\n---", ot_src)
+    require(ot_fm_match is not None, "LIVE_OPENTRACK_ASTRO_MISSING_FRONTMATTER")
+    ot_fm = ot_fm_match.group(1) if ot_fm_match is not None else ""
+    expected_ot_bindings = (
+        ("mainHeadlineWhole", "wholePercent(oddsPortfolioScenarios.wave7SixArmCentralModularPct)"),
+        ("openStagedPhi025Exact", "oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugPhi025ModularPct.toFixed(2)"),
+        ("openStagedPhi025Whole", "wholePercent(oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugPhi025ModularPct)"),
+        ("openStagedG28aPhi025Exact", "oddsPortfolioScenarios.track2V2StagedGate28A5ArmZeroDrugPhi025ModularPct.toFixed(2)"),
+        ("openStagedPhi050Exact", "oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugModularPct.toFixed(2)"),
+        ("openStagedPhi050LockExact", "oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugLockedPct.toFixed(2)"),
+        ("openCorePhi025Exact", "oddsPortfolioScenarios.track2V2EarnedCore3ArmZeroDrugPhi025ModularPct.toFixed(2)"),
+        ("openCorePhi050Exact", "oddsPortfolioScenarios.track2V2EarnedCore3ArmZeroDrugModularPct.toFixed(2)"),
+        ("openStagedAtgPhi025Exact", "oddsPortfolioScenarios.track2V2Staged5ArmMeldAtgPhi025ModularPct.toFixed(2)"),
+        ("openStagedAtgAePhi025Exact", "oddsPortfolioScenarios.track2V2Staged5ArmMeldAtgAeDownsidePhi025Pct.toFixed(2)"),
+    )
+    for var_name, expr_rhs in expected_ot_bindings:
+        pat = rf"const\s+{re.escape(var_name)}\s*=\s*{re.escape(expr_rhs)}\s*;"
+        require(re.search(pat, ot_fm) is not None, f"LIVE_OPENTRACK_ASTRO_BINDING_MISMATCH:{var_name}")
+
+    ot_markup = ot_src[: ot_src.index("<style>")]
+    require(
+        re.search(
+            r"same central model setting as the reference designs\s*\(about\s*\{mainHeadlineWhole\}%\)",
+            ot_markup,
+        )
+        is not None,
+        "LIVE_OPENTRACK_HERO_REFERENCE_COMPARISON_MISMATCH",
+    )
+    require(
+        re.search(
+            r"about</span>\s*\{openStagedPhi025Whole\}%\s*<span[^>]*>\(modular\s*·\s*zero-drug\)</span>",
+            ot_markup,
+        )
+        is not None,
+        "LIVE_OPENTRACK_HERO_OPEN_HEADLINE_MISMATCH",
+    )
+    require(
+        re.search(
+            r"<dt>Staged 5-design headline</dt>\s*<dd[^>]*><strong>\{openStagedPhi025Exact\}%</strong>\s*"
+            r"<span>\{openStagedPhi050Exact\}%\s+stricter\s*·\s*\{openStagedPhi050LockExact\}%\s+stricter locked</span></dd>",
+            ot_markup,
+        )
+        is not None,
+        "LIVE_OPENTRACK_STATS_STAGED5_SLOT_MISMATCH",
+    )
+    require(
+        re.search(
+            r"<dt>Specified core \(3\)</dt>\s*<dd[^>]*><strong>\{openCorePhi025Exact\}%</strong>\s*"
+            r"<span>\{openCorePhi050Exact\}%\s+stricter",
+            ot_markup,
+        )
+        is not None,
+        "LIVE_OPENTRACK_STATS_CORE3_SLOT_MISMATCH",
+    )
+
+    # 3. Cross-check live success-probability.json values against WS7 receipt when supplied
+    sp_checked = False
+    if sp_doc is not None and w7_doc is not None:
+        ps = sp_doc.get("portfolioScenarios")
+        require(isinstance(ps, Mapping), "LIVE_WEBSITE_SUCCESS_PROBABILITY_MISSING_SCENARIOS")
+        epf = w7_doc["earned_track2_v2_iip0073_0076"]
+        c3 = epf["frozen_deliverable_earned_core_3arm"]["scenarios"]
+        s5 = epf["conditional_staged_follow_on_5arm"]["scenarios"]
+        s5_sens = epf["conditional_staged_follow_on_5arm"]["sensitivities"]
+        expected_sp_pairs = (
+            ("wave7SixArmCentralModularPct", 73.5239),
+            ("track2V2Staged5ArmZeroDrugPhi025ModularPct", float(s5["E3_Staged_5Arm_FollowOn_ZD"]["phi_0p25"]["modular_pct"])),
+            ("track2V2Staged5ArmZeroDrugModularPct", float(s5["E3_Staged_5Arm_FollowOn_ZD"]["phi_0p50"]["modular_pct"])),
+            ("track2V2Staged5ArmZeroDrugLockedPct", float(s5["E3_Staged_5Arm_FollowOn_ZD"]["phi_0p50"]["locked_pct"])),
+            ("track2V2EarnedCore3ArmZeroDrugPhi025ModularPct", float(c3["E3_Earned_3Arm_Locked_ZD"]["phi_0p25"]["modular_pct"])),
+            ("track2V2EarnedCore3ArmZeroDrugModularPct", float(c3["E3_Earned_3Arm_Locked_ZD"]["phi_0p50"]["modular_pct"])),
+            ("track2V2StagedGate28A5ArmZeroDrugPhi025ModularPct", float(s5["E5_Staged_G28A_EligOnly_5Arm_ZD"]["phi_0p25"]["modular_pct"])),
+            ("track2V2Staged5ArmMeldAtgPhi025ModularPct", float(s5["E4_Staged_5Arm_FollowOn_ATG"]["phi_0p25"]["modular_pct"])),
+            ("track2V2Staged5ArmMeldAtgAeDownsidePhi025Pct", float(s5_sens["E4_AE_Downside_5Arm_ATG"]["phi_0p25"]["modular_pct"])),
+        )
+        for sp_key, ws7_val in expected_sp_pairs:
+            require(sp_key in ps, f"LIVE_WEBSITE_MISSING_SCENARIO_KEY:{sp_key}")
+            sp_val = float(ps[sp_key])
+            require(
+                abs(sp_val - round(ws7_val, 2)) <= 0.011,
+                f"LIVE_WEBSITE_VALUE_DRIFT:{sp_key} website={sp_val} vs ws7={ws7_val:.4f}",
+            )
+        sp_checked = True
+
+    return (
+        f"live_v2_central_5arm_and_opentrack_verified "
+        f"(odds_p4={live_len}/470, opentrack_bindings=10/10, ws7_json_parity={sp_checked})"
+    )
+
+
 def check_live_website_astro_optional(
     website_root: Path,
     cur_clause: str,
     upd_clause: str,
+    *,
+    w7_doc: Mapping[str, Any] | None = None,
 ) -> str:
     """
-    Optional read-only inspection of live `Odds.astro` & `OpenTrack.astro` when
-    `--check-live-website` is explicitly passed. NEVER included in `portable_payload_sha256`.
+    Optional read-only inspection of live `Odds.astro`, `OpenTrack.astro`, and
+    `src/data/success-probability.json` when `--check-live-website` is explicitly passed.
+    NEVER included in `portable_payload_sha256`.
     """
     odds_astro = website_root / "src" / "components" / "Odds.astro"
     opentrack_astro = website_root / "src" / "components" / "OpenTrack.astro"
+    sp_json = website_root / "src" / "data" / "success-probability.json"
     require(odds_astro.is_file(), "Live Odds.astro missing inside website_root")
     require(opentrack_astro.is_file(), "Live OpenTrack.astro missing inside website_root")
     odds_src = odds_astro.read_text(encoding="utf-8")
+    ot_src = opentrack_astro.read_text(encoding="utf-8")
     require("<style>" in odds_src, "Live Odds.astro missing <style> block")
+    require("<style>" in ot_src, "Live OpenTrack.astro missing <style> block")
     markup = odds_src[: odds_src.index("<style>")]
     m_notes = re.search(r'<div class="notes">([\s\S]*?)</div>', markup)
     require(m_notes is not None, "Could not locate .notes block in live Odds.astro")
@@ -8038,14 +8209,11 @@ def check_live_website_astro_optional(
     if cur_clause in live_p4:
         patched_len = len(_strip_tags_and_exprs(live_p4.replace(cur_clause, upd_clause, 1)))
         require(patched_len <= 470, f"Live Odds.astro patched paragraph #4 exceeds 470 stripped chars: {patched_len}")
-        status = f"live_targets_matched_pre_foldin (live={live_len}, patched={patched_len}/470)"
-    elif upd_clause in live_p4:
-        status = f"live_targets_already_applied (live={live_len}/470)"
-    else:
-        raise RuntimeError("LIVE_ODDS_ASTRO_P4_DIVERGED_FROM_SPEC_TARGET")
-    ot_src = opentrack_astro.read_text(encoding="utf-8")
-    require("<style>" in ot_src, "Live OpenTrack.astro missing <style> block")
-    return status
+        return f"live_targets_matched_pre_foldin (live={live_len}, patched={patched_len}/470)"
+    if upd_clause in live_p4:
+        return f"live_targets_already_applied (live={live_len}/470)"
+    sp_doc: Mapping[str, Any] | None = strict_json_loads(sp_json.read_bytes()) if sp_json.is_file() else None
+    return _verify_live_website_components_v2(odds_src, ot_src, sp_doc, w7_doc, live_p4, live_len)
 
 
 INVALID_VERIFY_ONLY_FLAG = "--verify" + "-only"
@@ -12606,6 +12774,7 @@ def execute_wave_verification(
             website_root if website_root is not None else Path("."),
             w9_cur_clause,
             w9_upd_clause,
+            w7_doc=ws7_doc,
         )
 
     # Gate W10: 27 in-memory fail-closed self-tests (zero disk writes)
@@ -12946,23 +13115,31 @@ def execute_installed_public_verification(
     receipt_file_sha = deployed_sha256["data/extracted/receipt_iip0073_0076_wave.json"]
 
     # Cross-check deployed script, all 7 deployed wave docs, all 6 pinned upstream public artifacts, and spliced GY-041 canonical digest!
-    require(
-        deployed_sha256["scripts/verify_iip0073_0076_wave.py"]
-        == deployed_receipt["verifier_script_sha256"]["sha256"],
-        "INSTALLED_VERIFIER_SCRIPT_SHA256_MISMATCH_VS_RECEIPT",
-    )
+    # Keep the original private-stage evidence byte-reconstructible. Only the
+    # installed verifier, named publication corrections, and DEC-167 upstream WS7 verifier amendment are amended.
+    amendment = rec_body.pop("installed_amendment", None)
+    require(isinstance(amendment, dict) and amendment == {
+        "decision": "DEC-167",
+        "installed_verifier_sha256": deployed_sha256["scripts/verify_iip0073_0076_wave.py"],
+        "installed_documents": DEC167_INSTALLED_PINS,
+        "installed_upstream_artifacts": DEC167_INSTALLED_UPSTREAM_PINS,
+    }, "INSTALLED_AMENDMENT_PIN_MISMATCH")
+    require(sha256_bytes(canonical_json_bytes(rec_body)) == ARCHIVED_PORTABLE_SHA256,
+            "ARCHIVED_STAGE_RECEIPT_CHANGED")
     staged_hashes_in_rec = deployed_receipt["staged_wave_files_sha256"]
     for fname in PUBLIC_INSTALLED_WAVE_DOC_FILES:
         inst_rel = f"docs/{fname}"
         stg_rel = f"iip_wave_drafts/{fname}"
-        require(
-            deployed_sha256[inst_rel] == staged_hashes_in_rec[stg_rel] == EXPECTED_STAGED_WAVE_SHA256[stg_rel],
-            f"INSTALLED_DOC_SHA256_MISMATCH_VS_RECEIPT_OR_PIN:{inst_rel}",
-        )
+        staged = EXPECTED_STAGED_WAVE_SHA256[stg_rel]
+        require(staged == staged_hashes_in_rec[stg_rel] and
+                deployed_sha256[inst_rel] == DEC167_INSTALLED_PINS.get(inst_rel, staged),
+                f"INSTALLED_DOC_SHA256_MISMATCH_VS_RECEIPT_OR_PIN:{inst_rel}")
     rec_primary = deployed_receipt["gates"]["W4_cross_workstream_and_embedded_sha256_audit"]["primary_workstream_artifacts"]
     for inst_rel, stg_rel in INSTALLED_TO_STAGING_PIN_MAP.items():
+        staged_up = EXPECTED_PINNED_SHA256[stg_rel]
         require(
-            deployed_sha256[inst_rel] == EXPECTED_PINNED_SHA256[stg_rel] == rec_primary[stg_rel]["sha256"],
+            staged_up == rec_primary[stg_rel]["sha256"]
+            and deployed_sha256[inst_rel] == DEC167_INSTALLED_UPSTREAM_PINS.get(inst_rel, staged_up),
             f"INSTALLED_UPSTREAM_PINNED_SHA256_MISMATCH:{inst_rel}",
         )
     rec_w2 = deployed_receipt["gates"]["W2_public_rule_c3_hygiene_and_ws3_schema"]
@@ -13059,6 +13236,7 @@ def execute_installed_public_verification(
             website_root if website_root is not None else Path("."),
             w9_cur_clause,
             w9_upd_clause,
+            w7_doc=ws7_doc,
         )
 
     # Gate W10: 27 in-memory fail-closed self-tests (zero disk writes; using parsed IIP-0075 FokI seqs)

@@ -2354,7 +2354,7 @@
     "target_per_clonogenic_cell_escape_bound_p_escape": 1e-08,
     "lot_release_clonogenic_assay_cells_screened_for_95pct_confidence": 300000000.0,
     "exact_clonogenic_assay_cells_for_95pct_confidence_unrounded": 299573227.3553991,
-    "required_physical_cells_plated_at_33p4pct_detection_efficiency": 896925831,
+    "required_physical_cells_plated_at_33p4pct_detection_efficiency": 896925833,
     "required_physical_cells_plated_for_literal_300M_effective_cells_at_33p4pct": 898203593,
     "master_cell_bank_pooled_validation_cells_plated": 300000000.0,
     "lot_release_feasible_sub_lot_aliasing_cells_plated": 10000000.0,
@@ -2371,7 +2371,7 @@
       "per_dose_probability_of_any_clonogenic_escape_pan_lineage": 0.0009331,
       "maximum_common_mode_q_to_keep_pan_lineage_total_risk_below_1e_3": 6.7e-05,
       "maximum_common_mode_q_to_keep_pan_lineage_total_risk_below_1e_3_unrounded": 6.69981e-05,
-      "note": "Explicitly accounts for both the 8.0e8 endocrine cell stream (80,000 residual proliferating cells at f_prolif <= 10^-4) and the 1.335e8 vascular iEC/iPericyte stream (13,350 residual proliferating cells if f_prolif <= 10^-4, or 93,350 total pan-lineage clonogenic opportunities per 9.335e8-cell graft): at p_escape <= 1.0e-8, pan-lineage Poisson hazard is lambda_total = 93,350 * 1.0e-8 = 9.335e-4 < 1.0e-3 (P(>=1 escape) = 0.0009331), keeping P_escape_total = q + (1 - q)*r_iid <= 1.0e-3 requires q <= (10^-3 - r_iid)/(1 - r_iid) = 0.0000669981 (~6.70e-5, vs 6.696e-5 under linear union-bound subtraction), and achieving N_eff = 299,573,227.36 effective clonogenic opportunities at empirical spike-in detection efficiency eta_detection = 0.334 requires plating N_input = 299,573,227.36 / 0.334 = 896,925,831 (~8.97e8) physical clonogenic cells across cumulative MCB qualification lots (AUDIT-REF & S55R2-D1-05)."
+      "note": "Explicitly accounts for both the 8.0e8 endocrine cell stream (80,000 residual proliferating cells at f_prolif <= 10^-4) and the 1.335e8 vascular iEC/iPericyte stream (13,350 residual proliferating cells if f_prolif <= 10^-4, or 93,350 total pan-lineage clonogenic opportunities per 9.335e8-cell graft): at p_escape <= 1.0e-8, pan-lineage Poisson hazard is lambda_total = 93,350 * 1.0e-8 = 9.335e-4 < 1.0e-3 (P(>=1 escape) = 0.0009331), keeping P_escape_total = q + (1 - q)*r_iid <= 1.0e-3 requires q <= (10^-3 - r_iid)/(1 - r_iid) = 0.0000669981 (~6.70e-5, vs 6.696e-5 under linear union-bound subtraction), and the policy floor is N_eff >= 299,573,228 effective clonogenic opportunities. At nominal eta_detection = 0.334 the corresponding count is N_input = ceil(299,573,228 / 0.334) = 896,925,833 (~8.97e8) physical clonogenic cells across cumulative MCB qualification lots (AUDIT-REF & S55R2-D1-05)."
     },
     "clonogenic_validation_tier_distinction": {
       "routine_per_lot_sub_lot_screen": {
@@ -2396,17 +2396,17 @@
       "master_cell_bank_pooled_validation": {
         "cells_plated_n": 300000000.0,
         "cells_plated_n_is_effective_clonogenic_opportunities_legacy_alias": true,
-        "cells_plated_n_unit_semantics_note": "Deprecated effective-opportunity alias (N_eff = 3.0e8); use physical_cells_plated_n (896,925,831 for exact 10^-8 bound or 898,203,593 for literal 300M) for physical cell plating.",
+        "cells_plated_n_unit_semantics_note": "Deprecated effective-opportunity alias (N_eff = 3.0e8); use physical_cells_plated_n (896,925,833 for the integer Poisson floor or 898,203,593 for literal 300M) for physical cell plating.",
         "effective_clonogenic_opportunities_n": 300000000.0,
         "effective_clonogenic_opportunities_screened_n_eff": 300000000.0,
         "effective_clonogenic_opportunities_for_1e8_bound_unrounded_n": 299573227.3553991,
-        "effective_clonogenic_opportunities_at_896925831_physical_cells_n": 299573227.554,
-        "physical_cells_plated_n": 896925831,
-        "physical_cells_plated_at_eta_0p334_n_input": 896925831,
-        "physical_cells_plated_for_1e8_bound_at_eta_0p334_n": 896925831,
+        "effective_clonogenic_opportunities_at_896925833_physical_cells_n": 299573228.222,
+        "physical_cells_plated_n": 896925833,
+        "physical_cells_plated_at_eta_0p334_n_input": 896925833,
+        "physical_cells_plated_for_1e8_bound_at_eta_0p334_n": 896925833,
         "physical_cells_plated_for_literal_300M_at_eta_0p334_n": 898203593,
-        "physical_cells_plated_for_1e8_bound_at_clopper_pearson_eta_l95_0p269610_n": 1111135446,
-        "required_physical_cells_plated_at_clopper_pearson_lower_95pct_efficiency_26p961pct": 1111135446,
+        "physical_cells_plated_for_1e8_bound_at_clopper_pearson_eta_l95_0p269610_n": 1111135448,
+        "required_physical_cells_plated_at_clopper_pearson_lower_95pct_efficiency_26p961pct": 1111135448,
         "spike_in_detection_efficiency_point_estimate_50_of_150": 0.333333,
         "spike_in_detection_efficiency_nominal_protocol_eta": 0.334,
         "spike_in_detection_efficiency_clopper_pearson_lower_95pct_eta_l95": 0.26961,
@@ -2414,20 +2414,20 @@
         "zero_event_upper_95pct_per_cell_bound_p95": 9.9858e-09,
         "wunderlich_2022_reference_benchmark_cells_tested": 800000000.0,
         "wunderlich_2022_zero_event_upper_95pct_bound": 3.7447e-09,
-        "joint_confidence_and_pan_lineage_scope_qualification_astra_r3": "Reconciles exact vs rounded denominators and qualification scope (AUDIT-REF & S2-L1-06): (1) N_eff = -ln(0.05)/10^-8 = 299,573,227.36 effective clonogenic opportunities yields p_95 = 1.0000e-8 and requires ceil(299,573,227.36 / 0.334) = 896,925,831 physical cells at nominal eta = 0.334 (whereas literal rounded N_eff = 300,000,000 yields p_95 = 9.9858e-9 and requires ceil(300,000,000 / 0.334) = 898,203,593 physical cells); (2) in the 50/150 = 0.333333 empirical spike-in calibration, the one-sided 95% Clopper-Pearson lower bound is eta_L95 = Beta_inv(0.05; 50, 101) = 0.269610 (requiring ceil(299,573,227.36 / 0.269610) = 1,111,135,446 physical cells if propagating eta_L95, with Bonferroni/union-bound simultaneous confidence >= 90% across two independent 95% bounds or >= 85% across three); (3) because StemFlex + AP+ colony counting specifically assays residual hPSCs, pan-lineage N_prolif = 93,350 qualification additionally requires parallel post-AP1903 proliferative recovery screening of the 13,350 vascular iEC/iPericyte stream in EGM-2/pericyte medium with CD31+/CD144+/PDGFRB+/EdU+ readout; (4) N_prolif = 93,350 represents the implant-time residual Ki67+ clonogenic pool (requiring pre-implant biallelic iCasp9 verification so post-engraftment vascular/stromal turnover cannot expand an unswitched clone).",
+        "joint_confidence_and_pan_lineage_scope_qualification_astra_r3": "Reconciles exact vs rounded denominators and qualification scope (AUDIT-REF & S2-L1-06): (1) The zero-event 95% Poisson bound -ln(0.05)/n gives a continuous reference of 299,573,227.36 at 10^-8. The exact binomial Clopper-Pearson bound 1 - 0.05^(1/n) reaches 10^-8 at 299,573,226 trials. The integer Poisson floor gives ceil(299,573,228 / 0.334) = 896,925,833 physical cells at nominal eta = 0.334 (whereas literal rounded N_eff = 300,000,000 yields p_95 = 9.9858e-9 and requires ceil(300,000,000 / 0.334) = 898,203,593 physical cells); (2) in the 50/150 = 0.333333 empirical spike-in calibration, the one-sided 95% Clopper-Pearson lower bound is eta_L95 = Beta_inv(0.05; 50, 101) = 0.269610 (requiring ceil(299,573,228 / 0.269610) = 1,111,135,448 physical cells if propagating eta_L95, with Bonferroni/union-bound simultaneous confidence >= 90% across two independent 95% bounds or >= 85% across three); (3) because StemFlex + AP+ colony counting specifically assays residual hPSCs, pan-lineage N_prolif = 93,350 qualification additionally requires parallel post-AP1903 proliferative recovery screening of the 13,350 vascular iEC/iPericyte stream in EGM-2/pericyte medium with CD31+/CD144+/PDGFRB+/EdU+ readout; (4) N_prolif = 93,350 represents the implant-time residual Ki67+ clonogenic pool (requiring pre-implant biallelic iCasp9 verification so post-engraftment vascular/stromal turnover cannot expand an unswitched clone).",
         "lot_release_vs_mcb_qualification_distinction_sonnet55_r2": "The 8.97x10^8 physical clonogenic cell screen (N_eff = 2.9957x10^8 [~3.0x10^8] at eta_detection = 0.334; 898,203,593 physical cells for literal 3.0000x10^8) is a one-time pre-clinical Master Cell Bank (MCB) qualification pooled across 3-5 qualification differentiation campaigns (~1 clinical-dose equivalent total), whereas routine clinical lot release uses the N_eff = 1.0x10^7 sub-lot clonogenic assay (29,940,120 physical cells plated at eta = 0.334) paired with targeted duplex sequencing of iCasp9 and promoter CpG methylation bisulfite sequencing (S55R2-D1-09 & AUDIT-REF).",
-        "role": "Cumulative pre-clinical Master Cell Bank (MCB) qualification required to demonstrate p_escape <= 10^-8 across >=2.9957x10^8 (~3.0x10^8) effective clonogenic opportunities (896,925,831 physical clonogenic cells plated at eta_detection = 0.334 for exact 10^-8 bound, or 898,203,593 physical cells for literal 300M effective opportunities; <=0.08% endocrine-only / <=0.0933% pan-lineage i.i.d. per-dose risk; Wunderlich et al. 2022 PMID:35795779)."
+        "role": "Cumulative pre-clinical Master Cell Bank (MCB) qualification required to demonstrate p_escape <= 10^-8 across >=299,573,228 (~3.0x10^8) effective clonogenic opportunities (896,925,833 physical clonogenic cells plated at eta_detection = 0.334 for the integer Poisson floor, or 898,203,593 physical cells for literal 300M effective opportunities; <=0.08% endocrine-only / <=0.0933% pan-lineage i.i.d. per-dose risk; Wunderlich et al. 2022 PMID:35795779)."
       },
       "one_time_mcb_qualification": {
         "cells_plated_n": 300000000.0,
         "cells_plated_n_is_effective_clonogenic_opportunities_legacy_alias": true,
-        "cells_plated_n_unit_semantics_note": "Deprecated effective-opportunity alias (N_eff = 3.0e8); use physical_cells_plated_n (896,925,831 for exact 10^-8 bound or 898,203,593 for literal 300M) for physical cell plating.",
+        "cells_plated_n_unit_semantics_note": "Deprecated effective-opportunity alias (N_eff = 3.0e8); use physical_cells_plated_n (896,925,833 for the integer Poisson floor or 898,203,593 for literal 300M) for physical cell plating.",
         "effective_clonogenic_opportunities_n": 300000000.0,
         "effective_clonogenic_opportunities_screened_n_eff": 300000000.0,
         "effective_clonogenic_opportunities_for_1e8_bound_unrounded_n": 299573227.3553991,
-        "physical_cells_plated_n": 896925831,
+        "physical_cells_plated_n": 896925833,
         "physical_cells_plated_for_literal_300M_at_eta_0p334_n": 898203593,
-        "required_physical_cells_plated_at_clopper_pearson_lower_95pct_efficiency_26p961pct": 1111135446,
+        "required_physical_cells_plated_at_clopper_pearson_lower_95pct_efficiency_26p961pct": 1111135448,
         "spike_in_detection_efficiency_nominal_protocol_eta": 0.334,
         "spike_in_detection_efficiency_clopper_pearson_lower_95pct_eta_l95": 0.26961,
         "zero_event_upper_95pct_per_cell_bound_at_299p57M_p95": 1e-08,
@@ -2447,7 +2447,7 @@
       "nonparametric_zero_failure_batches_required_for_95pct_upper_bound_6p70e_5": 44713,
       "nonparametric_zero_failure_batches_required_for_95pct_upper_bound_exact_qmax": 44713,
       "nonparametric_zero_failure_batches_required_for_95pct_upper_bound_literal_6p70e_5": 44711,
-      "scenario_assumption_status": "Illustrative conditional engineering scenario assumptions (NOT empirically measured clinical failure frequencies). When endocrine-only r_iid = 1 - (1 - 10^-8)^(8e4) = 7.9968e-4, keeping P_escape_total = q + (1 - q)*r_iid <= 1.0e-3 requires q <= 2.005e-4; when pan-lineage r_iid = 1 - (1 - 10^-8)^(93,350) = 9.33064516e-4 (including 13,350 vascular iEC/iPericyte proliferating cells), keeping P_escape_total <= 1.0e-3 requires exact q <= (10^-3 - r_iid)/(1 - r_iid) = 0.000066998080 (~6.70e-5, where rounded-up 6.70e-5 gives P_escape_total = 0.0010000019 and linear union-bound subtraction gives 6.6935e-5; plating N_eff = -ln(0.05)/10^-8 = 299,573,227.36 effective cells at point-estimate eta = 0.334 requires 896,925,831 physical cells [or N_eff / eta_95_lower when propagating the Clopper-Pearson lower 95% confidence bound on the 50/150 spike-in recovery], whereas literal N_eff = 300,000,000 requires 898,203,593 physical cells, and if non-proliferating Stage-7 cells do not form colonies in the clonogenic assay then N_eff denominators count MACS-enriched proliferating/Ki67+ cells plated rather than bulk post-mitotic beta cells). Crucially, q_max = 6.70e-5 is a conditional preclinical risk-budget parameter (proving q_common <= q_max via non-parametric zero-failure batch testing 1 - 0.05^(1/n_batches) <= q_max would require ceil(ln(0.05)/ln(1 - 0.000066998080)) = 44,713 independent differentiation batches at exact unrounded q_max, or ceil(ln(0.05)/ln(1 - 6.70e-5)) = 44,711 batches at literal rounded 6.70e-5), and the Stage-0 5-aza-dC / BCL2L1 spike-in assay is a mechanistic positive-control challenge rather than an empirical prevalence bound on q_common (AUDIT-REF, AUDIT-REF & AUDIT-REF).",
+      "scenario_assumption_status": "Illustrative conditional engineering scenario assumptions (NOT empirically measured clinical failure frequencies). When endocrine-only r_iid = 1 - (1 - 10^-8)^(8e4) = 7.9968e-4, keeping P_escape_total = q + (1 - q)*r_iid <= 1.0e-3 requires q <= 2.005e-4; when pan-lineage r_iid = 1 - (1 - 10^-8)^(93,350) = 9.33064516e-4 (including 13,350 vascular iEC/iPericyte proliferating cells), keeping P_escape_total <= 1.0e-3 requires exact q <= (10^-3 - r_iid)/(1 - r_iid) = 0.000066998080 (~6.70e-5, where rounded-up 6.70e-5 gives P_escape_total = 0.0010000019 and linear union-bound subtraction gives 6.6935e-5; the integer Poisson floor N_eff >= 299,573,228 at nominal eta = 0.334 corresponds to 896,925,833 physical cells [or ceil(299,573,228 / eta_95_lower) when propagating the Clopper-Pearson lower 95% confidence bound on the 50/150 spike-in recovery], whereas literal N_eff = 300,000,000 requires 898,203,593 physical cells, and if non-proliferating Stage-7 cells do not form colonies in the clonogenic assay then N_eff denominators count MACS-enriched proliferating/Ki67+ cells plated rather than bulk post-mitotic beta cells). Crucially, q_max = 6.70e-5 is a conditional preclinical risk-budget parameter (proving q_common <= q_max via non-parametric zero-failure batch testing 1 - 0.05^(1/n_batches) <= q_max would require ceil(ln(0.05)/ln(1 - 0.000066998080)) = 44,713 independent differentiation batches at exact unrounded q_max, or ceil(ln(0.05)/ln(1 - 6.70e-5)) = 44,711 batches at literal rounded 6.70e-5), and the Stage-0 5-aza-dC / BCL2L1 spike-in assay is a mechanistic positive-control challenge rather than an empirical prevalence bound on q_common (AUDIT-REF, AUDIT-REF & AUDIT-REF).",
       "note": "Even when i.i.d. per-cell escape is <=10^-8, shared batch-level promoter methylation, pre-differentiation clonal mutation, or avascular prodrug under-exposure creates a non-i.i.d. common-mode floor unless mitigated by unlinked dual-locus insertion and post-differentiation QC.",
       "common_mode_silencing_and_en_bloc_surgical_retrieval_gate_sol61_r5": {
         "finding_id": "AUDIT-REF",
@@ -4522,21 +4522,30 @@
       "studies": 642,
       "arms": 783,
       "atomic_effects": 3220,
-      "raw_edit_rows": 261,
-      "expanded_edit_gene_occurrences": 262
+      "raw_edit_rows": 244,
+      "expanded_edit_gene_occurrences": 245
     },
     "corpus_eligibility": {
+      "raw_inventory_studies_count": 642,
       "active_deduplicated_studies_count": 627,
-      "active_empirical_studies_count": 622,
+      "active_empirical_studies_count": 618,
+      "computational_non_empirical_context_pmids": [
+        "39266581",
+        "39919147"
+      ],
       "non_superseded_studies_count": 628,
       "superseded_preprint_studies_excluded_count": 14,
       "project_summary_studies_excluded_count": 0,
       "citation_only_studies_excluded_count": 1,
-      "review_studies_in_corpus_count": 5,
+      "review_studies_in_corpus_count": 9,
       "review_studies_pmids": [
         "16435302",
+        "19203089",
+        "33299929",
         "35482056",
+        "36884282",
         "38099391",
+        "40987274",
         "41574859",
         "42613697"
       ],
@@ -4567,9 +4576,9 @@
         "citation_only_records_excluded": 1,
         "non_superseded_studies_total": 628,
         "active_deduplicated_studies_total": 627,
-        "review_records_flagged": 5,
+        "review_records_flagged": 9,
         "active_preprints_without_in_corpus_twin_flagged": 18,
-        "strict_active_peer_reviewed_empirical_studies_total": 604
+        "strict_active_peer_reviewed_empirical_studies_total": 600
       },
       "active_deduplicated_arms_count": 768,
       "active_deduplicated_effects_count": 3118,
@@ -4580,25 +4589,25 @@
       "non_superseded_modifier_interactions_count": 1232,
       "non_superseded_causal_edges_count": 1034,
       "studies_by_biological_fidelity_tier": {
-        "Tier_1_Human_InVivo": 34,
-        "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse": 37,
-        "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture": 82,
+        "Tier_1_Human_InVivo": 45,
+        "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse": 36,
+        "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture": 61,
         "Tier_2C_NHP_Allogeneic_or_Autologous_NonIslet": 1,
-        "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse": 318,
-        "Tier_4_Rodent_or_Xenogeneic_Only": 155
+        "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse": 289,
+        "Tier_4_Rodent_or_Xenogeneic_Only": 195
       },
       "studies_by_source_text_type": {
-        "Abstract_Only": 331,
+        "Abstract_Only": 327,
         "FullText_Plus_Supplement_or_GEO": 84,
         "FullText_XML_or_PDF": 207,
-        "Review_or_Commentary": 5
+        "Review_or_Commentary": 9
       },
       "exact_source_span_verified_effects_count": 3118,
       "quantitative_lrr_effects_count": 10,
       "heuristic_penalty_effects_count": 43,
       "direction_and_penalty_method_counts": {
-        "rule_based_heuristic": 2952,
-        "source_adjudicated_curated_override": 166
+        "rule_based_heuristic": 2951,
+        "source_adjudicated_curated_override": 167
       },
       "adjudication_semantics": "Rule-based heuristic extraction; no independent manual accuracy dataset is attached. Classifier agreement is not measured sensitivity or specificity.",
       "adjudicated_penalty_effects_count": 43,
@@ -4609,18 +4618,18 @@
         }
       },
       "effects_by_direction": {
-        "Deleterious_or_Impaired": 260,
+        "Deleterious_or_Impaired": 253,
         "Descriptive_or_Unoriented": 36,
-        "Neutral_or_NonInferior": 1531,
-        "Protective_or_Improved": 1291
+        "Neutral_or_NonInferior": 1563,
+        "Protective_or_Improved": 1266
       },
       "effects_by_polarity_orientation_sign": {
         "-1": 216,
         "0": 2393,
         "1": 509
       },
-      "matched_context_multi_hop_chains_count": 50,
-      "cross_context_hypothesis_chains_count": 450
+      "matched_context_multi_hop_chains_count": 54,
+      "cross_context_hypothesis_chains_count": 446
     },
     "profile_counts": {
       "genes": 51,
@@ -4776,18 +4785,18 @@
     "variance_diagnostics": {
       "design": "Uniform 2,160-stack grid, 6 pooled pediatric gate logits (12,960 gate-logit evaluations), all gene-signal channels zeroed vs loaded",
       "var_structural_priors": 0.476233,
-      "var_empirical_gene_signal_delta": 0.000721,
-      "var_empirical_gene_signal_delta_corpus_only": 0.000174,
-      "var_empirical_gene_signal_delta_omics_only": 0.000307,
-      "twice_covariance": 0.015052,
-      "var_total": 0.492006,
-      "structural_share_of_component_variance_sum": 0.998488,
-      "empirical_gene_signal_share_of_component_variance_sum": 0.001512,
-      "empirical_corpus_only_share_of_component_variance_sum": 0.000365,
-      "empirical_omics_only_share_of_component_variance_sum": 0.000644,
-      "structural_share_of_total_variance": 0.967941,
-      "empirical_gene_signal_share_of_total_variance": 0.001465,
-      "twice_covariance_share_of_total_variance": 0.030594,
+      "var_empirical_gene_signal_delta": 0.000572,
+      "var_empirical_gene_signal_delta_corpus_only": 0.000111,
+      "var_empirical_gene_signal_delta_omics_only": 0.000309,
+      "twice_covariance": 0.01413,
+      "var_total": 0.490935,
+      "structural_share_of_component_variance_sum": 0.9988,
+      "empirical_gene_signal_share_of_component_variance_sum": 0.0012,
+      "empirical_corpus_only_share_of_component_variance_sum": 0.000233,
+      "empirical_omics_only_share_of_component_variance_sum": 0.000647,
+      "structural_share_of_total_variance": 0.970052,
+      "empirical_gene_signal_share_of_total_variance": 0.001165,
+      "twice_covariance_share_of_total_variance": 0.028783,
       "top10_membership_overlap_loaded_vs_zero_gene_signal": "9 / 10",
       "top10_exact_rank_matches_loaded_vs_zero_gene_signal": "8 / 10"
     }

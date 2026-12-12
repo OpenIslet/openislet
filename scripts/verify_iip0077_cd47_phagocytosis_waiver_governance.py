@@ -76,6 +76,7 @@ CLINICAL_EVIDENCE_TIERS = frozenset({
     "ARCHIVE_AUTH_VERIFIED",
 })
 SYNTHETIC_EVIDENCE_TIER = "SYNTHETIC_SELF_TEST"
+UNVERIFIED_EVIDENCE_TIER = "UNVERIFIED_UNAUTHENTICATED"
 
 # Exact match to frozen scripts/wetlab_contract.py:3535 default one-sided 95% z multiplier
 Z_ONE_SIDED_95 = 1.644854
@@ -529,9 +530,10 @@ def _validate_repeat_phagocytosis_assay(obs: Dict[str, Any]) -> Tuple[Dict[str, 
     summary: Dict[str, Any] = {"n_donors": len(vals), "macrophage_species": species if isinstance(species, str) else None}
     if len(vals) >= 3 and len(vals) == len(donor_ids):
         n = len(vals)
-        mean_v = sum(vals) / n
-        var_v = sum((x - mean_v) ** 2 for x in vals) / (n - 1)
-        sd_v = math.sqrt(max(0.0, var_v))
+        is_constant = all(x == vals[0] for x in vals)
+        mean_v = vals[0] if is_constant else (sum(vals) / n)
+        var_v = 0.0 if is_constant else (sum((x - mean_v) ** 2 for x in vals) / (n - 1))
+        sd_v = 0.0 if is_constant else math.sqrt(max(0.0, var_v))
         se_v = sd_v / math.sqrt(n)
         t_crit = _student_t_95(n - 1)
         u95 = mean_v + t_crit * se_v
@@ -542,7 +544,7 @@ def _validate_repeat_phagocytosis_assay(obs: Dict[str, Any]) -> Tuple[Dict[str, 
             "t_crit_95": round(t_crit, 6),
             "student_t_upper95_pct": round(u95, 6),
         })
-        if sd_v == 0.0 and mean_v > 0.0:
+        if (is_constant or sd_v <= 1e-12) and mean_v > 0.0:
             errors.append(f"HOLD_DEC159_REPEAT_PHAGOCYTOSIS_ZERO_INTERDONOR_VARIANCE:mean={mean_v:.4f}")
         if mean_v > 5.0:
             errors.append(f"HOLD_DEC159_REPEAT_PHAGOCYTOSIS_MEAN_ABOVE_5PCT:{mean_v:.4f}")
@@ -690,6 +692,33 @@ def _validate_external_waiver_ledger(
     return errors
 
 
+def _validate_trusted_archive_attestation(
+    lot_id: str,
+    observation_sha256: str,
+    trusted_archive_attestation: Optional[Dict[str, Any]],
+) -> List[str]:
+    """Require explicit external archive provenance attestation for clinical/release-authorizing tiers (R2-LATE-01)."""
+    errors: List[str] = []
+    if trusted_archive_attestation is None:
+        return ["HOLD_DEC159_UNVERIFIED_ARCHIVE_PROVENANCE_MISSING"]
+    if not isinstance(trusted_archive_attestation, dict):
+        return ["HOLD_DEC159_ARCHIVE_ATTESTATION_MALFORMED"]
+    if not _is_valid_identifier(trusted_archive_attestation.get("archive_store_id"), min_len=3):
+        errors.append("HOLD_DEC159_ARCHIVE_STORE_ID_MISSING_OR_INVALID")
+    if not _is_valid_identifier(trusted_archive_attestation.get("archive_record_id"), min_len=4):
+        errors.append("HOLD_DEC159_ARCHIVE_RECORD_ID_MISSING_OR_INVALID")
+    if not lot_id or trusted_archive_attestation.get("lot_id") != lot_id:
+        errors.append("HOLD_DEC159_ARCHIVE_ATTESTATION_LOT_ID_MISMATCH")
+    if trusted_archive_attestation.get("observation_sha256") != observation_sha256:
+        errors.append("HOLD_DEC159_ARCHIVE_ATTESTATION_OBSERVATION_SHA256_MISMATCH")
+    rev = trusted_archive_attestation.get("revoked")
+    if rev is True:
+        errors.append("HOLD_DEC159_ARCHIVE_ATTESTATION_REVOKED")
+    elif rev is not False:
+        errors.append("HOLD_DEC159_ARCHIVE_ATTESTATION_REVOKED_FIELD_INVALID")
+    return errors
+
+
 def _early_hold_response(
     *,
     verdict: str,
@@ -710,7 +739,9 @@ def _early_hold_response(
         "verdict": verdict,
         "pass": False,
         "passed": False,
+        "component_qualification_passed": False,
         "release_authorizing": False,
+        "whole_lot_release_requires_master_topology_and_qa_signoff": True,
         "authority_scope": "HOLD_REJECTED",
         "evidence_tier": evidence_tier,
         "frozen_wetlab_contract_sha256": wl_sha,
@@ -727,7 +758,8 @@ def evaluate_gate51_cd47_phagocytosis_waiver(
     observations: Dict[str, Any],
     *,
     trusted_waiver_ledger: Optional[Dict[str, Any]] = None,
-    evidence_tier: str = "AUTHENTICATED_ARCHIVED_WETLAB",
+    evidence_tier: Optional[str] = None,
+    trusted_archive_attestation: Optional[Dict[str, Any]] = None,
     repo_root: Path = REPO_ROOT,
 ) -> Dict[str, Any]:
     """
@@ -736,7 +768,21 @@ def evaluate_gate51_cd47_phagocytosis_waiver(
     Never mutates `observations` or `scripts/wetlab_contract.py`.
     Never upgrades a frozen contract HOLD or PROVISIONAL tier.
     Never crashes on non-finite floats or malformed JSON inputs (returns fail-closed dict, exit_code=2).
+    Fails closed whenever `evidence_tier` is omitted or unauthenticated, and requires explicit
+    `trusted_archive_attestation` before authorizing clinical evidence tiers (R2-LATE-01).
     """
+    if evidence_tier is None:
+        return _early_hold_response(
+            verdict="HOLD_DEC159_MISSING_EVIDENCE_TIER",
+            hold_reasons=["HOLD_DEC159_MISSING_EVIDENCE_TIER"],
+            evidence_tier="UNSPECIFIED",
+        )
+    if evidence_tier == UNVERIFIED_EVIDENCE_TIER:
+        return _early_hold_response(
+            verdict="HOLD_DEC159_UNAUTHENTICATED_EVIDENCE_TIER",
+            hold_reasons=["HOLD_DEC159_UNAUTHENTICATED_EVIDENCE_TIER"],
+            evidence_tier=UNVERIFIED_EVIDENCE_TIER,
+        )
     if not isinstance(evidence_tier, str) or evidence_tier not in (CLINICAL_EVIDENCE_TIERS | {SYNTHETIC_EVIDENCE_TIER}):
         return _early_hold_response(
             verdict="HOLD_DEC159_INVALID_EVIDENCE_TIER",
@@ -751,7 +797,7 @@ def evaluate_gate51_cd47_phagocytosis_waiver(
             evidence_tier=evidence_tier,
         )
 
-    # Strict recursive finite-JSON validation on observations AND trusted_waiver_ledger
+    # Strict recursive finite-JSON validation on observations, trusted_waiver_ledger, and trusted_archive_attestation
     try:
         _validate_strict_finite_json(observations, "observations")
     except ValueError as exc:
@@ -769,6 +815,15 @@ def evaluate_gate51_cd47_phagocytosis_waiver(
                 hold_reasons=[f"HOLD_DEC159_NONFINITE_OR_NONJSON_LEDGER:{exc}"],
                 evidence_tier=evidence_tier,
             )
+    if trusted_archive_attestation is not None:
+        try:
+            _validate_strict_finite_json(trusted_archive_attestation, "trusted_archive_attestation")
+        except ValueError as exc:
+            return _early_hold_response(
+                verdict="HOLD_DEC159_NONFINITE_OR_NONJSON_ARCHIVE_ATTESTATION",
+                hold_reasons=[f"HOLD_DEC159_NONFINITE_OR_NONJSON_ARCHIVE_ATTESTATION:{exc}"],
+                evidence_tier=evidence_tier,
+            )
 
     raw_lot_id = observations.get("current_lot_id")
     lot_id = raw_lot_id if _is_nonempty_unpadded_str(raw_lot_id) else ""
@@ -778,6 +833,11 @@ def evaluate_gate51_cd47_phagocytosis_waiver(
 
     is_synthetic = evidence_tier == SYNTHETIC_EVIDENCE_TIER
     hold_reasons: List[str] = []
+
+    if not is_synthetic:
+        hold_reasons.extend(
+            _validate_trusted_archive_attestation(lot_id, observation_sha256, trusted_archive_attestation)
+        )
 
     # 1. Load & SHA-pin frozen scripts/wetlab_contract.py read-only
     wl_mod, wl_sha, wl_err = _load_frozen_wetlab_contract(repo_root)
@@ -1044,7 +1104,9 @@ def evaluate_gate51_cd47_phagocytosis_waiver(
         "verdict": verdict,
         "pass": passed,
         "passed": passed,
+        "component_qualification_passed": passed,
         "release_authorizing": release_authorizing,
+        "whole_lot_release_requires_master_topology_and_qa_signoff": True,
         "authority_scope": authority_scope,
         "evidence_tier": evidence_tier,
         "frozen_wetlab_contract_sha256": wl_sha,
@@ -1255,6 +1317,17 @@ def _make_fully_governed_cd47_waiver_fixture(
     return obs, ledger
 
 
+def _make_trusted_archive_attestation(obs: Dict[str, Any]) -> Dict[str, Any]:
+    """Construct a matching external archive-provenance attestation for self-test / integration fixtures."""
+    return {
+        "archive_store_id": "QA-ARCHIVE-STORE-01",
+        "archive_record_id": f"ARC-{obs.get('current_lot_id', 'UNKNOWN')}-001",
+        "lot_id": obs.get("current_lot_id", ""),
+        "observation_sha256": compute_observation_sha256(obs),
+        "revoked": False,
+    }
+
+
 def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     wl_mod, wl_sha, wl_err = _load_frozen_wetlab_contract(repo_root)
     parity_ok, contract_sha, parity_errs = _verify_side_contract_parity(repo_root)
@@ -1262,6 +1335,15 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
 
     def _rec(tid: str, ok: bool, detail: str) -> None:
         results.append({"test_id": tid, "passed": bool(ok), "detail": detail})
+
+    def _eval_auth(obs_in: Dict[str, Any], *, trusted_waiver_ledger: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        return evaluate_gate51_cd47_phagocytosis_waiver(
+            obs_in,
+            trusted_waiver_ledger=trusted_waiver_ledger,
+            evidence_tier="AUTHENTICATED_ARCHIVED_WETLAB",
+            trusted_archive_attestation=_make_trusted_archive_attestation(obs_in),
+            repo_root=repo_root,
+        )
 
     # T01: Frozen wetlab_contract.py SHA-256 intact (Zero-LIMS-Touch)
     _rec("T01_frozen_wetlab_contract_sha256_intact", wl_err is None and wl_sha == FROZEN_WETLAB_CONTRACT_SHA256, wl_sha)
@@ -1289,7 +1371,7 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     obs_phago_gov, ledger_phago = _make_fully_governed_cd47_waiver_fixture(
         extra_obs={"obs_phagocytosis_index_pct": 10.0, "obs_phagocytosis_index_se": 0.05}
     )
-    r_t04 = evaluate_gate51_cd47_phagocytosis_waiver(obs_phago_gov, trusted_waiver_ledger=ledger_phago, repo_root=repo_root)
+    r_t04 = _eval_auth(obs_phago_gov, trusted_waiver_ledger=ledger_phago)
     _rec(
         "T04_gate51_blocks_10pct_phagocytosis_nonwaivable",
         (not r_t04["passed"]) and any("PHAGOCYTOSIS_NONWAIVABLE_ABOVE_5PCT" in h for h in r_t04["hold_reasons"]),
@@ -1299,10 +1381,10 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     # T05: GATE-51 closes line-4107 perverse asymmetry (5.01% mean OR 4.8% +/- 0.5% upper95 > 5.0% BOTH held)
     obs_501 = _baseline_passing_stage0_observations()
     obs_501.update({"obs_phagocytosis_index_pct": 5.01, "obs_phagocytosis_index_se": 0.01, "cd47_playbook_200k_and_5pct_phago_waiver_approved": True})
-    r_501 = evaluate_gate51_cd47_phagocytosis_waiver(obs_501, repo_root=repo_root)
+    r_501 = _eval_auth(obs_501)
     obs_48 = _baseline_passing_stage0_observations()
     obs_48.update({"obs_phagocytosis_index_pct": 4.8, "obs_phagocytosis_index_se": 0.5, "cd47_playbook_200k_and_5pct_phago_waiver_approved": True})
-    r_48 = evaluate_gate51_cd47_phagocytosis_waiver(obs_48, repo_root=repo_root)
+    r_48 = _eval_auth(obs_48)
     _rec(
         "T05_gate51_eliminates_perverse_phagocytosis_asymmetry",
         (not r_501["passed"]) and (not r_48["passed"])
@@ -1314,35 +1396,55 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     # T06: GATE-51 blocks C3b-opsonized phagocytosis upper95 > 5.0%
     obs_c3b = _baseline_passing_stage0_observations()
     obs_c3b.update({"obs_complement_c3b_opsonized_phagocytosis_pct": 4.7, "obs_complement_c3b_opsonized_phagocytosis_se": 0.4})
-    r_c3b = evaluate_gate51_cd47_phagocytosis_waiver(obs_c3b, repo_root=repo_root)
+    r_c3b = _eval_auth(obs_c3b)
     _rec(
         "T06_gate51_blocks_c3b_phagocytosis_upper95_above_5pct",
         (not r_c3b["passed"]) and any("C3B_PHAGOCYTOSIS_NONWAIVABLE_ABOVE_5PCT" in h for h in r_c3b["hold_reasons"]),
         r_c3b["verdict"],
     )
 
-    # T07: Clean passing lot with no waiver passes GATE-51 with canonical topology fields (CRITICAL-02)
-    r_clean = evaluate_gate51_cd47_phagocytosis_waiver(_baseline_passing_stage0_observations(), repo_root=repo_root)
+    # T07 (R2-LATE-01): Default/unattested calls fail closed; explicit archive attestation required for clinical pass
+    obs_clean_t07 = _baseline_passing_stage0_observations()
+    r_default = evaluate_gate51_cd47_phagocytosis_waiver(obs_clean_t07, repo_root=repo_root)
+    r_no_arc = evaluate_gate51_cd47_phagocytosis_waiver(
+        obs_clean_t07, evidence_tier="AUTHENTICATED_ARCHIVED_WETLAB", repo_root=repo_root
+    )
+    r_clean = _eval_auth(obs_clean_t07)
     _rec(
-        "T07_clean_lot_no_waiver_passes_clinical_release_with_topology_fields",
-        r_clean["passed"]
+        "T07_clean_lot_requires_explicit_tier_and_archive_attestation",
+        (not r_default["passed"])
+        and r_default["release_authorizing"] is False
+        and r_default["verdict"] == "HOLD_DEC159_MISSING_EVIDENCE_TIER"
+        and (not r_no_arc["passed"])
+        and r_no_arc["release_authorizing"] is False
+        and "HOLD_DEC159_UNVERIFIED_ARCHIVE_PROVENANCE_MISSING" in r_no_arc["hold_reasons"]
+        and r_clean["passed"]
         and r_clean["pass"] is True
+        and r_clean["component_qualification_passed"] is True
         and r_clean["verdict"] == "PASS_GATE51_NO_WAIVER_REQUIRED"
         and r_clean["release_authorizing"] is True
         and r_clean["evidence_tier"] == "AUTHENTICATED_ARCHIVED_WETLAB"
         and r_clean["lot_id"] == "DEVLOT-G51-001"
         and len(r_clean["observation_sha256"]) == 64,
-        f"{r_clean['verdict']} ({r_clean['evidence_tier']})",
+        f"default={r_default['verdict']}|no_arc={r_no_arc['verdict']}|auth={r_clean['verdict']}",
     )
 
-    # T08: Synthetic self-test scope never claims release_authorizing=True
+    # T08: Synthetic self-test and unverified tiers never claim release_authorizing=True
     r_syn = evaluate_gate51_cd47_phagocytosis_waiver(
         _baseline_passing_stage0_observations(), evidence_tier="SYNTHETIC_SELF_TEST", repo_root=repo_root
     )
+    r_unv = evaluate_gate51_cd47_phagocytosis_waiver(
+        _baseline_passing_stage0_observations(), evidence_tier=UNVERIFIED_EVIDENCE_TIER, repo_root=repo_root
+    )
     _rec(
-        "T08_synthetic_tier_never_release_authorizing",
-        r_syn["passed"] and r_syn["release_authorizing"] is False and r_syn["authority_scope"] == "SYNTHETIC_SELF_TEST",
-        r_syn["authority_scope"],
+        "T08_synthetic_and_unverified_tiers_never_release_authorizing",
+        r_syn["passed"]
+        and r_syn["release_authorizing"] is False
+        and r_syn["authority_scope"] == "SYNTHETIC_SELF_TEST"
+        and (not r_unv["passed"])
+        and r_unv["release_authorizing"] is False
+        and r_unv["verdict"] == "HOLD_DEC159_UNAUTHENTICATED_EVIDENCE_TIER",
+        f"syn={r_syn['authority_scope']}|unv={r_unv['verdict']}",
     )
 
     # T09: Bare resting CD47 soft-cliff waiver (185k AND 55k) bypasses frozen contract but is BLOCKED by GATE-51
@@ -1353,7 +1455,7 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
             "obs_cd47_hour0_molecules_se": 100.0,
             "cd47_playbook_200k_and_5pct_phago_waiver_approved": True,
         })
-        r_b = evaluate_gate51_cd47_phagocytosis_waiver(obs_bare, repo_root=repo_root)
+        r_b = _eval_auth(obs_bare)
         _rec(
             tag,
             r_b["legacy_contract_lot_release_readiness_tier"] == LEGACY_READY_TIER
@@ -1364,7 +1466,7 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
 
     # T10: Fully governed resting CD47 soft-cliff waiver (185k) with trusted external ledger PASSES GATE-51
     obs_gov, ledger_gov = _make_fully_governed_cd47_waiver_fixture(185000.0, 1000.0)
-    r_gov = evaluate_gate51_cd47_phagocytosis_waiver(obs_gov, trusted_waiver_ledger=ledger_gov, repo_root=repo_root)
+    r_gov = _eval_auth(obs_gov, trusted_waiver_ledger=ledger_gov)
     _rec(
         "T10_fully_governed_cd47_waiver_with_ledger_passes",
         r_gov["passed"] and r_gov["verdict"] == "PASS_GATE51_GOVERNED_CD47_SOFT_CLIFF_WAIVER" and r_gov["release_authorizing"] is True,
@@ -1377,7 +1479,7 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     obs_p195["obs_cd47_hour0_molecules_se"] = 100.0
     obs_p195["obs_phagocytosis_index_pct"] = 4.9
     obs_p195["obs_phagocytosis_index_se"] = 0.05
-    r_p195 = evaluate_gate51_cd47_phagocytosis_waiver(obs_p195, trusted_waiver_ledger=ledger_p195, repo_root=repo_root)
+    r_p195 = _eval_auth(obs_p195, trusted_waiver_ledger=ledger_p195)
     _rec(
         "T11_post_qp_primary_measurement_tampering_blocked",
         (not r_p195["passed"]) and "HOLD_DEC159_WAIVER_RECORD_SHA256_MISMATCH_WITH_TRUSTED_LEDGER" in r_p195["hold_reasons"],
@@ -1385,7 +1487,7 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     )
 
     # T12: Clinical release without external trusted_waiver_ledger FAILS CLOSED
-    r_no_ledger = evaluate_gate51_cd47_phagocytosis_waiver(obs_gov, trusted_waiver_ledger=None, repo_root=repo_root)
+    r_no_ledger = _eval_auth(obs_gov, trusted_waiver_ledger=None)
     _rec(
         "T12_clinical_waiver_without_external_ledger_blocked",
         (not r_no_ledger["passed"]) and "HOLD_DEC159_UNVERIFIED_EXTERNAL_WAIVER_LEDGER_MISSING" in r_no_ledger["hold_reasons"],
@@ -1395,19 +1497,19 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     # T13: CRITICAL-03 — All 4 external ledger bypasses BLOCKED (omitted QP roster, non-bool revoked, case-variant approval_id, non-dict entry)
     obs_l1, led_no_roster = _make_fully_governed_cd47_waiver_fixture()
     led_no_roster.pop("authorized_qp_approver_ids")
-    r_l1 = evaluate_gate51_cd47_phagocytosis_waiver(obs_l1, trusted_waiver_ledger=led_no_roster, repo_root=repo_root)
+    r_l1 = _eval_auth(obs_l1, trusted_waiver_ledger=led_no_roster)
 
     obs_l2, led_str_rev = _make_fully_governed_cd47_waiver_fixture()
     led_str_rev["approved_waivers"][0]["revoked"] = "true"
-    r_l2 = evaluate_gate51_cd47_phagocytosis_waiver(obs_l2, trusted_waiver_ledger=led_str_rev, repo_root=repo_root)
+    r_l2 = _eval_auth(obs_l2, trusted_waiver_ledger=led_str_rev)
 
     obs_l3, led_case_cons = _make_fully_governed_cd47_waiver_fixture()
     led_case_cons["consumed_waiver_batch_bindings"]["waiver_qp_2026_0001"] = "OTHER::SCOPE::KEY::000"
-    r_l3 = evaluate_gate51_cd47_phagocytosis_waiver(obs_l3, trusted_waiver_ledger=led_case_cons, repo_root=repo_root)
+    r_l3 = _eval_auth(obs_l3, trusted_waiver_ledger=led_case_cons)
 
     obs_l4, led_bad_item = _make_fully_governed_cd47_waiver_fixture()
     led_bad_item["approved_waivers"].append("NOT_A_DICT")
-    r_l4 = evaluate_gate51_cd47_phagocytosis_waiver(obs_l4, trusted_waiver_ledger=led_bad_item, repo_root=repo_root)
+    r_l4 = _eval_auth(obs_l4, trusted_waiver_ledger=led_bad_item)
     _rec(
         "T13_all_four_external_ledger_bypasses_blocked",
         (not r_l1["passed"]) and "HOLD_DEC159_EXTERNAL_LEDGER_QP_ROSTER_MISSING_OR_MALFORMED" in r_l1["hold_reasons"]
@@ -1420,10 +1522,10 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     # T14: Self-approval (exact AND case/separator variant) & missing submitter_id BLOCKED
     obs_self, _ = _make_fully_governed_cd47_waiver_fixture()
     obs_self["cd47_waiver_independent_qp_approver_id"] = "lab_op-submitter 01"
-    r_self = evaluate_gate51_cd47_phagocytosis_waiver(obs_self, trusted_waiver_ledger=ledger_gov, repo_root=repo_root)
+    r_self = _eval_auth(obs_self, trusted_waiver_ledger=ledger_gov)
     obs_nosub, _ = _make_fully_governed_cd47_waiver_fixture()
     obs_nosub.pop("submitter_id")
-    r_nosub = evaluate_gate51_cd47_phagocytosis_waiver(obs_nosub, trusted_waiver_ledger=ledger_gov, repo_root=repo_root)
+    r_nosub = _eval_auth(obs_nosub, trusted_waiver_ledger=ledger_gov)
     _rec(
         "T14_self_approval_and_missing_submitter_blocked",
         (not r_self["passed"]) and "HOLD_DEC159_SELF_APPROVAL_OR_COLLIDING_IDENTITY_FORBIDDEN" in r_self["hold_reasons"]
@@ -1434,13 +1536,13 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     # T15: Non-allowlisted free-text reason code & cross-batch replay & revoked waiver BLOCKED
     obs_badrc, _ = _make_fully_governed_cd47_waiver_fixture()
     obs_badrc["cd47_waiver_reason_code"] = "LOOKS_FINE_TO_ME"
-    r_badrc = evaluate_gate51_cd47_phagocytosis_waiver(obs_badrc, trusted_waiver_ledger=ledger_gov, repo_root=repo_root)
+    r_badrc = _eval_auth(obs_badrc, trusted_waiver_ledger=ledger_gov)
     obs_replay, ledger_replay = _make_fully_governed_cd47_waiver_fixture()
     obs_replay["batch_id"] = "BATCH-G51-2026-999"
-    r_replay = evaluate_gate51_cd47_phagocytosis_waiver(obs_replay, trusted_waiver_ledger=ledger_replay, repo_root=repo_root)
+    r_replay = _eval_auth(obs_replay, trusted_waiver_ledger=ledger_replay)
     obs_rev, ledger_rev = _make_fully_governed_cd47_waiver_fixture()
     ledger_rev["approved_waivers"][0]["revoked"] = True
-    r_rev = evaluate_gate51_cd47_phagocytosis_waiver(obs_rev, trusted_waiver_ledger=ledger_rev, repo_root=repo_root)
+    r_rev = _eval_auth(obs_rev, trusted_waiver_ledger=ledger_rev)
     _rec(
         "T15_bad_reason_cross_batch_replay_and_revoked_blocked",
         (not r_badrc["passed"]) and "HOLD_DEC159_WAIVER_REASON_CODE_NOT_ALLOWLISTED" in r_badrc["hold_reasons"]
@@ -1449,46 +1551,60 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
         f"rc={r_badrc['verdict']}|replay={r_replay['verdict']}|rev={r_rev['verdict']}",
     )
 
-    # T16: Repeat phagocytosis: same run ID, Student-t u95 > 5%, zero-variance [5,5,5,5] (MEDIUM-03), non-human species (NIT-04) ALL BLOCKED
+    # T16: Repeat phagocytosis: same run ID, Student-t u95 > 5%, zero-variance [5,5,5,5] & constant decimal triplets [0.3,0.3,0.3]/[1.4,1.4,1.4] (R2-LATE-05), non-human species ALL BLOCKED
     obs_samerun, ledger_sr = _make_fully_governed_cd47_waiver_fixture()
     obs_samerun["cd47_waiver_repeat_phagocytosis_assay"]["assay_run_id"] = obs_samerun["primary_phagocytosis_assay_run_id"]
     ledger_sr["approved_waivers"][0]["waiver_record_sha256"] = compute_waiver_record_sha256(obs_samerun)
-    r_sr = evaluate_gate51_cd47_phagocytosis_waiver(obs_samerun, trusted_waiver_ledger=ledger_sr, repo_root=repo_root)
+    r_sr = _eval_auth(obs_samerun, trusted_waiver_ledger=ledger_sr)
 
     obs_u95, ledger_u95 = _make_fully_governed_cd47_waiver_fixture()
     obs_u95["cd47_waiver_repeat_phagocytosis_assay"]["donor_phagocytosis_pcts"] = [4.9, 4.8, 3.2, 4.9]
     ledger_u95["approved_waivers"][0]["waiver_record_sha256"] = compute_waiver_record_sha256(obs_u95)
-    r_u95 = evaluate_gate51_cd47_phagocytosis_waiver(obs_u95, trusted_waiver_ledger=ledger_u95, repo_root=repo_root)
+    r_u95 = _eval_auth(obs_u95, trusted_waiver_ledger=ledger_u95)
 
     obs_zvar, ledger_zvar = _make_fully_governed_cd47_waiver_fixture()
     obs_zvar["cd47_waiver_repeat_phagocytosis_assay"]["donor_phagocytosis_pcts"] = [5.0, 5.0, 5.0, 5.0]
     ledger_zvar["approved_waivers"][0]["waiver_record_sha256"] = compute_waiver_record_sha256(obs_zvar)
-    r_zvar = evaluate_gate51_cd47_phagocytosis_waiver(obs_zvar, trusted_waiver_ledger=ledger_zvar, repo_root=repo_root)
+    r_zvar = _eval_auth(obs_zvar, trusted_waiver_ledger=ledger_zvar)
+
+    obs_zvar_dec, ledger_zvar_dec = _make_fully_governed_cd47_waiver_fixture()
+    obs_zvar_dec["cd47_waiver_repeat_phagocytosis_assay"]["donor_ids"] = ["HD-M1-101", "HD-M1-102", "HD-M1-103"]
+    obs_zvar_dec["cd47_waiver_repeat_phagocytosis_assay"]["donor_phagocytosis_pcts"] = [0.3, 0.3, 0.3]
+    ledger_zvar_dec["approved_waivers"][0]["waiver_record_sha256"] = compute_waiver_record_sha256(obs_zvar_dec)
+    r_zvar_dec = _eval_auth(obs_zvar_dec, trusted_waiver_ledger=ledger_zvar_dec)
+
+    obs_zvar_14, ledger_zvar_14 = _make_fully_governed_cd47_waiver_fixture()
+    obs_zvar_14["cd47_waiver_repeat_phagocytosis_assay"]["donor_ids"] = ["HD-M1-101", "HD-M1-102", "HD-M1-103"]
+    obs_zvar_14["cd47_waiver_repeat_phagocytosis_assay"]["donor_phagocytosis_pcts"] = [1.4, 1.4, 1.4]
+    ledger_zvar_14["approved_waivers"][0]["waiver_record_sha256"] = compute_waiver_record_sha256(obs_zvar_14)
+    r_zvar_14 = _eval_auth(obs_zvar_14, trusted_waiver_ledger=ledger_zvar_14)
 
     obs_murine, ledger_murine = _make_fully_governed_cd47_waiver_fixture()
     obs_murine["cd47_waiver_repeat_phagocytosis_assay"]["macrophage_species"] = "MURINE_BMDM"
     ledger_murine["approved_waivers"][0]["waiver_record_sha256"] = compute_waiver_record_sha256(obs_murine)
-    r_mur = evaluate_gate51_cd47_phagocytosis_waiver(obs_murine, trusted_waiver_ledger=ledger_murine, repo_root=repo_root)
+    r_mur = _eval_auth(obs_murine, trusted_waiver_ledger=ledger_murine)
     _rec(
         "T16_repeat_phago_same_run_u95_zero_var_and_nonhuman_blocked",
         (not r_sr["passed"]) and "HOLD_DEC159_REPEAT_PHAGOCYTOSIS_NOT_INDEPENDENT_RUN" in r_sr["hold_reasons"]
         and (not r_u95["passed"]) and any("REPEAT_PHAGOCYTOSIS_UPPER95_ABOVE_5PCT" in h for h in r_u95["hold_reasons"])
         and (not r_zvar["passed"]) and any("REPEAT_PHAGOCYTOSIS_ZERO_INTERDONOR_VARIANCE" in h for h in r_zvar["hold_reasons"])
+        and (not r_zvar_dec["passed"]) and any("REPEAT_PHAGOCYTOSIS_ZERO_INTERDONOR_VARIANCE" in h for h in r_zvar_dec["hold_reasons"])
+        and (not r_zvar_14["passed"]) and any("REPEAT_PHAGOCYTOSIS_ZERO_INTERDONOR_VARIANCE" in h for h in r_zvar_14["hold_reasons"])
         and (not r_mur["passed"]) and "HOLD_DEC159_REPEAT_PHAGOCYTOSIS_NONHUMAN_OR_UNSPECIFIED_SPECIES" in r_mur["hold_reasons"],
-        f"sr={r_sr['verdict']}|u95={r_u95['verdict']}|zvar={r_zvar['verdict']}|mur={r_mur['verdict']}",
+        f"sr={r_sr['verdict']}|u95={r_u95['verdict']}|zvar={r_zvar['verdict']}|zvar03={r_zvar_dec['verdict']}|zvar14={r_zvar_14['verdict']}|mur={r_mur['verdict']}",
     )
 
     # T17: Functional screen: failing TSP-1 AND zero SE (0.0) attack (MEDIUM-03) BLOCKED
     obs_tsp1, ledger_tsp1 = _make_fully_governed_cd47_waiver_fixture()
     obs_tsp1["cd47_waiver_functional_screen"]["tsp1_gsis_si_retention_ratio"] = 0.80
     ledger_tsp1["approved_waivers"][0]["waiver_record_sha256"] = compute_waiver_record_sha256(obs_tsp1)
-    r_tsp1 = evaluate_gate51_cd47_phagocytosis_waiver(obs_tsp1, trusted_waiver_ledger=ledger_tsp1, repo_root=repo_root)
+    r_tsp1 = _eval_auth(obs_tsp1, trusted_waiver_ledger=ledger_tsp1)
 
     obs_zse, ledger_zse = _make_fully_governed_cd47_waiver_fixture()
     obs_zse["cd47_waiver_functional_screen"]["sirpa_fc_binding_mfi_ratio"] = 0.85
     obs_zse["cd47_waiver_functional_screen"]["sirpa_fc_binding_mfi_ratio_se"] = 0.0
     ledger_zse["approved_waivers"][0]["waiver_record_sha256"] = compute_waiver_record_sha256(obs_zse)
-    r_zse = evaluate_gate51_cd47_phagocytosis_waiver(obs_zse, trusted_waiver_ledger=ledger_zse, repo_root=repo_root)
+    r_zse = _eval_auth(obs_zse, trusted_waiver_ledger=ledger_zse)
     _rec(
         "T17_functional_screen_tsp1_fail_and_zero_se_blocked",
         (not r_tsp1["passed"]) and any("FUNCTIONAL_SCREEN_BELOW_FLOOR:tsp1_gsis_si_retention_ratio" in h for h in r_tsp1["hold_reasons"])
@@ -1503,7 +1619,7 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     obs_punct["cd47_waiver_repeat_phagocytosis_assay"]["donor_ids"] = ["---", "D1", "D2", "D3"]
     ledger_punct["approved_waivers"][0]["cd47_waiver_approval_id"] = "------"
     ledger_punct["approved_waivers"][0]["waiver_record_sha256"] = compute_waiver_record_sha256(obs_punct)
-    r_punct = evaluate_gate51_cd47_phagocytosis_waiver(obs_punct, trusted_waiver_ledger=ledger_punct, repo_root=repo_root)
+    r_punct = _eval_auth(obs_punct, trusted_waiver_ledger=ledger_punct)
     _rec(
         "T18_punctuation_only_identifiers_blocked",
         (not r_punct["passed"])
@@ -1516,7 +1632,7 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     # T19: Spurious boilerplate waiver_approved=True on passing lot (>= 200k CD47) BLOCKED
     obs_spur = _baseline_passing_stage0_observations()
     obs_spur["cd47_playbook_200k_and_5pct_phago_waiver_approved"] = True
-    r_spur = evaluate_gate51_cd47_phagocytosis_waiver(obs_spur, repo_root=repo_root)
+    r_spur = _eval_auth(obs_spur)
     _rec(
         "T19_spurious_waiver_on_passing_lot_blocked",
         (not r_spur["passed"]) and "HOLD_DEC159_SPURIOUS_WAIVER_FLAG_OUTSIDE_CD47_SOFT_CLIFF" in r_spur["hold_reasons"],
@@ -1526,13 +1642,17 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     # T20: HIGH-03 — Bool coercion AND NaN/Inf inside primary AND companion waiver dicts return fail-closed dict (zero crash)
     obs_bool = _baseline_passing_stage0_observations()
     obs_bool["obs_phagocytosis_index_pct"] = True
-    r_bool = evaluate_gate51_cd47_phagocytosis_waiver(obs_bool, repo_root=repo_root)
+    r_bool = _eval_auth(obs_bool)
     obs_nan_rep, led_nan_rep = _make_fully_governed_cd47_waiver_fixture()
     obs_nan_rep["cd47_waiver_repeat_phagocytosis_assay"]["donor_phagocytosis_pcts"] = [float("nan"), 3.1, 3.4, 2.9]
-    r_nan_rep = evaluate_gate51_cd47_phagocytosis_waiver(obs_nan_rep, trusted_waiver_ledger=led_nan_rep, repo_root=repo_root)
+    r_nan_rep = evaluate_gate51_cd47_phagocytosis_waiver(
+        obs_nan_rep, trusted_waiver_ledger=led_nan_rep, evidence_tier="AUTHENTICATED_ARCHIVED_WETLAB", repo_root=repo_root
+    )
     obs_inf_fn, led_inf_fn = _make_fully_governed_cd47_waiver_fixture()
     obs_inf_fn["cd47_waiver_functional_screen"]["sirpa_fc_binding_mfi_ratio"] = float("inf")
-    r_inf_fn = evaluate_gate51_cd47_phagocytosis_waiver(obs_inf_fn, trusted_waiver_ledger=led_inf_fn, repo_root=repo_root)
+    r_inf_fn = evaluate_gate51_cd47_phagocytosis_waiver(
+        obs_inf_fn, trusted_waiver_ledger=led_inf_fn, evidence_tier="AUTHENTICATED_ARCHIVED_WETLAB", repo_root=repo_root
+    )
     _rec(
         "T20_bool_and_companion_nan_inf_fail_closed_without_crash",
         (not r_bool["passed"]) and (not r_nan_rep["passed"]) and r_nan_rep["exit_code"] == 2
@@ -1545,13 +1665,13 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     obs_hyp, ledger_hyp = _make_fully_governed_cd47_waiver_fixture(
         extra_obs={"obs_hypoxic_72h_cd47_retention_molecules": 175000.0}
     )
-    r_hyp = evaluate_gate51_cd47_phagocytosis_waiver(obs_hyp, trusted_waiver_ledger=ledger_hyp, repo_root=repo_root)
+    r_hyp = _eval_auth(obs_hyp, trusted_waiver_ledger=ledger_hyp)
     obs_low, ledger_low = _make_fully_governed_cd47_waiver_fixture(49000.0, 500.0)
-    r_low = evaluate_gate51_cd47_phagocytosis_waiver(obs_low, trusted_waiver_ledger=ledger_low, repo_root=repo_root)
+    r_low = _eval_auth(obs_low, trusted_waiver_ledger=ledger_low)
     obs_qp, ledger_qp = _make_fully_governed_cd47_waiver_fixture()
     obs_qp["cd47_waiver_independent_qp_approver_id"] = "QP-ROGUE-99"
     ledger_qp["approved_waivers"][0]["waiver_record_sha256"] = compute_waiver_record_sha256(obs_qp)
-    r_qp = evaluate_gate51_cd47_phagocytosis_waiver(obs_qp, trusted_waiver_ledger=ledger_qp, repo_root=repo_root)
+    r_qp = _eval_auth(obs_qp, trusted_waiver_ledger=ledger_qp)
     _rec(
         "T21_hypoxic_failure_50k_floor_and_rogue_qp_blocked",
         (not r_hyp["passed"]) and any("MANDATORY_HYPOXIC_OR_P10_FLOOR_FAILED:obs_hypoxic_72h_cd47_retention_molecules" in h for h in r_hyp["hold_reasons"])
@@ -1577,11 +1697,11 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     obs_dxs_t = _baseline_passing_stage0_observations()
     obs_dxs_t.update(dxs_fields)
     obs_dxs_t["cd47_playbook_200k_and_5pct_phago_waiver_approved"] = True
-    r_dxs_t = evaluate_gate51_cd47_phagocytosis_waiver(obs_dxs_t, repo_root=repo_root)
+    r_dxs_t = _eval_auth(obs_dxs_t)
 
     obs_dxs_f = _baseline_passing_stage0_observations()
     obs_dxs_f.update(dxs_fields)
-    r_dxs_f = evaluate_gate51_cd47_phagocytosis_waiver(obs_dxs_f, repo_root=repo_root)
+    r_dxs_f = _eval_auth(obs_dxs_f)
     _rec(
         "T22_dxs_verified_detected_blocks_spurious_waiver_and_avoids_false_unwaived_hold",
         r_dxs_t["derived_metrics"].get("dxs_verified") is True
@@ -1600,7 +1720,7 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
             "obs_chronic_capsule_thickness_um": 7.0,
         },
     )
-    r_n6 = evaluate_gate51_cd47_phagocytosis_waiver(obs_n6, trusted_waiver_ledger=ledger_n6, repo_root=repo_root)
+    r_n6 = _eval_auth(obs_n6, trusted_waiver_ledger=ledger_n6)
     _rec(
         "T23_replicates_n6_student_t_multiplier_eliminates_soft_cliff_deadlock",
         r_n6["passed"]
@@ -1614,7 +1734,7 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     obs_fisr, ledger_fisr = _make_fully_governed_cd47_waiver_fixture(
         185000.0, 1000.0, extra_obs={"obs_hypoxic_15mmhg_f_isr_translation_ratio": 1.05}
     )
-    r_fisr = evaluate_gate51_cd47_phagocytosis_waiver(obs_fisr, trusted_waiver_ledger=ledger_fisr, repo_root=repo_root)
+    r_fisr = _eval_auth(obs_fisr, trusted_waiver_ledger=ledger_fisr)
     _rec(
         "T24_f_isr_ratio_1p05_accepted_within_frozen_2p0_bound",
         r_fisr["passed"] and r_fisr["verdict"] == "PASS_GATE51_GOVERNED_CD47_SOFT_CLIFF_WAIVER",
@@ -1624,15 +1744,15 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     # T25: MEDIUM-02 — Valid Design-A v0.8.0 canonical bridge passes; forged Wave-6+ bridge & non-exec Wave-6+ ID fail closed
     obs_bridge_ok = _baseline_passing_stage0_observations()
     obs_bridge_ok["canonical_arm_product_id"] = "ISLET1_DESIGN_A_V080_REF"
-    r_br_ok = evaluate_gate51_cd47_phagocytosis_waiver(obs_bridge_ok, repo_root=repo_root)
+    r_br_ok = _eval_auth(obs_bridge_ok)
 
     obs_bridge_bad = _baseline_passing_stage0_observations()
     obs_bridge_bad["canonical_arm_product_id"] = "ISLET1_DESIGN_B_V090"
-    r_br_bad = evaluate_gate51_cd47_phagocytosis_waiver(obs_bridge_bad, repo_root=repo_root)
+    r_br_bad = _eval_auth(obs_bridge_bad)
 
     obs_w6_direct = _baseline_passing_stage0_observations()
     obs_w6_direct["product_variant_id"] = "ISLET1_DESIGN_Y_V3"
-    r_w6_dir = evaluate_gate51_cd47_phagocytosis_waiver(obs_w6_direct, repo_root=repo_root)
+    r_w6_dir = _eval_auth(obs_w6_direct)
     _rec(
         "T25_wave6_topology_bridge_design_a_ok_and_nonexec_wave6_held",
         r_br_ok["passed"] and r_br_ok["product_id"] == "ISLET1_DESIGN_A_V080_REF" and r_br_ok["frozen_contract_product_variant_id"] == "ISLET1_A4_ARM1B"
@@ -1651,7 +1771,7 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
         "verified_ledger_passing_s9_batch_ids": ["BATCH-PRIOR-PASS-01", "BATCH-PRIOR-PASS-02"],
         "reset_prior_safety_stop_independent_qp_approver_id": "QP-INDEPENDENT-S9-01",
     })
-    r_s9 = evaluate_gate51_cd47_phagocytosis_waiver(obs_s9, repo_root=repo_root)
+    r_s9 = _eval_auth(obs_s9)
     _rec(
         "T26_retained_prior_s9_investigation_history_tier_accepted",
         r_s9["passed"]
@@ -1663,10 +1783,10 @@ def run_self_tests(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     # T27: S2-LOW-01 — Nullable obs_stage0_independent_lot_replicates_n (None / "UNAVAILABLE") matches frozen wetlab_contract.py:3482
     obs_rep_none = _baseline_passing_stage0_observations()
     obs_rep_none["obs_stage0_independent_lot_replicates_n"] = None
-    r_rep_none = evaluate_gate51_cd47_phagocytosis_waiver(obs_rep_none, repo_root=repo_root)
+    r_rep_none = _eval_auth(obs_rep_none)
     obs_rep_unav = _baseline_passing_stage0_observations()
     obs_rep_unav["obs_stage0_independent_lot_replicates_n"] = "UNAVAILABLE"
-    r_rep_unav = evaluate_gate51_cd47_phagocytosis_waiver(obs_rep_unav, repo_root=repo_root)
+    r_rep_unav = _eval_auth(obs_rep_unav)
     _rec(
         "T27_nullable_replicates_n_matches_frozen_contract",
         r_rep_none["passed"]
@@ -1704,10 +1824,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--write-receipt", action="store_true", help="Write pinned verification receipt JSON")
     parser.add_argument("--evaluate-lot", type=Path, help="Evaluate a Stage-0 lot observation JSON")
     parser.add_argument("--trusted-waiver-ledger", type=Path, help="External QA trusted waiver ledger JSON")
+    parser.add_argument("--trusted-archive-attestation", type=Path, help="External archive provenance attestation JSON (required for clinical tiers)")
     parser.add_argument(
         "--evidence-tier",
-        default="AUTHENTICATED_ARCHIVED_WETLAB",
-        choices=["AUTHENTICATED_ARCHIVED_WETLAB", "ARCHIVE_AUTH_VERIFIED", "SYNTHETIC_SELF_TEST"],
+        default=UNVERIFIED_EVIDENCE_TIER,
+        choices=[UNVERIFIED_EVIDENCE_TIER, SYNTHETIC_EVIDENCE_TIER, "AUTHENTICATED_ARCHIVED_WETLAB", "ARCHIVE_AUTH_VERIFIED"],
     )
     args = parser.parse_args(argv)
 
@@ -1715,6 +1836,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         try:
             obs = _load_json_strict(args.evaluate_lot)
             ledger = _load_json_strict(args.trusted_waiver_ledger) if args.trusted_waiver_ledger is not None else None
+            arc_att = _load_json_strict(args.trusted_archive_attestation) if args.trusted_archive_attestation is not None else None
         except Exception as exc:
             err_res = _early_hold_response(
                 verdict="HOLD_DEC159_INVALID_JSON_INPUT",
@@ -1724,7 +1846,10 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(json.dumps(err_res, indent=2, sort_keys=True, ensure_ascii=False))
             return 2
         res = evaluate_gate51_cd47_phagocytosis_waiver(
-            obs, trusted_waiver_ledger=ledger, evidence_tier=args.evidence_tier
+            obs,
+            trusted_waiver_ledger=ledger,
+            evidence_tier=args.evidence_tier,
+            trusted_archive_attestation=arc_att,
         )
         print(json.dumps(res, indent=2, sort_keys=True, ensure_ascii=False))
         return int(res["exit_code"])

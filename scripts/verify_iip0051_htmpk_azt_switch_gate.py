@@ -71,8 +71,8 @@ FROZEN_SHA256_PINS: Dict[str, str] = {
     "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
     "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
     "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f",
-    "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json": "200adc3881c3f870905e4a184954742b3f784620d623ba36bd18cac27e5fe417",
-    "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
+    "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json": "2003eab3e9e41e7752498029e781ea21f39b257a2d9cfcb809bfe6f7f794ad1c",
+    "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea",
 }
 EXPECTED_PLAYBOOK_SEC4120_SHA256 = "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8"
 
@@ -190,7 +190,7 @@ def _poisson_upper_95(k: int) -> float:
     if k == 0:
         return -math.log(0.05)  # 2.995732273553991
     if k > 5000:
-        # Wilson-Hilferty chi-square upper quantile for df = 2*(k+1) (rel error < 1e-10 for k > 5000)
+        # Wilson-Hilferty approximation (rel error < 2e-8 for k > 5000, well below the 1e-4 gate tolerance)
         z = 1.6448536269514722
         kp1 = float(k + 1)
         return kp1 * ((1.0 - 1.0 / (9.0 * kp1) + z / (3.0 * math.sqrt(kp1))) ** 3)
@@ -544,12 +544,29 @@ def evaluate_gate33_htmpk_azt_switch(observation: Mapping[str, Any]) -> Dict[str
         if not isinstance(ap_comp_flag, bool) or ap_comp_flag is False:
             reasons.append(f"matched_10nM_ap1903_icasp9_comparator_included must be strict True when declared (got {ap_comp_flag!r}).")
             return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+    comp_max_l95_log10 = max_zero_surv_l95_log10
+    if any(k in clono for k in ("comparator_n_plated", "comparator_eta", "comparator_observed_surviving_colonies")):
+        c_n = clono.get("comparator_n_plated")
+        c_eta = clono.get("comparator_eta")
+        c_obs = clono.get("comparator_observed_surviving_colonies")
+        if (
+            not _is_strict_int(c_n) or c_n < 10_000
+            or not _is_real_number(c_eta) or not (0.0 < float(c_eta) <= 1.0)
+            or not _is_strict_int(c_obs) or c_obs < 0 or c_obs > c_n
+        ):
+            reasons.append(
+                "Invalid comparator_n_plated, comparator_eta, or comparator_observed_surviving_colonies for AP1903 comparator arm."
+            )
+            return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
+        comp_n_eff = float(c_n) * float(c_eta)
+        comp_max_l95_log10 = math.log10(max(1.0, comp_n_eff / _poisson_upper_95(c_obs)))
     if (
-        not _is_real_number(ap_l95) or not (0.0 <= float(ap_l95) <= max_zero_surv_l95_log10 + 1.0)
+        not _is_real_number(ap_l95) or not (0.0 <= float(ap_l95) <= comp_max_l95_log10 + 1e-4)
         or not isinstance(ap_lot, str) or not ap_lot.strip()
     ):
         reasons.append(
-            "Matched 10 nM AP1903 iCasp9 comparator arm requires quantitative ap1903_comparator_l95_log10_kill and ap1903_comparator_lot_id."
+            f"Matched 10 nM AP1903 iCasp9 comparator arm requires quantitative ap1903_comparator_l95_log10_kill "
+            f"within physically resolvable ceiling ({comp_max_l95_log10:.4f} log10) and ap1903_comparator_lot_id."
         )
         return _res("HOLD_INVALID_OR_MISSING_INPUT", 2, False, derived)
     if float(ap_l95) < MIN_CLONOGENIC_L95_LOG10:

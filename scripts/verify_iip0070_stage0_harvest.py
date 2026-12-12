@@ -107,17 +107,19 @@ VALID_DEC134_VERDICTS = frozenset(
         "PASS_DEC134_WASHOUT_TAIL_GATE",
         "FAIL_DEC134_WASHOUT_TAIL_EXCEEDED",
         "HOLD_DEC134_INCOMPLETE_WASHOUT_TRACE",
+        "HOLD_DEC134_INDETERMINATE_TAIL",
+        "HOLD_DEC134_SPARSE_WASHOUT_SAMPLING_CADENCE",
     }
 )
 PINNED_LIVE_OPENISLET_SCRIPT_SHA256: Dict[str, str] = {
     "scripts/verify_wave7_cellgemma_2p24_rebase.py": (
-        "dec2b98b1ad53212ad9f75ee366ccf7ed6ff62483981ba95a432d23fc96f1d23"
+        "045ee338590a31dcde1bd7a06c47c4b6d65091c59d2d34c3a40c44ea41ff0d71"
     ),
     "scripts/run_layer4_tissue_and_metabolic_twin.py": (
-        "624a491d5e418a7dbc73e9ecbe887bb33286f3cdcf4d72e7fb714ff522de6825"
+        "67fa13aabc0c5af03b16bd52bc47306a0522cae7b21c13162f8d167a0a60c7f5"
     ),
     "scripts/evaluate_gate0v_composite_release.py": (
-        "2be0252340222fe4ae55f1efced376bff023dc1a7d590c467b3dfff616a79fd7"
+        "fd0b99c4c2c3c9008bcbaf051634fda204b409b9e53944cabed1b1f1b8742397"
     ),
 }
 PINNED_EXTRA_PUBMED_RECORDS: Dict[str, Dict[str, Any]] = {
@@ -1571,18 +1573,84 @@ def _validate_sustained_washout_crossings_exact(
     return t50, t90, None
 
 
+def _interp_first_crossing_exact(
+    dt_frac: Sequence[Fraction],
+    s_frac: Sequence[Fraction],
+    target: Fraction,
+) -> Optional[Fraction]:
+    """Exact arbitrary-precision rational piecewise-linear first crossing (R2-MODEL-09)."""
+    if not dt_frac or len(dt_frac) != len(s_frac):
+        return None
+    if s_frac[0] <= target:
+        return Fraction(0)
+    for i in range(len(s_frac) - 1):
+        s0, s1 = s_frac[i], s_frac[i + 1]
+        if s0 >= target >= s1 and s0 > s1:
+            return dt_frac[i] + (s0 - target) * (dt_frac[i + 1] - dt_frac[i]) / (s0 - s1)
+    return None
+
+
+def _compute_monotone_washout_bounds_exact(
+    dt_frac: Sequence[Fraction],
+    s_frac: Sequence[Fraction],
+) -> Dict[str, Any]:
+    """Compute exact data-supported bounds across all non-increasing survival curves through (dt_frac, s_frac) (R2-MODEL-02)."""
+    area_lb = Fraction(0)
+    area_ub = Fraction(0)
+    for i in range(len(dt_frac) - 1):
+        width = dt_frac[i + 1] - dt_frac[i]
+        area_lb += width * s_frac[i + 1]
+        area_ub += width * s_frac[i]
+
+    def _crossing_interval(target: Fraction) -> Tuple[Optional[Fraction], Optional[Fraction]]:
+        if s_frac[0] <= target:
+            return Fraction(0), Fraction(0)
+        for i in range(len(s_frac) - 1):
+            if s_frac[i] > target >= s_frac[i + 1]:
+                return dt_frac[i], dt_frac[i + 1]
+            if s_frac[i] == target:
+                return dt_frac[i], dt_frac[i]
+        return None, None
+
+    t50_lb, t50_ub = _crossing_interval(Fraction(1, 2))
+    t90_lb, t90_ub = _crossing_interval(Fraction(1, 10))
+    straddles = bool(
+        (t50_lb is not None and t50_ub is not None and t50_lb <= Fraction(9, 2) < t50_ub)
+        or (t90_lb is not None and t90_ub is not None and t90_lb <= Fraction(11) < t90_ub)
+        or (area_lb <= Fraction(11, 2) < area_ub)
+    )
+    return {
+        "t50_monotone_interval_min": [round(float(t50_lb), 6), round(float(t50_ub), 6)] if t50_lb is not None and t50_ub is not None else None,
+        "t90_monotone_interval_min": [round(float(t90_lb), 6), round(float(t90_ub), 6)] if t90_lb is not None and t90_ub is not None else None,
+        "observed_integral_monotone_interval_min": [round(float(area_lb), 6), round(float(area_ub), 6)],
+        "monotone_interval_straddles_threshold": straddles,
+    }
+
+
+def _check_washout_sampling_cadence_exact(dt_rel_frac: Sequence[Fraction]) -> bool:
+    """Enforce sampling cadence floor: <= 0.5 min for t < 5.0 min and <= 1.0 min for t >= 5.0 min (R2-MODEL-02)."""
+    for i in range(len(dt_rel_frac) - 1):
+        step_f = dt_rel_frac[i + 1] - dt_rel_frac[i]
+        if dt_rel_frac[i] < Fraction(5) and step_f > Fraction(1, 2):
+            return False
+        if dt_rel_frac[i] >= Fraction(5) and step_f > Fraction(1):
+            return False
+    return True
+
+
 def _canonical_dec134_parity_reference(
     times_min: Sequence[Any],
     remaining_fraction: Sequence[Any],
     *,
     mass_recovery_fraction: Optional[Any] = None,
+    enforce_sampling_cadence: bool = True,
 ) -> Dict[str, Any]:
     """
     STRICTLY NON-AUTHORIZING internal numerical parity reference mirroring OpenIslet live
-    evaluate_whole_device_washout_gate_dec134. Rebases timestamps to zero-origin elapsed times in
-    exact Fraction arithmetic before binary64 conversion so all elapsed bounds are strictly
-    clock-origin shift-invariant. NEVER substituted as a fallback owner to grant
-    PASS_HARVEST1_COMBINED_TRACER_AND_DEC134_SCREEN_NON_AUTHORIZING!
+    evaluate_whole_device_washout_gate_dec134. Evaluates zero-origin rebase, sampling cadence
+    (R2-MODEL-02), and inclusive crossing/area thresholds in exact Fraction arithmetic (R2-MODEL-09)
+    so binary64 conversion never flips inclusive boundaries. NEVER substituted as a fallback owner
+    to grant PASS_HARVEST1_COMBINED_TRACER_AND_DEC134_SCREEN_NON_AUTHORIZING!
     """
     if len(times_min) < 2 or len(times_min) != len(remaining_fraction):
         return {"decision_id": "DEC-134", "verdict": "HOLD_DEC134_INCOMPLETE_WASHOUT_TRACE", "passes_gate": False}
@@ -1603,31 +1671,57 @@ def _canonical_dec134_parity_reference(
         or dt_rel_frac[-1] < Fraction(15)
         or dt_rel_frac[-1] > Fraction(10_000)
         or any(not (Fraction(0) <= sv <= Fraction(23, 20)) for sv in s_frac)
+        or not (Fraction(9, 10) <= s_frac[0] <= Fraction(11, 10))
+        or any(a < b for a, b in zip(s_frac, s_frac[1:]))
+        or any(v > 0 and float(v) == 0 for v in s_frac)
         or s_frac[-1] > Fraction(1, 10)
         or rec_frac is None
         or not (Fraction(4, 5) <= rec_frac <= Fraction(6, 5))
     ):
         return {"decision_id": "DEC-134", "verdict": "HOLD_DEC134_INCOMPLETE_WASHOUT_TRACE", "passes_gate": False}
-    dt_arr = [float(x) for x in dt_rel_frac]
+    if enforce_sampling_cadence and not _check_washout_sampling_cadence_exact(dt_rel_frac):
+        return {
+            "decision_id": "DEC-134",
+            "verdict": "HOLD_DEC134_SPARSE_WASHOUT_SAMPLING_CADENCE",
+            "passes_gate": False,
+            "estimation_basis": "PIECEWISE_LINEAR_INTERPOLATED_ESTIMATE",
+            "monotone_bounds": _compute_monotone_washout_bounds_exact(dt_rel_frac, s_frac),
+        }
     s_arr = [float(x) for x in s_frac]
-    if any(dt_arr[i + 1] <= dt_arr[i] for i in range(len(dt_arr) - 1)):
-        return {"decision_id": "DEC-134", "verdict": "HOLD_DEC134_INCOMPLETE_WASHOUT_TRACE", "passes_gate": False}
-    t50 = _interp_first_crossing(dt_arr, s_arr, 0.50)
-    t90 = _interp_first_crossing(dt_arr, s_arr, 0.10)
-    mean_tr = 0.0
-    for i in range(len(dt_arr) - 1):
-        mean_tr += 0.5 * (s_arr[i] + s_arr[i + 1]) * (dt_arr[i + 1] - dt_arr[i])
-    if s_arr[-1] > 1e-9 and s_arr[-2] > s_arr[-1]:
-        k_tail = math.log(s_arr[-2] / s_arr[-1]) / (dt_arr[-1] - dt_arr[-2])
-        if k_tail > 0.0:
-            mean_tr += s_arr[-1] / k_tail
-    passes = (t50 is not None and t50 <= 4.50) and (mean_tr <= 5.50) and (t90 is not None and t90 <= 11.0)
+    t50_frac = _interp_first_crossing_exact(dt_rel_frac, s_frac, Fraction(1, 2))
+    t90_frac = _interp_first_crossing_exact(dt_rel_frac, s_frac, Fraction(1, 10))
+    # DEC-166 + R2-MODEL-09: Exact piecewise-linear trapezoidal area in Fraction arithmetic.
+    observed_frac = Fraction(0)
+    for a, b, x, y in zip(dt_rel_frac, dt_rel_frac[1:], s_frac, s_frac[1:]):
+        observed_frac += (b - a) * (x + y) * Fraction(1, 2)
+    observed = float(observed_frac)
+    t50 = float(t50_frac) if t50_frac is not None else None
+    t90 = float(t90_frac) if t90_frac is not None else None
+    bounded = s_frac[-1] == 0
+    if (
+        t50_frac is None
+        or t50_frac > Fraction(9, 2)
+        or observed_frac > Fraction(11, 2)
+        or t90_frac is None
+        or t90_frac > Fraction(11)
+    ):
+        verdict = "FAIL_DEC134_WASHOUT_TAIL_EXCEEDED"
+    elif not bounded:
+        verdict = "HOLD_DEC134_INDETERMINATE_TAIL"
+    else:
+        verdict = "PASS_DEC134_WASHOUT_TAIL_GATE"
     return {
         "decision_id": "DEC-134",
-        "verdict": "PASS_DEC134_WASHOUT_TAIL_GATE" if passes else "FAIL_DEC134_WASHOUT_TAIL_EXCEEDED",
-        "passes_gate": passes,
+        "verdict": verdict,
+        "passes_gate": verdict == "PASS_DEC134_WASHOUT_TAIL_GATE",
+        "estimation_basis": "PIECEWISE_LINEAR_INTERPOLATED_ESTIMATE",
+        "monotone_bounds": _compute_monotone_washout_bounds_exact(dt_rel_frac, s_frac),
         "t50_min": round(t50, 6) if t50 is not None else None,
-        "mean_transit_min": round(mean_tr, 6),
+        "observed_integral_min": observed,
+        "residual_fraction": s_arr[-1],
+        "tail_area_upper_bound_min": 0.0 if bounded else None,
+        "tail_basis": "ZERO_AT_REPORTED_RESOLUTION" if bounded else "UNBOUNDED_POSITIVE_RESIDUAL",
+        "mean_transit_min": round(observed, 6) if bounded else None,
         "t90_min": round(t90, 6) if t90 is not None else None,
     }
 
@@ -1635,7 +1729,7 @@ def _canonical_dec134_parity_reference(
 def _validate_dec134_delegate_result(
     dec_res: Any,
     ref_dec: Mapping[str, Any],
-) -> Tuple[Optional[str], Optional[Tuple[str, float, float, float]]]:
+) -> Tuple[Optional[str], Optional[Tuple[str, float, Optional[float], float]]]:
     """
     Validate DEC-134 owner return schema and cross-check unrounded verdict + 6-decimal display metrics
     against _canonical_dec134_parity_reference (NEVER re-thresholding rounded display strings, and
@@ -1666,27 +1760,32 @@ def _validate_dec134_delegate_result(
     dmean = dec_res.get("mean_transit_min")
     dt90 = dec_res.get("t90_min")
     if (
-        not is_finite_real(dt50)
-        or not is_finite_real(dmean)
-        or not is_finite_real(dt90)
-        or float(dt50) <= 0.0
-        or float(dmean) <= 0.0
-        or float(dt90) <= float(dt50)
-    ):
-        return "HOLD_MALFORMED_DEC134_DELEGATE", None
-
-    if (
         dec_verdict != ref_dec["verdict"]
         or dec_passes != ref_dec["passes_gate"]
+        or not is_finite_real(dt50)
+        or not is_finite_real(dt90)
+        or float(dt50) <= 0.0
+        or float(dt90) <= float(dt50)
         or ref_dec.get("t50_min") is None
-        or ref_dec.get("mean_transit_min") is None
         or ref_dec.get("t90_min") is None
         or abs(float(dt50) - float(ref_dec["t50_min"])) > 1e-4
-        or abs(float(dmean) - float(ref_dec["mean_transit_min"])) > 1e-4
         or abs(float(dt90) - float(ref_dec["t90_min"])) > 1e-4
+        or not is_finite_real(dec_res.get("observed_integral_min"))
+        or abs(float(dec_res["observed_integral_min"]) - float(ref_dec["observed_integral_min"])) > 1e-9
+        or not is_finite_real(dec_res.get("residual_fraction"))
+        or abs(float(dec_res["residual_fraction"]) - float(ref_dec["residual_fraction"])) > 1e-9
+        or any(key not in dec_res or dec_res[key] != ref_dec[key] for key in (
+            "tail_area_upper_bound_min", "tail_basis"
+        ))
     ):
         return "HOLD_MALFORMED_DEC134_DELEGATE", None
-
+    if ref_dec["mean_transit_min"] is None:
+        if "mean_transit_min" not in dec_res or dmean is not None or dec_passes:
+            return "HOLD_MALFORMED_DEC134_DELEGATE", None
+        return None, (dec_verdict, float(dt50), None, float(dt90))
+    if (not is_finite_real(dmean) or float(dmean) <= 0.0
+            or abs(float(dmean) - float(ref_dec["mean_transit_min"])) > 1e-4):
+        return "HOLD_MALFORMED_DEC134_DELEGATE", None
     return None, (dec_verdict, float(dt50), float(dmean), float(dt90))
 
 
@@ -2065,7 +2164,9 @@ def evaluate_harvest1_tracer_and_outlet_gate(
     dr_exact = [x for x in d_rem_frac if x is not None]
     if any(dt_exact[i + 1] <= dt_exact[i] for i in range(len(dt_exact) - 1)):
         return {**base_hold, "verdict": "HOLD_INVALID_DEC134_INSULIN_TRACE", "route": route}
-    if not (Fraction(9, 10) <= dr_exact[0] <= Fraction(11, 10)):
+    if (not (Fraction(9, 10) <= dr_exact[0] <= Fraction(11, 10))
+            or any(a < b for a, b in zip(dr_exact, dr_exact[1:]))
+            or any(x > 0 and float(x) == 0 for x in dr_exact)):
         return {**base_hold, "verdict": "HOLD_INVALID_DEC134_INSULIN_TRACE", "route": route}
     for k_neg in ("dec134_insulin_t50_min", "dec134_insulin_mean_min", "dec134_insulin_t90_min"):
         if k_neg in payload and payload[k_neg] is not None:
@@ -2101,12 +2202,25 @@ def evaluate_harvest1_tracer_and_outlet_gate(
     ):
         return {**base_hold, "verdict": "HOLD_INVALID_DEC134_INSULIN_TRACE", "route": route}
 
+    # R2-MODEL-02: Enforce sampling cadence floor on dec134_insulin_trace (matching tracer trace cadence)
+    # so sparse traces like [0, 8, 15] / [1, 0, 0] cannot claim a pass via piecewise-linear interpolation.
+    if not _check_washout_sampling_cadence_exact(dt_rel_exact):
+        return {
+            **base_hold,
+            "verdict": "HOLD_DEC134_SPARSE_WASHOUT_SAMPLING_CADENCE",
+            "route": route,
+            "dec134_insulin_origin_scope": dec134_origin_scope,
+            "dec134_step_event_bound": ins_step_origin_f is not None,
+            "dec134_monotone_bounds": _compute_monotone_washout_bounds_exact(dt_rel_exact, dr_exact),
+        }
+
     d_times_rel_f = [float(x) for x in dt_rel_exact]
     d_rem_f = [float(x) for x in dr_exact]
     d_rec_f = float(d_rec_frac)
     if any(d_times_rel_f[i + 1] <= d_times_rel_f[i] for i in range(len(d_times_rel_f) - 1)):
         return {**base_hold, "verdict": "HOLD_INVALID_DEC134_INSULIN_TRACE", "route": route}
-    ref_dec = _canonical_dec134_parity_reference(d_times_rel_f, d_rem_f, mass_recovery_fraction=d_rec_f)
+    # R2-MODEL-09: Pass exact Fractions (pre-binary64) into the parity reference!
+    ref_dec = _canonical_dec134_parity_reference(dt_rel_exact, dr_exact, mass_recovery_fraction=d_rec_frac)
 
     # Mandatory loader-verified SHA-pinned DEC-134 owner gate (NEVER silently fall back to local parity
     # reference when dec134_evaluator is None, non-callable, unverified, or raises an exception!).
@@ -2141,9 +2255,9 @@ def evaluate_harvest1_tracer_and_outlet_gate(
 
     try:
         dec_res = dec134_evaluator(
-            d_times_rel_f,
-            d_rem_f,
-            mass_recovery_fraction=d_rec_f,
+            dt_rel_exact,
+            dr_exact,
+            mass_recovery_fraction=d_rec_frac,
         )
     except Exception as exc:
         return {
@@ -2165,6 +2279,16 @@ def evaluate_harvest1_tracer_and_outlet_gate(
             "route": route,
         }
     dec_verdict, dt50, dmean, dt90 = parsed_dec
+    if dec_verdict == "HOLD_DEC134_INDETERMINATE_TAIL":
+        return {
+            **base_hold,
+            **owner_prov,
+            "verdict": dec_verdict,
+            "route": route,
+            "dec134_insulin_origin_scope": dec134_origin_scope,
+            "dec134_step_event_bound": ins_step_origin_f is not None,
+            "dec134_summary": ref_dec,
+        }
 
     for dkey, cval_f in (
         ("dec134_insulin_t50_min", to_exact_fraction(dt50)),
@@ -2216,7 +2340,9 @@ def evaluate_harvest1_tracer_and_outlet_gate(
             "lot_id": lot_id,
             "cluster_diameter_um": cd_f,
             "dec134_t50_min": round(dt50, 4),
-            "dec134_mean_transit_min": round(dmean, 4),
+            "dec134_mean_transit_min": round(dmean, 4) if dmean is not None else None,
+            "dec134_observed_integral_min": ref_dec["observed_integral_min"],
+            "dec134_residual_fraction": ref_dec["residual_fraction"],
             "dec134_t90_min": round(dt90, 4),
         }
 
@@ -2247,6 +2373,7 @@ def evaluate_harvest1_tracer_and_outlet_gate(
             "verdict": dec_verdict,
             "t50_min": round(dt50, 4),
             "mean_transit_min": round(dmean, 4),
+            "tail_basis": ref_dec["tail_basis"],
             "t90_min": round(dt90, 4),
             "origin_scope": dec134_origin_scope,
             "step_event_bound": ins_step_origin_f is not None,
@@ -3245,7 +3372,9 @@ def run_policy_and_tracer_self_tests(
     )
 
     dec_ts_ok = [0.5 * i for i in range(41)]
-    dec_rem_ok = [round(math.exp(-t / 3.0), 6) for t in dec_ts_ok]
+    # Explicit finite-support triangular survival controls. Do not truncate or
+    # round an exponential at the observation horizon to manufacture a zero.
+    dec_rem_ok = [max(0.0, 1.0 - t / 6.0) for t in dec_ts_ok]
     dec_ts_fail = [0.5 * i for i in range(61)]
     dec_rem_fail = [round(math.exp(-t / 5.5), 6) for t in dec_ts_fail]
     dec_rem_inc = [round(math.exp(-t / 12.0), 6) for t in dec_ts_ok]
@@ -3371,9 +3500,36 @@ def run_policy_and_tracer_self_tests(
             geom_mode_v="R4_OMENTUM_STAGGERED_BILAYER_GY034",
         ),
     }
+    def _densify_exact_washout(
+        ts_in: Sequence[Any], rem_in: Sequence[Any]
+    ) -> Tuple[List[Fraction], List[Fraction]]:
+        """Insert exact piecewise-linear points satisfying <=0.5 min (<5m) and <=1.0 min (>=5m) cadence."""
+        tf = [to_exact_fraction(x) for x in ts_in]
+        sf = [to_exact_fraction(x) for x in rem_in]
+        assert_tf = [x for x in tf if x is not None]
+        assert_sf = [x for x in sf if x is not None]
+        t0 = assert_tf[0]
+        out_t: List[Fraction] = [assert_tf[0]]
+        out_s: List[Fraction] = [assert_sf[0]]
+        for i in range(len(assert_tf) - 1):
+            ta, tb = assert_tf[i], assert_tf[i + 1]
+            sa, sb = assert_sf[i], assert_sf[i + 1]
+            cur_t = ta
+            while cur_t < tb:
+                max_step = Fraction(1, 2) if (cur_t - t0) < Fraction(5) else Fraction(1)
+                nxt_t = min(tb, cur_t + max_step)
+                frac = (nxt_t - ta) / (tb - ta)
+                nxt_s = sa + frac * (sb - sa)
+                out_t.append(nxt_t)
+                out_s.append(nxt_s)
+                cur_t = nxt_t
+        return out_t, out_s
+
     # Trace with true unrounded t50 = 4.5000001 min (> 4.50 -> owner FAIL) displayed as 4.500000
-    dec_ts_4p5000001 = [0.0, 4.0, 5.0, 6.0, 15.0]
-    dec_rem_4p5000001 = [1.0, 0.75, 0.2500001, 0.08, 0.01]
+    dec_ts_4p5000001, dec_rem_4p5000001 = _densify_exact_washout(
+        [Decimal("0.0"), Decimal("4.0"), Decimal("5.0"), Decimal("6.0"), Decimal("15.0")],
+        [Decimal("1.0"), Decimal("0.75"), Decimal("0.2500001"), Decimal("0.08"), Decimal("0.01")],
+    )
     r1_no_gm = {k: v for k, v in valid_r1_combined.items() if k != "geometry_mode"}
     r1_no_gm["dec134_insulin_trace"] = {k: v for k, v in valid_r1_combined["dec134_insulin_trace"].items() if k != "geometry_mode"}
 
@@ -3529,7 +3685,7 @@ def run_policy_and_tracer_self_tests(
     # mean_transit=5.50, t90=11.0, end_rem=0.10, rec in {0.80, 1.20}) and just-over-limit failures!
     shift_origins = (Decimal("0"), Decimal("1.06"), Decimal("3.55"), Decimal("60.0"))
     dec_ts_span15 = [Decimal(i) * Decimal("0.5") for i in range(31)]  # 0.0..15.0 exact
-    dec_rem_span15 = [Decimal(str(round(math.exp(-float(t) / 3.0), 6))) for t in dec_ts_span15]
+    dec_rem_span15 = [max(Decimal(0), Decimal(1) - t / Decimal(8)) for t in dec_ts_span15]
 
     # TR55: Exact 15.0 min span across all 4 origins (both Decimal and float [1.06..16.06]) -> ALL PASS identically!
     tr55_base_summary: Optional[Dict[str, Any]] = None
@@ -3554,12 +3710,15 @@ def run_policy_and_tracer_self_tests(
                 require(out55["dec134_summary"] == tr55_base_summary, f"TR55 summary drifted at offset {off}: {out55['dec134_summary']} != {tr55_base_summary}")
 
     # TR56: Simultaneous exact inclusive bounds (span==15.0, t50==4.50, mean_transit==5.50, t90==11.0)
-    # plus exact recovery {0.80, 1.20} and exact end_rem==0.10 across all 4 origins -> ALL PASS identically!
-    dec_ts_all_inc = [Decimal("0"), Decimal("4.5"), Decimal("11.0"), Decimal("14.5"), Decimal("15.0")]
-    dec_rem_all_inc = [Decimal("1.0"), Decimal("0.5"), Decimal("0.1"), Decimal("0.0"), Decimal("0.0")]
+    # plus exact recovery {0.80, 1.20} and zero residual across all 4 origins -> ALL PASS identically!
+    dec_ts_all_inc, dec_rem_all_inc = _densify_exact_washout(
+        [Decimal("0"), Decimal("4.5"), Decimal("11.0"), Decimal("14.5"), Decimal("15.0")],
+        [Decimal("1.0"), Decimal("0.5"), Decimal("0.1"), Decimal("0.0"), Decimal("0.0")],
+    )
     for off in shift_origins:
+        off_f = to_exact_fraction(off)
         for rec_edge in (Decimal("0.80"), Decimal("0.96"), Decimal("1.20")):
-            ins56 = _make_ins_block("R3P", "GEOM-R3P-B1-80", "FIX-BENCH-01", "LOT-H1-001", 80.0, [t + off for t in dec_ts_all_inc], dec_rem_all_inc)
+            ins56 = _make_ins_block("R3P", "GEOM-R3P-B1-80", "FIX-BENCH-01", "LOT-H1-001", 80.0, [t + off_f for t in dec_ts_all_inc], dec_rem_all_inc)
             ins56["mass_recovery_fraction"] = rec_edge
             out56 = evaluate_harvest1_tracer_and_outlet_gate({**valid_combined, "dec134_insulin_trace": ins56}, dec134_evaluator=dec134_evaluator)
             require(
@@ -3571,24 +3730,32 @@ def run_policy_and_tracer_self_tests(
                 and out56["dec134_summary"]["t90_min"] == 11.0,
                 f"TR56 exact inclusive boundaries failed at offset {off}, rec {rec_edge}: {out56}",
             )
-    # Also check exact end_remaining == 0.10 inclusive at +3.55 shift (passes with t50=2.0, t90=11.0, mean<=5.50)
-    dec_ts_end010 = [Decimal("3.55"), Decimal("5.55"), Decimal("14.55"), Decimal("18.55")]
-    dec_rem_end010 = [Decimal("1.0"), Decimal("0.5"), Decimal("0.1"), Decimal("0.1")]
+    # The exact 0.10 endpoint clears window completeness but leaves unbounded residual area.
+    dec_ts_end010, dec_rem_end010 = _densify_exact_washout(
+        [Decimal("3.55"), Decimal("5.55"), Decimal("14.55"), Decimal("18.55")],
+        [Decimal("1.0"), Decimal("0.5"), Decimal("0.1"), Decimal("0.1")],
+    )
     out56b = evaluate_harvest1_tracer_and_outlet_gate(
         {**valid_combined, "dec134_insulin_trace": _make_ins_block("R3P", "GEOM-R3P-B1-80", "FIX-BENCH-01", "LOT-H1-001", 80.0, dec_ts_end010, dec_rem_end010)},
         dec134_evaluator=dec134_evaluator,
     )
     require(
-        out56b["verdict"] == "PASS_HARVEST1_COMBINED_TRACER_AND_DEC134_SCREEN_NON_AUTHORIZING" and out56b["combined_gate_passed"] is True,
+        out56b["verdict"] == "HOLD_DEC134_INDETERMINATE_TAIL"
+        and out56b["combined_gate_passed"] is False
+        and out56b["dec134_owner_verified"] is True
+        and out56b["dec134_summary"]["mean_transit_min"] is None,
         f"TR56 exact end_remaining=0.10 inclusive at +3.55 shift failed: {out56b}",
     )
 
     # TR57: Exact t50 == 4.500000000000001 min (> 4.50) across ALL 4 origins (0, +1.06, +3.55, +60.0) -> ALL FLAG!
-    dec_ts_t50_over = [Decimal("0"), Decimal("4.500000000000001"), Decimal("6.0"), Decimal("15.0")]
-    dec_rem_t50_over = [Decimal("1.0"), Decimal("0.5"), Decimal("0.08"), Decimal("0.01")]
+    dec_ts_t50_over, dec_rem_t50_over = _densify_exact_washout(
+        [Decimal("0"), Decimal("4.500000000000001"), Decimal("6.0"), Decimal("15.0")],
+        [Decimal("1.0"), Decimal("0.5"), Decimal("0.08"), Decimal("0.01")],
+    )
     for off in shift_origins:
+        off_f = to_exact_fraction(off)
         out57 = evaluate_harvest1_tracer_and_outlet_gate(
-            {**valid_combined, "dec134_insulin_trace": _make_ins_block("R3P", "GEOM-R3P-B1-80", "FIX-BENCH-01", "LOT-H1-001", 80.0, [t + off for t in dec_ts_t50_over], dec_rem_t50_over)},
+            {**valid_combined, "dec134_insulin_trace": _make_ins_block("R3P", "GEOM-R3P-B1-80", "FIX-BENCH-01", "LOT-H1-001", 80.0, [t + off_f for t in dec_ts_t50_over], dec_rem_t50_over)},
             dec134_evaluator=dec134_evaluator,
         )
         require(
@@ -3601,11 +3768,14 @@ def run_policy_and_tracer_self_tests(
         )
 
     # TR58: Exact t90 == 11.000000000000002 min (> 11.0, passing t50 & mean_transit) at 0 and +60.0 -> BOTH FLAG!
-    dec_ts_t90_over = [Decimal("0"), Decimal("3.0"), Decimal("11.000000000000002"), Decimal("14.0"), Decimal("15.0")]
-    dec_rem_t90_over = [Decimal("1.0"), Decimal("0.5"), Decimal("0.1"), Decimal("0.0"), Decimal("0.0")]
+    dec_ts_t90_over, dec_rem_t90_over = _densify_exact_washout(
+        [Decimal("0"), Decimal("3.0"), Decimal("11.000000000000002"), Decimal("14.0"), Decimal("15.0")],
+        [Decimal("1.0"), Decimal("0.5"), Decimal("0.1"), Decimal("0.0"), Decimal("0.0")],
+    )
     for off in (Decimal("0"), Decimal("60.0")):
+        off_f = to_exact_fraction(off)
         out58 = evaluate_harvest1_tracer_and_outlet_gate(
-            {**valid_combined, "dec134_insulin_trace": _make_ins_block("R3P", "GEOM-R3P-B1-80", "FIX-BENCH-01", "LOT-H1-001", 80.0, [t + off for t in dec_ts_t90_over], dec_rem_t90_over)},
+            {**valid_combined, "dec134_insulin_trace": _make_ins_block("R3P", "GEOM-R3P-B1-80", "FIX-BENCH-01", "LOT-H1-001", 80.0, [t + off_f for t in dec_ts_t90_over], dec_rem_t90_over)},
             dec134_evaluator=dec134_evaluator,
         )
         require(
@@ -3616,11 +3786,14 @@ def run_policy_and_tracer_self_tests(
         )
 
     # TR59: Exact mean_transit > 5.50 min (passing t50=4.50 & t90=11.0) at 0 and +60.0 -> BOTH FLAG!
-    dec_ts_mean_over = [Decimal("0"), Decimal("4.5"), Decimal("11.0"), Decimal("14.50000000000004"), Decimal("15.0")]
-    dec_rem_mean_over = [Decimal("1.0"), Decimal("0.5"), Decimal("0.1"), Decimal("0.0"), Decimal("0.0")]
+    dec_ts_mean_over, dec_rem_mean_over = _densify_exact_washout(
+        [Decimal("0"), Decimal("4.5"), Decimal("11.0"), Decimal("14.50000000000004"), Decimal("15.0")],
+        [Decimal("1.0"), Decimal("0.5"), Decimal("0.1"), Decimal("0.0"), Decimal("0.0")],
+    )
     for off in (Decimal("0"), Decimal("60.0")):
+        off_f = to_exact_fraction(off)
         out59 = evaluate_harvest1_tracer_and_outlet_gate(
-            {**valid_combined, "dec134_insulin_trace": _make_ins_block("R3P", "GEOM-R3P-B1-80", "FIX-BENCH-01", "LOT-H1-001", 80.0, [t + off for t in dec_ts_mean_over], dec_rem_mean_over)},
+            {**valid_combined, "dec134_insulin_trace": _make_ins_block("R3P", "GEOM-R3P-B1-80", "FIX-BENCH-01", "LOT-H1-001", 80.0, [t + off_f for t in dec_ts_mean_over], dec_rem_mean_over)},
             dec134_evaluator=dec134_evaluator,
         )
         require(
@@ -3789,8 +3962,10 @@ def run_policy_and_tracer_self_tests(
     # TR69..TR74: DEC-134 insulin step-event origin validation, anti-left-censoring & explicit origin_scope!
     # Complete insulin washout trace starting at step_down_time_min=10.0 with true t50=4.6 min (> 4.50 -> FLAG),
     # whereas omitting ONLY the event-time sample at t=10.0 leaves t_ins[0]=10.3 (span=15.0, apparent t50=4.3 <= 4.50)!
-    ins_step10_full_ts = [Decimal("10.0"), Decimal("10.3"), Decimal("14.6"), Decimal("16.0"), Decimal("25.3")]
-    ins_step10_full_rem = [Decimal("1.0"), Decimal("1.0"), Decimal("0.5"), Decimal("0.08"), Decimal("0.01")]
+    ins_step10_full_ts, ins_step10_full_rem = _densify_exact_washout(
+        [Decimal("10.0"), Decimal("10.3"), Decimal("14.6"), Decimal("16.0"), Decimal("25.3")],
+        [Decimal("1.0"), Decimal("1.0"), Decimal("0.5"), Decimal("0.08"), Decimal("0.01")],
+    )
     tr_step10_ok = [{"t_min": Decimal(str(pt["t_min"])) + Decimal("10.0"), "conc": Decimal(str(pt["conc"]))} for pt in tr_r3p_ok]
     # TR69: Full step-aligned insulin trace flags t50=4.6 min; omitting t=10.0 with step_down_time_min=10 MUST HOLD!
     ins69_full = {**_make_ins_block("R3P", "GEOM-R3P-B1-80", "FIX-BENCH-01", "LOT-H1-001", 80.0, ins_step10_full_ts, ins_step10_full_rem), "step_down_time_min": Decimal("10.0")}
@@ -3825,7 +4000,8 @@ def run_policy_and_tracer_self_tests(
         ("t0_min", Decimal("10.0"), False),
         ("dec134_step_down_time_min", Decimal("10.0"), True),
     ):
-        ins70 = _make_ins_block("R3P", "GEOM-R3P-B1-80", "FIX-BENCH-01", "LOT-H1-001", 80.0, [t + off_v for t in dec_ts_all_inc], dec_rem_all_inc)
+        off_vf = to_exact_fraction(off_v)
+        ins70 = _make_ins_block("R3P", "GEOM-R3P-B1-80", "FIX-BENCH-01", "LOT-H1-001", 80.0, [t + off_vf for t in dec_ts_all_inc], dec_rem_all_inc)
         pay70 = {**valid_combined, "dec134_insulin_trace": ins70}
         if top_level:
             pay70[alias_k] = off_v
@@ -3846,8 +4022,8 @@ def run_policy_and_tracer_self_tests(
     ins71 = {
         **_make_ins_block(
             "R3P", "GEOM-R3P-B1-80", "FIX-BENCH-01", "LOT-H1-001", 80.0,
-            [Decimal("9.5")] + [t + Decimal("10.0") for t in dec_ts_all_inc],
-            [Decimal("1.0")] + list(dec_rem_all_inc),
+            [Fraction(19, 2)] + [t + Fraction(10) for t in dec_ts_all_inc],
+            [Fraction(1)] + list(dec_rem_all_inc),
         ),
         "step_down_time_min": Decimal("10.0"),
     }
@@ -3860,7 +4036,7 @@ def run_policy_and_tracer_self_tests(
     )
 
     # TR72: Conflicting, null, bool, negative, non-numeric, or overflowing insulin step-origin aliases -> ALL HOLD!
-    ins72_base = _make_ins_block("R3P", "GEOM-R3P-B1-80", "FIX-BENCH-01", "LOT-H1-001", 80.0, [t + Decimal("10.0") for t in dec_ts_all_inc], dec_rem_all_inc)
+    ins72_base = _make_ins_block("R3P", "GEOM-R3P-B1-80", "FIX-BENCH-01", "LOT-H1-001", 80.0, [t + Fraction(10) for t in dec_ts_all_inc], dec_rem_all_inc)
     for extra_ins, extra_pay in (
         ({"step_down_time_min": Decimal("10.0"), "low2_onset_min": Decimal("10.3")}, {}),
         ({"step_down_time_min": None}, {}),
@@ -3884,7 +4060,7 @@ def run_policy_and_tracer_self_tests(
     # TR73: Unbound offset clock (NO step-event key declared on dec134_insulin_trace) keeps exact rebasing
     # AND explicitly surfaces narrower scope 'sampled_tail_relative_to_first_observation_no_step_event_declared'!
     tr73_out = evaluate_harvest1_tracer_and_outlet_gate(
-        {**valid_combined, "dec134_insulin_trace": _make_ins_block("R3P", "GEOM-R3P-B1-80", "FIX-BENCH-01", "LOT-H1-001", 80.0, [t + Decimal("1.06") for t in dec_ts_all_inc], dec_rem_all_inc)},
+        {**valid_combined, "dec134_insulin_trace": _make_ins_block("R3P", "GEOM-R3P-B1-80", "FIX-BENCH-01", "LOT-H1-001", 80.0, [t + Fraction(106, 100) for t in dec_ts_all_inc], dec_rem_all_inc)},
         dec134_evaluator=dec134_evaluator,
     )
     require(
@@ -3964,7 +4140,7 @@ def run_policy_and_tracer_self_tests(
     # TR77: Matching nested dec134_step_down_time_min=10.0 with t_ins[0]=10.0 -> PASS (passing curve) & FLAG (t50=4.60 curve),
     # BOTH reporting step_aligned_uncensored_washout and dec134_step_event_bound=True; plus matching tracer_step_down_time_min=10.0!
     ins77_pass = {
-        **_make_ins_block("R3P", "GEOM-R3P-B1-80", "FIX-BENCH-01", "LOT-H1-001", 80.0, [t + Decimal("10.0") for t in dec_ts_all_inc], dec_rem_all_inc),
+        **_make_ins_block("R3P", "GEOM-R3P-B1-80", "FIX-BENCH-01", "LOT-H1-001", 80.0, [t + Fraction(10) for t in dec_ts_all_inc], dec_rem_all_inc),
         "dec134_step_down_time_min": Decimal("10.0"),
     }
     ins77_flag = {
@@ -4122,7 +4298,68 @@ def run_policy_and_tracer_self_tests(
         f"TR82 dense post-15m vs sub-ULP post-15m gap control failed: pass={tr82_pass}, gap={tr82_gap}",
     )
 
-    harvest1_tests_total = len(tracer_cases) + 35
+    # TR83 (R2-MODEL-02): Sparse [0, 8, 15] / [1, 0, 0] washout trace rejected fail-closed with cadence HOLD & monotone bounds
+    sparse_ins = _make_ins_block(
+        "R3P", "GEOM-R3P-B1-80", "FIX-BENCH-01", "LOT-H1-001", 80.0,
+        [Decimal("0"), Decimal("8"), Decimal("15")],
+        [Decimal("1"), Decimal("0"), Decimal("0")],
+    )
+    sparse_ins["mass_recovery_fraction"] = Decimal("1.0")
+    tr83_out = evaluate_harvest1_tracer_and_outlet_gate(
+        {**valid_combined, "dec134_insulin_trace": sparse_ins}, dec134_evaluator=dec134_evaluator
+    )
+    tr83_ref = _canonical_dec134_parity_reference(
+        [Decimal("0"), Decimal("8"), Decimal("15")],
+        [Decimal("1"), Decimal("0"), Decimal("0")],
+        mass_recovery_fraction=Decimal("1.0"),
+    )
+    require(
+        tr83_out["verdict"] == "HOLD_DEC134_SPARSE_WASHOUT_SAMPLING_CADENCE"
+        and tr83_out["passed"] is False
+        and tr83_out["combined_gate_passed"] is False
+        and tr83_out["dec134_monotone_bounds"]["monotone_interval_straddles_threshold"] is True
+        and tr83_ref["verdict"] == "HOLD_DEC134_SPARSE_WASHOUT_SAMPLING_CADENCE",
+        f"TR83 sparse [0,8,15] cadence guard failed: out={tr83_out}, ref={tr83_ref}",
+    )
+
+    # TR84 (R2-MODEL-09): Exact Fraction arithmetic prevents BOTH binary64 false-FAIL ([0,4.48,4.69,8,15] -> t50=4.5 exact)
+    # AND binary64 false-PASS ([0,4.5000000000000001,10,15] -> t50>4.5 exact)!
+    ref84_pass = _canonical_dec134_parity_reference(
+        [Decimal("0"), Decimal("4.48"), Decimal("4.69"), Decimal("8"), Decimal("15")],
+        [Decimal("1"), Decimal("0.504"), Decimal("0.462"), Decimal("0.1"), Decimal("0")],
+        mass_recovery_fraction=Decimal("1.0"),
+        enforce_sampling_cadence=False,
+    )
+    ref84_fail = _canonical_dec134_parity_reference(
+        [Decimal("0"), Decimal("4.5000000000000001"), Decimal("10"), Decimal("15")],
+        [Decimal("1"), Decimal("0.5"), Decimal("0.1"), Decimal("0")],
+        mass_recovery_fraction=Decimal("1.0"),
+        enforce_sampling_cadence=False,
+    )
+    dense84_ts_pass, dense84_rem_pass = _densify_exact_washout(
+        [Decimal("0"), Decimal("4.48"), Decimal("4.69"), Decimal("8"), Decimal("15")],
+        [Decimal("1"), Decimal("0.504"), Decimal("0.462"), Decimal("0.1"), Decimal("0")],
+    )
+    dense84_ref_pass = _canonical_dec134_parity_reference(
+        dense84_ts_pass, dense84_rem_pass, mass_recovery_fraction=Decimal("1.0"), enforce_sampling_cadence=True
+    )
+    dense84_ts_fail, dense84_rem_fail = _densify_exact_washout(
+        [Decimal("0"), Decimal("4.5000000000000001"), Decimal("10"), Decimal("15")],
+        [Decimal("1"), Decimal("0.5"), Decimal("0.1"), Decimal("0")],
+    )
+    dense84_ref_fail = _canonical_dec134_parity_reference(
+        dense84_ts_fail, dense84_rem_fail, mass_recovery_fraction=Decimal("1.0"), enforce_sampling_cadence=True
+    )
+    require(
+        ref84_pass["verdict"] == "PASS_DEC134_WASHOUT_TAIL_GATE"
+        and ref84_pass["t50_min"] == 4.5
+        and dense84_ref_pass["verdict"] == "PASS_DEC134_WASHOUT_TAIL_GATE"
+        and ref84_fail["verdict"] == "FAIL_DEC134_WASHOUT_TAIL_EXCEEDED"
+        and dense84_ref_fail["verdict"] == "FAIL_DEC134_WASHOUT_TAIL_EXCEEDED",
+        f"TR84 exact Fraction boundary check failed: pass={ref84_pass}, fail={ref84_fail}",
+    )
+
+    harvest1_tests_total = len(tracer_cases) + 37
 
     # (5) Harvest 2 Preregistered Four-Endpoint Decision Rule Tests (20 cases — exact rational, physical upper bounds & fail-first!)
     h2_pass = {
@@ -4533,11 +4770,20 @@ def _evaluate_graveyard_layout_invariant(
     live_offgrid = live_gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]
     require(len(live_grid) == 10, f"CHK-05 requires exactly 10 grid graveyard entries, found {len(live_grid)}")
 
-    common_req_keys = set(live_offgrid[0].keys())
-    union_allowed_keys = set()
-    for item in live_offgrid:
-        common_req_keys &= set(item.keys())
-        union_allowed_keys |= set(item.keys())
+    # The original receipt describes GY-038..040. Never infer mandatory
+    # fields by intersecting an evolving input (a missing key would erase its own check).
+    common_req_keys = {
+        "graveyard_card_id", "guardrail_id", "contribution_id", "curation_status",
+        "evidence_basis_class", "severity_level", "status", "summary", "pmids",
+        "cheapest_falsification_assay",
+    }
+    for row in live_offgrid:
+        fields = common_req_keys
+        if row.get("graveyard_card_id") == "GY-044":
+            fields = (common_req_keys - {"cheapest_falsification_assay"}) | {"falsification_or_retirement_criteria"}
+        missing_fields = sorted(fields - row.keys())
+        require(not missing_fields, f"Missing graveyard fields {missing_fields} in {row.get('graveyard_card_id')}")
+    union_allowed_keys = set().union(*(row.keys() for row in live_offgrid))
     common_list = sorted(common_req_keys)
     union_list = sorted(union_allowed_keys)
 
@@ -4858,7 +5104,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         default_receipt_path = staging_dir / "receipt_iip0070.json"
     else:
         iip_doc_path = Path(args.iip_doc).resolve() if args.iip_doc else (openislet_root / "docs" / "IIP_0070_STAGE0_TESTING_HARVEST_AND_HARDWARE_GRAVEYARD.md")
-        dec_doc_path = Path(args.dec_doc).resolve() if args.dec_doc else (openislet_root / "docs" / "PROJECT-DECISIONS-LOG.md")
+        dec_doc_path = Path(args.dec_doc).resolve() if args.dec_doc else openislet_root / "docs" / (
+            "DEC_152_ENTRY.md" if (openislet_root / ".openislet_public_bundle").is_file()
+            else "PROJECT-DECISIONS-LOG.md"
+        )
         default_receipt_path = openislet_root / "data" / "extracted" / "iip0070_stage0_testing_harvest_verification_v0.9.1.json"
 
     pinned_receipt_path = Path(args.receipt_path).resolve() if args.receipt_path else default_receipt_path

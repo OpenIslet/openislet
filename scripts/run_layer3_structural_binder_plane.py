@@ -4001,10 +4001,17 @@ def _build_alphamissense_v3_ccby4_provenance_iip_0017() -> Dict[str, Any]:
 
 
 def _build_biomaterial_cuff_and_catalase_structural_audit_iip_0020() -> Dict[str, Any]:
-    """CC0 RCSB PDB and CC-BY-4.0 AlphaFold DB v6 structural provenance for Gate P05 human CAT and Mode-B human cuff challengers (IIP-0020; DEC-099)."""
+    """Archived precomputed CC0 RCSB PDB and CC-BY-4.0 AlphaFold DB v6 structural provenance table for Gate P05 human CAT and Mode-B human cuff challengers (IIP-0020; DEC-099; R2-DATA-08)."""
     return {
         "contribution_id": "IIP-0020",
         "decision_id": "DEC-099",
+        "provenance": "ARCHIVED_PRECOMPUTED_LITERAL",
+        "computation_mode": "ARCHIVED_PRECOMPUTED_LITERAL",
+        "local_coordinate_replay_executed": False,
+        "local_replay_scope_note": (
+            "Static archived structural-measurement table from IIP-0020; PDB entries 3TJE, 4MSV, 5L19, and 2FHA "
+            "are not bundled in data/structures/ and are not re-parsed at runtime by run_layer3_structural_binder_plane.py."
+        ),
         "license_provenance": {
             "rcsb_pdb_coordinates_license": "CC0-1.0",
             "alphafold_db_v6_license": "CC-BY-4.0",
@@ -4046,7 +4053,9 @@ def _build_biomaterial_cuff_and_catalase_structural_audit_iip_0020() -> Dict[str
                 "Stage-0 release requires SEC-MALS hexamer purity >=90%, unreacted thiol <=5%, LC-MS site-occupancy/disulfide verification, and preserved effector T-cell EC50/Emax."
             ),
         },
-        "replayable_c3_and_two_trimer_symmetry_stitch_geometry": {
+        "archived_precomputed_c3_and_two_trimer_symmetry_stitch_geometry": {
+            "provenance": "ARCHIVED_PRECOMPUTED_LITERAL",
+            "local_coordinate_replay_executed": False,
             "superposition_method": (
                 "Rigid Kabsch alignment of 3TJE hFas-ECD 8-Cys CRD2 C-alpha atoms onto each of the 3 DcR3 chains in 4MSV hFasL3:DcR3_3 "
                 "(0.821 A CRD2 C-alpha RMSD; 0 backbone clashes <2.2 A and 28 unrelaxed side-chain contacts <2.2 A prior to side-chain rotamer relaxation), "
@@ -4823,6 +4832,14 @@ def main() -> None:
         serpinb9_func_status == "experimentally_verified"
         and cd47_pan_allele_status == "experimentally_verified"
     )
+    # R2-DATA-07: Programmatically derive geodesic pass flags from c1 rather than hardcoding literals.
+    _l1_geo = c1["single_chain_trimer_linker_physics"]["excluded_volume_surface_geodesic_l1_audit_sonnet55_r1"]
+    canonical_l1_15aa_geodesic_passed = bool(
+        _l1_geo["l1_15aa_geodesic_wlc_metrics_at_35p6A"]["coarse_extension_screen_d_lt_0p65_Lc"]
+    )
+    challenger_l1_20aa_geodesic_passed = bool(
+        _l1_geo["l1_20aa_g4s4_challenger_geodesic_wlc_metrics_at_35p6A"]["coarse_extension_screen_d_lt_0p65_Lc"]
+    )
 
     canonical_experimental_pdb_inventory = [
         "1MHE", "3CDG", "3BZE", "2JJS", "4CMM", "4KJY", "4ZQK", "1IAU", "1EFX", "1IM9", "1BL4", "1JXQ", "1NW9"
@@ -4858,10 +4875,20 @@ def main() -> None:
             "total_alphafold_v6_models_verified": 2,
             "foldseek_databases_queried": ["pdb100", "afdb-swissprot"],
             "complexes_verified": 4,
+            "complex_3_monomer_and_peptide_scope_note": (
+                "Complex 3 (SERPINB9 + Granzyme B) analyzes separate AlphaFold v6 monomer models (AF-P50453-F1-v6, AF-P10144-F1-v6) "
+                "and the Granzyme B:Ac-IEPD-CHO active-site tetrapeptide crystal (PDB:1IAU, containing no SERPINB9 chain); "
+                "no experimental SERPINB9:Granzyme B co-crystal or docked full-complex fit is claimed (R2-DATA-01)."
+            ),
             "icasp9_locus4_structural_reference_audit_status": icasp9_audit["qualification_status"],
             "granzyme_b_1iau_insertion_code_safe_aligned_residues": 226,
             "granzyme_b_1iau_insertion_code_safe_rmsd_angstrom": c3["granzyme_b_active_site_and_s1_pocket_1IAU"]["rmsd_AF_P10144_vs_1IAU_angstrom"],
             "reference_coordinate_geometry_status": "PASS" if ref_geometry_passed else "FAIL",
+            "primary_straight_line_reference_coordinate_screens_count": 16,
+            "primary_straight_line_reference_coordinate_screens_scope": (
+                "Aggregates the 16 direct straight-line reference-coordinate screens across Complexes 1-4; "
+                "explicitly excludes the failed excluded-volume surface-geodesic L1 (15-aa) screen (R2-DATA-07)."
+            ),
             "sequence_to_reference_identity_status": "QUALIFIED_NON_IDENTICAL_ENGINEERED_DIFFERENCES_DISCLOSED",
             "serpinb9_2a_tail_functional_status": serpinb9_func_status,
             "cd47_cys33_and_sirpa_pan_allelic_functional_status": cd47_pan_allele_status,
@@ -4869,8 +4896,11 @@ def main() -> None:
                 "PASS" if all_product_functions_resolved else "UNRESOLVED_REQUIRES_WETLAB_KINETICS_AND_MEMBRANE_ASSAYS"
             ),
             "all_reference_coordinate_geometric_screens_passed": ref_geometry_passed,
-            "canonical_l1_15aa_surface_geodesic_screen_d_lt_0p65_Lc_passed": False,
-            "challenger_l1_20aa_g4s4_surface_geodesic_screen_d_lt_0p65_Lc_passed": True,
+            "all_geometric_screens_including_surface_geodesic_passed": bool(
+                ref_geometry_passed and canonical_l1_15aa_geodesic_passed
+            ),
+            "canonical_l1_15aa_surface_geodesic_screen_d_lt_0p65_Lc_passed": canonical_l1_15aa_geodesic_passed,
+            "challenger_l1_20aa_g4s4_surface_geodesic_screen_d_lt_0p65_Lc_passed": challenger_l1_20aa_geodesic_passed,
             "all_exact_product_functional_constraints_passed": all_product_functions_resolved,
             "all_graveyard_and_r01_structural_constraints_passed": all_product_functions_resolved,
         },

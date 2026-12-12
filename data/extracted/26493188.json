@@ -32,11 +32,11 @@
       "sample_size_n": null,
       "sample_size_unit": null,
       "gate1_substrate_and_differentiation": {
-        "cell_source_class": "Primary_Human_Islet",
+        "cell_source_class": "NonIslet_Immune_Endothelial_or_Hematopoietic_Model",
         "cell_line_id": null,
         "donor_hla_profile": null,
         "protocol_backbone": null,
-        "canonical_differentiation_stage_evaluated": "Primary_Mature_Islet",
+        "canonical_differentiation_stage_evaluated": null,
         "stage_small_molecules_and_factors": [],
         "cluster_mean_diameter_um": null,
         "pct_nkx6_1_cpeptide_double_pos": null,
@@ -108,8 +108,8 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "NonIslet_Immune_Endothelial_or_Hematopoietic_Model",
         "Z3_immune_effector_and_stressor_pathway": "Autoimmune_TCR_or_AutoAb_Evasion",
         "Z4_metabolic_and_glucose_load_state": "Reported in study",
         "Z5_cytoarchitecture_and_cluster_diameter": "Islet / beta-cell preparation",
@@ -117,7 +117,7 @@
         "Z7_promoter_and_epigenetic_context": "Reported in study",
         "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
       },
-      "verbatim_evidence_quote": "Autoantibodies against pancreatic islets and infections by enteroviruses are associated with type 1 diabetes, but the specificity of immune responses within the type 1 diabetic pancreas is poorly characterised.",
+      "verbatim_evidence_quote": "We show evidence for the infrequent presence of autoantigen-specific IgG+ B lymphocytes in the pancreatic-draining lymph nodes of islet autoantibody-positive individuals.",
       "focal_arm_id": "pmid26493188_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -132,7 +132,7 @@
         "matched_lexicon_term": "none_or_mixed"
       },
       "dossier_sha256": "70ef20c94919f14a5b257ad4ebcdbb1438a3e83cbefd3d0600e0658e6e9b1ea4",
-      "source_span": "abstract[0:210]|norm=exact",
+      "source_span": "abstract[1483:1653]|norm=exact",
       "quote_source_dossier_pmid": "26493188",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
@@ -140,7 +140,7 @@
         "comparator_label": null,
         "endpoint_name": "Autoimmune_TCR_or_AutoAb_Evasion",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "NonIslet_Immune_Endothelial_or_Hematopoietic_Model (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }

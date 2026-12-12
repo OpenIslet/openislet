@@ -138,6 +138,22 @@ AUTHORIZED_PRE_WAVE5_PUBLIC_COORDINATE_SHA256: dict[str, str] = {
 }
 AUTHORIZED_PRE_WAVE5_PUBLIC_COORDINATE_FILES = frozenset(AUTHORIZED_PRE_WAVE5_PUBLIC_COORDINATE_SHA256.keys())
 
+# The additional public PDB references are pinned independently of the
+# release manifest. Preserve separate coverage counts for the original 17.
+AUTHORIZED_IIP0082_PUBLIC_COORDINATE_SHA256: dict[str, str] = {
+    "data/structures/1BL4.pdb": "ee87018cb8a87f29f445e910a9e28e071972aa50813c22f7a1523b2772fb85d3",
+    "data/structures/1JXQ.pdb": "25991ebd4e0f36abdca6525679f06538754337ae20842f438450aa84f6a78a76",
+    "data/structures/1NW9.pdb": "80f9688008201ba94c4da1841957839d924c6bd6d492a592a525f78a381a7428",
+    "data/structures/1QTN.pdb": "baceea5bb6d557ae4ea527f2940660b4f1fb10b534e6288ecb1c2ab491f32432",
+    "data/structures/2J30.pdb": "78672fb883fe9430a107c526bd244f1bf1ef446c3b35974ddd3afb383faa1e95",
+    "data/structures/3ERT.pdb": "9810b43b6956ef1d85d0e3760a1c24189d58f0ea956820927549b56e7f44b5f3"
+}
+AUTHORIZED_PUBLIC_COORDINATE_SHA256 = {
+    **AUTHORIZED_PRE_WAVE5_PUBLIC_COORDINATE_SHA256,
+    **AUTHORIZED_IIP0082_PUBLIC_COORDINATE_SHA256,
+}
+AUTHORIZED_PUBLIC_COORDINATE_FILES = frozenset(AUTHORIZED_PUBLIC_COORDINATE_SHA256)
+
 # Exact 5 excluded Foundry v1.2 Tier-2 filenames permitted ONLY inside the schema-verified
 # metadata-only carve-out table of iip0044_tier1_metrics_cleanroom_summary_v0.8.0.json
 _T2_TAG = "".join(("bo", "ltz", "21"))
@@ -176,7 +192,11 @@ _RE_LOCAL_HOME_PATH = re.compile(
 _RE_CURRENCY = re.compile(
     r"(?:(?:US|AU|CA|NZ)?\\?\$|\u20ac|\u00a3)\s?\d|\b(?:" + "|".join(["US" + "D", "EU" + "R", "GB" + "P"]) + r")\b\s*\d|\d\s*\b(?:" + "|".join(["US" + "D", "EU" + "R", "GB" + "P"]) + r")\b"
 )
-_RE_COORDINATE_ROW = re.compile(r"(?m)^\s*(?:" + "AT" + "OM  |" + "HET" + "ATM|" + "_atom" + r"_site\.)")
+# A six-column record label alone is metadata. Keep rows with data in
+# subsequent columns, including full-width serial numbers without a space.
+_RE_COORDINATE_ROW = re.compile(
+    r"(?m)^\s*(?:" + "AT" + "OM  |" + "HET" + r"ATM(?=[ \t]*\S)|" + "_atom" + r"_site\.)"
+)
 _RE_EMBEDDED_COORDINATE_ROW = re.compile(
     r"(?:"
     + "AT" + r"OM  \s*\d+\s+[A-Za-z0-9']+\s+[A-Z]{3}\b|"
@@ -837,7 +857,7 @@ _PUBLIC_BUNDLE_MARKER_BYTES = b"openislet_public_bundle_v0.8.0\n"
 _INVENTORY_TRUST_BOUNDARY_NOTE = (
     "Verifies every manifest-declared public artifact's exact SHA-256 digest and byte size against manifest.json, "
     "enforces zero unmanifested extra files across the public bundle root (or across all allowlisted public paths "
-    "in a local checkout), and independently verifies the 17 hardcoded pre-Wave-5 structure SHA-256 pins and 23 "
+    "in a local checkout), and independently verifies 17 pre-Wave-5 and 6 IIP-0082 structure SHA-256 pins and 23 "
     "declared Wave-5 public files plus 4 DEC blocks; cryptographic authentication of the root manifest.json file "
     "itself depends on external release verification rather than self-reference."
 )
@@ -857,12 +877,12 @@ def verify_gate30_tos_quarantine_full_inventory(
          disk membership confirming ZERO unmanifested extra files (across the entire public bundle
          root when .openislet_public_bundle is present, or across all allowlisted public paths in a
          local research checkout), independently verifies all 17/17 hardcoded pre-Wave-5 structure
-         SHA-256 pins, and scans EVERY allowlisted public file for:
+         SHA-256 pins plus the six IIP-0082 pins, and scans EVERY allowlisted public file for:
          - local home paths (raw + decoded JSON strings),
          - hosted Tier-2 tokens/numerics (with strict pre-masking scalar-schema validation on the
            5-item IIP-0044 summary carve-out),
          - coordinate rows (raw + recursively decoded JSON strings) strictly prohibited outside the
-           EXACT SHA-256-pinned 17-file pre-Wave-5 data/structures/ origin allowlist.
+           EXACT SHA-256-pinned data/structures/ origin allowlist.
       2. Scans ALL 23 published Wave-5 public files (failing closed if any declared file is missing)
          plus ALL 4 Wave-5 decision-tree blocks (DEC-120..DEC-123 extracted from
          stage0_decision_tree_v1.json, failing closed if stage0_decision_tree_v1.json or any block
@@ -967,7 +987,7 @@ def verify_gate30_tos_quarantine_full_inventory(
                 )
 
         # 1a. Verify EVERY listed manifest artifact exists on disk, matches manifest.json SHA-256 & byte size,
-        #     satisfies hardcoded 17-structure SHA-256 pins, and passes hygiene/coordinate scans!
+        #     satisfies hardcoded 17 pre-Wave-5 and six IIP-0082 SHA-256 pins, and passes hygiene/coordinate scans!
         for rel in pub_rels:
             fp = openislet_root / rel
             if not fp.is_file():
@@ -988,9 +1008,9 @@ def verify_gate30_tos_quarantine_full_inventory(
             raw_b = fp.read_bytes()
             actual_sha = hashlib.sha256(raw_b).hexdigest()
 
-            # Check structure extension provenance: NO .cif/.mmcif/.pdb outside exact SHA-256-pinned pre-Wave-5 allowlist
+            # Check structure extension provenance: NO .cif/.mmcif/.pdb outside exact SHA-256-pinned structure allowlist
             is_coord_ext = fp.suffix.lower() in (".cif", ".mmcif", ".pdb")
-            expected_coord_sha = AUTHORIZED_PRE_WAVE5_PUBLIC_COORDINATE_SHA256.get(rel)
+            expected_coord_sha = AUTHORIZED_PUBLIC_COORDINATE_SHA256.get(rel)
             is_auth_coord = expected_coord_sha is not None
             if is_coord_ext and not is_auth_coord:
                 raise RuntimeError(
@@ -998,7 +1018,7 @@ def verify_gate30_tos_quarantine_full_inventory(
                 )
             if is_auth_coord and actual_sha != expected_coord_sha:
                 raise RuntimeError(
-                    f"Gate 30-TOS-QUARANTINE fail-closed: SHA-256 mismatch on pre-Wave-5 coordinate file {rel}: "
+                    f"Gate 30-TOS-QUARANTINE fail-closed: SHA-256 mismatch on pinned coordinate file {rel}: "
                     f"got {actual_sha}, expected {expected_coord_sha}"
                 )
 
@@ -1034,7 +1054,7 @@ def verify_gate30_tos_quarantine_full_inventory(
                 authorized_coord_files_verified.append(rel)
             public_inventory_scanned += 1
 
-        # 1b. Declared-manifest completeness, mandatory 17/17 pre-Wave-5 structure pins & EXACT disk-membership check!
+        # 1b. Declared-manifest completeness, mandatory pre-Wave-5 and IIP-0082 structure pins & EXACT disk-membership check!
         if not isinstance(mf.get("public_redistribution_allowlist_spec"), dict):
             raise RuntimeError(
                 "Gate 30-TOS-QUARANTINE fail-closed: manifest.json missing 'public_redistribution_allowlist_spec' "
@@ -1070,13 +1090,13 @@ def verify_gate30_tos_quarantine_full_inventory(
             )
         verified_coord_set = set(authorized_coord_files_verified)
         if (
-            len(authorized_coord_files_verified) != len(AUTHORIZED_PRE_WAVE5_PUBLIC_COORDINATE_FILES)
-            or verified_coord_set != AUTHORIZED_PRE_WAVE5_PUBLIC_COORDINATE_FILES
+            len(authorized_coord_files_verified) != len(AUTHORIZED_PUBLIC_COORDINATE_FILES)
+            or verified_coord_set != AUTHORIZED_PUBLIC_COORDINATE_FILES
         ):
-            missing_coords = sorted(AUTHORIZED_PRE_WAVE5_PUBLIC_COORDINATE_FILES - verified_coord_set)
+            missing_coords = sorted(AUTHORIZED_PUBLIC_COORDINATE_FILES - verified_coord_set)
             raise RuntimeError(
-                f"Gate 30-TOS-QUARANTINE fail-closed: incomplete pre-Wave-5 structure verification coverage "
-                f"({len(verified_coord_set)}/{len(AUTHORIZED_PRE_WAVE5_PUBLIC_COORDINATE_FILES)} verified; "
+                f"Gate 30-TOS-QUARANTINE fail-closed: incomplete pinned structure verification coverage "
+                f"({len(verified_coord_set)}/{len(AUTHORIZED_PUBLIC_COORDINATE_FILES)} verified; "
                 f"missing={missing_coords[:5]})"
             )
         structures_dir = openislet_root / "data" / "structures"
@@ -1086,7 +1106,7 @@ def verify_gate30_tos_quarantine_full_inventory(
                 for p in structures_dir.rglob("*")
                 if p.is_file() and p.suffix.lower() in (".cif", ".mmcif", ".pdb")
             }
-            unmanifested_structs = sorted(disk_structs - AUTHORIZED_PRE_WAVE5_PUBLIC_COORDINATE_FILES)
+            unmanifested_structs = sorted(disk_structs - AUTHORIZED_PUBLIC_COORDINATE_FILES)
             if unmanifested_structs:
                 raise RuntimeError(
                     f"Gate 30-TOS-QUARANTINE fail-closed: unmanifested structure files under data/structures/: "
@@ -1207,8 +1227,8 @@ def verify_gate30_tos_quarantine_full_inventory(
             extra_labels_scanned.append(lbl)
 
     coord_full_coverage = (
-        len(authorized_coord_files_verified) == len(AUTHORIZED_PRE_WAVE5_PUBLIC_COORDINATE_FILES)
-        and set(authorized_coord_files_verified) == AUTHORIZED_PRE_WAVE5_PUBLIC_COORDINATE_FILES
+        len(authorized_coord_files_verified) == len(AUTHORIZED_PUBLIC_COORDINATE_FILES)
+        and set(authorized_coord_files_verified) == AUTHORIZED_PUBLIC_COORDINATE_FILES
     )
     all_clean_flag = bool(declared_manifest_verified and coord_full_coverage)
 
@@ -1223,7 +1243,12 @@ def verify_gate30_tos_quarantine_full_inventory(
         "inventory_trust_boundary_note": _INVENTORY_TRUST_BOUNDARY_NOTE,
         "public_manifest_files_scanned": public_inventory_scanned,
         "authorized_pre_wave5_coordinate_files_expected_count": len(AUTHORIZED_PRE_WAVE5_PUBLIC_COORDINATE_FILES),
-        "authorized_pre_wave5_coordinate_files_verified_count": len(authorized_coord_files_verified),
+        "authorized_pre_wave5_coordinate_files_verified_count": len(
+            AUTHORIZED_PRE_WAVE5_PUBLIC_COORDINATE_FILES.intersection(authorized_coord_files_verified)
+        ),
+        "authorized_iip0082_coordinate_files_verified_count": len(
+            set(AUTHORIZED_IIP0082_PUBLIC_COORDINATE_SHA256).intersection(authorized_coord_files_verified)
+        ),
         "authorized_pre_wave5_coordinate_sha256_verified": coord_full_coverage,
         "wave5_4class_files_scanned_count": len(wave5_installed_scanned),
         "wave5_extra_texts_scanned_count": len(extra_labels_scanned),

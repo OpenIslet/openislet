@@ -64,7 +64,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 EXPECTED_DT_SHA256 = "46609af00da04f998d26b8ffe47f43350587989ef40e9be843ba6849198c5952"
 EXPECTED_PB_SHA256 = "7511695ef9dbade1f9a231e3ee522d6c8b749ab8a3c0e6962ac1271a147d1004"
-EXPECTED_PARETO_SHA256 = "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40"
+EXPECTED_PARETO_SHA256 = "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea"
 
 
 def _load_mod(rel: str, name: str) -> Any:
@@ -439,7 +439,7 @@ def test_05_ring1_corpus_5_new_studies_and_39571901_preservation() -> None:
         assert pmid in docs, f"Missing new Ring-1 study {pmid}"
     assert sum(len(d.get("arms", [])) for d in docs.values()) == 783
     assert sum(1 for d in docs.values() for a in d.get("arms", []) if a.get("is_reference_control") is True) == 87
-    assert sum(len(a.get("gate2_3_4_genetic_and_epitope_edits", [])) for d in docs.values() for a in d.get("arms", [])) == 261
+    assert sum(len(a.get("gate2_3_4_genetic_and_epitope_edits", [])) for d in docs.values() for a in d.get("arms", [])) == 244
     assert sum(len(d.get("atomic_effects", [])) for d in docs.values()) == 3220
     assert "39571901" in docs
 
@@ -1157,7 +1157,7 @@ def test_13_source_free_public_reexport_preserves_metadata_and_ranker_profiles(t
         for ed in a.get("gate2_3_4_genetic_and_epitope_edits", [])
         for tok in rank_mod.expand_gene_symbol_tokens(str(ed.get("gene_symbol_hgnc") or ""))
     ]
-    assert len(expanded_genes) == 262, f"Expected 262 expanded genes after source-free re-export, got {len(expanded_genes)}"
+    assert len(expanded_genes) == 245, f"Expected 245 expanded genes after source-free re-export, got {len(expanded_genes)}"
     _, _, omics = rank_mod.load_inputs()
     profs = rank_mod.build_target_evidence_profiles(re_studies, omics)
     assert len(profs) == 51, f"Expected 51 target profiles after source-free re-export, got {len(profs)}"

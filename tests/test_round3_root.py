@@ -288,7 +288,7 @@ def test_real_atlas_authored_body_bytes_survive_rendering():
         return hashlib.sha256(text.encode('utf-8')).hexdigest()
     # Independent entry-baseline oracle: authored rules, equations, gene values
     # and the fenced directory tree must not become trusted corrupted input.
-    expected='de05bb44eb64b97da746f783a8e501b2335d8487861849bf0b362f53aa2fb449'
+    expected='4f49fad69454d6e1496622bbbf5dcf332008fb27cc04eb22341cf30e16c05deb'
     source=path.read_text()
     require(authored_digest(source)==expected,'real atlas input no longer matches its protected authored-byte oracle')
     rendered=renderer.render_text(source,facts(),path.name)

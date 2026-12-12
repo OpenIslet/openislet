@@ -45,7 +45,7 @@ sys.dont_write_bytecode = True
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 RANK_SCRIPT_REL = "scripts/rank_islet1_stacks.py"
-RANK_SCRIPT_SHA256_PIN = "c05d5fe606219e88a72ca8de49cb97bf1d2a4760d595e5eacb690c714a9e357e"
+RANK_SCRIPT_SHA256_PIN = "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85"
 DEFAULT_RECEIPT_PATH = REPO_ROOT / "data" / "extracted" / "iip0078_pw_base_scale_rank_invariance_v0.9.1.json"
 
 GATES = (
@@ -482,7 +482,7 @@ def run_verification(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
         ("declared_grid_no_flip", decl_grid["first_pw_value_at_which_lead_changes"] is None),
         ("exploratory_grid_all_rank1", expl_grid["scenario_a_rank1_at_every_grid_point"] is True),
         ("exploratory_grid_no_flip", expl_grid["first_pw_value_at_which_lead_changes"] is None),
-        ("exploratory_endpoints_match_prose", expl_grid["scenario_a_composite_at_low"] == 0.0294 and expl_grid["scenario_a_composite_at_high"] == 0.4456),
+        ("exploratory_endpoints_match_prose", expl_grid["scenario_a_composite_at_low"] == 0.0293 and expl_grid["scenario_a_composite_at_high"] == 0.4453),
         ("affine_reconstruction_exact", cont_proof["affine_reconstruction_verified_lt_1e12"] is True),
         ("continuous_declared_nondom_proved", cont_proof["declared_plausible_range_nondominated_proof"]["proved_strictly_rank1_everywhere_in_continuum"] is True),
         ("continuous_declared_all479_proved", cont_proof["declared_plausible_range_all_479_proof"]["proved_strictly_rank1_everywhere_in_continuum"] is True),

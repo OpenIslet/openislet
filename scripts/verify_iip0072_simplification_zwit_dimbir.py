@@ -86,13 +86,19 @@ from typing import Any, Callable, Mapping, Optional, Sequence
 
 STAGING_DIR = Path(__file__).resolve().parent
 
+if __package__:
+    from . import engineering_priors as resp1
+else:
+    import engineering_priors as resp1
+
 PINNED_PHASE1_SCHEMA_VERSION = "openislet_phase1_megawave_w8_w9_receipt_v1.5.0"
 PINNED_PHASE1_PORTABLE_SHA256 = "b50d6c6ff524ce9c271307979a0ffac3801aad0ba5938c9c3cfb562fe9b0e454"
 PINNED_PHASE1_FILE_SHA256 = "00632b86f0f4b183f52a657668358cce3310889ff92084cf38a6a05806b6af3c"
-PINNED_PHASE1_SCRIPT_SHA256 = "d884276e3073e374d1dd6b05aa2173849bc09d199a7631becd90edcc3aedde03"
+PINNED_PHASE1_SCRIPT_SHA256 = "3c47a6a5dc98fd21b6ed91d24f1c6ea559d3fa892b4fb0813212c7acd7ce7dbf"
+HISTORICAL_V150_PHASE1_SCRIPT_SHA256 = "cfe51cc25e9b10b645fdd2beb4d5ea4a95bbfdaa53f56ce6d1793dfeb30e7075"
 
 # Cryptographic SHA-256 pin of the owning canonical live GATE-41 verifier (OpenIslet HEAD e20ac58)
-PINNED_LIVE_GATE41_SCRIPT_SHA256 = "dec2b98b1ad53212ad9f75ee366ccf7ed6ff62483981ba95a432d23fc96f1d23"
+PINNED_LIVE_GATE41_SCRIPT_SHA256 = "045ee338590a31dcde1bd7a06c47c4b6d65091c59d2d34c3a40c44ea41ff0d71"
 
 CONTRIBUTION_ID = "IIP-0072"
 DECISION_ID = "DEC-154"
@@ -101,9 +107,9 @@ GUARDRAIL_PREFIX = "OFFGRID_GUARD_029_"
 LINKED_FTO_GATE_ID = "GATE-46-FTO"
 
 # Biophysical constants pinned to biophysics_phase1_checks.py / GY-028 / Gate Resp-1
-Q_IEQ_PURE_PMOL_MIN = 3.9547                  # pmol/(min * IEQ) baseline pure-endocrine cap
-Q_IEQ_1P097X_PMOL_MIN = 3.9547 * 1.097        # 4.3383059 pmol/(min * IEQ) worst-case 1.097x lot cap
-Q_IEQ_WHOLE_PREP_PMOL_MIN = 4.5479            # pmol/(min * IEQ) whole-preparation cap
+Q_IEQ_PURE_PMOL_MIN = float(resp1.RESP1_PURE_CAP)  # Historical transport reference, already 1.097× nominal
+Q_IEQ_1P097X_PMOL_MIN = Q_IEQ_PURE_PMOL_MIN
+Q_IEQ_WHOLE_PREP_PMOL_MIN = float(resp1.RESP1_WHOLE_CAP)
 Q_IEQ_PURE_MOL_S = Q_IEQ_PURE_PMOL_MIN * 1e-12 / 60.0
 D_O2_WATER_37C = 2.75e-5                      # cm^2/s in water at 37 C
 D_O2_ALGINATE_37C = 2.0e-5                    # cm^2/s in 1.5% alginate at 37 C
@@ -130,7 +136,7 @@ FRAC_GATE_A0B_HWEQ_MAX = Fraction(5, 1)       # 5.0 um Gate A-0b hard cap
 FRAC_PORE_NET_MIN = Fraction(10, 1)           # 10.0 um net bilateral pore aperture floor
 FRAC_BARE_PORE_MAX = Fraction(100, 1)         # 100.0 um upper physical bound for vascularizing outer ePTFE struts (matching IIP-0069)
 FRAC_OCR_MODEL_MIN = Fraction(1, 100)         # 0.01 pmol/(min*IEQ) minimum continuum OCR regime
-FRAC_WHOLE_PREP_OCR_MAX = Fraction(45479, 10000)
+FRAC_WHOLE_PREP_OCR_MAX = Fraction(resp1.RESP1_WHOLE_CAP)
 FRAC_ALPHA_MIN = Fraction(1, 10**12)
 FRAC_ALPHA_MAX = Fraction(125, 10000)         # 0.0125 Bonferroni per-endpoint ceiling
 FRAC_DESIGN_D_H2_MAX = Fraction(93, 100)      # 0.93 native autologous Design D H2 ceiling
@@ -145,9 +151,9 @@ OCR_DENOMINATOR_CAPS: dict[str, float] = {
     "WHOLE_PREP": Q_IEQ_WHOLE_PREP_PMOL_MIN,
 }
 OCR_DENOMINATOR_CAPS_FRAC: dict[str, Fraction] = {
-    "PURE_ENDOCRINE_BASELINE": Fraction(39547, 10000),
-    "PURE_ENDOCRINE_1P097X_LOT_CAP": Fraction(39547, 10000) * Fraction(1097, 1000),
-    "WHOLE_PREP": Fraction(45479, 10000),
+    "PURE_ENDOCRINE_BASELINE": Fraction(resp1.RESP1_PURE_CAP),
+    "PURE_ENDOCRINE_1P097X_LOT_CAP": Fraction(resp1.RESP1_PURE_CAP),
+    "WHOLE_PREP": FRAC_WHOLE_PREP_OCR_MAX,
 }
 
 # Co-primary Stage-0 NI Bonferroni family-wise error control (4 dossier co-primary endpoints; 3 in-vivo here)
@@ -671,6 +677,9 @@ def load_pinned_phase1_module(
     p1_mod = types.ModuleType(mod_name)
     p1_mod.__file__ = str(script_real)
     p1_mod.__package__ = ""
+    p1_mod.__dict__["_OPENISLET_EXPLICIT_WAVE7_SCRIPT_PATH"] = str(
+        verified_oi_root / "scripts" / "verify_wave7_cellgemma_2p24_rebase.py"
+    )
 
     saved_sys_path = list(sys.path)
     had_w7 = "verify_wave7_cellgemma_2p24_rebase" in sys.modules
@@ -722,8 +731,10 @@ def resolve_layout_paths(
     live_graveyard_arg: Optional[Path],
     base_dir: Optional[Path] = None,
     phase1_script_arg: Optional[Path] = None,
+    env: Optional[Mapping[str, str]] = None,
 ) -> dict[str, Any]:
     require(mode in ("auto", "frozen", "installed"), f"Unsupported --mode={mode!r}")
+    settings = os.environ if env is None else env
     root_dir = base_dir if base_dir is not None else STAGING_DIR
 
     if mode == "auto":
@@ -740,8 +751,8 @@ def resolve_layout_paths(
 
     if phase1_receipt_arg is not None:
         p1_path = phase1_receipt_arg
-    elif os.environ.get("OPENISLET_PHASE1_RECEIPT"):
-        p1_path = Path(os.environ["OPENISLET_PHASE1_RECEIPT"])
+    elif eff_mode == "installed" and settings.get("OPENISLET_PHASE1_RECEIPT"):
+        p1_path = Path(settings["OPENISLET_PHASE1_RECEIPT"])
     elif eff_mode == "frozen":
         frozen_sibling = root_dir.parent / "shared" / "phase1_megawave_receipt.json"
         staging_parent = root_dir.parents[1] / "phase1_megawave_receipt.json" if len(root_dir.parents) >= 2 else None
@@ -756,8 +767,8 @@ def resolve_layout_paths(
 
     if phase1_script_arg is not None:
         p1_script = phase1_script_arg
-    elif os.environ.get("OPENISLET_PHASE1_SCRIPT"):
-        p1_script = Path(os.environ["OPENISLET_PHASE1_SCRIPT"])
+    elif eff_mode == "installed" and settings.get("OPENISLET_PHASE1_SCRIPT"):
+        p1_script = Path(settings["OPENISLET_PHASE1_SCRIPT"])
     elif eff_mode == "frozen":
         frozen_sibling_script = root_dir.parent / "shared" / "verify_phase1_megawave_2p24.py"
         receipt_sibling_script = p1_path.parent / "verify_phase1_megawave_2p24.py"
@@ -784,8 +795,8 @@ def resolve_layout_paths(
 
     if live_graveyard_arg is not None:
         gy_path = live_graveyard_arg
-    elif os.environ.get("OPENISLET_ROOT"):
-        gy_path = Path(os.environ["OPENISLET_ROOT"]) / "data" / "graveyard" / "idea_graveyard_v0.5.json"
+    elif eff_mode == "installed" and settings.get("OPENISLET_ROOT"):
+        gy_path = Path(settings["OPENISLET_ROOT"]) / "data" / "graveyard" / "idea_graveyard_v0.5.json"
     elif eff_mode == "installed":
         gy_path = root_dir.parent / "data" / "graveyard" / "idea_graveyard_v0.5.json"
     else:
@@ -795,8 +806,6 @@ def resolve_layout_paths(
             gy_path = in_snapshot_gy
         elif in_repo_gy.is_file():
             gy_path = in_repo_gy
-        elif mode == "auto":
-            gy_path = Path.home() / "Developer" / "OpenIslet" / "data" / "graveyard" / "idea_graveyard_v0.5.json"
         else:
             gy_path = in_snapshot_gy
 
@@ -825,9 +834,19 @@ def validate_gy040_from_objects(
 ) -> dict[str, Any]:
     live_guards = live_gy["off_grid_molecular_dead_end_guardrails"]["guardrails"]
     require(len(live_guards) >= 27, f"Expected >= 27 live off-grid guardrails, got {len(live_guards)}")
-    required_common_keys = set(live_guards[0].keys())
-    for g in live_guards:
-        required_common_keys &= set(g.keys())
+    # The original receipt describes GY-038..040. Never infer mandatory
+    # fields by intersecting an evolving input (a missing key would erase its own check).
+    required_common_keys = {
+        "graveyard_card_id", "guardrail_id", "contribution_id", "curation_status",
+        "evidence_basis_class", "severity_level", "status", "summary", "pmids",
+        "cheapest_falsification_assay",
+    }
+    for row in live_guards:
+        fields = required_common_keys
+        if row.get("graveyard_card_id") == "GY-044":
+            fields = (required_common_keys - {"cheapest_falsification_assay"}) | {"falsification_or_retirement_criteria"}
+        missing_fields = sorted(fields - row.keys())
+        require(not missing_fields, f"Missing graveyard fields {missing_fields} in {row.get('graveyard_card_id')}")
     live_card_ids = [g["graveyard_card_id"] for g in live_guards]
     live_guard_ids = [g["guardrail_id"] for g in live_guards]
     require(len(set(live_card_ids)) == len(live_card_ids), "Duplicate graveyard_card_id inside live graveyard")
@@ -4770,7 +4789,7 @@ def parse_and_verify_website_booking_a_spec(web_txt: str, expected_json_map: Map
         f"Expected exactly 1 Section 1 Core Booking A caveat block in WEBSITE_BOOKING_A_DELTA_SPEC.md, found {len(core_caveat_matches)}",
     )
     core_caveat_line = core_caveat_matches[0].strip()
-    expected_core_caveat = (
+    expected_core_caveat_prefix = (
         "All OpenIslet headline `#odds` figures are transparently computational judgements assuming each staged design works as designed "
         "and passes its Stage-0 lab safety checks before any trial (`+0.00 pp` live wet-lab credit today; never the clinical chance of a cure). "
         "All operative Mega-Wave projections enforce live `GATE-42:15` uncoated-only isolation (`route_coated == False`, `allow_c_on_passive_zwit_overlay = False`): "
@@ -4778,10 +4797,16 @@ def parse_and_verify_website_booking_a_spec(web_txt: str, expected_json_map: Map
         "`openislet_phase1_megawave_w8_w9_receipt_v1.5.0` (`portable_payload_sha256: b50d6c6ff524ce9c271307979a0ffac3801aad0ba5938c9c3cfb562fe9b0e454`, "
         "`file_sha256: 00632b86f0f4b183f52a657668358cce3310889ff92084cf38a6a05806b6af3c`), while all primary policy-aligned `Design D H2 = 0.92` held-fixed projections "
         "(`73.0498%`, `73.1988%`, `74.0524%`) are deterministically replayed live via SHA-256-pinned `verify_phase1_megawave_2p24.py` "
-        "(`d884276e3073e374d1dd6b05aa2173849bc09d199a7631becd90edcc3aedde03`) `eval_megawave_state(..., mw_c5_dimbir_on = False)`."
     )
+    expected_core_caveats = {
+        expected_core_caveat_prefix + f"(`{sha}`) `eval_megawave_state(..., mw_c5_dimbir_on = False)`."
+        for sha in (
+            PINNED_PHASE1_SCRIPT_SHA256,
+            "cfe51cc25e9b10b645fdd2beb4d5ea4a95bbfdaa53f56ce6d1793dfeb30e7075",
+        )
+    }
     require(
-        core_caveat_line == expected_core_caveat,
+        core_caveat_line in expected_core_caveats,
         f"Website Section 1 Core Booking A caveat does not match canonical non-cure computational disclaimer: {core_caveat_line!r}",
     )
 
@@ -6436,6 +6461,17 @@ def _run_policy_self_tests(openislet_root: Optional[Path]) -> tuple[int, int]:
             f"Live pinned GATE-41 positive dual-OCR archive failed delegation: {live_pos_res}",
         )
 
+    # T17: both pure labels share one ceiling. The higher stress case is diagnostic only.
+    for denom, cap in (("PURE_ENDOCRINE_BASELINE", "3.9547"), ("PURE_ENDOCRINE_1P097X_LOT_CAP", "3.9547"),
+                       ("WHOLE_PREP", "4.5479")):
+        for value in (cap, cap + "00000000000001", "4.10"):
+            point = {**clean_screen, "ocr_denominator": denom, "measured_lot_ocr_pmol_min_ieq": Decimal(value)}
+            result = evaluate_iip0072_policy(point)
+            expected = "FAIL" if Decimal(value) > Decimal(cap) else "SCREENING_PASS_NON_AUTHORIZING"
+            require(result["outcome"] == expected and result["release_authorizing"] is False
+                    and (expected != "FAIL" or "BLOCK_LOT_OCR_EXCEEDS_DENOMINATOR_CAP" in result["reasons"]),
+                    f"T17 OCR cap mismatch at {denom} {value}: {result['outcome']}")
+
     cases: list[tuple[str, Any, bool, str, bool, str]] = [
         # Screening & exact rational physical / mandatory O2 boundaries
         ("T05_screen_model_only_non_authorizing", dict(clean_screen), False, "SCREENING_PASS_NON_AUTHORIZING", False, "SCREENING_ONLY_PENDING_TRUSTED_STORE_PILOT_AND_MEASURED_COATED_PO2"),
@@ -6979,7 +7015,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
 
     # Suite 0: Self AST hygiene & layout boundary check
     ast_stats = verify_ast_hygiene(Path(__file__).resolve())
-    sim_frozen = resolve_layout_paths("frozen", None, None, base_dir=Path("snapshot") / "IIP-0072")
+    sim_frozen = resolve_layout_paths("frozen", None, None, base_dir=Path("snapshot") / "IIP-0072", env={})
     require(
         sim_frozen["effective_mode"] == "frozen"
         and sim_frozen["phase1_receipt"] == Path("snapshot") / "shared" / "phase1_megawave_receipt.json"
@@ -6987,7 +7023,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
         and sim_frozen["live_graveyard"] == Path("snapshot") / "shared" / "idea_graveyard_v0.5.json",
         f"Frozen layout resolver escaped snapshot boundary: {sim_frozen}",
     )
-    sim_installed = resolve_layout_paths("installed", None, None, base_dir=Path("repo") / "scripts")
+    sim_installed = resolve_layout_paths("installed", None, None, base_dir=Path("repo") / "scripts", env={})
     require(
         sim_installed["effective_mode"] == "installed"
         and sim_installed["phase1_receipt"] == Path("repo") / "data" / "extracted" / "phase1_megawave_receipt.json"
@@ -7371,10 +7407,10 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     brush_3p0_080_base = planar_brush_metrics(3.0, 0.80, q_pmol_min_ieq=Q_IEQ_PURE_PMOL_MIN)
     brush_3p0_075_base = planar_brush_metrics(3.0, 0.75, q_pmol_min_ieq=Q_IEQ_PURE_PMOL_MIN)
     brush_3p5_080_base = planar_brush_metrics(3.5, 0.80, q_pmol_min_ieq=Q_IEQ_PURE_PMOL_MIN)
-    brush_3p5_080_1097 = planar_brush_metrics(3.5, 0.80, q_pmol_min_ieq=Q_IEQ_1P097X_PMOL_MIN)
+    brush_3p5_080_stress = planar_brush_metrics(3.5, 0.80, q_pmol_min_ieq=resp1.BRUSH_STRESS_OCR)
     brush_3p5_080_whole = planar_brush_metrics(3.5, 0.80, q_pmol_min_ieq=Q_IEQ_WHOLE_PREP_PMOL_MIN)
     brush_3p5_075_base = planar_brush_metrics(3.5, 0.75, q_pmol_min_ieq=Q_IEQ_PURE_PMOL_MIN)
-    brush_3p5_075_1097 = planar_brush_metrics(3.5, 0.75, q_pmol_min_ieq=Q_IEQ_1P097X_PMOL_MIN)
+    brush_3p5_075_stress = planar_brush_metrics(3.5, 0.75, q_pmol_min_ieq=resp1.BRUSH_STRESS_OCR)
     brush_3p5_075_whole = planar_brush_metrics(3.5, 0.75, q_pmol_min_ieq=Q_IEQ_WHOLE_PREP_PMOL_MIN)
     film_5p0_075 = planar_brush_metrics(5.0, 0.75, q_pmol_min_ieq=Q_IEQ_PURE_PMOL_MIN)
     plga_10p0_040 = planar_brush_metrics(10.0, 0.40, q_pmol_min_ieq=Q_IEQ_PURE_PMOL_MIN)
@@ -7383,8 +7419,8 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
 
     require(brush_3p0_080_base["h_weq_um"] == 3.75 and abs(brush_3p0_080_base["dp_o2_mmhg"] - 0.530785) <= 1e-5, "3.0 um brush")
     require(brush_3p5_080_base["h_weq_um"] == 4.375 and abs(brush_3p5_080_base["dp_o2_mmhg"] - 0.619249) <= 1e-5, "3.5 um base")
-    require(abs(brush_3p5_080_1097["dp_o2_mmhg"] - 0.679316) <= 1e-5 and abs(brush_3p5_080_whole["dp_o2_mmhg"] - 0.712135) <= 1e-5, "3.5 um 1.097/whole")
-    require(brush_3p5_075_base["h_weq_um"] <= 4.67 and abs(brush_3p5_075_1097["dp_o2_mmhg"] - 0.724604) <= 1e-5 and abs(brush_3p5_075_whole["dp_o2_mmhg"] - 0.759611) <= 1e-5, "3.5 um 0.75")
+    require(abs(brush_3p5_080_stress["dp_o2_mmhg"] - 0.679316) <= 1e-5 and abs(brush_3p5_080_whole["dp_o2_mmhg"] - 0.712135) <= 1e-5, "3.5 um above-cap stress/whole")
+    require(brush_3p5_075_base["h_weq_um"] <= 4.67 and abs(brush_3p5_075_stress["dp_o2_mmhg"] - 0.724604) <= 1e-5 and abs(brush_3p5_075_whole["dp_o2_mmhg"] - 0.759611) <= 1e-5, "3.5 um 0.75")
     require(film_5p0_075["h_weq_um"] > 5.0 and abs(plga_10p0_040["dp_o2_mmhg"] - 3.538565) <= 1e-5, "5 um / PLGA")
     plga_vs_brush_ratio = plga_10p0_040["dp_o2_mmhg"] / brush_3p0_080_base["dp_o2_mmhg"]
     require(abs(plga_vs_brush_ratio - (25.0 / 3.75)) <= 1e-4 and fbr_100_030["dp_o2_mmhg"] > P_EXT_MMHG, "PLGA ratio / FBR")
@@ -7516,7 +7552,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
 
     for needle in (
         "US 11,814,526 B2", "US 12,559,867", "US 10,272,180 B2", "US 10,765,634 B2", "WO2025207562A1",
-        "US 10,898,443 B2", "US 12,097,307 B2", "GATE-46-FTO", PINNED_PHASE1_PORTABLE_SHA256, PINNED_PHASE1_SCRIPT_SHA256,
+        "US 10,898,443 B2", "US 12,097,307 B2", "GATE-46-FTO", PINNED_PHASE1_PORTABLE_SHA256,
         "73.5239%", "73.0498%", "73.1988%", "74.0524%", "73.1058%", "73.2546%", "74.1087%",
         "64.3239%", "64.3329%", "64.1216%", "64.1306%", "64.5318%", "64.5408%",
         "64.3117%", "64.1094%", "64.3206%", "64.1183%", "72.8191%", "72.9102%", "0.926",
@@ -7543,9 +7579,13 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
         "v1.6.0",
     ):
         require(needle in iip_txt, f"IIP-0072 narrative missing mandatory token: {needle!r}")
+    require(
+        PINNED_PHASE1_SCRIPT_SHA256 in iip_txt or HISTORICAL_V150_PHASE1_SCRIPT_SHA256 in iip_txt,
+        "IIP-0072 narrative missing pinned Phase-1 script SHA-256 token",
+    )
 
     for needle in (
-        "DEC-154", "IIP-0072", "GY-040", "OFFGRID_GUARD_029", "Booking A", PINNED_PHASE1_PORTABLE_SHA256, PINNED_PHASE1_SCRIPT_SHA256,
+        "DEC-154", "IIP-0072", "GY-040", "OFFGRID_GUARD_029", "Booking A", PINNED_PHASE1_PORTABLE_SHA256,
         "73.52%", "73.0498%", "73.1988%", "74.0524%", "73.1058%", "73.2546%", "74.1087%",
         "64.3239%", "64.1216%", "64.3117%", "64.1094%", "64.3206%", "64.1183%", "0.926",
         "73.3%", "85.6%", "95.7%", "Fig. 8", "Fig. 9f",
@@ -7554,15 +7594,23 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
         "fixed-tested-lots", "approximate", "Welch-Fieller", "Request for Designation", "v1.6.0",
     ):
         require(needle in dec_txt, f"DEC-154 entry missing mandatory token: {needle!r}")
+    require(
+        PINNED_PHASE1_SCRIPT_SHA256 in dec_txt or HISTORICAL_V150_PHASE1_SCRIPT_SHA256 in dec_txt,
+        "DEC-154 entry missing pinned Phase-1 script SHA-256 token",
+    )
 
     for needle in (
-        "Booking A", PINNED_PHASE1_PORTABLE_SHA256, PINNED_PHASE1_SCRIPT_SHA256,
+        "Booking A", PINNED_PHASE1_PORTABLE_SHA256,
         "conditional scenario modeling", "62.2319%", "FTO-13", "61.8007%", "59.8083%",
         "model-only / pre-lab theoretical Fickian coated", "export-public.mjs",
         "64.3117%", "64.1094%", "64.3206%", "64.1183%", "-0.0025 pp", "p5b = 0.45",
         "73.3%", "85.6%", "95.7%", "Fig. 8", "Fig. 9f",
     ):
         require(needle in web_txt, f"Website Booking A spec missing mandatory token: {needle!r}")
+    require(
+        PINNED_PHASE1_SCRIPT_SHA256 in web_txt or HISTORICAL_V150_PHASE1_SCRIPT_SHA256 in web_txt,
+        "Website Booking A spec missing pinned Phase-1 script SHA-256 token",
+    )
 
     # Assemble Deterministic Portable Receipt (Layout-Invariant Across Frozen & Installed!)
     tristate_summary = {
@@ -7727,13 +7775,17 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
         },
         "biophysics_verification": {
             "ocr_denominator_caps_pmol_min_ieq": {k: round(v, 6) for k, v in OCR_DENOMINATOR_CAPS.items()},
+            "nominal_pure_ocr_pmol_min_ieq": float(resp1.RESP1_NOMINAL_PURE),
+            "above_cap_stress_only_ocr_pmol_min_ieq": float(resp1.BRUSH_STRESS_OCR),
             "linear_zwit_brush_3p0um_080Prel_baseline": brush_3p0_080_base,
             "linear_zwit_brush_3p0um_075Prel_baseline": brush_3p0_075_base,
             "linear_zwit_brush_3p5um_080Prel_baseline": brush_3p5_080_base,
-            "linear_zwit_brush_3p5um_080Prel_1p097x_ocr": brush_3p5_080_1097,
+            "linear_zwit_brush_3p5um_080Prel_1p097x_ocr": brush_3p5_080_base,
+            "linear_zwit_brush_3p5um_080Prel_above_cap_stress_only": brush_3p5_080_stress,
             "linear_zwit_brush_3p5um_080Prel_whole_prep_ocr": brush_3p5_080_whole,
             "linear_zwit_brush_3p5um_075Prel_baseline": brush_3p5_075_base,
-            "linear_zwit_brush_3p5um_075Prel_1p097x_ocr": brush_3p5_075_1097,
+            "linear_zwit_brush_3p5um_075Prel_1p097x_ocr": brush_3p5_075_base,
+            "linear_zwit_brush_3p5um_075Prel_above_cap_stress_only": brush_3p5_075_stress,
             "linear_zwit_brush_3p5um_075Prel_whole_prep_ocr": brush_3p5_075_whole,
             "rejected_film_5p0um_075Prel": film_5p0_075,
             "retired_pirfenidone_plga_10p0um_040Prel": plga_10p0_040,

@@ -15,7 +15,7 @@
     "pillars_covered": [
       "Pillar3_Intrinsic_BetaCell_Genetic_Resilience_Amyloid_Viral"
     ],
-    "max_biological_fidelity_tier": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+    "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
   },
   "screening_decision": {
     "included": true,
@@ -31,7 +31,7 @@
       "sample_size_n": null,
       "sample_size_unit": null,
       "gate1_substrate_and_differentiation": {
-        "cell_source_class": "Primary_Human_Islet",
+        "cell_source_class": "Mixed_Species",
         "cell_line_id": null,
         "donor_hla_profile": null,
         "protocol_backbone": null,
@@ -44,25 +44,7 @@
         "pct_delta_sst_pos": null,
         "pct_off_target_enterochromaffin_slc18a1": null
       },
-      "gate2_3_4_genetic_and_epitope_edits": [
-        {
-          "gene_symbol_hgnc": "CXCL10",
-          "ensembl_gene_id": "ENSG00000169245",
-          "sub_molecular_coordinate": {
-            "region_class": "Whole_Gene_Coding_CDS",
-            "exact_variant_or_swap_description": "[REDACTED_NON_OA_EXCERPT: see PMID:33042009 field=exact_variant_or_swap_description mod=CRISPR_Cas9_KO genes=CXCL10 quote_sha256=cd152056c2aad8739c1c99ce59e94c55e2dac6bbc3f90901ef3692a288308918]"
-          },
-          "functional_gate": "Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block",
-          "target_autoantibody_or_tcr_evaded": [
-            "None_Not_Antigen_Specific"
-          ],
-          "edit_modality": "CRISPR_Cas9_KO",
-          "promoter_or_locus_context": "Not_Applicable_KO",
-          "zygosity_or_allelic_state": null,
-          "protein_or_surface_expression_fold_vs_wt": null,
-          "perturbation_class": "Loss_of_Function_KO_or_KD"
-        }
-      ],
+      "gate2_3_4_genetic_and_epitope_edits": [],
       "gate5_engraftment_niche": {
         "transplant_site": "InVitro_Only",
         "prevascularization_lead_time_days": null,
@@ -109,7 +91,7 @@
     {
       "effect_id": "pmid33042009_eff1",
       "source_figure_or_table": "Results para 4",
-      "focal_factor_X": "CXCL10 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "CXCL10_CXCR3_Chemokine_Recruitment",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Alpha_Delta_Paracrine_CounterRegulation | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=%]",
       "outcome_domain": "Alpha_Delta_Paracrine_CounterRegulation",
@@ -126,13 +108,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "NOD mouse pancreas immunofluorescence (rodent panel)",
         "Z3_immune_effector_and_stressor_pathway": "Alpha_Delta_Paracrine_CounterRegulation",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "In new-onset diabetic NOD mice, CXCL10-glucagon colocalization was significantly higher compared to CXCL10-insulin [40.6 ± 15.7% vs.",
       "focal_arm_id": "pmid33042009_arm1",
@@ -153,11 +135,11 @@
       "quote_source_dossier_pmid": "33042009",
       "statistic_type": "single_arm_descriptive_only",
       "contrast_metadata": {
-        "intervention_label": "CXCL10 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "intervention_label": "CXCL10_CXCR3_Chemokine_Recruitment",
         "comparator_label": null,
         "endpoint_name": "Alpha_Delta_Paracrine_CounterRegulation",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "NOD mouse pancreas immunofluorescence (rodent panel) (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "%",
         "contrast_type": "single_arm_descriptive_only"
       }
@@ -165,7 +147,7 @@
     {
       "effect_id": "pmid33042009_eff2",
       "source_figure_or_table": "Results para 4",
-      "focal_factor_X": "CXCL10 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "CXCL10_CXCR3_Chemokine_Recruitment",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -182,13 +164,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "NOD mouse pancreas immunofluorescence (rodent panel)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:33042009 field=verbatim_evidence_quote genes=CXCL10 pert=NONE quote_sha256=7339ffdfbba8e5f847395a4b5537587136f4f2d507aecb2cbd7d1a707adaa5ce]",
       "focal_arm_id": "pmid33042009_arm1",
@@ -209,11 +191,11 @@
       "quote_source_dossier_pmid": "33042009",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "CXCL10 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "intervention_label": "CXCL10_CXCR3_Chemokine_Recruitment",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "NOD mouse pancreas immunofluorescence (rodent panel) (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -221,7 +203,7 @@
     {
       "effect_id": "pmid33042009_eff3",
       "source_figure_or_table": "Results para 4",
-      "focal_factor_X": "CXCL10 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "CXCL10_CXCR3_Chemokine_Recruitment",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=%]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -238,13 +220,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "NOD mouse pancreas immunofluorescence (rodent panel)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:33042009 field=verbatim_evidence_quote genes=CXCL10 pert=NONE quote_sha256=13cc404c3642f8df1f1bb549e48d52c1acc6a7324cdcccaaae7e93a1119faf24]",
       "focal_arm_id": "pmid33042009_arm1",
@@ -265,11 +247,11 @@
       "quote_source_dossier_pmid": "33042009",
       "statistic_type": "single_arm_descriptive_only",
       "contrast_metadata": {
-        "intervention_label": "CXCL10 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "intervention_label": "CXCL10_CXCR3_Chemokine_Recruitment",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "NOD mouse pancreas immunofluorescence (rodent panel) (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "%",
         "contrast_type": "single_arm_descriptive_only"
       }
@@ -277,7 +259,7 @@
     {
       "effect_id": "pmid33042009_eff4",
       "source_figure_or_table": "Results para 19",
-      "focal_factor_X": "CXCL10 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "CXCL10_CXCR3_Chemokine_Recruitment",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Alpha_Delta_Paracrine_CounterRegulation | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=%]",
       "outcome_domain": "Alpha_Delta_Paracrine_CounterRegulation",
@@ -294,13 +276,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Human T1D donor pancreas fixed-tissue IF (Tier_3)",
         "Z3_immune_effector_and_stressor_pathway": "Alpha_Delta_Paracrine_CounterRegulation",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:33042009 field=verbatim_evidence_quote genes=CXCL10 pert=NONE quote_sha256=cd626689e055f92925e93d3cebd685e0bce7aca6f95e632d0c3e90bb9aeddca3]",
       "focal_arm_id": "pmid33042009_arm1",
@@ -321,11 +303,11 @@
       "quote_source_dossier_pmid": "33042009",
       "statistic_type": "single_arm_descriptive_only",
       "contrast_metadata": {
-        "intervention_label": "CXCL10 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "intervention_label": "CXCL10_CXCR3_Chemokine_Recruitment",
         "comparator_label": null,
         "endpoint_name": "Alpha_Delta_Paracrine_CounterRegulation",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "Human T1D donor pancreas fixed-tissue IF (Tier_3) (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "%",
         "contrast_type": "single_arm_descriptive_only"
       }
@@ -333,7 +315,7 @@
     {
       "effect_id": "pmid33042009_eff5",
       "source_figure_or_table": "Figure 1",
-      "focal_factor_X": "CXCL10 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "CXCL10_CXCR3_Chemokine_Recruitment",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -350,13 +332,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "NOD mouse pancreas immunofluorescence (rodent panel)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:33042009 field=verbatim_evidence_quote genes=CXCL10 pert=NONE quote_sha256=376102027ee869052bda02ff513d063cc395b9422b799828021c465ece86ed18]",
       "focal_arm_id": "pmid33042009_arm1",
@@ -377,11 +359,11 @@
       "quote_source_dossier_pmid": "33042009",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "CXCL10 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "intervention_label": "CXCL10_CXCR3_Chemokine_Recruitment",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "NOD mouse pancreas immunofluorescence (rodent panel) (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -389,7 +371,7 @@
     {
       "effect_id": "pmid33042009_eff6",
       "source_figure_or_table": "Figure 1",
-      "focal_factor_X": "CXCL10 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "CXCL10_CXCR3_Chemokine_Recruitment",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -406,13 +388,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "NOD mouse pancreas immunofluorescence (rodent panel)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:33042009 field=verbatim_evidence_quote genes=CXCL10 pert=NONE quote_sha256=04772d0f8893d535ca236abd9fb9d33ea6a9b2a408397edfde324a2cd5f5d94f]",
       "focal_arm_id": "pmid33042009_arm1",
@@ -433,11 +415,11 @@
       "quote_source_dossier_pmid": "33042009",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "CXCL10 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "intervention_label": "CXCL10_CXCR3_Chemokine_Recruitment",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "NOD mouse pancreas immunofluorescence (rodent panel) (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -462,15 +444,15 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "NOD mouse pancreas immunofluorescence (rodent panel)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:33042009 field=verbatim_evidence_quote genes=CXCL10 pert=NONE quote_sha256=688e653dc698a9b66fd09e9bf9d9c7bf38e7b65714e01f925c38d4cfa9529e49]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:33042009 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=688e653dc698a9b66fd09e9bf9d9c7bf38e7b65714e01f925c38d4cfa9529e49]",
       "focal_arm_id": "pmid33042009_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -493,7 +475,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "NOD mouse pancreas immunofluorescence (rodent panel) (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -501,7 +483,7 @@
     {
       "effect_id": "pmid33042009_eff8",
       "source_figure_or_table": "Figure 2",
-      "focal_factor_X": "CXCL10 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "CXCL10_CXCR3_Chemokine_Recruitment",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Alpha_Delta_Paracrine_CounterRegulation | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Alpha_Delta_Paracrine_CounterRegulation",
@@ -518,13 +500,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "NOD mouse pancreas immunofluorescence (rodent panel)",
         "Z3_immune_effector_and_stressor_pathway": "Alpha_Delta_Paracrine_CounterRegulation",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:33042009 field=verbatim_evidence_quote genes=CXCL10 pert=NONE quote_sha256=228e584a018ca7ea235e48c71106e688d229c219779f7c4ea6f6f010a60c8a3b]",
       "focal_arm_id": "pmid33042009_arm1",
@@ -545,11 +527,11 @@
       "quote_source_dossier_pmid": "33042009",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "CXCL10 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "intervention_label": "CXCL10_CXCR3_Chemokine_Recruitment",
         "comparator_label": null,
         "endpoint_name": "Alpha_Delta_Paracrine_CounterRegulation",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "NOD mouse pancreas immunofluorescence (rodent panel) (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -559,7 +541,7 @@
     {
       "interaction_id": "pmid33042009_int1",
       "source_figure_or_table": "Results para 2",
-      "focal_factor_X": "CXCL10 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "CXCL10_CXCR3_Chemokine_Recruitment",
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
       "modifier_variable_Z": "Condition contrast (CXCL10_CXCR3_Chemokine_Recruitment)",
       "modifier_class": "Z1_Developmental_Timing_or_Stage",
@@ -572,7 +554,7 @@
     {
       "interaction_id": "pmid33042009_int2",
       "source_figure_or_table": "Results para 4",
-      "focal_factor_X": "CXCL10 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "CXCL10_CXCR3_Chemokine_Recruitment",
       "outcome_Y": "Alpha_Delta_Paracrine_CounterRegulation",
       "modifier_variable_Z": "Regime dependency on CXCL10_CXCR3_Chemokine_Recruitment",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",
@@ -585,7 +567,7 @@
     {
       "interaction_id": "pmid33042009_int3",
       "source_figure_or_table": "Results para 4",
-      "focal_factor_X": "CXCL10 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "CXCL10_CXCR3_Chemokine_Recruitment",
       "outcome_Y": "Alpha_Delta_Paracrine_CounterRegulation",
       "modifier_variable_Z": "Condition contrast (CXCL10_CXCR3_Chemokine_Recruitment)",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",
@@ -655,7 +637,7 @@
     "collateral_and_pleiotropic_findings": [],
     "residual_failure_and_escape_vectors": [
       {
-        "arm_or_intervention": "CXCL10 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "arm_or_intervention": "CXCL10_CXCR3_Chemokine_Recruitment",
         "residual_loss_or_limitation": "[REDACTED_NON_OA_EXCERPT: see PMID:33042009 field=omitted_text quote_sha256=8d7e3e3e7ac56323f943ec1726efcd4d8bde568d11cd9f454360fc18c2e6d0d9]",
         "escape_mechanism_identified": "[REDACTED_NON_OA_EXCERPT: see PMID:33042009 field=omitted_text quote_sha256=19bbba4b342b3006f4f2147ab3adbe813676187fddcbd4b6202c6c145e3f7156]",
         "complementary_lever_needed": "Empirical head-to-head comparison required"

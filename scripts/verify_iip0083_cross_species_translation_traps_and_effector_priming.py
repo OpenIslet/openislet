@@ -119,8 +119,8 @@ CONTRIBUTION_ID = "IIP-0083"
 
 FROZEN_SHA256_PINS: Dict[str, str] = {
     "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
-    "scripts/rank_islet1_stacks.py": "c05d5fe606219e88a72ca8de49cb97bf1d2a4760d595e5eacb690c714a9e357e",
-    "scripts/verify_track2_v2_open80.py": "d15a22a28d4595d931f8e499106674602887fa6c626b4610de6304c1e5184e53",
+    "scripts/rank_islet1_stacks.py": "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85",
+    "scripts/verify_track2_v2_open80.py": "8490c7b2ffe1fa9c96b684bb88dedb03fa1dd351fb6faae88f61d737dbe5d61b",
     "data/extracted/ws3_public_section9p1_metadata.json": "24582cbe37dd243bc879eb844d41382951940962b8c2ecdd1e9f31abd0af7d7f",
     "data/extracted/ws7_open80_receipt.json": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
 }

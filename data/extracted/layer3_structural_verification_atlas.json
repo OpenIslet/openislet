@@ -32,15 +32,19 @@
       "afdb-swissprot"
     ],
     "complexes_verified": 4,
+    "complex_3_monomer_and_peptide_scope_note": "Complex 3 (SERPINB9 + Granzyme B) analyzes separate AlphaFold v6 monomer models (AF-P50453-F1-v6, AF-P10144-F1-v6) and the Granzyme B:Ac-IEPD-CHO active-site tetrapeptide crystal (PDB:1IAU, containing no SERPINB9 chain); no experimental SERPINB9:Granzyme B co-crystal or docked full-complex fit is claimed (R2-DATA-01).",
     "icasp9_locus4_structural_reference_audit_status": "FULL_FUSION_UNRESOLVED",
     "granzyme_b_1iau_insertion_code_safe_aligned_residues": 226,
     "granzyme_b_1iau_insertion_code_safe_rmsd_angstrom": 0.4049,
     "reference_coordinate_geometry_status": "PASS",
+    "primary_straight_line_reference_coordinate_screens_count": 16,
+    "primary_straight_line_reference_coordinate_screens_scope": "Aggregates the 16 direct straight-line reference-coordinate screens across Complexes 1-4; explicitly excludes the failed excluded-volume surface-geodesic L1 (15-aa) screen (R2-DATA-07).",
     "sequence_to_reference_identity_status": "QUALIFIED_NON_IDENTICAL_ENGINEERED_DIFFERENCES_DISCLOSED",
     "serpinb9_2a_tail_functional_status": "experimentally_unresolved_requires_GzmB_kinetics_assay",
     "cd47_cys33_and_sirpa_pan_allelic_functional_status": "UNRESOLVED_REQUIRES_V1_V2_V8_PRIMARY_HUMAN_MACROPHAGE_PHAGOCYTOSIS_ASSAY",
     "exact_product_functional_qualification_status": "UNRESOLVED_REQUIRES_WETLAB_KINETICS_AND_MEMBRANE_ASSAYS",
     "all_reference_coordinate_geometric_screens_passed": true,
+    "all_geometric_screens_including_surface_geodesic_passed": false,
     "canonical_l1_15aa_surface_geodesic_screen_d_lt_0p65_Lc_passed": false,
     "challenger_l1_20aa_g4s4_surface_geodesic_screen_d_lt_0p65_Lc_passed": true,
     "all_exact_product_functional_constraints_passed": false,
@@ -6828,6 +6832,10 @@
   "biomaterial_cuff_and_catalase_structural_audit_iip_0020": {
     "contribution_id": "IIP-0020",
     "decision_id": "DEC-099",
+    "provenance": "ARCHIVED_PRECOMPUTED_LITERAL",
+    "computation_mode": "ARCHIVED_PRECOMPUTED_LITERAL",
+    "local_coordinate_replay_executed": false,
+    "local_replay_scope_note": "Static archived structural-measurement table from IIP-0020; PDB entries 3TJE, 4MSV, 5L19, and 2FHA are not bundled in data/structures/ and are not re-parsed at runtime by run_layer3_structural_binder_plane.py.",
     "license_provenance": {
       "rcsb_pdb_coordinates_license": "CC0-1.0",
       "alphafold_db_v6_license": "CC-BY-4.0",
@@ -6935,7 +6943,9 @@
       "cfh_19_448_cys448": "CFH[19-448] (430 aa) retains all 14 annotated SCR1-7 intra-domain disulfides (Cys21-Cys442) and omits SCR8 partner Cys494, leaving native Cys448 unpaired; because UniProt annotates SCR8 as 446-507 (so terminal 445-448 VKTC extends 3 aa into truncated SCR8), Stage-0 conjugation gates require intact disulfide mapping and >=80% Factor I C3b->iC3b cofactor retention.",
       "h1a_cys_ggs_adipoq_fasl": "Appending N-terminal Cys-GGS ahead of ADIPOQ[19-107]-FasL[139-281] supplies a solvent-accessible thiol intended to preserve ADIPOQ Cys36 inter-trimer disulfide hexamerization, but maleimide chemistry is not inherently orthogonal to other accessible thiols; Stage-0 release requires SEC-MALS hexamer purity >=90%, unreacted thiol <=5%, LC-MS site-occupancy/disulfide verification, and preserved effector T-cell EC50/Emax."
     },
-    "replayable_c3_and_two_trimer_symmetry_stitch_geometry": {
+    "archived_precomputed_c3_and_two_trimer_symmetry_stitch_geometry": {
+      "provenance": "ARCHIVED_PRECOMPUTED_LITERAL",
+      "local_coordinate_replay_executed": false,
       "superposition_method": "Rigid Kabsch alignment of 3TJE hFas-ECD 8-Cys CRD2 C-alpha atoms onto each of the 3 DcR3 chains in 4MSV hFasL3:DcR3_3 (0.821 A CRD2 C-alpha RMSD; 0 backbone clashes <2.2 A and 28 unrelaxed side-chain contacts <2.2 A prior to side-chain rotamer relaxation), followed by rigid translation [D_cc, 0, 0] of a second coplanar C3 trimer along the membrane plane (delta_z = 0.0 A).",
       "single_trimer_summary": {
         "fasl_5l19_vs_4msv_ca_rmsd_A": 0.711,

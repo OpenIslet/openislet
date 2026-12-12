@@ -17,7 +17,7 @@
       "Pillar3_Intrinsic_BetaCell_Genetic_Resilience_Amyloid_Viral",
       "Pillar4_Engraftment_Vascularization_Oxygenation_Devices"
     ],
-    "max_biological_fidelity_tier": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+    "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
   },
   "screening_decision": {
     "included": true,
@@ -46,25 +46,7 @@
         "pct_delta_sst_pos": null,
         "pct_off_target_enterochromaffin_slc18a1": null
       },
-      "gate2_3_4_genetic_and_epitope_edits": [
-        {
-          "gene_symbol_hgnc": "CXADR",
-          "ensembl_gene_id": "ENSG00000154639",
-          "sub_molecular_coordinate": {
-            "region_class": "Specific_Exon_or_Splice_Isoform",
-            "exact_variant_or_swap_description": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=exact_variant_or_swap_description mod=CRISPR_Cas9_KO genes=CXADR quote_sha256=70baa63fdc9188d8fad2102c8518e4d590df5ad14a955799b6787f2e4e41ce9a]"
-          },
-          "functional_gate": "Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield",
-          "target_autoantibody_or_tcr_evaded": [
-            "None_Not_Antigen_Specific"
-          ],
-          "edit_modality": "CRISPR_Cas9_KO",
-          "promoter_or_locus_context": "Not_Applicable_KO",
-          "zygosity_or_allelic_state": null,
-          "protein_or_surface_expression_fold_vs_wt": null,
-          "perturbation_class": "Loss_of_Function_KO_or_KD"
-        }
-      ],
+      "gate2_3_4_genetic_and_epitope_edits": [],
       "gate5_engraftment_niche": {
         "transplant_site": "Unspecified_InVivo_or_Source_Site",
         "prevascularization_lead_time_days": null,
@@ -111,7 +93,7 @@
     {
       "effect_id": "pmid30074059_eff1",
       "source_figure_or_table": "Fig. 2",
-      "focal_factor_X": "CXADR (CRISPR_Cas9_KO — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Amyloid_hIAPP_or_Enterovirus_Protection | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Amyloid_hIAPP_or_Enterovirus_Protection",
@@ -134,9 +116,9 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR pert=NONE quote_sha256=c379ee1dc15720eb4c2a1a85983b76a166e93a8053cd9cecc9a4e104f576e80c]",
+      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR,IFIH1 pert=NONE quote_sha256=c379ee1dc15720eb4c2a1a85983b76a166e93a8053cd9cecc9a4e104f576e80c]",
       "focal_arm_id": "pmid30074059_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -155,11 +137,11 @@
       "quote_source_dossier_pmid": "30074059",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "CXADR (CRISPR_Cas9_KO — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
+        "intervention_label": "CXADR_IFIH1_Enterovirus_CVB_Infection",
         "comparator_label": null,
         "endpoint_name": "Amyloid_hIAPP_or_Enterovirus_Protection",
         "timepoint": null,
-        "population_or_model": "EndoC_betaH1_or_H2_H3 (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "EndoC_betaH1_or_H2_H3 (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -190,7 +172,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
       "verbatim_evidence_quote": "Calculation of the Pearson correlation coefficient confirmed that insulin strongly associated with ZnT8 (0.94 ± 0.01; Fig.",
       "focal_arm_id": "pmid30074059_arm1",
@@ -215,7 +197,7 @@
         "comparator_label": null,
         "endpoint_name": "Autoimmune_TCR_or_AutoAb_Evasion",
         "timepoint": null,
-        "population_or_model": "EndoC_betaH1_or_H2_H3 (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "EndoC_betaH1_or_H2_H3 (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -223,7 +205,7 @@
     {
       "effect_id": "pmid30074059_eff3",
       "source_figure_or_table": "Results para 9",
-      "focal_factor_X": "CXADR (CRISPR_Cas9_KO — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -246,7 +228,7 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
       "verbatim_evidence_quote": "Importantly, CAR-SIV also correlated strongly with insulin (0.95 ± 0.02; Fig.",
       "focal_arm_id": "pmid30074059_arm1",
@@ -267,11 +249,11 @@
       "quote_source_dossier_pmid": "30074059",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "CXADR (CRISPR_Cas9_KO — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
+        "intervention_label": "CXADR_IFIH1_Enterovirus_CVB_Infection",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "EndoC_betaH1_or_H2_H3 (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "EndoC_betaH1_or_H2_H3 (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -279,7 +261,7 @@
     {
       "effect_id": "pmid30074059_eff4",
       "source_figure_or_table": "Results para 9",
-      "focal_factor_X": "CXADR (CRISPR_Cas9_KO — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Alpha_Delta_Paracrine_CounterRegulation | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Alpha_Delta_Paracrine_CounterRegulation",
@@ -302,9 +284,9 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR pert=NONE quote_sha256=34aeeefd64009c73e10b9556c12ecc90f5e93a808ce9585d062ccb8889212282]",
+      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR,IFIH1 pert=NONE quote_sha256=34aeeefd64009c73e10b9556c12ecc90f5e93a808ce9585d062ccb8889212282]",
       "focal_arm_id": "pmid30074059_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -323,11 +305,11 @@
       "quote_source_dossier_pmid": "30074059",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "CXADR (CRISPR_Cas9_KO — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
+        "intervention_label": "CXADR_IFIH1_Enterovirus_CVB_Infection",
         "comparator_label": null,
         "endpoint_name": "Alpha_Delta_Paracrine_CounterRegulation",
         "timepoint": null,
-        "population_or_model": "EndoC_betaH1_or_H2_H3 (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "EndoC_betaH1_or_H2_H3 (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -358,9 +340,9 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR pert=NONE quote_sha256=1e25196f27b6efb76c7311dc41c7141ee41bf719092ab2b7e3a9ca6b12dad7d4]",
+      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=1e25196f27b6efb76c7311dc41c7141ee41bf719092ab2b7e3a9ca6b12dad7d4]",
       "focal_arm_id": "pmid30074059_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -383,7 +365,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "EndoC_betaH1_or_H2_H3 (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "EndoC_betaH1_or_H2_H3 (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -391,7 +373,7 @@
     {
       "effect_id": "pmid30074059_eff6",
       "source_figure_or_table": "Results para 9",
-      "focal_factor_X": "CXADR (CRISPR_Cas9_KO — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -414,9 +396,9 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR pert=NONE quote_sha256=8033e78bd7d9e7f68f064d76c10fae2847fec59b8b653ef1ee6b071ec2fdbfd2]",
+      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR,IFIH1 pert=NONE quote_sha256=8033e78bd7d9e7f68f064d76c10fae2847fec59b8b653ef1ee6b071ec2fdbfd2]",
       "focal_arm_id": "pmid30074059_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -435,11 +417,11 @@
       "quote_source_dossier_pmid": "30074059",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "CXADR (CRISPR_Cas9_KO — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
+        "intervention_label": "CXADR_IFIH1_Enterovirus_CVB_Infection",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "EndoC_betaH1_or_H2_H3 (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "EndoC_betaH1_or_H2_H3 (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -447,7 +429,7 @@
     {
       "effect_id": "pmid30074059_eff7",
       "source_figure_or_table": "Results para 9",
-      "focal_factor_X": "CXADR (CRISPR_Cas9_KO — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -470,9 +452,9 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR pert=NONE quote_sha256=3b142b0f2ddd9fc5e5b9f4cc90e77f66594009ff479685060a5c178917c16b7e]",
+      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR,IFIH1 pert=NONE quote_sha256=3b142b0f2ddd9fc5e5b9f4cc90e77f66594009ff479685060a5c178917c16b7e]",
       "focal_arm_id": "pmid30074059_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -491,11 +473,11 @@
       "quote_source_dossier_pmid": "30074059",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "CXADR (CRISPR_Cas9_KO — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
+        "intervention_label": "CXADR_IFIH1_Enterovirus_CVB_Infection",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "EndoC_betaH1_or_H2_H3 (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "EndoC_betaH1_or_H2_H3 (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -503,7 +485,7 @@
     {
       "effect_id": "pmid30074059_eff8",
       "source_figure_or_table": "Results para 11",
-      "focal_factor_X": "CXADR (CRISPR_Cas9_KO — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -526,9 +508,9 @@
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR pert=NONE quote_sha256=e35daedd868dc177c29c7878dd78b316cfa406e4bed6d9fb97be94672e00733e]",
+      "verbatim_evidence_quote": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=verbatim_evidence_quote genes=CXADR,IFIH1 pert=NONE quote_sha256=e35daedd868dc177c29c7878dd78b316cfa406e4bed6d9fb97be94672e00733e]",
       "focal_arm_id": "pmid30074059_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -547,11 +529,11 @@
       "quote_source_dossier_pmid": "30074059",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "CXADR (CRISPR_Cas9_KO — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
+        "intervention_label": "CXADR_IFIH1_Enterovirus_CVB_Infection",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "EndoC_betaH1_or_H2_H3 (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
+        "population_or_model": "EndoC_betaH1_or_H2_H3 (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -561,7 +543,7 @@
     {
       "interaction_id": "pmid30074059_int1",
       "source_figure_or_table": "Fig. 7",
-      "focal_factor_X": "CXADR (CRISPR_Cas9_KO — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
       "modifier_variable_Z": "Regime dependency on CXADR_IFIH1_Enterovirus_CVB_Infection",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",
@@ -574,7 +556,7 @@
     {
       "interaction_id": "pmid30074059_int2",
       "source_figure_or_table": "Results para 2",
-      "focal_factor_X": "CXADR (CRISPR_Cas9_KO — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
       "modifier_variable_Z": "Condition_1 vs. Condition_2",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",
@@ -587,7 +569,7 @@
     {
       "interaction_id": "pmid30074059_int3",
       "source_figure_or_table": "Results para 3",
-      "focal_factor_X": "CXADR (CRISPR_Cas9_KO — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "outcome_Y": "Metabolic_and_Biphasic_GSIS_Maturation",
       "modifier_variable_Z": "Regime dependency on Experimental_Context",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",
@@ -600,7 +582,7 @@
     {
       "interaction_id": "pmid30074059_int4",
       "source_figure_or_table": "Results para 4",
-      "focal_factor_X": "CXADR (CRISPR_Cas9_KO — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
       "modifier_variable_Z": "CXADR_IFIH1_Enterovirus_CVB_Infection vs. MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",
@@ -616,13 +598,13 @@
     "collateral_and_pleiotropic_findings": [],
     "residual_failure_and_escape_vectors": [
       {
-        "arm_or_intervention": "CXADR (CRISPR_Cas9_KO — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
+        "arm_or_intervention": "CXADR_IFIH1_Enterovirus_CVB_Infection",
         "residual_loss_or_limitation": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=omitted_text quote_sha256=359107de75120b4c9f0f8f5b389adb0ec56b0f727930811704d2afda4ece4fc8]",
         "escape_mechanism_identified": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=omitted_text quote_sha256=9d58dc73090b4547c60877d965aaac1c3da3d1cf10b0a542b8eb24ebd1c1904a]",
         "complementary_lever_needed": "Empirical head-to-head comparison required"
       },
       {
-        "arm_or_intervention": "CXADR (CRISPR_Cas9_KO — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
+        "arm_or_intervention": "CXADR_IFIH1_Enterovirus_CVB_Infection",
         "residual_loss_or_limitation": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=omitted_text quote_sha256=4449d9a2271579e188db1fe105fcb4b97139f01a114946700e1fa668456a136c]",
         "escape_mechanism_identified": "[REDACTED_CONSERVATIVE_EXCERPT: see PMID:30074059 field=omitted_text quote_sha256=441f0163b5f38175d76b5c9e0053c54f7fda17d3807770bc791bc76078f24d20]",
         "complementary_lever_needed": "Empirical head-to-head comparison required"

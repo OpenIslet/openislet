@@ -52,7 +52,7 @@
           "ensembl_gene_id": "ENSG00000118503",
           "sub_molecular_coordinate": {
             "region_class": "Transgene_cDNA_Cassette",
-            "exact_variant_or_swap_description": "[REDACTED_NON_OA_EXCERPT: see PMID:31581152 field=exact_variant_or_swap_description mod=Lentiviral_or_Transposon_OE genes=TNFAIP3 quote_sha256=5ed271966e1450e0be04ecbf99e27bee3dc174e33619926b621f5dca59b41d70]"
+            "exact_variant_or_swap_description": "[REDACTED_NON_OA_EXCERPT: see PMID:31581152 field=exact_variant_or_swap_description mod=Lentiviral_or_Transposon_OE genes=TNFAIP3 quote_sha256=692ce5b3a59837bf691a849a4e07a62ab421ab576511a5247098e16d747f0bce]"
           },
           "functional_gate": "Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block",
           "target_autoantibody_or_tcr_evaded": [

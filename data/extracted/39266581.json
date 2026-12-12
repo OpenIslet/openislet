@@ -16,7 +16,8 @@
       "Pillar1_Differentiation_Maturation_Cytoarchitecture",
       "Pillar3_Intrinsic_BetaCell_Genetic_Resilience_Amyloid_Viral"
     ],
-    "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+    "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only",
+    "evidence_scope_limits": "NON_EMPIRICAL_COMPUTATIONAL_SIMULATION: Mathematical ODE tipping-point simulation re-plotting prior literature data; zero empirical weight in Layer-1 scoring and excluded from target counter_evidence_pmids."
   },
   "screening_decision": {
     "included": true,
@@ -32,11 +33,11 @@
       "sample_size_n": null,
       "sample_size_unit": null,
       "gate1_substrate_and_differentiation": {
-        "cell_source_class": "Primary_Human_Islet",
+        "cell_source_class": "Unspecified_In_Source_Abstract",
         "cell_line_id": null,
         "donor_hla_profile": null,
         "protocol_backbone": null,
-        "canonical_differentiation_stage_evaluated": "Primary_Mature_Islet",
+        "canonical_differentiation_stage_evaluated": null,
         "stage_small_molecules_and_factors": [],
         "cluster_mean_diameter_um": null,
         "pct_nkx6_1_cpeptide_double_pos": null,
@@ -45,25 +46,7 @@
         "pct_delta_sst_pos": null,
         "pct_off_target_enterochromaffin_slc18a1": null
       },
-      "gate2_3_4_genetic_and_epitope_edits": [
-        {
-          "gene_symbol_hgnc": "TNFAIP3",
-          "ensembl_gene_id": "ENSG00000118503",
-          "sub_molecular_coordinate": {
-            "region_class": "Transgene_cDNA_Cassette",
-            "exact_variant_or_swap_description": "[REDACTED_NON_OA_EXCERPT: see PMID:39266581 field=exact_variant_or_swap_description mod=Lentiviral_or_Transposon_OE genes=TNFAIP3 quote_sha256=8c208a03fe65f742aa4b089fa32e10b203d2c9aacddaa678eadb7e17c732439c]"
-          },
-          "functional_gate": "Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block",
-          "target_autoantibody_or_tcr_evaded": [
-            "None_Not_Antigen_Specific"
-          ],
-          "edit_modality": "Lentiviral_or_Transposon_OE",
-          "promoter_or_locus_context": "Viral_or_Synthetic_CAG_EF1a_CMV",
-          "zygosity_or_allelic_state": null,
-          "protein_or_surface_expression_fold_vs_wt": null,
-          "perturbation_class": "Gain_of_Function_or_Transgenic_Armoring"
-        }
-      ],
+      "gate2_3_4_genetic_and_epitope_edits": [],
       "gate5_engraftment_niche": {
         "transplant_site": "InVitro_Only",
         "prevascularization_lead_time_days": null,
@@ -110,7 +93,7 @@
     {
       "effect_id": "pmid39266581_eff1",
       "source_figure_or_table": "Fig. 2",
-      "focal_factor_X": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
+      "focal_factor_X": "Computational ODE inflammation tipping-point model (non-empirical simulation)",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -123,17 +106,17 @@
       "measurement_unit": "qualitative_statement",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Protective_or_Improved",
+      "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Computational ODE simulation (non-empirical; No_direct_specimen_observation)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "No_direct_specimen_observation"
       },
       "verbatim_evidence_quote": "The fraction of persistent islets increases with the total S1 dose (number of sources (ns) times the S1) (C) and with increasing S2 (D).",
       "focal_arm_id": "pmid39266581_arm1",
@@ -158,7 +141,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Computational ODE simulation (non-empirical; No_direct_specimen_observation)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -166,7 +149,7 @@
     {
       "effect_id": "pmid39266581_eff2",
       "source_figure_or_table": "Fig. 3",
-      "focal_factor_X": "TNFAIP3 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "Computational ODE inflammation tipping-point model (non-empirical simulation)",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Cytokine_IFN_NFkB_or_ER_Stress_Survival | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
@@ -179,19 +162,19 @@
       "measurement_unit": "qualitative_statement",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Protective_or_Improved",
+      "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Computational ODE simulation (non-empirical; No_direct_specimen_observation)",
         "Z3_immune_effector_and_stressor_pathway": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "No_direct_specimen_observation"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39266581 field=verbatim_evidence_quote genes=TNFAIP3 pert=GOF_OE quote_sha256=77c8fbe95ab5e0def1d6b88f7fa8847e9214a8ba454781ca450868dd29d9d188]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39266581 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=77c8fbe95ab5e0def1d6b88f7fa8847e9214a8ba454781ca450868dd29d9d188]",
       "focal_arm_id": "pmid39266581_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -210,11 +193,11 @@
       "quote_source_dossier_pmid": "39266581",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "TNFAIP3 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "intervention_label": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
         "comparator_label": null,
         "endpoint_name": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Computational ODE simulation (non-empirical; No_direct_specimen_observation)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -222,7 +205,7 @@
     {
       "effect_id": "pmid39266581_eff3",
       "source_figure_or_table": "Fig. 3",
-      "focal_factor_X": "IFNg_IFNa_IL1b_TNFa_Cytokine_Challenge",
+      "focal_factor_X": "Computational ODE inflammation tipping-point model (non-empirical simulation)",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Cytokine_IFN_NFkB_or_ER_Stress_Survival | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
@@ -235,17 +218,17 @@
       "measurement_unit": "qualitative_statement",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Protective_or_Improved",
+      "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Computational ODE simulation (non-empirical; No_direct_specimen_observation)",
         "Z3_immune_effector_and_stressor_pathway": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "No_direct_specimen_observation"
       },
       "verbatim_evidence_quote": "The islets were exposed to increasing durations of IL-1β from (A) to (D).",
       "focal_arm_id": "pmid39266581_arm1",
@@ -270,7 +253,7 @@
         "comparator_label": null,
         "endpoint_name": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Computational ODE simulation (non-empirical; No_direct_specimen_observation)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -278,7 +261,7 @@
     {
       "effect_id": "pmid39266581_eff4",
       "source_figure_or_table": "Fig. 3",
-      "focal_factor_X": "TNFAIP3 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "Computational ODE inflammation tipping-point model (non-empirical simulation)",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -294,16 +277,16 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Computational ODE simulation (non-empirical; No_direct_specimen_observation)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "No_direct_specimen_observation"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39266581 field=verbatim_evidence_quote genes=TNFAIP3 pert=GOF_OE quote_sha256=a83f9230f3b102a25c4e2ab628bf362fd2b359f6885600a22c2dd2d0351384bd]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39266581 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=a83f9230f3b102a25c4e2ab628bf362fd2b359f6885600a22c2dd2d0351384bd]",
       "focal_arm_id": "pmid39266581_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -322,11 +305,11 @@
       "quote_source_dossier_pmid": "39266581",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "TNFAIP3 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "intervention_label": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Computational ODE simulation (non-empirical; No_direct_specimen_observation)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -334,7 +317,7 @@
     {
       "effect_id": "pmid39266581_eff5",
       "source_figure_or_table": "Fig. 4",
-      "focal_factor_X": "IFNg_IFNa_IL1b_TNFa_Cytokine_Challenge",
+      "focal_factor_X": "Computational ODE inflammation tipping-point model (non-empirical simulation)",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Cytokine_IFN_NFkB_or_ER_Stress_Survival | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
@@ -347,19 +330,19 @@
       "measurement_unit": "qualitative_statement",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Deleterious_or_Impaired",
+      "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Computational ODE simulation (non-empirical; No_direct_specimen_observation)",
         "Z3_immune_effector_and_stressor_pathway": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "No_direct_specimen_observation"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39266581 field=verbatim_evidence_quote genes=TNFAIP3 pert=NONE quote_sha256=4d2a1eb166a40c2b61ea2286246328d34d517dc550fa17bed0312a73f2c06d02]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39266581 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=4d2a1eb166a40c2b61ea2286246328d34d517dc550fa17bed0312a73f2c06d02]",
       "focal_arm_id": "pmid39266581_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -382,7 +365,7 @@
         "comparator_label": null,
         "endpoint_name": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Computational ODE simulation (non-empirical; No_direct_specimen_observation)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -390,7 +373,7 @@
     {
       "effect_id": "pmid39266581_eff6",
       "source_figure_or_table": "Fig. 4",
-      "focal_factor_X": "TNFAIP3 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "Computational ODE inflammation tipping-point model (non-empirical simulation)",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=%]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -403,19 +386,19 @@
       "measurement_unit": "%",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Protective_or_Improved",
+      "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Computational ODE simulation (non-empirical; No_direct_specimen_observation)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "No_direct_specimen_observation"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39266581 field=verbatim_evidence_quote genes=TNFAIP3 pert=GOF_OE quote_sha256=efa7cdb1f7cdcaff1b1bea06d0c965c1087b052e3ac7c19dc6db89c7bc42a78e]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39266581 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=efa7cdb1f7cdcaff1b1bea06d0c965c1087b052e3ac7c19dc6db89c7bc42a78e]",
       "focal_arm_id": "pmid39266581_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -434,11 +417,11 @@
       "quote_source_dossier_pmid": "39266581",
       "statistic_type": "single_arm_descriptive_only",
       "contrast_metadata": {
-        "intervention_label": "TNFAIP3 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "intervention_label": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Computational ODE simulation (non-empirical; No_direct_specimen_observation)",
         "units": "%",
         "contrast_type": "single_arm_descriptive_only"
       }
@@ -446,7 +429,7 @@
     {
       "effect_id": "pmid39266581_eff7",
       "source_figure_or_table": "Fig. 4",
-      "focal_factor_X": "TNFAIP3 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "Computational ODE inflammation tipping-point model (non-empirical simulation)",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=%]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -459,19 +442,19 @@
       "measurement_unit": "%",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Protective_or_Improved",
+      "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Computational ODE simulation (non-empirical; No_direct_specimen_observation)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "No_direct_specimen_observation"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39266581 field=verbatim_evidence_quote genes=TNFAIP3 pert=GOF_OE quote_sha256=e35247bd234946c41e9d7479a9d19e3388af0c41254a3ff4214ecc93b4908e79]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39266581 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=e35247bd234946c41e9d7479a9d19e3388af0c41254a3ff4214ecc93b4908e79]",
       "focal_arm_id": "pmid39266581_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -490,11 +473,11 @@
       "quote_source_dossier_pmid": "39266581",
       "statistic_type": "single_arm_descriptive_only",
       "contrast_metadata": {
-        "intervention_label": "TNFAIP3 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "intervention_label": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Computational ODE simulation (non-empirical; No_direct_specimen_observation)",
         "units": "%",
         "contrast_type": "single_arm_descriptive_only"
       }
@@ -502,7 +485,7 @@
     {
       "effect_id": "pmid39266581_eff8",
       "source_figure_or_table": "Fig. 5",
-      "focal_factor_X": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
+      "focal_factor_X": "Computational ODE inflammation tipping-point model (non-empirical simulation)",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -515,19 +498,19 @@
       "measurement_unit": "qualitative_statement",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Protective_or_Improved",
+      "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Computational ODE simulation (non-empirical; No_direct_specimen_observation)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "No_direct_specimen_observation"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39266581 field=verbatim_evidence_quote genes=TNFAIP3 pert=NONE quote_sha256=74de35f61b0039e5e7400f97bbd6cdeabaab5de541ff1f76dd4a55b7f2128cf4]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39266581 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=74de35f61b0039e5e7400f97bbd6cdeabaab5de541ff1f76dd4a55b7f2128cf4]",
       "focal_arm_id": "pmid39266581_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -550,7 +533,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Computational ODE simulation (non-empirical; No_direct_specimen_observation)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -560,7 +543,7 @@
     {
       "interaction_id": "pmid39266581_int1",
       "source_figure_or_table": "Fig. 6",
-      "focal_factor_X": "TNFAIP3 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
       "modifier_variable_Z": "Condition_1 vs. Condition_2",
       "modifier_class": "Z2_Genetic_Background_Zygosity_or_Surface_MFI_Dose",
@@ -573,7 +556,7 @@
     {
       "interaction_id": "pmid39266581_int2",
       "source_figure_or_table": "Results para 4",
-      "focal_factor_X": "TNFAIP3 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "TNFAIP3_A20_NFkB_JNK_Brake",
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
       "modifier_variable_Z": "Condition_1 vs. TNFAIP3_A20_NFkB_JNK_Brake",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",
@@ -656,7 +639,7 @@
     "collateral_and_pleiotropic_findings": [],
     "residual_failure_and_escape_vectors": [
       {
-        "arm_or_intervention": "TNFAIP3 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "arm_or_intervention": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
         "residual_loss_or_limitation": "[REDACTED_NON_OA_EXCERPT: see PMID:39266581 field=omitted_text quote_sha256=64914f9ce920deee0b05badf1d84fde0bf0e87f55e24ab3f8c958e058ae49d20]",
         "escape_mechanism_identified": "[REDACTED_NON_OA_EXCERPT: see PMID:39266581 field=omitted_text quote_sha256=31f1a18626d3cc828aec1c691325f12ae9a31c66ca5029644f245737404b6d79]",
         "complementary_lever_needed": "Empirical head-to-head comparison required"
@@ -668,7 +651,7 @@
         "complementary_lever_needed": "Empirical head-to-head comparison required"
       },
       {
-        "arm_or_intervention": "TNFAIP3 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "arm_or_intervention": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
         "residual_loss_or_limitation": "[REDACTED_NON_OA_EXCERPT: see PMID:39266581 field=omitted_text quote_sha256=fd7042ad2e877b846fbb2c883027870c927997dc935bbd86eabef103be806c40]",
         "escape_mechanism_identified": "[REDACTED_NON_OA_EXCERPT: see PMID:39266581 field=omitted_text quote_sha256=89e3c7da8932b516669f9d039aed1f5001ad56826d4e30090ab699745ec75cf9]",
         "complementary_lever_needed": "Empirical head-to-head comparison required"

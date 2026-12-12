@@ -65,9 +65,9 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 EXPECTED_DEC114_DT_SHA256 = "1699fa9bd04dedebd4e4846c75a4b72db10d18ec9f06d80e6004fbf37177299f"
 EXPECTED_DEC114_PB_SHA256 = "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8"
-EXPECTED_PARETO_SHA256 = "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40"
+EXPECTED_PARETO_SHA256 = "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea"
 EXPECTED_IIP0034_PORTFOLIO_SHA256 = "3ed4d53f1756b8b8615fbbc4e9a15755b9ab4968d206da61160eeb04d833cd45"
-EXPECTED_IIP0034_VERIF_SHA256 = "e54c7ee4759267befd8f77fc6dd47a72452e2e1c39c1a103bf00281db39f97f1"
+EXPECTED_IIP0034_VERIF_SHA256 = "1dfcb31aecddcb241ce3d272b6ef452dc36b82a41a1248c3d148eb32a1991cd4"
 EXPECTED_LIMS_SHA256 = {
     "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
     "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
@@ -2069,7 +2069,7 @@ def test_06_ring1_604_studies_celltype_grounding_and_frozen_studies() -> None:
     assert "41201433" not in docs, "Jetley 41201433 stays in CEG M0051 + dossier cache only so Layer-1 Pareto remains 0-byte identical"
     assert sum(len(d.get("arms", [])) for d in docs.values()) == 783
     assert sum(1 for d in docs.values() for a in d.get("arms", []) if a.get("is_reference_control") is True) == 87
-    assert sum(len(a.get("gate2_3_4_genetic_and_epitope_edits", [])) for d in docs.values() for a in d.get("arms", [])) == 261
+    assert sum(len(a.get("gate2_3_4_genetic_and_epitope_edits", [])) for d in docs.values() for a in d.get("arms", [])) == 244
     assert sum(len(d.get("atomic_effects", [])) for d in docs.values()) == 3220
 
     # Grounding & structured challenge/edit checks (Amdare non-islet T-cell line peptide assay,
@@ -2121,7 +2121,7 @@ def test_06_ring1_604_studies_celltype_grounding_and_frozen_studies() -> None:
     # Frozen studies 17375075 & 39571901 untouched (strictly in full private repo checkouts, NOT dossier-augmented public bundles!)
     if (ROOT / "data" / "dossiers").is_dir() and not (ROOT / ".openislet_public_bundle").is_file():
         assert hashlib.sha256((ROOT / "data" / "extracted" / "17375075.json").read_bytes()).hexdigest() == "b8decbb5b7ef6807b9ed53eddee4159c98d524200dbbfb8601d0dcf02f5ea3b5"
-        assert hashlib.sha256((ROOT / "data" / "extracted" / "39571901.json").read_bytes()).hexdigest() == "73d155458b30d631326a5362403e8fa30d03a92a93dbcf44da960e686a3998f1"
+        assert hashlib.sha256((ROOT / "data" / "extracted" / "39571901.json").read_bytes()).hexdigest() == "35bd5ea1723104c4464d759b97e7d16eec70bca78a310239d5b9d0d124187289"
 
 
 def test_07_ceg_1182_typed_arms_crosslink_provenance_and_sourceguard(tmp_path: Path) -> None:
@@ -2489,7 +2489,7 @@ def test_08_schema_2160_stack_invariance_lims_0byte_and_public_reexport(tmp_path
     elig_rec = l1_led["corpus_eligibility"]["ring1_corpus_count_reconciliation"]
     assert elig_rec["validated_studies_total"] == 642
     assert elig_rec["active_deduplicated_studies_total"] == 627
-    assert elig_rec["strict_active_peer_reviewed_empirical_studies_total"] == 604
+    assert elig_rec["strict_active_peer_reviewed_empirical_studies_total"] == 600
 
     # Protected LIMS 0-byte invariance & untouched 366 / 77 / 122 counts
     for rel, exp_sha in EXPECTED_LIMS_SHA256.items():

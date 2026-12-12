@@ -10,9 +10,9 @@ print("1. MW-C3 BIOPHYSICS: SECOND-PULSE DURABILITY (net2/net1) & OCR MARGIN")
 print("=" * 78)
 
 # Re-verify second-pulse carryover under physiological beta-cell shutoff lag tau_shutoff (min)
-# Reference traces from primary-islet perifusion audit / Veres 2019 (PMID:31068696):
+# Illustrative assumptions only. Veres 2019 (PMID:31068696) supplies qualitative context.
 #   target1: L1=10.30, H1=49.30 (SI1=4.786), L2=6.64, H2=13.99 (SI2=2.107), net1=39.00, net2=7.35 -> net2/net1 = 0.1885
-#   age1w3:  net2/net1 = 0.780, SI2_free = 3.30
+#   age1w3: assumed net2/net1 = 0.780 with the same L2_base and net1 as target1.
 # Simple exact first-order cellular shutoff carryover into a 15-min Low2 washout window (Rule S8 / IIP-0029):
 #   Mean excess secretion during Low2 of duration T_L2 = 15 min from step-down of net1 with time constant tau:
 #   carryover_L2 = net1 * (tau / T_L2) * (1 - exp(-T_L2 / tau))

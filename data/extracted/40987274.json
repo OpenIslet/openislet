@@ -11,18 +11,19 @@
     "senior_author": "Berggren PO",
     "pub_year": 2025,
     "journal": "Developmental cell",
-    "source_text_type": "Abstract_Only",
+    "source_text_type": "Review_or_Commentary",
     "pillars_covered": [
       "Pillar1_Differentiation_Maturation_Cytoarchitecture",
       "Pillar4_Engraftment_Vascularization_Oxygenation_Devices"
     ],
-    "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+    "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only",
+    "evidence_scope_limits": "NON_EMPIRICAL_REVIEW_OR_COMMENTARY: Zero-weighted narrative review/commentary (excluded from empirical denominators 618 active / 600 strict peer-reviewed, cross-study graph, and Layer-1 supporting_pmids; structural arms/effects retained at Z8='No_direct_specimen_observation' for raw 642-record auditability)."
   },
   "screening_decision": {
-    "included": true,
+    "included": false,
     "is_crispr_or_high_throughput_screen": false,
     "screen_library_size_genes": null,
-    "exclusion_reason": null
+    "exclusion_reason": "Review_Editorial_or_Commentary"
   },
   "arms": [
     {
@@ -32,11 +33,11 @@
       "sample_size_n": null,
       "sample_size_unit": null,
       "gate1_substrate_and_differentiation": {
-        "cell_source_class": "hPSC_Derived_Unspecified_Line",
+        "cell_source_class": "Unspecified_In_Source_Abstract",
         "cell_line_id": null,
         "donor_hla_profile": null,
         "protocol_backbone": null,
-        "canonical_differentiation_stage_evaluated": "InVivo_Engrafted_Maturation",
+        "canonical_differentiation_stage_evaluated": null,
         "stage_small_molecules_and_factors": [],
         "cluster_mean_diameter_um": null,
         "pct_nkx6_1_cpeptide_double_pos": null,
@@ -108,14 +109,14 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "InVivo_Engrafted_Maturation",
-        "Z2_genetic_background_and_allelic_dose": "hPSC_Derived_Unspecified_Line",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Narrative review or commentary (zero specimen weight)",
         "Z3_immune_effector_and_stressor_pathway": "Hypoxia_72h_or_Vascular_Inosculation",
         "Z4_metabolic_and_glucose_load_state": "Reported in study",
         "Z5_cytoarchitecture_and_cluster_diameter": "Islet / beta-cell preparation",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Reported in study",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "No_direct_specimen_observation"
       },
       "verbatim_evidence_quote": "In this issue of Developmental Cell, Jun, Nguyen-Ngoc et al.",
       "focal_arm_id": "pmid40987274_arm1",
@@ -140,7 +141,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "hPSC_Derived_Unspecified_Line (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Narrative review or commentary (No_direct_specimen_observation)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }

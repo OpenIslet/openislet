@@ -4,8 +4,8 @@
   "contribution_id": "IIP-0068",
   "decision_id": "DEC-149",
   "overall_status": "PASSED",
-  "self_tests_passed": 32,
-  "self_tests_total": 32,
+  "self_tests_passed": 33,
+  "self_tests_total": 33,
   "live_odds_delta_pp": 0.0,
   "zero_lims_touch_wetlab_contract_not_imported": true,
   "side_contract_sha256": "4078b1b035e967710fa06ce09746faebd601ad82a12b54eb497b347c3d7bbd7a",
@@ -169,6 +169,11 @@
       "test": "T32_rem08_gate36_enforces_gate45_producer_and_parta_u95",
       "passed": true,
       "detail": "leg=FAIL, u95=FAIL"
+    },
+    {
+      "test": "T33_r2_math_02_gate30_cohort_pairing_and_attrition_bridge",
+      "passed": true,
+      "detail": "ok=PASS_GATE_45_STRATIFIED_DEBRIS_RECALL_AND_BRIDGE, bad=HOLD_INVALID_OR_MISSING_INPUT"
     }
   ]
 }

@@ -18,7 +18,7 @@ Verifies:
      and 6 Open Track arms (Open-S, Open-N, Open-C, Open-M, O-miR-Open, Arm-Z-Open-EP) against
      `data/protocols/blueprint_spec_registry.json` + `data/extracted/ws7_open80_receipt.json`.
   4. Frozen LIMS (scripts/wetlab_contract.py SHA 6bb39555...), Layer-1 Pareto SHA, and exact
-     release-wide Idea Graveyard totals (10 grid + 33 off-grid = 43).
+     release-wide Idea Graveyard totals from release_wide_registry_invariants.
   5. Provenance anchors for comparator notes (IIP-0046, IIP-0054, IIP-0037, IIP-0047, IIP-0049)
      and the 31 merged + 4 declined community IIP provenance registry.
   6. Shadow-mode release-bundle consistency evaluation with lossless cross-envelope adapters,
@@ -1254,6 +1254,8 @@ def _validate_track2_gate_fields(
                 errs.append(f"{tag}_THYMOGLOBULINE_REGIMEN_ID_INVALID ({reg_id!r})")
             if rec.get("gate30_atg_xreact_passed") is not True:
                 errs.append(f"{tag}_GATE30_ATG_XREACT_NOT_PASSED ({rec.get('gate30_atg_xreact_passed')!r})")
+            if not _is_hex64(rec.get("gate30_atg_xreact_sha256")):
+                errs.append(f"{tag}_MISSING_OR_INVALID_GATE30_ATG_XREACT_SHA256")
             if "declared_drug" in rec:
                 dd = rec["declared_drug"]
                 if not _is_unpadded_nonempty_str(dd) or _norm_token(dd) not in GATE50_ALLOWED_THYMOGLOBULINE_DRUGS_NORM:
@@ -1483,6 +1485,53 @@ def _is_wave7_content_receipt(
     )
 
 
+def adapt_gate30_atg_xreact(result: dict[str, Any]) -> dict[str, Any]:
+    """Inspect one unmodified IIP-0042 result without substituting it for GATE-30.
+
+    The digest covers canonical JSON for the complete output. It binds the two
+    receipts to the same content but cannot authenticate its source or custody.
+    """
+    if not isinstance(result, dict) or result.get("gate_id") != "GATE_30_ATG_XREACT":
+        raise ValueError("Expected GATE_30_ATG_XREACT producer output")
+    _validate_strict_finite_json(result, "gate30_atg_xreact_result")
+    count = result.get("lots_evaluated")
+    lots = result.get("per_lot_verdicts")
+    passed = (
+        result.get("verdict") == "PASS"
+        and result.get("controls_valid") is True
+        and result.get("reasons") == []
+        and _is_strict_int(count) and count >= 2
+        and isinstance(lots, dict) and len(lots) == count
+        and all(
+            _is_unpadded_nonempty_str(key) and isinstance(row, dict) and row.get("lot_verdict") == "PASS"
+            for key, row in lots.items()
+        )
+        and result.get("release_authorizing", False) is False
+    )
+    return {
+        "gate_id": "GATE_30_ATG_XREACT",
+        "parent_gate_id": "GATE-30",
+        "decision_passes": passed,
+        "producer_output_sha256": _sha256_bytes(_canonical_json(result).encode("utf-8")),
+        "release_authorizing": False,
+        "authority_scope": "SHADOW_DIAGNOSTIC_ONLY",
+    }
+
+
+def _gate31_component_passed(record: dict[str, Any]) -> bool:
+    """Only a DEC-134 component qualification can support the GATE-44 co-check."""
+    return (
+        record.get("verdict") == "PASS_GATE_31_COUPLED_CAO2_LOT"
+        and record.get("policy_decision_id") == "DEC-134"
+        and record.get("authority_decision_id") == "DEC-166"
+        and record.get("authority_scope") == "COMPONENT_QUALIFICATION_ONLY"
+        and record.get("component_qualification_passed") is True
+        and record.get("release_authorizing") is False
+        and _is_strict_int(record.get("exit_code"))
+        and record["exit_code"] == 0
+    )
+
+
 def adapt_gate_envelope(raw_receipt: dict[str, Any], topology: dict[str, Any]) -> dict[str, Any]:
     """
     Losslessly normalize any supported OpenIslet gate receipt envelope
@@ -1530,6 +1579,8 @@ def adapt_gate_envelope(raw_receipt: dict[str, Any], topology: dict[str, Any]) -
             )
         gate_id = present_norm_ids[0]
 
+    if gate_id == "GATE_30_ATG_XREACT":
+        raise ValueError("GATE_30_ATG_XREACT is subgate evidence only. Attach gate30_atg_xreact_result to GATE-30.")
     if gate_id not in gates_by_id:
         raise ValueError(f"Unregistered gate_id in receipt: {gate_id!r}")
     gate_meta = gates_by_id[gate_id]
@@ -1557,6 +1608,17 @@ def adapt_gate_envelope(raw_receipt: dict[str, Any], topology: dict[str, Any]) -
 
     # Lossless cross-envelope field normalization (fail closed on conflicting alias pairs)
     normalized_payload = dict(raw_receipt)
+
+    xreact = None
+    if "gate30_atg_xreact_result" in raw_receipt:
+        if gate_id != "GATE-30":
+            scope_violations.append(f"{gate_id}: ATG_XREACT_RESULT_REQUIRES_GATE-30_PARENT")
+        else:
+            xreact = adapt_gate30_atg_xreact(raw_receipt["gate30_atg_xreact_result"])
+            if not xreact["decision_passes"]:
+                scope_violations.append("GATE-30_ATG_XREACT_SUBGATE_NOT_PASSING")
+            if raw_receipt.get("gate30_atg_xreact_sha256") != xreact["producer_output_sha256"]:
+                scope_violations.append("GATE-30_ATG_XREACT_RESULT_SHA256_MISMATCH")
 
     # S2-HIGH-01 + S3-MEDIUM-01: Surface & strictly type-check canonical Wave-7 GATE-42["foundry_v2_gate36_evidence"]
     fv2_ev: dict[str, Any] | None = None
@@ -1770,11 +1832,12 @@ def adapt_gate_envelope(raw_receipt: dict[str, Any], topology: dict[str, Any]) -
             )
         )
 
-    # HIGH-03 + HIGH-08 + MEDIUM-01: Check ALL decision/status/verdict/pass/exit_code keys strictly
+    # HIGH-03 + HIGH-08 + MEDIUM-01 + R2-GATES-02: Check ALL decision/status/verdict/pass/exit_code keys strictly
     all_decision_keys = (
         "decision",
         "status",
         "verdict",
+        "composite_verdict",
         "single_stratum_status",
         "cuff_humoral_and_safety_status",
         "cuff_humoral_and_hepatocyte_gate_status",
@@ -1849,6 +1912,22 @@ def adapt_gate_envelope(raw_receipt: dict[str, Any], topology: dict[str, Any]) -
             identity_containers.append(("derived_summary.assay_identity", derived_summary["assay_identity"]))
     if fv2_ev is not None:
         identity_containers.append(("foundry_v2_gate36_evidence", fv2_ev))
+    # R2-GATES-02: Normalize native GATE-0V lot_binding (lot_id, product_variant_id -> product_id, mcb_id -> bank_id)
+    if gate_id == "GATE-0V" and isinstance(raw_receipt.get("lot_binding"), dict):
+        lb = raw_receipt["lot_binding"]
+        lb_norm: dict[str, Any] = {}
+        if "lot_id" in lb and lb["lot_id"] is not None:
+            lb_norm["lot_id"] = lb["lot_id"]
+        if "product_id" in lb and lb["product_id"] is not None:
+            lb_norm["product_id"] = lb["product_id"]
+        elif "product_variant_id" in lb and lb["product_variant_id"] is not None:
+            lb_norm["product_id"] = lb["product_variant_id"]
+        if "bank_id" in lb and lb["bank_id"] is not None:
+            lb_norm["bank_id"] = lb["bank_id"]
+        elif "mcb_id" in lb and lb["mcb_id"] is not None:
+            lb_norm["bank_id"] = lb["mcb_id"]
+        if lb_norm:
+            identity_containers.append(("lot_binding", lb_norm))
 
     resolved_identities: dict[str, str] = {}
     for id_field in ("lot_id", "product_id", "bank_id", "evidence_tier"):
@@ -1956,6 +2035,8 @@ def adapt_gate_envelope(raw_receipt: dict[str, Any], topology: dict[str, Any]) -
             )
 
     # HIGH-04 + HIGH-12 + S2-HIGH-02: Enforce release_authorizing, promotion_authorized, physical_qualification_complete, modeled_qualification_only
+    if gate_id == "GATE-31" and any_passing_decision and not _gate31_component_passed(raw_receipt):
+        scope_violations.append("GATE-31: DEC134_COMPONENT_QUALIFICATION_NOT_CONFIRMED")
     claimed_release = raw_receipt.get("release_authorizing")
     if "release_authorizing" in raw_receipt and not isinstance(claimed_release, bool):
         scope_violations.append(f"{gate_id}: release_authorizing must be strict bool")
@@ -2061,6 +2142,7 @@ def adapt_gate_envelope(raw_receipt: dict[str, Any], topology: dict[str, Any]) -
         "scope_promotion_blocked": True,
         "scope_violations": scope_violations,
         "raw_payload_keys_preserved": sorted(normalized_payload.keys()),
+        "gate30_atg_xreact": xreact,
         "normalized_payload": normalized_payload,
         "shadow_authority_scope": "SHADOW_DIAGNOSTIC_ONLY",
         "release_authorizing": False,
@@ -2468,7 +2550,9 @@ def compute_required_gates(
     route_id: str,
     optional_modules: list[str] | tuple[str, ...] = (),
     product_id: str | None = None,
+    historical_replay: bool = False,
 ) -> dict[str, Any]:
+    """Resolve current modules by default. Archival requests are diagnostic only."""
     if not isinstance(arm_code, str) or not arm_code.strip():
         raise ValueError(f"Unknown canonical arm_code: {arm_code!r}")
     if arm_code != arm_code.strip():
@@ -2505,6 +2589,10 @@ def compute_required_gates(
     clean_mods: list[str] = []
     forbidden_mods = set(arm_spec.get("forbidden_modules", []))
     opt_map = arm_spec.get("optional_module_gates", {})
+    overlay = topology["historical_replay_overlay"]
+    retired = overlay["module_gates"] if arm_clean in overlay["allowed_arms"] else {}
+    module_scopes: dict[str, dict[str, str]] = {}
+    forbidden_gates = set(arm_spec.get("forbidden_gates", []))
 
     for m in optional_modules:
         if not isinstance(m, str) or not m.strip():
@@ -2521,9 +2609,35 @@ def compute_required_gates(
         if mc in forbidden_mods:
             violations.append(f"FORBIDDEN_MODULE_ON_ARM_{arm_clean}: {mc}")
             continue
-        if mc not in opt_map:
+        if mc not in opt_map and mc not in retired:
             violations.append(f"UNKNOWN_OR_UNELIGIBLE_OPTIONAL_MODULE_FOR_ARM_{arm_clean}: {mc}")
             continue
+        is_retired = mc in retired
+        if is_retired and historical_replay is not True:
+            violations.append(f"RETIRED_MODULE_HISTORICAL_REPLAY_ONLY: {mc} ({overlay['retired_by']})")
+        if mc in topology["wave7_module_scopes"]:
+            scope = topology["wave7_module_scopes"][mc]
+            routes = topology["wave7_route_tracks"][scope["route_family"]].get(arm_clean, {})
+            if route_clean not in routes:
+                violations.append(f"MODULE_ROUTE_NOT_ALLOWED: {mc} arm={arm_clean} route={route_clean}")
+                continue
+            scope_entry: dict[str, Any] = {"policy": scope["policy"], "route_track": routes[route_clean]}
+            if mc == "DEUCRAVACITINIB_TYK2":
+                # R2-GATES-04: Reconcile DEC-154 current contingency-eligible pairs ((Y, R3P), (B, R2))
+                # matching ELIGIBLE_TRACK1_COATED_PAIRS in verify_iip0072 vs historical/sensitivity coating routes
+                is_dec154_contingency = (arm_clean, route_clean) in (("Y", "R3P"), ("B", "R2"))
+                scope_entry["dec154_current_contingency_eligible"] = is_dec154_contingency
+                scope_entry["dec154_eligibility_tier"] = (
+                    "DEC154_ACTIVE_CONTINGENCY_PAIR"
+                    if is_dec154_contingency
+                    else "HISTORICAL_OR_SENSITIVITY_COATING_ROUTE_ONLY"
+                )
+            module_scopes[mc] = scope_entry
+        if is_retired:
+            if historical_replay is not True:
+                continue
+            if mc == "PIRFENIDONE_H4":
+                forbidden_gates.discard("GATE-40")
         clean_mods.append(mc)
 
     req: set[str] = set(arm_spec["required_base_gates"])
@@ -2545,7 +2659,7 @@ def compute_required_gates(
             req.update(arm_spec.get("v090_candidate_extra_gates", []))
     req.update(arm_spec.get("route_conditional_gates", {}).get(route_clean, []))
     for mc in clean_mods:
-        req.update(opt_map[mc])
+        req.update(retired[mc] if mc in retired else opt_map[mc])
 
     return {
         "arm_code": arm_clean,
@@ -2553,15 +2667,20 @@ def compute_required_gates(
         "route_id": route_clean,
         "optional_modules": sorted(clean_mods),
         "required_gates": sorted(req),
-        "forbidden_gates": sorted(arm_spec.get("forbidden_gates", [])),
+        "forbidden_gates": sorted(forbidden_gates),
+        "historical_replay": historical_replay is True,
+        "wave7_module_scopes": module_scopes,
         "design_a_firewall_active": bool(arm_spec.get("design_a_zero_drug_zero_additional_biologic_firewall", False)),
         "violations": violations,
     }
 
 
-def evaluate_release_bundle(bundle: dict[str, Any], topology: dict[str, Any]) -> dict[str, Any]:
+def evaluate_release_bundle(
+    bundle: dict[str, Any], topology: dict[str, Any], *, historical_replay: bool = False,
+) -> dict[str, Any]:
     """
     Shadow-mode cross-gate release bundle evaluator.
+    Explicit historical replay can never pass, even with complete receipts.
     Always emits release_authorizing=False and authority_scope='SHADOW_DIAGNOSTIC_ONLY'.
     """
     if not isinstance(bundle, dict):
@@ -2596,6 +2715,8 @@ def evaluate_release_bundle(bundle: dict[str, Any], topology: dict[str, Any]) ->
 
     hard_violations: list[str] = []
     hold_reasons: list[str] = []
+    if historical_replay is True:
+        hold_reasons.append("DEC154_HISTORICAL_REPLAY_ONLY")
 
     if exact_arm is None and ci_arm is not None:
         hard_violations.append(
@@ -2656,8 +2777,14 @@ def evaluate_release_bundle(bundle: dict[str, Any], topology: dict[str, Any]) ->
             route_id=route_id,
             optional_modules=optional_modules_safe,
             product_id=product_id if product_id in allowed_pids else None,
+            historical_replay=historical_replay,
         )
         hard_violations.extend(req_info["violations"])
+        if "DEUCRAVACITINIB_TYK2" in req_info["optional_modules"]:
+            hold_reasons.append("GATE-41_TRACK1_COLD_STORAGE_CONTINGENCY_ONLY")
+            g41_scope = req_info["wave7_module_scopes"].get("DEUCRAVACITINIB_TYK2", {})
+            if g41_scope.get("dec154_current_contingency_eligible") is False:
+                hold_reasons.append("GATE-41_NON_CONTINGENCY_HISTORICAL_OR_SENSITIVITY_ROUTE")
 
     adapted_by_gate: dict[str, dict[str, Any]] = {}
     gate36_by_slot: dict[str, dict[str, Any]] = {}
@@ -2873,6 +3000,12 @@ def evaluate_release_bundle(bundle: dict[str, Any], topology: dict[str, Any]) ->
                     hard_violations.append(
                         "GATE-50_MELD_ATG_ACTIVE_MISSING_MANDATORY_GATE-30_ATG_XREACT"
                     )
+                else:
+                    xreact = adapted_by_gate["GATE-30"]["gate30_atg_xreact"]
+                    if xreact is None:
+                        hard_violations.append("GATE-30_MISSING_ATG_XREACT_RESULT")
+                    elif p50.get("gate30_atg_xreact_sha256") != xreact["producer_output_sha256"]:
+                        hard_violations.append("GATE-50_GATE30_ATG_XREACT_SHA256_MISMATCH")
             elif meld_atg_mod_declared:
                 hard_violations.append(
                     "MELD_ATG_THYMOGLOBULINE_MODULE_DECLARED_WITHOUT_GATE-50_ACTIVE_CONSENT"
@@ -2955,10 +3088,8 @@ def evaluate_release_bundle(bundle: dict[str, Any], topology: dict[str, Any]) ->
                             co_ec = co_blk.get("exit_code")
                             if isinstance(co_ec, bool) or not isinstance(co_ec, int) or co_ec != 0:
                                 hard_violations.append(f"GATE44_DIAGNOSTICS_COCHECK_EXIT_CODE_FAILED: exit_code={co_ec!r}")
-                            if "release_authorizing" in co_blk and co_blk["release_authorizing"] is not True:
-                                hard_violations.append(
-                                    f"GATE44_DIAGNOSTICS_COCHECK_RELEASE_AUTHORIZING_FALSE: {co_blk['release_authorizing']!r}"
-                                )
+                            if not _gate31_component_passed(co_blk):
+                                hard_violations.append("GATE44_DIAGNOSTICS_COCHECK_COMPONENT_NOT_QUALIFIED")
                             co_v = co_blk.get("verdict")
                             if not _is_unpadded_nonempty_str(co_v) or co_v not in PASSING_DECISIONS:
                                 hard_violations.append(f"GATE44_DIAGNOSTICS_COCHECK_VERDICT_NOT_PASSING: verdict={co_v!r}")
@@ -2973,9 +3104,9 @@ def evaluate_release_bundle(bundle: dict[str, Any], topology: dict[str, Any]) ->
                             for co_sk in ("component_scope", "authority_scope"):
                                 if co_sk in co_blk:
                                     co_sc = co_blk[co_sk]
-                                    if not _is_unpadded_nonempty_str(co_sc) or co_sc not in CLINICAL_RELEASE_SCOPES:
+                                    if co_sc != "COMPONENT_QUALIFICATION_ONLY":
                                         hard_violations.append(
-                                            f"GATE44_DIAGNOSTICS_COCHECK_NON_CLINICAL_SCOPE: {co_sk}={co_sc!r}"
+                                            f"GATE44_DIAGNOSTICS_COCHECK_INVALID_COMPONENT_SCOPE: {co_sk}={co_sc!r}"
                                         )
                             for co_list_k in ("hard_stops", "holds", "failures"):
                                 if co_list_k in co_blk:
@@ -3319,6 +3450,9 @@ def evaluate_release_bundle(bundle: dict[str, Any], topology: dict[str, Any]) ->
         for dk in sorted(disposition_source)
     }
 
+    if "GATE-30" in adapted_by_gate and adapted_by_gate["GATE-30"]["gate30_atg_xreact"] is not None:
+        per_gate_dispositions["GATE-30"]["gate30_atg_xreact"] = adapted_by_gate["GATE-30"]["gate30_atg_xreact"]
+
     if hard_violations:
         shadow_status = "SHADOW_FAIL_TOPOLOGY_OR_FIREWALL_VIOLATION"
         consistent = False
@@ -3339,6 +3473,8 @@ def evaluate_release_bundle(bundle: dict[str, Any], topology: dict[str, Any]) ->
         "product_id": product_id,
         "route_id": route_id,
         "optional_modules": req_info["optional_modules"],
+        "historical_replay": historical_replay is True,
+        "wave7_module_scopes": req_info.get("wave7_module_scopes", {}),
         "required_gates": req_info["required_gates"],
         "submitted_gates": sorted(adapted_by_gate.keys()),
         "shadow_bundle_consistent": consistent,
@@ -3399,6 +3535,15 @@ def _check_dag_acyclicity(gates: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _mk_xreact_fixture() -> dict[str, Any]:
+    """Synthetic wiring fixture only. Integration tests consume the full producer output."""
+    return {
+        "gate_id": "GATE_30_ATG_XREACT", "verdict": "PASS", "controls_valid": True,
+        "lots_evaluated": 2, "reasons": [],
+        "per_lot_verdicts": {lot: {"lot_verdict": "PASS"} for lot in ("LOT-A", "LOT-B")},
+    }
+
+
 def _mk_gate_receipt(
     gate_id: str,
     lot_id: str,
@@ -3429,7 +3574,15 @@ def _mk_gate_receipt(
     }
     if gate_source is not None:
         rec["gate_source"] = gate_source
-    if gate_id == "GATE-44":
+    if gate_id == "GATE-31":
+        if decision == "PASS":
+            rec["decision"] = "PASS_GATE_31_COUPLED_CAO2_LOT"
+        rec.update(
+            verdict=rec["decision"], exit_code=0, policy_decision_id="DEC-134",
+            authority_decision_id="DEC-166", component_qualification_passed=True,
+            release_authorizing=False,
+        )
+    elif gate_id == "GATE-44":
         rec["gate31_co_check_executed"] = True
         rec["gate31_co_check_passed"] = True
         rec["run_gate31_co_check"] = True
@@ -3501,6 +3654,7 @@ def _mk_gate_receipt(
             rec["thymoglobuline_meld_atg_active"] = True
             rec["regimen_id"] = TRACK2_THYMOGLOBULINE_CANONICAL_REGIMEN_ID
             rec["gate30_atg_xreact_passed"] = True
+            rec["gate30_atg_xreact_sha256"] = adapt_gate30_atg_xreact(_mk_xreact_fixture())["producer_output_sha256"]
         else:
             rec["thymoglobuline_meld_atg_active"] = False
     elif gate_id == "GATE-51":
@@ -3567,7 +3721,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         ("X", "ISLET1_DESIGN_X_V090", "R1", ["SHIELD", "CUFF_V2", "GY032_CHANNEL_C"]),
         ("Y", "ISLET1_DESIGN_Y_V3", "R4", ["SHIELD", "CUFF_V2"]),
         ("D", "ISLET1_DESIGN_D1B_LEAN_K2", "R4", ["SHIELD"]),
-        ("Z", "ISLET1_ARM_Z_ENSC_V090", "R4", ["SHIELD", "CUFF_V2", "PIRFENIDONE_H4"]),
+        ("Z", "ISLET1_ARM_Z_ENSC_V090", "R4", ["SHIELD", "CUFF_V2"]),
     ]
     for arm, pid, rt, mods in arm_cases:
         lot = f"LOT-SHADOW-{arm}-001"
@@ -4085,8 +4239,14 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
     dual_recs = [_mk_gate_receipt(g, dual_lot, "D-Open-v2", route_id="4A-OpenV3") for g in req_dual if g != "GATE-47"]
     dual_recs.append(_mk_gate_receipt("GATE-47", dual_lot, "D-Open-v2", gate_source="GATE-47-FTO-2026"))
     dual_recs.append(_mk_gate_receipt("GATE-47", dual_lot, "D-Open-v2", gate_source="GATE-47-4A-OPENV3"))
+    xreact_result = _mk_xreact_fixture()
+    xreact_digest = adapt_gate30_atg_xreact(xreact_result)["producer_output_sha256"]
     for r in dual_recs:
+        if r["gate_id"] == "GATE-30":
+            r["gate30_atg_xreact_result"] = xreact_result
+            r["gate30_atg_xreact_sha256"] = xreact_digest
         if r["gate_id"] == "GATE-50":
+            r["gate30_atg_xreact_sha256"] = xreact_digest
             r["thymoglobuline_meld_atg_active"] = True
             r["regimen_id"] = TRACK2_THYMOGLOBULINE_CANONICAL_REGIMEN_ID
             r["gate30_atg_xreact_passed"] = True
@@ -4580,6 +4740,23 @@ def verify_topology_integrity(repo_root: Path = ROOT) -> dict[str, Any]:
             if "GATE-52" not in forb_b or "GATE-52" in req_b:
                 errors.append(f"Non-cloak-free arm {arm_k} must forbid GATE-52 and not require it")
 
+    # DEC-154 removes these options from current planning, including on Track 1.
+    overlay = topology["historical_replay_overlay"]
+    if (
+        overlay.get("retired_by") != "DEC-154"
+        or overlay.get("release_authorizing") is not False
+        or set(overlay.get("allowed_arms", [])) != expected_ref_ids - {"A"}
+        or overlay.get("module_gates") != {"INS_L82I": ["GATE-36"], "PIRFENIDONE_H4": ["GATE-40"]}
+    ):
+        errors.append("Historical replay overlay disagrees with DEC-154")
+    legacy_ids = {g["gate_id"] for g in gates if g.get("legacy_only") is True}
+    g40 = next((g for g in gates if g["gate_id"] == "GATE-40"), {})
+    if (
+        legacy_ids != {"GATE-33", "GATE-40"} or legacy_ids != set(inv["legacy_only_gates"])
+        or g40.get("retired_by") != "DEC-154" or g40.get("forbidden_on_wave6_plus") is not True
+    ):
+        errors.append("Legacy gate registry must preserve DEC-136 and DEC-154 retirements")
+
     seen_arm_tokens_ci: dict[str, str] = {}
     for arm_k, a_spec in sorted(arm_matrix.items()):
         req_base = set(a_spec.get("required_base_gates", []))
@@ -4590,6 +4767,8 @@ def verify_topology_integrity(repo_root: Path = ROOT) -> dict[str, Any]:
         rcsg = a_spec.get("route_conditional_subgates", {})
         omg = a_spec.get("optional_module_gates", {})
         forb_mods = set(a_spec.get("forbidden_modules", []))
+        if set(omg) & set(overlay["module_gates"]) or "GATE-40" not in forb_set:
+            errors.append(f"Arm {arm_k} must exclude DEC-154 retirements from current plans")
 
         referenced_gates = set(req_base) | set(forb_set) | set(extra_v090)
         for gl in rcg.values():

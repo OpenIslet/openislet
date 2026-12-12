@@ -28,10 +28,10 @@ Verifies deterministically:
      bilayer multi-mesh 3D FVM (nx = 40, 60, 80) calling live OpenIslet l4 Newton-PCG solver:
        - PASS envelopes: Route 2 140 um staggered Design Z (Chr30 No-FBR & Chr35 15 um 3x FBR),
          Route 1 390 um CaO2 (nominal & coupled +10% OCR + 16.5 um standoff stress), Route 1 350 um
-         nominal & pure +10% OCR at fixed 15.0 um standoff (15.03-15.06 mmHg), and p95 = 70 um
-         on Route 1 390 um under pure +10% OCR at fixed 15.0 um standoff (15.21-15.24 mmHg).
+         nominal & pure +10% OCR at fixed 15.0 um standoff (15.03-15.06 mmHg), and max = 70 um
+         (8-site Type-7 p95 = 68.25 um) on Route 1 390 um under pure +10% OCR at fixed 15.0 um standoff (15.21-15.24 mmHg).
        - HOLD/FAIL proofs: Route 1 350 um under coupled +10% OCR + 16.5 um standoff (14.62-14.64 mmHg
-         < 15 mmHg), p95 = 70 um on Route 1 390 um under coupled +10% OCR + 16.5 um standoff
+         < 15 mmHg), max = 70 um (8-site Type-7 p95 = 68.25 um) on Route 1 390 um under coupled +10% OCR + 16.5 um standoff
          (14.89-14.93 mmHg < 15 mmHg), 160 um aligned backup (exact 1,500, fixed 104.16 um mold, and
          3.1464 cap), and unconstrained d_rms3 = 68 um mold overload (1,717.4 IEQ/cm^2).
        - Explicit Day-0 Avascular (k_perf = 0, D_gel_acute) vs Chronic Perfused separation.
@@ -189,15 +189,14 @@ def compute_type7_finite_sample_cubic_mean_bounds_iip0033(
     if not (d_min_f <= p05_f <= p95_f <= d_max_f):
         raise ValueError(f"Non-monotonic quantiles: d_min={d_min_f}, p05={p05_f}, p95={p95_f}, d_max={d_max_f}")
     if sample_n is None:
-        asymp_lb = (0.05 * (d_min_f ** 3) + 0.90 * (p05_f ** 3) + 0.05 * (p95_f ** 3)) ** (1.0 / 3.0)
-        asymp_ub = (0.05 * (p05_f ** 3) + 0.90 * (p95_f ** 3) + 0.05 * (d_max_f ** 3)) ** (1.0 / 3.0)
-        ext_lb_10k = ((9999.0 * (d_min_f ** 3) + 1.0 * (d_max_f ** 3)) / 10000.0) ** (1.0 / 3.0)
-        ext_ub_10k = ((1.0 * (d_min_f ** 3) + 9999.0 * (d_max_f ** 3)) / 10000.0) ** (1.0 / 3.0)
+        # R2-DOCS-03: Exact Type-7 finite-sample cubic-mean bounds depend on N; refusing to substitute
+        # an asymptotic/N=10,000 proxy that can exclude valid finite samples (e.g., N=18).
         return {
             "sample_n": None,
-            "feasible": True,
-            "d_rms3_lb": float(max(asymp_lb, ext_lb_10k)),
-            "d_rms3_ub": float(min(asymp_ub, ext_ub_10k)),
+            "feasible": None,
+            "status": "UNRESOLVED_SAMPLE_N_REQUIRED",
+            "d_rms3_lb": None,
+            "d_rms3_ub": None,
         }
     if isinstance(sample_n, bool) or not isinstance(sample_n, int) or sample_n < 2:
         raise ValueError(f"sample_n must be an integer >= 2 when provided, got {sample_n!r}")
@@ -1336,12 +1335,13 @@ def verify_fixed_pitch_bilayer_and_holds(meshes: Sequence[Tuple[int, int, int, i
     _d0_40_1x = avascular_runs[2]
     _d0_40_1097 = avascular_runs[3]
 
+    _mesh_phrase = "on all 3 meshes" if len(meshes) == 3 else f"on {len(meshes)} smoke mesh{'es' if len(meshes) != 1 else ''} (partial fast mode)"
     return {
         "fixed_pitch_um": round(fixed_pitch_um, 4),
         "nominal_loading_ieq_cm2": 1500.0,
         "route1_fvm_model_scope_note": (
             "Route 1 3D FVM runs model chronic vascularized hydrogel perfusion (k_perf = 0.1358 s^-1, zero active CaO2 source) "
-            "across both aligned and staggered 2-layer registries on all 3 meshes, and explicitly separate pure +10% OCR (15.0 um standoff) "
+            f"across both aligned and staggered 2-layer registries {_mesh_phrase}, and explicitly separate pure +10% OCR (15.0 um standoff) "
             "from coupled +10% OCR + 16.5 um standoff. On 8-site supercells, one-68 and one-70 tails carry cell maxima of 68.0/70.0 um and "
             "exact 8-site Type-7 p95 of 66.95/68.25 um (both serialized per run). Aggregate lot histogram tolerances (p05 >= 58, d_rms3 <= 65, "
             f"p95 <= 68, d_max <= 70, <= 1,500 IEQ/cm^2) are necessary-not-sufficient: segregated 8-site placement "
@@ -1519,6 +1519,7 @@ def verify_live_oq016_baseline() -> Dict[str, Any]:
 
 def build_verification_artifact(*, fast: bool = False) -> Dict[str, Any]:
     meshes = [(40, 28, 32, 78)] if fast else [(40, 28, 32, 78), (60, 42, 48, 78), (80, 56, 64, 78)]
+    full_3mesh = (not fast) and len(meshes) == 3
     return {
         "schema_version": "openislet_iip0033_bilayer_respirometry_verification_v0.8.0",
         "contribution_id": "IIP-0033",
@@ -1529,8 +1530,48 @@ def build_verification_artifact(*, fast: bool = False) -> Dict[str, Any]:
         "fixed_pitch_bilayer_and_holds": verify_fixed_pitch_bilayer_and_holds(meshes),
         "gy028_cylindrical_trap_anchors": verify_cylindrical_traps(),
         "oq016_live_baseline_parity": verify_live_oq016_baseline(),
-        "overall_status": "ALL_IIP0033_PHYSICS_AND_RESPIROMETRY_ASSERTIONS_PASSED",
+        "overall_status": (
+            "ALL_IIP0033_PHYSICS_AND_RESPIROMETRY_ASSERTIONS_PASSED"
+            if full_3mesh
+            else "SMOKE_SINGLE_MESH_ONLY"
+        ),
     }
+
+
+def _is_positive_int_iip0033(val: Any) -> bool:
+    return isinstance(val, int) and not isinstance(val, bool) and val > 0
+
+
+def _reconcile_historical_study_count_check(existing_raw: str, serialized: str) -> Tuple[bool, str]:
+    """REM-14 + R2-DOCS-06: Validate BOTH archived and fresh study-count pairs have exact positive-int +6 delta."""
+    existing_obj = json.loads(existing_raw)
+    fresh_obj = json.loads(serialized)
+    ex_oq = existing_obj.get("oq016_live_baseline_parity", {})
+    fr_oq = fresh_obj.get("oq016_live_baseline_parity", {})
+    if not (isinstance(ex_oq, dict) and isinstance(fr_oq, dict)):
+        return False, ""
+    ex_pre = ex_oq.get("pre_iip0033_studies_count")
+    ex_post = ex_oq.get("post_iip0033_studies_count")
+    fr_pre = fr_oq.get("pre_iip0033_studies_count")
+    fr_post = fr_oq.get("post_iip0033_studies_count")
+    if not (
+        _is_positive_int_iip0033(ex_pre)
+        and _is_positive_int_iip0033(ex_post)
+        and _is_positive_int_iip0033(fr_pre)
+        and _is_positive_int_iip0033(fr_post)
+        and (ex_post - ex_pre) == 6
+        and (fr_post - fr_pre) == 6
+        and fr_post >= ex_post
+    ):
+        return False, ""
+    ex_norm = json.loads(existing_raw)
+    fr_norm = json.loads(serialized)
+    for k in ("pre_iip0033_studies_count", "post_iip0033_studies_count"):
+        ex_norm["oq016_live_baseline_parity"].pop(k, None)
+        fr_norm["oq016_live_baseline_parity"].pop(k, None)
+    if ex_norm == fr_norm:
+        return True, f"live corpus={fr_post} vs historical pin={ex_post}"
+    return False, ""
 
 
 def main() -> None:
@@ -1541,6 +1582,12 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT_PATH, help="Output JSON path")
     args = parser.parse_args()
 
+    # R2-DOCS-05: Forbid --fast --write from overwriting the canonical 3-mesh verification artifact
+    if args.fast and args.write and args.out.expanduser().resolve() == DEFAULT_OUT_PATH.resolve():
+        raise SystemExit(
+            f"Refusing --fast --write to canonical {DEFAULT_OUT_PATH}; pass an explicit non-default --out path for smoke runs."
+        )
+
     payload = build_verification_artifact(fast=args.fast)
     serialized = json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     digest = hashlib.sha256(serialized.encode("utf-8")).hexdigest()
@@ -1548,7 +1595,7 @@ def main() -> None:
     if args.write:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(serialized, encoding="utf-8")
-        print(f"Wrote {args.out} (SHA-256: {digest}) — ALL ASSERTIONS PASSED.")
+        print(f"Wrote {args.out} (SHA-256: {digest}) — {payload['overall_status']}.")
     elif args.check:
         if not args.out.is_file():
             raise SystemExit(f"Missing verification artifact: {args.out}")
@@ -1556,31 +1603,13 @@ def main() -> None:
         if existing_raw == serialized:
             print(f"Verified exact match against {args.out} (SHA-256: {digest}) — PASS.")
             return
-        # REM-14: Decouple --check from additive live corpus study count growth (589 -> 642+) while enforcing
-        # exact parity on ALL physics, respirometry, GY-028, and 2,160-stack Layer-1 baseline fields AND
-        # proving exact 6-study IIP-0033 delta (post - pre == 6) and monotonic live corpus size (post >= disk_post).
-        existing_obj = json.loads(existing_raw)
-        fresh_obj = json.loads(serialized)
-        ex_oq = existing_obj.get("oq016_live_baseline_parity", {})
-        fr_oq = fresh_obj.get("oq016_live_baseline_parity", {})
-        if (
-            isinstance(ex_oq, dict)
-            and isinstance(fr_oq, dict)
-            and fr_oq.get("post_iip0033_studies_count", -1) - fr_oq.get("pre_iip0033_studies_count", -1) == 6
-            and fr_oq.get("post_iip0033_studies_count", -1) >= ex_oq.get("post_iip0033_studies_count", 0)
-        ):
-            ex_norm = json.loads(existing_raw)
-            fr_norm = json.loads(serialized)
-            for k in ("pre_iip0033_studies_count", "post_iip0033_studies_count"):
-                ex_norm["oq016_live_baseline_parity"].pop(k, None)
-                fr_norm["oq016_live_baseline_parity"].pop(k, None)
-            if ex_norm == fr_norm:
-                print(
-                    f"Verified exact physics & Layer-1 parity against {args.out} "
-                    f"(live corpus={fr_oq['post_iip0033_studies_count']} vs historical pin={ex_oq['post_iip0033_studies_count']}; "
-                    f"IIP-0033 6-study delta verified, 0 mutated stacks) — PASS."
-                )
-                return
+        ok_hist, hist_msg = _reconcile_historical_study_count_check(existing_raw, serialized)
+        if ok_hist:
+            print(
+                f"Verified exact physics & Layer-1 parity against {args.out} "
+                f"({hist_msg}; IIP-0033 6-study delta verified, 0 mutated stacks) — PASS."
+            )
+            return
         raise SystemExit(f"Artifact drift detected vs {args.out} (computed SHA-256: {digest})")
     else:
         print(f"IIP-0033 deterministic replay passed (SHA-256: {digest}; meshes={payload['mesh_schedule']}).")

@@ -50,7 +50,7 @@
     "fasta_sha256": "e64235d3e510715a11a4793acaf99723e4e791bb934fb7d94abaaaa603c285ba",
     "rcsb_coords_sha256": "fa33b321eb9fd5b3abaa427769c4086716919c712bf288e1966b86a760bb8627",
     "side_contract_sha256": "eab7b125543446b4b73105d9d34eca77992606d28338cc8a605749973e94d7c5",
-    "protocol_doc_sha256": "3d50973e00eb6532cd045fce9480ab1b2255469a39d95cd5fb816a51001bdf7f",
+    "protocol_doc_sha256": "de92dffa6e6b71d15f150fa13bbb62d9eda440c8ea4d83be23cdebc58a19c0e9",
     "gy035_entry_sha256": "fb65f412c2bbc57a4adc894f3f5abc33687a7a61ec95561181690b16ca5bfda9",
     "canonical_arm_manifest_sha256": "0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235",
     "wave6_master_contract_canonical_sha256": "53f90447f1f32213adff883f26d30aa1268f4848e6d3d1d946c03d9c7c8a8b42",
@@ -1816,15 +1816,22 @@
           "adjunct_exposure": "NONE (frozen; pre-existing catalase hydrogel only)",
           "qualifying_gates": [
             "FROZEN_INVARIANT"
-          ]
+          ],
+          "legacy_qualifying_gate_aliases": []
         },
         {
           "arm": "B",
           "h3_base": 0.64,
           "h3_noinv": 0.7,
           "h3_full": 0.73,
-          "adjunct_exposure": "SHIELD + INS L82I + Cuff v2.0 (+ prospective InvVax in Full)",
+          "adjunct_exposure": "SHIELD + INS L82I (DEC-154 retired counterfactual) + Cuff v2.0 (+ prospective InvVax in Full)",
           "qualifying_gates": [
+            "GATE-36-SHIELD",
+            "GATE-36-INS",
+            "GATE-36-CUFF",
+            "GATE-36-INVVAX"
+          ],
+          "legacy_qualifying_gate_aliases": [
             "Gate 34-SHIELD-SEL",
             "Gate 34-INS-L82I-ELISA-PE2MAX",
             "Gate 34-CUFF-V2-DISULFIDE-C5B9",
@@ -1836,8 +1843,14 @@
           "h3_base": 0.73,
           "h3_noinv": 0.78,
           "h3_full": 0.8,
-          "adjunct_exposure": "SHIELD + INS L82I + Cuff v2.0 (+ prospective InvVax in Full)",
+          "adjunct_exposure": "SHIELD + INS L82I (DEC-154 retired counterfactual) + Cuff v2.0 (+ prospective InvVax in Full)",
           "qualifying_gates": [
+            "GATE-36-SHIELD",
+            "GATE-36-INS",
+            "GATE-36-CUFF",
+            "GATE-36-INVVAX"
+          ],
+          "legacy_qualifying_gate_aliases": [
             "Gate 34-SHIELD-SEL",
             "Gate 34-INS-L82I-ELISA-PE2MAX",
             "Gate 34-CUFF-V2-DISULFIDE-C5B9",
@@ -1849,8 +1862,14 @@
           "h3_base": 0.8,
           "h3_noinv": 0.83,
           "h3_full": 0.85,
-          "adjunct_exposure": "SHIELD + INS L82I + Cuff v2.0 (+ prospective InvVax in Full)",
+          "adjunct_exposure": "SHIELD + INS L82I (DEC-154 retired counterfactual) + Cuff v2.0 (+ prospective InvVax in Full)",
           "qualifying_gates": [
+            "GATE-36-SHIELD",
+            "GATE-36-INS",
+            "GATE-36-CUFF",
+            "GATE-36-INVVAX"
+          ],
+          "legacy_qualifying_gate_aliases": [
             "Gate 34-SHIELD-SEL",
             "Gate 34-INS-L82I-ELISA-PE2MAX",
             "Gate 34-CUFF-V2-DISULFIDE-C5B9",
@@ -1862,8 +1881,14 @@
           "h3_base": 0.7,
           "h3_noinv": 0.75,
           "h3_full": 0.77,
-          "adjunct_exposure": "SHIELD + INS L82I + Cuff v2.0 (+ prospective InvVax in Full)",
+          "adjunct_exposure": "SHIELD + INS L82I (DEC-154 retired counterfactual) + Cuff v2.0 (+ prospective InvVax in Full)",
           "qualifying_gates": [
+            "GATE-36-SHIELD",
+            "GATE-36-INS",
+            "GATE-36-CUFF",
+            "GATE-36-INVVAX"
+          ],
+          "legacy_qualifying_gate_aliases": [
             "Gate 34-SHIELD-SEL",
             "Gate 34-INS-L82I-ELISA-PE2MAX",
             "Gate 34-CUFF-V2-DISULFIDE-C5B9",
@@ -2562,5 +2587,5 @@
       }
     }
   },
-  "portable_payload_sha256": "6fff7da67c024a0e0a94a66326862b62a7cf4bd3cfb608ca8cfe33d0843efcef"
+  "portable_payload_sha256": "2e7cf585c0cf1e1f8eff74d9eca111af3da9a942d2bf917f37b2899114e4359a"
 }

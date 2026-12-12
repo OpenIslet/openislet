@@ -15,7 +15,8 @@
 > - Verified RCSB CC0-1.0 Coordinate Subsets (`8W84`, `6XP6`, `6DFX`, `8VD2`, `8VDU`): `data/structures/rcsb_shield_interface_coords_v0.9.0.json` (`SHA-256: fa33b321eb9fd5b3abaa427769c4086716919c712bf288e1966b86a760bb8627`)
 > - External Canonical Arm Manifest (`SHA-256: 0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235`, canonical-JSON `9e84e0b64925f9fdeb9450b364728a4076fa43cf8b46085ba2215722541f0d50`) & Wave-6 Master Contract (`file SHA-256: 2108aa272bfe657c2767ba0f10961443fa280d5f074a84d5578d42c204fff35a`, embedded `contract_sha256: 53f90447f1f32213adff883f26d30aa1268f4848e6d3d1d946c03d9c7c8a8b42`) — discovered strictly release-relatively (ZERO hardcoded absolute-path fallback)
 > - Pure-Stdlib Verifier: `scripts/verify_iip0057_foundry_v2_shield_invvax_insl82i_cuffv2.py`
-> - Verification Receipt (computational replay + synthetic self-tests only; certifies zero manufactured lots): `data/extracted/iip0057_foundry_v2_shield_invvax_insl82i_cuffv2_v0.9.0.json`
+> - Verification Receipt (computational replay + synthetic self-tests only; certifies zero manufactured lots; **backward-compatible receipt key note [`DEC-167`]:** preserves frozen self-test key `part_e_gate34_adjudicator_synthetic_self_tests` for hash/schema compatibility while top-level `gate_id: "GATE-36"` is authoritative for tooling, matching `GATE-34:84` and `GATE-35:97`): `data/extracted/iip0057_foundry_v2_shield_invvax_insl82i_cuffv2_v0.9.0.json`
+> - **Module 3 Lifecycle Notice (`DEC-154` / `IIP-0072`):** Under `DEC-154`, Module 3 (**`GATE-36-INS` / `PE2max INS p.Leu82Ile`**) is **RETIRED** to `HISTORICAL_COUNTERFACTUAL_ONLY` (not part of the operative simplified Track-1 primary path; retained below strictly for historical audit reproducibility), while Modules 1 (`GATE-36-SHIELD`), 2 (`GATE-36-INVVAX`), and 4 (`GATE-36-CUFF`) remain staged Reference-Track biologics/cuff comparators.
 > - Idea Graveyard Guardrail: `GY-035` (`severity_level: BLOCK`; staged file `gy035_entry.json`)
 
 ---
@@ -98,7 +99,9 @@ Strictly separating **plasma peak**, **plasma trough**, and **dLN trough** model
 
 ---
 
-## 4. Module 3 (`GATE-36-INS`, Blueprint Tests 2B & 1): Source-Level `INS p.Leu82Ile` (`C-Peptide L26I`)
+## 4. Module 3 (`GATE-36-INS`, Blueprint Tests 2B & 1 — **RETIRED UNDER `DEC-154` / `IIP-0072` (`HISTORICAL_COUNTERFACTUAL_ONLY`)**): Source-Level `INS p.Leu82Ile` (`C-Peptide L26I`)
+
+> **Lifecycle Status (`DEC-154` / `IIP-0072`):** `PE2max INS p.Leu82Ile` (`GATE-36-INS`) was retired from the operative primary architecture under `DEC-154` (`IIP-0072`) and is preserved below solely as a historical counterfactual comparator (`HISTORICAL_COUNTERFACTUAL_ONLY`).
 
 - **Genomic Proof, Mechanistic Caveats & Retrievable Dated Variant Provenance (`2026-12-01`):** GRCh38 `chr11:2159939-2159941` (`-1` strand, `NM_000207.3` / `P01308`) codon 82 is `CTG` (`0/9` single-nt substitutions yield Ile -> all base editors disqualified). Ideal `c.244_246delinsATC` (`PE2max` + `epegRNA-1`/`epegRNA-2`, `MLH1dn`-free per `GY-021`) leaves mature B/A + `PC1/3`/`PC2` WT and creates `0` in-silico cryptic `GT`/`AG` motifs. **Key scientific caveats:** Groegler et al. 2026 (`PMID:41118637`, Fig. 1D) shows reduced cathepsin-D-mediated HIP formation rather than abolishing T-cell recognition of pre-formed edited hybrid peptide; omitting `MLH1dn` honors `GY-021` but does NOT guarantee MMR evasion (`Chen 2021 PMID:34653350`); and proinsulin processing, secretion, and graft-level function (Blueprint **Test 1**) remain to be measured in exact edited cells.
   - **ClinVar (`2026-12-01` NCBI E-utilities):** `INS[gene]` = `255` Variation IDs; exact codon-82 query `11[chr] AND 2159939:2159941[chrpos]` = `0` records; flanking positive-control query `11[chr] AND 2159930:2159950[chrpos]` = `6` retrievable Variation IDs (`5022809` c.243C>T p.Ala81= Likely benign; `4714280` c.241dup p.Ala81fs VUS; `3346944` c.242C>T p.Ala81Val VUS; `2822542` c.249G>A p.Glu83= Likely benign; `68729` c.250G>A p.Gly84Arg VUS; `4537654` c.254C>G p.Ser85Cys VUS).

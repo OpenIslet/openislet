@@ -50,14 +50,14 @@
       "sha256": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9"
     },
     "scripts/rank_islet1_stacks.py": {
-      "expected_sha256": "c05d5fe606219e88a72ca8de49cb97bf1d2a4760d595e5eacb690c714a9e357e",
+      "expected_sha256": "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85",
       "matched": true,
-      "sha256": "c05d5fe606219e88a72ca8de49cb97bf1d2a4760d595e5eacb690c714a9e357e"
+      "sha256": "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85"
     },
     "scripts/verify_track2_v2_open80.py": {
-      "expected_sha256": "d15a22a28d4595d931f8e499106674602887fa6c626b4610de6304c1e5184e53",
+      "expected_sha256": "8490c7b2ffe1fa9c96b684bb88dedb03fa1dd351fb6faae88f61d737dbe5d61b",
       "matched": true,
-      "sha256": "d15a22a28d4595d931f8e499106674602887fa6c626b4610de6304c1e5184e53"
+      "sha256": "8490c7b2ffe1fa9c96b684bb88dedb03fa1dd351fb6faae88f61d737dbe5d61b"
     },
     "scripts/wetlab_contract.py": {
       "expected_sha256": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
@@ -68,8 +68,8 @@
   "gate52_shadow_evaluator_self_tests": {
     "all_passed": true,
     "failed_cases": [],
-    "passed": 52,
-    "total": 52
+    "passed": 56,
+    "total": 56
   },
   "gate_id": "GATE-52",
   "graveyard_card_id": "GY-043",
@@ -606,7 +606,7 @@
           "locked_pct": 55.0202,
           "modular_pct": 61.5888
         },
-        "single_arm_affine_max_err_pp": 5e-09,
+        "single_arm_affine_max_err_pp": 8e-09,
         "slope_per_minus_0p10_h2_at_phi_0p50_locked_pp": -1.6075,
         "slope_per_minus_0p10_h2_at_phi_0p50_modular_pp": -1.4534
       },
@@ -1080,7 +1080,7 @@
           "locked_pct": 59.1365,
           "modular_pct": 63.6059
         },
-        "single_arm_affine_max_err_pp": 4e-09,
+        "single_arm_affine_max_err_pp": 8e-09,
         "slope_per_minus_0p10_h2_at_phi_0p50_locked_pp": -0.7164,
         "slope_per_minus_0p10_h2_at_phi_0p50_modular_pp": -0.5099
       },
@@ -1575,7 +1575,7 @@
   },
   "live_odds_delta_pp": 0.0,
   "mode": "READ_ONLY_SHADOW_MODE",
-  "portable_payload_sha256": "91a836aa4d0fa9cfc7f434215b2ac92ba0f2dc047a0fcc8bbc02c923fd13e9c4",
+  "portable_payload_sha256": "7f2e89d26f9409de427f1b445e89312d1bc6bfd3ac45ca76233146914774488e",
   "release_authorizing": false,
   "runtime_environment": {
     "pure_stdlib_only": true

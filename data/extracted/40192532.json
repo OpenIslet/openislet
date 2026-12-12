@@ -39,7 +39,7 @@
         "cell_line_id": "HUES8",
         "donor_hla_profile": null,
         "protocol_backbone": null,
-        "canonical_differentiation_stage_evaluated": "Stage4_PancreaticProgenitor_PDX1_NKX6_1",
+        "canonical_differentiation_stage_evaluated": "Stage6_Immature_SC_Islet",
         "stage_small_molecules_and_factors": [],
         "cluster_mean_diameter_um": null,
         "pct_nkx6_1_cpeptide_double_pos": null,
@@ -54,17 +54,17 @@
           "ensembl_gene_id": "ENSG00000164756",
           "sub_molecular_coordinate": {
             "region_class": "Whole_Gene_Coding_CDS",
-            "exact_variant_or_swap_description": "[REDACTED_NON_OA_EXCERPT: see PMID:40192532 field=exact_variant_or_swap_description mod=CRISPR_Cas9_KO genes=SLC30A8 quote_sha256=d382a88fdbd3c3694716ec532767b42c99bc2344695adcf30dd54269aae24ec1]"
+            "exact_variant_or_swap_description": "[REDACTED_NON_OA_EXCERPT: see PMID:40192532 field=exact_variant_or_swap_description mod=Lentiviral_or_Transposon_OE genes=SLC30A8 quote_sha256=bdc08ceb577f7b5160a7e0fc39ce27246ff7aeb85eb351bac71496a1b363f45b]"
           },
           "functional_gate": "Gate2_Autoantigen_or_Neoantigen_Stealth",
           "target_autoantibody_or_tcr_evaded": [
             "ZnT8A_SLC30A8"
           ],
-          "edit_modality": "CRISPR_Cas9_KO",
+          "edit_modality": "Lentiviral_or_Transposon_OE",
           "promoter_or_locus_context": "Not_Applicable_KO",
           "zygosity_or_allelic_state": null,
           "protein_or_surface_expression_fold_vs_wt": null,
-          "perturbation_class": "Loss_of_Function_KO_or_KD"
+          "perturbation_class": "Gain_of_Function_or_Transgenic_Armoring"
         }
       ],
       "gate5_engraftment_niche": {
@@ -113,7 +113,7 @@
     {
       "effect_id": "pmid40192532_eff1",
       "source_figure_or_table": "Figure 1",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8 (Lentiviral_or_Transposon_OE — Gate2_Autoantigen_or_Neoantigen_Stealth)",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -129,7 +129,7 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Stage4_PancreaticProgenitor_PDX1_NKX6_1",
+        "Z1_developmental_stage_and_timing": "Stage6_Immature_SC_Islet",
         "Z2_genetic_background_and_allelic_dose": "hESC",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
@@ -157,7 +157,7 @@
       "quote_source_dossier_pmid": "40192532",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+        "intervention_label": "SLC30A8 (Lentiviral_or_Transposon_OE — Gate2_Autoantigen_or_Neoantigen_Stealth)",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
@@ -185,7 +185,7 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Stage4_PancreaticProgenitor_PDX1_NKX6_1",
+        "Z1_developmental_stage_and_timing": "Stage6_Immature_SC_Islet",
         "Z2_genetic_background_and_allelic_dose": "hESC",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
@@ -225,7 +225,7 @@
     {
       "effect_id": "pmid40192532_eff3",
       "source_figure_or_table": "Figure 1",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8 (Lentiviral_or_Transposon_OE — Gate2_Autoantigen_or_Neoantigen_Stealth)",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -241,7 +241,7 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Stage4_PancreaticProgenitor_PDX1_NKX6_1",
+        "Z1_developmental_stage_and_timing": "Stage6_Immature_SC_Islet",
         "Z2_genetic_background_and_allelic_dose": "hESC",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
@@ -250,7 +250,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:40192532 field=verbatim_evidence_quote genes=SLC30A8 pert=NONE quote_sha256=19c66d746d878d530b95ebeab213fb388b85d523022974df0fca6f1342a5fe22]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:40192532 field=verbatim_evidence_quote genes=SLC30A8 pert=GOF_OE quote_sha256=19c66d746d878d530b95ebeab213fb388b85d523022974df0fca6f1342a5fe22]",
       "focal_arm_id": "pmid40192532_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -269,7 +269,7 @@
       "quote_source_dossier_pmid": "40192532",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+        "intervention_label": "SLC30A8 (Lentiviral_or_Transposon_OE — Gate2_Autoantigen_or_Neoantigen_Stealth)",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
@@ -281,7 +281,7 @@
     {
       "effect_id": "pmid40192532_eff4",
       "source_figure_or_table": "Figure 2",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8 (Lentiviral_or_Transposon_OE — Gate2_Autoantigen_or_Neoantigen_Stealth)",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Autoimmune_TCR_or_AutoAb_Evasion | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Autoimmune_TCR_or_AutoAb_Evasion",
@@ -297,7 +297,7 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Stage4_PancreaticProgenitor_PDX1_NKX6_1",
+        "Z1_developmental_stage_and_timing": "Stage6_Immature_SC_Islet",
         "Z2_genetic_background_and_allelic_dose": "hESC",
         "Z3_immune_effector_and_stressor_pathway": "Autoimmune_TCR_or_AutoAb_Evasion",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
@@ -306,7 +306,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:40192532 field=verbatim_evidence_quote genes=SLC30A8 pert=KO_LOF quote_sha256=dbf97005b43e5ddaf8e99332d33d26bb5585c517f3e4ce5787b660866c313082]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:40192532 field=verbatim_evidence_quote genes=SLC30A8 pert=BOTH quote_sha256=dbf97005b43e5ddaf8e99332d33d26bb5585c517f3e4ce5787b660866c313082]",
       "focal_arm_id": "pmid40192532_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -325,7 +325,7 @@
       "quote_source_dossier_pmid": "40192532",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+        "intervention_label": "SLC30A8 (Lentiviral_or_Transposon_OE — Gate2_Autoantigen_or_Neoantigen_Stealth)",
         "comparator_label": null,
         "endpoint_name": "Autoimmune_TCR_or_AutoAb_Evasion",
         "timepoint": null,
@@ -337,7 +337,7 @@
     {
       "effect_id": "pmid40192532_eff5",
       "source_figure_or_table": "Figure 2",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8 (Lentiviral_or_Transposon_OE — Gate2_Autoantigen_or_Neoantigen_Stealth)",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -353,7 +353,7 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Stage4_PancreaticProgenitor_PDX1_NKX6_1",
+        "Z1_developmental_stage_and_timing": "Stage6_Immature_SC_Islet",
         "Z2_genetic_background_and_allelic_dose": "hESC",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
@@ -362,7 +362,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:40192532 field=verbatim_evidence_quote genes=SLC30A8 pert=KO_LOF quote_sha256=dac33f8bdfd0e9bf5eb4c52e8cf312ae790063860b1bdbb2f7385bb160416cb8]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:40192532 field=verbatim_evidence_quote genes=SLC30A8 pert=BOTH quote_sha256=dac33f8bdfd0e9bf5eb4c52e8cf312ae790063860b1bdbb2f7385bb160416cb8]",
       "focal_arm_id": "pmid40192532_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -381,7 +381,7 @@
       "quote_source_dossier_pmid": "40192532",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+        "intervention_label": "SLC30A8 (Lentiviral_or_Transposon_OE — Gate2_Autoantigen_or_Neoantigen_Stealth)",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
@@ -409,7 +409,7 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Stage4_PancreaticProgenitor_PDX1_NKX6_1",
+        "Z1_developmental_stage_and_timing": "Stage6_Immature_SC_Islet",
         "Z2_genetic_background_and_allelic_dose": "hESC",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
@@ -449,7 +449,7 @@
     {
       "effect_id": "pmid40192532_eff7",
       "source_figure_or_table": "Figure 2",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8 (Lentiviral_or_Transposon_OE — Gate2_Autoantigen_or_Neoantigen_Stealth)",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -465,7 +465,7 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Stage4_PancreaticProgenitor_PDX1_NKX6_1",
+        "Z1_developmental_stage_and_timing": "Stage6_Immature_SC_Islet",
         "Z2_genetic_background_and_allelic_dose": "hESC",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
@@ -474,7 +474,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:40192532 field=verbatim_evidence_quote genes=SLC30A8 pert=KO_LOF quote_sha256=8542c38039bf801813103ebfd9309e4a262bd5814124deb3ef9b99831962fa14]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:40192532 field=verbatim_evidence_quote genes=SLC30A8 pert=BOTH quote_sha256=8542c38039bf801813103ebfd9309e4a262bd5814124deb3ef9b99831962fa14]",
       "focal_arm_id": "pmid40192532_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -493,7 +493,7 @@
       "quote_source_dossier_pmid": "40192532",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+        "intervention_label": "SLC30A8 (Lentiviral_or_Transposon_OE — Gate2_Autoantigen_or_Neoantigen_Stealth)",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
@@ -505,7 +505,7 @@
     {
       "effect_id": "pmid40192532_eff8",
       "source_figure_or_table": "Figure 2",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8 (Lentiviral_or_Transposon_OE — Gate2_Autoantigen_or_Neoantigen_Stealth)",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -521,7 +521,7 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Stage4_PancreaticProgenitor_PDX1_NKX6_1",
+        "Z1_developmental_stage_and_timing": "Stage6_Immature_SC_Islet",
         "Z2_genetic_background_and_allelic_dose": "hESC",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
@@ -530,7 +530,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:40192532 field=verbatim_evidence_quote genes=SLC30A8 pert=NONE quote_sha256=e345c0d5c48102338e53e74834cc14b77e1ea330d525f71e65724ae8e35d5e20]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:40192532 field=verbatim_evidence_quote genes=SLC30A8 pert=GOF_OE quote_sha256=e345c0d5c48102338e53e74834cc14b77e1ea330d525f71e65724ae8e35d5e20]",
       "focal_arm_id": "pmid40192532_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -549,7 +549,7 @@
       "quote_source_dossier_pmid": "40192532",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+        "intervention_label": "SLC30A8 (Lentiviral_or_Transposon_OE — Gate2_Autoantigen_or_Neoantigen_Stealth)",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
@@ -589,7 +589,7 @@
     {
       "interaction_id": "pmid40192532_int3",
       "source_figure_or_table": "Results para 7",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8 (Lentiviral_or_Transposon_OE — Gate2_Autoantigen_or_Neoantigen_Stealth)",
       "outcome_Y": "Autoimmune_TCR_or_AutoAb_Evasion",
       "modifier_variable_Z": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen vs. MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "modifier_class": "Z2_Genetic_Background_Zygosity_or_Surface_MFI_Dose",

@@ -873,9 +873,9 @@ def compile_registry(root: Path) -> dict[str, Any]:
             "baseline_schema_version": "v0.8.0",
             "baseline_release_date": "2026-11-01",
             "latest_iip": "IIP-0083",
-            "latest_decision": "DEC-165",
+            "latest_decision": "DEC-166",
             "draft_revision": "v0.8.0-iip0083",
-            "last_updated": "2026-12-11",
+            "last_updated": "2026-12-12",
         },
         "counts": counts,
         "design_catalog": {

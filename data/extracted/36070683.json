@@ -93,7 +93,7 @@
     {
       "effect_id": "pmid36070683_eff1",
       "source_figure_or_table": "Abstract",
-      "focal_factor_X": "Alloreactive_CD8_CD4_TCell_or_DSA_Attack",
+      "focal_factor_X": "Study_Intervention",
       "comparator_X0": "Qualitative abstract observation (no quantitative Results sentence matched)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -118,7 +118,7 @@
         "Z7_promoter_and_epigenetic_context": "Reported in study",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "Three-dimensional (3D) chromatin organization maps help dissect cell-type-specific gene regulatory programs.",
+      "verbatim_evidence_quote": "We identified a total of 4,750 putative causal-variant-to-target-gene pairs at 194 type 2 diabetes GWAS signals using pancreatic 3D chromatin maps.",
       "focal_arm_id": "pmid36070683_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -133,11 +133,11 @@
         "matched_lexicon_term": "none_or_mixed"
       },
       "dossier_sha256": "475c75f9d9fe82f186526c886eba0ba8c0c2a62d52c16bb69e6566adc6534d2f",
-      "source_span": "abstract[0:108]|norm=exact",
+      "source_span": "abstract[799:946]|norm=exact",
       "quote_source_dossier_pmid": "36070683",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "Alloreactive_CD8_CD4_TCell_or_DSA_Attack",
+        "intervention_label": "Study_Intervention",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,

@@ -99,7 +99,7 @@
     {
       "effect_id": "pmid37040771_eff1",
       "source_figure_or_table": "Abstract",
-      "focal_factor_X": "Alloreactive_CD8_CD4_TCell_or_DSA_Attack",
+      "focal_factor_X": "OffTarget_SLC18A1_Enterochromaffin_Depletion",
       "comparator_X0": "Qualitative abstract observation (no quantitative Results sentence matched)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -124,7 +124,7 @@
         "Z7_promoter_and_epigenetic_context": "Reported in study",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "Pancreatic islet cells derived from human pluripotent stem cells hold great promise for modeling and treating diabetes.",
+      "verbatim_evidence_quote": "CDX2 emerged as a regulator of enterochromaffin-like cells, which we show resemble a transient, previously unrecognized, serotonin-producing pre-β cell population in fetal pancreas, arguing against a proposed non-pancreatic origin.",
       "focal_arm_id": "pmid37040771_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -139,11 +139,11 @@
         "matched_lexicon_term": "none_or_mixed"
       },
       "dossier_sha256": "b1d3c7b919d2d8f282a218ed0d1d1504a281b9f707998b40c87e653ee316ed81",
-      "source_span": "abstract[0:119]|norm=exact",
+      "source_span": "abstract[565:796]|norm=exact",
       "quote_source_dossier_pmid": "37040771",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "Alloreactive_CD8_CD4_TCell_or_DSA_Attack",
+        "intervention_label": "OffTarget_SLC18A1_Enterochromaffin_Depletion",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,

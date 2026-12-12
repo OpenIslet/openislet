@@ -1202,7 +1202,7 @@
     },
     "gnomad_v4_1_and_dbsnp_guide_overlap_audit_claude_v80_045": {
       "audit_methodology_and_reconciliation_note": "Each guide's exact 0-based half-open genomic target interval (protospacer + PAM) was queried against the primary UCSC hg38 dbSnp155 REST API track (yielding 8, 13, 9, 9, and 17 overlapping variants respectively; sum = 56) and stored verbatim in data/raw/layer5_dbsnp_clinvar_reference.json under ucsc_dbsnp155_primary_interval_responses. Whereas live_ncbi_dbsnp_polymorphism_audit tracks the 4 sentinel T1D/HLA functional polymorphisms, this interval-wide audit enumerates all 56 primary UCSC dbSnp155 short variants (exact rsIDs, 0-based coordinates, and ref/alt alleles). Frequency screening assumptions are separated from source-verified identities. No gnomAD measurement or observed frequency maximum is claimed without a variant/population AC/AN receipt.",
-      "gnomad_af_provenance": "ASSUMED_NOT_DATABASE_MEASUREMENT_NO_GNOMAD_AC_AN_RECEIPTS",
+      "gnomad_af_provenance": "MIXED_ASSUMED_SCREENING_PRIORS_WITH_IIP0026_69KEY_GNOMAD_V4_1_RECEIPT_49_OF_69_RESOLVED_20_ABSENT",
       "total_overlapping_dbsnp_b155_variants_across_5_guides": 56,
       "per_guide_ucsc_dbsnp155_counts_vector": [
         8,
@@ -1212,7 +1212,7 @@
         17
       ],
       "guides_with_any_non_target_variant_global_af_gt_0_0001": null,
-      "frequency_measurement_status": "NOT_ENUMERATED_FROM_GNOMAD_AC_AN_ROWS",
+      "frequency_measurement_status": "IIP0026_69KEY_GNOMAD_V4_1_RECEIPT_ATTACHED_49_RESOLVED_20_ABSENT_10K_SIMULATOR_RETAINS_FIXED_0P0012_PRIOR",
       "per_guide_interval_polymorphism_summary": {
         "OI-GRNA-01_B2M_EXON1_ASCAS12A": {
           "grch38_interval": "chr15:44711590-44711616 (+)",
@@ -1335,7 +1335,7 @@
             "rs757230673"
           ],
           "variant_example_selection_scope": "Selected illustrative sentinel examples; no frequency ranking is claimed.",
-          "gnomad_af_provenance": "ASSUMED_NOT_DATABASE_MEASUREMENT_NO_GNOMAD_AC_AN_RECEIPTS",
+          "gnomad_af_provenance": "IIP0026_69KEY_GNOMAD_V4_1_RECEIPT_ATTACHED_WITH_RETAINED_ASSUMED_SCREENING_PRIORS",
           "assumed_screening_frequency_priors": {
             "source_class": "ASSUMED_NOT_DATABASE_MEASUREMENT",
             "values": {
@@ -1347,7 +1347,7 @@
           "gnomad_v4_1_global_af_max": null,
           "gnomad_v4_1_max_subpopulation_af": null,
           "common_polymorphism_af_gt_0_001_present": null,
-          "measurement_alias_status": "NULL_UNTIL_VARIANT_POPULATION_AC_AN_RECEIPTS",
+          "measurement_alias_status": "LEGACY_NULL_ALIASES_RETAINED_SEE_normalized_69key_gnomad_r4_receipt_iip_0026_49_OF_69_RESOLVED_20_ABSENT",
           "normalized_69key_gnomad_r4_receipt_iip_0026": {
             "ucsc_dbsnp155_locus_count": 8,
             "normalized_allele_count": 10,
@@ -2481,7 +2481,7 @@
             "rs757017931"
           ],
           "variant_example_selection_scope": "Selected illustrative sentinel examples; no frequency ranking is claimed.",
-          "gnomad_af_provenance": "ASSUMED_NOT_DATABASE_MEASUREMENT_NO_GNOMAD_AC_AN_RECEIPTS",
+          "gnomad_af_provenance": "IIP0026_69KEY_GNOMAD_V4_1_RECEIPT_ATTACHED_WITH_RETAINED_ASSUMED_SCREENING_PRIORS",
           "assumed_screening_frequency_priors": {
             "source_class": "ASSUMED_NOT_DATABASE_MEASUREMENT",
             "values": {
@@ -2493,7 +2493,7 @@
           "gnomad_v4_1_global_af_max": null,
           "gnomad_v4_1_max_subpopulation_af": null,
           "common_polymorphism_af_gt_0_001_present": null,
-          "measurement_alias_status": "NULL_UNTIL_VARIANT_POPULATION_AC_AN_RECEIPTS",
+          "measurement_alias_status": "LEGACY_NULL_ALIASES_RETAINED_SEE_normalized_69key_gnomad_r4_receipt_iip_0026_49_OF_69_RESOLVED_20_ABSENT",
           "normalized_69key_gnomad_r4_receipt_iip_0026": {
             "ucsc_dbsnp155_locus_count": 13,
             "normalized_allele_count": 17,
@@ -4506,7 +4506,7 @@
             "rs767339215"
           ],
           "variant_example_selection_scope": "Selected illustrative sentinel examples; no frequency ranking is claimed.",
-          "gnomad_af_provenance": "ASSUMED_NOT_DATABASE_MEASUREMENT_NO_GNOMAD_AC_AN_RECEIPTS",
+          "gnomad_af_provenance": "IIP0026_69KEY_GNOMAD_V4_1_RECEIPT_ATTACHED_WITH_RETAINED_ASSUMED_SCREENING_PRIORS",
           "assumed_screening_frequency_priors": {
             "source_class": "ASSUMED_NOT_DATABASE_MEASUREMENT",
             "values": {
@@ -4518,7 +4518,7 @@
           "gnomad_v4_1_global_af_max": null,
           "gnomad_v4_1_max_subpopulation_af": null,
           "common_polymorphism_af_gt_0_001_present": null,
-          "measurement_alias_status": "NULL_UNTIL_VARIANT_POPULATION_AC_AN_RECEIPTS",
+          "measurement_alias_status": "LEGACY_NULL_ALIASES_RETAINED_SEE_normalized_69key_gnomad_r4_receipt_iip_0026_49_OF_69_RESOLVED_20_ABSENT",
           "normalized_69key_gnomad_r4_receipt_iip_0026": {
             "ucsc_dbsnp155_locus_count": 9,
             "normalized_allele_count": 10,
@@ -5640,7 +5640,7 @@
             "rs920266081"
           ],
           "variant_example_selection_scope": "Selected illustrative sentinel examples; no frequency ranking is claimed.",
-          "gnomad_af_provenance": "ASSUMED_NOT_DATABASE_MEASUREMENT_NO_GNOMAD_AC_AN_RECEIPTS",
+          "gnomad_af_provenance": "IIP0026_69KEY_GNOMAD_V4_1_RECEIPT_ATTACHED_WITH_RETAINED_ASSUMED_SCREENING_PRIORS",
           "assumed_screening_frequency_priors": {
             "source_class": "ASSUMED_NOT_DATABASE_MEASUREMENT",
             "values": {
@@ -5652,7 +5652,7 @@
           "gnomad_v4_1_global_af_max": null,
           "gnomad_v4_1_max_subpopulation_af": null,
           "common_polymorphism_af_gt_0_001_present": null,
-          "measurement_alias_status": "NULL_UNTIL_VARIANT_POPULATION_AC_AN_RECEIPTS",
+          "measurement_alias_status": "LEGACY_NULL_ALIASES_RETAINED_SEE_normalized_69key_gnomad_r4_receipt_iip_0026_49_OF_69_RESOLVED_20_ABSENT",
           "normalized_69key_gnomad_r4_receipt_iip_0026": {
             "ucsc_dbsnp155_locus_count": 9,
             "normalized_allele_count": 9,
@@ -6654,7 +6654,7 @@
             "rs373614901"
           ],
           "variant_example_selection_scope": "Selected illustrative sentinel examples; no frequency ranking is claimed.",
-          "gnomad_af_provenance": "ASSUMED_NOT_DATABASE_MEASUREMENT_NO_GNOMAD_AC_AN_RECEIPTS",
+          "gnomad_af_provenance": "IIP0026_69KEY_GNOMAD_V4_1_RECEIPT_ATTACHED_WITH_RETAINED_ASSUMED_SCREENING_PRIORS",
           "assumed_screening_frequency_priors": {
             "source_class": "ASSUMED_NOT_DATABASE_MEASUREMENT",
             "values": {
@@ -6670,7 +6670,7 @@
           "gnomad_v4_1_rs34536443_fin_af": null,
           "gnomad_v4_1_max_non_rs34536443_variant_af": null,
           "common_polymorphism_other_than_intended_rs34536443_present": null,
-          "measurement_alias_status": "NULL_UNTIL_VARIANT_POPULATION_AC_AN_RECEIPTS",
+          "measurement_alias_status": "LEGACY_NULL_ALIASES_RETAINED_SEE_normalized_69key_gnomad_r4_receipt_iip_0026_49_OF_69_RESOLVED_20_ABSENT",
           "normalized_69key_gnomad_r4_receipt_iip_0026": {
             "ucsc_dbsnp155_locus_count": 17,
             "normalized_allele_count": 23,
@@ -9490,7 +9490,8 @@
             ]
           }
         }
-      }
+      },
+      "simulator_recalibration_scope_note_r2_data_12": "The IIP-0026 69-key normalized gnomAD v4.1 join (49/69 keys resolved with AN>0 in exomes/genomes, 20/69 absent/unresolved) is attached as reference guide-window provenance without recalibrating the 10,000-patient population simulator, which retains its fixed rare_snp < 0.0012 assumption (R2-DATA-12)."
     },
     "live_ncbi_dbsnp_polymorphism_audit": {
       "rs34536443_TYK2_P1104A": {
@@ -24843,24 +24844,28 @@
       "plan_b_kir_nk_threshold_sensitivity_sonnet55_r2": [
         {
           "kir_nk_plan_b_routing_threshold": 0.42,
+          "subgroup_0p42_to_0p48_actively_compiled_and_rescored": true,
           "plan_b_routed_patients_of_10000": 4982,
           "analytic_personalized_mean_survival_pct": 97.4963,
           "complexity_discounted_personalized_utility_pct": 89.3373
         },
         {
           "kir_nk_plan_b_routing_threshold": 0.45,
+          "subgroup_0p42_to_0p48_actively_compiled_and_rescored": true,
           "plan_b_routed_patients_of_10000": 3583,
           "analytic_personalized_mean_survival_pct": 97.4963,
           "complexity_discounted_personalized_utility_pct": 91.2082
         },
         {
           "kir_nk_plan_b_routing_threshold": 0.48,
+          "subgroup_0p42_to_0p48_actively_compiled_and_rescored": true,
           "plan_b_routed_patients_of_10000": 2367,
           "analytic_personalized_mean_survival_pct": 97.4963,
           "complexity_discounted_personalized_utility_pct": 92.8363
         },
         {
           "kir_nk_plan_b_routing_threshold": 0.52,
+          "subgroup_0p42_to_0p48_actively_compiled_and_rescored": true,
           "plan_b_routed_patients_of_10000": 1148,
           "analytic_personalized_mean_survival_pct": 97.3297,
           "complexity_discounted_personalized_utility_pct": 94.303
@@ -24884,7 +24889,7 @@
               "K5_B1": 1027
             },
             "recipients_prescribed_tyk2_prime_editing": 4374,
-            "total_tyk2_alleles_requiring_prime_edit_across_cohort": 20000,
+            "total_tyk2_alleles_requiring_prime_edit_across_cohort": 8748,
             "analytic_personalized_mean_survival_pct": 97.4963,
             "complexity_discounted_personalized_utility_pct": 92.8363,
             "b_prime_sct_k4_complexity_discounted_utility_pct": 96.0046,
@@ -24899,7 +24904,7 @@
               "K5_B1": 1027
             },
             "recipients_prescribed_tyk2_prime_editing": 4374,
-            "total_tyk2_alleles_requiring_prime_edit_across_cohort": 10000,
+            "total_tyk2_alleles_requiring_prime_edit_across_cohort": 4374,
             "analytic_personalized_mean_survival_pct": 97.4963,
             "complexity_discounted_personalized_utility_pct": 92.8363,
             "b_prime_sct_k4_complexity_discounted_utility_pct": 96.0046,
@@ -24950,13 +24955,20 @@
           "recipient_activating_kir2ds1_unlicensed_c2_sct_penalty": -0.12
         },
         "population_10k_plan_b_if_80pct_foreign_4digit_allo_unpenalized_survival_pct": 92.7623,
-        "population_10k_b_prime_sct_k4_b0_2pass_survival_pct": 97.4963,
+        "population_10k_b_prime_sct_k4_mixed_b_survival_pct": 97.4963,
+        "population_10k_b_prime_sct_k4_b0_2pass_survival_pct": 97.5403,
+        "population_10k_b_prime_sct_k4_b0_subgroup_count": 5626,
+        "population_10k_b_prime_sct_k4_b1_subgroup_survival_pct": 97.4396,
+        "population_10k_b_prime_sct_k4_b1_subgroup_count": 4374,
+        "population_10k_b_prime_sct_k4_b0_subgroup_complexity_discounted_utility_pct": 97.5403,
+        "population_10k_b_prime_sct_k4_mixed_b_complexity_discounted_utility_pct": 96.0046,
         "population_10k_b_prime_sct_k4_complexity_discounted_utility_pct": 96.0046,
+        "b_prime_sct_k4_b0_vs_mixed_b_scope_note": "Full 10,000-patient B-prime-SCT K<=4 cohort contains 5626 B=0 records (true K4/B0 subgroup survival & complexity-discounted utility = 97.5403%) and 4374 B=1 TYK2-PE records (subgroup survival = 97.4396%); mixed-B cohort survival is 97.4963% and mixed-B complexity-discounted utility is 96.0046% (retaining B=1 gamma_B discounts on all B=1 records; R2-DATA-11).",
         "b_prime_sct_complexity_discounted_gain_over_k5_endogenous_hlac_pp": 3.1683,
         "b_prime_sct_complexity_discounted_gain_over_standardized_plan_a_pp": 3.5027,
         "hazard_active_cohort_sensitivity_audit_sonnet55_r4": {
           "audit_id": "AUDIT-REF",
-          "baseline_97p50_conditioning_scope": "The 97.50% (92.84% K=5 [92.8363%] / 96.00% K=4 [96.0046%] complexity-discounted) personalized headline is conditioned on post-clearance grafts (all donor-panel Gate 0A NKG2C+, recipient serum CDC/ADCC crossmatch, and recipient CD8+ MLC non-reactivity holds cleared; AUDIT-REF [DEC-076]). Prior to crossmatch/MLC/Gate-0A clearance, sampling realistic recipient allorecognition and CMV adaptive-NK hazards yields the pre-clearance cohort sensitivity below.",
+          "baseline_97p50_conditioning_scope": "The 97.50% (92.84% K=5 [92.8363%] / 96.00% K=4 mixed-B [96.0046%] complexity-discounted) personalized headline is conditioned on post-clearance grafts (all donor-panel Gate 0A NKG2C+, recipient serum CDC/ADCC crossmatch, and recipient CD8+ MLC non-reactivity holds cleared; AUDIT-REF [DEC-076]). Prior to crossmatch/MLC/Gate-0A clearance, applying four fixed aggregate assigned recipient allorecognition and CMV adaptive-NK hazard terms yields the pre-clearance cohort sensitivity below (R2-DATA-15).",
           "plan_b_routed_fraction_of_10000_cohort": 0.2367,
           "three_line_kir_subbank_foreign_4digit_hlac_exposure_range": [
             0.792,
@@ -24970,13 +24982,30 @@
             -0.3432,
             0.3077
           ],
+          "kb_discounted_utility_allocation_assumption": "Frechet bounds over all exposure allocations among routed records. The 0.25 penalty uses each record's K and B discounts. Baseline utilities are held at four decimals.",
+          "kb_discounted_utility_frechet_bounds_by_exposure": [
+            {
+              "exposure_fraction": 0.792,
+              "utility_pct_range": [
+                88.8427,
+                88.8798
+              ]
+            },
+            {
+              "exposure_fraction": 0.902,
+              "utility_pct_range": [
+                88.3021,
+                88.3195
+              ]
+            }
+          ],
           "endogenous_hlac_k5_with_79p2_to_90p2pct_foreign_4digit_allo_kb_discounted_utility_pct_range": [
-            88.2422,
-            88.8025
+            88.3021,
+            88.8798
           ],
           "endogenous_hlac_k5_with_79p2_to_90p2pct_foreign_4digit_allo_kb_discounted_delta_vs_plan_a_pp_range": [
-            -4.2597,
-            -3.6994
+            -4.1998,
+            -3.6221
           ],
           "b_prime_sct_k4_pre_mlc_clearance_with_foreign_4digit_and_c2_qyddavykl_survival_pct_range": [
             95.6027,
@@ -25001,6 +25030,17 @@
             "mean_cohort_cmv_high_nkg2c_adaptive_nk_prevalence": 0.3,
             "sensitized_cpra_ge_80_prevalence": 0.08,
             "moderate_kir_nk_0p30_to_0p48_cohort_fraction": 0.625,
+            "moderate_cohort_fraction_scope": "The legacy fraction is an assumed sensitivity input. The seeded alternative counts [0.30, 0.48) and changes only that share at the same fixed-area baseline.",
+            "realized_seeded_cohort_moderate_kir_nk_0p30_to_0p48_count": 6893,
+            "realized_seeded_cohort_moderate_kir_nk_0p30_to_0p48_fraction": 0.6893,
+            "moderate_share_sensitivity": {
+              "baseline_pct": 97.4963,
+              "assumed_additive_pct": 85.7538,
+              "realized_seeded_additive_pct": 85.4387,
+              "assumed_multiplicative_pct": 86.5359,
+              "realized_seeded_multiplicative_pct": 86.2547,
+              "additive_change_pp": -0.31507
+            },
             "four_hazard_competing_risks_decomposition_from_100pct": {
               "h1_baseline_allo_autoimmune_residual_hazard": 0.025,
               "h2_unrouted_moderate_kir_and_sirpa_low_nk_hazard": 0.04425,
@@ -25017,7 +25057,8 @@
               "residual_allo_autoimmune_stress_term": 0.0308
             },
             "pre_clearance_unscreened_cohort_mean_survival_pct": 85.7538,
-            "pre_clearance_independent_competing_risks_multiplicative_survival_pct": 86.5048,
+            "pre_clearance_independent_competing_risks_multiplicative_survival_pct": 86.5359,
+            "legacy_pre_dec048_independent_competing_risks_multiplicative_survival_pct": 86.5048,
             "pre_clearance_4hazard_from_100pct_multiplicative_survival_pct": 86.4915,
             "competing_risks_baseline_provenance_reconciliation_muse_r6": {
               "from_100pct_4hazard_multiplicative_survival_pct": 86.4915,
@@ -25027,12 +25068,14 @@
               "from_100pct_4hazard_additive_survival_pct_reference": 85.7575,
               "from_97p4612pct_exact_additive_subtraction_survival_pct": 85.7187,
               "from_live_pers_mean_4_97p4963pct_exact_additive_subtraction_survival_pct": 85.7538,
-              "note": "Reconciles the two baseline references: 97.4612% is the pre-DEC-048 historical cohort mean (yielding 86.5048% multiplicative and 85.7187% additive; 85.7575% in from_97p4612pct_4hazard_additive_survival_pct is the 100% - 14.2425% = 85.7575% 4-hazard additive reference retained for backward compatibility), whereas live pers_mean_4 = 97.4963% yields 86.5359% multiplicative and 85.7538% additive (M1 [DEC-077])."
+              "note": "The pre-DEC-048 historical baseline 97.4612% gives 86.5048% multiplicative and 85.7187% additive. The current fixed-area baseline 97.4963% gives 86.5359% multiplicative and 85.7538% additive (DEC-077). The legacy from_97p4612pct_4hazard_additive_survival_pct field retains the separate 100% minus 14.2425 percentage points reference."
             },
+            "post_clearance_modular_alias_scope": "Both post_gate0_and_crossmatch_clearance_modular_* keys are legacy aliases for the fixed 200 cm^2 replay. The selected-route sensitivity remains separate in bpr09_selected_physical_route_loading_audit under DEC-133.",
             "post_gate0_and_crossmatch_clearance_modular_3to4x100cm2_cassette_mean_survival_pct": 97.4963,
             "post_gate0_and_crossmatch_clearance_modular_3x100cm2_cassette_mean_survival_pct": 97.4963,
-            "single_200cm2_pouch_unscaled_chronic_1500_ieq_cm2_violation_mean_survival_pct": 59.4963,
-            "clinical_interpretation": "Illustrative assigned-penalty competing-risks sensitivity model: without Stage-0 Gate 0A NKG2C+/SIRPa-low NK clearance, Gate 0D 50-serum non-HLA/SCT flow crossmatch, and modular 3-4 x 100 cm^2 omental cassette area scaling (<= 1,500 IEQ/cm^2), unscreened cohort survival drops from 97.50% to 85.76% (85.7575% under additive 4-hazard sum h1+h2+h3+h4 = 0.142425; 86.5048% under 97.50%-baseline 4-term multiplicative competing risks and 86.4915% under 100%-baseline 4-hazard multiplicative competing risks 100% * (1-0.025)*(1-0.04425)*(1-0.036)*(1-0.037175)) or 59.5% (single-pouch anoxic overload), confirming why both recipient screening gates and modular 3-4 x 100 cm^2 cassette scaling are mandatory."
+            "single_200cm2_pouch_unscaled_chronic_1500_ieq_cm2_violation_mean_survival_pct": 56.983,
+            "single_200cm2_pouch_nominal_bmi24_scalar_subtraction_reference_pct": 59.4963,
+            "clinical_interpretation": "Illustrative assigned-penalty sensitivity only. Under the assumed 62.5% share, the pre-DEC-048 historical baseline of 97.4612% gives 86.5048% multiplicative survival. The current fixed-area baseline of 97.4963% gives 86.5359% multiplicative and 85.7538% additive survival. The separate four-hazard calculation starts at 100% and gives 86.4915% multiplicative and 85.7575% additive survival. These modeled percentages confer no clinical clearance."
           }
         },
         "canonical_track2_kir_subbank_products": [
@@ -25140,12 +25183,14 @@
         "personalized_monte_carlo_binomial_se_pct": 0.36,
         "ablated_compiler_control_5yr_survival_pct": 82.65,
         "analytic_expected_5yr_survival_standardized_plan_a_pct": 91.19,
+        "analytic_expected_5yr_survival_standardized_plan_a_5dp_pct": 91.1905,
         "analytic_expected_5yr_survival_personalized_compiled_pct": 97.36,
         "analytic_expected_5yr_survival_personalized_compiled_unrounded_pct": 97.361276,
         "analytic_expected_5yr_survival_ablated_arm1a_control_pct": 82.94,
         "arr_personalized_vs_standardized_plan_a_pct": 4.5,
         "arr_crn_paired_personalized_vs_standardized_plan_a_pct_v80_015": 5.7,
         "arr_analytic_expected_personalized_vs_standardized_plan_a_pct_v80_015": 6.17,
+        "arr_analytic_expected_personalized_vs_standardized_plan_a_6dp_pp": 6.170778,
         "nnc_number_needed_to_compile_vs_standardized_plan_a": 22.22,
         "nnc_analytic_expected_vs_standardized_plan_a": 16.21,
         "compiler_regimen_allocation_counts": {
@@ -25176,12 +25221,14 @@
         "personalized_monte_carlo_binomial_se_pct": 0.36,
         "ablated_compiler_control_5yr_survival_pct": 84.05,
         "analytic_expected_5yr_survival_standardized_plan_a_pct": 93.22,
+        "analytic_expected_5yr_survival_standardized_plan_a_5dp_pct": 93.22457,
         "analytic_expected_5yr_survival_personalized_compiled_pct": 97.39,
         "analytic_expected_5yr_survival_personalized_compiled_unrounded_pct": 97.394955,
         "analytic_expected_5yr_survival_ablated_arm1a_control_pct": 83.84,
         "arr_personalized_vs_standardized_plan_a_pct": 4.25,
         "arr_crn_paired_personalized_vs_standardized_plan_a_pct_v80_015": 4.6,
         "arr_analytic_expected_personalized_vs_standardized_plan_a_pct_v80_015": 4.17,
+        "arr_analytic_expected_personalized_vs_standardized_plan_a_6dp_pp": 4.170384,
         "nnc_number_needed_to_compile_vs_standardized_plan_a": 23.53,
         "nnc_analytic_expected_vs_standardized_plan_a": 23.98,
         "compiler_regimen_allocation_counts": {
@@ -25212,14 +25259,16 @@
         "personalized_monte_carlo_binomial_se_pct": 0.33,
         "ablated_compiler_control_5yr_survival_pct": 85.6,
         "analytic_expected_5yr_survival_standardized_plan_a_pct": 93.04,
+        "analytic_expected_5yr_survival_standardized_plan_a_5dp_pct": 93.03707,
         "analytic_expected_5yr_survival_personalized_compiled_pct": 97.76,
         "analytic_expected_5yr_survival_personalized_compiled_unrounded_pct": 97.758352,
         "analytic_expected_5yr_survival_ablated_arm1a_control_pct": 83.32,
         "arr_personalized_vs_standardized_plan_a_pct": 4.1,
         "arr_crn_paired_personalized_vs_standardized_plan_a_pct_v80_015": 4.15,
         "arr_analytic_expected_personalized_vs_standardized_plan_a_pct_v80_015": 4.72,
+        "arr_analytic_expected_personalized_vs_standardized_plan_a_6dp_pp": 4.721284,
         "nnc_number_needed_to_compile_vs_standardized_plan_a": 24.39,
-        "nnc_analytic_expected_vs_standardized_plan_a": 21.19,
+        "nnc_analytic_expected_vs_standardized_plan_a": 21.18,
         "compiler_regimen_allocation_counts": {
           "track1_off_the_shelf": 462,
           "track2_stratified_subline": 1538,
@@ -25248,14 +25297,16 @@
         "personalized_monte_carlo_binomial_se_pct": 0.34,
         "ablated_compiler_control_5yr_survival_pct": 84.1,
         "analytic_expected_5yr_survival_standardized_plan_a_pct": 92.82,
+        "analytic_expected_5yr_survival_standardized_plan_a_5dp_pct": 92.82499,
         "analytic_expected_5yr_survival_personalized_compiled_pct": 97.58,
         "analytic_expected_5yr_survival_personalized_compiled_unrounded_pct": 97.579719,
         "analytic_expected_5yr_survival_ablated_arm1a_control_pct": 84.23,
         "arr_personalized_vs_standardized_plan_a_pct": 4.2,
         "arr_crn_paired_personalized_vs_standardized_plan_a_pct_v80_015": 4.65,
-        "arr_analytic_expected_personalized_vs_standardized_plan_a_pct_v80_015": 4.76,
+        "arr_analytic_expected_personalized_vs_standardized_plan_a_pct_v80_015": 4.75,
+        "arr_analytic_expected_personalized_vs_standardized_plan_a_6dp_pp": 4.75473,
         "nnc_number_needed_to_compile_vs_standardized_plan_a": 23.81,
-        "nnc_analytic_expected_vs_standardized_plan_a": 21.01,
+        "nnc_analytic_expected_vs_standardized_plan_a": 21.03,
         "compiler_regimen_allocation_counts": {
           "track1_off_the_shelf": 596,
           "track2_stratified_subline": 1404,
@@ -25284,14 +25335,16 @@
         "personalized_monte_carlo_binomial_se_pct": 0.36,
         "ablated_compiler_control_5yr_survival_pct": 84.15,
         "analytic_expected_5yr_survival_standardized_plan_a_pct": 92.23,
+        "analytic_expected_5yr_survival_standardized_plan_a_5dp_pct": 92.23251,
         "analytic_expected_5yr_survival_personalized_compiled_pct": 97.39,
         "analytic_expected_5yr_survival_personalized_compiled_unrounded_pct": 97.387085,
         "analytic_expected_5yr_survival_ablated_arm1a_control_pct": 83.89,
         "arr_personalized_vs_standardized_plan_a_pct": 6.1,
         "arr_crn_paired_personalized_vs_standardized_plan_a_pct_v80_015": 5.15,
-        "arr_analytic_expected_personalized_vs_standardized_plan_a_pct_v80_015": 5.16,
+        "arr_analytic_expected_personalized_vs_standardized_plan_a_pct_v80_015": 5.15,
+        "arr_analytic_expected_personalized_vs_standardized_plan_a_6dp_pp": 5.154574,
         "nnc_number_needed_to_compile_vs_standardized_plan_a": 16.39,
-        "nnc_analytic_expected_vs_standardized_plan_a": 19.38,
+        "nnc_analytic_expected_vs_standardized_plan_a": 19.4,
         "compiler_regimen_allocation_counts": {
           "track1_off_the_shelf": 536,
           "track2_stratified_subline": 1464,
@@ -25312,12 +25365,12 @@
         "p50_standardized_plan_a_5yr_survival_pct": 95.67,
         "p95_standardized_plan_a_5yr_survival_pct": 98.06,
         "sd_standardized_plan_a_5yr_survival_pct": 5.33,
-        "expected_personalized_compiled_5yr_survival_pct": 97.55,
-        "p05_personalized_compiled_5yr_survival_pct": 97.1,
-        "p50_personalized_compiled_5yr_survival_pct": 97.6,
-        "p95_personalized_compiled_5yr_survival_pct": 97.84,
-        "sd_personalized_compiled_5yr_survival_pct": 0.31,
-        "expected_arr_personalized_vs_standardized_pct": 4.9
+        "expected_personalized_compiled_5yr_survival_pct": 97.5,
+        "p05_personalized_compiled_5yr_survival_pct": 96.38,
+        "p50_personalized_compiled_5yr_survival_pct": 97.69,
+        "p95_personalized_compiled_5yr_survival_pct": 98.12,
+        "sd_personalized_compiled_5yr_survival_pct": 0.56,
+        "expected_arr_personalized_vs_standardized_pct": 4.85
       },
       {
         "copula_model_scope": "COVARIATE_LEVEL_GAUSSIAN_COPULA_ACROSS_KIR_AUTOANTIGEN_AND_IFN1_TRAITS",
@@ -25330,12 +25383,12 @@
         "p50_standardized_plan_a_5yr_survival_pct": 95.76,
         "p95_standardized_plan_a_5yr_survival_pct": 98.07,
         "sd_standardized_plan_a_5yr_survival_pct": 5.44,
-        "expected_personalized_compiled_5yr_survival_pct": 97.55,
-        "p05_personalized_compiled_5yr_survival_pct": 97.07,
-        "p50_personalized_compiled_5yr_survival_pct": 97.6,
-        "p95_personalized_compiled_5yr_survival_pct": 97.84,
-        "sd_personalized_compiled_5yr_survival_pct": 0.31,
-        "expected_arr_personalized_vs_standardized_pct": 4.94
+        "expected_personalized_compiled_5yr_survival_pct": 97.5,
+        "p05_personalized_compiled_5yr_survival_pct": 96.38,
+        "p50_personalized_compiled_5yr_survival_pct": 97.68,
+        "p95_personalized_compiled_5yr_survival_pct": 98.12,
+        "sd_personalized_compiled_5yr_survival_pct": 0.56,
+        "expected_arr_personalized_vs_standardized_pct": 4.89
       },
       {
         "copula_model_scope": "COVARIATE_LEVEL_GAUSSIAN_COPULA_ACROSS_KIR_AUTOANTIGEN_AND_IFN1_TRAITS",
@@ -25348,12 +25401,12 @@
         "p50_standardized_plan_a_5yr_survival_pct": 96.15,
         "p95_standardized_plan_a_5yr_survival_pct": 98.08,
         "sd_standardized_plan_a_5yr_survival_pct": 5.75,
-        "expected_personalized_compiled_5yr_survival_pct": 97.54,
-        "p05_personalized_compiled_5yr_survival_pct": 96.94,
-        "p50_personalized_compiled_5yr_survival_pct": 97.59,
-        "p95_personalized_compiled_5yr_survival_pct": 97.84,
-        "sd_personalized_compiled_5yr_survival_pct": 0.32,
-        "expected_arr_personalized_vs_standardized_pct": 4.96
+        "expected_personalized_compiled_5yr_survival_pct": 97.49,
+        "p05_personalized_compiled_5yr_survival_pct": 96.36,
+        "p50_personalized_compiled_5yr_survival_pct": 97.67,
+        "p95_personalized_compiled_5yr_survival_pct": 98.12,
+        "sd_personalized_compiled_5yr_survival_pct": 0.57,
+        "expected_arr_personalized_vs_standardized_pct": 4.91
       },
       {
         "copula_model_scope": "COVARIATE_LEVEL_GAUSSIAN_COPULA_ACROSS_KIR_AUTOANTIGEN_AND_IFN1_TRAITS",
@@ -25366,12 +25419,12 @@
         "p50_standardized_plan_a_5yr_survival_pct": 96.68,
         "p95_standardized_plan_a_5yr_survival_pct": 98.09,
         "sd_standardized_plan_a_5yr_survival_pct": 6.39,
-        "expected_personalized_compiled_5yr_survival_pct": 97.51,
-        "p05_personalized_compiled_5yr_survival_pct": 96.69,
-        "p50_personalized_compiled_5yr_survival_pct": 97.59,
-        "p95_personalized_compiled_5yr_survival_pct": 97.84,
-        "sd_personalized_compiled_5yr_survival_pct": 0.35,
-        "expected_arr_personalized_vs_standardized_pct": 4.92
+        "expected_personalized_compiled_5yr_survival_pct": 97.46,
+        "p05_personalized_compiled_5yr_survival_pct": 96.3,
+        "p50_personalized_compiled_5yr_survival_pct": 97.65,
+        "p95_personalized_compiled_5yr_survival_pct": 98.12,
+        "sd_personalized_compiled_5yr_survival_pct": 0.59,
+        "expected_arr_personalized_vs_standardized_pct": 4.87
       }
     ],
     "representative_patient_compilations": [
@@ -25494,7 +25547,8 @@
         "editing_complexity_and_manufacturing_accounting_v80_009": {
           "k_dsb_or_indel_chromosomal_loci": 4,
           "b_prime_or_base_edit_loci": 0,
-          "tyk2_alleles_requiring_prime_edit_count": 2,
+          "tyk2_alleles_requiring_prime_edit_count": 0,
+          "donor_seedline_non_cc_tyk2_allele_count": 2,
           "uncloned_simultaneous_pass_yield_prior": null,
           "physical_manufacturing_yield_evidence_status": "NOT_MEASURED",
           "ranker_engineering_complexity_discount_factor": 1.0,
@@ -25524,7 +25578,8 @@
           "recipient_tyk2_rs34536443_genotype": "G/G",
           "donor_tyk2_rs34536443_genotype": "G/G",
           "starting_graft_tyk2_rs34536443_genotype": "G/G",
-          "tyk2_alleles_requiring_prime_edit_count": 2,
+          "donor_seedline_non_cc_tyk2_allele_count": 2,
+          "tyk2_alleles_requiring_prime_edit_count": 0,
           "already_homozygous_tyk2_p1104a": false,
           "final_graft_tyk2_p1104a_protective_state": false,
           "recipient_kir_ligand_group": "C1/C2",
@@ -25539,16 +25594,16 @@
           "recipient_immunological_screen_completeness_status": "INCOMPLETE_UNMEASURED_IMMUNOLOGICAL_HAZARD_INPUTS_DEFAULTED_FOR_SCENARIO_SCORING_ONLY",
           "dosing_model_qualification_note": "Illustrative BMI-proportional scaling (500,000 IEQ * BMI / 24.0) or explicit prescribed_dose_ieq override; clinical islet dosing requires actual recipient body weight (kg), baseline insulin requirement, and proportional scaling of pouch exchange area (A = Dose / 2,500 IEQ/cm^2 nominal, or A = Dose / 1,500 IEQ/cm^2 = 333.33 cm^2 at 500,000 total IEQ under DX-B-LowLoad-1500 chronic zero-source encapsulation via modular 100 cm^2 omental cassettes).",
           "optional_field_input_provenance": {
-            "ifih1_rs1990760_genotype": "MEASURED_PATIENT_INPUT",
-            "ptpn22_rs2476601_genotype": "MEASURED_PATIENT_INPUT",
-            "recipient_hla_e_genotype": "MEASURED_PATIENT_INPUT",
-            "recipient_bmi_kg_m2": "MEASURED_PATIENT_INPUT",
+            "ifih1_rs1990760_genotype": "SYNTHETIC_EXAMPLE_INPUT",
+            "ptpn22_rs2476601_genotype": "SYNTHETIC_EXAMPLE_INPUT",
+            "recipient_hla_e_genotype": "SYNTHETIC_EXAMPLE_INPUT",
+            "recipient_bmi_kg_m2": "SYNTHETIC_EXAMPLE_INPUT",
             "prescribed_dose_ieq": "DEFAULT_IMPUTED_NOT_MEASURED",
-            "tyk2_rs34536443_genotype": "MEASURED_PATIENT_INPUT",
+            "tyk2_rs34536443_genotype": "SYNTHETIC_EXAMPLE_INPUT",
             "recipient_tyk2_rs34536443_genotype": "DEFAULT_IMPUTED_NOT_MEASURED",
             "donor_tyk2_rs34536443_genotype": "DEFAULT_IMPUTED_NOT_MEASURED",
             "donor_ifih1_rs1990760_genotype": "DEFAULT_IMPUTED_NOT_MEASURED",
-            "recipient_kir_ligand_group": "MEASURED_PATIENT_INPUT",
+            "recipient_kir_ligand_group": "SYNTHETIC_EXAMPLE_INPUT",
             "recipient_anti_hla_c_dsa": "DEFAULT_IMPUTED_NOT_MEASURED",
             "recipient_anti_hla_e_dsa": "DEFAULT_IMPUTED_NOT_MEASURED",
             "recipient_cpra_pct": "DEFAULT_IMPUTED_NOT_MEASURED",
@@ -25721,7 +25776,8 @@
         "editing_complexity_and_manufacturing_accounting_v80_009": {
           "k_dsb_or_indel_chromosomal_loci": 5,
           "b_prime_or_base_edit_loci": 0,
-          "tyk2_alleles_requiring_prime_edit_count": 2,
+          "tyk2_alleles_requiring_prime_edit_count": 0,
+          "donor_seedline_non_cc_tyk2_allele_count": 2,
           "uncloned_simultaneous_pass_yield_prior": null,
           "physical_manufacturing_yield_evidence_status": "NOT_MEASURED",
           "ranker_engineering_complexity_discount_factor": 0.8607079764250578,
@@ -25751,7 +25807,8 @@
           "recipient_tyk2_rs34536443_genotype": "G/G",
           "donor_tyk2_rs34536443_genotype": "G/G",
           "starting_graft_tyk2_rs34536443_genotype": "G/G",
-          "tyk2_alleles_requiring_prime_edit_count": 2,
+          "donor_seedline_non_cc_tyk2_allele_count": 2,
+          "tyk2_alleles_requiring_prime_edit_count": 0,
           "already_homozygous_tyk2_p1104a": false,
           "final_graft_tyk2_p1104a_protective_state": false,
           "recipient_kir_ligand_group": "C1/C1",
@@ -25766,16 +25823,16 @@
           "recipient_immunological_screen_completeness_status": "INCOMPLETE_UNMEASURED_IMMUNOLOGICAL_HAZARD_INPUTS_DEFAULTED_FOR_SCENARIO_SCORING_ONLY",
           "dosing_model_qualification_note": "Illustrative BMI-proportional scaling (500,000 IEQ * BMI / 24.0) or explicit prescribed_dose_ieq override; clinical islet dosing requires actual recipient body weight (kg), baseline insulin requirement, and proportional scaling of pouch exchange area (A = Dose / 2,500 IEQ/cm^2 nominal, or A = Dose / 1,500 IEQ/cm^2 = 333.33 cm^2 at 500,000 total IEQ under DX-B-LowLoad-1500 chronic zero-source encapsulation via modular 100 cm^2 omental cassettes).",
           "optional_field_input_provenance": {
-            "ifih1_rs1990760_genotype": "MEASURED_PATIENT_INPUT",
-            "ptpn22_rs2476601_genotype": "MEASURED_PATIENT_INPUT",
-            "recipient_hla_e_genotype": "MEASURED_PATIENT_INPUT",
-            "recipient_bmi_kg_m2": "MEASURED_PATIENT_INPUT",
+            "ifih1_rs1990760_genotype": "SYNTHETIC_EXAMPLE_INPUT",
+            "ptpn22_rs2476601_genotype": "SYNTHETIC_EXAMPLE_INPUT",
+            "recipient_hla_e_genotype": "SYNTHETIC_EXAMPLE_INPUT",
+            "recipient_bmi_kg_m2": "SYNTHETIC_EXAMPLE_INPUT",
             "prescribed_dose_ieq": "DEFAULT_IMPUTED_NOT_MEASURED",
-            "tyk2_rs34536443_genotype": "MEASURED_PATIENT_INPUT",
+            "tyk2_rs34536443_genotype": "SYNTHETIC_EXAMPLE_INPUT",
             "recipient_tyk2_rs34536443_genotype": "DEFAULT_IMPUTED_NOT_MEASURED",
             "donor_tyk2_rs34536443_genotype": "DEFAULT_IMPUTED_NOT_MEASURED",
             "donor_ifih1_rs1990760_genotype": "DEFAULT_IMPUTED_NOT_MEASURED",
-            "recipient_kir_ligand_group": "MEASURED_PATIENT_INPUT",
+            "recipient_kir_ligand_group": "SYNTHETIC_EXAMPLE_INPUT",
             "recipient_anti_hla_c_dsa": "DEFAULT_IMPUTED_NOT_MEASURED",
             "recipient_anti_hla_e_dsa": "DEFAULT_IMPUTED_NOT_MEASURED",
             "recipient_cpra_pct": "DEFAULT_IMPUTED_NOT_MEASURED",
@@ -25960,6 +26017,7 @@
           "k_dsb_or_indel_chromosomal_loci": 4,
           "b_prime_or_base_edit_loci": 1,
           "tyk2_alleles_requiring_prime_edit_count": 2,
+          "donor_seedline_non_cc_tyk2_allele_count": 2,
           "uncloned_simultaneous_pass_yield_prior": null,
           "physical_manufacturing_yield_evidence_status": "NOT_MEASURED",
           "ranker_engineering_complexity_discount_factor": 0.965,
@@ -25989,6 +26047,7 @@
           "recipient_tyk2_rs34536443_genotype": "G/G",
           "donor_tyk2_rs34536443_genotype": "G/G",
           "starting_graft_tyk2_rs34536443_genotype": "G/G",
+          "donor_seedline_non_cc_tyk2_allele_count": 2,
           "tyk2_alleles_requiring_prime_edit_count": 2,
           "already_homozygous_tyk2_p1104a": false,
           "final_graft_tyk2_p1104a_protective_state": true,
@@ -26004,16 +26063,16 @@
           "recipient_immunological_screen_completeness_status": "INCOMPLETE_UNMEASURED_IMMUNOLOGICAL_HAZARD_INPUTS_DEFAULTED_FOR_SCENARIO_SCORING_ONLY",
           "dosing_model_qualification_note": "Illustrative BMI-proportional scaling (500,000 IEQ * BMI / 24.0) or explicit prescribed_dose_ieq override; clinical islet dosing requires actual recipient body weight (kg), baseline insulin requirement, and proportional scaling of pouch exchange area (A = Dose / 2,500 IEQ/cm^2 nominal, or A = Dose / 1,500 IEQ/cm^2 = 333.33 cm^2 at 500,000 total IEQ under DX-B-LowLoad-1500 chronic zero-source encapsulation via modular 100 cm^2 omental cassettes).",
           "optional_field_input_provenance": {
-            "ifih1_rs1990760_genotype": "MEASURED_PATIENT_INPUT",
-            "ptpn22_rs2476601_genotype": "MEASURED_PATIENT_INPUT",
-            "recipient_hla_e_genotype": "MEASURED_PATIENT_INPUT",
-            "recipient_bmi_kg_m2": "MEASURED_PATIENT_INPUT",
+            "ifih1_rs1990760_genotype": "SYNTHETIC_EXAMPLE_INPUT",
+            "ptpn22_rs2476601_genotype": "SYNTHETIC_EXAMPLE_INPUT",
+            "recipient_hla_e_genotype": "SYNTHETIC_EXAMPLE_INPUT",
+            "recipient_bmi_kg_m2": "SYNTHETIC_EXAMPLE_INPUT",
             "prescribed_dose_ieq": "DEFAULT_IMPUTED_NOT_MEASURED",
-            "tyk2_rs34536443_genotype": "MEASURED_PATIENT_INPUT",
+            "tyk2_rs34536443_genotype": "SYNTHETIC_EXAMPLE_INPUT",
             "recipient_tyk2_rs34536443_genotype": "DEFAULT_IMPUTED_NOT_MEASURED",
             "donor_tyk2_rs34536443_genotype": "DEFAULT_IMPUTED_NOT_MEASURED",
             "donor_ifih1_rs1990760_genotype": "DEFAULT_IMPUTED_NOT_MEASURED",
-            "recipient_kir_ligand_group": "MEASURED_PATIENT_INPUT",
+            "recipient_kir_ligand_group": "SYNTHETIC_EXAMPLE_INPUT",
             "recipient_anti_hla_c_dsa": "DEFAULT_IMPUTED_NOT_MEASURED",
             "recipient_anti_hla_e_dsa": "DEFAULT_IMPUTED_NOT_MEASURED",
             "recipient_cpra_pct": "DEFAULT_IMPUTED_NOT_MEASURED",
@@ -26192,7 +26251,8 @@
         "editing_complexity_and_manufacturing_accounting_v80_009": {
           "k_dsb_or_indel_chromosomal_loci": 4,
           "b_prime_or_base_edit_loci": 0,
-          "tyk2_alleles_requiring_prime_edit_count": 1,
+          "tyk2_alleles_requiring_prime_edit_count": 0,
+          "donor_seedline_non_cc_tyk2_allele_count": 1,
           "uncloned_simultaneous_pass_yield_prior": null,
           "physical_manufacturing_yield_evidence_status": "NOT_MEASURED",
           "ranker_engineering_complexity_discount_factor": 1.0,
@@ -26222,7 +26282,8 @@
           "recipient_tyk2_rs34536443_genotype": "G/C",
           "donor_tyk2_rs34536443_genotype": "G/G",
           "starting_graft_tyk2_rs34536443_genotype": "G/C",
-          "tyk2_alleles_requiring_prime_edit_count": 1,
+          "donor_seedline_non_cc_tyk2_allele_count": 1,
+          "tyk2_alleles_requiring_prime_edit_count": 0,
           "already_homozygous_tyk2_p1104a": false,
           "final_graft_tyk2_p1104a_protective_state": false,
           "recipient_kir_ligand_group": "C1/C2",
@@ -26237,16 +26298,16 @@
           "recipient_immunological_screen_completeness_status": "INCOMPLETE_UNMEASURED_IMMUNOLOGICAL_HAZARD_INPUTS_DEFAULTED_FOR_SCENARIO_SCORING_ONLY",
           "dosing_model_qualification_note": "Illustrative BMI-proportional scaling (500,000 IEQ * BMI / 24.0) or explicit prescribed_dose_ieq override; clinical islet dosing requires actual recipient body weight (kg), baseline insulin requirement, and proportional scaling of pouch exchange area (A = Dose / 2,500 IEQ/cm^2 nominal, or A = Dose / 1,500 IEQ/cm^2 = 333.33 cm^2 at 500,000 total IEQ under DX-B-LowLoad-1500 chronic zero-source encapsulation via modular 100 cm^2 omental cassettes).",
           "optional_field_input_provenance": {
-            "ifih1_rs1990760_genotype": "MEASURED_PATIENT_INPUT",
-            "ptpn22_rs2476601_genotype": "MEASURED_PATIENT_INPUT",
-            "recipient_hla_e_genotype": "MEASURED_PATIENT_INPUT",
-            "recipient_bmi_kg_m2": "MEASURED_PATIENT_INPUT",
+            "ifih1_rs1990760_genotype": "SYNTHETIC_EXAMPLE_INPUT",
+            "ptpn22_rs2476601_genotype": "SYNTHETIC_EXAMPLE_INPUT",
+            "recipient_hla_e_genotype": "SYNTHETIC_EXAMPLE_INPUT",
+            "recipient_bmi_kg_m2": "SYNTHETIC_EXAMPLE_INPUT",
             "prescribed_dose_ieq": "DEFAULT_IMPUTED_NOT_MEASURED",
-            "tyk2_rs34536443_genotype": "MEASURED_PATIENT_INPUT",
+            "tyk2_rs34536443_genotype": "SYNTHETIC_EXAMPLE_INPUT",
             "recipient_tyk2_rs34536443_genotype": "DEFAULT_IMPUTED_NOT_MEASURED",
             "donor_tyk2_rs34536443_genotype": "DEFAULT_IMPUTED_NOT_MEASURED",
             "donor_ifih1_rs1990760_genotype": "DEFAULT_IMPUTED_NOT_MEASURED",
-            "recipient_kir_ligand_group": "MEASURED_PATIENT_INPUT",
+            "recipient_kir_ligand_group": "SYNTHETIC_EXAMPLE_INPUT",
             "recipient_anti_hla_c_dsa": "DEFAULT_IMPUTED_NOT_MEASURED",
             "recipient_anti_hla_e_dsa": "DEFAULT_IMPUTED_NOT_MEASURED",
             "recipient_cpra_pct": "DEFAULT_IMPUTED_NOT_MEASURED",

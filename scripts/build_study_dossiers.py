@@ -102,24 +102,52 @@ def validate_jats_source_identity(xml_bytes: bytes, pmid: str, record: dict) -> 
         raise ValueError("Fetched JATS source lacks a matching PMID or PMCID")
 
 
+def _local_tag(el: ET.Element) -> str:
+    return el.tag.rsplit("}", 1)[-1]
+
+
+def _iter_article_scoped(el: ET.Element, target_local: str):
+    """R2-SRC-09: Namespace-aware traversal scoped to the primary article (never descending into <sub-article> or <response>)."""
+    for child in el:
+        lt = _local_tag(child)
+        if lt in ("sub-article", "response"):
+            continue
+        if lt == target_local:
+            yield child
+        yield from _iter_article_scoped(child, target_local)
+
+
+def _find_direct_child(el: ET.Element, target_local: str) -> ET.Element | None:
+    for child in el:
+        if _local_tag(child) == target_local:
+            return child
+    return None
+
+
 def parse_table_wrap(tw: ET.Element) -> dict:
-    label = clean_text(tw.find("label"))
-    caption = clean_text(tw.find("caption"))
-    foot = clean_text(tw.find("table-wrap-foot"))
+    label = clean_text(_find_direct_child(tw, "label"))
+    caption = clean_text(_find_direct_child(tw, "caption"))
+    foot = clean_text(_find_direct_child(tw, "table-wrap-foot"))
     rows_md = []
-    table_el = tw.find(".//table")
+    table_el = next(_iter_article_scoped(tw, "table"), None)
     if table_el is not None:
-        for tr in table_el.findall(".//tr"):
-            cells = [clean_text(c) for c in list(tr) if c.tag in ("th", "td")]
+        for tr in _iter_article_scoped(table_el, "tr"):
+            cells = [clean_text(c) for c in list(tr) if _local_tag(c) in ("th", "td")]
             if any(cells):
                 rows_md.append("| " + " | ".join(cells) + " |")
                 if len(rows_md) == 1:
                     rows_md.append("| " + " | ".join(["---"] * len(cells)) + " |")
+    # R2-SRC-12: Emit original row count, retained row count, and boolean truncation flag
+    max_md_lines = 60
+    truncated = len(rows_md) > max_md_lines
     return {
         "label": label,
         "caption": caption,
-        "markdown_table": "\n".join(rows_md[:60]),
+        "markdown_table": "\n".join(rows_md[:max_md_lines]),
         "footnotes": foot,
+        "original_markdown_rows_count": len(rows_md),
+        "retained_markdown_rows_count": min(len(rows_md), max_md_lines),
+        "table_truncated": truncated,
     }
 
 
@@ -128,21 +156,25 @@ def parse_jats_fulltext(xml_bytes: bytes) -> dict | None:
         root = ET.fromstring(xml_bytes)
     except Exception:
         return None
-    tables = [parse_table_wrap(tw) for tw in root.findall(".//table-wrap")]
+    # R2-SRC-09: Namespace-aware, top-level <article>-scoped extraction (excluding <sub-article>/<response>)
+    article_root = root if _local_tag(root) == "article" else (next(_iter_article_scoped(root, "article"), None) or root)
+    tables = [parse_table_wrap(tw) for tw in _iter_article_scoped(article_root, "table-wrap")]
     figures = []
-    for fig in root.findall(".//fig"):
-        flabel = clean_text(fig.find("label"))
-        fcap = clean_text(fig.find("caption"))
+    for fig in _iter_article_scoped(article_root, "fig"):
+        flabel = clean_text(_find_direct_child(fig, "label"))
+        fcap = clean_text(_find_direct_child(fig, "caption"))
         if flabel or fcap:
             figures.append({"label": flabel, "caption": fcap})
 
     methods_paras = []
     results_paras = []
 
-    body = root.find(".//body")
+    body = _find_direct_child(article_root, "body")
     if body is not None:
-        for sec in body.findall("sec"):
-            sec_title = clean_text(sec.find("title")).lower()
+        for sec in body:
+            if _local_tag(sec) != "sec":
+                continue
+            sec_title = clean_text(_find_direct_child(sec, "title")).lower()
             sec_type = (sec.attrib.get("sec-type", "") or "").lower()
             if any(
                 k in sec_title or k in sec_type
@@ -155,7 +187,7 @@ def parse_jats_fulltext(xml_bytes: bytes) -> dict | None:
             )
             is_result = any(k in sec_title or k in sec_type for k in ("result", "finding")) or not is_method
 
-            for p in sec.findall(".//p"):
+            for p in _iter_article_scoped(sec, "p"):
                 ptxt = clean_text(p)
                 if len(ptxt) < 40:
                     continue
@@ -167,16 +199,22 @@ def parse_jats_fulltext(xml_bytes: bytes) -> dict | None:
     if not tables and not figures and not methods_paras and not results_paras:
         return None
 
+    methods_retained = methods_paras[:60]
+    results_retained = results_paras[:80]
     return {
         "raw_xml_char_length": len(xml_bytes),
         "tables_count": len(tables),
         "figures_count": len(figures),
         "methods_paragraphs_count": len(methods_paras),
+        "methods_paragraphs_retained_count": len(methods_retained),
+        "methods_truncated": len(methods_paras) > len(methods_retained),
         "results_paragraphs_count": len(results_paras),
+        "results_paragraphs_retained_count": len(results_retained),
+        "results_truncated": len(results_paras) > len(results_retained),
         "xml_tables": tables,
         "figure_legends": figures,
-        "methods_paragraphs": methods_paras[:60],
-        "results_paragraphs": results_paras[:80],
+        "methods_paragraphs": methods_retained,
+        "results_paragraphs": results_retained,
     }
 
 
@@ -194,7 +232,14 @@ def fetch_epmc_fulltext_xml(pmcid: str) -> bytes | None:
     return None
 
 
-def build_one_dossier(pmid: str, rec: dict, geo_list: list[dict], force: bool = False) -> tuple[str, bool, int]:
+def build_one_dossier(
+    pmid: str,
+    rec: dict,
+    geo_list: list[dict],
+    force: bool = False,
+    *,
+    geo_manifest_verified: bool = False,
+) -> tuple[str, bool, int]:
     validate_pmid(pmid)
     validate_dossier_identity(pmid, rec, "Metadata")
     if type(force) is not bool:
@@ -223,7 +268,11 @@ def build_one_dossier(pmid: str, rec: dict, geo_list: list[dict], force: bool = 
                 equal = _normalize_doi(old) == _normalize_doi(new) if key == "doi" else old == new
                 if not equal:
                     raise ValueError(f"Incoming {key.upper()} conflicts with cached dossier source")
-        if not force:
+        # R2-SRC-08: Auto-refresh cached placeholder dossiers lacking title/abstract when metadata arrives
+        cached_incomplete = (not existing.get("title") and bool(rec.get("title"))) or (
+            not existing.get("abstract") and bool(rec.get("abstract"))
+        )
+        if not force and not cached_incomplete:
             return pmid, bool(existing.get("has_parsed_fulltext_xml")), 0
 
     pmcid = rec.get("pmcid")
@@ -254,7 +303,11 @@ def build_one_dossier(pmid: str, rec: dict, geo_list: list[dict], force: bool = 
     }
     # --force requests reacquisition, not destruction of scientific source data
     # when a stripped manifest or a transient network failure supplies no text.
+    # R2-SRC-10: When a verified GEO manifest is explicitly supplied under --force,
+    # allow an empty geo_list to clear stale linked_geo_datasets.
     for key, value in existing.items():
+        if key == "linked_geo_datasets" and force and geo_manifest_verified:
+            continue
         if value not in (None, "", [], {}) and dossier.get(key) in (None, "", [], {}):
             dossier[key] = value
     if fulltext_block is None and existing.get("fulltext_data_sections"):
@@ -310,16 +363,26 @@ def main() -> None:
     # Load GEO datasets
     pmid_to_geo: dict[str, list[dict]] = {}
     geo_file = RAW_DIR / "functional_genomics_geo_datasets.json"
+    geo_manifest_verified = False
     if geo_file.exists():
         with open(geo_file, "r", encoding="utf-8") as f:
             gdata = json.load(f)
+        if isinstance(gdata, dict) and isinstance(gdata.get("datasets"), list):
+            geo_manifest_verified = True
         for ds in gdata.get("datasets", []):
             for pid in ds.get("pubmed_ids", []):
                 pmid_to_geo.setdefault(str(pid), []).append(ds)
 
+    # R2-SRC-08: Explicitly track missing-metadata PMIDs instead of silently counting them as Abstract dossiers
+    missing_meta_pmids = [p for p in target_pmids if p not in meta_by_pmid]
+    if missing_meta_pmids:
+        print(f"  [WARN] {len(missing_meta_pmids)} target PMIDs absent from {manifest_file.name}: {missing_meta_pmids[:10]}")
+
     print(f"[DOSSIER BUILDER] Building {len(target_pmids)} Study Data Dossiers with {args.workers} workers...")
     fulltext_count = 0
-    abstract_only_count = 0
+    abstract_count = 0
+    metadata_only_count = 0
+    missing_metadata_count = 0
     newly_built = 0
 
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
@@ -330,25 +393,33 @@ def main() -> None:
                 meta_by_pmid.get(pmid, {"pmid": pmid}),
                 pmid_to_geo.get(pmid, []),
                 args.force,
+                geo_manifest_verified=geo_manifest_verified,
             ): pmid
             for pmid in target_pmids
         }
         for idx, fut in enumerate(as_completed(futs), 1):
             pmid, has_ft, is_new = fut.result()
+            rec_m = meta_by_pmid.get(pmid)
             if has_ft:
                 fulltext_count += 1
+            elif rec_m is None:
+                missing_metadata_count += 1
+            elif rec_m.get("abstract"):
+                abstract_count += 1
             else:
-                abstract_only_count += 1
+                metadata_only_count += 1
             newly_built += is_new
             if idx % 50 == 0 or idx == len(target_pmids):
                 print(
                     f"  Progress: {idx}/{len(target_pmids)} dossiers ready "
-                    f"(FullText XML parsed: {fulltext_count}, Abstract+Metadata: {abstract_only_count}, Newly built: {newly_built})"
+                    f"(FullText XML: {fulltext_count}, Abstract: {abstract_count}, "
+                    f"MetadataOnly: {metadata_only_count}, MissingMetadata: {missing_metadata_count}, Newly built: {newly_built})"
                 )
 
     print(
         f"[COMPLETE] {len(target_pmids)} dossiers in {DOSSIER_DIR} | "
-        f"FullText XML parsed: {fulltext_count} | Abstract+GEO/MeSH: {abstract_only_count}"
+        f"FullText XML parsed: {fulltext_count} | Abstract: {abstract_count} | "
+        f"MetadataOnly: {metadata_only_count} | MissingMetadata: {missing_metadata_count}"
     )
 
 

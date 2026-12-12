@@ -17,7 +17,8 @@
     "pillars_covered": [
       "Pillar1_Differentiation_Maturation_Cytoarchitecture"
     ],
-    "max_biological_fidelity_tier": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+    "max_biological_fidelity_tier": "Tier_4_Rodent_or_Xenogeneic_Only",
+    "evidence_scope_limits": "NON_EMPIRICAL_COMPUTATIONAL_METHODOLOGY: Generalized contrastive PCA (gcPCA) algorithm methodology evaluated on rat hippocampus, face images, and public GSE153855 human islet scRNA-seq; zero empirical intervention weight."
   },
   "screening_decision": {
     "included": true,
@@ -33,11 +34,11 @@
       "sample_size_n": null,
       "sample_size_unit": null,
       "gate1_substrate_and_differentiation": {
-        "cell_source_class": "Primary_Human_Islet",
+        "cell_source_class": "Unspecified_In_Source_Abstract",
         "cell_line_id": null,
         "donor_hla_profile": null,
         "protocol_backbone": null,
-        "canonical_differentiation_stage_evaluated": "Primary_Mature_Islet",
+        "canonical_differentiation_stage_evaluated": null,
         "stage_small_molecules_and_factors": [],
         "cluster_mean_diameter_um": null,
         "pct_nkx6_1_cpeptide_double_pos": null,
@@ -93,10 +94,10 @@
     {
       "effect_id": "pmid39919147_eff1",
       "source_figure_or_table": "Fig 1",
-      "focal_factor_X": "Study_Intervention",
+      "focal_factor_X": "Generalized_Contrastive_PCA_Algorithm_Methodology",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
-      "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
-      "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
+      "outcome_variable_Y": "[Endpoint: Assay_Instrument_Calibration_or_Biophysical_Method | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
+      "outcome_domain": "Assay_Instrument_Calibration_or_Biophysical_Method",
       "treatment_mean": null,
       "treatment_sd_or_sem": null,
       "treatment_n": null,
@@ -106,17 +107,17 @@
       "measurement_unit": "qualitative_statement",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Protective_or_Improved",
+      "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Computational methodology / secondary analysis (No_direct_specimen_observation)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "No_direct_specimen_observation"
       },
       "verbatim_evidence_quote": "As α increases, the bias toward high-variance dimensions decreases until it becomes negative with α > 1, eventually exposing the differences in lower-variance dimensions.",
       "focal_arm_id": "pmid39919147_arm1",
@@ -141,7 +142,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Computational methodology / secondary analysis (No_direct_specimen_observation)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -149,10 +150,10 @@
     {
       "effect_id": "pmid39919147_eff2",
       "source_figure_or_table": "Results para 6",
-      "focal_factor_X": "Study_Intervention",
+      "focal_factor_X": "Generalized_Contrastive_PCA_Algorithm_Methodology",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
-      "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
-      "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
+      "outcome_variable_Y": "[Endpoint: Assay_Instrument_Calibration_or_Biophysical_Method | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
+      "outcome_domain": "Assay_Instrument_Calibration_or_Biophysical_Method",
       "treatment_mean": null,
       "treatment_sd_or_sem": null,
       "treatment_n": null,
@@ -162,17 +163,17 @@
       "measurement_unit": "qualitative_statement",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Protective_or_Improved",
+      "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Computational methodology / secondary analysis (No_direct_specimen_observation)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "No_direct_specimen_observation"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39919147 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=758f3b329a95b3026ea8ce906a2aed5e96e048d24b2b4d400342789516684df4]",
       "focal_arm_id": "pmid39919147_arm1",
@@ -197,7 +198,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Computational methodology / secondary analysis (No_direct_specimen_observation)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -205,10 +206,10 @@
     {
       "effect_id": "pmid39919147_eff3",
       "source_figure_or_table": "Results para 7",
-      "focal_factor_X": "Study_Intervention",
+      "focal_factor_X": "Generalized_Contrastive_PCA_Algorithm_Methodology",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
-      "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
-      "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
+      "outcome_variable_Y": "[Endpoint: Assay_Instrument_Calibration_or_Biophysical_Method | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
+      "outcome_domain": "Assay_Instrument_Calibration_or_Biophysical_Method",
       "treatment_mean": null,
       "treatment_sd_or_sem": null,
       "treatment_n": null,
@@ -218,17 +219,17 @@
       "measurement_unit": "qualitative_statement",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Deleterious_or_Impaired",
+      "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Computational methodology / secondary analysis (No_direct_specimen_observation)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "No_direct_specimen_observation"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39919147 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=c8abc370dc6c699391c76c31d3ade17dfc233a477042287f2a294486dfd8d948]",
       "focal_arm_id": "pmid39919147_arm1",
@@ -253,7 +254,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Computational methodology / secondary analysis (No_direct_specimen_observation)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -261,10 +262,10 @@
     {
       "effect_id": "pmid39919147_eff4",
       "source_figure_or_table": "Results para 17",
-      "focal_factor_X": "Study_Intervention",
+      "focal_factor_X": "Generalized_Contrastive_PCA_Algorithm_Methodology",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
-      "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=%]",
-      "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
+      "outcome_variable_Y": "[Endpoint: Assay_Instrument_Calibration_or_Biophysical_Method | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=%]",
+      "outcome_domain": "Assay_Instrument_Calibration_or_Biophysical_Method",
       "treatment_mean": 30.0,
       "treatment_sd_or_sem": null,
       "treatment_n": null,
@@ -274,17 +275,17 @@
       "measurement_unit": "%",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Protective_or_Improved",
+      "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Computational methodology / secondary analysis (No_direct_specimen_observation)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "No_direct_specimen_observation"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39919147 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=3dfc7371ed18f408253a0b4929124930a07247ab2c4c849991c4c9d30b2282e2]",
       "focal_arm_id": "pmid39919147_arm1",
@@ -309,7 +310,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Computational methodology / secondary analysis (No_direct_specimen_observation)",
         "units": "%",
         "contrast_type": "single_arm_descriptive_only"
       }
@@ -317,10 +318,10 @@
     {
       "effect_id": "pmid39919147_eff5",
       "source_figure_or_table": "Results para 20",
-      "focal_factor_X": "Study_Intervention",
+      "focal_factor_X": "Generalized_Contrastive_PCA_Algorithm_Methodology",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
-      "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
-      "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
+      "outcome_variable_Y": "[Endpoint: Assay_Instrument_Calibration_or_Biophysical_Method | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
+      "outcome_domain": "Assay_Instrument_Calibration_or_Biophysical_Method",
       "treatment_mean": null,
       "treatment_sd_or_sem": null,
       "treatment_n": null,
@@ -330,17 +331,17 @@
       "measurement_unit": "qualitative_statement",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Protective_or_Improved",
+      "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Computational methodology / secondary analysis (No_direct_specimen_observation)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "No_direct_specimen_observation"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39919147 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=9df10151522817c2e46b1626789225dc41b6172afc7cd8d31b0731a24c07b478]",
       "focal_arm_id": "pmid39919147_arm1",
@@ -365,7 +366,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Computational methodology / secondary analysis (No_direct_specimen_observation)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -373,10 +374,10 @@
     {
       "effect_id": "pmid39919147_eff6",
       "source_figure_or_table": "Results para 21",
-      "focal_factor_X": "Study_Intervention",
+      "focal_factor_X": "Generalized_Contrastive_PCA_Algorithm_Methodology",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
-      "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
-      "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
+      "outcome_variable_Y": "[Endpoint: Assay_Instrument_Calibration_or_Biophysical_Method | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
+      "outcome_domain": "Assay_Instrument_Calibration_or_Biophysical_Method",
       "treatment_mean": null,
       "treatment_sd_or_sem": null,
       "treatment_n": null,
@@ -386,17 +387,17 @@
       "measurement_unit": "qualitative_statement",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Protective_or_Improved",
+      "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Computational methodology / secondary analysis (No_direct_specimen_observation)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "No_direct_specimen_observation"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39919147 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=318f7e5996814ff980765fffbfaee1da4944c3c6434ad777fca664422a7d6c2e]",
       "focal_arm_id": "pmid39919147_arm1",
@@ -421,7 +422,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Computational methodology / secondary analysis (No_direct_specimen_observation)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -429,10 +430,10 @@
     {
       "effect_id": "pmid39919147_eff7",
       "source_figure_or_table": "Results para 25",
-      "focal_factor_X": "Study_Intervention",
+      "focal_factor_X": "Generalized_Contrastive_PCA_Algorithm_Methodology",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
-      "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
-      "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
+      "outcome_variable_Y": "[Endpoint: Assay_Instrument_Calibration_or_Biophysical_Method | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
+      "outcome_domain": "Assay_Instrument_Calibration_or_Biophysical_Method",
       "treatment_mean": null,
       "treatment_sd_or_sem": null,
       "treatment_n": null,
@@ -442,17 +443,17 @@
       "measurement_unit": "qualitative_statement",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Protective_or_Improved",
+      "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Computational methodology / secondary analysis (No_direct_specimen_observation)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "No_direct_specimen_observation"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39919147 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=751a4b8c84095d0eaca18bd469d116aac20cd53195fdb84e7266f04af6562a3e]",
       "focal_arm_id": "pmid39919147_arm1",
@@ -477,7 +478,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Computational methodology / secondary analysis (No_direct_specimen_observation)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -485,10 +486,10 @@
     {
       "effect_id": "pmid39919147_eff8",
       "source_figure_or_table": "Results para 28",
-      "focal_factor_X": "Study_Intervention",
+      "focal_factor_X": "Generalized_Contrastive_PCA_Algorithm_Methodology",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
-      "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
-      "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
+      "outcome_variable_Y": "[Endpoint: Assay_Instrument_Calibration_or_Biophysical_Method | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
+      "outcome_domain": "Assay_Instrument_Calibration_or_Biophysical_Method",
       "treatment_mean": null,
       "treatment_sd_or_sem": null,
       "treatment_n": null,
@@ -498,17 +499,17 @@
       "measurement_unit": "qualitative_statement",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Deleterious_or_Impaired",
+      "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z1_developmental_stage_and_timing": null,
+        "Z2_genetic_background_and_allelic_dose": "Computational methodology / secondary analysis (No_direct_specimen_observation)",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+        "Z8_species_age_and_sex_context": "No_direct_specimen_observation"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:39919147 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=aff503abdcfe3a34459a63f87e1010dd793dde0a2a58e5c4097063c594dab10e]",
       "focal_arm_id": "pmid39919147_arm1",
@@ -533,7 +534,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse)",
+        "population_or_model": "Computational methodology / secondary analysis (No_direct_specimen_observation)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }

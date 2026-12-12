@@ -273,7 +273,7 @@
       "measurement_unit": "qualitative_statement",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Protective_or_Improved",
+      "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
@@ -293,7 +293,7 @@
       "direction_adjudication_method": "rule_based_heuristic",
       "dispersion_type": "Not_Reported_in_Source_Sentence",
       "n_unit": "unspecified_in_source",
-      "censoring_note": "Not_Time_To_Event_Endpoint",
+      "censoring_note": "No treatment event time reported",
       "endpoint_polarity_registry": {
         "polarity_class": "Qualitative_or_Unoriented_Endpoint",
         "orientation_sign": 0,

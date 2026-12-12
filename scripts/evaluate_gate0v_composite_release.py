@@ -214,6 +214,8 @@ def evaluate_composite_clinical_release(
         holds.append("HOLD_COMPOSITE_MISSING_GATE0V_WHOLEGRAFT_EVALUATOR")
     if not isinstance(composite_doc, dict):
         return {
+            "gate_id": "GATE-0V",
+            "producer_gate_id": "GATE-0V",
             "composite_verdict": "HOLD_COMPOSITE_RELEASE",
             "release_authorizing": False,
             "bank_qualification_authorized": False,
@@ -660,6 +662,8 @@ def evaluate_composite_clinical_release(
         comp_verdict = "HOLD_COMPOSITE_RELEASE"
 
     out_doc: Dict[str, Any] = {
+        "gate_id": "GATE-0V",
+        "producer_gate_id": "GATE-0V",
         "composite_verdict": comp_verdict,
         "release_authorizing": bool(comp_verdict in CLINICAL_RELEASE_PASS_VERDICTS),
         "bank_qualification_authorized": bool(comp_verdict == "PASS_COMPOSITE_BANK_QUALIFICATION"),
@@ -704,6 +708,8 @@ def evaluate_composite_lot_file(
     if not lot_json_path.is_file():
         return (
             {
+                "gate_id": "GATE-0V",
+                "producer_gate_id": "GATE-0V",
                 "composite_verdict": "HOLD_COMPOSITE_RELEASE",
                 "release_authorizing": False,
                 "bank_qualification_authorized": False,
@@ -738,6 +744,8 @@ def evaluate_composite_lot_file(
             strict_holds.append(exc.reason_code)
         return (
             {
+                "gate_id": "GATE-0V",
+                "producer_gate_id": "GATE-0V",
                 "composite_verdict": "HOLD_COMPOSITE_RELEASE",
                 "release_authorizing": False,
                 "bank_qualification_authorized": False,
@@ -761,6 +769,8 @@ def evaluate_composite_lot_file(
             err_holds.insert(1, "HOLD_COMPOSITE_AMBIGUOUS_OR_NONCANONICAL_LOT_JSON:JSON_DEPTH_OR_RECURSION_LIMIT_EXCEEDED")
         return (
             {
+                "gate_id": "GATE-0V",
+                "producer_gate_id": "GATE-0V",
                 "composite_verdict": "HOLD_COMPOSITE_RELEASE",
                 "release_authorizing": False,
                 "bank_qualification_authorized": False,

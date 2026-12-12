@@ -935,13 +935,13 @@
         "match": true
       },
       "scripts/rank_islet1_stacks.py": {
-        "actual_sha256": "c05d5fe606219e88a72ca8de49cb97bf1d2a4760d595e5eacb690c714a9e357e",
-        "expected_sha256": "c05d5fe606219e88a72ca8de49cb97bf1d2a4760d595e5eacb690c714a9e357e",
+        "actual_sha256": "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85",
+        "expected_sha256": "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85",
         "match": true
       },
       "scripts/verify_track2_v2_open80.py": {
-        "actual_sha256": "d15a22a28d4595d931f8e499106674602887fa6c626b4610de6304c1e5184e53",
-        "expected_sha256": "d15a22a28d4595d931f8e499106674602887fa6c626b4610de6304c1e5184e53",
+        "actual_sha256": "8490c7b2ffe1fa9c96b684bb88dedb03fa1dd351fb6faae88f61d737dbe5d61b",
+        "expected_sha256": "8490c7b2ffe1fa9c96b684bb88dedb03fa1dd351fb6faae88f61d737dbe5d61b",
         "match": true
       },
       "scripts/wetlab_contract.py": {
@@ -952,7 +952,7 @@
     }
   },
   "live_odds_delta_pp": 0.0,
-  "receipt_sha256": "b6306fc6bdbf725af0825370c43ee5edbbbb00b677d9152498212df8a98dbf74",
+  "receipt_sha256": "9836c5589163042d9744e72fb6e63be8fb33d949bd6f563f20f4cde6901ab426",
   "release_authorizing": false,
   "rule_c3_cleanroom": true,
   "schema_version": "iip0083_cross_species_translation_traps_and_effector_priming_v0.9.1",

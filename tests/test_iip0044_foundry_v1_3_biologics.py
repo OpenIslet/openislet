@@ -28,23 +28,23 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 EXPECTED_ALL_LEADS_FASTA_SHA256 = "c4f7d79ea97efe578bb39c56e686eea927d5b36cd9351fc9502579ba41ad20e9"
 EXPECTED_COMP2_COMPS_FASTA_SHA256 = "99375dcd8fd4033b1db59c9d6c28579169c041401a5eb84dcc84e5702a08fdd2"
-# Updated under IIP-0048/DEC-128 GY-009 reason rescoping; reverting only GY-009 reason reproduces
-# pre-IIP-0048 digest 01b299c548e21dee6f50ab5fbb6baee1aa39021e7ad7514c4abd563c9d931ce5 bit-for-bit.
-EXPECTED_CANONICAL_STACK_DIGEST = "b312c63a4bbd8026e62fcd08cbda4cb09614a8d802a82198b49f8ce366b57254"
+# DEC-166 updates the evidence and cohort arithmetic for the full grid.
+# The IIP-0048 regression independently pins both versions of the GY-009 reason on these inputs.
+EXPECTED_CANONICAL_STACK_DIGEST = "6da26865e3de441bef80fb1a3b3ebeff5763d012f2ead3f47813a16b200d6082"
 EXPECTED_PLAYBOOK_SEC4120_SHA256 = "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8"
-EXPECTED_PLAYBOOK_FOOTER_SHA256 = "2377b9ca900090493d537884ecc0906eb3e17562eb8bb686cee7480b00846117"
+EXPECTED_PLAYBOOK_FOOTER_SHA256 = "a7c7a27c7d6e28f22d0c131d61debcc627387c0720d0e75aa7d13a352041324c"
 _MISATTRIBUTED_UPSTREAM_PMID = "".join(("2222", "9122"))
 
 PROTECTED_ZERO_LIMS_SHA256 = {
     "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
     "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
     "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f",
-    "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
+    "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea",
     "data/extracted/islet1_multiparadigm_portfolio_v0.8.0.json": "3ed4d53f1756b8b8615fbbc4e9a15755b9ab4968d206da61160eeb04d833cd45",
-    "data/extracted/iip0034_planar_and_portfolio_verification_v0.8.0.json": "e54c7ee4759267befd8f77fc6dd47a72452e2e1c39c1a103bf00281db39f97f1",
+    "data/extracted/iip0034_planar_and_portfolio_verification_v0.8.0.json": "1dfcb31aecddcb241ce3d272b6ef452dc36b82a41a1248c3d148eb32a1991cd4",
     "data/extracted/iip0033_bilayer_and_respirometry_verification_v0.8.0.json": "bf581a628a69efa41acfc4d5e01de08d36b1c52fc913a0a9c309a27b6b97807e",
     "data/extracted/islet1_5arm_autologous_portfolio_v0.8.0.json": "31320c0e6ac039773c2ca58160f064e8655d1a58b97050a713dfbf00d283ff99",
-    "data/extracted/iip0035_d1b_auto_and_portfolio_verification_v0.8.0.json": "fd34b355ec924e0f6d49b226cc9e540722698df7c1e09d9f552760639e53f876",
+    "data/extracted/iip0035_d1b_auto_and_portfolio_verification_v0.8.0.json": "5156fbe2324a26a7d444a8ffb86340eabddb9f70ba904e04df3dce30eb72479d",
     "data/constructs/islet1_abx_cd64t_il1rn_modeb_v0.8.0.fasta": "77280c9a1bf8050b02e7aea0dba69ff40f4f71892e0bca23bc8b77c47601725e",
     "data/constructs/islet1_d1b_auto_v2_v0.8.0.fasta": "36b5c38181fd6d9409e82d53edee16130f4309e08c481a59055d705de4f01974",
     "data/constructs/islet1_design_b_complete_constructs_v0.8.0.fasta": "4bb20389773c76b2705031ba675487825dfbd94d920a692cde75b7d56af22aa4",
@@ -3639,7 +3639,7 @@ def test_22_r17_final_pre_ship_closure(tmp_path: Path) -> None:
          while valid Fab vehicle (including when only an unrelated endpoint Fab vehicle like lysis fails) still
          quarantines disputed C3d to HOLD_INVALID_OR_INCOMPLETE_ASSAY (6 conflicts quarantined, 0 [FAIL]).
       2. IIP-0042 Blocker #2: Contract-to-Playbook rendered Layer-scope footer SHA-256 exact equality check
-         (2377b9ca... matching live docs/STAGE-0-EXECUTION-PLAYBOOK.md footer; 0 stale c5351de7 in iip0042
+         (ac333076... matching live docs/STAGE-0-EXECUTION-PLAYBOOK.md footer; 0 stale c5351de7 in iip0042
          side contract, iip0044 side contract, DEC-121, and DEC-123).
       3. IIP-0044 Blocker #1 (co-aligned in v37 & v39): register_qc_records NEVER credits Comp1 or Comp2 SPR
          assay batch counts — 1-batch and 2-batch Comp1 SPR hold (counts 1 & 2) and 1-batch Comp2 SPR holds

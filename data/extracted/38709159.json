@@ -66,7 +66,7 @@
         }
       ],
       "gate5_engraftment_niche": {
-        "transplant_site": "Unspecified_InVivo_or_Source_Site",
+        "transplant_site": "Portal_Vein_Intrahepatic",
         "prevascularization_lead_time_days": null,
         "in_dish_vascular_assembly": "None_Avascular_Islet",
         "oxygen_bridge_72h_carrier": "None",
@@ -140,7 +140,7 @@
         "Z3_immune_effector_and_stressor_pathway": "Complement_or_IBMIR_Coagulation_Block",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
@@ -196,7 +196,7 @@
         "Z3_immune_effector_and_stressor_pathway": "Complement_or_IBMIR_Coagulation_Block",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
@@ -252,7 +252,7 @@
         "Z3_immune_effector_and_stressor_pathway": "NK_or_Macrophage_Innate_Survival",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
@@ -308,7 +308,7 @@
         "Z3_immune_effector_and_stressor_pathway": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Unspecified_InVivo_or_Source_Site",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },

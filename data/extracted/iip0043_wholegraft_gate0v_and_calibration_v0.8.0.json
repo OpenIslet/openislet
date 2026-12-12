@@ -3298,8 +3298,8 @@
       },
       "data/extracted/iip0034_planar_and_portfolio_verification_v0.8.0.json": {
         "category": "iip0035_17_protected",
-        "expected_sha256": "e54c7ee4759267befd8f77fc6dd47a72452e2e1c39c1a103bf00281db39f97f1",
-        "actual_sha256": "e54c7ee4759267befd8f77fc6dd47a72452e2e1c39c1a103bf00281db39f97f1",
+        "expected_sha256": "1dfcb31aecddcb241ce3d272b6ef452dc36b82a41a1248c3d148eb32a1991cd4",
+        "actual_sha256": "1dfcb31aecddcb241ce3d272b6ef452dc36b82a41a1248c3d148eb32a1991cd4",
         "matches": true
       },
       "data/extracted/iip0033_bilayer_and_respirometry_verification_v0.8.0.json": {
@@ -3310,8 +3310,8 @@
       },
       "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": {
         "category": "iip0035_17_protected",
-        "expected_sha256": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
-        "actual_sha256": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
+        "expected_sha256": "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea",
+        "actual_sha256": "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea",
         "matches": true
       },
       "data/extracted/17375075.json": {
@@ -3322,8 +3322,8 @@
       },
       "data/extracted/39571901.json": {
         "category": "iip0035_17_protected",
-        "expected_sha256": "73d155458b30d631326a5362403e8fa30d03a92a93dbcf44da960e686a3998f1",
-        "actual_sha256": "73d155458b30d631326a5362403e8fa30d03a92a93dbcf44da960e686a3998f1",
+        "expected_sha256": "35bd5ea1723104c4464d759b97e7d16eec70bca78a310239d5b9d0d124187289",
+        "actual_sha256": "35bd5ea1723104c4464d759b97e7d16eec70bca78a310239d5b9d0d124187289",
         "matches": true
       },
       "data/constructs/islet1_design_b_complete_constructs_v0.8.0.fasta": {
@@ -3382,8 +3382,8 @@
       },
       "data/extracted/iip0035_d1b_auto_and_portfolio_verification_v0.8.0.json": {
         "category": "iip0035_own_frozen",
-        "expected_sha256": "fd34b355ec924e0f6d49b226cc9e540722698df7c1e09d9f552760639e53f876",
-        "actual_sha256": "fd34b355ec924e0f6d49b226cc9e540722698df7c1e09d9f552760639e53f876",
+        "expected_sha256": "5156fbe2324a26a7d444a8ffb86340eabddb9f70ba904e04df3dce30eb72479d",
+        "actual_sha256": "5156fbe2324a26a7d444a8ffb86340eabddb9f70ba904e04df3dce30eb72479d",
         "matches": true
       },
       "data/extracted/islet1_5arm_autologous_portfolio_v0.8.0.json": {
@@ -3403,9 +3403,9 @@
       "render_documentation_protocol_doc_replay": {
         "tested": true,
         "facts_source": "derived_from_repo_artifacts",
-        "manifest_pin_count": 1744,
+        "manifest_pin_count": 1818,
         "authored_bytes": 357,
-        "post_render_bytes": 8728,
+        "post_render_bytes": 9213,
         "generated_facts_block_inserted": true,
         "layer_scope_footer_inserted": true,
         "render_idempotent_on_second_pass": true,

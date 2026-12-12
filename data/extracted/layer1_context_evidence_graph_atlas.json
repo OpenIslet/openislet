@@ -1912,43 +1912,53 @@
   "graveyard_evidence_index": [
     {
       "graveyard_id": "GRAVEYARD_001_STAT1_JAK1_KO_WITH_GAS_IND_PROMOTER",
-      "category": "Fatal_Gate2_and_Gate4_Failure"
+      "category": "Epistatic_Promoter_Pathway_Deadlock",
+      "severity": "Fatal_Gate2_and_Gate4_Failure"
     },
     {
       "graveyard_id": "GRAVEYARD_002_LINEAGE_RESTRICTED_G6PC2_OR_INS_ICASP9_SUICIDE_SWITCH",
-      "category": "Fatal_Gate5_80yr_Pediatric_Safety_Failure"
+      "category": "Teratoma_and_Dedifferentiation_Safety_Escape",
+      "severity": "Fatal_Gate5_80yr_Pediatric_Safety_Failure"
     },
     {
       "graveyard_id": "GRAVEYARD_003_G6PC2_NULL_FASTING_HYPOGLYCEMIA_RISK",
-      "category": "Precautionary_Fasting_Glucose_SetPoint_Downshift_Hazard"
+      "category": "Physiological_Counter_Regulation_Hazard",
+      "severity": "Precautionary_Fasting_Glucose_SetPoint_Downshift_Hazard"
     },
     {
       "graveyard_id": "GRAVEYARD_004_RNLS_KO_HUMAN_IPSC_BETA_GSIS_AND_OCR_TRADEOFF",
-      "category": "Moderate_Gate1_Maturation_and_Gate5_Oxygen_Penalty"
+      "category": "Species_Translation_and_Metabolic_Tradeoff",
+      "severity": "Moderate_Gate1_Maturation_and_Gate5_Oxygen_Penalty"
     },
     {
       "graveyard_id": "GRAVEYARD_005_HLA_C_MINUS21T_LEADER_PEPTIDE_NKG2A_BLINDSPOT",
-      "category": "High_Gate3_NK_Lysis_Risk"
+      "category": "Innate_NK_Missing_Self_Trap",
+      "severity": "High_Gate3_NK_Lysis_Risk"
     },
     {
       "graveyard_id": "GRAVEYARD_006_MULTIPLEX_BASE_PRIME_EDIT_NICKASE_TRANSLOCATIONS",
-      "category": "High_Clonal_QC_Attrition_Risk"
+      "category": "Genomic_Instability_and_Manufacturing_Attrition",
+      "severity": "High_Clonal_QC_Attrition_Risk"
     },
     {
       "graveyard_id": "GRAVEYARD_007_HIGH_PLI_KNOCKOUTS_PTPN2_TNFAIP3_GAD2",
-      "category": "Fatal_Gate1_and_Gate4_Failure"
+      "category": "Human_Genetic_Constraint_Violation",
+      "severity": "Fatal_Gate1_and_Gate4_Failure"
     },
     {
       "graveyard_id": "GRAVEYARD_008_CONSTITUTIVE_IL10_VIRAL_OVEREXPRESSION",
-      "category": "High_Gate2B_and_Gate4_Failure"
+      "category": "Paradoxical_Cytokine_Pleiotropy",
+      "severity": "High_Gate2B_and_Gate4_Failure"
     },
     {
       "graveyard_id": "GRAVEYARD_009_RESTING_B2M_PROMOTER_HOUR0_INNATE_DENSITY_DEFICIT",
-      "category": "High_Gate3_Hour0_NK_and_Macrophage_Clearance_Risk"
+      "category": "Quantitative_Promoter_Stoichiometry_and_Hour0_Innate_Clearance",
+      "severity": "High_Gate3_Hour0_NK_and_Macrophage_Clearance_Risk"
     },
     {
       "graveyard_id": "GRAVEYARD_010_MHC_NULL_INDIRECT_APC_BYSTANDER_BLINDSPOT",
-      "category": "High_Gate2B_LongTerm_Indirect_CD4_and_Macrophage_Bystander_Risk"
+      "category": "Indirect_Allorecognition_and_Host_APC_Bystander_Attrition",
+      "severity": "High_Gate2B_LongTerm_Indirect_CD4_and_Macrophage_Bystander_Risk"
     }
   ],
   "study_index": [

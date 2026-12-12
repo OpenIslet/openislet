@@ -46,11 +46,11 @@
     "off_grid": 34,
     "total": 44
   },
-  "latest_amendment_decision_id": "DEC-165",
+  "latest_amendment_decision_id": "DEC-166",
   "live_odds_delta_pp": 0.0,
   "mode": "READ_ONLY_SHADOW_MODE",
   "open_track_arms_verified": 6,
-  "pareto_json_sha256": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
+  "pareto_json_sha256": "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea",
   "reference_arms_verified": 6,
   "release_authorizing": false,
   "schema_version": "stage0_master_gate_topology_verification_v0.9.1",
@@ -59,7 +59,7 @@
   "self_tests_total": 39,
   "stage0_companion_gates_verified": 25,
   "topology_path": "data/protocols/stage0_master_gate_topology_v0.9.1.json",
-  "topology_sha256": "07a90fa48dae78cea2c0af4a8c3d137c8a812355fd40fc63ed4fd7c41dc8488a",
+  "topology_sha256": "723743cb157bf736e25e8cc85cbd01b266b06cd7e869c64b647b85bf4cb4ffac",
   "total_arms_verified": 12,
   "wetlab_contract_sha256": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2"
 }

@@ -4747,3 +4747,92 @@ def test_30_live_gate0v_bank_only_release_authorizing_false_interoperability() -
     assert res_clin_bad["decision"] == "FAIL"
     assert res_clin_bad["promotion_authorized"] is False
     assert "CONTRADICTORY_RELEASE_AUTHORIZING_FALSE" in str(res_clin_bad.get("reason", ""))
+
+
+def test_31_r2_late_04_arm_z_open_ep_gate48_bound_and_r2_ref_01_c1_gated_c3() -> None:
+    """R2-LATE-04: Arm-Z-Open-EP resolves topology deadlock by binding to GATE-48 (OpenSwitch-2),
+    strictly rejecting forbidden GATE-34, proprietary TBP::iCasp9, and cross-product Reference Z transfer.
+    R2-REF-01: C1-gated C3 counterfactual shifts central 24-state EV from 63.4731% to 62.6234% (-0.8497 pp)."""
+    v49 = _load_verifier()
+    manifest = json.loads(SHARED_MANIFEST_PATH.read_text(encoding="utf-8"))
+
+    # Build a clean Arm-Z-Open-EP payload bound to GATE-48 (NO GATE-34, NO TBP::iCasp9)
+    wl_ref, _ = _make_wetlab_ensc_and_store(v49)
+    wl_open = copy.deepcopy(wl_ref)
+    open_pid = "Arm-Z-Open-EP"
+    open_lot = wl_ref["lot_id"]
+    open_csha = v49.default_lot_construct_manifest_sha256(open_pid, open_lot)
+    wl_open["product_id"] = open_pid
+    wl_open["lot_id"] = open_lot
+    wl_open["construct_manifest_sha256"] = open_csha
+    wl_open["arm_manifest_sha256"] = v49.EXPECTED_CANONICAL_MANIFEST_SHA256
+
+    rec_keys = ("gate0v_5lineage_record", "gate5_oq012_record", "genomic_qc_record", "current_assay_evidence_record")
+    for rk in rec_keys:
+        rec = copy.deepcopy(wl_open[rk])
+        rec.pop("archive_sha256", None)
+        rec["product_id"] = open_pid
+        rec["lot_id"] = open_lot
+        rec["construct_manifest_sha256"] = open_csha
+        rec["record_id"] = f"OPEN_{rec['record_id']}"
+        wl_open[rk] = v49.make_signed_evidence_record(rec)
+
+    dfs_open = copy.deepcopy(wl_open["dual_failsafe_record"])
+    dfs_open.pop("archive_sha256", None)
+    dfs_open["record_id"] = f"OPEN_G48_{dfs_open['record_id']}"
+    dfs_open["gate_source"] = "GATE-48"
+    dfs_open["decision"] = "PASS_OPENSWITCH2_DUAL_FAILSAFE"
+    dfs_open["product_id"] = open_pid
+    dfs_open["lot_id"] = open_lot
+    dfs_open["construct_manifest_sha256"] = open_csha
+    dfs_open["primary_switch"] = "B2M-/-_CDK1::HSV-TK"
+    dfs_open["secondary_switch"] = "CD20_EGFRt_OPEN"
+    dfs_open["prerequisite_archive_sha256s"] = {
+        "GATE-0V": wl_open["gate0v_5lineage_record"]["archive_sha256"],
+        "GATE-5": wl_open["gate5_oq012_record"]["archive_sha256"],
+    }
+    wl_open["dual_failsafe_record"] = v49.make_signed_evidence_record(dfs_open)
+
+    def _store_for(pl):
+        st = {}
+        for k in ("dual_failsafe_record", *rec_keys):
+            r = pl[k]
+            st[r["record_id"]] = copy.deepcopy(r)
+            st[r["archive_sha256"]] = copy.deepcopy(r)
+        return st
+
+    res_open_ok = v49.evaluate_gate35_ensc_p19_singlepass(
+        wl_open, trusted_evidence_store=_store_for(wl_open), canonical_manifest=manifest
+    )
+    assert res_open_ok["decision"] == "PASS", res_open_ok
+    assert res_open_ok["promotion_authorized"] is True
+    assert res_open_ok["ensc_track_scope"] == "OPEN_TRACK_ENSC_GATE48_BOUND"
+    assert res_open_ok["upstream_failsafe_gate"] == "GATE-48"
+
+    # Reject forbidden GATE-34 dependency on Arm-Z-Open-EP
+    wl_open_g34 = copy.deepcopy(wl_open)
+    dfs_g34 = copy.deepcopy(wl_open_g34["dual_failsafe_record"])
+    dfs_g34.pop("archive_sha256", None)
+    dfs_g34["gate_source"] = "GATE-34"
+    dfs_g34["decision"] = "PASS_GATE34_CLINICAL_LOT_RELEASE"
+    wl_open_g34["dual_failsafe_record"] = v49.make_signed_evidence_record(dfs_g34)
+    res_open_g34 = v49.evaluate_gate35_ensc_p19_singlepass(
+        wl_open_g34, trusted_evidence_store=_store_for(wl_open_g34), canonical_manifest=manifest
+    )
+    assert res_open_g34["decision"] == "FAIL" and res_open_g34["promotion_authorized"] is False
+    assert "FAIL_OPEN_ENSC_FORBIDDEN_GATE34_DEPENDENCY" in res_open_g34["failures"]
+
+    # Reject cross-product Reference Z evidence transfer onto Arm-Z-Open-EP
+    wl_xfer = copy.deepcopy(wl_open)
+    wl_xfer["gate0v_5lineage_record"] = copy.deepcopy(wl_ref["gate0v_5lineage_record"])
+    res_xfer = v49.evaluate_gate35_ensc_p19_singlepass(
+        wl_xfer, trusted_evidence_store=_store_for(wl_xfer), canonical_manifest=manifest
+    )
+    assert res_xfer["decision"] == "FAIL" and res_xfer["promotion_authorized"] is False
+
+    # R2-REF-01: C1-gated C3 counterfactual matches documented 62.6234% (-0.8497 pp) with invariant all-pass 71.7864%
+    cf = v49.compute_c1_gated_c3_counterfactual_24state_ev()
+    assert cf["c3_v080_parent_transfer_central_modular_pct"] == 63.4731
+    assert cf["c3_strictly_c1_gated_central_modular_pct"] == 62.6234
+    assert cf["delta_c1_gated_vs_transfer_pp"] == -0.8496
+    assert cf["all_pass_modular_pct_invariant"] == 71.7864

@@ -403,6 +403,20 @@ def classify_ceg_study_record(study: dict[str, Any]) -> str:
     return "empirical_primary_study"
 
 
+def _canonical_graveyard_index(rows: list[dict[str, Any]], repo_root: Path) -> list[dict[str, str]]:
+    """Keep graph order while sourcing both labels from the canonical grid rules."""
+    path = repo_root / GRAVEYARD_REL_PATH
+    rules = json.loads(path.read_text(encoding="utf-8"))["graveyard_entries"]
+    by_id = {rule["graveyard_id"]: rule for rule in rules}
+    ids = [row["graveyard_id"] for row in rows]
+    if len(rows) != len(rules) or len(by_id) != len(rules) or set(ids) != set(by_id):
+        raise ValueError("CEG graveyard IDs must match the canonical grid rules exactly once")
+    return [
+        {"graveyard_id": key, "category": by_id[key]["category"], "severity": by_id[key]["severity"]}
+        for key in ids
+    ]
+
+
 def build_layer1_atlas_from_ceg(ceg: dict[str, Any]) -> dict[str, Any]:
     """Deterministically derive the compact Layer-1 CEG atlas from `context_evidence_graph_v1.json`."""
     studies = ceg["studies"]
@@ -471,7 +485,8 @@ def build_layer1_atlas_from_ceg(ceg: dict[str, Any]) -> dict[str, Any]:
     graveyard_summaries = [
         {
             "graveyard_id": g["graveyard_id"],
-            "category": g.get("category"),
+            "category": g["category"],
+            "severity": g["severity"],
         }
         for g in graveyard
     ]
@@ -908,10 +923,9 @@ def verify_ceg_payload(ceg: dict[str, Any], repo_root: Path = REPO_ROOT, *, requ
 
     gy_path = repo_root / GRAVEYARD_REL_PATH
     if gy_path.is_file():
-        gy_ids = {row["graveyard_id"] for row in json.loads(gy_path.read_text(encoding="utf-8")).get("graveyard_entries", [])}
-        for g in graveyard:
-            if g.get("graveyard_id") not in gy_ids:
-                raise ValueError(f"CEG graveyard entry {g.get('graveyard_id')} missing from {GRAVEYARD_REL_PATH}")
+        for row, canonical in zip(graveyard, _canonical_graveyard_index(graveyard, repo_root)):
+            if any(row.get(field) != canonical[field] for field in ("category", "severity")):
+                raise ValueError(f"CEG graveyard entry {row['graveyard_id']} differs from {GRAVEYARD_REL_PATH}")
 
     # Global study<->arm ownership symmetry, outcomes_count, and same-study explicit outcome arm FKs
     _actual_out_counts: dict[str, int] = {}
@@ -1070,6 +1084,11 @@ def verify_ceg_payload(ceg: dict[str, Any], repo_root: Path = REPO_ROOT, *, requ
         _st_t = _o_obj.get("stat_type")
         if not isinstance(_st_t, str) or _st_t not in _QUANTITATIVE_CEG_STAT_TYPES:
             return False
+        # R2-IIPB-03: qualitative_with_pvalue requires a non-null, reported p_value_or_ci
+        if _st_t == "qualitative_with_pvalue":
+            _p_val = _o_obj.get("p_value_or_ci")
+            if not isinstance(_p_val, str) or not _p_val.strip() or _p_val.strip().lower() == "not reported":
+                return False
         _qs_s = _o_obj.get("quantitative_summary")
         if not isinstance(_qs_s, str) or not _qs_s.strip():
             return False
@@ -2297,15 +2316,40 @@ def import_and_materialize(
         }
         reach = o.get("outcome_reachability") or {}
         cited_edges = list(reach.get("cited_by_blueprint_link_edge_ids") or o.get("cited_by_edge_ids") or [])
+        # R2-IIPB-03: Reclassify abstract-only outcomes with missing p_value_or_ci from
+        # qualitative_with_pvalue -> qualitative_no_pvalue (explicitly covering R1_0346:O1..O6 & R1_0242:O1..O4).
+        _raw_stat_type = o.get("stat_type")
+        _raw_p_val = o.get("p_value_or_ci")
+        _has_reported_p = (
+            _raw_p_val is not None
+            and bool(str(_raw_p_val).strip())
+            and str(_raw_p_val).strip().lower() != "not reported"
+        )
+        _r2_iipb03_oids = {
+            "R1_0346:O1", "R1_0346:O2", "R1_0346:O3", "R1_0346:O4", "R1_0346:O5", "R1_0346:O6",
+            "R1_0242:O1", "R1_0242:O2", "R1_0242:O3", "R1_0242:O4",
+        }
+        _eff_stat_type = (
+            "qualitative_no_pvalue"
+            if (_raw_stat_type == "qualitative_with_pvalue" and not _has_reported_p and oid in _r2_iipb03_oids)
+            else _raw_stat_type
+        )
+        _eff_ep = clean_text(qid, "endpoint_name", o.get("endpoint_name"), meta)
+        _eff_qs = clean_text(qid, "quantitative_summary", o.get("quantitative_summary"), meta)
+        if _eff_stat_type == "qualitative_no_pvalue":
+            if isinstance(_eff_ep, str):
+                _eff_ep = _eff_ep.replace("stat=qualitative_with_pvalue", "stat=qualitative_no_pvalue")
+            if isinstance(_eff_qs, str):
+                _eff_qs = _eff_qs.replace("| stat=qualitative_with_pvalue", "| stat=qualitative_no_pvalue")
         oc: dict[str, Any] = {
             "outcome_node_id": oid,
             "queue_id": qid,
             "outcome_id": o["outcome_id"],
-            "endpoint_name": clean_text(qid, "endpoint_name", o.get("endpoint_name"), meta),
+            "endpoint_name": _eff_ep,
             "comparison_arms": clean_text(qid, "comparison_arms", o.get("comparison_arms"), meta),
             "direction": o.get("direction"),
-            "stat_type": o.get("stat_type"),
-            "quantitative_summary": clean_text(qid, "quantitative_summary", o.get("quantitative_summary"), meta),
+            "stat_type": _eff_stat_type,
+            "quantitative_summary": _eff_qs,
             "manuscript_tier": o.get("manuscript_tier"),
         }
         for val_key in ("intervention_value", "comparator_value", "p_value_or_ci", "n_summary"):
@@ -2315,6 +2359,10 @@ def import_and_materialize(
         if o.get("requires_figure_digitization"):
             oc["requires_figure_digitization"] = True
         if pin:
+            # R2-MAN-05: Fix 133-char end-offset typo on PMID:37643018:O3b (1067 -> 1200)
+            if oid == "PMID:37643018:O3b" and pin.get("span") == "fulltext_data_sections.figure_legends[2].caption[1038:1067]|norm=exact":
+                pin = dict(pin)
+                pin["span"] = "fulltext_data_sections.figure_legends[2].caption[1038:1200]|norm=exact"
             oc["source_pin"] = pin
         if vq:
             oc["quote_sha256"] = _sha256_str(vq)
@@ -2412,6 +2460,19 @@ def import_and_materialize(
             for tok in cited_tuples
             if tok in outcomes
         )
+        _cites_only_missing_pvalue_qual = bool(cited_tuples) and all(
+            (outcomes.get(tok) or {}).get("stat_type") == "qualitative_no_pvalue"
+            or (
+                (outcomes.get(tok) or {}).get("stat_type") == "qualitative_with_pvalue"
+                and not (
+                    isinstance((outcomes.get(tok) or {}).get("p_value_or_ci"), str)
+                    and bool(str((outcomes.get(tok) or {}).get("p_value_or_ci")).strip())
+                    and str((outcomes.get(tok) or {}).get("p_value_or_ci")).strip().lower() != "not reported"
+                )
+            )
+            for tok in cited_tuples
+            if tok in outcomes
+        )
         ed: dict[str, Any] = {
             "edge_id": e["edge_id"],
             "queue_id": qid,
@@ -2446,6 +2507,7 @@ def import_and_materialize(
                     )
                     or not cited_tuples
                     or _cites_nonemp_or_sim
+                    or (e["edge_id"] in {"R1_0242:L1", "R1_0242:L2", "R1_0242:L3", "R1_0346:L1", "R1_0346:L2"} and _cites_only_missing_pvalue_qual)
                 )
                 else _raw_pce
             ),
@@ -2500,17 +2562,7 @@ def import_and_materialize(
         }
 
     # Build graveyard_index directly from the canonical public graveyard file for zero source-prose drift
-    gy_src = json.loads((repo_root / GRAVEYARD_REL_PATH).read_text(encoding="utf-8"))["graveyard_entries"]
-    gy_by_id = {row["graveyard_id"]: row for row in gy_src}
-    graveyard_index: list[dict[str, Any]] = []
-    for g in raw["graveyard_index"]:
-        gid = g["graveyard_id"]
-        canon = gy_by_id.get(gid, {})
-        graveyard_index.append({
-            "graveyard_id": gid,
-            "category": g.get("Category") or canon.get("severity") or "BLOCK",
-            "severity": canon.get("severity"),
-        })
+    graveyard_index = _canonical_graveyard_index(raw["graveyard_index"], repo_root)
 
     l_sum = ledger.get("summary")
     if not isinstance(l_sum, dict) or "total_studies" not in l_sum:
@@ -2672,8 +2724,55 @@ def import_and_materialize(
         ceg_payload["wave6_certification_approval_receipt"] = _w6_raw_rec_in
 
     verify_ceg_payload(ceg_payload, repo_root=repo_root)
+    verify_all_exact_norm_spans(ceg_payload, repo_root=repo_root)
     atlas_payload = build_layer1_atlas_from_ceg(ceg_payload)
     return ceg_payload, atlas_payload
+
+
+def verify_all_exact_norm_spans(ceg_payload: dict[str, Any], *, repo_root: Path | None = None) -> int:
+    """R2-MAN-05: Verify SHA-256 digest of EVERY single-span '|norm=exact' outcome pin against local dossiers."""
+    root = (repo_root or REPO_ROOT).resolve()
+    dos_dir = root / "data" / "dossiers"
+    if not dos_dir.is_dir():
+        return 0
+    span_re = re.compile(
+        r"^(abstract|title|fulltext_data_sections\.(?:results_paragraphs|figure_legends|methods_paragraphs)\[\d+\](?:\.caption)?)\[(\d+):(\d+)\]\|norm=exact$"
+    )
+    dos_cache: dict[str, dict[str, Any]] = {}
+    verified = 0
+    for oid, o in (ceg_payload.get("outcomes") or {}).items():
+        if not isinstance(o, dict):
+            continue
+        pin = o.get("source_pin") or {}
+        if not isinstance(pin, dict):
+            continue
+        sp = str(pin.get("span") or "")
+        m = span_re.fullmatch(sp)
+        if not m:
+            continue
+        pm = str(pin.get("pmid") or "").strip()
+        if not pm.isdigit():
+            continue
+        dp = dos_dir / f"{pm}.json"
+        if not dp.is_file():
+            continue
+        if pm not in dos_cache:
+            dos_cache[pm] = json.loads(dp.read_text(encoding="utf-8"))
+        cur: Any = dos_cache[pm]
+        for part in m.group(1).split("."):
+            mm = re.fullmatch(r"([A-Za-z0-9_]+)\[(\d+)\]", part)
+            cur = cur[mm.group(1)][int(mm.group(2))] if mm else cur[part]
+        if not isinstance(cur, str):
+            raise ValueError(f"Outcome {oid} exact span {sp!r} did not resolve to string")
+        s_i, e_i = int(m.group(2)), int(m.group(3))
+        if s_i < 0 or e_i <= s_i or e_i > len(cur):
+            raise ValueError(f"Outcome {oid} exact span [{s_i}:{e_i}] out of bounds (len={len(cur)})")
+        expected_sha = o.get("quote_sha256")
+        got_sha = _sha256_str(cur[s_i:e_i])
+        if expected_sha and got_sha != expected_sha:
+            raise ValueError(f"Outcome {oid} exact span {sp!r} digest {got_sha} != quote_sha256 {expected_sha}")
+        verified += 1
+    return verified
 
 
 def main() -> None:

@@ -36,7 +36,7 @@
         "cell_line_id": null,
         "donor_hla_profile": null,
         "protocol_backbone": null,
-        "canonical_differentiation_stage_evaluated": "Primary_Mature_Islet",
+        "canonical_differentiation_stage_evaluated": null,
         "stage_small_molecules_and_factors": [],
         "cluster_mean_diameter_um": null,
         "pct_nkx6_1_cpeptide_double_pos": null,
@@ -108,7 +108,7 @@
       "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
+        "Z1_developmental_stage_and_timing": null,
         "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
@@ -164,7 +164,7 @@
       "effect_direction": "Protective_or_Improved",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
+        "Z1_developmental_stage_and_timing": null,
         "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
@@ -220,7 +220,7 @@
       "effect_direction": "Protective_or_Improved",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
+        "Z1_developmental_stage_and_timing": null,
         "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
@@ -276,7 +276,7 @@
       "effect_direction": "Protective_or_Improved",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
+        "Z1_developmental_stage_and_timing": null,
         "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
         "Z3_immune_effector_and_stressor_pathway": "Amyloid_hIAPP_or_Enterovirus_Protection",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
@@ -332,7 +332,7 @@
       "effect_direction": "Deleterious_or_Impaired",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
+        "Z1_developmental_stage_and_timing": null,
         "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
         "Z3_immune_effector_and_stressor_pathway": "Autoimmune_TCR_or_AutoAb_Evasion",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
@@ -388,7 +388,7 @@
       "effect_direction": "Protective_or_Improved",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
+        "Z1_developmental_stage_and_timing": null,
         "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
         "Z3_immune_effector_and_stressor_pathway": "Allo_T_Cell_or_DSA_Survival",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
@@ -444,7 +444,7 @@
       "effect_direction": "Protective_or_Improved",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
-        "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
+        "Z1_developmental_stage_and_timing": null,
         "Z2_genetic_background_and_allelic_dose": "Unspecified_In_Source_Abstract",
         "Z3_immune_effector_and_stressor_pathway": "Allo_T_Cell_or_DSA_Survival",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",

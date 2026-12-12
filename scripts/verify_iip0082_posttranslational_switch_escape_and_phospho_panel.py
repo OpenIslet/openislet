@@ -77,8 +77,8 @@ GUARDRAIL_ID = "OFFGRID_GUARD_033_POST_TRANSLATIONAL_DUAL_SWITCH_KINASE_CORRELAT
 
 FROZEN_SHA256_PINS: Dict[str, str] = {
     "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
-    "scripts/rank_islet1_stacks.py": "c05d5fe606219e88a72ca8de49cb97bf1d2a4760d595e5eacb690c714a9e357e",
-    "scripts/verify_track2_v2_open80.py": "d15a22a28d4595d931f8e499106674602887fa6c626b4610de6304c1e5184e53",
+    "scripts/rank_islet1_stacks.py": "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85",
+    "scripts/verify_track2_v2_open80.py": "8490c7b2ffe1fa9c96b684bb88dedb03fa1dd351fb6faae88f61d737dbe5d61b",
     "data/extracted/ws3_public_section9p1_metadata.json": "24582cbe37dd243bc879eb844d41382951940962b8c2ecdd1e9f31abd0af7d7f",
     "data/extracted/ws7_open80_receipt.json": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
     "data/extracted/ws6_4a_openv3_results.json": "613bc7b28f07bbaddc9cb27c03965f514d10e1d9402ccd56ce17e93c613a34c6",
@@ -1849,6 +1849,35 @@ def _inspect_manifest_public_entries(
     return unique_entries, sorted(duplicates), sorted(unsupported)
 
 
+def _line_pmids(line: str) -> set[str]:
+    return {pmid for block in re.findall(r"PMID:\s*[0-9,\s`]+", line)
+            for pmid in re.findall(r"\b\d{7,8}\b", block)}
+
+
+def _authored_draft_lines(lines: List[str]) -> List[str]:
+    """Keep the submitted reference list separate from generated publication context."""
+    sections = (
+        ("<!-- OPENISLET_GENERATED_FACTS_START -->", "<!-- OPENISLET_GENERATED_FACTS_END -->", set()),
+        ("<!-- OPENISLET_CURRENT_LAYER_SCOPE -->", "<!-- OPENISLET_CURRENT_LAYER_SCOPE_END -->", {"39382088"}),
+    )
+    authored = []
+    cursor = 0
+    for start, end, expected in sections:
+        if start not in lines and end not in lines:
+            continue  # A submission draft need not have been rendered yet.
+        if lines.count(start) != 1 or lines.count(end) != 1:
+            raise ValueError(f"Missing or duplicate citation scope marker {start}")
+        lo, hi = lines.index(start), lines.index(end)
+        if not cursor <= lo < hi:
+            raise ValueError(f"Out-of-order citation scope marker {start}")
+        found = {pid for line in lines[lo + 1:hi] for pid in _line_pmids(line)}
+        if found != expected:
+            raise ValueError(f"Generated citations {start} expected={sorted(expected)} found={sorted(found)}")
+        authored.extend(lines[cursor:lo])
+        cursor = hi + 1
+    return authored + lines[cursor:]
+
+
 def lint_cleanroom_directory(
     target_dir: Path,
     expected_draft_pmids: Optional[Sequence[str]] = None,
@@ -1951,6 +1980,18 @@ def lint_cleanroom_directory(
                 violations.append({"file": str(f.relative_to(root_resolved)), "rule": pat_name, "match": m.group(0)})
         if f.suffix.lower() == ".md":
             lines = text.splitlines()
+            check_draft = expected_draft_pmids is not None and f.name in (
+                "IIP-0082-POSTTRANSLATIONAL-SWITCH-ESCAPE-AND-PHOSPHO-PANEL.md",
+                "KW_A_SUBMISSION_DRAFT.md",
+            )
+            if check_draft:
+                found_kw_a_draft = True
+                # Count the entire publication, including independently checked generated citations.
+                all_pmids.update(pid for line in lines for pid in _line_pmids(line))
+                try:
+                    lines = _authored_draft_lines(lines)
+                except ValueError as exc:
+                    draft_pmid_mismatch.append(str(exc))
             header_pmids: set[str] = set()
             body_pmids: set[str] = set()
             file_pmids: set[str] = set()
@@ -1959,21 +2000,16 @@ def lint_cleanroom_directory(
                 if ln.startswith("## "):
                     in_body = True
                 is_summary_hdr = (not in_body) and idx <= 8 and ("Rule C3" in ln or "Grounded" in ln)
-                for blk in re.findall(r"PMID:\s*[0-9,\s`]+", ln):
-                    ids = re.findall(r"\b\d{7,8}\b", blk)
-                    all_pmids.update(ids)
-                    file_pmids.update(ids)
-                    if is_summary_hdr:
-                        header_pmids.update(ids)
-                    else:
-                        body_pmids.update(ids)
+                ids = _line_pmids(ln)
+                all_pmids.update(ids)
+                file_pmids.update(ids)
+                if is_summary_hdr:
+                    header_pmids.update(ids)
+                else:
+                    body_pmids.update(ids)
             for hp in sorted(header_pmids - body_pmids):
                 orphan_header_pmids.append({"file": str(f.relative_to(root_resolved)), "pmid": hp})
-            if expected_draft_pmids is not None and f.name in (
-                "IIP-0082-POSTTRANSLATIONAL-SWITCH-ESCAPE-AND-PHOSPHO-PANEL.md",
-                "KW_A_SUBMISSION_DRAFT.md",
-            ):
-                found_kw_a_draft = True
+            if check_draft:
                 exp_set = set(expected_draft_pmids)
                 if file_pmids != exp_set:
                     draft_pmid_mismatch.append(

@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -44,8 +45,8 @@ def test_01_verifier_self_tests_and_receipt_parity() -> None:
     disk_receipt = json.loads(RECEIPT_PATH.read_text(encoding="utf-8"))
 
     assert live_receipt["overall_status"] == "PASSED"
-    assert live_receipt["self_tests_total"] == 30
-    assert live_receipt["self_tests_passed"] == 30
+    assert live_receipt["self_tests_total"] == 31
+    assert live_receipt["self_tests_passed"] == 31
     assert live_receipt["live_odds_delta_pp"] == 0.0
     assert live_receipt["zero_lims_touch_wetlab_contract_not_imported"] is True
     assert live_receipt == disk_receipt
@@ -64,7 +65,7 @@ def test_02_determinism_under_minus_B_and_minus_O_B() -> None:
         text=True,
         check=True,
     )
-    assert "PASS: GATE-44 (IIP-0067 / DEC-148) self_tests=30/30" in p1.stdout
+    assert "PASS: GATE-44 (IIP-0067 / DEC-148) self_tests=31/31" in p1.stdout
     assert p1.stdout == p2.stdout
 
 
@@ -358,3 +359,85 @@ def test_07_stage2_redteam_s2_high04_low03_and_low05() -> None:
         r_bad_ex = mod.evaluate_gate44_po2_excursion_cadence({**obs, "extra": bad_extra}, run_gate31_co_check=True)
         assert r_bad_ex["exit_code"] == 2 and r_bad_ex["release_authorizing"] is False
         assert r_bad_ex["verdict"] == "HOLD_DEC148_NONFINITE_OR_UNSERIALIZABLE_PAYLOAD"
+
+
+def test_interpolated_exposure_bound_depends_on_sampling_grid() -> None:
+    """A smooth mathematical trace spends 36 h below 15, unseen at hourly maxima."""
+    mod = _load_verifier()
+
+    def sample(n: int) -> dict:
+        times = [i / n for i in range(72 * n + 1)]
+        values = [15 + 0.5 * math.cos(2 * math.pi * t) for t in times]
+        return mod.compute_po2_trace_excursion_metrics(times, values, sensor_po2_u95_mmhg=0.1)
+
+    hourly, fine = sample(1), sample(12)
+    for row in (hourly, fine):
+        assert row["valid"]
+        assert row["conservative_upper_bound_h"] >= row["linear_crossing_l95_h"] >= row["linear_crossing_nominal_h"]
+    assert hourly["conservative_upper_bound_h"] == 0
+    assert math.isclose(fine["linear_crossing_nominal_h"], 36.0)
+    assert math.isclose(fine["conservative_upper_bound_raw_h"], 48.0)
+    assert fine["min_po2_l95_mmhg"] < hourly["min_po2_l95_mmhg"]
+
+
+def test_08_r2_oxy_01_multisite_rounding_both_boundaries_and_directions() -> None:
+    """R2-OXY-01: Multi-site exact recomputed min governs both 15.0 and 10.0 mmHg floors in both directions."""
+    mod = _load_verifier()
+    sc = json.loads(SIDE_CONTRACT_PATH.read_text(encoding="utf-8"))
+    base = mod.build_reference_passing_gate44_lot()
+    n_pts = len(base["po2_trace"]["times_h"])
+
+    def _mk_ms(raw_vec: list[float], sub_vec: list[float], sub_h: float, sub_min: float) -> dict:
+        return {
+            **base,
+            "obs_po2_below_15mmhg_cumulative_h": sub_h,
+            "obs_po2_min_mmhg": sub_min,
+            "po2_trace": {
+                **base["po2_trace"],
+                "measurement_site_class": "MULTI_SITE_TISSUE_BAND_WORST_FACE_MIN_TRACE",
+                "multi_site_sensor_count": 3,
+                "multi_site_aggregation": "POINTWISE_MIN_ACROSS_SENSORS",
+                "po2_mmhg": list(sub_vec),
+                "multi_site_sensor_traces": [
+                    {"sensor_id": "S1", "z_um": -97.5, "po2_mmhg": list(raw_vec)},
+                    {"sensor_id": "S2", "z_um": -95.0, "po2_mmhg": [v + 0.5 for v in raw_vec]},
+                    {"sensor_id": "S3", "z_um": 96.0, "po2_mmhg": [v + 1.0 for v in raw_vec]},
+                ],
+            },
+        }
+
+    # 15.0 mmHg upward rounding (15.49996 -> 15.5000) MUST still hard-stop
+    r_15_up = mod.evaluate_gate44_po2_excursion_cadence(
+        _mk_ms([15.49996] * n_pts, [15.5000] * n_pts, 0.0, 15.0), sc, run_gate31_co_check=True
+    )
+    assert r_15_up["exit_code"] == 3
+    assert r_15_up["release_authorizing"] is False
+    assert r_15_up["diagnostics"]["multisite_recomputed_min_used"] is True
+    assert r_15_up["diagnostics"]["trace_metrics"]["conservative_upper_bound_h"] == 72.0
+
+    # 10.0 mmHg upward rounding (10.49996 -> 10.5000 at t=36h) MUST still hard-stop
+    raw_10_up = [17.0] * n_pts
+    raw_10_up[36] = 10.49996
+    sub_10_up = [17.0] * n_pts
+    sub_10_up[36] = 10.5000
+    r_10_up = mod.evaluate_gate44_po2_excursion_cadence(
+        _mk_ms(raw_10_up, sub_10_up, 2.0, 10.0), sc, run_gate31_co_check=True
+    )
+    assert r_10_up["exit_code"] == 3
+    assert r_10_up["release_authorizing"] is False
+    assert any("FAIL_DEC134_PO2_MIN_BREACHES_10MMHG_HARD_FLOOR" in h for h in r_10_up["hard_stops"])
+
+    # Reverse direction: raw above threshold (15.50004 / 10.50004) rounded down (15.49996 / 10.49996) MUST NOT false hard-stop
+    r_15_dn = mod.evaluate_gate44_po2_excursion_cadence(
+        _mk_ms([15.50004] * n_pts, [15.49996] * n_pts, 0.0, 15.0), sc, run_gate31_co_check=True
+    )
+    assert r_15_dn["exit_code"] == 0 and r_15_dn["release_authorizing"] is True
+
+    raw_10_dn = [17.0] * n_pts
+    raw_10_dn[36] = 10.50004
+    sub_10_dn = [17.0] * n_pts
+    sub_10_dn[36] = 10.49996
+    r_10_dn = mod.evaluate_gate44_po2_excursion_cadence(
+        _mk_ms(raw_10_dn, sub_10_dn, 2.0, 10.0), sc, run_gate31_co_check=True
+    )
+    assert r_10_dn["exit_code"] == 0 and r_10_dn["release_authorizing"] is True

@@ -245,13 +245,19 @@ def required_hour0_mean(
     return req_72h_mean / retention
 
 
-def frechet_bounds(marginals: list[float]) -> dict[str, float]:
+def _frechet_bounds_exact(marginals: list[float]) -> tuple[float, float, float]:
+    """Compute unrounded Fréchet lower bound, independent product, and Fréchet upper bound."""
     k = len(marginals)
-    lo = max(0.0, sum(marginals) - (k - 1))
+    lo = max(0.0, math.fsum(marginals) - (k - 1)) if k else 0.0
     indep = 1.0
     for p in marginals:
         indep *= p
     hi = min(marginals) if marginals else 0.0
+    return lo, indep, hi
+
+
+def frechet_bounds(marginals: list[float]) -> dict[str, float]:
+    lo, indep, hi = _frechet_bounds_exact(marginals)
     return {
         "frechet_lower": round(lo, 8),
         "independent_product": round(indep, 8),
@@ -392,8 +398,20 @@ def evaluate_gate38_lot(record: dict[str, Any], side_contract: dict[str, Any]) -
     reasons: list[str] = []
     warnings: list[str] = []
 
+    def _gate38_out(payload: dict[str, Any], *, pid: Any = None, lid: Any = None) -> dict[str, Any]:
+        out: dict[str, Any] = {
+            "gate_id": "GATE-38",
+            "producer_gate_id": "GATE-38",
+        }
+        if isinstance(lid, str) and lid.strip() and lid == lid.strip():
+            out["lot_id"] = lid
+        if isinstance(pid, str) and pid.strip() and pid == pid.strip():
+            out["product_id"] = pid
+        out.update(payload)
+        return out
+
     if not isinstance(record, dict):
-        return {
+        return _gate38_out({
             "verdict": "HOLD_MALFORMED_LOT_RECORD",
             "pass": False,
             "release_authorizing": False,
@@ -401,12 +419,13 @@ def evaluate_gate38_lot(record: dict[str, Any], side_contract: dict[str, Any]) -
             "reasons": ["HOLD_MALFORMED_LOT_RECORD: record must be a JSON object."],
             "warnings": [],
             "diagnostics": {},
-        }
+        })
 
     product_id = record.get("product_id")
+    lot_id = record.get("lot_id")
     arm_table = side_contract["arm_scoping_table"]
     if not isinstance(product_id, str) or product_id not in arm_table:
-        return {
+        return _gate38_out({
             "verdict": "HOLD_UNDECLARED_PRODUCT_SCOPE",
             "pass": False,
             "release_authorizing": False,
@@ -414,7 +433,7 @@ def evaluate_gate38_lot(record: dict[str, Any], side_contract: dict[str, Any]) -
             "reasons": [f"HOLD_UNDECLARED_PRODUCT_SCOPE: undeclared product_id {product_id!r}; must match Gate 38 arm_scoping_table."],
             "warnings": [],
             "diagnostics": {},
-        }
+        }, lid=lot_id)
 
     arm_spec = arm_table[product_id]
     active_axes: list[str] = list(arm_spec["active_axes"])
@@ -684,7 +703,12 @@ def evaluate_gate38_lot(record: dict[str, Any], side_contract: dict[str, Any]) -
         authoritative_l95 = min(candidate_bounds)
 
         marg_vals = [float(marginals_map[ax]) for ax in active_axes]
-        bounds = frechet_bounds(marg_vals)
+        lo_raw, indep_raw, hi_raw = _frechet_bounds_exact(marg_vals)
+        bounds = {
+            "frechet_lower": round(lo_raw, 8),
+            "independent_product": round(indep_raw, 8),
+            "frechet_upper": round(hi_raw, 8),
+        }
         diagnostics.update(bounds)
         diagnostics.update(
             {
@@ -700,16 +724,16 @@ def evaluate_gate38_lot(record: dict[str, Any], side_contract: dict[str, Any]) -
             }
         )
 
-        # Same-event mathematical impossibility check
-        if pj > bounds["frechet_upper"] + 1e-9 or pj < bounds["frechet_lower"] - 1e-9:
+        # Same-event mathematical impossibility check (R2-IIPC-04: compare against unrounded Fréchet bounds!)
+        if pj > hi_raw + 1e-9 or pj < lo_raw - 1e-9:
             reasons.append(
-                f"FAIL_IMPOSSIBLE_FRECHET_VIOLATION: joint={pj:.6f} outside [{bounds['frechet_lower']:.6f}, {bounds['frechet_upper']:.6f}]."
+                f"FAIL_IMPOSSIBLE_FRECHET_VIOLATION: joint={pj:.8f} outside [{lo_raw:.8f}, {hi_raw:.8f}]."
             )
         else:
-            denom = bounds["frechet_upper"] - bounds["independent_product"]
+            denom = hi_raw - indep_raw
             if denom > 1e-9:
                 diagnostics["empirical_dependence_index"] = round(
-                    (pj - bounds["independent_product"]) / denom, 6
+                    (pj - indep_raw) / denom, 6
                 )
             else:
                 diagnostics["empirical_dependence_index"] = None
@@ -721,7 +745,7 @@ def evaluate_gate38_lot(record: dict[str, Any], side_contract: dict[str, Any]) -
             )
 
     passed = len(reasons) == 0
-    return {
+    return _gate38_out({
         "verdict": "PASS_GATE38_JOINT_COVERAGE_AND_DEPENDENCE" if passed else reasons[0].split(":")[0],
         "pass": passed,
         "release_authorizing": False,
@@ -729,11 +753,11 @@ def evaluate_gate38_lot(record: dict[str, Any], side_contract: dict[str, Any]) -
         "reasons": reasons,
         "warnings": warnings,
         "diagnostics": diagnostics,
-    }
+    }, pid=product_id, lid=lot_id)
 
 
 def run_self_tests(side_contract: dict[str, Any]) -> list[dict[str, Any]]:
-    """Run 20 deterministic adversarial self-tests covering math, clustering, strict types, and scoping."""
+    """Run 21 deterministic adversarial self-tests covering math, clustering, strict types, and scoping."""
     results: list[dict[str, Any]] = []
     audit = build_trajectory_and_copula_audit()
     cop = audit["copula_and_frechet_stress_table"]
@@ -961,6 +985,43 @@ def run_self_tests(side_contract: dict[str, Any]) -> list[dict[str, Any]]:
     r20 = evaluate_gate38_lot(high_fisr, side_contract)
     _rec("T20_unphysical_f_isr_gt_2p0_rejected", not r20["pass"] and r20["verdict"] == "HOLD_F_ISR_UNPHYSICAL_GT_2P0", r20["verdict"])
 
+    # T21 (R2-IIPC-04): Exact Fréchet upper (1200/1260) and lower (65/70) boundary equalities pass without 8-dp rounding false fail
+    p_hi_exact = 1200 / 1260
+    lot_hi_eq = dict(
+        base_pass_lot,
+        obs_hypoxic_72h_per_axis_marginals_above_threshold={
+            ax: p_hi_exact for ax in base_pass_lot["obs_hypoxic_72h_per_axis_marginals_above_threshold"]
+        },
+        obs_hypoxic_72h_biological_replicate_donors=[
+            {"donor_id": "D1", "n_cells": 420, "k_passing": 400},
+            {"donor_id": "D2", "n_cells": 420, "k_passing": 400},
+            {"donor_id": "D3", "n_cells": 420, "k_passing": 400},
+        ],
+    )
+    r21_hi = evaluate_gate38_lot(lot_hi_eq, side_contract)
+
+    p_lo_marg = 69 / 70  # 5*(69/70) - 4 = 65/70 = 0.9285714285714286 (rounds UP to 0.92857143 at 8 dp!)
+    lot_lo_eq = dict(
+        base_pass_lot,
+        obs_hypoxic_72h_per_axis_marginals_above_threshold={
+            ax: p_lo_marg for ax in base_pass_lot["obs_hypoxic_72h_per_axis_marginals_above_threshold"]
+        },
+        obs_hypoxic_72h_biological_replicate_donors=[
+            {"donor_id": "D1", "n_cells": 700, "k_passing": 650},
+            {"donor_id": "D2", "n_cells": 700, "k_passing": 650},
+            {"donor_id": "D3", "n_cells": 700, "k_passing": 650},
+        ],
+    )
+    r21_lo = evaluate_gate38_lot(lot_lo_eq, side_contract)
+    _rec(
+        "T21_exact_frechet_upper_and_lower_boundary_equality_no_rounding_false_fail",
+        r21_hi["pass"]
+        and r21_lo["pass"]
+        and r21_hi["gate_id"] == "GATE-38"
+        and r21_hi["producer_gate_id"] == "GATE-38",
+        f"hi_1200_1260={r21_hi['verdict']}|lo_65_70={r21_lo['verdict']}",
+    )
+
     return results
 
 
@@ -1003,6 +1064,8 @@ def main() -> int:
             lot_payload = _load_strict_json_text(args.evaluate_lot.read_text(encoding="utf-8"))
         except Exception as exc:
             err_out = {
+                "gate_id": "GATE-38",
+                "producer_gate_id": "GATE-38",
                 "verdict": "HOLD_MALFORMED_LOT_RECORD",
                 "pass": False,
                 "release_authorizing": False,

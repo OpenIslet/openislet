@@ -37,7 +37,7 @@ MANIFEST_PATH = ROOT / "manifest.json"
 DECISIONS_LOG = ROOT / "docs" / "PROJECT-DECISIONS-LOG.md"
 
 EXPECTED_WETLAB_CONTRACT_SHA256 = "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2"
-EXPECTED_RANK_SCRIPT_SHA256 = "c05d5fe606219e88a72ca8de49cb97bf1d2a4760d595e5eacb690c714a9e357e"
+EXPECTED_RANK_SCRIPT_SHA256 = "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85"
 
 GATE_DOC_RE = re.compile(r"^(GATE-\d+[A-Z]?)-.+\.md$")
 INLINE_IIP_GATE_RE = re.compile(r"^##\s+\d+\.\s+`?(GATE-\d+[A-Z]?)`?(?:\b|:|\s)", re.MULTILINE)
@@ -728,31 +728,7 @@ def test_04_all_6_open_arms_shadow_bundles_and_bidirectional_firewalls() -> None
     assert any("GATE-45_UNRELATED_RECALL_NOT_PRESERVED" in v for v in ad_45_m01["scope_violations"])
     assert any("GATE-45_DEBRIS_RECALL_L95_BELOW_0P70_OR_INVALID" in v for v in ad_45_m01["scope_violations"])
 
-    # Stage-2 HIGH-01 & MEDIUM-03: Real WS7 OPTIONAL_THYMOGLOBULINE_DECLARED_DRUG accepted + synthetic GATE-49 fails GATE-50 empirical check
-    req_s_atg = topo_mod.compute_required_gates(
-        topo, arm_code="Open-S", route_id="R4-Open", optional_modules=["MELD_ATG_THYMOGLOBULINE"]
-    )["required_gates"]
-    assert "GATE-30" in req_s_atg
-    recs_s_atg = [topo_mod._mk_gate_receipt(g, "LOT-S-ATGOK", "D-Open-v2", route_id="R4-Open") for g in req_s_atg]
-    for r in recs_s_atg:
-        if r["gate_id"] == "GATE-50":
-            r["thymoglobuline_meld_atg_active"] = True
-            r["regimen_id"] = topo_mod.TRACK2_THYMOGLOBULINE_CANONICAL_REGIMEN_ID
-            r["declared_drug"] = "Thymoglobuline_rATG_1day_0p5mgkg_MELD_ATG_biosimilar_substitution_held"
-            r["gate30_atg_xreact_passed"] = True
-    ev_s_atg_ok = topo_mod.evaluate_release_bundle(
-        {
-            "lot_id": "LOT-S-ATGOK",
-            "arm_code": "Open-S",
-            "product_id": "D-Open-v2",
-            "route_id": "R4-Open",
-            "optional_modules": ["MELD_ATG_THYMOGLOBULINE"],
-            "gate_receipts": recs_s_atg,
-        },
-        topo,
-    )
-    assert ev_s_atg_ok["shadow_bundle_consistent"] is True, ev_s_atg_ok["hard_violations"]
-
+    # A synthetic GATE-49 result cannot satisfy the GATE-50 empirical check.
     recs_s_g49_syn = [topo_mod._mk_gate_receipt(g, "LOT-G49-SYN", "D-Open-v2", route_id="R4-Open") for g in req_s]
     for r in recs_s_g49_syn:
         if r["gate_id"] == "GATE-49":
@@ -840,3 +816,75 @@ def test_05_zero_lims_touch_manifest_pin_and_dec161_provenance() -> None:
         log_text = DECISIONS_LOG.read_text(encoding="utf-8")
         assert "## DEC-161 —" in log_text
         assert "IIP-0079" in log_text
+
+
+def test_gate30_atg_xreact_parent_and_consent_binding() -> None:
+    """Preserve the optional WS7 declaration check and bind the IIP-0042 subgate to consent."""
+    topo_mod = _load_topo_mod("openislet_master_consent")
+    topo = json.loads(TOPO_PATH.read_text(encoding="utf-8"))
+    req_s_atg = topo_mod.compute_required_gates(
+        topo, arm_code="Open-S", route_id="R4-Open", optional_modules=["MELD_ATG_THYMOGLOBULINE"]
+    )["required_gates"]
+    assert "GATE-30" in req_s_atg
+    recs_s_atg = [topo_mod._mk_gate_receipt(g, "LOT-S-ATGOK", "D-Open-v2", route_id="R4-Open") for g in req_s_atg]
+    for r in recs_s_atg:
+        if r["gate_id"] == "GATE-50":
+            r["thymoglobuline_meld_atg_active"] = True
+            r["regimen_id"] = topo_mod.TRACK2_THYMOGLOBULINE_CANONICAL_REGIMEN_ID
+            r["declared_drug"] = "Thymoglobuline_rATG_1day_0p5mgkg_MELD_ATG_biosimilar_substitution_held"
+            r["gate30_atg_xreact_passed"] = True
+    bundle = {
+        "lot_id": "LOT-S-ATGOK", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "R4-Open",
+        "optional_modules": ["MELD_ATG_THYMOGLOBULINE"], "gate_receipts": recs_s_atg,
+    }
+    flag_only = topo_mod.evaluate_release_bundle(bundle, topo)
+    assert "GATE-30_MISSING_ATG_XREACT_RESULT" in flag_only["hard_violations"]
+
+    # Bind both receipts to the complete, unchanged output of the owner's existing synthetic self-test.
+    spec = importlib.util.spec_from_file_location(
+        "iip0042_for_master", ROOT / "scripts/verify_iip0042_master_multilayer_portfolio_crosswalk.py",
+    )
+    assert spec and spec.loader
+    owner = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = owner
+    spec.loader.exec_module(owner)
+    result = owner.evaluate_gate30_atg_xreact({
+        "controls": owner.build_valid_xreact_controls(),
+        "lots": [owner.build_valid_xreact_lot("LOT-A"), owner.build_valid_xreact_lot("LOT-B")],
+    })
+    canonical = json.dumps(result, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    component = topo_mod.adapt_gate30_atg_xreact(result)
+    assert component["decision_passes"] is True and component["release_authorizing"] is False
+    assert component["producer_output_sha256"] == digest
+    with pytest.raises(ValueError, match="subgate evidence only"):
+        topo_mod.adapt_gate_envelope(result, topo)
+
+    parent = next(r for r in recs_s_atg if r["gate_id"] == "GATE-30")
+    consent = next(r for r in recs_s_atg if r["gate_id"] == "GATE-50")
+    parent.update(gate30_atg_xreact_result=result, gate30_atg_xreact_sha256=digest)
+    consent["gate30_atg_xreact_sha256"] = digest
+    ev_s_atg_ok = topo_mod.evaluate_release_bundle(bundle, topo)
+    assert ev_s_atg_ok["shadow_bundle_consistent"] is True, ev_s_atg_ok["hard_violations"]
+    assert ev_s_atg_ok["release_authorizing"] is False
+    assert ev_s_atg_ok["per_gate_dispositions"]["GATE-30"]["gate30_atg_xreact"] == component
+    consent["gate_source"] = "GATE-50-MELD-ATG-CONSENT"
+    assert topo_mod.evaluate_release_bundle(bundle, topo)["shadow_bundle_consistent"] is True
+
+    # Neither a different archive reference nor an incomplete result may back consent.
+    consent["gate30_atg_xreact_sha256"] = parent["archive_sha256"]
+    mismatch = topo_mod.evaluate_release_bundle(bundle, topo)
+    assert "GATE-50_GATE30_ATG_XREACT_SHA256_MISMATCH" in mismatch["hard_violations"]
+    consent["gate30_atg_xreact_sha256"] = digest
+    parent["gate30_atg_xreact_sha256"] = parent["archive_sha256"]
+    mismatch = topo_mod.evaluate_release_bundle(bundle, topo)
+    assert "GATE-30_ATG_XREACT_RESULT_SHA256_MISMATCH" in mismatch["hard_violations"]
+    for change in ({"controls_valid": False}, {"lots_evaluated": 1}, {"verdict": "HOLD"}):
+        incomplete = {**result, **change}
+        incomplete_sha = topo_mod.adapt_gate30_atg_xreact(incomplete)["producer_output_sha256"]
+        parent.update(gate30_atg_xreact_result=incomplete, gate30_atg_xreact_sha256=incomplete_sha)
+        consent["gate30_atg_xreact_sha256"] = incomplete_sha
+        held = topo_mod.evaluate_release_bundle(bundle, topo)
+        assert "GATE-30_ATG_XREACT_SUBGATE_NOT_PASSING" in held["hard_violations"]
+        assert held["shadow_bundle_consistent"] is False
+    assert json.loads(canonical) == result

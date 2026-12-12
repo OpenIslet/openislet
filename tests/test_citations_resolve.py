@@ -80,13 +80,35 @@ def scan_files() -> list[Path]:
     return list(seen)
 
 
+def _walk_structured_json_pmids(obj: object, rel: str, where: dict[str, list[str]], path_prefix: str = "") -> None:
+    """Collect numeric PMIDs from structured JSON keys (`pmids`, `pmid`, `pubmed_id`, `pubmed_ids`)."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            sub_path = f"{path_prefix}.{k}" if path_prefix else str(k)
+            if k in ("pmids", "pmid", "pubmed_id", "pubmed_ids"):
+                items = v if isinstance(v, list) else [v]
+                for item in items:
+                    if isinstance(item, bool):
+                        continue
+                    if isinstance(item, (str, int)):
+                        s = str(item).strip()
+                        if re.fullmatch(r"\d{6,8}", s) and s not in SENTINEL_PMIDS:
+                            where[s].append(f"{rel}#{sub_path}")
+            else:
+                _walk_structured_json_pmids(v, rel, where, sub_path)
+    elif isinstance(obj, list):
+        for idx, item in enumerate(obj):
+            _walk_structured_json_pmids(item, rel, where, f"{path_prefix}[{idx}]")
+
+
 def harvest() -> tuple[dict[str, list[str]], list[tuple[str, str, str, str]]]:
     """Return ({pmid: [file:line, ...]}, [(file:line, label_surname, label_year, pmid), ...])."""
     where: dict[str, list[str]] = defaultdict(list)
     labels: list[tuple[str, str, str, str]] = []
     for path in scan_files():
         rel = path.relative_to(ROOT).as_posix()
-        for lineno, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        raw_text = path.read_text(encoding="utf-8", errors="replace")
+        for lineno, line in enumerate(raw_text.splitlines(), 1):
             for m in PMID_RE.finditer(line):
                 if m.group(1) not in SENTINEL_PMIDS:
                     where[m.group(1)].append(f"{rel}:{lineno}")
@@ -100,6 +122,13 @@ def harvest() -> tuple[dict[str, list[str]], list[tuple[str, str, str, str]]]:
                     if not m_bad.group(2).isdigit():
                         name = m_bad.group(1).strip().split()[-1]
                         labels.append((f"{rel}:{lineno}", name, m_bad.group(2), m_bad.group(3)))
+        if path.suffix == ".json":
+            try:
+                parsed = json.loads(raw_text)
+            except json.JSONDecodeError:
+                parsed = None
+            if parsed is not None:
+                _walk_structured_json_pmids(parsed, rel, where)
     return where, labels
 
 
@@ -131,12 +160,25 @@ def fetch_esummary(pmids: list[str]) -> dict[str, dict]:
                 out[pmid] = {"error": "not_found_in_pubmed"}
                 continue
             authors = rec.get("authors") or []
-            out[pmid] = {
+            pubtypes = [str(p) for p in (rec.get("pubtype") or [])]
+            entry: dict[str, object] = {
                 "first_author": authors[0]["name"] if authors else "",
                 "pubdate_year": str(rec.get("pubdate", ""))[:4],
                 "journal": rec.get("source", ""),
                 "title": rec.get("title", ""),
             }
+            if not authors and any(
+                pt in {
+                    "Scientific Integrity Review",
+                    "Retraction of Publication",
+                    "Published Erratum",
+                    "Expression of Concern",
+                }
+                for pt in pubtypes
+            ):
+                entry["record_kind"] = "notice"
+                entry["pubtype"] = pubtypes
+            out[pmid] = entry
         time.sleep(0.4)
     return out
 
@@ -150,8 +192,17 @@ def check(where: dict[str, list[str]], labels: list[tuple[str, str, str, str]], 
         elif not isinstance(meta, dict) or meta.get("error"):
             problems["not_in_pubmed"].append((pmid, locs[:3]))
         elif (
-            not isinstance(meta.get("first_author"), str)
-            or not meta["first_author"].strip()
+            (
+                not isinstance(meta.get("first_author"), str)
+                or (
+                    not meta["first_author"].strip()
+                    and not (
+                        meta.get("record_kind") == "notice"
+                        and isinstance(meta.get("journal"), str)
+                        and bool(meta["journal"].strip())
+                    )
+                )
+            )
             or not isinstance(meta.get("title"), str)
             or not meta["title"].strip()
             or not isinstance(meta.get("pubdate_year"), str)
@@ -188,7 +239,8 @@ def run(refresh: bool = False, prune: bool = False) -> int:
             "retrieved": date.today().isoformat(),
             "purpose": "offline snapshot for tests/test_citations_resolve.py; bibliographic facts only (first author, year, journal, title)",
         }
-        prune = True
+        CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        CACHE_PATH.write_text(json.dumps(cache, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
     if prune:
         for stale in sorted(set(pmids_meta) - set(where)):
             del pmids_meta[stale]

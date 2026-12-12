@@ -5,7 +5,7 @@
   "license": "CC-BY-4.0",
   "epistemic_status": "DETERMINISTIC_CONTINUUM_AND_PORTFOLIO_REPLAY_STAGE0_PENDING",
   "live_headline_odds_delta_pp": 0.0,
-  "pareto_sha256_verified": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
+  "pareto_sha256_verified": "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea",
   "design_y_v2_product_registry_audit": {
     "registry_loaded_via_product_contract": true,
     "dec113_decision_tree_sha256_verified": "46609af00da04f998d26b8ffe47f43350587989ef40e9be843ba6849198c5952",
@@ -773,7 +773,7 @@
       "worst_core_mmhg": 17.3993,
       "passes_15_and_5": true,
       "passes_core_5mmhg_floor": true,
-      "rel_mass_balance_error_str": "3.917e-15",
+      "rel_mass_balance_error_str": "3.787e-15",
       "mass_balance_bound_lt_1e10": true
     },
     {
@@ -799,7 +799,7 @@
       "worst_core_mmhg": 18.8875,
       "passes_15_and_5": true,
       "passes_core_5mmhg_floor": true,
-      "rel_mass_balance_error_str": "1.043e-15",
+      "rel_mass_balance_error_str": "7.825e-16",
       "mass_balance_bound_lt_1e10": true
     },
     {
@@ -825,7 +825,7 @@
       "worst_core_mmhg": 18.7057,
       "passes_15_and_5": true,
       "passes_core_5mmhg_floor": true,
-      "rel_mass_balance_error_str": "1.826e-15",
+      "rel_mass_balance_error_str": "1.565e-15",
       "mass_balance_bound_lt_1e10": true
     },
     {
@@ -851,7 +851,7 @@
       "worst_core_mmhg": 13.4812,
       "passes_15_and_5": false,
       "passes_core_5mmhg_floor": true,
-      "rel_mass_balance_error_str": "1.421e-13",
+      "rel_mass_balance_error_str": "1.419e-13",
       "mass_balance_bound_lt_1e10": true
     },
     {
@@ -877,7 +877,7 @@
       "worst_core_mmhg": 10.8523,
       "passes_15_and_5": false,
       "passes_core_5mmhg_floor": true,
-      "rel_mass_balance_error_str": "1.978e-15",
+      "rel_mass_balance_error_str": "1.846e-15",
       "mass_balance_bound_lt_1e10": true
     },
     {
@@ -903,7 +903,7 @@
       "worst_core_mmhg": 3.8116,
       "passes_15_and_5": false,
       "passes_core_5mmhg_floor": false,
-      "rel_mass_balance_error_str": "1.365e-16",
+      "rel_mass_balance_error_str": "0.000e+00",
       "mass_balance_bound_lt_1e10": true
     },
     {
@@ -955,7 +955,7 @@
       "worst_core_mmhg": 12.8634,
       "passes_15_and_5": false,
       "passes_core_5mmhg_floor": true,
-      "rel_mass_balance_error_str": "2.285e-14",
+      "rel_mass_balance_error_str": "2.298e-14",
       "mass_balance_bound_lt_1e10": true
     },
     {
@@ -981,7 +981,7 @@
       "worst_core_mmhg": 12.524,
       "passes_15_and_5": false,
       "passes_core_5mmhg_floor": true,
-      "rel_mass_balance_error_str": "3.929e-14",
+      "rel_mass_balance_error_str": "3.942e-14",
       "mass_balance_bound_lt_1e10": true
     },
     {
@@ -1007,7 +1007,7 @@
       "worst_core_mmhg": 13.9863,
       "passes_15_and_5": true,
       "passes_core_5mmhg_floor": true,
-      "rel_mass_balance_error_str": "6.688e-15",
+      "rel_mass_balance_error_str": "6.819e-15",
       "mass_balance_bound_lt_1e10": true
     },
     {
@@ -1085,7 +1085,7 @@
       "worst_core_mmhg": 5.113,
       "passes_15_and_5": false,
       "passes_core_5mmhg_floor": true,
-      "rel_mass_balance_error_str": "8.426e-16",
+      "rel_mass_balance_error_str": "1.011e-15",
       "mass_balance_bound_lt_1e10": true
     },
     {
@@ -1111,7 +1111,7 @@
       "worst_core_mmhg": 5.9609,
       "passes_15_and_5": true,
       "passes_core_5mmhg_floor": true,
-      "rel_mass_balance_error_str": "1.849e-15",
+      "rel_mass_balance_error_str": "1.345e-15",
       "mass_balance_bound_lt_1e10": true
     },
     {
@@ -1189,7 +1189,7 @@
       "worst_core_mmhg": 17.6116,
       "passes_15_and_5": true,
       "passes_core_5mmhg_floor": true,
-      "rel_mass_balance_error_str": "5.299e-16",
+      "rel_mass_balance_error_str": "7.949e-16",
       "mass_balance_bound_lt_1e10": true
     },
     {

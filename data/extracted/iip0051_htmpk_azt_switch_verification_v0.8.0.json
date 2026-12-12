@@ -26,13 +26,13 @@
         "matched": true
       },
       "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json": {
-        "expected_sha256": "200adc3881c3f870905e4a184954742b3f784620d623ba36bd18cac27e5fe417",
-        "actual_sha256": "200adc3881c3f870905e4a184954742b3f784620d623ba36bd18cac27e5fe417",
+        "expected_sha256": "2003eab3e9e41e7752498029e781ea21f39b257a2d9cfcb809bfe6f7f794ad1c",
+        "actual_sha256": "2003eab3e9e41e7752498029e781ea21f39b257a2d9cfcb809bfe6f7f794ad1c",
         "matched": true
       },
       "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": {
-        "expected_sha256": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
-        "actual_sha256": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
+        "expected_sha256": "acd3e6889a3ba3f057637f799f1b538516d39d96debebe2bdf65dd9e5076791c",
+        "actual_sha256": "acd3e6889a3ba3f057637f799f1b538516d39d96debebe2bdf65dd9e5076791c",
         "matched": true
       }
     }
@@ -81,7 +81,7 @@
     "gate0v_is_ap1903_panlineage_only_confirmed": true,
     "gy002_severity_preserved": true,
     "gy002_grid_entry_count": 10,
-    "offgrid_guardrail_count": 33,
+    "offgrid_guardrail_count": 34,
     "gy002_iip0051_addendum_synced": true,
     "blueprint_design_y_d_and_htmpk_synced": true,
     "decision_tree_gate33_block_synced": true

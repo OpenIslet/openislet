@@ -403,3 +403,49 @@ def test_complete_product_numeric_thresholds_are_closed_without_claiming_exact_p
     row = l4.solve_24h_paracrine_and_whole_body_metabolic_ode([source])["matched_pde_ode_qualification_scenarios"][0]
     require(row["coupled_complete_product_pass"] is True and row["qualified_exact_product"] is False,
             "closed numerical thresholds were confused with empirical exact-product qualification")
+
+
+def test_dec167_round2_audit_layer4_washout_cadence_boolean_and_step_regressions():
+    """Round-2 audit (DEC-167) regressions for Layer 4 DEC-134 washout cadence, booleans, and step-event binding."""
+    # R2-MODEL-02: Sparse 3-point trace must NOT pass; emits HOLD_DEC134_SPARSE_WASHOUT_SAMPLING_CADENCE
+    sparse = l4.evaluate_whole_device_washout_gate_dec134([0.0, 8.0, 15.0], [1.0, 0.0, 0.0], mass_recovery_fraction=1.0)
+    require(sparse["verdict"] == "HOLD_DEC134_SPARSE_WASHOUT_SAMPLING_CADENCE" and sparse["passes_gate"] is False,
+            f"sparse trace was not held: {sparse}")
+    require(sparse["monotone_bounds"]["monotone_interval_straddles_threshold"] is True,
+            "sparse trace monotone interval did not flag threshold straddling")
+
+    # R2-MODEL-08: Booleans rejected fail-closed across times, values, and recovery
+    for kwargs in (
+        dict(times_min=[False, 0.5, 15.0], remaining_fraction=[1.0, 0.5, 0.0], mass_recovery_fraction=1.0),
+        dict(times_min=[0.0, 0.5, 15.0], remaining_fraction=[True, 0.5, 0.0], mass_recovery_fraction=1.0),
+        dict(times_min=[0.0, 0.5, 15.0], remaining_fraction=[1.0, 0.5, 0.0], mass_recovery_fraction=True),
+    ):
+        res = l4.evaluate_whole_device_washout_gate_dec134(**kwargs)
+        require(
+            res["passes_gate"] is False
+            and res["trace_completeness"]["status"] == "EXTRAPOLATION_UNRESOLVED_INVALID_TRACE"
+            and any("Boolean" in f for f in res["failures"]),
+            f"boolean input accepted: {res}",
+        )
+
+    # R2-MODEL-09/10: Exact rational crossings, monotone bounds, and step_down_time_min binding
+    times = [i * 0.5 for i in range(31)]
+    vals = [max(0.0, 1.0 - i / 10.0) for i in range(31)]
+    passed = l4.evaluate_whole_device_washout_gate_dec134(times, vals, mass_recovery_fraction=1.0, step_down_time_min=0.0)
+    require(passed["verdict"] == "PASS_DEC134_WASHOUT_TAIL_GATE" and passed["passes_gate"] is True, f"dense trace failed: {passed}")
+    require(passed["estimation_basis"] == "PIECEWISE_LINEAR_INTERPOLATED_ESTIMATE", "missing estimation_basis")
+    require(passed["dec134_step_event_bound"] is True, "step_down_time_min=0.0 did not bind dec134_step_event_bound")
+    require(passed["t50_min"] == 2.5 and passed["t90_min"] == 4.5, f"unexpected rational crossings: {passed}")
+
+    # Exact parity against verify_iip0070_stage0_harvest._canonical_dec134_parity_reference
+    from scripts import verify_iip0070_stage0_harvest as v70
+    for t_vec, y_vec in (
+        ([0.0, 8.0, 15.0], [1.0, 0.0, 0.0]),
+        (times, vals),
+        (times, [max(0.02, 1.0 - i / 10.0) for i in range(31)]),
+    ):
+        a = l4.evaluate_whole_device_washout_gate_dec134(t_vec, y_vec, mass_recovery_fraction=1.0)
+        b = v70._canonical_dec134_parity_reference(t_vec, y_vec, mass_recovery_fraction=1.0)
+        require(a["verdict"] == b["verdict"] and a["passes_gate"] == b["passes_gate"],
+                f"L4 vs v70 DEC-134 parity drift: {a['verdict']} vs {b['verdict']}")
+

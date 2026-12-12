@@ -143,3 +143,61 @@ jobs:
               )
           )
           PY
+
+  verifier-replay:
+    name: Receipt replay (${{ matrix.owner }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - owner: verify_phase1_megawave_2p24
+            receipt: phase1_megawave_receipt.json
+          - owner: verify_iip0069_open_track_fto
+            receipt: receipt_iip0069.json
+          - owner: verify_iip0070_stage0_harvest
+            receipt: iip0070_stage0_testing_harvest_verification_v0.9.1.json
+          - owner: verify_iip0071_gate43_maturation_comparators
+            receipt: iip0071_gate43_maturation_comparators_verification_v0.9.0.json
+          - owner: verify_iip0072_simplification_zwit_dimbir
+            receipt: receipt_iip0072.json
+          - owner: verify_iip0073_0076_wave
+            receipt: receipt_iip0073_0076_wave.json
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Replay installed receipt and compare its portable digest
+        env:
+          OWNER: ${{ matrix.owner }}
+          RECEIPT: ${{ matrix.receipt }}
+        run: |
+          python3 -B - <<'PY'
+          import json, os, re, subprocess, sys
+          from pathlib import Path
+
+          owner = os.environ["OWNER"]
+          receipt = Path("data/extracted") / os.environ["RECEIPT"]
+          digest = json.loads(receipt.read_text(encoding="utf-8"))["portable_payload_sha256"]
+          if not re.fullmatch(r"[0-9a-f]{64}", digest):
+              raise SystemExit(f"Invalid portable digest in {receipt}")
+          if owner == "verify_phase1_megawave_2p24":
+              args = ["--check", str(receipt)]
+          else:
+              root_flag = "--repo-root" if owner == "verify_iip0069_open_track_fto" else "--openislet-root"
+              args = ["--mode", "installed", "--check", root_flag, str(Path.cwd())]
+          for flags in (["-B"], ["-B", "-O", "-W", "error"]):
+              cmd = [sys.executable, *flags, f"scripts/{owner}.py", *args]
+              run = subprocess.run(cmd, text=True, stdout=subprocess.PIPE)
+              print(run.stdout, flush=True)
+              run.check_returncode()
+              if digest not in run.stdout:
+                  raise SystemExit(f"{owner} did not confirm the portable digest of {receipt}")
+          PY

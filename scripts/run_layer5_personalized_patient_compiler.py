@@ -1307,6 +1307,7 @@ def compile_personalized_patient_blueprint(
     *,
     engineering_parameters: Dict[str, Any] | None = None,
     track2_subbank_mode: str | None = None,
+    is_synthetic_example: bool = False,
 ) -> Dict[str, Any]:
     """
     Deterministic Personalized Patient-DNA & Autoantigen Compiler (closes AUDIT-REF, AUDIT-REF,
@@ -1406,9 +1407,21 @@ def compile_personalized_patient_blueprint(
         patient["ifn1_ish_genetic_risk_percentile"], "ifn1_ish_genetic_risk_percentile", 0.0, 100.0
     )
 
-    # Track explicit missingness vs measured status for optional host modifier fields (closing AUDIT-REF, AUDIT-REF, & AUDIT-REF):
+    # Track explicit missingness vs supplied/synthetic status for optional host modifier fields (R2-DATA-09):
+    _is_synthetic_example_record = bool(is_synthetic_example)
+
+    def _opt_prov_status(k: str) -> str:
+        if k not in patient or patient[k] is None:
+            return "DEFAULT_IMPUTED_NOT_MEASURED"
+        val = patient[k]
+        if isinstance(val, str) and val.strip().upper() == "UNMEASURED":
+            return "UNMEASURED_PROVENANCE_ONLY"
+        if _is_synthetic_example_record:
+            return "SYNTHETIC_EXAMPLE_INPUT"
+        return "SUPPLIED_INPUT"
+
     optional_field_provenance = {
-        k: ("MEASURED_PATIENT_INPUT" if k in patient and patient[k] is not None else "DEFAULT_IMPUTED_NOT_MEASURED")
+        k: _opt_prov_status(k)
         for k in (
             "ifih1_rs1990760_genotype",
             "ptpn22_rs2476601_genotype",
@@ -1634,11 +1647,11 @@ def compile_personalized_patient_blueprint(
         else donor_tyk2_genotype
     )
     if starting_graft_tyk2_genotype == "C/C":
-        tyk2_alleles_to_edit = 0
+        donor_seedline_non_cc_tyk2_allele_count = 0
     elif starting_graft_tyk2_genotype in {"G/C", "C/G"}:
-        tyk2_alleles_to_edit = 1
+        donor_seedline_non_cc_tyk2_allele_count = 1
     else:
-        tyk2_alleles_to_edit = 2
+        donor_seedline_non_cc_tyk2_allele_count = 2
     already_homozygous_tyk2_p1104a = (starting_graft_tyk2_genotype == "C/C")
 
     tyk2_biologically_indicated = bool(
@@ -1649,6 +1662,8 @@ def compile_personalized_patient_blueprint(
     )
     # Prime editing guide OI-GRNA-05 is prescribed when TYK2 protection is indicated AND the starting graft genome is not already C/C:
     include_tyk2_p1104a_edit = bool(tyk2_biologically_indicated and not already_homozygous_tyk2_p1104a)
+    # R2-DATA-10: Only count TYK2 alleles requiring prime editing when TYK2 prime editing is actually prescribed.
+    tyk2_alleles_to_edit = donor_seedline_non_cc_tyk2_allele_count if include_tyk2_p1104a_edit else 0
     if deployment_mode == "TRACK_1_OFF_THE_SHELF" and include_tyk2_p1104a_edit:
         clinical_override_warnings.append(
             "WARNING_FORCED_TRACK1_WITH_TYK2_INDICATION: Track 1 off-the-shelf MCB requires selecting the pre-banked TYK2-P1104A sub-stock or routing to Track 2."
@@ -2173,6 +2188,7 @@ def compile_personalized_patient_blueprint(
             "k_dsb_or_indel_chromosomal_loci": k_dsb_loci,
             "b_prime_or_base_edit_loci": b_prime_loci,
             "tyk2_alleles_requiring_prime_edit_count": tyk2_alleles_to_edit,
+            "donor_seedline_non_cc_tyk2_allele_count": donor_seedline_non_cc_tyk2_allele_count,
             "uncloned_simultaneous_pass_yield_prior": None,
             "physical_manufacturing_yield_evidence_status": "NOT_MEASURED",
             "ranker_engineering_complexity_discount_factor": ranker_utility_penalty_factor,
@@ -2220,6 +2236,7 @@ def compile_personalized_patient_blueprint(
             "recipient_tyk2_rs34536443_genotype": recipient_tyk2_genotype,
             "donor_tyk2_rs34536443_genotype": donor_tyk2_genotype,
             "starting_graft_tyk2_rs34536443_genotype": starting_graft_tyk2_genotype,
+            "donor_seedline_non_cc_tyk2_allele_count": donor_seedline_non_cc_tyk2_allele_count,
             "tyk2_alleles_requiring_prime_edit_count": tyk2_alleles_to_edit,
             "already_homozygous_tyk2_p1104a": already_homozygous_tyk2_p1104a,
             "final_graft_tyk2_p1104a_protective_state": final_graft_tyk2_p1104a_protective_state,
@@ -3006,6 +3023,41 @@ def _hwe_alternate_alleles(uniform_draw: float, alternate_frequency: float) -> i
     return 2 if p == 1.0 or u < p*p else (1 if u < p*p + 2*p*(1-p) else 0)
 
 
+def _discounted_utility_bounds(
+    baseline_pct: float, cohort_size: int, routed_weights: List[float], exposure_fraction: float, penalty: float,
+) -> tuple[float, float]:
+    """Sharp bounds for unknown exposure allocation, allowing fractional mass."""
+    # The largest loss assigns exposure to the largest weights first. The
+    # reverse assignment gives the smallest loss. Each weight includes K and B.
+    mass = len(routed_weights) * exposure_fraction
+    whole = math.floor(mass)
+    remainder = mass - whole
+
+    def utility(reverse: bool) -> float:
+        weights = sorted(routed_weights, reverse=reverse)
+        affected = math.fsum(weights[:whole])
+        if remainder:
+            affected += remainder * weights[whole]
+        return baseline_pct - 100.0 * penalty * affected / cohort_size
+
+    return utility(True), utility(False)
+
+
+def _cohort_sensitivity(baseline_pct: float, fraction: float) -> tuple[float, float]:
+    """Additive and multiplicative sensitivity, with all other assumptions fixed."""
+    terms = (0.30 * 0.12, 0.08 * 0.25, fraction * 0.35 * 0.14, 0.22 * 0.14)
+    return (
+        round(baseline_pct - 100.0 * math.fsum(terms), 4),
+        round(baseline_pct * math.prod(1.0 - term for term in terms), 4),
+    )
+
+
+def _analytic_gap_and_nnc(personalized_pct: float, standard_pct: float) -> tuple[float, float | None]:
+    """Keep the full percentage-point gap through the reciprocal."""
+    gap = personalized_pct - standard_pct
+    return gap, round(100.0 / gap, 2) if gap > 0.0 else None
+
+
 def simulate_10000_patient_global_population_trial(
     compiler_fn: Callable[[Dict[str, Any]], Dict[str, Any]] = compile_personalized_patient_blueprint,
 ) -> Dict[str, Any]:
@@ -3047,11 +3099,14 @@ def simulate_10000_patient_global_population_trial(
     all_pers_selected_route_bpr09: List[float] = []
     all_abl_analytic: List[float] = []
     all_pers_ranker_discounted: List[float] = []
+    plan_b_discount_weights: List[float] = []
+    moderate_count = 0
     all_unmat_b_analytic: List[float] = []
     all_unmat_b_discounted: List[float] = []
     all_personalized_complexity_cases: List[tuple[float, int, int]] = []
     all_threshold_sensitivity_cases: List[tuple[float, float, float, int]] = []
     all_sim_patient_records: List[Dict[str, Any]] = []
+    all_pers_forced_single_200cm2_pouch: List[float] = []
 
     sirpa_map = {0: "v2/v2", 1: "v1/v2", 2: "v1/v1"}
     ifih1_map = {0: "C/C", 1: "C/T", 2: "T/T"}
@@ -3062,6 +3117,7 @@ def simulate_10000_patient_global_population_trial(
 
     for code, name, kir_a_f, c1_f, sirpa_v1_f, tyk2_f, mean_kir_nk, ifih1_t_f, ptpn22_a_f, hlae_0103_f, mean_bmi in ancestries:
         nkg2a_neg_kir_frac = np.clip(rng.normal(mean_kir_nk, 0.08, size=n_per_pop), 0.15, 0.72)
+        moderate_count += int(np.count_nonzero((nkg2a_neg_kir_frac >= 0.30) & (nkg2a_neg_kir_frac < 0.48)))
         autoantigen_z = np.clip(rng.normal(1.25, 0.75, size=n_per_pop), 0.0, 4.0)
         ifn1_pct = rng.uniform(0.0, 100.0, size=n_per_pop)
         sirpa_v1_alleles = rng.binomial(2, sirpa_v1_f, size=n_per_pop)
@@ -3159,9 +3215,21 @@ def simulate_10000_patient_global_population_trial(
             p_standard_plan_a[i] = evaluate_regimen_survival_probability(pt_rec, fixed_plan_a_regimen, loading_area_mode="legacy_fixed_200cm2")
             p_personalized[i] = evaluate_regimen_survival_probability(pt_rec, compiled_reg, loading_area_mode="legacy_fixed_200cm2")
             all_pers_selected_route_bpr09.append(float(evaluate_regimen_survival_probability(pt_rec, compiled_reg, loading_area_mode="selected_physical_route")))
+            # R2-DATA-14: Compute actual per-record forced 200 cm^2 single-pouch survival directly across all 10k records.
+            all_pers_forced_single_200cm2_pouch.append(
+                float(
+                    evaluate_regimen_survival_probability(
+                        dict(pt_rec, single_200cm2_pouch_forced_without_modular_scaling=True),
+                        compiled_reg,
+                        loading_area_mode="selected_physical_route",
+                    )
+                )
+            )
             p_ablated_control[i] = evaluate_regimen_survival_probability(pt_rec, ablated_regimen, loading_area_mode="legacy_fixed_200cm2")
             disc_factor = engineering_complexity_discount(k_cnt, b_cnt, lambda_K=engineering_parameters["lambda_K"], gamma_B=engineering_parameters["gamma_B"])
             all_pers_ranker_discounted.append(float(p_personalized[i]) * disc_factor)
+            if is_pb:
+                plan_b_discount_weights.append(disc_factor)
             if is_pb and isinstance(compiled_reg.get("product_definition"), dict):
                 reg_unmat = copy.deepcopy(compiled_reg)
                 reg_unmat["product_definition"]["cassette_topology"]["CD47_HLAE"] = "ABSENT"
@@ -3172,13 +3240,23 @@ def simulate_10000_patient_global_population_trial(
             all_unmat_b_discounted.append(p_unmat_i * disc_factor)
             all_personalized_complexity_cases.append((float(p_personalized[i]), k_cnt, b_cnt))
             all_sim_patient_records.append(pt_rec)
-            if _is_default_compiler and 0.48 <= float(nkg2a_neg_kir_frac[i]) < 0.52:
+            # R2-DATA-16: Actively compile and rescore BOTH the [0.42, 0.48) subgroup under Plan B
+            # AND the [0.48, 0.52) subgroup under Plan A (eliminating the tautological shortcut).
+            k_nk_val = float(nkg2a_neg_kir_frac[i])
+            if _is_default_compiler and 0.48 <= k_nk_val < 0.52:
                 pt_low_kir = dict(pt_rec, nkg2a_neg_kir_educated_nk_fraction=0.35)
                 reg_a_if_unrouted = compiler_fn(pt_low_kir)
                 p_if_plan_a = float(evaluate_regimen_survival_probability(pt_rec, reg_a_if_unrouted, loading_area_mode="legacy_fixed_200cm2"))
-            else:
+                p_if_plan_b = float(p_personalized[i])
+            elif _is_default_compiler and 0.42 <= k_nk_val < 0.48:
+                pt_high_kir = dict(pt_rec, nkg2a_neg_kir_educated_nk_fraction=0.50)
+                reg_b_if_routed = compiler_fn(pt_high_kir)
+                p_if_plan_b = float(evaluate_regimen_survival_probability(pt_rec, reg_b_if_routed, loading_area_mode="legacy_fixed_200cm2"))
                 p_if_plan_a = float(p_personalized[i])
-            all_threshold_sensitivity_cases.append((float(nkg2a_neg_kir_frac[i]), float(p_personalized[i]), p_if_plan_a, b_cnt))
+            else:
+                p_if_plan_b = float(p_personalized[i])
+                p_if_plan_a = float(p_personalized[i])
+            all_threshold_sensitivity_cases.append((k_nk_val, p_if_plan_b, p_if_plan_a, b_cnt))
 
         all_std_analytic.extend(p_standard_plan_a.tolist())
         all_pers_analytic.extend(p_personalized.tolist())
@@ -3214,7 +3292,7 @@ def simulate_10000_patient_global_population_trial(
         pers_pct = round(100.0 * surv_pers / n_per_pop, 2)
         abl_pct = round(100.0 * surv_abl / n_per_pop, 2)
         arr_sample = round(pers_pct - std_pct, 2)
-        arr_analytic = round(analytic_pers_pct - analytic_std_pct, 2)
+        arr_analytic, nnc_analytic = _analytic_gap_and_nnc(analytic_pers_unrounded_pct, analytic_std_unrounded_pct)
         mc_se_pct = round(100.0 * math.sqrt(float(np.mean(p_personalized * (1.0 - p_personalized))) / n_per_pop), 2)
         pop_summaries.append(
             {
@@ -3238,18 +3316,18 @@ def simulate_10000_patient_global_population_trial(
                 "personalized_monte_carlo_binomial_se_pct": mc_se_pct,
                 "ablated_compiler_control_5yr_survival_pct": abl_pct,
                 "analytic_expected_5yr_survival_standardized_plan_a_pct": analytic_std_pct,
+                "analytic_expected_5yr_survival_standardized_plan_a_5dp_pct": round(analytic_std_unrounded_pct, 5),
                 "analytic_expected_5yr_survival_personalized_compiled_pct": analytic_pers_pct,
                 "analytic_expected_5yr_survival_personalized_compiled_unrounded_pct": round(analytic_pers_unrounded_pct, 6),
                 "analytic_expected_5yr_survival_ablated_arm1a_control_pct": analytic_abl_pct,
                 "arr_personalized_vs_standardized_plan_a_pct": arr_sample,
                 "arr_crn_paired_personalized_vs_standardized_plan_a_pct_v80_015": round(pers_pct - std_crn_pct, 2),
-                "arr_analytic_expected_personalized_vs_standardized_plan_a_pct_v80_015": arr_analytic,
+                "arr_analytic_expected_personalized_vs_standardized_plan_a_pct_v80_015": round(arr_analytic, 2),
+                "arr_analytic_expected_personalized_vs_standardized_plan_a_6dp_pp": round(arr_analytic, 6),
                 "nnc_number_needed_to_compile_vs_standardized_plan_a": (
                     round(100.0 / arr_sample, 2) if arr_sample > 0.0 else None
                 ),
-                "nnc_analytic_expected_vs_standardized_plan_a": (
-                    round(100.0 / arr_analytic, 2) if arr_analytic > 0.0 else None
-                ),
+                "nnc_analytic_expected_vs_standardized_plan_a": nnc_analytic,
                 "compiler_regimen_allocation_counts": {
                     "track1_off_the_shelf": n_track1,
                     "track2_stratified_subline": n_track2,
@@ -3260,7 +3338,10 @@ def simulate_10000_patient_global_population_trial(
         )
 
     def compile_reference_patient(record: Dict[str, Any]) -> Dict[str, Any]:
-        return compile_personalized_patient_blueprint(record, engineering_parameters=engineering_parameters)
+        # R2-DATA-09: Explicitly tag hardcoded illustrative reference examples as SYNTHETIC_EXAMPLE_INPUT.
+        return compile_personalized_patient_blueprint(
+            record, engineering_parameters=engineering_parameters, is_synthetic_example=True
+        )
 
     reference_patients = [
         compile_reference_patient(
@@ -3403,8 +3484,9 @@ def simulate_10000_patient_global_population_trial(
                 c_reg = compiler_fn(pt_c)
                 if "Plan B" in c_reg["plan_architecture_prescribed"] and c_reg["include_tyk2_p1104a_rs34536443_shield"]:
                     dual_indication_count += 1
-                std_probs_all.append(evaluate_regimen_survival_probability(pt_c, fixed_plan_a_ref))
-                pers_probs_all.append(evaluate_regimen_survival_probability(pt_c, c_reg))
+                # R2-DATA-13: Match loading_area_mode across BOTH copula arms (eliminating +0.0504 pp area-mode asymmetry).
+                std_probs_all.append(evaluate_regimen_survival_probability(pt_c, fixed_plan_a_ref, loading_area_mode="legacy_fixed_200cm2"))
+                pers_probs_all.append(evaluate_regimen_survival_probability(pt_c, c_reg, loading_area_mode="legacy_fixed_200cm2"))
         std_arr_np = 100.0 * np.array(std_probs_all, dtype=np.float64)
         pers_arr_np = 100.0 * np.array(pers_probs_all, dtype=np.float64)
         mean_std_pct = round(float(np.mean(std_arr_np)), 2)
@@ -3436,15 +3518,44 @@ def simulate_10000_patient_global_population_trial(
     unmat_b_mean_pct = round(100.0 * float(np.mean(all_unmat_b_analytic)), 4)
     unmat_b_disc_pct = round(100.0 * float(np.mean(all_unmat_b_discounted)), 4)
     pers_mean_4 = round(analytic_personalized_pct, 4)
+    assigned_share = 0.625
+    realized_share = moderate_count / total_n
+    assigned_add, assigned_mult = _cohort_sensitivity(pers_mean_4, assigned_share)
+    realized_add, realized_mult = _cohort_sensitivity(pers_mean_4, realized_share)
+    historical_add, historical_mult = _cohort_sensitivity(97.4612, assigned_share)
     pers_disc_4 = round(discounted_personalized_pct, 4)
     std_mean_4 = round(analytic_standard_pct, 4)
     total_plan_b_routed = int(sum(p["compiler_regimen_allocation_counts"]["plan_b_hla_c_retained"] for p in pop_summaries))
     plan_b_routed_frac = total_plan_b_routed / float(total_n) if total_n > 0 else 0.0
     standard_discount = engineering_complexity_discount(4, 0, lambda_K=engineering_parameters["lambda_K"], gamma_B=engineering_parameters["gamma_B"])
+    exposure_range = (0.792, 0.902)
+    # Keep the published four-decimal utility baseline fixed for this sensitivity.
+    utility_bounds = [
+        _discounted_utility_bounds(pers_disc_4, total_n, plan_b_discount_weights, fraction, 0.25)
+        for fraction in exposure_range
+    ]
+    utility_envelope = (utility_bounds[1][0], utility_bounds[0][1])
     b_prime_sct_disc_4 = round(100.0 * float(np.mean([
         probability * engineering_complexity_discount(min(k, 4), b, float(engineering_parameters["lambda_K"]), float(engineering_parameters["gamma_B"]))
         for probability, k, b in all_personalized_complexity_cases
     ])), 4)
+    # R2-DATA-11: Compute true B=0 (K4/B0) and B=1 (K4/B1) subgroup survival & utility separately from mixed-B cohort.
+    _k4_b0_probs = [probability for probability, _, b in all_personalized_complexity_cases if b == 0]
+    _k4_b1_probs = [probability for probability, _, b in all_personalized_complexity_cases if b == 1]
+    b_prime_sct_k4_b0_subgroup_surv_4 = round(100.0 * float(np.mean(_k4_b0_probs)), 4) if _k4_b0_probs else None
+    b_prime_sct_k4_b1_subgroup_surv_4 = round(100.0 * float(np.mean(_k4_b1_probs)), 4) if _k4_b1_probs else None
+    b_prime_sct_k4_b0_subgroup_disc_4 = (
+        round(
+            100.0 * float(np.mean([
+                p * engineering_complexity_discount(4, 0, float(engineering_parameters["lambda_K"]), float(engineering_parameters["gamma_B"]))
+                for p in _k4_b0_probs
+            ])),
+            4,
+        )
+        if _k4_b0_probs
+        else None
+    )
+    single_200cm2_forced_cohort_mean_4 = round(100.0 * float(np.mean(all_pers_forced_single_200cm2_pouch)), 4)
     b_prime_sct_gain_over_k5_pp = round(b_prime_sct_disc_4 - pers_disc_4, 4)
     b_prime_sct_gain_over_std_a_pp = round(b_prime_sct_disc_4 - std_mean_4 * standard_discount, 4)
     analytic_gap_pct = max(analytic_pers_rates) - min(analytic_pers_rates)
@@ -3482,7 +3593,8 @@ def simulate_10000_patient_global_population_trial(
                 kb_g[f"K{k_g}_B{b_g}"] += 1
                 if has_t2_g:
                     pe_cnt += 1
-                allele_sum += int(reg_g["editing_complexity_and_manufacturing_accounting_v80_009"]["tyk2_alleles_requiring_prime_edit_count"])
+                    # R2-DATA-10: Count TYK2 prime-edited alleles ONLY for recipients actually prescribed TYK2 prime editing.
+                    allele_sum += int(reg_g["editing_complexity_and_manufacturing_accounting_v80_009"]["tyk2_alleles_requiring_prime_edit_count"])
                 p_g = float(evaluate_regimen_survival_probability(pt_g, reg_g, loading_area_mode="legacy_fixed_200cm2"))
                 surv_vec.append(p_g)
                 disc_vec.append(
@@ -3701,6 +3813,7 @@ def simulate_10000_patient_global_population_trial(
             "plan_b_kir_nk_threshold_sensitivity_sonnet55_r2": [
                 {
                     "kir_nk_plan_b_routing_threshold": tau_kir,
+                    "subgroup_0p42_to_0p48_actively_compiled_and_rescored": bool(_is_default_compiler),
                     "plan_b_routed_patients_of_10000": (
                         int(sum(1 for k_nk, _, _, _ in all_threshold_sensitivity_cases if k_nk >= tau_kir))
                         if _is_default_compiler
@@ -3712,8 +3825,8 @@ def simulate_10000_patient_global_population_trial(
                             * float(
                                 np.mean(
                                     [
-                                        p_pers_c if (k_nk >= tau_kir or k_nk < 0.48) else p_if_a_c
-                                        for k_nk, p_pers_c, p_if_a_c, _ in all_threshold_sensitivity_cases
+                                        p_if_b_c if k_nk >= tau_kir else p_if_a_c
+                                        for k_nk, p_if_b_c, p_if_a_c, _ in all_threshold_sensitivity_cases
                                     ]
                                 )
                             ),
@@ -3728,14 +3841,14 @@ def simulate_10000_patient_global_population_trial(
                             * float(
                                 np.mean(
                                     [
-                                        (p_pers_c if (k_nk >= tau_kir or k_nk < 0.48) else p_if_a_c)
+                                        (p_if_b_c if k_nk >= tau_kir else p_if_a_c)
                                         * engineering_complexity_discount(
                                             5 if k_nk >= tau_kir else 4,
                                             b_c,
                                             lambda_K=engineering_parameters["lambda_K"],
                                             gamma_B=engineering_parameters["gamma_B"],
                                         )
-                                        for k_nk, p_pers_c, p_if_a_c, b_c in all_threshold_sensitivity_cases
+                                        for k_nk, p_if_b_c, p_if_a_c, b_c in all_threshold_sensitivity_cases
                                     ]
                                 )
                             ),
@@ -3766,20 +3879,33 @@ def simulate_10000_patient_global_population_trial(
                 "population_10k_plan_b_if_80pct_foreign_4digit_allo_unpenalized_survival_pct": round(
                     pers_mean_4 - 100.0 * 0.80 * 0.25 * plan_b_routed_frac, 4
                 ),
-                "population_10k_b_prime_sct_k4_b0_2pass_survival_pct": pers_mean_4,
+                "population_10k_b_prime_sct_k4_mixed_b_survival_pct": pers_mean_4,
+                "population_10k_b_prime_sct_k4_b0_2pass_survival_pct": b_prime_sct_k4_b0_subgroup_surv_4,
+                "population_10k_b_prime_sct_k4_b0_subgroup_count": len(_k4_b0_probs),
+                "population_10k_b_prime_sct_k4_b1_subgroup_survival_pct": b_prime_sct_k4_b1_subgroup_surv_4,
+                "population_10k_b_prime_sct_k4_b1_subgroup_count": len(_k4_b1_probs),
+                "population_10k_b_prime_sct_k4_b0_subgroup_complexity_discounted_utility_pct": b_prime_sct_k4_b0_subgroup_disc_4,
+                "population_10k_b_prime_sct_k4_mixed_b_complexity_discounted_utility_pct": b_prime_sct_disc_4,
                 "population_10k_b_prime_sct_k4_complexity_discounted_utility_pct": b_prime_sct_disc_4,
+                "b_prime_sct_k4_b0_vs_mixed_b_scope_note": (
+                    f"Full 10,000-patient B-prime-SCT K<=4 cohort contains {len(_k4_b0_probs)} B=0 records "
+                    f"(true K4/B0 subgroup survival & complexity-discounted utility = {b_prime_sct_k4_b0_subgroup_surv_4:.4f}%) "
+                    f"and {len(_k4_b1_probs)} B=1 TYK2-PE records (subgroup survival = {b_prime_sct_k4_b1_subgroup_surv_4:.4f}%); "
+                    f"mixed-B cohort survival is {pers_mean_4:.4f}% and mixed-B complexity-discounted utility is {b_prime_sct_disc_4:.4f}% "
+                    "(retaining B=1 gamma_B discounts on all B=1 records; R2-DATA-11)."
+                ),
                 "b_prime_sct_complexity_discounted_gain_over_k5_endogenous_hlac_pp": b_prime_sct_gain_over_k5_pp,
                 "b_prime_sct_complexity_discounted_gain_over_standardized_plan_a_pp": b_prime_sct_gain_over_std_a_pp,
                 "hazard_active_cohort_sensitivity_audit_sonnet55_r4": {
                     "audit_id": "AUDIT-REF",
                     "baseline_97p50_conditioning_scope": (
-                        f"The {pers_mean_4:.2f}% ({pers_disc_4:.2f}% K=5 [{pers_disc_4:.4f}%] / {b_prime_sct_disc_4:.2f}% K=4 [{b_prime_sct_disc_4:.4f}%] complexity-discounted) personalized headline is conditioned on "
+                        f"The {pers_mean_4:.2f}% ({pers_disc_4:.2f}% K=5 [{pers_disc_4:.4f}%] / {b_prime_sct_disc_4:.2f}% K=4 mixed-B [{b_prime_sct_disc_4:.4f}%] complexity-discounted) personalized headline is conditioned on "
                         "post-clearance grafts (all donor-panel Gate 0A NKG2C+, recipient serum CDC/ADCC crossmatch, and recipient "
-                        "CD8+ MLC non-reactivity holds cleared; AUDIT-REF [DEC-076]). Prior to crossmatch/MLC/Gate-0A clearance, sampling realistic "
-                        "recipient allorecognition and CMV adaptive-NK hazards yields the pre-clearance cohort sensitivity below."
+                        "CD8+ MLC non-reactivity holds cleared; AUDIT-REF [DEC-076]). Prior to crossmatch/MLC/Gate-0A clearance, applying four fixed aggregate assigned "
+                        "recipient allorecognition and CMV adaptive-NK hazard terms yields the pre-clearance cohort sensitivity below (R2-DATA-15)."
                     ),
                     "plan_b_routed_fraction_of_10000_cohort": round(plan_b_routed_frac, 4),
-                    "three_line_kir_subbank_foreign_4digit_hlac_exposure_range": [0.792, 0.902],
+                    "three_line_kir_subbank_foreign_4digit_hlac_exposure_range": list(exposure_range),
                     "endogenous_hlac_k5_with_79p2_to_90p2pct_foreign_4digit_allo_unpenalized_survival_pct_range": [
                         round(pers_mean_4 - 100.0 * 0.902 * 0.25 * plan_b_routed_frac, 4),
                         round(pers_mean_4 - 100.0 * 0.792 * 0.25 * plan_b_routed_frac, 4),
@@ -3788,21 +3914,19 @@ def simulate_10000_patient_global_population_trial(
                         round((pers_mean_4 - 100.0 * 0.902 * 0.25 * plan_b_routed_frac) - std_mean_4, 4),
                         round((pers_mean_4 - 100.0 * 0.792 * 0.25 * plan_b_routed_frac) - std_mean_4, 4),
                     ],
+                    "kb_discounted_utility_allocation_assumption": (
+                        "Frechet bounds over all exposure allocations among routed records. The 0.25 penalty "
+                        "uses each record's K and B discounts. Baseline utilities are held at four decimals."
+                    ),
+                    "kb_discounted_utility_frechet_bounds_by_exposure": [
+                        {"exposure_fraction": fraction, "utility_pct_range": [round(u, 4) for u in bounds]}
+                        for fraction, bounds in zip(exposure_range, utility_bounds)
+                    ],
                     "endogenous_hlac_k5_with_79p2_to_90p2pct_foreign_4digit_allo_kb_discounted_utility_pct_range": [
-                        round(pers_disc_4 - 100.0 * 0.902 * 0.25 * plan_b_routed_frac * math.exp(-float(engineering_parameters["lambda_K"])), 4),
-                        round(pers_disc_4 - 100.0 * 0.792 * 0.25 * plan_b_routed_frac * math.exp(-float(engineering_parameters["lambda_K"])), 4),
+                        round(u, 4) for u in utility_envelope
                     ],
                     "endogenous_hlac_k5_with_79p2_to_90p2pct_foreign_4digit_allo_kb_discounted_delta_vs_plan_a_pp_range": [
-                        round(
-                            (pers_disc_4 - 100.0 * 0.902 * 0.25 * plan_b_routed_frac * math.exp(-float(engineering_parameters["lambda_K"])))
-                            - std_mean_4 * standard_discount,
-                            4,
-                        ),
-                        round(
-                            (pers_disc_4 - 100.0 * 0.792 * 0.25 * plan_b_routed_frac * math.exp(-float(engineering_parameters["lambda_K"])))
-                            - std_mean_4 * standard_discount,
-                            4,
-                        ),
+                        round(u - round(analytic_standard_pct * standard_discount, 4), 4) for u in utility_envelope
                     ],
                     "b_prime_sct_k4_pre_mlc_clearance_with_foreign_4digit_and_c2_qyddavykl_survival_pct_range": [
                         round(pers_mean_4 - 100.0 * 0.08 * plan_b_routed_frac, 4),
@@ -3816,7 +3940,21 @@ def simulate_10000_patient_global_population_trial(
                         "ancestry_cmv_high_nkg2c_adaptive_nk_prevalence_range": [0.22, 0.38],
                         "mean_cohort_cmv_high_nkg2c_adaptive_nk_prevalence": 0.30,
                         "sensitized_cpra_ge_80_prevalence": 0.08,
-                        "moderate_kir_nk_0p30_to_0p48_cohort_fraction": 0.625,
+                        "moderate_kir_nk_0p30_to_0p48_cohort_fraction": assigned_share,
+                        "moderate_cohort_fraction_scope": (
+                            "The legacy fraction is an assumed sensitivity input. The seeded alternative "
+                            "counts [0.30, 0.48) and changes only that share at the same fixed-area baseline."
+                        ),
+                        "realized_seeded_cohort_moderate_kir_nk_0p30_to_0p48_count": moderate_count,
+                        "realized_seeded_cohort_moderate_kir_nk_0p30_to_0p48_fraction": realized_share,
+                        "moderate_share_sensitivity": {
+                            "baseline_pct": pers_mean_4,
+                            "assumed_additive_pct": assigned_add,
+                            "realized_seeded_additive_pct": realized_add,
+                            "assumed_multiplicative_pct": assigned_mult,
+                            "realized_seeded_multiplicative_pct": realized_mult,
+                            "additive_change_pp": round(-100.0 * (realized_share - assigned_share) * 0.35 * 0.14, 5),
+                        },
                         "four_hazard_competing_risks_decomposition_from_100pct": {
                             "h1_baseline_allo_autoimmune_residual_hazard": 0.025,
                             "h2_unrouted_moderate_kir_and_sirpa_low_nk_hazard": 0.04425,
@@ -3832,65 +3970,52 @@ def simulate_10000_patient_global_population_trial(
                         "hazard_term_breakdown_from_97p5pct_baseline": {
                             "cmv_high_nkg2c_adaptive_nk_term": round(0.30 * 0.12, 6),
                             "sensitized_cpra_ge_80_term": round(0.08 * 0.25, 6),
-                            "moderate_kir_sirpa_low_nk_term": round(0.625 * 0.35 * 0.14, 6),
+                            "moderate_kir_sirpa_low_nk_term": round(assigned_share * 0.35 * 0.14, 6),
                             "residual_allo_autoimmune_stress_term": round(0.22 * 0.14, 6),
                         },
-                        "pre_clearance_unscreened_cohort_mean_survival_pct": round(
-                            pers_mean_4
-                            - 100.0 * (0.30 * 0.12 + 0.08 * 0.25 + 0.625 * 0.35 * 0.14 + 0.22 * 0.14),
-                            4,
-                        ),
-                        "pre_clearance_independent_competing_risks_multiplicative_survival_pct": round(
-                            97.4612
-                            * (1.0 - 0.30 * 0.12)
-                            * (1.0 - 0.08 * 0.25)
-                            * (1.0 - 0.625 * 0.35 * 0.14)
-                            * (1.0 - 0.22 * 0.14),
-                            4,
-                        ),
+                        "pre_clearance_unscreened_cohort_mean_survival_pct": assigned_add,
+                        "pre_clearance_independent_competing_risks_multiplicative_survival_pct": assigned_mult,
+                        "legacy_pre_dec048_independent_competing_risks_multiplicative_survival_pct": historical_mult,
                         "pre_clearance_4hazard_from_100pct_multiplicative_survival_pct": round(
                             100.0 * (1.0 - 0.025) * (1.0 - 0.04425) * (1.0 - 0.036) * (1.0 - 0.037175),
                             4,
                         ),
                         "competing_risks_baseline_provenance_reconciliation_muse_r6": {
                             "from_100pct_4hazard_multiplicative_survival_pct": 86.4915,
-                            "from_97p4612pct_pers_mean_4_multiplicative_survival_pct": 86.5048,
-                            "from_live_pers_mean_4_97p4963pct_multiplicative_survival_pct": round(
-                                pers_mean_4
-                                * (1.0 - 0.30 * 0.12)
-                                * (1.0 - 0.08 * 0.25)
-                                * (1.0 - 0.625 * 0.35 * 0.14)
-                                * (1.0 - 0.22 * 0.14),
-                                4,
-                            ),
+                            "from_97p4612pct_pers_mean_4_multiplicative_survival_pct": historical_mult,
+                            "from_live_pers_mean_4_97p4963pct_multiplicative_survival_pct": assigned_mult,
                             "from_97p4612pct_4hazard_additive_survival_pct": 85.7575,
                             "from_100pct_4hazard_additive_survival_pct_reference": round(
                                 100.0 - 100.0 * (0.025 + 0.04425 + 0.036 + 0.037175), 4
                             ),
-                            "from_97p4612pct_exact_additive_subtraction_survival_pct": round(
-                                97.4612 - 100.0 * (0.30 * 0.12 + 0.08 * 0.25 + 0.625 * 0.35 * 0.14 + 0.22 * 0.14), 4
-                            ),
-                            "from_live_pers_mean_4_97p4963pct_exact_additive_subtraction_survival_pct": round(
-                                pers_mean_4 - 100.0 * (0.30 * 0.12 + 0.08 * 0.25 + 0.625 * 0.35 * 0.14 + 0.22 * 0.14), 4
-                            ),
+                            "from_97p4612pct_exact_additive_subtraction_survival_pct": historical_add,
+                            "from_live_pers_mean_4_97p4963pct_exact_additive_subtraction_survival_pct": assigned_add,
                             "note": (
-                                "Reconciles the two baseline references: 97.4612% is the pre-DEC-048 historical cohort mean (yielding 86.5048% multiplicative and 85.7187% additive; "
-                                "85.7575% in from_97p4612pct_4hazard_additive_survival_pct is the 100% - 14.2425% = 85.7575% 4-hazard additive reference retained for backward compatibility), "
-                                "whereas live pers_mean_4 = 97.4963% yields 86.5359% multiplicative and 85.7538% additive (M1 [DEC-077])."
+                                f"The pre-DEC-048 historical baseline 97.4612% gives {historical_mult:.4f}% multiplicative "
+                                f"and {historical_add:.4f}% additive. The current fixed-area baseline {pers_mean_4:.4f}% "
+                                f"gives {assigned_mult:.4f}% multiplicative and {assigned_add:.4f}% additive (DEC-077). "
+                                "The legacy from_97p4612pct_4hazard_additive_survival_pct field retains the separate "
+                                "100% minus 14.2425 percentage points reference."
                             ),
                         },
+                        "post_clearance_modular_alias_scope": (
+                            "Both post_gate0_and_crossmatch_clearance_modular_* keys are legacy aliases for "
+                            "the fixed 200 cm^2 replay. The selected-route sensitivity remains separate "
+                            "in bpr09_selected_physical_route_loading_audit under DEC-133."
+                        ),
                         "post_gate0_and_crossmatch_clearance_modular_3to4x100cm2_cassette_mean_survival_pct": pers_mean_4,
                         "post_gate0_and_crossmatch_clearance_modular_3x100cm2_cassette_mean_survival_pct": pers_mean_4,
-                        "single_200cm2_pouch_unscaled_chronic_1500_ieq_cm2_violation_mean_survival_pct": round(
+                        "single_200cm2_pouch_unscaled_chronic_1500_ieq_cm2_violation_mean_survival_pct": single_200cm2_forced_cohort_mean_4,
+                        "single_200cm2_pouch_nominal_bmi24_scalar_subtraction_reference_pct": round(
                             pers_mean_4 - 100.0 * 0.38 * ((2500.0 - 1500.0) / 1000.0), 4
                         ),
                         "clinical_interpretation": (
-                            "Illustrative assigned-penalty competing-risks sensitivity model: without Stage-0 Gate 0A NKG2C+/SIRPa-low NK clearance, "
-                            "Gate 0D 50-serum non-HLA/SCT flow crossmatch, and modular 3-4 x 100 cm^2 omental cassette area scaling (<= 1,500 IEQ/cm^2), "
-                            "unscreened cohort survival drops from 97.50% to 85.76% (85.7575% under additive 4-hazard sum h1+h2+h3+h4 = 0.142425; "
-                            "86.5048% under 97.50%-baseline 4-term multiplicative competing risks and 86.4915% under 100%-baseline 4-hazard multiplicative competing risks "
-                            "100% * (1-0.025)*(1-0.04425)*(1-0.036)*(1-0.037175)) or "
-                            f"{round(pers_mean_4 - 100.0 * 0.38 * ((2500.0 - 1500.0) / 1000.0), 2)}% (single-pouch anoxic overload), confirming why both recipient screening gates and modular 3-4 x 100 cm^2 cassette scaling are mandatory."
+                            "Illustrative assigned-penalty sensitivity only. Under the assumed 62.5% share, "
+                            f"the pre-DEC-048 historical baseline of 97.4612% gives {historical_mult:.4f}% "
+                            f"multiplicative survival. The current fixed-area baseline of {pers_mean_4:.4f}% gives "
+                            f"{assigned_mult:.4f}% multiplicative and {assigned_add:.4f}% additive survival. "
+                            "The separate four-hazard calculation starts at 100% and gives 86.4915% multiplicative "
+                            "and 85.7575% additive survival. These modeled percentages confer no clinical clearance."
                         ),
                     },
                 },
@@ -6833,11 +6958,30 @@ def build_layer5_atlas() -> Dict[str, Any]:
     iip0026_audit = _build_variant_aware_gnomad_hlac_pe4max_and_designy_audit_iip_0026()
     part_a["variant_aware_gnomad_hlac_pe4max_and_designy_audit_iip_0026"] = iip0026_audit
     _g_ov_block = next((v for k, v in part_a.items() if k.startswith("gnomad_v4_1_and_dbsnp_guide_overlap_audit")), {})
+    _g_rec_attached_cnt = 0
     for _gid_k, _g_rec in iip0026_audit["gnomad_v4_1_69key_normalized_join"]["per_guide_receipts"].items():
         if _gid_k in _g_ov_block.get("per_guide_interval_polymorphism_summary", {}):
-            _g_ov_block["per_guide_interval_polymorphism_summary"][_gid_k][
-                "normalized_69key_gnomad_r4_receipt_iip_0026"
-            ] = _g_rec
+            _g_entry = _g_ov_block["per_guide_interval_polymorphism_summary"][_gid_k]
+            _g_entry["normalized_69key_gnomad_r4_receipt_iip_0026"] = _g_rec
+            _g_entry["gnomad_af_provenance"] = (
+                "IIP0026_69KEY_GNOMAD_V4_1_RECEIPT_ATTACHED_WITH_RETAINED_ASSUMED_SCREENING_PRIORS"
+            )
+            _g_entry["measurement_alias_status"] = (
+                "LEGACY_NULL_ALIASES_RETAINED_SEE_normalized_69key_gnomad_r4_receipt_iip_0026_49_OF_69_RESOLVED_20_ABSENT"
+            )
+            _g_rec_attached_cnt += 1
+    if _g_rec_attached_cnt > 0:
+        _g_ov_block["gnomad_af_provenance"] = (
+            "MIXED_ASSUMED_SCREENING_PRIORS_WITH_IIP0026_69KEY_GNOMAD_V4_1_RECEIPT_49_OF_69_RESOLVED_20_ABSENT"
+        )
+        _g_ov_block["frequency_measurement_status"] = (
+            "IIP0026_69KEY_GNOMAD_V4_1_RECEIPT_ATTACHED_49_RESOLVED_20_ABSENT_10K_SIMULATOR_RETAINS_FIXED_0P0012_PRIOR"
+        )
+        _g_ov_block["simulator_recalibration_scope_note_r2_data_12"] = (
+            "The IIP-0026 69-key normalized gnomAD v4.1 join (49/69 keys resolved with AN>0 in exomes/genomes, "
+            "20/69 absent/unresolved) is attached as reference guide-window provenance without recalibrating the "
+            "10,000-patient population simulator, which retains its fixed rare_snp < 0.0012 assumption (R2-DATA-12)."
+        )
 
     atlas = {
         "schema_version": "0.8.0",

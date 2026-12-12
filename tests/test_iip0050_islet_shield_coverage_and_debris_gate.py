@@ -115,7 +115,7 @@ def test_iip0050_exact_2pow20_2d_grid_and_receipt_parity():
 def test_iip0050_gate32_cli_and_zero_atg_firewall(tmp_path: Path):
     st = v50.run_gate32_decision_table_self_tests()
     assert st["all_passed"] is True
-    assert st["total_cases"] == 10
+    assert st["total_cases"] == 12
     assert st["universal_trackb_atg_triggered_false_invariant"] is True
 
     # CLI --evaluate-debris-assay for PASS (0), PARTIAL HOLD (2), LOW BASELINE HOLD (2), and NaN (2)

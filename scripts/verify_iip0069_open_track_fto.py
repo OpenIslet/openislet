@@ -50,6 +50,11 @@ SCHEMA_VERSION = "iip0069_open_track_fto_receipt_v2.0.0"
 
 BASE_DIR = Path(__file__).resolve().parent
 
+if __package__:
+    from . import engineering_priors as resp1
+else:
+    import engineering_priors as resp1
+
 # Pinned Shared Phase-1 Verified Receipt Reference (unchanged v1.5.0)
 PINNED_PHASE1_SCHEMA = "openislet_phase1_megawave_w8_w9_receipt_v1.5.0"
 PINNED_PHASE1_PORTABLE_SHA256 = "b50d6c6ff524ce9c271307979a0ffac3801aad0ba5938c9c3cfb562fe9b0e454"
@@ -57,11 +62,11 @@ PINNED_PHASE1_FILE_SHA256 = "00632b86f0f4b183f52a657668358cce3310889ff92084cf38a
 
 # Pinned Live OpenIslet Owning-Gate Scripts & Side Contracts (sole binding GATE-39 / GATE-45 / GATE-32 owners)
 PINNED_LIVE_OWNING_GATE_FILES: Mapping[str, str] = {
-    "scripts/verify_iip0060_cuff_stratum_coverage_gate.py": "42d336ac35f5f9da15aaca08ece77ba7f0442d6fb1ff2f33943068d0ee7acffb",
-    "data/protocols/iip0060_cuff_stratum_coverage_side_contract_v0.9.0.json": "e75d73f005345c32a516957be88f657445947f91b58e64466c4d9b425eb483aa",
-    "scripts/verify_iip0068_gate32_parta_stratified_and_gate36_bridge.py": "ebdc92833b4028b1c9d6e43c9b730baabd2f6ab1a5e21a82e9959439336d202f",
+    "scripts/verify_iip0060_cuff_stratum_coverage_gate.py": "7f052f003812e24e6c2b0a59c15d79c3d5623b5a9a44554a0d247b3be2c5ce9c",
+    "data/protocols/iip0060_cuff_stratum_coverage_side_contract_v0.9.0.json": "6f70620ac31fa06445738f4bb503c920cef805c9c3db8547b2511b0899d1d920",
+    "scripts/verify_iip0068_gate32_parta_stratified_and_gate36_bridge.py": "a4a5073f003a8ebddb0f06c86607d300b62a9e493ec53119d1a895d23dda14f0",
     "data/protocols/iip0068_gate32_parta_stratified_and_gate36_bridge_side_contract_v0.9.0.json": "4078b1b035e967710fa06ce09746faebd601ad82a12b54eb497b347c3d7bbd7a",
-    "scripts/verify_iip0050_islet_shield_coverage_and_debris_gate.py": "ea6d4b36b8ba37b6120c14580c00dddd393fbe72085506235b2f32a6870f3a87",
+    "scripts/verify_iip0050_islet_shield_coverage_and_debris_gate.py": "6a1666b0b6776b596c93ca7d3341efad19095b4e2ae0193bdec6ce22ef8791d8",
 }
 
 # Canonical OpenIslet Booking A / Track-1 / Core / Design-A Reference Parity Values
@@ -93,18 +98,35 @@ DESIGN_A_ALIASES: FrozenSet[str] = frozenset({
     "ISLET1_DESIGN_A_V090_TBP_CANDIDATE",
 })
 
-ALLOWED_TRACK2_PRODUCTS: FrozenSet[str] = frozenset({
+TRACK2_V1_ARCHIVAL_PRODUCTS: FrozenSet[str] = frozenset({
     "ISLET1_OPEN_DOPEN_V1",
     "ISLET1_OPEN_OHAPLO_V1",
     "ISLET1_OPEN_XOPEN_V1",
     "ISLET1_OPEN_ONULL_V1",
 })
 
+# R2-LATE-03: Track 2 v2 active products covering all 18 topology pairs in stage0_master_gate_topology_v0.9.1.json
+# while keeping v1 archival vs v2 active construct IDs and target_arms strictly non-interchangeable.
+TRACK2_V2_ACTIVE_PRODUCTS: FrozenSet[str] = frozenset({
+    "D-Open-v2",
+    "O-Null-v2",
+    "X-Open-v2",
+    "O-miR-Open",
+    "Arm-Z-Open-EP",
+})
+
+ALLOWED_TRACK2_PRODUCTS: FrozenSet[str] = TRACK2_V1_ARCHIVAL_PRODUCTS | TRACK2_V2_ACTIVE_PRODUCTS
+
 PRODUCT_EXPECTED_BANK_ORIGIN: Mapping[str, str] = {
     "ISLET1_OPEN_DOPEN_V1": "autologous_hiPSC",
     "ISLET1_OPEN_OHAPLO_V1": "allogeneic_hiPSC",
     "ISLET1_OPEN_XOPEN_V1": "allogeneic_hiPSC",
     "ISLET1_OPEN_ONULL_V1": "allogeneic_hiPSC",
+    "D-Open-v2": "autologous_hiPSC",
+    "O-Null-v2": "allogeneic_hiPSC",
+    "X-Open-v2": "allogeneic_hiPSC",
+    "O-miR-Open": "allogeneic_hiPSC",
+    "Arm-Z-Open-EP": "allogeneic_EnSC",
 }
 
 PRODUCT_EXPECTED_TARGET_ARM: Mapping[str, str] = {
@@ -112,6 +134,23 @@ PRODUCT_EXPECTED_TARGET_ARM: Mapping[str, str] = {
     "ISLET1_OPEN_OHAPLO_V1": "O-HAPLO",
     "ISLET1_OPEN_XOPEN_V1": "X-OPEN",
     "ISLET1_OPEN_ONULL_V1": "O-NULL",
+    "D-Open-v2": "Open-S",
+    "O-Null-v2": "Open-N",
+    "X-Open-v2": "Open-C",
+    "O-miR-Open": "O-miR-Open",
+    "Arm-Z-Open-EP": "Arm-Z-Open-EP",
+}
+
+PRODUCT_ALLOWED_TARGET_ARMS: Mapping[str, FrozenSet[str]] = {
+    "ISLET1_OPEN_DOPEN_V1": frozenset({"D-OPEN"}),
+    "ISLET1_OPEN_OHAPLO_V1": frozenset({"O-HAPLO", "Open-M"}),
+    "ISLET1_OPEN_XOPEN_V1": frozenset({"X-OPEN"}),
+    "ISLET1_OPEN_ONULL_V1": frozenset({"O-NULL"}),
+    "D-Open-v2": frozenset({"Open-S", "D-Open-v2"}),
+    "O-Null-v2": frozenset({"Open-N", "O-Null-v2"}),
+    "X-Open-v2": frozenset({"Open-C", "X-Open-v2"}),
+    "O-miR-Open": frozenset({"O-miR-Open"}),
+    "Arm-Z-Open-EP": frozenset({"Arm-Z-Open-EP"}),
 }
 
 PRODUCT_ALLOWED_CONSTRUCT_IDS: Mapping[str, FrozenSet[str]] = {
@@ -127,6 +166,21 @@ PRODUCT_ALLOWED_CONSTRUCT_IDS: Mapping[str, FrozenSet[str]] = {
     }),
     "ISLET1_OPEN_ONULL_V1": frozenset({
         "ONULL_ACTB_ICASP9_B2M_CIITA_KO_CXCL10_SERPINB9_V1",
+    }),
+    "D-Open-v2": frozenset({
+        "DOPEN_V2_OPENSWITCH2_CXCL10_SERPINB9_V2",
+    }),
+    "O-Null-v2": frozenset({
+        "ONULL_V2_OPENSWITCH2_B2M_CIITA_KO_CXCL10_SERPINB9_V2",
+    }),
+    "X-Open-v2": frozenset({
+        "XOPEN_V2_OPENSWITCH2_HLAA_HLAB_SEQKO_SP1C_CXCL10_SERPINB9_V2",
+    }),
+    "O-miR-Open": frozenset({
+        "OMIR_OPEN_V2_OPENSWITCH2_B2M_CIITA_KO_MIR_V2",
+    }),
+    "Arm-Z-Open-EP": frozenset({
+        "ARMZ_OPEN_EP_V2_OPENSWITCH2_B2M_CIITA_KO_ENSC_V2",
     }),
 }
 
@@ -155,6 +209,33 @@ CONSTRUCT_CANONICAL_EDITED_LOCI: Mapping[str, tuple[str, ...]] = {
         "chr16:CIITA_KO",
         "chr4:CXCL10_KI(SERPINB9)",
     ),
+    "DOPEN_V2_OPENSWITCH2_CXCL10_SERPINB9_V2": (
+        "chr7:ACTB_3UTR_OpenSwitch2",
+        "chr4:CXCL10_KI(SERPINB9)",
+    ),
+    "ONULL_V2_OPENSWITCH2_B2M_CIITA_KO_CXCL10_SERPINB9_V2": (
+        "chr7:ACTB_3UTR_OpenSwitch2",
+        "chr15:B2M_KO",
+        "chr16:CIITA_KO",
+        "chr4:CXCL10_KI(SERPINB9)",
+    ),
+    "XOPEN_V2_OPENSWITCH2_HLAA_HLAB_SEQKO_SP1C_CXCL10_SERPINB9_V2": (
+        "chr7:ACTB_3UTR_OpenSwitch2",
+        "chr6:HLA-A_HLA-B_SEQ_KO_SP1C",
+        "chr4:CXCL10_KI(SERPINB9)",
+    ),
+    "OMIR_OPEN_V2_OPENSWITCH2_B2M_CIITA_KO_MIR_V2": (
+        "chr7:ACTB_3UTR_OpenSwitch2",
+        "chr15:B2M_KO",
+        "chr16:CIITA_KO",
+        "chr4:CXCL10_KI(SERPINB9_miR)",
+    ),
+    "ARMZ_OPEN_EP_V2_OPENSWITCH2_B2M_CIITA_KO_ENSC_V2": (
+        "chr7:ACTB_3UTR_OpenSwitch2",
+        "chr15:B2M_KO",
+        "chr16:CIITA_KO",
+        "chr4:CXCL10_KI(SERPINB9)",
+    ),
 }
 
 PRODUCT_DEFAULT_CONSTRUCT_ID: Mapping[str, str] = {
@@ -162,6 +243,11 @@ PRODUCT_DEFAULT_CONSTRUCT_ID: Mapping[str, str] = {
     "ISLET1_OPEN_OHAPLO_V1": "OHAPLO_TBP_ICASP9_CXCL10_SERPINB9_V1",
     "ISLET1_OPEN_XOPEN_V1": "XOPEN_ACTB_ICASP9_HLAA_HLAB_SEQKO_SP1C_CXCL10_SERPINB9_V1",
     "ISLET1_OPEN_ONULL_V1": "ONULL_ACTB_ICASP9_B2M_CIITA_KO_CXCL10_SERPINB9_V1",
+    "D-Open-v2": "DOPEN_V2_OPENSWITCH2_CXCL10_SERPINB9_V2",
+    "O-Null-v2": "ONULL_V2_OPENSWITCH2_B2M_CIITA_KO_CXCL10_SERPINB9_V2",
+    "X-Open-v2": "XOPEN_V2_OPENSWITCH2_HLAA_HLAB_SEQKO_SP1C_CXCL10_SERPINB9_V2",
+    "O-miR-Open": "OMIR_OPEN_V2_OPENSWITCH2_B2M_CIITA_KO_MIR_V2",
+    "Arm-Z-Open-EP": "ARMZ_OPEN_EP_V2_OPENSWITCH2_B2M_CIITA_KO_ENSC_V2",
 }
 
 PRODUCT_EXPECTED_HLA_POLICY: Mapping[str, str] = {
@@ -169,9 +255,14 @@ PRODUCT_EXPECTED_HLA_POLICY: Mapping[str, str] = {
     "ISLET1_OPEN_OHAPLO_V1": "FOUR_LOCUS_HLA_HOMOZYGOUS_HAPLOBANK_KIR_COMPATIBLE",
     "ISLET1_OPEN_XOPEN_V1": "SP1C_HLA_C_RETAINED_HLA_AB_SEQ_KO",
     "ISLET1_OPEN_ONULL_V1": "UNIVERSAL_HLA_NULL_B2M_CIITA_KO",
+    "D-Open-v2": "AUTOLOGOUS_SELF_HLA",
+    "O-Null-v2": "UNIVERSAL_HLA_NULL_B2M_CIITA_KO",
+    "X-Open-v2": "SP1C_HLA_C_RETAINED_HLA_AB_SEQ_KO",
+    "O-miR-Open": "UNIVERSAL_HLA_NULL_B2M_CIITA_KO",
+    "Arm-Z-Open-EP": "UNIVERSAL_HLA_NULL_B2M_CIITA_KO",
 }
 
-ALLOWED_TRACK2_ROUTES: FrozenSet[str] = frozenset({"R3P-Open", "R4"})
+ALLOWED_TRACK2_ROUTES: FrozenSet[str] = frozenset({"R3P-Open", "R4", "R2-Open", "R4-Open", "4A-OpenV3"})
 ALLOWED_BANK_ORIGINS: FrozenSet[str] = frozenset({"allogeneic_hiPSC", "autologous_hiPSC", "allogeneic_EnSC"})
 ALLOWED_GATE46_SOURCES: FrozenSet[str] = frozenset({
     "GATE-46-FTO",
@@ -182,14 +273,33 @@ ALLOWED_GATE46_SOURCES: FrozenSet[str] = frozenset({
 })
 
 PRODUCT_ROUTE_ALLOWED_GATE_SOURCES: Mapping[tuple[str, str], FrozenSet[str]] = {
+    # Track 2 v1 archival pairs (strictly isolated from v2 identities)
     ("ISLET1_OPEN_DOPEN_V1", "R4"): frozenset({"GATE-46-FTO", "GATE-46-DOPEN", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
     ("ISLET1_OPEN_DOPEN_V1", "R3P-Open"): frozenset({"GATE-46-FTO", "GATE-46-DOPEN", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
     ("ISLET1_OPEN_OHAPLO_V1", "R3P-Open"): frozenset({"GATE-46-FTO", "GATE-46-OHAPLO", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
+    ("ISLET1_OPEN_OHAPLO_V1", "R2-Open"): frozenset({"GATE-46-FTO", "GATE-46-OHAPLO", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
     ("ISLET1_OPEN_OHAPLO_V1", "R4"): frozenset({"GATE-46-FTO", "GATE-46-OHAPLO"}),
     ("ISLET1_OPEN_XOPEN_V1", "R3P-Open"): frozenset({"GATE-46-FTO", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
     ("ISLET1_OPEN_XOPEN_V1", "R4"): frozenset({"GATE-46-FTO"}),
     ("ISLET1_OPEN_ONULL_V1", "R3P-Open"): frozenset({"GATE-46-FTO", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
     ("ISLET1_OPEN_ONULL_V1", "R4"): frozenset({"GATE-46-FTO"}),
+    # Track 2 v2 active topology pairs (all 16 non-OHAPLO pairs + 2 OHAPLO pairs above = 18/18 coverage!)
+    ("D-Open-v2", "R3P-Open"): frozenset({"GATE-46-FTO", "GATE-46-DOPEN", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
+    ("D-Open-v2", "R2-Open"): frozenset({"GATE-46-FTO", "GATE-46-DOPEN", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
+    ("D-Open-v2", "R4-Open"): frozenset({"GATE-46-FTO", "GATE-46-DOPEN", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
+    ("D-Open-v2", "4A-OpenV3"): frozenset({"GATE-46-FTO", "GATE-46-DOPEN", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
+    ("O-Null-v2", "R3P-Open"): frozenset({"GATE-46-FTO", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
+    ("O-Null-v2", "R2-Open"): frozenset({"GATE-46-FTO", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
+    ("O-Null-v2", "4A-OpenV3"): frozenset({"GATE-46-FTO", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
+    ("X-Open-v2", "R3P-Open"): frozenset({"GATE-46-FTO", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
+    ("X-Open-v2", "R2-Open"): frozenset({"GATE-46-FTO", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
+    ("X-Open-v2", "4A-OpenV3"): frozenset({"GATE-46-FTO", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
+    ("O-miR-Open", "R3P-Open"): frozenset({"GATE-46-FTO", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
+    ("O-miR-Open", "R2-Open"): frozenset({"GATE-46-FTO", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
+    ("O-miR-Open", "4A-OpenV3"): frozenset({"GATE-46-FTO", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
+    ("Arm-Z-Open-EP", "R3P-Open"): frozenset({"GATE-46-FTO", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
+    ("Arm-Z-Open-EP", "R2-Open"): frozenset({"GATE-46-FTO", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
+    ("Arm-Z-Open-EP", "4A-OpenV3"): frozenset({"GATE-46-FTO", "GATE-46-CUFF-OPEN", "GATE-46-CRISPR-OPEN"}),
 }
 
 ALLOWED_TRACK2_CUFF_CONSTRUCTS: FrozenSet[str] = frozenset({"sCR1-FL", "FACTOR_H_C4BP_BACKUP"})
@@ -337,17 +447,17 @@ ALLOWED_POLYMER_SCREEN_KEYS: FrozenSet[str] = frozenset({
 
 # Canonical OpenIslet Fickian O2 Transport Constants (exact Decimal & exact Fraction representations)
 PLANAR_FACE_DENSITY_DEC = Decimal("750")
-Q_IEQ_DEC = Decimal("3.9547")
-Q_IEQ_1P097X_DEC = Q_IEQ_DEC * Decimal("1.097")
-Q_IEQ_WHOLE_PREP_DEC = Decimal("4.5479")
+Q_IEQ_DEC = resp1.RESP1_PURE_CAP  # Conservative transport reference, already 1.097× nominal.
+Q_IEQ_1P097X_DEC = Q_IEQ_DEC
+Q_IEQ_WHOLE_PREP_DEC = resp1.RESP1_WHOLE_CAP
 D_O2_WATER_DEC = Decimal("2.75e-5")
 ALPHA_O2_DEC = Decimal("1.27e-9")
 FICK_SLOPE_NUM_DEC = PLANAR_FACE_DENSITY_DEC * Q_IEQ_DEC * Decimal("1e-16")
 FICK_SLOPE_DEN_DEC = Decimal("60") * D_O2_WATER_DEC * ALPHA_O2_DEC
 
 PLANAR_FACE_DENSITY_FRAC = Fraction(750, 1)
-Q_IEQ_FRAC = Fraction(39547, 10000)
-Q_IEQ_WHOLE_PREP_FRAC = Fraction(45479, 10000)
+Q_IEQ_FRAC = Fraction(Q_IEQ_DEC)
+Q_IEQ_WHOLE_PREP_FRAC = Fraction(Q_IEQ_WHOLE_PREP_DEC)
 D_O2_WATER_FRAC = Fraction(275, 10 ** 7)
 ALPHA_O2_FRAC = Fraction(127, 10 ** 11)
 FICK_SLOPE_FRAC = (PLANAR_FACE_DENSITY_FRAC * Q_IEQ_FRAC * Fraction(1, 10 ** 16)) / (
@@ -359,7 +469,7 @@ OCR_REF_DEC_BY_DENOM: Mapping[str, Decimal] = {
     "WHOLE_PREP": Q_IEQ_WHOLE_PREP_DEC,
 }
 OCR_MAX_MULT_DEC_BY_DENOM: Mapping[str, Decimal] = {
-    "PURE_ENDOCRINE": Decimal("1.097"),
+    "PURE_ENDOCRINE": Decimal("1.000"),
     "WHOLE_PREP": Decimal("1.000"),
 }
 OCR_REF_FRAC_BY_DENOM: Mapping[str, Fraction] = {
@@ -367,7 +477,7 @@ OCR_REF_FRAC_BY_DENOM: Mapping[str, Fraction] = {
     "WHOLE_PREP": Q_IEQ_WHOLE_PREP_FRAC,
 }
 OCR_MAX_MULT_FRAC_BY_DENOM: Mapping[str, Fraction] = {
-    "PURE_ENDOCRINE": Fraction(1097, 1000),
+    "PURE_ENDOCRINE": Fraction(1, 1),
     "WHOLE_PREP": Fraction(1, 1),
 }
 
@@ -947,7 +1057,10 @@ def resolve_layout_paths(
     return {
         "iip_md": root / "docs" / "IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md",
         "gate_md": root / "docs" / "GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md",
-        "dec_md": root / "docs" / "PROJECT-DECISIONS-LOG.md",
+        "dec_md": root / "docs" / (
+            "DEC_151_ENTRY.md" if (root / ".openislet_public_bundle").is_file()
+            else "PROJECT-DECISIONS-LOG.md"
+        ),
         "receipt": root / "data" / "extracted" / "receipt_iip0069.json",
         "phase1_receipt": p1_path,
         "scan_root": root / "docs",
@@ -1268,6 +1381,8 @@ def evaluate_track2_portfolio(
         "locked_exact_pct": p_lock * 100.0,
         "modular_pct": round(p_mod * 100.0, 4),
         "locked_pct": round(p_lock * 100.0, 4),
+        "strassen_min_exact_pct": lo * 100.0,
+        "strassen_max_exact_pct": hi * 100.0,
         "strassen_min_pct": round(lo * 100.0, 4),
         "strassen_max_pct": round(hi * 100.0, 4),
     }
@@ -1307,11 +1422,18 @@ def compute_all_track2_scenarios() -> dict[str, Any]:
 
     rows: dict[str, Any] = {}
     raw_50: dict[str, float] = {}
+    # Format the two-decimal displays from full precision, independently
+    # of the four-decimal values stored in the shared receipt.
+    display: dict[str, Any] = {}
     for code, label, arms, requires_x_eligibility, pending_fto13 in specs:
         r50 = evaluate_track2_portfolio(arms, phi_inc=0.50)
         r25 = evaluate_track2_portfolio(arms, phi_inc=0.25)
         r75 = evaluate_track2_portfolio(arms, phi_inc=0.75)
         raw_50[code] = r50["modular_exact_pct"]
+        display[code] = {
+            phi: {key: f"{row[key + '_exact_pct']:.2f}%" for key in ("modular", "locked", "strassen_min", "strassen_max")}
+            for phi, row in (("phi_0p50", r50), ("phi_0p25", r25), ("phi_0p75", r75))
+        }
         rows[code] = {
             "label": label,
             "requires_x_eligibility": requires_x_eligibility,
@@ -1357,16 +1479,23 @@ def compute_all_track2_scenarios() -> dict[str, Any]:
     ancestry = {
         "epistemic_note": (
             "Conditional modeled scenarios only (NOT clinical coverage or completed FTO clearance). "
+            "Track 2A ancestry_f uses illustrative independent products (UK 0.49, JP 0.34, US 0.13, AA 0.11). "
+            "Source estimates differ by population and bank: Japan CiRA 27 lines ~40% (PMID:36395757), "
+            "UK model 150 lines 93% (PMID:22862941), African American model 20/100 lines 22%/45% "
+            "(PMID:22045598), California simulation ~207 lines >50% cis matching (PMID:25926330). "
+            "No joint rates are established. Same-population marginals a,b permit Frechet overlap "
+            "[max(0,a+b-1),min(a,b)], e.g. 0-22% for 22% and 50%. The Track 2B US overlap exercise is separate. "
             "PMID:30853558 >90% coverage was modeled for 12 HLA-A/B-KO HLA-C-retained + HLA-II-KO lines, "
             "not measured for SP-1C-restricted X-Open. X-eligible Track 2C totals are exposed separately "
             "from independent no-X universal totals, and the four conditional +Salk PD-L1 O-Null rows "
             "(T2C-2-noX 59.8592%, T2C-2 60.8210%, T2C-3-noX 62.2319%, T2C-3 63.4301%, carrying separate "
-            "pending FTO-13 CRISPR Tx/ViaCyte B2M+PD-L1 dependency) are reported alongside paired "
+            "pending FTO-13 CRISPR Therapeutics AG B2M+PD-L1 dependency) are reported alongside paired "
             "FTO-13-excluded comparisons keeping O-Null PD-L1-free (57.9137%, 59.5131%, 59.8083%, 61.8007%; "
             "-1.3079 to -2.4236 pp). Documentary and accounting dependency disclosure only; establishes no "
             "legal conclusion regarding infringement, expiry, licensing, or formal clearance."
         ),
         "T2A-2_by_ancestry_pct": {k: round(f * p_do0 + (1.0 - f) * p_d0, 2) for k, f in ancestry_f.items()},
+        "T2A-2_gain_by_ancestry_pp": {k: round(f * (p_do0 - p_d0), 2) for k, f in ancestry_f.items()},
         "T2A-4_by_ancestry_pct": {k: round(f * p_dos + (1.0 - f) * p_ds, 2) for k, f in ancestry_f.items()},
         "T2B-1_DX_matched_pct": round(p_dx0, 2),
         "T2B-1_upper_90pct_bundle_pct": round(0.90 * p_dox0 + 0.10 * p_d0, 2),
@@ -1399,7 +1528,7 @@ def compute_all_track2_scenarios() -> dict[str, Any]:
         },
         "salk_pdl1_lift_on_dopen_pp": round(p_ds - p_d0, 2),
     }
-    return {"scenarios": rows, "ancestry_patient_cure": ancestry}
+    return {"scenarios": rows, "ancestry_patient_cure": ancestry, "display_2dp": display}
 
 
 # ---------------------------------------------------------------------------
@@ -1423,7 +1552,7 @@ def compute_planar_brush_o2_decimal(
     )
     h_weq_f = h_f / p_f
     dp_base_f = h_weq_f * FICK_SLOPE_FRAC
-    dp_1p097x_f = dp_base_f * Fraction(1097, 1000)
+    dp_stress_f = dp_base_f * Fraction(resp1.BRUSH_STRESS_OCR) / Q_IEQ_FRAC
     dp_whole_f = (dp_base_f * Q_IEQ_WHOLE_PREP_FRAC) / Q_IEQ_FRAC
 
     return {
@@ -1432,7 +1561,8 @@ def compute_planar_brush_o2_decimal(
         "effective_relative_permeability_p_over_pw": round(float(p_f), 6),
         "h_weq_um": round(float(h_weq_f), 4),
         "dp_o2_mmhg": round(float(dp_base_f), 4),
-        "dp_o2_1p097x_pure_mmhg": round(float(dp_1p097x_f), 4),
+        "dp_o2_1p097x_pure_mmhg": round(float(dp_base_f), 4),
+        "dp_o2_above_cap_stress_only_mmhg": round(float(dp_stress_f), 4),
         "dp_o2_whole_prep_mmhg": round(float(dp_whole_f), 4),
         "passes_thickness_le_3p50": h_f <= BRUSH_MAX_THICKNESS_FRAC,
         "passes_h_weq_le_4p67": h_weq_f <= BRUSH_MAX_H_WEQ_FRAC,
@@ -1493,6 +1623,8 @@ def compute_brush_biophysics_table() -> dict[str, Any]:
         ),
         "constants": {
             "planar_face_ieq_cm2": float(PLANAR_FACE_DENSITY_DEC),
+            "q_ieq_nominal_pure_pmol_min": float(resp1.RESP1_NOMINAL_PURE),
+            "q_ieq_above_cap_stress_only_pmol_min": float(resp1.BRUSH_STRESS_OCR),
             "q_ieq_pmol_min": float(Q_IEQ_DEC),
             "q_ieq_1p097x_pmol_min": round(float(Q_IEQ_1P097X_DEC), 4),
             "q_ieq_whole_prep_pmol_min": float(Q_IEQ_WHOLE_PREP_DEC),
@@ -1972,7 +2104,7 @@ def _validate_product_hla_context(prod_id: str, hla_c_allele: Any, hla_context: 
     if hla_context.get("policy") != PRODUCT_EXPECTED_HLA_POLICY.get(prod_id) or hla_context.get("hla_c_allele") != hla_c_allele:
         return _fail_result("FAIL_GATE46_HLA_CONTEXT_MISMATCH", product_id=prod_id)
 
-    if prod_id == "ISLET1_OPEN_DOPEN_V1":
+    if prod_id in ("ISLET1_OPEN_DOPEN_V1", "D-Open-v2"):
         if set(hla_context.keys()) != {"policy", "hla_c_allele"} or hla_c_allele != "NONE_AUTOLOGOUS":
             return _fail_result("FAIL_GATE46_HLA_CONTEXT_MISMATCH", product_id=prod_id)
     elif prod_id == "ISLET1_OPEN_OHAPLO_V1":
@@ -1985,7 +2117,7 @@ def _validate_product_hla_context(prod_id: str, hla_c_allele: Any, hla_context: 
             or hla_context.get("hla_b_bw_group") not in ("Bw4", "Bw6")
         ):
             return _fail_result("FAIL_GATE46_HLA_CONTEXT_MISMATCH", product_id=prod_id)
-    elif prod_id == "ISLET1_OPEN_XOPEN_V1":
+    elif prod_id in ("ISLET1_OPEN_XOPEN_V1", "X-Open-v2"):
         if (
             set(hla_context.keys()) != {"policy", "hla_c_allele", "kir_c1_c2_group"}
             or hla_c_allele == "NONE_AUTOLOGOUS"
@@ -1993,7 +2125,7 @@ def _validate_product_hla_context(prod_id: str, hla_c_allele: Any, hla_context: 
             or hla_context.get("kir_c1_c2_group") != GOVERNED_HLAC_ALLELE_KIR_MAP[hla_c_allele]
         ):
             return _fail_result("FAIL_GATE46_HLA_CONTEXT_MISMATCH", product_id=prod_id)
-    elif prod_id == "ISLET1_OPEN_ONULL_V1":
+    elif prod_id in ("ISLET1_OPEN_ONULL_V1", "O-Null-v2", "O-miR-Open", "Arm-Z-Open-EP"):
         if set(hla_context.keys()) != {"policy", "hla_c_allele"} or hla_c_allele != "HLA_CLASS_I_II_NULL":
             return _fail_result("FAIL_GATE46_HLA_CONTEXT_MISMATCH", product_id=prod_id)
     else:
@@ -2073,7 +2205,7 @@ def evaluate_track2_policy_and_hla_screen(
         return _fail_result("FAIL_GATE46_INCOMPATIBLE_GATE_PRODUCT_ROUTE")
     if gate_source not in PRODUCT_ROUTE_ALLOWED_GATE_SOURCES.get((raw_prod, route), frozenset()):
         return _fail_result("FAIL_GATE46_INCOMPATIBLE_GATE_PRODUCT_ROUTE")
-    if raw_arm != PRODUCT_EXPECTED_TARGET_ARM[raw_prod]:
+    if raw_arm not in PRODUCT_ALLOWED_TARGET_ARMS[raw_prod]:
         return _fail_result("FAIL_GATE46_TRACK1_COMMERCIAL_COMPONENT_FORBIDDEN")
 
     bank_origin = spec.get("bank_origin")
@@ -2149,7 +2281,7 @@ def evaluate_track2_policy_and_hla_screen(
         return hla_err
 
     # 6. Allogeneic Route 4 hard-hold (Stage-0 dual-switch prerequisite; never cleared offline)
-    if route == "R4" and bank_origin in ("allogeneic_hiPSC", "allogeneic_EnSC"):
+    if route in ("R4", "R4-Open") and bank_origin in ("allogeneic_hiPSC", "allogeneic_EnSC"):
         return _fail_result("HOLD_R4_ALLO_AWAITING_PATENT_CLEAN_SMALL_MOLECULE_2ND_SWITCH")
 
     return _non_authorizing_precheck_pass(
@@ -2243,25 +2375,29 @@ def parse_and_verify_track2_table(iip_text: str, track2_math: Mapping[str, Any])
         "T2C-3": "T2C-3: Post-2035 D+X+O-Null (+Salk incl. O-Null +R4, X-eligible, pending FTO-13)",
     }
     anc = track2_math["ancestry_patient_cure"]
+    display = track2_math["display_2dp"]
+    gains = anc["T2A-2_gain_by_ancestry_pp"].values()
+    gain_text = f"Adds `+{min(gains):.2f}–{max(gains):.2f} pp` in `T2A-2`"
+    require(gain_text in iip_text, "T2A-2 regional gain range mismatch")
     fto_d = anc["fto_13_b2m_pdl1_sensitivity"]["paired_deltas_phi_0p50"]
     expected_col5: Mapping[str, str] = {
-        "T2A-1": f"{track2_math['scenarios']['T2A-1']['phi_0p50']['modular_pct']:.2f}% ALL ancestries (ancestry-invariant modeled eligibility; no-X, conditional)",
+        "T2A-1": f"{display['T2A-1']['phi_0p50']['modular']} ALL ancestries (ancestry-invariant modeled eligibility; no-X, conditional)",
         "T2A-2": f"UK {anc['T2A-2_by_ancestry_pct']['UK']:.2f}%, JP {anc['T2A-2_by_ancestry_pct']['JP']:.2f}%, US {anc['T2A-2_by_ancestry_pct']['US']:.2f}%, AA {anc['T2A-2_by_ancestry_pct']['AA']:.2f}%",
-        "T2A-3": f"{track2_math['scenarios']['T2A-3']['phi_0p50']['modular_pct']:.2f}% ALL ancestries (+6.44 pp; pending Salk/counsel)",
+        "T2A-3": f"{display['T2A-3']['phi_0p50']['modular']} ALL ancestries (+6.44 pp; pending Salk/counsel)",
         "T2A-4": f"UK {anc['T2A-4_by_ancestry_pct']['UK']:.2f}%, JP {anc['T2A-4_by_ancestry_pct']['JP']:.2f}%, US {anc['T2A-4_by_ancestry_pct']['US']:.2f}%, AA {anc['T2A-4_by_ancestry_pct']['AA']:.2f}%",
         "T2B-1": (
             f"D+X {anc['T2B-1_DX_matched_pct']:.2f}% / US overlap "
             f"{anc['T2B-1_US_overlap_sensitivity_fO0p13_fX0p90']['complete_nesting_pct']:.4f}%–"
             f"{anc['T2B-1_US_overlap_sensitivity_fO0p13_fX0p90']['minimum_frechet_overlap_pct']:.4f}% / "
-            f"Unmatched {track2_math['scenarios']['T2A-1']['phi_0p50']['modular_pct']:.2f}%"
+            f"Unmatched {display['T2A-1']['phi_0p50']['modular']}"
         ),
         "T2B-2": (
             f"D+X {anc['T2B-2_DX_matched_pct']:.2f}% / US overlap "
             f"{anc['T2B-2_US_overlap_sensitivity_fO0p13_fX0p90']['complete_nesting_pct']:.4f}%–"
             f"{anc['T2B-2_US_overlap_sensitivity_fO0p13_fX0p90']['minimum_frechet_overlap_pct']:.4f}% / "
-            f"Unmatched {track2_math['scenarios']['T2A-3']['phi_0p50']['modular_pct']:.2f}%"
+            f"Unmatched {display['T2A-3']['phi_0p50']['modular']}"
         ),
-        "T2C-1": f"{track2_math['scenarios']['T2C-1']['phi_0p50']['modular_pct']:.2f}% ALL ancestries (no-X universal; zero FTO-13 B2M+PD-L1 use; pending post-2033 counsel)",
+        "T2C-1": f"{display['T2C-1']['phi_0p50']['modular']} ALL ancestries (no-X universal; zero FTO-13 B2M+PD-L1 use; pending post-2033 counsel)",
         "T2C-2-noX-noFTO13": f"no-X universal {track2_math['scenarios']['T2C-2-noX-noFTO13']['phi_0p50']['modular_pct']:.4f}% ALL ancestries ({fto_d['T2C-2-noX']['delta_pp']:.4f} pp vs +PD-L1 O-Null; zero FTO-13 B2M+PD-L1 use; pending Salk/counsel)",
         "T2C-2-noFTO13": f"Conditional X-eligible {track2_math['scenarios']['T2C-2-noFTO13']['phi_0p50']['modular_pct']:.4f}% / no-X {track2_math['scenarios']['T2C-2-noX-noFTO13']['phi_0p50']['modular_pct']:.4f}% ({fto_d['T2C-2']['delta_pp']:.4f} pp vs +PD-L1 O-Null; zero FTO-13 B2M+PD-L1 use; pending Salk/Kyoto/counsel)",
         "T2C-2-noX": f"no-X universal {track2_math['scenarios']['T2C-2-noX']['phi_0p50']['modular_pct']:.4f}% ALL ancestries (pending Salk & FTO-13 B2M+PD-L1 counsel/expiry)",
@@ -2282,11 +2418,11 @@ def parse_and_verify_track2_table(iip_text: str, track2_math: Mapping[str, Any])
         require(code not in seen_codes, f"Duplicate scenario_id {code}")
         seen_codes.append(code)
         require(scen_norm == expected_labels[code], f"Scenario label mismatch in {code}: {scen_norm!r}")
-        sc = track2_math["scenarios"][code]
+        sc = display[code]
         for idx_col, phi_key in ((1, "phi_0p50"), (2, "phi_0p25"), (3, "phi_0p75")):
             mod_s, lock_s = _parse_mod_lock_pair(cells[idx_col], f"({code}, {phi_key})")
-            require(mod_s == f"{sc[phi_key]['modular_pct']:.2f}%" and lock_s == f"{sc[phi_key]['locked_pct']:.2f}%", f"Cell ({code}, {phi_key}) mismatch")
-        exp_st = f"[{sc['phi_0p50']['strassen_min_pct']:.2f}%, {sc['phi_0p50']['strassen_max_pct']:.2f}%]"
+            require(mod_s == sc[phi_key]["modular"] and lock_s == sc[phi_key]["locked"], f"Cell ({code}, {phi_key}) mismatch")
+        exp_st = f"[{sc['phi_0p50']['strassen_min']}, {sc['phi_0p50']['strassen_max']}]"
         require(_norm_cell(cells[4]) == exp_st, f"Cell ({code}, Strassen) mismatch")
         require(_norm_cell(cells[5]) == expected_col5[code], f"Cell ({code}, outcome) mismatch: {_norm_cell(cells[5])!r}")
     require(seen_codes == list(expected_labels.keys()), f"Scenario ordering mismatch: {seen_codes}")
@@ -2302,7 +2438,7 @@ def parse_and_verify_brush_table(gate_text: str, brush_bio: Mapping[str, Any]) -
         "Effective Relative Permeability P_L975 / Pw",
         "Water-Equiv h_weq (um)",
         "Diagnostic Baseline dP_O2 (mmHg)",
-        "1.097x Pure / Whole-Prep dP_O2 (mmHg)",
+        "Above-Cap Stress Only / Whole-Prep dP_O2 (mmHg)",
         "GATE-46 & Gate A-0b Disposition",
     ]
     require([_norm_cell(c) for c in rows[0]] == expected_headers, "GATE-46 §2.2 header mismatch")
@@ -2323,7 +2459,7 @@ def parse_and_verify_brush_table(gate_text: str, brush_bio: Mapping[str, Any]) -
         require(_extract_signed_numbers(row_cells[3]) == [f"{pt['h_weq_um']:.4f}"], f"GATE-46 §2.2 ({key}, h_weq) mismatch")
         require(_extract_signed_numbers(row_cells[4]) == [f"{pt['dp_o2_mmhg']:.4f}"], f"GATE-46 §2.2 ({key}, dP) mismatch")
         wc = row_cells[5].split("/")
-        require(len(wc) == 2 and _extract_signed_numbers(wc[0]) == [f"{pt['dp_o2_1p097x_pure_mmhg']:.4f}"] and _extract_signed_numbers(wc[1]) == [f"{pt['dp_o2_whole_prep_mmhg']:.4f}"], f"GATE-46 §2.2 ({key}, worst) mismatch")
+        require(len(wc) == 2 and _extract_signed_numbers(wc[0]) == [f"{pt['dp_o2_above_cap_stress_only_mmhg']:.4f}"] and _extract_signed_numbers(wc[1]) == [f"{pt['dp_o2_whole_prep_mmhg']:.4f}"], f"GATE-46 §2.2 ({key}, worst) mismatch")
         require(_norm_cell(row_cells[6]) == req_disp, f"GATE-46 §2.2 ({key}) disposition mismatch")
 
 
@@ -2341,27 +2477,44 @@ EXPECTED_PROVISIONAL_DOCKET_DISPOSITIONS: Mapping[str, str] = {
     "FTO-11": "PROVISIONAL: PHASE-B POST-EXPIRY TARGET / LatA & ZM447439 DROPPED (PENDING COUNSEL)",
     "FTO-12": "PROVISIONAL: DESIGN-AROUND PROPOSED (PENDING COUNSEL)",
     "FTO-13": "PROVISIONAL: ZERO USE IN 2A/2B & PD-L1-FREE O-Null; CONDITIONAL FTO-13 DEPENDENCY ON +PD-L1 O-Null / PRIOR-ART WATCH (PENDING COUNSEL)",
-    "FTO-14": "PROVISIONAL: OPTIONAL ACADEMIC / POST-2033 TARGET (PENDING COUNSEL)",
+    "FTO-14": "PROVISIONAL: OPTIONAL ACADEMIC / POST-EXPIRY TARGET (EP 2032/2033 BASE VS US PENDING COUNSEL)",
     "FTO-15": "PROVISIONAL: DESIGN-AROUND PROPOSED (PENDING COUNSEL)",
 }
 
 
 EXPECTED_DOCKET_ROW_BINDINGS: Mapping[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
-    "FTO-01": (("US 11,814,526 B2",), ("University of Iowa Research Foundation", "Guymon", "Hansen", "ZwiCoat", "NOT", "Shaoyi Jiang")),
+    "FTO-01": (("US 11,814,526 B2", "US 11,525,069 B2", "US 12,116,498 B2"), ("University of Iowa Research Foundation", "Guymon", "Hansen", "ZwiCoat", "NOT", "Shaoyi Jiang")),
     "FTO-02": (("US 12,559,867",), ("Cornell University", "Minglin Ma")),
     "FTO-03": (("US 10,272,180 B2",), ("University of Washington", "Shaoyi Jiang")),
-    "FTO-04": (("US 10,449,151 B2", "US 10,765,634 B2", "WO2025207562A1", "US 12,178,849 B2", "US 12,397,041"), ("University of Pittsburgh", "Steven Little", "CCR8", "CCL22", "Ri.MED", "VIP")),
+    "FTO-04": (("US 10,449,151 B2", "US 10,765,634 B2", "WO2025207562A1", "US 12,178,849 B2", "US 12,397,041"), ("University of Pittsburgh", "Steven Little", "MIT", "University of Virginia Patent Foundation", "CCR8", "CCL22", "Ri.MED", "VIP")),
     "FTO-05": (("US 10,898,443 B2", "US 12,097,307 B2"), ("MIT + Boston Children's Hospital", "TMTD")),
     "FTO-06": (("US 10,000,480", "US 11,021,475", "RE47,929", "US 12,734,169", "US 12,751,948", "US 12,521,390"), ("Bristol Myers Squibb", "Deucravacitinib")),
     "FTO-07": (("US 8,048,999", "US 8,058,065"), ("Kyoto University", "Shinya Yamanaka")),
     "FTO-08": (("US 10,266,850", "US 8,697,359", "US 10,731,181 B2", "EP3138910", "OpenCRISPR-1"), ("CVC", "Broad Institute", "MilliporeSigma", "Profluent Bio")),
-    "FTO-09": (("WO2021226151A2", "US 2024/0117383 A1", "WO2021146627A1", "WO2016141480A1", "US 10,975,382", "US 11,535,856"), ("Editas / BlueRock", "Sana", "PanCELLa")),
+    "FTO-09": (("WO2021226151A2", "US 2024/0117383 A1", "WO2021146627A1", "WO2016141480A1", "US 2018/0044686 A1", "US 2022/0325289 A1"), ("Editas / BlueRock", "Sana", "Mount Sinai Hospital", "Sinai Health System", "PanCELLa / Pluristyx", "licensee")),
     "FTO-10": (("US 6,187,757", "US 9,089,520", "US 9,393,292", "US 9,434,935", "US 9,913,882", "RapaCasp9"), ("MD Anderson Cancer Center", "UCL")),
-    "FTO-11": (("US 10,253,298 B2", "WO2017222879A1", "US 11,952,591 B2", "US 12,006,516 B2", "WO2019222487A1"), ("Harvard College", "Janssen Biotech", "Washington Univ. St. Louis")),
-    "FTO-12": (("WO2019/218009", "WO2023/240322", "PCT/AU2023/050538", "US 5,256,770", "WO2020/112018", "WO2021/145807", "US 6,911,227"), ("CSL Behring", "iCoat Medical")),
-    "FTO-13": (("WO2018132783A1", "US 11,162,079", "US 12,221,622", "US 12,492,382", "US 12,779,035", "US 10,724,052 B2", "US 12,427,170 B2", "US 10,968,426 B2", "US 2024/0010988 A1"), ("Sana/UCSF", "CRISPR Tx/ViaCyte")),
-    "FTO-14": (("WO2020077204A1", "US 12,637,662", "WO2019/160077", "WO2012145384A1", "WO2013158292A1", "WO2013/142362A1", "WO2013163739A1"), ("Salk Institute", "Kyoto/CiRA", "Univ. of Washington", "Ulm", "UHN")),
-    "FTO-15": (("US 9,526,880", "US 12,310,830", "WO2018155692"), ("ViaCyte/Vertex", "W.L. Gore", "Chugai Pharmaceutical")),
+    "FTO-11": (("US 10,253,298 B2", "WO2017222879A1", "EP3472303B1", "US 10,633,635 B2", "US 11,952,591 B2", "WO2022026932A2", "US 12,006,516 B2", "WO2019222487A1"), ("Harvard College", "Janssen Biotech", "Vertex Pharmaceuticals", "Washington Univ. St. Louis", "University of Washington")),
+    "FTO-12": (("WO2019/218009", "WO2023/240322", "PCT/AU2023/050538", "US 5,256,770", "WO2020/112018", "WO2021/145807"), ("CSL Behring", "iCoat Medical")),
+    "FTO-13": (("WO2018132783A1", "US 11,162,079", "US 12,221,622", "US 12,492,382", "US 12,779,035", "WO2020049535A1", "US 10,724,052 B2", "WO2021044377A1", "US 12,427,170 B2", "US 10,968,426 B2", "US 2024/0010988 A1"), ("Sana/UCSF", "CRISPR Therapeutics AG", "ViaCyte collaboration only")),
+    "FTO-14": (("WO2020077204A1", "US 12,637,662 B2", "WO2019/160077", "WO2012145384A1", "EP2699593B2", "US 11,813,318 B2", "WO2013158292A1", "EP2838548B1", "US 12,636,354 B2", "WO2013/142362A1", "US 9,540,626 B2", "WO2013163739A1"), ("Salk Institute", "Kyoto/CiRA", "Univ. of Washington", "Trustees of the University of Pennsylvania", "Ulm", "UHN")),
+    "FTO-15": (("US 9,526,880", "US 12,310,830", "WO2018155692"), ("ViaCyte/Vertex", "W.L. Gore & Associates + ViaCyte", "Chugai Pharmaceutical")),
+}
+
+# These are published term projections and docket qualifications, not legal conclusions.
+DOCKET_TERM_MARKERS = {
+    "FTO-01": ("2037-06-24", "2040-04-06"),
+    "FTO-07": ("2031-12-06", "approval-specific"),
+    "FTO-09": ("15/556,146", "17/825,784", "grant checks"),
+    "FTO-10": ("Jun 4, 2034", "2035-02-15"),
+    "FTO-11": ("EP3472303B1 2037-06-14", "US 10,633,635 B2 2037-07-11",
+               "US 11,952,591 B2 2039-05-31", "Vertex US 12,006,516 B2 2041-07-30",
+               "2018-05-16", "2019-05-16", "2039-05-16"),
+    "FTO-12": ("UNRESOLVED_PENDING_PRIMARY_REFERENCE_AND_COUNSEL",),
+    "FTO-13": ("2039-09-06", "2040-09-04", "2041-03-17", "terminal disclaimer"),
+    "FTO-14": ("EP2699593B2 2032-04-18", "EP2838548B1 2033-03-15",
+               "US 11,813,318 B2 2035-05-09", "US 12,636,354 B2 2036-08-28",
+               "terminal disclaimer", "2039-10-11", "2041-12-13"),
+    "FTO-15": ("2034-04-25", "2042-04-24"),
 }
 
 _CANONICAL_PATENT_TOKEN_RE = re.compile(
@@ -2371,7 +2524,7 @@ _CANONICAL_PATENT_TOKEN_RE = re.compile(
     r"RE\d{2},\d{3}|"
     r"WO\d{4}/\d{6}(?:[AB]\d)?|"
     r"WO\d{10}(?:[AB]\d)?|"
-    r"EP\d{7}|"
+    r"EP\d{7}(?:[AB]\d)?|"
     r"PCT/[A-Z]{2}\d{4}/\d{6}|"
     r"OpenCRISPR-1|"
     r"RapaCasp9"
@@ -2480,6 +2633,9 @@ def parse_and_verify_docket_table(gate_text: str) -> None:
             canon_tokens == set(req_pats),
             f"Docket row {did} canonical patent token set mismatch: got={sorted(canon_tokens)!r} expected={sorted(req_pats)!r}",
         )
+        term = _norm_cell(drow[3])
+        for marker in DOCKET_TERM_MARKERS.get(did, ()):
+            require(marker in term, f"Docket row {did} missing term marker {marker!r}")
         for at in req_assignees:
             require(at in assignee_norm, f"Docket row {did} missing bound assignee token {at!r} in col 2: {assignee_norm!r}")
         require(did in EXPECTED_PROVISIONAL_DOCKET_DISPOSITIONS and _norm_cell(drow[4]) == EXPECTED_PROVISIONAL_DOCKET_DISPOSITIONS[did], f"Docket disposition mismatch in {did}")
@@ -2529,10 +2685,10 @@ def audit_documents(
         ("BROAD_US8697359", r"US\s*8,697,359", ["Broad", "Oct 15, 2033"]),
         ("SIGMA_US10731181", r"US\s*10,731,181\s*B2", ["MilliporeSigma", "Dec 5, 2033"]),
         ("EDITAS_WO2021226151A2", r"WO2021226151A2", ["Editas", "BlueRock", "3' UTR"]),
-        ("MDA_ICASP9_US9913882", r"US\s*9,913,882", ["MD Anderson", "Jun 4, 2034"]),
+        ("MDA_ICASP9_US9913882", r"US\s*9,913,882", ["MD Anderson", "Jun 4, 2034", "2035-02-15"]),
         ("HARVARD_US10253298", r"US\s*10,253,298\s*B2", ["Harvard", "Dec 18, 2035"]),
-        ("JANSSEN_WO2017222879A1", r"WO2017222879A1", ["Janssen", "Jun 2037"]),
-        ("ICOAT_WO2020_112018", r"WO2020/112018", ["iCoat", "US 6,911,227"]),
+        ("JANSSEN_WO2017222879A1", r"WO2017222879A1", ["Janssen Biotech", "2037-06-14", "2037-07-11", "2039-05-31", "Vertex Pharmaceuticals", "WO2022026932A2", "2041-07-30"]),
+        ("ICOAT_WO2020_112018", r"WO2020/112018", ["iCoat", "UNRESOLVED_PENDING_PRIMARY_REFERENCE_AND_COUNSEL"]),
         ("SALK_WO2020077204A1", r"WO2020077204A1", ["Salk", "PD-L1"]),
         ("KYOTO_WO2019_160077", r"WO2019/160077", ["Kyoto", "CiRA", "HLA-C"]),
         ("VIACYTE_US9526880", r"US\s*9,526,880", ["ViaCyte"]),
@@ -2549,6 +2705,13 @@ def audit_documents(
 
     for doc_name, txt in (("IIP_0069", iip_text), ("GATE_46", gate_text), ("DEC_151", dec_text)):
         require(re.search(r"11,814,526.{0,180}NOT.{0,20}Shaoyi Jiang", txt, re.DOTALL) is not None, f"{doc_name} missing UIRF non-Jiang clarification")
+    # R2-LEGAL-01 & R2-LEGAL-02: Reject withdrawn US 6,911,227 DSPE-PEG attribution & unsupported ViaCyte port-welding avoidance claim
+    for doc_name, txt in (("IIP_0069", iip_text), ("GATE_46", gate_text)):
+        require("6,911,227" not in txt, f"{doc_name} still cites withdrawn US 6,911,227 DSPE-PEG attribution (R2-LEGAL-01)")
+        require(
+            re.search(r"avoids?\s+ViaCyte\s+port-?welding", txt, re.IGNORECASE) is None,
+            f"{doc_name} still asserts unsupported ViaCyte port-welding claim avoidance (R2-LEGAL-02)",
+        )
 
     proximity_checks = [
         ("UIRF_11814526", r"(?:University of Iowa Research Foundation.{0,220}11,814,526\s*B2|11,814,526\s*B2.{0,220}University of Iowa Research Foundation)"),
@@ -2673,14 +2836,14 @@ def _make_policy_spec(
 ) -> dict[str, Any]:
     cid = construct_id if construct_id is not None else PRODUCT_DEFAULT_CONSTRUCT_ID[product_id]
     loci = list(edited_loci) if edited_loci is not None else list(CONSTRUCT_CANONICAL_EDITED_LOCI[cid])
-    if product_id == "ISLET1_OPEN_DOPEN_V1":
+    if product_id in ("ISLET1_OPEN_DOPEN_V1", "D-Open-v2"):
         al = hla_c_allele if hla_c_allele is not None else "NONE_AUTOLOGOUS"
         hla_ctx: dict[str, Any] = {"policy": "AUTOLOGOUS_SELF_HLA", "hla_c_allele": al}
     elif product_id == "ISLET1_OPEN_OHAPLO_V1":
         al = hla_c_allele if hla_c_allele is not None else "HLA-C*01:02"
         kir = kir_override if kir_override is not None else GOVERNED_HLAC_ALLELE_KIR_MAP.get(al, "C1")
         hla_ctx = {"policy": "FOUR_LOCUS_HLA_HOMOZYGOUS_HAPLOBANK_KIR_COMPATIBLE", "hla_c_allele": al, "kir_c1_c2_group": kir, "hla_b_bw_group": "Bw4"}
-    elif product_id == "ISLET1_OPEN_XOPEN_V1":
+    elif product_id in ("ISLET1_OPEN_XOPEN_V1", "X-Open-v2"):
         al = hla_c_allele if hla_c_allele is not None else "HLA-C*01:02"
         kir = kir_override if kir_override is not None else GOVERNED_HLAC_ALLELE_KIR_MAP.get(al, "C1")
         hla_ctx = {"policy": "SP1C_HLA_C_RETAINED_HLA_AB_SEQ_KO", "hla_c_allele": al, "kir_c1_c2_group": kir}
@@ -2769,7 +2932,7 @@ def _make_polymer_spec(
                 else:
                     reps.append({"lot_id": lid, "face": fk, "site_id": sid, "h_um": hi, "d_rel": pi / k_eff, "k_o2": k_eff})
 
-    ocr_val = Decimal("4.1129")
+    ocr_val = Q_IEQ_DEC
     spec: dict[str, Any] = {
         "product_id": "ISLET1_OPEN_DOPEN_V1",
         "lot_id": lot_id,
@@ -2798,7 +2961,7 @@ def _make_polymer_spec(
         "hydrated_thickness_u975_um": decl_h,
         "paired_thickness_permeability_replicates": reps,
         "bare_pore_aperture_l95_um": bare_pore,
-        "measured_lot_ocr_mult": Decimal("1.040003"),
+        "measured_lot_ocr_mult": Decimal("1.000"),
         "measured_ocr_denominator": "PURE_ENDOCRINE",
         "measured_lot_ocr_pmol_min_ieq": ocr_val,
         "oxygen_assay_conditions": {
@@ -3105,6 +3268,19 @@ def run_fail_closed_self_tests(
     check_case("T35", "Reject physically impossible coated pO2=150 mmHg against 40 mmHg exterior bed",
                evaluate_polymer_brush_physics_screen(ps_hyp), "FAIL_GATE46_INVALID_OXYGEN_ASSAY_CONDITION", False)
 
+    # T36 also covers the exact ceiling and one point above it per denominator.
+    for denom, cap in (("PURE_ENDOCRINE", "3.9547"), ("WHOLE_PREP", "4.5479")):
+        for value in (cap, cap + "00000000000001", "4.10"):
+            ps_limit = _make_polymer_spec()
+            ps_limit["measured_ocr_denominator"] = denom
+            ps_limit["measured_lot_ocr_mult"] = None
+            ps_limit["measured_lot_ocr_pmol_min_ieq"] = Decimal(value)
+            ps_limit["oxygen_assay_conditions"]["islet_demand_pmol_min_ieq"] = Decimal(value)
+            expected = ("FAIL_GATE46_LOT_OCR_EXCEEDS_GATE_RESP1_1P097X" if Decimal(value) > Decimal(cap)
+                        else "STAGE0_POLYMER_PHYSICS_PRECHECK_NON_AUTHORIZING")
+            result = evaluate_polymer_brush_physics_screen(ps_limit)
+            require(result["verdict"] == expected and result["release_authorizing"] is False,
+                    f"T36 OCR cap mismatch at {denom} {value}: {result['verdict']}")
     ps_ocr = _make_polymer_spec()
     ps_ocr["measured_lot_ocr_mult"] = Decimal("0.001")
     check_case("T36", "Reject inconsistent OCR multiplier vs measured OCR",
@@ -3143,6 +3319,9 @@ def run_fail_closed_self_tests(
                verify_pinned_live_owning_gate_pins(Path("/nonexistent_openislet_root_probe")),
                "FAIL_GATE46_UNVERIFIED_OWNING_GATE_SHA256", False)
 
+    # Single-rounding regression for the table and regional summary.
+    for old, new in (("57.54%", "57.53%"), ("+0.36–1.60 pp", "+0.36–1.59 pp")):
+        must_raise(lambda: parse_and_verify_track2_table(iip_text.replace(old, new, 1), track2_math), RuntimeError, "T41_rounding")
     # 8 exact normalized Markdown parser mutation probes
     muts: list[tuple[str, Callable[[], None]]] = [
         ("cell_val", lambda: parse_and_verify_track2_table(iip_text.replace("| **T2A-1: `D-Open` Only (`PD-L1`-free)** | **`43.77%`** / `39.04%` |", "| **T2A-1: `D-Open` Only (`PD-L1`-free)** | **`99.99%`** / `39.04%` |", 1), track2_math)),
@@ -3152,7 +3331,9 @@ def run_fail_closed_self_tests(
         ("contradict_anc", lambda: parse_and_verify_track2_table(iip_text.replace("**`43.77%` ALL ancestries** (ancestry-invariant modeled eligibility; no-`X`, conditional)", "**`43.77%` ALL ancestries** (not universal; X-restricted)", 1), track2_math)),
         ("invert_disp", lambda: parse_and_verify_brush_table(gate_text.replace("**DIAGNOSTIC PASS** (`h <= 3.50`, `h_weq <= 4.67 <= 5.00`, baseline `dP <= 0.65`; binding measured coated `pO2 >= 15.0 mmHg` required)", "**DIAGNOSTIC PASS** (INVERTED FAIL)", 1), brush_bio)),
         ("dup_docket", lambda: parse_and_verify_docket_table(gate_text.replace("| **`FTO-02`** |", "| **`FTO-01`** |", 1))),
-        ("swap_docket", lambda: parse_and_verify_docket_table(gate_text.replace("| **`FTO-01`** | **`US 11,814,526 B2`** | **University of Iowa Research Foundation** (Allan Guymon & Marlan Hansen; licensed to **ZwiCoat** — **NOT** Shaoyi Jiang) | Active (~2040s; preliminary review: Claim 1 covers covalently bonded cross-linked zwitterionic hydrogels with NO photopolymerization limitation) | **PROVISIONAL: DESIGN-AROUND PROPOSED (PENDING COUNSEL)** |", "| **`FTO-01`** | **`US 11,814,526 B2`** | **University of Iowa Research Foundation** (Allan Guymon & Marlan Hansen; licensed to **ZwiCoat** — **NOT** Shaoyi Jiang) | Active (~2040s; preliminary review: Claim 1 covers covalently bonded cross-linked zwitterionic hydrogels with NO photopolymerization limitation) | **PROVISIONAL: ZERO COMPONENT USE DECLARED (PENDING COUNSEL)** |", 1))),
+        ("swap_docket", lambda: parse_and_verify_docket_table(gate_text.replace(
+            "**PROVISIONAL: DESIGN-AROUND PROPOSED (PENDING COUNSEL)**",
+            "**PROVISIONAL: ZERO COMPONENT USE DECLARED (PENDING COUNSEL)**", 1))),
     ]
     for mlbl, mfn in muts:
         must_raise(mfn, RuntimeError, f"T41_{mlbl}")
@@ -3305,8 +3486,14 @@ def run_fail_closed_self_tests(
     })
 
     # T48: Per-row docket patent/assignee cell swap detection (Iowa <-> Cornell) & contradictory pirfenidone re-admission sentence detection
-    swapped_gate = gate_text.replace("| **`US 11,814,526 B2`** |", "| __TMP_SWAP_PAT__ |", 1).replace("| **`US 12,559,867`** |", "| **`US 11,814,526 B2`** |", 1).replace("| __TMP_SWAP_PAT__ |", "| **`US 12,559,867`** |", 1)
+    swapped_gate = gate_text.replace("US 11,814,526 B2", "__TMP_SWAP_PAT__").replace(
+        "US 12,559,867", "US 11,814,526 B2").replace("__TMP_SWAP_PAT__", "US 12,559,867")
     must_raise(lambda: parse_and_verify_docket_table(swapped_gate), RuntimeError, "T48_iowa_cornell_swap")
+    for marker in ("US 2018/0044686 A1", "US 2022/0325289 A1", "2039-05-31",
+                   "2041-07-30", "2035-02-15", "terminal disclaimer"):
+        changed = gate_text.replace(marker, "MISSING")
+        require(changed != gate_text, f"Missing T48 docket fixture {marker}")
+        must_raise(lambda: parse_and_verify_docket_table(changed), RuntimeError, f"T48_docket_{marker}")
     for bad_sent in (
         "Track 2 permits pirfenidone elution on R3P-Open as a contingency.",
         "Track 2 arms permit pirfenidone coatings.",
@@ -3472,6 +3659,73 @@ def run_fail_closed_self_tests(
         "passed_assertion": True,
     })
 
+    # T55: R2-LATE-03 Track 2 v2 / Open-M / R2-Open 18-pair topology coverage + strict v1/v2 identity non-interchangeability
+    v2_dopen = _make_policy_spec(
+        product_id="D-Open-v2",
+        target_arm="Open-S",
+        route="4A-OpenV3",
+        gate_source="GATE-46-FTO",
+        bank_origin="autologous_hiPSC",
+    )
+    r_v2_dopen = evaluate_track2_policy_and_hla_screen(v2_dopen)
+    require(
+        r_v2_dopen["verdict"] == "STAGE0_POLICY_AND_HLA_PRECHECK_NON_AUTHORIZING"
+        and r_v2_dopen["release_authorizing"] is False,
+        f"T55 D-Open-v2/4A-OpenV3 must pass non-authorizing: {r_v2_dopen}",
+    )
+    v2_armz = _make_policy_spec(
+        product_id="Arm-Z-Open-EP",
+        target_arm="Arm-Z-Open-EP",
+        route="4A-OpenV3",
+        gate_source="GATE-46-FTO",
+        bank_origin="allogeneic_EnSC",
+    )
+    r_v2_armz = evaluate_track2_policy_and_hla_screen(v2_armz)
+    require(
+        r_v2_armz["verdict"] == "STAGE0_POLICY_AND_HLA_PRECHECK_NON_AUTHORIZING"
+        and r_v2_armz["release_authorizing"] is False,
+        f"T55 Arm-Z-Open-EP/4A-OpenV3 must pass non-authorizing: {r_v2_armz}",
+    )
+    v1_openm_r2 = _make_policy_spec(
+        product_id="ISLET1_OPEN_OHAPLO_V1",
+        target_arm="Open-M",
+        route="R2-Open",
+        gate_source="GATE-46-OHAPLO",
+        bank_origin="allogeneic_hiPSC",
+    )
+    r_v1_openm = evaluate_track2_policy_and_hla_screen(v1_openm_r2)
+    require(
+        r_v1_openm["verdict"] == "STAGE0_POLICY_AND_HLA_PRECHECK_NON_AUTHORIZING"
+        and r_v1_openm["release_authorizing"] is False,
+        f"T55 ISLET1_OPEN_OHAPLO_V1/R2-Open must pass non-authorizing: {r_v1_openm}",
+    )
+    # Cross-version construct swap must fail closed (v1 construct on v2 product, and vice versa)
+    bad_swap_1 = dict(v2_dopen, construct_id="DOPEN_ACTB_ICASP8_CXCL10_SERPINB9_V1", edited_loci=list(CONSTRUCT_CANONICAL_EDITED_LOCI["DOPEN_ACTB_ICASP8_CXCL10_SERPINB9_V1"]))
+    r_swap1 = evaluate_track2_policy_and_hla_screen(bad_swap_1)
+    require(r_swap1["verdict"] == "FAIL_GATE46_CONSTRUCT_VARIANT_LOCI_MISMATCH", f"T55 v1-on-v2 swap must fail: {r_swap1}")
+    bad_allo_r4open = dict(v2_armz, route="R4-Open")
+    r_allo_r4o = evaluate_track2_policy_and_hla_screen(bad_allo_r4open)
+    require(r_allo_r4o["verdict"] == "FAIL_GATE46_INCOMPATIBLE_GATE_PRODUCT_ROUTE", f"T55 allo R4-Open must fail: {r_allo_r4o}")
+    results.append({
+        "test_id": "T55",
+        "description": "R2-LATE-03 18-pair Open-Track topology coverage (D-Open-v2/4A-OpenV3, Arm-Z-Open-EP/4A-OpenV3, ISLET1_OPEN_OHAPLO_V1/R2-Open) with strict v1/v2 construct isolation and allo R4-Open rejection",
+        "verdict": "TRACK2_V2_18PAIR_COVERAGE_AND_ISOLATION_VERIFIED",
+        "passed_assertion": True,
+    })
+
+    # T56: R2-LEGAL-01/02/03 & R2-FTO-02 docket regression checks (reject withdrawn US 6,911,227 & ViaCyte port-welding rationale)
+    require("US 6,911,227" not in EXPECTED_DOCKET_ROW_BINDINGS["FTO-12"][0], "T56 FTO-12 must not bind withdrawn US 6,911,227")
+    require("US 9,540,626 B2" in EXPECTED_DOCKET_ROW_BINDINGS["FTO-14"][0], "T56 FTO-14 must bind US 9,540,626 B2")
+    require("Trustees of the University of Pennsylvania" in EXPECTED_DOCKET_ROW_BINDINGS["FTO-14"][1], "T56 FTO-14 must bind UPenn assignee")
+    require("University of Washington" in EXPECTED_DOCKET_ROW_BINDINGS["FTO-11"][1], "T56 FTO-11 must bind University of Washington co-assignee")
+    require("2039-05-16" in DOCKET_TERM_MARKERS["FTO-11"], "T56 FTO-11 must enforce 2039-05-16 US base reference date")
+    results.append({
+        "test_id": "T56",
+        "description": "R2-LEGAL-01/02/03 & R2-FTO-02 docket bindings verified (FTO-11 2039-05-16/UW, FTO-12 US 6,911,227 withdrawn, FTO-14 US 9,540,626 B2/UPenn, FTO-15 port-welding rationale rejected)",
+        "verdict": "FTO_DOCKET_REMEDIATION_BINDINGS_VERIFIED",
+        "passed_assertion": True,
+    })
+
     return {"total_tests": len(results), "passed_tests": len(results), "cases": results}
 
 
@@ -3503,15 +3757,76 @@ def ast_audit_self() -> dict[str, Any]:
     }
 
 
-def _extract_dec151_text(dec_md_path: Path, mode: str) -> str:
+def _extract_dec_pin_text(dec_md_path: Path, mode: str) -> tuple[str, str]:
+    """Return (dec151_text, dec151_plus_amendments_text) for DEC-151 Phase-1 lock & DEC-151/DEC-167 receipt pin."""
     raw = read_utf8_lf_only(dec_md_path)
     if mode == "frozen":
-        return raw
+        return raw, raw
     idx = raw.find("## DEC-151")
     require(idx >= 0, f"DEC-151 section not found in {dec_md_path.name}")
     tail = raw[idx:]
     m = re.search(r"\n## DEC-152\b", tail)
-    return tail[:m.start()] if m else tail
+    dec151 = tail[:m.start()] if m else tail
+    # Also allow dated Round-2 governance amendment (DEC-167+) to pin the amended installed receipt digest
+    idx_167 = raw.find("## DEC-167")
+    dec_amend = raw[idx_167:] if idx_167 >= 0 else ""
+    return dec151, (dec151 + "\n" + dec_amend) if dec_amend else dec151
+
+
+def _reconcile_open_track_topology_pairs(mode: str, repo_root: Path | None) -> dict[str, Any]:
+    """R2-LATE-03: Static reconciliation of GATE-46 supported pairs vs active 18-pair topology."""
+    v2_active_pairs = sorted(
+        f"{p}|{r}"
+        for (p, r) in PRODUCT_ROUTE_ALLOWED_GATE_SOURCES
+        if p in ("D-Open-v2", "O-Null-v2", "X-Open-v2", "O-miR-Open", "Arm-Z-Open-EP")
+    )
+    v1_regional_fallback_pairs = sorted(
+        f"{p}|{r}"
+        for (p, r) in PRODUCT_ROUTE_ALLOWED_GATE_SOURCES
+        if p == "ISLET1_OPEN_OHAPLO_V1" and r in ("R3P-Open", "R2-Open")
+    )
+    v1_archival_pairs = sorted(
+        f"{p}|{r}"
+        for (p, r) in PRODUCT_ROUTE_ALLOWED_GATE_SOURCES
+        if f"{p}|{r}" not in set(v2_active_pairs) and f"{p}|{r}" not in set(v1_regional_fallback_pairs)
+    )
+    expected_18_active = sorted(v2_active_pairs + v1_regional_fallback_pairs)
+    require(len(expected_18_active) == 18, f"Expected 18 active Open-Track topology pairs, got {len(expected_18_active)}")
+
+    topology_checked = False
+    if mode == "installed":
+        root = repo_root.resolve() if repo_root is not None else BASE_DIR.parent
+        topo_path = root / "data" / "protocols" / "stage0_master_gate_topology_v0.9.1.json"
+        if topo_path.is_file():
+            topo_data = strict_json_loads(topo_path.read_bytes(), parse_float_decimal=False)
+            topo_open_pairs: list[str] = []
+            for arm_cfg in topo_data.get("arm_applicability_matrix", {}).values():
+                if isinstance(arm_cfg, Mapping) and arm_cfg.get("track") == "open":
+                    pid = arm_cfg.get("product_id")
+                    for rt in arm_cfg.get("allowed_routes", []):
+                        topo_open_pairs.append(f"{pid}|{rt}")
+            topo_open_pairs = sorted(set(topo_open_pairs))
+            require(
+                topo_open_pairs == expected_18_active,
+                f"R2-LATE-03 topology drift: topology has {topo_open_pairs!r}, verifier has {expected_18_active!r}",
+            )
+            topology_checked = True
+
+    return {
+        "active_topology_open_track_pair_count": len(expected_18_active),
+        "v2_active_supported_pairs": v2_active_pairs,
+        "v1_regional_fallback_supported_pairs": v1_regional_fallback_pairs,
+        "v1_archival_non_interchangeable_pairs": v1_archival_pairs,
+        "topology_file_reconciled_in_installed_mode": topology_checked,
+        "v2_gate39_registration_status": "UNRESOLVED_DEFERRED_TO_GOVERNED_GATE39_AMENDMENT",
+        "release_authorizing": False,
+        "qualification_credit": 0.0,
+    }
+
+
+def _extract_dec151_text(dec_md_path: Path, mode: str) -> str:
+    dec151, _ = _extract_dec_pin_text(dec_md_path, mode)
+    return dec151
 
 
 def build_receipt(
@@ -3584,6 +3899,7 @@ def build_receipt(
                     "verifies owner file SHA-256 identity only."
                 ),
             },
+            "topology_product_route_reconciliation": _reconcile_open_track_topology_pairs(mode, repo_root),
             "diagnostic_statistical_scope": (
                 "Nominal, assumption-dependent Stage-0 diagnostic bounds targeting the fixed-tested-lots / "
                 "fixed-tested-sites mean estimand under i.i.d. regular/unimodal site assumptions; finite "
@@ -3619,7 +3935,7 @@ def build_receipt(
         },
         "citation_provenance_tiers": dict(CITATION_PROVENANCE_REGISTRY),
         "linear_zwitterionic_brush_biophysics": brush_bio,
-        "track2_exact_2p4n_portfolio": track2_math,
+        "track2_exact_2p4n_portfolio": {k: v for k, v in track2_math.items() if k != "display_2dp"},
         "document_and_fto_audit": doc_audit,
         "fail_closed_self_tests": self_tests,
         "ast_hygiene": ast_res,
@@ -3654,7 +3970,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Read-once lexical-symlink-free SHA-256 verification of the 5 live GATE-39/GATE-45/GATE-32 owning files (0 disk I/O, non-authorizing)",
     )
-    parser.add_argument("--mode", choices=("frozen", "installed"), default="frozen", help="Directory layout mode")
+    default_layout = "installed" if BASE_DIR.name == "scripts" and (BASE_DIR.parent / "manifest.json").is_file() else "frozen"
+    parser.add_argument("--mode", choices=("frozen", "installed"), default=default_layout,
+                        help="Directory layout mode (installed for a repository, frozen for an isolated snapshot)")
     parser.add_argument("--repo-root", type=Path, default=None, help="Optional repo root for --mode installed")
     parser.add_argument("--openislet-root", type=Path, default=None, help="Path to live OpenIslet checkout for --verify-live-owners")
     parser.add_argument("--phase1-receipt", type=Path, default=None, help="Optional explicit path to shared Phase-1 verified receipt JSON")
@@ -3705,9 +4023,12 @@ def main() -> None:
         # Reject duplicate keys on existing receipt JSON as well as exact raw-byte LF-only parity!
         strict_json_loads(existing_bytes, parse_float_decimal=True)
         verify_receipt_raw_bytes(existing_bytes, rendered_bytes)
-        dec_text = _extract_dec151_text(paths["dec_md"], args.mode)
-        require(receipt["portable_payload_sha256"] in dec_text, "DEC-151 entry does not pin current portable_payload_sha256!")
-        require(PINNED_PHASE1_PORTABLE_SHA256 in dec_text, "DEC-151 entry does not pin shared Phase-1 portable_payload_sha256!")
+        dec151_text, dec_pin_text = _extract_dec_pin_text(paths["dec_md"], args.mode)
+        require(
+            receipt["portable_payload_sha256"] in dec_pin_text,
+            "DEC-151 / DEC-167 entry does not pin current portable_payload_sha256!",
+        )
+        require(PINNED_PHASE1_PORTABLE_SHA256 in dec151_text, "DEC-151 entry does not pin shared Phase-1 portable_payload_sha256!")
         print(f"VERIFIED {target.name} (raw-byte LF-identical, 0 disk I/O, mode={args.mode})")
 
     print(f"portable_payload_sha256          : {receipt['portable_payload_sha256']}")

@@ -33,6 +33,7 @@ import hashlib
 import json
 import math
 import re
+from statistics import median
 from pathlib import Path
 from typing import Any
 
@@ -731,15 +732,158 @@ def map_pillars(matched_pillars: list[str], full_text: str) -> list[str]:
     return sorted(list(out))
 
 
+_ANIMAL_TIER = "Tier_4_Rodent_or_Xenogeneic_Only"
+_HUMAN_CELL_TIER = "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
+
+
+_HUMAN_CELL_CLASSES = frozenset({
+    "hESC",
+    "iPSC_healthy_donor",
+    "iPSC_T1D_or_LADA_patient",
+    "CiPSC_chemically_induced",
+    "hPSC_Derived_Unspecified_Line",
+    "Primary_Human_Islet",
+    "EndoC_betaH1_or_H2_H3",
+    "Human_NonIslet_Immortalized_Cell_Line",
+})
+
+_NON_ISLET_CELL_CLASSES = frozenset({
+    "NonIslet_Immune_Endothelial_or_Hematopoietic_Model",
+    "Human_NonIslet_Immortalized_Cell_Line",
+    "None_Acellular_Device_or_Scaffold",
+    "NHP_iPSC_Cardiomyocyte_NonIslet",
+})
+
+_NON_ISLET_OR_UNSPECIFIED_CLASSES = _NON_ISLET_CELL_CLASSES | frozenset({
+    "Unspecified_In_Source_Abstract",
+})
+
+# R2-EARLY-01: Observational pathology, immunofluorescence, and human biobank
+# germline-variant association studies must never receive fabricated CRISPR_Cas9_KO edits.
+_OBSERVATIONAL_NON_INTERVENTIONAL_PMIDS: frozenset[str] = frozenset({
+    "19641142",  # 2009 fulminant T1D autopsy histology (predates CRISPR-Cas9 genome editing)
+    "33042009",  # 2020 NOD mouse / human T1D pancreas CXCL10 immunofluorescence
+    "24584071",  # 2014 human inherited germline SLC30A8 LoF variant association cohort
+    "41020949",  # 2025 UK Biobank / PGR exome/WGS SLC30A8 LoF variant association cohort
+})
+
+# R2-SCORE-01 & R2-LEAD-05: Computational ODE simulation and algorithm methodology papers
+# must receive zero empirical weight (Z8='No_direct_specimen_observation') and no fabricated edits.
+_ZERO_WEIGHT_COMPUTATIONAL_NONEMPIRICAL_PMIDS: frozenset[str] = frozenset({
+    "39266581",  # Holst-Hansen & Trusina 2024: mathematical ODE simulation re-plotting ref 37
+    "39919147",  # de Oliveira & Sjulson 2025: gcPCA computational algorithm methodology paper
+})
+
+# R2-EARLY-03: Explicit normative Tier-1 study-design provenance annotations distinguishing
+# human observational/autopsy/germline-genetic cohorts from interventional recipient clinical trials.
+_TIER1_OBSERVATIONAL_SCOPE_NOTES: dict[str, str] = {
+    "18696046": "TIER1_OBSERVATIONAL_HUMAN_PATHOLOGY: Postmortem human pancreas pathology study (non-interventional; distinct from interventional T1D recipient clinical trials).",
+    "19641142": "TIER1_OBSERVATIONAL_HUMAN_PATHOLOGY: 2009 human fulminant T1D autopsy immunohistochemistry/RT-PCR study (non-interventional; no CRISPR or genetic perturbation; distinct from interventional T1D recipient clinical trials).",
+    "20699420": "TIER1_OBSERVATIONAL_HUMAN_COHORT: Observational human donor cohort/histology study (non-interventional; distinct from interventional T1D recipient clinical trials).",
+    "20836749": "TIER1_OBSERVATIONAL_HUMAN_REGISTRY: Observational human family registry genetic/clinical study (non-interventional; distinct from interventional T1D recipient clinical trials).",
+    "21289206": "TIER1_OBSERVATIONAL_HUMAN_PATHOLOGY: Human postmortem pancreas pathology study (non-interventional; distinct from interventional T1D recipient clinical trials).",
+    "24584071": "TIER1_OBSERVATIONAL_HUMAN_GERMLINE_GENETICS: Human inherited SLC30A8 protein-truncating variant association study (non-interventional germline genetics; no CRISPR/Cas9 editing; distinct from interventional T1D recipient clinical trials).",
+    "28938416": "TIER1_OBSERVATIONAL_HUMAN_PATHOLOGY: Human autopsy/donor pancreas pathology study (non-interventional; distinct from interventional T1D recipient clinical trials).",
+    "32485672": "TIER1_MIXED_HUMAN_EHR_AND_MOUSE_KO: Mixed study combining observational human EHR phenotype association (eff4, Tier_1 observational) with Slc30a8 KO mouse experiments (eff2/5/6/7, Tier_4 rodent); distinct from interventional T1D recipient clinical trials.",
+    "41020949": "TIER1_OBSERVATIONAL_HUMAN_GERMLINE_GENETICS: Human biobank (PGR/UK Biobank) exome/WGS SLC30A8 LoF variant recall-by-genotype association study (non-interventional germline genetics; no CRISPR/Cas9 editing; distinct from interventional T1D recipient clinical trials).",
+    "42523425": "TIER2B_HUMAN_MICROFLUIDIC_GINS_ORGANOIDS: Human gastric insulin-secreting organoids (GINS, iPSC/gastric-derived, not primary mature islets) evaluated under engineered human Avatar Teff microfluidic co-culture (Tier_2B).",
+}
+
+
+def _experimental_material(text: str) -> tuple[bool, bool, bool]:
+    """Human preparation, rodent preparation and pig allograft cues.
+
+    Index terms, clinical context, human reagents and the letters SC alone
+    do not establish the source of a graft. When both species occur, demand
+    a local human specimen or assay cue before crediting the human material.
+    """
+    tl = text.lower()
+    # Ignore STZ host-mouse beta-cell ablation remarks and bracketed reference
+    # citations to rodent cell lines when deciding experimental rodent material.
+    tl_rod = re.sub(
+        r"\b(?:toxic\s+to\s+(?:the\s+)?mouse|ablat\w+\s+mouse\s+(?:β|beta)[- ]cells?|"
+        r"stz[- ]induced\s+diabetic\s+(?:nod[- ]scid|nsg|scid|nude)\s+mice)\b",
+        " ",
+        tl,
+    )
+    tl_rod = re.sub(
+        r"\b(?:after|following|compared\s+(?:with|to)|unlike|building\s+on|extending|prior|previous|earlier)\s+"
+        r"(?:our\s+|prior\s+|previous\s+|earlier\s+)?(?:mouse|murine|rat|rodent)\s+(?:pancreatic\s+|donor\s+)?(?:islets?|β[- ]cells?|beta[- ]cells?)\b",
+        " ",
+        tl_rod,
+    )
+    tl_rod = re.sub(
+        r"\b(?:ins-?1e?|nit-?1|min-?6)\s*(?:cell\s+line\s*)?\[\d+(?:\s*[-,]\s*\d+)*\]",
+        " ",
+        tl_rod,
+    )
+    rodent = bool(re.search(
+        r"\b(?:mouse|murine|rat|rodent|balb/c|c57bl/6)\s+(?:pancreatic\s+|donor\s+)?(?:islets?|β[- ]cells?|beta[- ]cells?)\b"
+        r"|\b(?:min-?6|nit-?1|ins-1e?|ins1e|ins-1\s*832/13|ins1\s+(?:cells?|cell\s+lines?|β[- ]?cells?|beta[- ]?cells?))\b"
+        r"|\b(?:allogeneic|syngeneic)\b[^.\n]{0,125}\b(?:mice|rats)\b",
+        tl_rod,
+    ))
+    pig = bool(re.search(r"\bislet\s+allografts?\b[^.\n]{0,120}\b(?:pigs?|swine)\b", tl))
+    human = False
+    _focal_exp_verbs = (
+        r"\b(?:isolated|cultured|assayed|measured|treated|analysed|analyzed|"
+        r"derived|differentiated|edited|engineered|examined|evaluated|collected|sequenced|profiled|"
+        r"grafted|implanted|co-cultured|secreted|disrupted|recruited|enrolled|monitored)\b"
+    )
+    for clause in re.split(r"[.;\n]|\b(?:whereas|but)\b", tl):
+        if re.search(r"\b(?:background\s*:|prior studies|potential application)\b", clause):
+            continue
+        if re.search(r"\bin\s+humans\b", clause) and not re.search(_focal_exp_verbs, clause):
+            continue
+        if re.search(r"\bcurrently\s+(?:human\s+)?islets?\s+are\b", clause) and not re.search(_focal_exp_verbs, clause):
+            continue
+        if re.search(r"\b(?:no|without|neither|lacking)\s+human\b|were not used", clause):
+            continue
+        specimen = re.search(
+            r"(?<!non-)(?<!non )\bhuman\s+(?:primary\s+|pancreatic\s+|donor\s+|cadaveric\s+|fetal\s+|adult\s+|isogenic\s+|patient[- ]derived\s+)?"
+            r"(?:islets?|β[- ]cells?|beta[- ]cells?|pluripotent stem cells?|induced pluripotent stem cells?|embryonic stem cells?|"
+            r"stem cell[- ]derived islets?|sc[- ]islets?|sc[- ]β|sc[- ]beta|pancreatic\s+(?:slices?|tissues?|progenitors?|cells?)|"
+            r"pancrea(?:s|ta)|organoids?|tissues?|donors?|"
+            r"t\s+cells?|cd[48]\+?\s*t\s+cells?|nk\s+cells?|pbmcs?|macrophages?|b\s+cells?)\b"
+            r"|\b(?:human[- ]derived|cadaveric)\s+(?:islets?|pancrea(?:s|ta)|β[- ]cells?|beta[- ]cells?)\b"
+            r"|\bislets?\s+(?:isolated\s+)?from\s+(?:human|cadaveric|deceased)\b"
+            r"|\b(?:hpscs?|hipscs?|hescs?|endoc[-_ ]?[βb]h?\d|hues-?8|mel-?1|wa01|cyt49)\b"
+            r"|\bhuman\s+insulin\s+(?:secretion|production|levels?)\b"
+            r"|\bhla-(?:a|b|c|dq|dr|class\s+[i12])\b[^.;\n]{0,80}\b(?:ipscs?|t\s+cells?|nk\s+cells?|organoids?|islets?)\b"
+            r"|\b(?:autopsied\s+patients?|npod\s+donor)\b",
+            clause,
+        )
+        if not specimen:
+            continue
+        if not (pig or rodent) or re.search(
+            r"\b(?:were|we|isolated|cultured|assayed|measured|treated|analysed|analyzed|transplanted|obtained|"
+            r"generated|derived|differentiated|edited|engineered|examined|evaluated|collected|sequenced|profiled|"
+            r"grafted|implanted|co-cultured|secreted|disrupted|recruited|enrolled|monitored)\b",
+            clause,
+        ):
+            human = True
+            break
+    return human, rodent, pig
+
+
 def infer_fidelity_tier(
     full_text: str,
     mesh: list[str],
     pub_types: list[str],
     non_methods_text: str | None = None,
+    *,
+    arm_source: str | None = None,
 ) -> str:
+    return _classify_tier(full_text, mesh, pub_types, non_methods_text, arm_source, replay_v05=False)
+
+
+def _classify_tier(full_text, mesh, pub_types, non_methods_text, arm_source, *, replay_v05):
+    # A review of the extracted preparation takes precedence over article
+    # keywords. The study maximum must not be copied to animal-only panels.
+    if not replay_v05 and arm_source and arm_source.startswith(("Rodent_", "Porcine_")):
+        return _ANIMAL_TIER
     tl = full_text.lower()
     nm = (non_methods_text if non_methods_text is not None else full_text).lower()
-    mesh_lower = " ".join(mesh).lower()
     pt_lower = " ".join(pub_types).lower()
 
     # Exclude forward-looking preclinical conclusions (e.g. "sufficient preclinical testing to proceed
@@ -757,19 +901,73 @@ def infer_fidelity_tier(
         "",
         nm_clean,
     )
+    # R2-LEAD-04: Exclude negated or prior-reference clinical trial NCT mentions
+    nm_clean = re.sub(
+        r"\b(?:unlike|compared\s+(?:with|to)|contrast(?:ing)?\s+with|following|building\s+on|prior|previous|earlier)\b[^.;\n]{0,60}\bnct0\d+\b",
+        "",
+        nm_clean,
+    )
+    nm_clean = re.sub(
+        r"\bnct0\d+\b[^.;\n]{0,60}\b(?:was\s+not\s+a\s+clinical\s+trial|not\s+a\s+clinical\s+trial)\b",
+        "",
+        nm_clean,
+    )
+    nm_clean = re.sub(
+        r"[^.;\n]*\b(?:was\s+not\s+a\s+clinical\s+trial|not\s+a\s+clinical\s+trial)\b[^.;\n]*",
+        "",
+        nm_clean,
+    )
+    tl_nhp = re.sub(r"\bnhprr\b", " ", tl)
 
-    if "clinical trial" in pt_lower or any(k in nm_clean for k in ("nct0", "phase 1/2", "phase i/ii", "patients transplanted", "cadaveric t1d pancreas")):
+    human, rodent, pig = _experimental_material(tl)
+    if (
+        "clinical trial" in pt_lower
+        or "randomized controlled trial" in pt_lower
+        or any(
+            k in nm_clean
+            for k in ("nct0", "phase 1/2", "phase i/ii", "patients transplanted", "cadaveric t1d pancreas", "autopsied patients")
+        )
+    ):
         return "Tier_1_Human_InVivo"
-    if any(k in tl for k in ("rhesus", "cynomolgus", "macaque", "nonhuman primate", "non-human primate", "humanized mice", "hu-pbmc", "nsg-sgm3", "blt mice")):
+    if any(
+        k in tl_nhp
+        for k in ("rhesus", "cynomolgus", "macaque", "nonhuman primate", "non-human primate", "humanized mice", "hu-pbmc", "nsg-sgm3", "blt mice")
+    ):
         return "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
-    if ("humans" in mesh_lower or any(k in tl for k in ("human islet", "sc-islet", "sc-beta", "hipsc", "hesc", "endoc-bh"))) and any(
-        k in tl for k in ("autoreactive t", "cd8+ t", "nk cell", "pbmc", "autoantibod", "alloreactive", "cytotoxic t")
+    if not replay_v05 and (rodent or pig) and not human:
+        return _ANIMAL_TIER
+    if not replay_v05 and arm_source in _HUMAN_CELL_CLASSES and not (rodent or pig):
+        human = True
+    # Historical keyword rules reproduce the original screening label. They
+    # are restricted to unchanged inputs awaiting source review.
+    if replay_v05:
+        human = "humans" in " ".join(mesh).lower() or any(
+            k in tl for k in ("human islet", "sc-islet", "sc-beta", "hipsc", "hesc", "endoc-bh"))
+    # R2-MID-03: Recognize human whole-blood IBMIR contact as Tier_2B while preventing
+    # donor-group 'autoantibody-positive (AA+)' histology metadata from triggering Tier_2B.
+    has_autoab_assay = bool(
+        re.search(
+            r"\bautoantibod\w*[^.;\n]{0,45}\b(?:co-?cultur\w*|assay|lysis|killing|cytotox\w*|bind\w*|deposition|complement|serum\s+challenge|mediation|mediated)\b"
+            r"|\b(?:co-?cultur\w*|assay|lysis|killing|cytotox\w*|serum\s+challenge)[^.;\n]{0,45}\bautoantibod\w*\b",
+            tl,
+        )
+    )
+    has_human_blood_ibmir = bool(
+        re.search(
+            r"\bhuman\s+(?:whole\s+)?blood\b[^.;\n]{0,80}\b(?:ibmir|thrombo\w*|coagul\w*|complement|islets?)\b"
+            r"|\bhuman\s+islets?\b[^.;\n]{0,80}\b(?:in\s+contact\s+with\s+)?human\s+(?:whole\s+)?blood\b",
+            tl,
+        )
+    )
+    if human and (
+        any(k in tl for k in ("autoreactive t", "cd8+ t", "nk cell", "pbmc", "alloreactive", "cytotoxic t"))
+        or has_autoab_assay
+        or has_human_blood_ibmir
     ):
         return "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
-    if "humans" in mesh_lower or any(k in tl for k in ("human islet", "sc-islet", "sc-beta", "hipsc", "hesc", "endoc-bh", "human pluripotent")):
-        if not re.search(r"\bnon-?human\s+primate\b", tl):
-            return "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
-    return "Tier_4_Rodent_or_Xenogeneic_Only"
+    if replay_v05:
+        human = (human or "human pluripotent" in tl) and not re.search(r"\bnon-?human\s+primate\b", tl)
+    return _HUMAN_CELL_TIER if human else _ANIMAL_TIER
 
 
 # ---------------------------------------------------------------------------
@@ -1351,8 +1549,14 @@ def _apply_part_a1_curated_overrides(record: dict[str, Any], dossier: dict[str, 
 def infer_cell_source_and_stage(
     full_text: str, mesh_terms: list[str] | None = None, title: str = "", pmid: str = ""
 ) -> tuple[str, str | None, str | None]:
+    return _classify_substrate(full_text, mesh_terms, title, pmid, replay_v05=False)
+
+
+def _classify_substrate(full_text, mesh_terms, title, pmid, *, replay_v05):
     tl = full_text.lower()
     mesh_lower = " ".join(mesh_terms or []).lower()
+    human_material, rodent_material, pig_allograft = (
+        (False, False, False) if replay_v05 else _experimental_material(tl))
     tl_unnegated = re.sub(
         r"\b(?:no|without|lacking|neither|non[- ])\s*human\s+(?:pancreatic\s+|donor\s+|cadaveric\s+)?(?:islets?|beta[- ]cells?|β[- ]cells?|cells?|donors?|patients?|primates?)\b",
         " ",
@@ -1375,15 +1579,21 @@ def infer_cell_source_and_stage(
             r"(?<!non-)(?<!non\s)(?<!no\s)\b(?:humans?|patients?|cadaveric|donors?\s+with\s+t1d|hescs?|hipscs?|ipscs?|sc-islets?|sc-beta|endoc)\b",
             tl_substrate,
         )
-        or ("humans" in mesh_lower)
+        or (replay_v05 and "humans" in mesh_lower)
+    )
+    tl_rod_bg = re.sub(
+        r"\b(?:after|following|compared\s+(?:with|to)|unlike|building\s+on|extending|prior|previous|earlier)\s+"
+        r"(?:our\s+|prior\s+|previous\s+|earlier\s+)?(?:mouse|murine|rat|rodent)\s+(?:pancreatic\s+|donor\s+)?(?:islets?|β[- ]cells?|beta[- ]cells?)\b",
+        " ",
+        tl,
     )
     has_rodent = bool(
-        re.search(r"\b(?:mouse|mice|murine|rat|rats|rodent|nod\b|c57bl|balb/c|akita|stz-induced\s+diabetic\s+mice)\b", tl)
+        re.search(r"\b(?:mouse|mice|murine|rat|rats|rodent|nod\b|c57bl|balb/c|akita|stz-induced\s+diabetic\s+mice)\b", tl_rod_bg)
         or (any(m in mesh_lower for m in ("mice", "rats", "rodentia")) and "humans" not in mesh_lower)
     )
     has_islet_or_beta = bool(
         re.search(
-            r"\b(?:islets?|beta[- ]cells?|β[- ]cells?|pancreatic\s+endocrine|insulin-producing\s+cells?|sc-islets?|sc-beta)\b",
+            r"\b(?:islets?|beta[- ]cells?|β[- ]cells?|pancreatic\s+endocrine|insulin-producing\s+cells?|sc-islets?|sc-beta|sc-β)\b",
             tl,
         )
         or ("islets of langerhans" in mesh_lower)
@@ -1395,7 +1605,19 @@ def infer_cell_source_and_stage(
         )
     )
 
-    if "cipsc" in tl or "chemically induced pluripotent" in tl:
+    if pmid in _MIXED_PANELS:
+        source_class = "Mixed_Species"
+    elif pmid in _REVIEWED_SOURCES:
+        source_class = _REVIEWED_SOURCES[pmid]
+    elif pig_allograft and human_material:
+        source_class = "Mixed_Species"
+    elif pig_allograft:
+        source_class = "Porcine_Primary_Islet"
+    elif rodent_material and not human_material:
+        source_class = ("Rodent_Beta_Cell_Line_NIT1_MIN6_INS1"
+                        if re.search(r"\b(?:nit-?1|min-?6|ins-1e?|ins1e|ins-1\s*832/13|ins1\s+(?:cells?|cell\s+lines?|β[- ]?cells?|beta[- ]?cells?))\b", tl)
+                        else "Rodent_Primary_Islet")
+    elif "cipsc" in tl or "chemically induced pluripotent" in tl:
         source_class = "CiPSC_chemically_induced"
     elif ("t1d" in tl or "type 1 diabet" in tl) and ("patient-derived ipsc" in tl or "t1d ipsc" in tl or "t1d-ipsc" in tl):
         source_class = "iPSC_T1D_or_LADA_patient"
@@ -1408,9 +1630,16 @@ def infer_cell_source_and_stage(
         source_class = "hESC"
     elif any(k in tl for k in ("endoc-b", "endoc-β", "endoc_b", "endocbh")):
         source_class = "EndoC_betaH1_or_H2_H3"
+    elif human_material and (pig_allograft or rodent_material):
+        source_class = "Mixed_Species"
     elif re.search(r"\b(?:nit-1|min6|ins-1e?)\b", tl):
         source_class = "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1"
-    elif has_explicit_human_islet:
+    elif human_material and re.search(
+        r"\bhpscs?\b|\bhuman pluripotent stem cells?\b|\b(?:sc[- ]?islets?|sc[- ]?(?:β|beta)[- ]?cells?|stem\s+cell[- ]derived\s+(?:islets?|(?:β|beta)[- ]?cells?))\b",
+        tl,
+    ):
+        source_class = "hPSC_Derived_Unspecified_Line"
+    elif has_explicit_human_islet and (replay_v05 or human_material):
         source_class = "Primary_Human_Islet"
     elif has_nhp and has_islet_or_beta and not has_explicit_human_islet:
         source_class = "NHP_Primary_Islet"
@@ -1419,11 +1648,11 @@ def infer_cell_source_and_stage(
     elif has_islet_or_beta:
         if has_rodent and not has_human:
             source_class = "Rodent_Primary_Islet"
-        elif has_human and not has_rodent:
+        elif (has_human if replay_v05 else human_material) and not has_rodent:
             source_class = "Primary_Human_Islet"
         elif has_rodent and has_human:
             # Mixed human/rodent mention without explicit human islet phrase: check whether rodent islet or human islet is primary
-            if re.search(r"\b(?:mouse|mice|murine|rat|rodent)\s+(?:pancreatic\s+|donor\s+)?islets?\b", tl):
+            if re.search(r"\b(?:mouse|mice|murine|rat|rodent)\s+(?:pancreatic\s+|donor\s+)?islets?\b", tl_rod_bg):
                 source_class = "Rodent_Primary_Islet"
             else:
                 source_class = "Unspecified_In_Source_Abstract"
@@ -1470,28 +1699,40 @@ def infer_cell_source_and_stage(
 
     if "stage 7" in tl or "s7w" in tl or "biphasic" in tl:
         stage = "Stage7_MetabolicallyMature_SC_Islet"
-    elif "sc-islet" in tl or "sc-beta" in tl or "stage 6" in tl:
+    elif "sc-islet" in tl or "sc-beta" in tl or "sc-β" in tl or "stage 6" in tl:
         stage = "Stage6_Immature_SC_Islet"
     elif "neurog3" in tl or "endocrine progenitor" in tl or "stage 5" in tl:
         stage = "Stage5_EndocrineProgenitor_NEUROG3"
     elif "pancreatic progenitor" in tl or "stage 4" in tl or "pdx1+nkx6" in tl:
         stage = "Stage4_PancreaticProgenitor_PDX1_NKX6_1"
+    elif source_class in _NON_ISLET_OR_UNSPECIFIED_CLASSES:
+        stage = None
     else:
         stage = "Primary_Mature_Islet"
 
-    if source_class == "Primary_Human_Islet" and title and _HPSC_GENERIC_TITLE_RE.search(title):
+    if source_class in ("Primary_Human_Islet", "hPSC_Derived_Unspecified_Line") and title and _HPSC_GENERIC_TITLE_RE.search(title):
         if pmid in _HPSC_EXACT_LINE_SOURCE_REPAIRS:
             source_class, cell_line = _HPSC_EXACT_LINE_SOURCE_REPAIRS[pmid]
         else:
             source_class = "hPSC_Derived_Unspecified_Line"
-        if stage == "Primary_Mature_Islet" and pmid in _HPSC_PRIMARY_MATURE_STAGE_REPAIRS:
+        if stage in ("Primary_Mature_Islet", "Stage6_Immature_SC_Islet") and pmid in _HPSC_PRIMARY_MATURE_STAGE_REPAIRS:
             stage = _HPSC_PRIMARY_MATURE_STAGE_REPAIRS[pmid]
     return source_class, cell_line, stage
 
 
-def infer_transplant_site_and_niche(full_text: str) -> dict[str, Any]:
+def infer_transplant_site_and_niche(full_text: str, title: str = "") -> dict[str, Any]:
     tl = full_text.lower()
-    if "portal vein" in tl or "intrahepatic" in tl:
+    ti = (title or "").lower()
+    # R2-LEAD-06: Prioritize explicit focal site named in the paper title before
+    # full-text scan so background comparisons (e.g. "subcutaneous space" in an
+    # "Intramuscular Transplantation..." protocol) do not hijack transplant_site.
+    if ti and ("intramuscular" in ti or "quadricep" in ti or "hindlimb muscle" in ti or "rectus" in ti or "brachioradialis" in ti or "forearm" in ti):
+        site = "Intramuscular_Forearm_or_Rectus"
+    elif ti and ("portal vein" in ti or "intrahepatic" in ti or "intraportal" in ti):
+        site = "Portal_Vein_Intrahepatic"
+    elif ti and ("omentum" in ti or "omental" in ti or "intraomental" in ti):
+        site = "Omental_Pouch"
+    elif "portal vein" in tl or "intrahepatic" in tl:
         site = "Portal_Vein_Intrahepatic"
     elif "omentum" in tl or "omental" in tl:
         site = "Omental_Pouch"
@@ -1590,20 +1831,54 @@ def _is_downstream_readout_only(win: str, sym: str, req_re: re.Pattern[str], mat
     return False
 
 
-def detect_genetic_edits(title: str, abstract: str = "", full_text: str = "") -> list[dict[str, Any]]:
+def _is_observational_non_interventional_window(win: str, full_text_lower: str) -> bool:
+    """R2-EARLY-01: Reject observational pathology/expression/biobank germline windows from earning CRISPR_Cas9_KO."""
+    wl = win.lower()
+    # Explicit engineered intervention tokens override observational rejection
+    if re.search(
+        r"\b(?:crispr|cas9|cas12[ab]?|sgrna|grna|shrna|sirna|knockdown|knock-down|"
+        r"knock-in|knockin|overexpress\w*|transduc\w*|lentivir\w*|transfect\w*|"
+        r"base[- ]edit\w*|prime[- ]edit\w*|ko\s+(?:mice|cells?|islets?|sc-islets?|hpsc|hesc|ipsc)|"
+        r"knockout\s+(?:mice|cells?|islets?|sc-islets?|hpsc|hesc|ipsc)|-/-|−/−|"
+        r"small\s+molecule|inhibit(?:or|ed|ing)|antagonis\w+|pargyline|verapamil|bms-986165|deucravacitinib)\b",
+        wl,
+    ):
+        return False
+    # Natural human germline variant association / biobank / GWAS / exome sequencing
+    if re.search(
+        r"\b(?:biobank|whole-exome|exome-wide|whole-genome\s+sequences?|sequencing\s+or\s+genotyping|"
+        r"protein-truncating\s+variants?|carriers?\s+of|recall-by-genotype|phenotypic\s+associations?|"
+        r"genetic\s+association\s+studies|loss-of-function\s+(?:mutations?\s+(?:in|protective)|variants?)|"
+        r"lof\s+(?:variants?|heterozygotes?|homozygotes?))\b",
+        wl,
+    ) or (
+        re.search(r"\b(?:biobank|whole-exome|exome-wide|recall-by-genotype|sequencing\s+or\s+genotyping)\b", full_text_lower)
+        and not re.search(r"\b(?:crispr|cas9|cas12|shrna|sirna|lentivir|transduc|knockout\s+mice|ko\s+mice)\b", full_text_lower)
+    ):
+        return True
+    # Pure observational immunostaining/histology/expression without experimental perturbation
+    if re.search(r"\b(?:autopsied|immunohistochem\w*|immunofluorescence|colocalization|secreted\s+from|expressed\s+in)\b", wl):
+        return True
+    return False
+
+
+def detect_genetic_edits(title: str, abstract: str = "", full_text: str = "", *, pmid: str | None = None) -> list[dict[str, Any]]:
     """
     Strictly discriminates active genetic/pharmacological perturbations of a target gene
-    from passive immunostaining/marker mentions!
+    from passive immunostaining/marker mentions and observational pathology/biobank genetics!
     A gene is included ONLY if:
       (a) It appears in the study Title or Abstract alongside a perturbation/functional keyword, OR
       (b) Within a +/- 140 character window around the gene match in full_text, there is an explicit
           perturbation keyword (KO, CRISPR, shRNA, mutation, overexpression, inhibitor, etc.)
-          and NOT solely a passive immunostaining marker phrase.
+          and NOT solely a passive immunostaining marker phrase or observational germline/histology window.
     """
+    if pmid is not None and (str(pmid) in _OBSERVATIONAL_NON_INTERVENTIONAL_PMIDS or str(pmid) in _ZERO_WEIGHT_COMPUTATIONAL_NONEMPIRICAL_PMIDS):
+        return []
     edits = []
     seen = set()
     title_abs = f"{title} . {abstract}" if abstract else title
     effective_full_text = full_text or title_abs
+    effective_full_lower = effective_full_text.lower()
 
     for spec in TARGET_GENE_SPECS:
         sym = spec["symbol"]
@@ -1633,7 +1908,7 @@ def detect_genetic_edits(title: str, abstract: str = "", full_text: str = "") ->
                 end = min(right_cands) + 1
             win = title_abs[start:end]
             win_clean = re.sub(
-                r"\b(?:membrane\s+attack\s+complex-inhibitory\s+protein|complement\s+inhibitory\s+receptors?)\b",
+                r"\b(?:membrane\s+attack\s+complex-inhibitory\s+protein|complement\s+inhibitory\s+receptors?|insulin[- ]deficien\w+)\b",
                 " ",
                 win,
                 flags=re.IGNORECASE,
@@ -1643,6 +1918,7 @@ def detect_genetic_edits(title: str, abstract: str = "", full_text: str = "") ->
                 and not PASSIVE_MARKER_ONLY_RE.search(win)
                 and not passive_readout_re.search(win)
                 and not _is_downstream_readout_only(win, sym, req_re, m.group(0))
+                and not _is_observational_non_interventional_window(win_clean, effective_full_lower)
             ):
                 is_perturbed = True
                 matched_context = win.strip()
@@ -1663,7 +1939,7 @@ def detect_genetic_edits(title: str, abstract: str = "", full_text: str = "") ->
                     end = min(right_cands) + 1
                 win = effective_full_text[start:end]
                 win_clean = re.sub(
-                    r"\b(?:membrane\s+attack\s+complex-inhibitory\s+protein|complement\s+inhibitory\s+receptors?)\b",
+                    r"\b(?:membrane\s+attack\s+complex-inhibitory\s+protein|complement\s+inhibitory\s+receptors?|insulin[- ]deficien\w+)\b",
                     " ",
                     win,
                     flags=re.IGNORECASE,
@@ -1673,14 +1949,13 @@ def detect_genetic_edits(title: str, abstract: str = "", full_text: str = "") ->
                     and not PASSIVE_MARKER_ONLY_RE.search(win)
                     and not passive_readout_re.search(win)
                     and not _is_downstream_readout_only(win, sym, req_re, m.group(0))
+                    and not _is_observational_non_interventional_window(win_clean, effective_full_lower)
                 ):
                     is_perturbed = True
                     matched_context = win.strip()
                     break
 
         if is_perturbed:
-            seen.add(sym)
-            # Infer modality from context window if possible
             wl = matched_context.lower()
             modality = spec["default_modality"]
             if any(k in wl for k in ("shrna", "sirna", "knockdown", "crispri")):
@@ -1697,6 +1972,15 @@ def detect_genetic_edits(title: str, abstract: str = "", full_text: str = "") ->
                 modality = "SafeHarbor_KI_AAVS1_GAPDH_CLYBL"
             elif re.search(r"\b(?:knockout|knock-out|ko|crispr[- /]?cas9|delet\w+|ablat\w+|deficien\w+|loss\s+of)\b|-/-|−/−", wl):
                 modality = "CRISPR_Cas9_KO"
+            # R2-EARLY-01: Never assign CRISPR_Cas9_KO purely via default_modality fallback
+            # when matched_context lacks any direct KO/CRISPR/deletion/ablation/editing evidence
+            # (e.g., bare 'autoreactive T' or 'epitope' mention in an observational pathology study).
+            if modality == "CRISPR_Cas9_KO" and not re.search(
+                r"\b(?:knockout|knock-out|ko|crispr[- /]?cas\w*|delet\w+|ablat\w+|deficien\w+|loss\s+of|mutan\w+|mutation|silenc\w+|null)\b|-/-|−/−",
+                wl,
+            ):
+                continue
+            seen.add(sym)
 
             if modality in ("CRISPR_Cas9_KO", "CRISPR_Cas12a_Multiplex_KO", "CRISPR_Cas12b_Multiplex_KO", "CRISPRi_or_shRNA_Knockdown"):
                 p_class = "Loss_of_Function_KO_or_KD"
@@ -1792,6 +2076,22 @@ def _v063_classify_direction_for_sort(sentence: str) -> str:
     return "Neutral_or_NonInferior"
 
 
+def _is_hypothesis_or_speculation_sentence(sentence: str) -> bool:
+    """R2-MID-02 & R2-LEAD-06: Identify hypothesis, postulate, speculation, protocol-access, or statistical-only sentences."""
+    sl = (sentence or "").lower().strip()
+    if re.search(
+        r"\b(?:we\s+hypothesiz\w+|we\s+postulat\w+|in\s+this\s+study,\s+we\s+postulat\w+|"
+        r"suggest\s+the\s+potential\s+for|causative\s+mechanisms?\s+for\b[^.;]*\bare\s+unclear|"
+        r"previous\s+functional\s+stud\w+\s+of\b[^.;]*\bsuggested|"
+        r"creates?\s+new\s+opportunities\s+to\s+dissect|"
+        r"allows?\s+for\s+straightforward\s+surgical\s+access|"
+        r"significance\s+was\s+determined\s+as\s+compared\s+to\b[^.;]*\banova\b)\b",
+        sl,
+    ):
+        return True
+    return False
+
+
 def classify_sentence_direction_and_penalty(
     sentence: str, outcome_cat: str | None = None, target_gene: str | None = None
 ) -> tuple[str, bool]:
@@ -1805,9 +2105,17 @@ def classify_sentence_direction_and_penalty(
     - Flags sentences where a hazard endpoint increases without a decrease verb as Deleterious_or_Impaired (AT-11).
     """
     sl = sentence.lower().strip()
+    if _is_hypothesis_or_speculation_sentence(sl):
+        return "Neutral_or_NonInferior", False
+    # The comparison group's failure is not a treated-arm failure.
+    comparator = re.search(
+        r"\b(?:whereas|while|but)\s+(?:the\s+)?(?:untreated|controls?)\b[^.;]*\breject\w*\b", sl)
+    if comparator and re.search(r"\b(?:treated|treatment|intervention|normoglycemia|survived)\b", sl[:comparator.start()]):
+        return classify_sentence_direction_and_penalty(sl[:comparator.start()], outcome_cat, target_gene)
     if re.search(
         r"\b(?:not\s+(?:a\s+)?(?:statistically\s+)?significant\s+(?:increase|decrease|reduction|difference)|"
-        r"(?:did\s+not\s+(?:significantly\s+)?|failed\s+to\s+)(?:prolong|improve|increase|enhance|protect|reduce|decrease)|"
+        r"(?:did\s+not\s+(?:significantly\s+)?|failed\s+to\s+)(?:change|prolong|improve|increase|enhance|protect|reduce|decrease)|"
+        r"no\s+(?:statistically\s+)?significant\s+prolongation|"
         r"no\s+evidence\s+(?:that|of)|not\s+associated\s+with|neither\b[^.;]*\bnor)\b",
         sl,
     ) and not re.search(r"[,;]\s*(?:but|however|whereas|loss\s+of)\b", sl):
@@ -2785,6 +3093,10 @@ def _parse_quantitative_numbers_unchecked(
         flags=re.IGNORECASE,
     )
     if m_dur:
+        prefix = sentence[:m_dur.start()].lower()
+        if (re.search(r"\b(?:untreated|controls?|whereas)\b[^.;]*\breject\w*\b[^.;]*$", prefix)
+                or re.search(r"\bcultur(?:e|ed|ing)\b[^.;]*$", prefix)):
+            return None, None, None, None, "qualitative_statement", None
         val = _source_numeric_match(m_dur, 1)
         unit = m_dur.group(2).lower()
         return round(val, 2), None, None, None, unit, None
@@ -3629,6 +3941,34 @@ def validate_record_quote_and_locator_provenance(
                     )
 
 
+# Pins identify a *specific arm* in the source results. Follow-up durations,
+# failure onsets, upper bounds and assay days cannot supply a survival median.
+def _validate_graft_survival_median(pmid, arm, value, ft):
+    aid = arm["arm_id"]
+    paragraphs = ft.get("results_paragraphs") or []
+    expected = None
+    if pmid == "35559682" and aid == "lei2022_control_peg_microgels_omentum" and len(paragraphs) > 3:
+        event_days = (21, 27, 35)
+        if (arm.get("sample_size_n") == len(event_days)
+                and hashlib.sha256(paragraphs[3].encode()).hexdigest()
+                == "ee391ce689082b7d05d5a3b8487b3e81f1f935fc8e322540bff6544da149b2ed"
+                and "21, 27, and 35 days" in paragraphs[3]):
+            expected = median(event_days)
+    if pmid == "41842939" and len(paragraphs) > 2:
+        # Figure 2, paragraph 3, in source order.
+        mst = re.findall(r"\bMST\]?\s*=\s*(\d+(?:\.\d+)?)", paragraphs[2])
+        if (mst == ["13.5", "12", "24"]
+                and hashlib.sha256(paragraphs[2].encode()).hexdigest()
+                == "c0b0dfac6bf940581ee92809e39c570fea69971f28af1ae1ae7287f4bbf6ce63"):
+            expected = {
+                "pmid41842939_arm2_satm_alone": float(mst[0]),
+                "pmid41842939_arm4_unmodified_ctrl": float(mst[1]),
+                "pmid41842939_arm3_sacd47_alone": float(mst[2]),
+            }.get(aid)
+    if expected is None or _finite_numeric_evidence(value, aid) != expected:
+        raise ValueError(f"{aid}: survival median requires a matching arm-specific MST or complete event series")
+
+
 def validate_study_semantics(doc: dict[str, Any], dossier: dict[str, Any] | None = None) -> None:
     """
     Cross-field semantic validator (raising ValueError, never assert) enforcing:
@@ -3722,6 +4062,8 @@ def validate_study_semantics(doc: dict[str, Any], dossier: dict[str, Any] | None
                     f"{aid}: right-censored arm with pct_graft_surviving_at_end_of_followup={pct_end}% > 50% "
                     f"has unreached Kaplan-Meier median survival; in_vivo_graft_survival_days_median must be null (got {med_surv!r})."
                 )
+            if med_surv is not None:
+                _validate_graft_survival_median(pmid, arm, med_surv, ft)
         arm_n = arm.get("sample_size_n")
         if arm_n is not None:
             if not isinstance(arm_n, (int, float)) or isinstance(arm_n, bool) or arm_n <= 0 or arm_n > 100000:
@@ -4233,6 +4575,7 @@ def extract_atomic_effects_and_modifiers(
             else:
                 comp_x0 = "Single-arm or qualitative observation (no paired numeric control in sentence)"
 
+            eff_tier = "No_direct_specimen_observation" if _is_hypothesis_or_speculation_sentence(sent) else tier
             eff_item = {
                 "_sort_priority": sort_priority,
                 "effect_id": "",
@@ -4260,7 +4603,7 @@ def extract_atomic_effects_and_modifiers(
                     "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
                     "Z6_microenvironment_oxygen_and_vascular_niche": transplant_site,
                     "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-                    "Z8_species_age_and_sex_context": tier,
+                    "Z8_species_age_and_sex_context": eff_tier,
                 },
                 "verbatim_evidence_quote": sent,
                 "focal_arm_id": f"pmid{pmid}_arm1_primary",
@@ -4362,7 +4705,36 @@ def extract_atomic_effects_and_modifiers(
         ]
         if first_abs_is_study_aim:
             abs_sents = []
-        abs_quote = abs_sents[0] if abs_sents else ("" if first_abs_is_study_aim else _trim_quote(abstract[:280]))
+        # R2-MID-02: Prefer a Results-bearing sentence over opening background/methods prose.
+        _results_fb_re = re.compile(
+            r"\b(?:we\s+(?:profiled|identified|observed|found|show|showed|demonstrated|cataloged|prioritized|revealed|discovered|detected|measured)|"
+            r"results?\s+(?:show|showed|demonstrate|demonstrated|indicate|revealed)|enriched|significantly)\b",
+            flags=re.IGNORECASE,
+        )
+        _intro_bg_re = re.compile(
+            r"\b(?:creates?\s+new\s+opportunities|constitutes?\s+a\s+promising|is\s+characterized\s+by|has\s+not\s+been\s+clarified|remains?\s+unclear)\b",
+            flags=re.IGNORECASE,
+        )
+        results_abs_sents = [
+            s for s in abs_sents
+            if _results_fb_re.search(s) and not _is_hypothesis_or_speculation_sentence(s) and not _intro_bg_re.search(s)
+        ]
+        non_bg_abs_sents = [
+            s for s in abs_sents
+            if not _is_hypothesis_or_speculation_sentence(s) and not _intro_bg_re.search(s)
+        ]
+        if results_abs_sents:
+            abs_quote = results_abs_sents[0]
+            fb_tier = tier
+        elif non_bg_abs_sents:
+            abs_quote = non_bg_abs_sents[0]
+            fb_tier = tier
+        elif abs_sents:
+            abs_quote = abs_sents[0]
+            fb_tier = "No_direct_specimen_observation"
+        else:
+            abs_quote = "" if first_abs_is_study_aim else _trim_quote(abstract[:280])
+            fb_tier = "No_direct_specimen_observation" if _is_hypothesis_or_speculation_sentence(abs_quote) else tier
         if not abs_quote:
             bridges = {
                 "collateral_and_pleiotropic_findings": pleiotropic_findings,
@@ -4403,7 +4775,7 @@ def extract_atomic_effects_and_modifiers(
                 "Z5_cytoarchitecture_and_cluster_diameter": "Islet / beta-cell preparation",
                 "Z6_microenvironment_oxygen_and_vascular_niche": transplant_site,
                 "Z7_promoter_and_epigenetic_context": "Reported in study",
-                "Z8_species_age_and_sex_context": tier,
+                "Z8_species_age_and_sex_context": fb_tier,
             },
             "verbatim_evidence_quote": abs_quote,
             "focal_arm_id": f"pmid{pmid}_arm1_primary",
@@ -4449,6 +4821,484 @@ CONFIRMED_NARRATIVE_REVIEW_PMIDS: frozenset[str] = frozenset({
 })
 
 
+# Source review of single summary arms. These describe *extracted* material,
+# not every specimen discussed in an article. Separate donor panels, human
+# reagents, variants, sequencing references and clinical background do not
+# turn a rodent experiment into a human experiment.
+_RODENT_LINE = "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1"
+_REVIEWED_SOURCES = {
+    **dict.fromkeys((
+        "16984975", "19168596", "22442301", "25126749", "26867900", "29184000",
+        "30939192", "31023625", "34954144", "36651294", "38019082", "38503901", "42873223",
+    ), _RODENT_LINE),
+    **dict.fromkeys((
+        "19450229", "21458857", "26308506", "28883507", "29230270", "32253240",
+        "33135383", "41563441", "9112357", "9734483",
+    ), "Rodent_Primary_Islet"),
+    "26857703": "Porcine_Primary_Islet",
+    "42856627": "hPSC_Derived_Unspecified_Line",
+}
+
+# Each mixed panel is keyed by section and the start offset in that section.
+# F is a figure caption, R is a results paragraph and A is the abstract.
+# Columns list human or joint, animal-only, then non-specimen observations.
+_MIXED_PANELS = {
+    "19336676": ("Human islets, INS-1E and rat cells",
+                 "F3:0 R0:257", "F2:0 F3:235 F4:0 F5:0 F5:975 F5:1091", ""),
+    "20071599": ("Human islets and cross-species assays",
+                 "R0:0 R3:254 R4:634", "F1:1660 F2:1120 F3:987 R4:533", "R0:423"),
+    "23737756": ("Human islets and INS-1E",
+                 "F0:493 F1:0 R3:0", "R10:765 F4:387 F6:294 F7:589 R12:365", ""),
+    "25969539": ("Human and mouse preparations",
+                 "F0:69", "F5:276 F7:0 R2:1506 R4:125 R4:213 R4:603 R6:210", ""),
+    "26276263": ("Human donor islets and INS-1E",
+                 "A:469", "", "A:1259"),
+    "30567413": ("Human islet transcriptomics",
+                 "F0:712 F1:183 F0:440 F0:611", "F3:645 F4:64 F4:255 F4:181", ""),
+    "32432213": ("Human pancreas and islet preparations",
+                 "F0:635 F2:819 F2:1230 F2:1353 F2:1660", "F10:2782 F10:3991", "F12:1754"),
+    "32847508": ("Human islet and INS-1E transcriptomics",
+                 "F0:0 R1:1160 R1:1533", "R0:460", "F0:428 R1:447 R1:833 R1:1038"),
+    "36823211": ("Human donor histology",
+                 "F0:242 F0:416", "F0:678 F0:1157 F0:1240 F1:0 F1:228 F1:341", ""),
+    "38005341": ("THP-1 macrophages, non-islet",
+                 "F1:235", "", "F13:0 F13:372 F13:480 F13:719 F13:835 F13:1012 F13:1239"),
+    "38246588": ("HEK293T cells, non-islet",
+                 "F3:722", "F2:451 F4:170 F4:650 F4:922 F2:738 F4:0 R0:0", ""),
+    "39571901": ("Human islet dataset and mouse groups",
+                 "F0:0", "F0:417 F0:575 F2:382 F2:523 F2:623 F2:727 F2:811", ""),
+    "39866963": ("Human islet kinetics",
+                 "R21:0", "R9:752 F2:565 R7:0", "F7:656 R6:200 R6:751 R6:1054"),
+}
+
+
+def _panel_key(span):
+    parts = re.fullmatch(
+        r"(?:abstract|fulltext_data_sections\.(?:figure_legends\[(\d+)\]\.caption|results_paragraphs\[(\d+)\]))"
+        r"\[(\d+):\d+\]\|norm=exact", span)
+    if not parts:
+        raise ValueError("Mixed-species review requires an exact source span")
+    fig, result, start = parts.groups()
+    section = f"F{fig}" if fig else f"R{result}" if result else "A"
+    return f"{section}:{start}"
+
+
+_REVIEWED_WINDOWS = {
+    ("12107727", "abstract[916:1124]|norm=exact"): "Treated viability at 20 days, control rejection within 14 days",
+    ("21458857", "abstract[892:1062]|norm=exact"): "Control rejection within 20 days",
+    ("40042033", "abstract[1141:1275]|norm=exact"): "Culture up to 8 days",
+    ("9541172", "abstract[758:850]|norm=exact"): None,
+    ("19492079", "fulltext_data_sections.results_paragraphs[0][528:685]|norm=exact"): "Culture for 24 hours",
+    ("38766166", "fulltext_data_sections.figure_legends[0].caption[0:279]|norm=exact"): "Pre-treatment for 2 hours",
+    ("39866963", "fulltext_data_sections.results_paragraphs[7][0:259]|norm=exact"): "Culture for 2 days",
+    **{("41951603", f"fulltext_data_sections.figure_legends[0].caption[{span}]|norm=exact"): "Culture for 24 hours"
+       for span in ("0:241", "242:509", "510:660")},
+}
+
+
+# Independent full-dossier adjudication of the 134 Ring-1 classification
+# disagreements (DEC-166 Round-2 closure; plus porcine xenograft 40654881).
+# Each entry maps PMID -> (verified_cell_source_class, verified_fidelity_tier).
+_REVIEWED_ADJUDICATED_134: dict[str, tuple[str, str]] = {
+    "1370298": ('NonIslet_Immune_Endothelial_or_Hematopoietic_Model', 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'),
+    "8932998": ('NonIslet_Immune_Endothelial_or_Hematopoietic_Model', 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'),
+    "9084973": ('NonIslet_Immune_Endothelial_or_Hematopoietic_Model', 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'),
+    "10907121": ('NonIslet_Immune_Endothelial_or_Hematopoietic_Model', 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'),
+    "11352674": ('NonIslet_Immune_Endothelial_or_Hematopoietic_Model', 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'),
+    "12021098": ('NonIslet_Immune_Endothelial_or_Hematopoietic_Model', 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'),
+    "12526055": ('NonIslet_Immune_Endothelial_or_Hematopoietic_Model', 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'),
+    "15479464": ('Porcine_Primary_Islet', 'Tier_4_Rodent_or_Xenogeneic_Only'),
+    "16236123": ('NonIslet_Immune_Endothelial_or_Hematopoietic_Model', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "16520917": ('Unspecified_In_Source_Abstract', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "18071001": ('Primary_Human_Islet', 'Tier_1_Human_InVivo'),
+    "18696046": ('Primary_Human_Islet', 'Tier_1_Human_InVivo'),
+    "19641142": ('Primary_Human_Islet', 'Tier_1_Human_InVivo'),
+    "20357361": ('NonIslet_Immune_Endothelial_or_Hematopoietic_Model', 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'),
+    "20536387": ('Unspecified_In_Source_Abstract', 'Tier_4_Rodent_or_Xenogeneic_Only'),
+    "20699420": ('Primary_Human_Islet', 'Tier_1_Human_InVivo'),
+    "20836749": ('Unspecified_In_Source_Abstract', 'Tier_1_Human_InVivo'),
+    "21289206": ('Primary_Human_Islet', 'Tier_1_Human_InVivo'),
+    "23086037": ('NonIslet_Immune_Endothelial_or_Hematopoietic_Model', 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'),
+    "24584071": ('Unspecified_In_Source_Abstract', 'Tier_1_Human_InVivo'),
+    "24658304": ('Primary_Human_Islet', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "26179209": ('Porcine_Primary_Islet', 'Tier_4_Rodent_or_Xenogeneic_Only'),
+    "26493188": ('NonIslet_Immune_Endothelial_or_Hematopoietic_Model', 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'),
+    "26916086": ('Mixed_Species', 'Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse'),
+    "28655312": ('Unspecified_In_Source_Abstract', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "28938416": ('Primary_Human_Islet', 'Tier_1_Human_InVivo'),
+    "29429978": ('NonIslet_Immune_Endothelial_or_Hematopoietic_Model', 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'),
+    "29490276": ('Unspecified_In_Source_Abstract', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "30181214": ('Unspecified_In_Source_Abstract', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "30503261": ('iPSC_healthy_donor', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "30778232": ('Mixed_Species', 'Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse'),
+    "30865899": ('Primary_Human_Islet', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "31068696": ('hPSC_Derived_Unspecified_Line', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "32467243": ('Mixed_Species', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "32485672": ('Mixed_Species', 'Tier_1_Human_InVivo'),
+    "33891607": ('Human_NonIslet_Immortalized_Cell_Line', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "34344789": ('iPSC_healthy_donor', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "34434861": ('NonIslet_Immune_Endothelial_or_Hematopoietic_Model', 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'),
+    "34861146": ('hPSC_Derived_Unspecified_Line', 'Tier_1_Human_InVivo'),
+    "35243521": ('Mixed_Species', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "35955956": ('Mixed_Species', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "36347424": ('Rodent_Primary_Islet', 'Tier_4_Rodent_or_Xenogeneic_Only'),
+    "36497105": ('hESC', 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'),
+    "36572684": ('Mixed_Species', 'Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse'),
+    "36863336": ('NHP_Primary_Islet', 'Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse'),
+    "36961507": ('NonIslet_Immune_Endothelial_or_Hematopoietic_Model', 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'),
+    "37017294": ('hPSC_Derived_Unspecified_Line', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "37396167": ('Rodent_Primary_Islet', 'Tier_4_Rodent_or_Xenogeneic_Only'),
+    "37877672": ('Rodent_Primary_Islet', 'Tier_4_Rodent_or_Xenogeneic_Only'),
+    "38015847": ('Rodent_Primary_Islet', 'Tier_4_Rodent_or_Xenogeneic_Only'),
+    "38027145": ('Primary_Human_Islet', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "38684699": ('hPSC_Derived_Unspecified_Line', 'Tier_1_Human_InVivo'),
+    "38975343": ('Mixed_Species', 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'),
+    "39419452": ('hPSC_Derived_Unspecified_Line', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "40072094": ('Porcine_Primary_Islet', 'Tier_4_Rodent_or_Xenogeneic_Only'),
+    "40654881": ('Porcine_Primary_Islet', 'Tier_4_Rodent_or_Xenogeneic_Only'),
+    "40664317": ('Mixed_Species', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "40790268": ('Mixed_Species', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "41020949": ('Unspecified_In_Source_Abstract', 'Tier_1_Human_InVivo'),
+    "41199860": ('Rodent_Primary_Islet', 'Tier_4_Rodent_or_Xenogeneic_Only'),
+    "41291239": ('iPSC_healthy_donor', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "41680134": ('Mixed_Species', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "41746845": ('NonIslet_Immune_Endothelial_or_Hematopoietic_Model', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "41779871": ('Mixed_Species', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "41782826": ('Mixed_Species', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "41945357": ('iPSC_healthy_donor', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "42523425": ('iPSC_healthy_donor', 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'),
+    "42827453": ('NonIslet_Immune_Endothelial_or_Hematopoietic_Model', 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'),
+    # R2-MID-01 & R2-MID-03: Mixed-species studies requiring per-effect tier resolution
+    "19459803": ('Mixed_Species', 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'),
+    "29844327": ('Mixed_Species', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+    "33042009": ('Mixed_Species', 'Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse'),
+}
+
+# Four narrative reviews / commentary previews uncovered during the 134-study
+# dossier audit (R2-SCORE-04): explicitly marked Review_or_Commentary / included=False
+# so they are excluded from empirical study denominators (618/600), cross-study graph,
+# and Layer-1 supporting_pmids, while preserving raw 642-record structural inventory
+# (arms/effects retained at Z8='No_direct_specimen_observation').
+_ZERO_WEIGHT_NONEMPIRICAL_REVIEWS: frozenset[str] = frozenset({"19203089", "33299929", "36884282", "40987274"})
+
+# R2-MID-01 / R2-MID-02 / R2-MID-03: Per-panel (pmid, span) overrides for mixed-species
+# and hypothesis/background observations so study-max human tiers are NEVER stamped onto
+# murine panels, statistical boilerplate, or hypothesis/speculation prose.
+# Tuple format: (material_label, effect_tier, forced_direction_or_None)
+_REVIEWED_EFFECT_PANEL_TIERS: dict[tuple[str, str], tuple[str, str, str | None]] = {
+    # PMID 32485672: Mixed human EHR + mouse Slc30a8 KO + hypothesis/speculation
+    ("32485672", "abstract[43:158]|norm=exact"): ("Prior human T2D genetics background", "No_direct_specimen_observation", "Neutral_or_NonInferior"),
+    ("32485672", "abstract[159:374]|norm=exact"): ("Slc30a8 KO mice (rodent panel)", _ANIMAL_TIER, None),
+    ("32485672", "abstract[375:661]|norm=exact"): ("Author hypothesis (non-measured)", "No_direct_specimen_observation", "Neutral_or_NonInferior"),
+    ("32485672", "abstract[662:992]|norm=exact"): ("Human EHR observational genetics cohort", "Tier_1_Human_InVivo", None),
+    ("32485672", "abstract[1136:1325]|norm=exact"): ("Slc30a8 KO mice (rodent panel)", _ANIMAL_TIER, None),
+    ("32485672", "abstract[1326:1456]|norm=exact"): ("Young Slc30a8 KO mice (rodent panel)", _ANIMAL_TIER, None),
+    ("32485672", "abstract[1457:1585]|norm=exact"): ("Young Slc30a8 KO mice developmental summary", _ANIMAL_TIER, None),
+    ("32485672", "abstract[1586:1720]|norm=exact"): ("Author speculation on ZnT8 inhibitors (non-measured)", "No_direct_specimen_observation", "Neutral_or_NonInferior"),
+    # PMID 29844327: Mixed NOD mouse islets + human IFN-gamma cytokine-only (Tier_3, NOT Tier_2B)
+    ("29844327", "fulltext_data_sections.results_paragraphs[0][1081:1316]|norm=exact"): ("NOD mice beta cells (rodent panel)", _ANIMAL_TIER, None),
+    ("29844327", "fulltext_data_sections.results_paragraphs[5][1175:1345]|norm=exact"): ("NOD mouse islets cytokine culture (rodent panel)", _ANIMAL_TIER, None),
+    ("29844327", "fulltext_data_sections.results_paragraphs[10][795:907]|norm=exact"): ("Primary human islets + IFN-gamma cytokine (Tier_3)", _HUMAN_CELL_TIER, None),
+    ("29844327", "fulltext_data_sections.results_paragraphs[10][908:988]|norm=exact"): ("Primary human islets + IFN-gamma cytokine (Tier_3)", _HUMAN_CELL_TIER, None),
+    ("29844327", "fulltext_data_sections.figure_legends[1].caption[726:818]|norm=exact"): ("NOD mice beta cells (rodent panel)", _ANIMAL_TIER, None),
+    ("29844327", "fulltext_data_sections.figure_legends[1].caption[0:77]|norm=exact"): ("NOD mice insulitis progression (rodent panel)", _ANIMAL_TIER, None),
+    ("29844327", "fulltext_data_sections.figure_legends[1].caption[1144:1280]|norm=exact"): ("Statistical method note (One-Way ANOVA)", "No_direct_specimen_observation", "Neutral_or_NonInferior"),
+    ("29844327", "fulltext_data_sections.figure_legends[3].caption[0:50]|norm=exact"): ("Mouse beta cells + IFN-gamma (rodent panel)", _ANIMAL_TIER, None),
+    # PMID 19459803: Mouse intraportal allo-islets (Tier_4) + human islets in human whole blood IBMIR (Tier_2B) + background/postulate
+    ("19459803", "abstract[0:161]|norm=exact"): ("Background clinical IBMIR rationale", "No_direct_specimen_observation", "Neutral_or_NonInferior"),
+    ("19459803", "abstract[300:529]|norm=exact"): ("Author postulate (non-measured)", "No_direct_specimen_observation", "Neutral_or_NonInferior"),
+    ("19459803", "abstract[618:729]|norm=exact"): ("Mouse intraportal allo-islet transplant (rodent panel)", _ANIMAL_TIER, None),
+    ("19459803", "abstract[730:824]|norm=exact"): ("Mouse intraportal allo-islet transplant (rodent panel)", _ANIMAL_TIER, None),
+    ("19459803", "abstract[825:977]|norm=exact"): ("Mouse intraportal allo-islet transplant (rodent panel)", _ANIMAL_TIER, None),
+    ("19459803", "abstract[978:1102]|norm=exact"): ("Human islets in human whole blood IBMIR assay (Tier_2B)", "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture", None),
+    ("19459803", "abstract[1103:1224]|norm=exact"): ("Mouse intraportal allo-islet conclusion (rodent panel)", _ANIMAL_TIER, None),
+    # PMID 33042009: Observational NOD mouse IF (Tier_4) + human T1D pancreas biopsy IF (Tier_3 fixed tissue)
+    ("33042009", "fulltext_data_sections.results_paragraphs[3][767:899]|norm=exact"): ("NOD mouse pancreas immunofluorescence (rodent panel)", _ANIMAL_TIER, None),
+    ("33042009", "fulltext_data_sections.results_paragraphs[3][953:1080]|norm=exact"): ("NOD mouse pancreas immunofluorescence (rodent panel)", _ANIMAL_TIER, None),
+    ("33042009", "fulltext_data_sections.results_paragraphs[3][1081:1239]|norm=exact"): ("NOD mouse pancreas immunofluorescence (rodent panel)", _ANIMAL_TIER, None),
+    ("33042009", "fulltext_data_sections.results_paragraphs[18][248:396]|norm=exact"): ("Human T1D donor pancreas fixed-tissue IF (Tier_3)", _HUMAN_CELL_TIER, None),
+    ("33042009", "fulltext_data_sections.figure_legends[0].caption[73:219]|norm=exact"): ("NOD mouse pancreas immunofluorescence (rodent panel)", _ANIMAL_TIER, None),
+    ("33042009", "fulltext_data_sections.figure_legends[0].caption[401:583]|norm=exact"): ("NOD mouse pancreas immunofluorescence (rodent panel)", _ANIMAL_TIER, None),
+    ("33042009", "fulltext_data_sections.figure_legends[0].caption[584:805]|norm=exact"): ("NOD mouse pancreas immunofluorescence (rodent panel)", _ANIMAL_TIER, None),
+    ("33042009", "fulltext_data_sections.figure_legends[1].caption[618:911]|norm=exact"): ("NOD mouse pancreas immunofluorescence (rodent panel)", _ANIMAL_TIER, None),
+    # PMID 24584071: Human germline SLC30A8 variants + prior mouse Slc30a8 KO background
+    ("24584071", "abstract[0:170]|norm=exact"): ("Background target-validation rationale", "No_direct_specimen_observation", "Neutral_or_NonInferior"),
+    ("24584071", "abstract[869:1033]|norm=exact"): ("Prior mouse Slc30a8 KO literature background", "No_direct_specimen_observation", "Neutral_or_NonInferior"),
+    # PMID 19641142: Background sentence
+    ("19641142", "abstract[162:229]|norm=exact"): ("Background disease-mechanism statement", "No_direct_specimen_observation", "Neutral_or_NonInferior"),
+    # PMID 41779871: Mouse fetal pancreas Tet2/3 DKO (Tier_4) + human GDM umbilical arterial blood GABA (Tier_3 observational)
+    ("41779871", "abstract[0:191]|norm=exact"): ("Background GDM rationale", "No_direct_specimen_observation", "Neutral_or_NonInferior"),
+    ("41779871", "abstract[192:451]|norm=exact"): ("Mouse fetal pancreatic islets (rodent panel)", _ANIMAL_TIER, None),
+    ("41779871", "abstract[452:654]|norm=exact"): ("Mouse pancreas-specific Tet2/3 DKO (rodent panel)", _ANIMAL_TIER, None),
+    ("41779871", "abstract[655:741]|norm=exact"): ("Mouse Tet2/3 DKO pancreatic GABA (rodent panel)", _ANIMAL_TIER, None),
+    ("41779871", "abstract[1154:1242]|norm=exact"): ("Human GDM umbilical arterial cord blood GABA (observational)", _HUMAN_CELL_TIER, None),
+    ("41779871", "abstract[1243:1488]|norm=exact"): ("Mouse fetal islet GABA-SST summary (rodent panel)", _ANIMAL_TIER, None),
+}
+
+
+def _infer_effect_level_tier_and_material(
+    pmid: str,
+    eff: dict[str, Any],
+    study_source: str,
+    study_tier: str,
+) -> tuple[str, str, str | None]:
+    """Resolve per-effect biological fidelity tier so mouse/statistical/hypothesis panels never inherit human study-max."""
+    span = eff.get("source_span") or ""
+    if (pmid, span) in _REVIEWED_EFFECT_PANEL_TIERS:
+        return _REVIEWED_EFFECT_PANEL_TIERS[(pmid, span)]
+    q = (eff.get("verbatim_evidence_quote") or "").strip()
+    ql = q.lower()
+    if _is_hypothesis_or_speculation_sentence(ql) or is_stat_boilerplate(q):
+        return "Non-measured hypothesis, background, or statistical note", "No_direct_specimen_observation", "Neutral_or_NonInferior"
+    # General mixed-species mouse-panel guard: if effect text mentions mice/rats/rodent models
+    # without any human specimen/patient mention, cap effect tier to Tier_4 rodent.
+    has_rodent_cue = bool(
+        re.search(
+            r"\b(?:nod\s+mice|slc30a8\s+ko\s+mice|mouse\s+(?:β|beta)[- ]cells?|mouse\s+islets?|"
+            r"mice\s+receiving|from\s+each\s+mouse|in\s+(?:young\s+and\s+adult\s+)?(?:diabetic\s+)?mice|"
+            r"murine\s+(?:islets?|beta[- ]cells?)|rat\s+islets?|ins-?1e?|min-?6|nit-?1)\b",
+            ql,
+        )
+    )
+    has_human_cue = bool(
+        re.search(
+            r"\b(?:human|humans|patient|patients|cadaveric|donor|donors|hesc|hipsc|ipsc|sc-islet|sc-beta|endoc|humanized)\b",
+            ql,
+        )
+    )
+    if has_rodent_cue and not has_human_cue and study_tier != _ANIMAL_TIER:
+        return "Rodent preparation (per-effect species guard)", _ANIMAL_TIER, None
+    return study_source, study_tier, None
+
+
+def validate_nonislet_stage_consistency(doc: dict[str, Any]) -> None:
+    """R2-MID-05: Forbid NonIslet arms from retaining Primary_Mature_Islet differentiation stage."""
+    for arm in doc.get("arms", []):
+        g1 = arm.get("gate1_substrate_and_differentiation") or {}
+        sc = g1.get("cell_source_class")
+        st = g1.get("canonical_differentiation_stage_evaluated")
+        if sc in _NON_ISLET_CELL_CLASSES and st == "Primary_Mature_Islet":
+            raise ValueError(
+                f"{arm.get('arm_id')}: non-islet cell_source_class {sc!r} cannot retain "
+                f"canonical_differentiation_stage_evaluated='Primary_Mature_Islet'"
+            )
+
+
+def _apply_material_and_outcome_review(record):
+    pmid = str(record["study_metadata"]["pmid"])
+    mixed = _MIXED_PANELS.get(pmid)
+    adj134 = _REVIEWED_ADJUDICATED_134.get(pmid)
+    if pmid in _ZERO_WEIGHT_NONEMPIRICAL_REVIEWS:
+        # R2-SCORE-04: Mark narrative reviews consistently as Review_or_Commentary / included=False
+        # so empirical denominators exclude them (618/600) while preserving structural inventory.
+        record["study_metadata"]["source_text_type"] = "Review_or_Commentary"
+        record["study_metadata"]["max_biological_fidelity_tier"] = _ANIMAL_TIER
+        record["study_metadata"]["evidence_scope_limits"] = (
+            "NON_EMPIRICAL_REVIEW_OR_COMMENTARY: Zero-weighted narrative review/commentary "
+            "(excluded from empirical denominators 618 active / 600 strict peer-reviewed, cross-study graph, "
+            "and Layer-1 supporting_pmids; structural arms/effects retained at Z8='No_direct_specimen_observation' "
+            "for raw 642-record auditability)."
+        )
+        record["screening_decision"]["included"] = False
+        record["screening_decision"]["exclusion_reason"] = "Review_Editorial_or_Commentary"
+        for arm in record["arms"]:
+            sub = arm["gate1_substrate_and_differentiation"]
+            sub["cell_source_class"] = "Unspecified_In_Source_Abstract"
+            sub["cell_line_id"] = None
+            sub["canonical_differentiation_stage_evaluated"] = None
+            arm["gate2_3_4_genetic_and_epitope_edits"] = []
+        for eff in record["atomic_effects"]:
+            context = eff["conditioning_context_Z"]
+            context["Z1_developmental_stage_and_timing"] = None
+            context["Z2_genetic_background_and_allelic_dose"] = "Narrative review or commentary (zero specimen weight)"
+            context["Z8_species_age_and_sex_context"] = "No_direct_specimen_observation"
+            eff["contrast_metadata"]["population_or_model"] = "Narrative review or commentary (No_direct_specimen_observation)"
+    elif pmid in _ZERO_WEIGHT_COMPUTATIONAL_NONEMPIRICAL_PMIDS and record["arms"]:
+        # R2-SCORE-01 (39266581 ODE simulation) & R2-LEAD-05 (39919147 gcPCA methods paper)
+        record["study_metadata"]["max_biological_fidelity_tier"] = _ANIMAL_TIER
+        if pmid == "39266581":
+            record["study_metadata"]["evidence_scope_limits"] = (
+                "NON_EMPIRICAL_COMPUTATIONAL_SIMULATION: Mathematical ODE tipping-point simulation re-plotting "
+                "prior literature data; zero empirical weight in Layer-1 scoring and excluded from target counter_evidence_pmids."
+            )
+            comp_label = "Computational ODE simulation (non-empirical; No_direct_specimen_observation)"
+            comp_focal = "Computational ODE inflammation tipping-point model (non-empirical simulation)"
+        else:
+            record["study_metadata"]["evidence_scope_limits"] = (
+                "NON_EMPIRICAL_COMPUTATIONAL_METHODOLOGY: Generalized contrastive PCA (gcPCA) algorithm methodology "
+                "evaluated on rat hippocampus, face images, and public GSE153855 human islet scRNA-seq; zero empirical intervention weight."
+            )
+            comp_label = "Computational methodology / secondary analysis (No_direct_specimen_observation)"
+            comp_focal = "Generalized_Contrastive_PCA_Algorithm_Methodology"
+        for arm in record["arms"]:
+            sub = arm["gate1_substrate_and_differentiation"]
+            sub["cell_source_class"] = "Unspecified_In_Source_Abstract"
+            sub["cell_line_id"] = None
+            sub["canonical_differentiation_stage_evaluated"] = None
+            arm["gate2_3_4_genetic_and_epitope_edits"] = []
+            arm["gate2_3_4_genetic_and_epitope_edits"] = []
+        for eff in record["atomic_effects"]:
+            eff["effect_direction"] = "Neutral_or_NonInferior"
+            eff["secretome_or_differentiation_penalty_observed"] = False
+            eff["focal_factor_X"] = comp_focal
+            if pmid == "39919147":
+                eff["outcome_domain"] = "Assay_Instrument_Calibration_or_Biophysical_Method"
+            context = eff["conditioning_context_Z"]
+            context["Z1_developmental_stage_and_timing"] = None
+            context["Z2_genetic_background_and_allelic_dose"] = comp_label
+            context["Z8_species_age_and_sex_context"] = "No_direct_specimen_observation"
+            eff["contrast_metadata"]["population_or_model"] = comp_label
+    elif adj134 and record["arms"]:
+        source, tier = adj134
+        record["study_metadata"]["max_biological_fidelity_tier"] = tier
+        for arm in record["arms"]:
+            sub = arm["gate1_substrate_and_differentiation"]
+            old_source = sub.get("cell_source_class")
+            sub["cell_source_class"] = source
+            if (
+                old_source != source
+                or source not in ("hESC", "iPSC_healthy_donor", "iPSC_T1D_or_LADA_patient", "CiPSC_chemically_induced", _RODENT_LINE)
+                or (source.startswith("iPSC_") and sub.get("cell_line_id") in ("HUES8", "WA01", "H1", "MEL1", "CyT49"))
+            ):
+                sub["cell_line_id"] = None
+            if pmid == "36497105" and source == "hESC":
+                sub["cell_line_id"] = "MEL1"
+        for eff in record["atomic_effects"]:
+            material, effect_tier, forced_dir = _infer_effect_level_tier_and_material(pmid, eff, source, tier)
+            context = eff["conditioning_context_Z"]
+            context["Z2_genetic_background_and_allelic_dose"] = material
+            context["Z8_species_age_and_sex_context"] = effect_tier
+            eff["contrast_metadata"]["population_or_model"] = f"{material} ({effect_tier})"
+            if forced_dir is not None:
+                eff["effect_direction"] = forced_dir
+                eff["secretome_or_differentiation_penalty_observed"] = False
+    source = "Mixed_Species" if mixed else _REVIEWED_SOURCES.get(pmid)
+    if source and record["arms"]:
+        tier = _HUMAN_CELL_TIER if mixed or pmid == "42856627" else _ANIMAL_TIER
+        record["study_metadata"]["max_biological_fidelity_tier"] = tier
+        for arm in record["arms"]:
+            sub = arm["gate1_substrate_and_differentiation"]
+            sub["cell_source_class"] = source
+            if source != _RODENT_LINE:
+                sub["cell_line_id"] = None
+            if mixed:
+                arm["arm_label"] = f"Mixed-species summary including {mixed[0]} and rodent material, see individual observations"
+        for eff in record["atomic_effects"]:
+            material, effect_tier = source, tier
+            if mixed:
+                label, human, animal, indirect = mixed
+                key = _panel_key(eff["source_span"])
+                if key in indirect.split():
+                    material, effect_tier = "Interpretation, method or model", "No_direct_specimen_observation"
+                elif key in human.split():
+                    material = label
+                elif pmid == "20071599" and key == "R4:533":
+                    material, effect_tier = "Porcine islets with human immune cells", _ANIMAL_TIER
+                elif key in animal.split():
+                    material, effect_tier = "Rodent preparation", _ANIMAL_TIER
+                else:
+                    raise ValueError(f"{pmid}: unreviewed mixed-species source panel {key}")
+            context = eff["conditioning_context_Z"]
+            context["Z2_genetic_background_and_allelic_dose"] = material
+            context["Z8_species_age_and_sex_context"] = effect_tier
+            eff["contrast_metadata"]["population_or_model"] = f"{material} ({effect_tier})"
+
+    # R2-EARLY-01: Clear fabricated CRISPR_Cas9_KO arm edits and focal-factor KO stamps on observational studies
+    if pmid in _OBSERVATIONAL_NON_INTERVENTIONAL_PMIDS:
+        for arm in record.get("arms", []):
+            arm["gate2_3_4_genetic_and_epitope_edits"] = []
+        for eff in record.get("atomic_effects", []):
+            fx = str(eff.get("focal_factor_X") or "")
+            if "CRISPR_Cas9_KO" in fx:
+                gene_prefix = fx.split("(")[0].strip()
+                if pmid in ("24584071", "41020949"):
+                    eff["focal_factor_X"] = f"{gene_prefix} (Observational human germline LoF variant association — non-interventional)"
+                else:
+                    eff["focal_factor_X"] = f"{gene_prefix} (Observational islet histology/expression — non-interventional)"
+
+    # R2-EARLY-03: Document normative Tier-1 / Tier-2B study-design scope limits
+    if pmid in _TIER1_OBSERVATIONAL_SCOPE_NOTES and not record["study_metadata"].get("evidence_scope_limits"):
+        record["study_metadata"]["evidence_scope_limits"] = _TIER1_OBSERVATIONAL_SCOPE_NOTES[pmid]
+
+    # R2-LEAD-06: Intramuscular protocol 42044039 site and surgical-access rationale
+    if pmid == "42044039":
+        for arm in record.get("arms", []):
+            niche_420 = arm.get("gate5_engraftment_niche") or {}
+            niche_420["transplant_site"] = "Intramuscular_Forearm_or_Rectus"
+        for eff in record.get("atomic_effects", []):
+            eff["conditioning_context_Z"]["Z6_microenvironment_oxygen_and_vascular_niche"] = "Intramuscular_Forearm_or_Rectus"
+            if "straightforward surgical access" in (eff.get("verbatim_evidence_quote") or "").lower():
+                eff["effect_direction"] = "Neutral_or_NonInferior"
+                eff["secretome_or_differentiation_penalty_observed"] = False
+                eff["focal_factor_X"] = "Intramuscular_Transplantation_Protocol_Access_Rationale"
+                eff["outcome_domain"] = "Assay_Instrument_Calibration_or_Biophysical_Method"
+                eff["conditioning_context_Z"]["Z8_species_age_and_sex_context"] = "No_direct_specimen_observation"
+                eff["contrast_metadata"]["population_or_model"] = "Protocol surgical-access rationale (No_direct_specimen_observation)"
+
+    # R2-LEAD-08: Annotate chimeric human-TCR / murine-5KC hybridoma effector reporter on PMID 36497105
+    if pmid == "36497105":
+        hybrid_note = (
+            "CHIMERIC_EFFECTOR_REPORTER_PROVENANCE: Human MEL1 hESC-derived HLA-A*02:01 sBCs co-cultured with "
+            "immortalized murine 5KC T-cell hybridoma transductants expressing human T1D donor TCR alpha/beta "
+            "(secreting mouse IL-2); all 8 extracted Figs 1-3 effects are Neutral_or_NonInferior (0.0 directional weight)."
+        )
+        record["study_metadata"]["evidence_scope_limits"] = hybrid_note
+        for eff in record.get("atomic_effects", []):
+            z3 = eff["conditioning_context_Z"].get("Z3_immune_effector_and_stressor_pathway") or ""
+            if "5KC" not in z3:
+                eff["conditioning_context_Z"]["Z3_immune_effector_and_stressor_pathway"] = (
+                    f"{z3} [Chimeric effector: human T1D TCR alpha/beta in murine 5KC T-cell hybridoma reporter]"
+                ).strip()
+            eff["effect_notes"] = hybrid_note
+
+    # R2-IIPB-04: Replace overclaiming 'glycemic cure' parenthetical on humanized-mouse amelioration study 37043559
+    if pmid == "37043559":
+        for eff in record.get("atomic_effects", []):
+            for field in ("outcome_variable_Y", "comparator_X0", "focal_factor_X"):
+                val = eff.get(field)
+                if isinstance(val, str) and "InVivo glycemic cure context" in val:
+                    eff[field] = val.replace(
+                        "InVivo glycemic cure context",
+                        "InVivo diabetes amelioration in humanized mice context",
+                    )
+
+    # R2-MID-05: Clear stale Primary_Mature_Islet stage on NonIslet/Unspecified arms (and iPSC 30853558)
+    arms_stage_cleared: set[str] = set()
+    for arm in record.get("arms", []):
+        sub = arm.get("gate1_substrate_and_differentiation") or {}
+        sc = sub.get("cell_source_class")
+        st = sub.get("canonical_differentiation_stage_evaluated")
+        if (sc in _NON_ISLET_OR_UNSPECIFIED_CLASSES and st == "Primary_Mature_Islet") or (
+            pmid == "30853558" and st == "Primary_Mature_Islet"
+        ):
+            sub["canonical_differentiation_stage_evaluated"] = None
+            arms_stage_cleared.add(arm.get("arm_id") or "")
+    if arms_stage_cleared:
+        for eff in record.get("atomic_effects", []):
+            if eff.get("focal_arm_id") in arms_stage_cleared:
+                if eff["conditioning_context_Z"].get("Z1_developmental_stage_and_timing") == "Primary_Mature_Islet":
+                    eff["conditioning_context_Z"]["Z1_developmental_stage_and_timing"] = None
+
+    # A duration in the comparison group or an assay window is not a
+    # treatment mean, nor an event time in the treatment group.
+    for eff in record["atomic_effects"]:
+        key = (pmid, eff.get("source_span"))
+        if key not in _REVIEWED_WINDOWS:
+            continue
+        direction, penalty = eff["effect_direction"], eff["secretome_or_differentiation_penalty_observed"]
+        if pmid in {"21458857", "40042033", "9541172"}:
+            direction, penalty = classify_sentence_direction_and_penalty(eff["verbatim_evidence_quote"])
+        elif pmid == "12107727":
+            direction, penalty = "Protective_or_Improved", False
+            eff["direction_adjudication_method"] = "source_adjudicated_curated_override"
+        eff.update(effect_direction=direction, secretome_or_differentiation_penalty_observed=penalty,
+                   treatment_mean=None, measurement_unit="qualitative_statement",
+                   statistic_type="qualitative_statement_only",
+                   censoring_note="No treatment event time reported")
+        eff["contrast_metadata"].update(timepoint=_REVIEWED_WINDOWS[key], units="qualitative_statement",
+                                        contrast_type="qualitative_statement_only")
+
+
 def _apply_bibliographic_evidence_scope(record: dict, dossier: dict) -> None:
     """Reviews are bibliography/context, never independent experimental arms.
 
@@ -4477,7 +5327,53 @@ def _apply_bibliographic_evidence_scope(record: dict, dossier: dict) -> None:
     record["cross_study_discovery_bridges"] = {key: [] for key in record.get("cross_study_discovery_bridges", {})}
 
 
-def extract_one_dossier(dossier: dict[str, Any]) -> dict[str, Any]:
+# Ring-1 study export v0.5. These SHA-256 digests cover original source
+# dossier bytes, never extracted predictions. This is the review queue for
+# 134 historical records where the two substrate classifiers disagree.
+# The old labels are unadjudicated. Recompute them only for exact historical
+# inputs, keeping all other extraction, provenance and validation rules live.
+# Remove the corresponding entry when the source is adjudicated.
+_UNREVIEWED_V05_DOSSIERS: dict[str, str] = {}
+
+
+def _matches_unreviewed_v05_source(dossier: dict, sections: dict) -> bool:
+    """New or changed sources always use the current material classifier."""
+    pmid = str(dossier.get("pmid", ""))
+    expected = _UNREVIEWED_V05_DOSSIERS.get(pmid)
+    if (not expected or pmid in _REVIEWED_SOURCES or pmid in _MIXED_PANELS
+            or pmid in _REVIEWED_ADJUDICATED_134 or pmid in _ZERO_WEIGHT_NONEMPIRICAL_REVIEWS
+            or pmid in CURATED_LANDMARK_PMIDS):
+        return False
+    path = DOSSIER_DIR / f"{pmid}.json"
+    if not path.is_file():
+        return False
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected:
+        return False
+    # A caller may supply an edited in-memory dossier, or a linked preprint
+    # may have started supplying a different set of full-text sections.
+    original = json.loads(raw)
+    if json.dumps(original, sort_keys=True) != json.dumps(dossier, sort_keys=True):
+        return False
+    if json.dumps(original.get("fulltext_data_sections") or {}, sort_keys=True) != json.dumps(sections, sort_keys=True):
+        return False
+    if pmid in PEER_REVIEWED_TO_PREPRINT_MAP:
+        linked = PEER_REVIEWED_TO_PREPRINT_MAP[pmid]
+        preprint = DOSSIER_DIR / f"{linked}.json"
+        if (not preprint.is_file()
+                or hashlib.sha256(preprint.read_bytes()).hexdigest() != _UNREVIEWED_V05_DOSSIERS.get(linked)):
+            return False
+    return True
+
+
+def extract_one_dossier(dossier: dict[str, Any], *, replay_v05_snapshot: bool = False) -> dict[str, Any]:
+    """Use current material inference unless explicitly replaying the v0.5 corpus.
+
+    Historical classifier selection also requires an exact unreviewed input
+    digest. No cached extracted study is consulted in either path.
+    """
+    if type(replay_v05_snapshot) is not bool:
+        raise TypeError("replay_v05_snapshot must be a boolean")
     pmid = str(dossier.get("pmid"))
     title = dossier.get("title") or ""
     abstract = dossier.get("abstract") or ""
@@ -4517,10 +5413,12 @@ def extract_one_dossier(dossier: dict[str, Any]) -> dict[str, Any]:
 
     mesh_list = dossier.get("mesh_terms") or dossier.get("mesh_headings") or []
     pillars = map_pillars(dossier.get("matched_pillars", []), full_text)
-    tier = infer_fidelity_tier(full_text, mesh_list, dossier.get("publication_types", []), non_methods_text=non_methods_text)
-    cell_source, cell_line, stage = infer_cell_source_and_stage(full_text, mesh_list, title=title, pmid=pmid)
-    niche = infer_transplant_site_and_niche(full_text)
-    edits = detect_genetic_edits(title, abstract, full_text)
+    replay_v05 = replay_v05_snapshot and _matches_unreviewed_v05_source(dossier, ft)
+    cell_source, cell_line, stage = _classify_substrate(full_text, mesh_list, title, pmid, replay_v05=replay_v05)
+    tier = _classify_tier(full_text, mesh_list, dossier.get("publication_types", []),
+                          non_methods_text, cell_source, replay_v05=replay_v05)
+    niche = infer_transplant_site_and_niche(full_text, title=title)
+    edits = detect_genetic_edits(title, abstract, full_text, pmid=pmid)
 
     tl = full_text.lower()
     is_screen = any(k in tl for k in ("crispr screen", "genome-wide screen", "pooled screen", "perturb-seq", "brunello", "gecko"))
@@ -4858,6 +5756,8 @@ def extract_one_dossier(dossier: dict[str, Any]) -> dict[str, Any]:
     }
     _apply_part_a1_curated_overrides(record, dossier)
     _apply_bibliographic_evidence_scope(record, dossier)
+    _apply_material_and_outcome_review(record)
+    validate_nonislet_stage_consistency(record)
     validate_study_semantics(record, dossier)
     return record
 
@@ -5137,6 +6037,7 @@ def main() -> None:
                 if not curated_rec["study_metadata"].get("senior_author") and dossier.get("senior_author"):
                     curated_rec["study_metadata"]["senior_author"] = dossier.get("senior_author")
                 _apply_bibliographic_evidence_scope(curated_rec, dossier)
+                _apply_material_and_outcome_review(curated_rec)
                 validate_study_semantics(curated_rec, dossier)
                 CURATED_DIR.mkdir(parents=True, exist_ok=True)
                 if not curated_src_path.exists():
@@ -5272,6 +6173,7 @@ def main() -> None:
                     arm["sample_size_n"] = None
                     arm["sample_size_unit"] = None
             _apply_bibliographic_evidence_scope(curated_rec, dossier)
+            _apply_material_and_outcome_review(curated_rec)
             validate_study_semantics(curated_rec, dossier)
             CURATED_DIR.mkdir(parents=True, exist_ok=True)
             if not curated_src_path.exists():
@@ -5284,7 +6186,8 @@ def main() -> None:
             preserved_count += 1
             continue
 
-        rec = extract_one_dossier(dossier)
+        # This command materializes the shipped v0.5 study and effect mirrors.
+        rec = extract_one_dossier(dossier, replay_v05_snapshot=True)
         with open(out_path, "w", encoding="utf-8") as f:
             json.dump(rec, f, indent=2, ensure_ascii=False)
             f.write("\n")

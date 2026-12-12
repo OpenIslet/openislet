@@ -33,7 +33,7 @@
       "sample_size_n": 7,
       "sample_size_unit": "mouse_recipients",
       "gate1_substrate_and_differentiation": {
-        "cell_source_class": "Primary_Human_Islet",
+        "cell_source_class": "Mixed_Species",
         "cell_line_id": null,
         "donor_hla_profile": null,
         "protocol_backbone": null,
@@ -48,7 +48,7 @@
       },
       "gate2_3_4_genetic_and_epitope_edits": [],
       "gate5_engraftment_niche": {
-        "transplant_site": "Portal_Vein_Intrahepatic",
+        "transplant_site": "Omental_Pouch",
         "prevascularization_lead_time_days": null,
         "in_dish_vascular_assembly": "Endothelial_CoCulture_iEC_HUVEC",
         "oxygen_bridge_72h_carrier": "None",
@@ -110,11 +110,11 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Mixed_Species",
         "Z3_immune_effector_and_stressor_pathway": "InVivo_Glycemic_Cure_and_Graft_Longevity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Omental_Pouch",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
@@ -141,7 +141,7 @@
         "comparator_label": null,
         "endpoint_name": "InVivo_Glycemic_Cure_and_Graft_Longevity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
+        "population_or_model": "Mixed_Species (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -166,11 +166,11 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Mixed_Species",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Omental_Pouch",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
@@ -197,7 +197,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": "2 months",
-        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
+        "population_or_model": "Mixed_Species (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -222,11 +222,11 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Mixed_Species",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Omental_Pouch",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
@@ -253,7 +253,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
+        "population_or_model": "Mixed_Species (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -278,11 +278,11 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Mixed_Species",
         "Z3_immune_effector_and_stressor_pathway": "InVivo_Glycemic_Cure_and_Graft_Longevity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Omental_Pouch",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
@@ -309,7 +309,7 @@
         "comparator_label": null,
         "endpoint_name": "InVivo_Glycemic_Cure_and_Graft_Longevity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
+        "population_or_model": "Mixed_Species (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -334,11 +334,11 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Mixed_Species",
         "Z3_immune_effector_and_stressor_pathway": "InVivo_Glycemic_Cure_and_Graft_Longevity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Omental_Pouch",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
@@ -365,7 +365,7 @@
         "comparator_label": null,
         "endpoint_name": "InVivo_Glycemic_Cure_and_Graft_Longevity",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
+        "population_or_model": "Mixed_Species (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -390,13 +390,13 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Rodent preparation (per-effect species guard)",
         "Z3_immune_effector_and_stressor_pathway": "Allo_T_Cell_or_DSA_Survival",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Omental_Pouch",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
-        "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
+        "Z8_species_age_and_sex_context": "Tier_4_Rodent_or_Xenogeneic_Only"
       },
       "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:26916086 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=8f9749b8856d9104877254e4c6f978541d7929c85ae70f931aa1dc25ae228f71]",
       "focal_arm_id": "pmid26916086_arm1",
@@ -421,7 +421,7 @@
         "comparator_label": null,
         "endpoint_name": "Allo_T_Cell_or_DSA_Survival",
         "timepoint": null,
-        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
+        "population_or_model": "Rodent preparation (per-effect species guard) (Tier_4_Rodent_or_Xenogeneic_Only)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }
@@ -446,11 +446,11 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Mixed_Species",
         "Z3_immune_effector_and_stressor_pathway": "InVivo_Glycemic_Cure_and_Graft_Longevity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Omental_Pouch",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
@@ -477,7 +477,7 @@
         "comparator_label": null,
         "endpoint_name": "InVivo_Glycemic_Cure_and_Graft_Longevity",
         "timepoint": "2 days",
-        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
+        "population_or_model": "Mixed_Species (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "days",
         "contrast_type": "right_censored_followup_observation"
       }
@@ -502,11 +502,11 @@
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
-        "Z2_genetic_background_and_allelic_dose": "Primary_Human_Islet",
+        "Z2_genetic_background_and_allelic_dose": "Mixed_Species",
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Omental_Pouch",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
@@ -533,7 +533,7 @@
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": "2 months",
-        "population_or_model": "Primary_Human_Islet (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
+        "population_or_model": "Mixed_Species (Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
       }

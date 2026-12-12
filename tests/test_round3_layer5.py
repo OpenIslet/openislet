@@ -353,6 +353,68 @@ def test_hwe_inverse_cdf_matches_exact_grid_masses_and_boundary_sides():
         require(below == at+1, "closed cumulative threshold lost one genotype boundary")
 
 
+@pytest.mark.parametrize("fraction", [0., .20, .792, .902, 1.])
+def test_discounted_utility_bounds_use_both_subgroups(fraction):
+    n0, n1 = 1340, 1027
+    d0 = math.exp(-.15)
+    d1 = d0 * .965
+    mass = fraction * (n0 + n1)
+    # Independent two-group overlap formula. Exposed B1 mass can take
+    # any value in [max(0, mass-n0), min(n1, mass)].
+    expected = [
+        92.8363 - 25 * ((mass - x) * d0 + x * d1) / 10000
+        for x in (max(0., mass - n0), min(n1, mass))
+    ]
+    actual = l5._discounted_utility_bounds(92.8363, 10000, [d1] * n1 + [d0] * n0, fraction, .25)
+    require(np.allclose(actual, expected, rtol=0., atol=1e-12), "utility bounds lost the subgroup discount")
+    empty = l5._discounted_utility_bounds(92.8363, 10000, [], fraction, .25)
+    require(empty == (92.8363, 92.8363), "empty exposure pool changed utility")
+
+
+def _published_population():
+    atlas = json.loads((ROOT / "data/extracted/layer5_personalized_patient_and_crispr_atlas.json").read_text())
+    return atlas["part_b_personalized_patient_compiler_and_10k_population_trial"]
+
+
+def test_population_seeded_share_and_baseline_labels():
+    pop = _published_population()["editing_complexity_and_manufacturing_sensitivity_audit_v80_009"]
+    report = pop["b_prime_4digit_hlac_alloreactivity_and_b_prime_sct_pivot_audit_muse_r3"]
+    hazard = report["hazard_active_cohort_sensitivity_audit_sonnet55_r4"]
+    row = hazard["population_simulation_with_cmv_nkg2c_and_sensitization_sonnet55_r5"]
+    # Difference of the two independently replayed right-tail counts.
+    n = 9260 - 2367
+    require(row["realized_seeded_cohort_moderate_kir_nk_0p30_to_0p48_count"] == n, "seeded interval count")
+    require(row["realized_seeded_cohort_moderate_kir_nk_0p30_to_0p48_fraction"] == n / 10000, "seeded mass")
+    require(row["moderate_kir_nk_0p30_to_0p48_cohort_fraction"] == .625, "legacy assumption")
+    sensitivity = row["moderate_share_sensitivity"]
+    require(sensitivity["additive_change_pp"] == -.31507, "sensitivity change")
+    for prefix, share, expected in (("assumed", .625, (85.7538, 86.5359)),
+                                    ("realized_seeded", n / 10000, (85.4387, 86.2547))):
+        pair = tuple(sensitivity[f"{prefix}_{name}_pct"] for name in ("additive", "multiplicative"))
+        require(pair == expected == l5._cohort_sensitivity(97.4963, share), "paired sensitivity mismatch")
+    require(l5._cohort_sensitivity(97.4612, .625) == (85.7187, 86.5048), "historical baseline")
+    note = row["clinical_interpretation"]
+    require("97.4612% gives 86.5048%" in note and "97.4963% gives 86.5359%" in note, "mixed baselines")
+    require("fixed 200 cm^2" in row["post_clearance_modular_alias_scope"], "missing compatibility scope")
+
+
+def test_population_analytic_reciprocal_uses_full_gap():
+    cohorts = _published_population()["ancestry_stratified_cohorts"]
+    expected = {"EUR": 16.21, "AFR": 23.98, "EAS": 21.18, "SAS": 21.03, "AMR": 19.40}
+    require({c["ancestry_code"] for c in cohorts} == set(expected), "missing cohort")
+    for row in cohorts:
+        gap = row["arr_analytic_expected_personalized_vs_standardized_plan_a_6dp_pp"]
+        personal = row["analytic_expected_5yr_survival_personalized_compiled_unrounded_pct"]
+        standard = row["analytic_expected_5yr_survival_standardized_plan_a_5dp_pct"]
+        require(abs((personal - standard) - gap) <= 6e-6, "reported rates and gap disagree")
+        nnc = row["nnc_analytic_expected_vs_standardized_plan_a"]
+        require(round(100 / gap, 2) == nnc == expected[row["ancestry_code"]], "premature rounding")
+        require(l5._analytic_gap_and_nnc(personal, personal - gap)[1] == nnc, "wrong reciprocal")
+    require(l5._analytic_gap_and_nnc(80., 80.)[1] is None, "zero gap")
+    require(l5._analytic_gap_and_nnc(79., 80.)[1] is None, "negative gap")
+    require(l5._analytic_gap_and_nnc(80.001, 80.)[1] == 100000., "tiny positive gap")
+
+
 @pytest.fixture(scope="module")
 def population_receipts():
     counts={};edit_counts={};copula=[[] for _ in range(4)];copula_calls=0
@@ -488,3 +550,50 @@ def test_dec008_bridge_is_absent_from_current_compiler_output():
     result=l5.compile_personalized_patient_blueprint(patient())
     text=json.dumps(result).lower()
     require("anakinra" not in text and "etanercept" not in text,"removed systemic combination reappeared in compiler output")
+
+
+def test_dec167_round2_audit_layer5_provenance_tyk2_and_cohort_regressions(population_receipts):
+    """Round-2 audit (DEC-167) regressions for Layer 5 provenance, TYK2 allele scoping, K4/B0, copula parity, and single-pouch mean."""
+    # R2-DATA-09: Distinguish UNMEASURED_PROVENANCE_ONLY vs SYNTHETIC_EXAMPLE_INPUT vs SUPPLIED_INPUT
+    base = patient(donor_ifih1_rs1990760_genotype="UNMEASURED", ifn1_ish_genetic_risk_percentile=45.0)
+    c_unm = l5.compile_personalized_patient_blueprint(base)
+    c_syn = l5.compile_personalized_patient_blueprint({**base, "donor_ifih1_rs1990760_genotype": "C/T"}, is_synthetic_example=True)
+    c_sup = l5.compile_personalized_patient_blueprint({**base, "donor_ifih1_rs1990760_genotype": "C/T"})
+    require(c_unm["host_modifier_genotypes_and_dosing"]["optional_field_input_provenance"]["donor_ifih1_rs1990760_genotype"] == "UNMEASURED_PROVENANCE_ONLY",
+            "UNMEASURED literal was mislabeled as measured input")
+    require(c_syn["host_modifier_genotypes_and_dosing"]["optional_field_input_provenance"]["donor_ifih1_rs1990760_genotype"] == "SYNTHETIC_EXAMPLE_INPUT",
+            "synthetic example flag did not label provenance as SYNTHETIC_EXAMPLE_INPUT")
+    require(c_sup["host_modifier_genotypes_and_dosing"]["optional_field_input_provenance"]["donor_ifih1_rs1990760_genotype"] == "SUPPLIED_INPUT",
+            "caller-supplied genotype did not label provenance as SUPPLIED_INPUT")
+
+    # R2-DATA-10: Separate donor seedline non-CC alleles from prescribed prime edits (0 when TYK2 edit not prescribed)
+    acct = c_unm["editing_complexity_and_manufacturing_accounting_v80_009"]
+    require(acct["donor_seedline_non_cc_tyk2_allele_count"] == 2 and acct["tyk2_alleles_requiring_prime_edit_count"] == 0,
+            f"unprescribed patient still counted TYK2 alleles requiring prime edit: {acct}")
+
+    pop = l5.simulate_10000_patient_global_population_trial(l5.compile_personalized_patient_blueprint)
+    mfg = pop["editing_complexity_and_manufacturing_sensitivity_audit_v80_009"]
+    # R2-DATA-10: Cohort TYK2 alleles counted strictly inside prescription gate (8,748 / 4,374 / 0)
+    tyk2_tbl = {r["donor_tyk2_rs34536443_genotype"]: r for r in mfg["donor_seedline_tyk2_genotype_sensitivity_summary"]["donor_genotype_comparison_table"]}
+    require(tyk2_tbl["G/G"]["total_tyk2_alleles_requiring_prime_edit_across_cohort"] == 8748, "G/G prescribed TYK2 allele count mismatch")
+    require(tyk2_tbl["G/C"]["total_tyk2_alleles_requiring_prime_edit_across_cohort"] == 4374, "G/C prescribed TYK2 allele count mismatch")
+    require(tyk2_tbl["C/C"]["total_tyk2_alleles_requiring_prime_edit_across_cohort"] == 0, "C/C prescribed TYK2 allele count mismatch")
+
+    # R2-DATA-11: True K4/B0 subgroup separated from mixed-B (K4/B0 n=5,626 vs K4/B1 n=4,374)
+    bp = mfg["b_prime_4digit_hlac_alloreactivity_and_b_prime_sct_pivot_audit_muse_r3"]
+    require(bp["population_10k_b_prime_sct_k4_b0_subgroup_count"] == 5626 and bp["population_10k_b_prime_sct_k4_b1_subgroup_count"] == 4374,
+            "K4/B0 vs K4/B1 subgroup split mismatch")
+    require(bp["population_10k_b_prime_sct_k4_b0_2pass_survival_pct"] != bp["population_10k_b_prime_sct_k4_b1_subgroup_survival_pct"],
+            "K4/B0 subgroup copied mixed cohort survival")
+
+    # R2-DATA-14: Actual per-record 10k forced single-pouch mean (~56.9830%) vs nominal scalar reference (~59.4963%)
+    haz_row = bp["hazard_active_cohort_sensitivity_audit_sonnet55_r4"]["population_simulation_with_cmv_nkg2c_and_sensitization_sonnet55_r5"]
+    require(abs(haz_row["single_200cm2_pouch_unscaled_chronic_1500_ieq_cm2_violation_mean_survival_pct"] - 56.9830) < 0.01,
+            f"unexpected actual single-pouch mean: {haz_row['single_200cm2_pouch_unscaled_chronic_1500_ieq_cm2_violation_mean_survival_pct']}")
+    require(abs(haz_row["single_200cm2_pouch_nominal_bmi24_scalar_subtraction_reference_pct"] - 59.4963) < 0.01,
+            "missing scalar reference comparator")
+
+    # R2-DATA-16: Subgroup [0.42, 0.48) actively compiled and rescored under Plan B
+    require(all(r["subgroup_0p42_to_0p48_actively_compiled_and_rescored"] is True for r in mfg["plan_b_kir_nk_threshold_sensitivity_sonnet55_r2"]),
+            "Plan B [0.42, 0.48) rescoring flag missing")
+

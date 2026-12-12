@@ -24,10 +24,10 @@
       "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
       "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f"
     },
-    "frozen_iip0044_side_contract_sha256": "200adc3881c3f870905e4a184954742b3f784620d623ba36bd18cac27e5fe417",
-    "frozen_pareto_sha256": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
+    "frozen_iip0044_side_contract_sha256": "2003eab3e9e41e7752498029e781ea21f39b257a2d9cfcb809bfe6f7f794ad1c",
+    "frozen_pareto_sha256": "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea",
     "playbook_sec4120_sha256": "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8",
-    "layer1_2160_stack_canonical_digest": "b312c63a4bbd8026e62fcd08cbda4cb09614a8d802a82198b49f8ce366b57254",
+    "layer1_2160_stack_canonical_digest": "57c8ac1fd66c422be1da9083af15f245df076754c466d6d9e30f860ea1b9aff5",
     "companion_protocol_doc": "docs/GATE-32-ISLET-SHIELD-EPITOPE-COVERAGE-AND-DEBRIS-RECALL-PROTOCOL.md",
     "standalone_verifier": "scripts/verify_iip0050_islet_shield_coverage_and_debris_gate.py",
     "verification_artifact": "data/extracted/iip0050_islet_shield_coverage_verification_v0.8.0.json",

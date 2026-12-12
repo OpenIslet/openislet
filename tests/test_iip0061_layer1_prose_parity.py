@@ -13,9 +13,11 @@ Explicitly excludes tie-break-dependent grid ranks of hard-blocked zero-composit
 from __future__ import annotations
 
 import json
+import math
 import re
 import statistics
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -92,6 +94,75 @@ def test_live_rank_replay_matches_generated_layer1_artifacts() -> None:
     assert combos[0]["composite_series_system_utility"] == by_step["DESIGN_A_LEAD_4LOCUS"]["composite_score"]
     assert combos[1]["composite_series_system_utility"] == by_step["DESIGN_X_GRID_CHALLENGER"]["composite_score"]
     assert combos[24]["composite_series_system_utility"] == by_step["DESIGN_B1_HLAC_COMPARATOR"]["composite_score"]
+
+    # Audit every public row, including display ties and blocked zeroes.
+    exact = "composite_series_system_utility_unrounded"
+    score = "composite_series_system_utility"
+    counts = Counter((c["is_feasible_candidate"], round(c[exact], 4)) for c in combos)
+    assert len(combos) == len(pareto["evaluated_stacks"]) == 2160
+    assert all(left[exact] >= right[exact] for left, right in zip(combos, combos[1:]))
+    assert all(left[score] >= right[score] for left, right in zip(combos, combos[1:]))
+    for row, public in zip(combos, pareto["evaluated_stacks"]):
+        assert row["combination_id"] == public["combination_id"]
+        assert row[score] == public["composite_score"] == round(row[exact], 4)
+        assert row["rank_tie_group_size"] == public["tie_group_size"] == counts[row["is_feasible_candidate"], row[score]]
+        if row["is_feasible_candidate"]:
+            assert row["unblocked_diagnostic_utility"] == row[score]
+        else:
+            assert row[exact] == 0.0
+            modules = row["combination_id"].split("__")
+            values = [
+                rank.compute_series_system_utility(*modules, profiles, cohort)["series_system_joint_survival_probability_unrounded"]
+                for cohort in ("Pediatric_Early_Onset_T1D", "Adult_Onset_LADA")
+            ]
+            assert row["unblocked_diagnostic_utility"] == round((values[0] + values[1]) / 2, 4)
+
+
+def test_private_ranking_exports_match_live_prose_and_projection_arithmetic() -> None:
+    """The public bundle omits both private caches by design."""
+    if (ROOT / ".openislet_public_bundle").is_file():
+        return
+    paths = [PARETO_JSON.with_name(name) for name in ("islet1_candidate_stack_rankings.json", "islet1_stack_ranking_v0.5.json")]
+    raw = paths[0].read_bytes()
+    assert raw == paths[1].read_bytes()
+    data = json.loads(raw)
+    grid = data["all_evaluated_combinatorial_stacks"]
+    public = json.loads(PARETO_JSON.read_text(encoding="utf-8"))["evaluated_stacks"]
+    assert len(grid) == len(public) == 2160
+    for row, exported in zip(grid, public):
+        assert row["combination_id"] == exported["combination_id"]
+        assert row["rank_tie_group_size"] == exported["tie_group_size"]
+        assert row["composite_series_system_utility"] == exported["composite_score"]
+        assert row["composite_series_system_utility"] == round(row["composite_series_system_utility_unrounded"], 4)
+    portfolio = data["champion_challenger_portfolio"]
+    slots = portfolio["slots"]
+    scores = data["odds_composition_and_profile_scope_audit_iip_0003"]["section3_score_and_rank_measure_reconciliation"]
+    for key, label in (("A", "Design_A"), ("B", "Design_B_grid_25"), ("X", "Design_X_grid_2")):
+        slot = slots[key]
+        row = grid[slot["global_rank"] - 1]
+        assert row["combination_id"] == slot["matched_combinatorial_search_id"]
+        value = round(row["composite_series_system_utility_unrounded"], 4)
+        assert slot["composite_series_system_utility"] == scores["overall_50_50_composite_score"][label] == value
+        if key != "A":
+            assert _fmt4(value) in slot["role"]
+    champion = grid[0]["composite_series_system_utility_unrounded"]
+    assert f"counterfactual {champion:.4f}" in slots["B"]["role"]
+    assert str(grid[1]["composite_series_system_utility_unrounded"]) in slots["X"]["role"]
+    projection = portfolio["blueprint_x_stage0_molecular_challenger_spec"][
+        "off_grid_molecular_design_x_locus1_and_lamina_counterfactual_projection_muse_r1"
+    ]
+    logit = grid[0]["utility_pediatric_early_onset_t1d"]["gate_logits_unrounded"]["Gate3_Innate_NK_Macrophage_and_IBMIR_Shield"]
+    ratio = (1.0 + math.exp(-logit)) / (1.0 + math.exp(-(logit + 0.20)))
+    projected, gain = round(champion * ratio, 4), round((ratio - 1) * 100, 2)
+    assert projection["grid_champion_a_composite_utility"] == round(champion, 4)
+    assert projection["off_grid_design_x_constitutive_hlae_composite_utility_projection"] == projected
+    assert projection["off_grid_design_x_constitutive_hlae_composite_utility_projection_exact_unrounded_inputs"] == projected
+    assert projection["relative_composite_gain_over_champion_a_pct"] == gain
+    assert projection["relative_composite_gain_over_champion_a_exact_unrounded_inputs_pct"] == gain
+    for token in (f"{champion:.4f}", f"{projected:.4f}", f"{gain:+.2f}%", _fmt4(slots["X"]["composite_series_system_utility"])):
+        assert token in projection["derivation_note"]
+    for stale in ("0.1084", "0.1046", "0.1160", "0.1161", "+7.06%"):
+        assert all(stale not in text for text in (slots["X"]["role"], slots["B"]["role"], projection["derivation_note"]))
 
 
 def test_blueprint_section_3_1_matches_generated_variance_decomposition_and_mc() -> None:
@@ -187,9 +258,15 @@ def test_blueprint_section_3_2_and_derivations_match_current_layer1_scores() -> 
         "Plan B'-SCT counterfactual projection in §3.2 does not match Scenario A live composite"
     )
 
-    # Superseded 604-study score triple must not appear in live normative §3.2
+    # A previous rounded value may recur. Check every score in its own
+    # role and reject archived tokens only when no current cell uses them.
+    live_scores = {_fmt4(row[key]) for row in (a, x, b) for key in ("child_score", "adult_score", "composite_score")}
+    for row, label in ((a, "Scenario A"), (x, "Blueprint X"), (b, "Scenario B")):
+        for key in ("child_score", "adult_score", "composite_score"):
+            assert f"`{_fmt4(row[key])}` for `{label}`" in sec32
+
     stale_scores = ["0.1084", "0.1069", "0.1099", "0.1046", "0.1032", "0.1061", "0.0673", "0.0664", "0.0683"]
-    for stale in stale_scores:
+    for stale in set(stale_scores) - live_scores:
         assert stale not in sec32, f"Superseded score {stale!r} found in normative ISLET-1-BLUEPRINT.md §3.2"
 
     # Derivations doc §2 must likewise carry live A/X/B composites and Plan B'-SCT projection
@@ -197,7 +274,7 @@ def test_blueprint_section_3_2_and_derivations_match_current_layer1_scores() -> 
     deriv_sec2 = _extract_section(deriv_text, "## 2. Prior-Anchored Scenario Outputs", "## 3. OpenIslet MCP")
     for tok in (_fmt4(a["composite_score"]), _fmt4(x["composite_score"]), _fmt4(b["composite_score"])):
         assert tok in deriv_sec2, f"Missing live score {tok} in ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md §2"
-    for stale in ("0.1084", "0.1046", "0.0673"):
+    for stale in {"0.1084", "0.1046", "0.0673"} - live_scores:
         assert stale not in deriv_sec2, f"Superseded score {stale!r} found in ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md §2"
 
     # Blocked zero-composite Epistatic Trap must retain composite 0.0 / 0.0000 without brittle rank-integer pinning

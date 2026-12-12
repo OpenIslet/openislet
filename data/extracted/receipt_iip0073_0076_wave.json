@@ -1386,9 +1386,22 @@
       "zero_stale_release_manifest_json_verified": true
     }
   },
+  "installed_amendment": {
+    "decision": "DEC-167",
+    "installed_documents": {
+      "docs/DEC_155_156_ENTRIES.md": "bff339efd1168697ec87178ac5fe1518c9295cff7e2d1af5d37a12b71dfa6af2",
+      "docs/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md": "87ecd4ba872f07b6a39ef23c0a4df790a4cb6984e2054c6a7966e92561ad96bb",
+      "docs/IIP_0074_TRACK2_V2_OSH12_PD4_AAV6_AND_OPENSWITCH2.md": "2b58ed2dd8af10a356c685d5434109effdecfbddac0df938ddbb21f6739ec175",
+      "docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md": "5b4bedb651939791789999fe4baae462ae32c70a335317882e2564371c00cbac"
+    },
+    "installed_upstream_artifacts": {
+      "scripts/verify_track2_v2_open80.py": "8490c7b2ffe1fa9c96b684bb88dedb03fa1dd351fb6faae88f61d737dbe5d61b"
+    },
+    "installed_verifier_sha256": "95ad59376a48a8e8d5818fe1bd787c5ec4df3e1b7625c33e1bbde82b37419835"
+  },
   "mode": "staged",
   "openislet_and_website_strictly_read_only": true,
-  "portable_payload_sha256": "042602af9654c2dc3af08d2fe8ebc7ea09a40b3662caf5782cf540889b46e5f5",
+  "portable_payload_sha256": "352834bbe9b63c4f778dad0de9c07dc92e49625f3efeb9a8fa3ac8ae216c10dc",
   "release_authorizing": false,
   "schema_version": "open80_track2v2_iip0073_0076_wave_receipt_v1.16.0",
   "staged_wave_files_sha256": {

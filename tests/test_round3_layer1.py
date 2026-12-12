@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import copy
+from collections import Counter
+from hashlib import sha256
 from decimal import Decimal, localcontext
 import io
 import json
@@ -169,6 +171,151 @@ def test_current_corpus_graph_identifiers_and_relations_are_valid():
     graph._validate_graph_corpus_identity(studies)
 
 
+def test_ring1_queue_and_graph_exclude_identical_records():
+    queue = json.loads((ROOT/'data/raw/ring1_platinum_queue.json').read_text())
+    graph_data = json.loads((ROOT/'data/extracted/cross_study_discovery_graph.json').read_text())
+    diagnostics = graph_data['corpus_epistemic_and_fidelity_diagnostics']
+    rows = queue['studies']
+    ids = [r['pmid'] for r in rows]
+    assert len(ids) == len(set(ids)) == queue['count'] == graph_data['validated_studies_count'] == 642
+    assert sha256('\n'.join(ids).encode()).hexdigest() == 'a27294a744a6a2f87a45b69e0f871a2af0e05e6b411cf1d69f502a7c6d674e65'
+    corpus = {p.stem for p in (ROOT/'data/extracted').glob('*.json') if p.stem.isdigit()}
+    excluded = {row['pmid'] if isinstance(row, dict) else row
+                for k, values in graph_data.items() if k.endswith('_records_excluded_from_graph')
+                for row in values}
+    active = {row['pmid'] for row in rows if row['is_active_empirical_study']}
+    assert set(ids) == corpus and excluded <= corpus
+    assert active == corpus - excluded
+    assert len(active) == queue['active_empirical_studies_count'] == diagnostics['active_empirical_studies_count'] == 618
+    assert Counter(row['record_study_type'] for row in rows) == queue['ring1_study_type_breakdown']
+    reviews = {row['pmid'] for row in rows if row['record_study_type'] == 'Review'}
+    assert reviews == set(diagnostics['review_studies_pmids'])
+    assert len(reviews) == queue['non_empirical_review_count'] == 9
+
+
+@pytest.mark.parametrize('text, expected', [
+    ('Human autoantibodies are of interest. Mouse islets were examined.', 'Rodent_Primary_Islet'),
+    ('Subcutaneous SC-islet grafts used mouse islets.', 'Rodent_Primary_Islet'),
+    ('Currently human islets are transplanted. Allogeneic islet grafts were tested in mice.', 'Rodent_Primary_Islet'),
+    ('Islet allografts were transplanted into diabetic pigs.', 'Porcine_Primary_Islet'),
+    ('Human serum was tested with INS-1E cells.', 'Rodent_Beta_Cell_Line_NIT1_MIN6_INS1'),
+])
+def test_animal_preparation_is_not_promoted_by_indexing_or_background(text, expected):
+    assert ext.infer_fidelity_tier(text, ['Humans'], []) == ext._ANIMAL_TIER
+    assert ext.infer_cell_source_and_stage(text, ['Humans'])[0] == expected
+
+
+def test_historical_material_replay_requires_unchanged_source_bytes(tmp_path, monkeypatch):
+    assert not (set(ext._UNREVIEWED_V05_DOSSIERS) &
+                (set(ext._MIXED_PANELS) | set(ext._REVIEWED_SOURCES) | ext.CURATED_LANDMARK_PMIDS))
+    pmid = '98765431'
+    dossier = {'pmid': pmid, 'title': 'Islet comparison', 'mesh_terms': ['Humans'],
+               'abstract': 'Mouse islets were used. Viability was unchanged.'}
+    path = tmp_path / f'{pmid}.json'
+    raw = json.dumps(dossier).encode()
+    path.write_bytes(raw)
+    monkeypatch.setattr(ext, 'DOSSIER_DIR', tmp_path)
+    def tier(source):
+        return ext.extract_one_dossier(source, replay_v05_snapshot=True)['study_metadata']['max_biological_fidelity_tier']
+    assert tier(dossier) == ext._ANIMAL_TIER
+    monkeypatch.setattr(ext, '_UNREVIEWED_V05_DOSSIERS', {pmid: sha256(raw).hexdigest()})
+    assert ext.extract_one_dossier(dossier)['study_metadata']['max_biological_fidelity_tier'] == ext._ANIMAL_TIER
+    with pytest.raises(TypeError):
+        ext.extract_one_dossier(dossier, replay_v05_snapshot='false')
+    assert tier(dossier) == ext._HUMAN_CELL_TIER
+    assert tier({**dossier, 'journal': 'Updated'}) == ext._ANIMAL_TIER
+    assert tier({**dossier, 'pmid': '98765432'}) == ext._ANIMAL_TIER
+    assert not ext._matches_unreviewed_v05_source(dossier, {'results_paragraphs': ['Updated']})
+    path.write_bytes(raw + b'\n')
+    assert tier(dossier) == ext._ANIMAL_TIER
+
+
+def test_human_material_and_mixed_panel_scope():
+    text = 'Human islets were cultured alongside mouse islets.'
+    assert ext.infer_fidelity_tier(text, [], []) == ext._HUMAN_CELL_TIER
+    assert ext.infer_fidelity_tier(text, ['Humans'], [], arm_source='Rodent_Primary_Islet') == ext._ANIMAL_TIER
+    assert ext.infer_cell_source_and_stage(text)[0] == 'Mixed_Species'
+    assert ext.infer_cell_source_and_stage('Human pluripotent stem cells were studied in mice.')[0] == 'hPSC_Derived_Unspecified_Line'
+    # DEC-166 Round-2 classifier regressions (5 fixed heuristic bugs)
+    assert ext.infer_fidelity_tier('Phase 1/2 clinical trial of human islets after prior mouse islet work.', ['Humans'], ['Clinical Trial']) == 'Tier_1_Human_InVivo'
+    assert ext.infer_fidelity_tier('Randomized trial in 50 T2D patients after prior mouse islet work.', ['Humans'], ['Randomized Controlled Trial']) == 'Tier_1_Human_InVivo'
+    assert ext.infer_fidelity_tier('Rhesus macaque intraomental allografts compared with prior mouse islets.', ['Macaca mulatta'], []) == 'Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse'
+    assert ext.infer_cell_source_and_stage('Human islets and islet allografts in diabetic pigs were evaluated.')[0] == 'Mixed_Species'
+    assert ext.infer_fidelity_tier('Human islets were previously isolated from cadaveric donors and cultured with cytokines.', ['Humans'], []) == ext._HUMAN_CELL_TIER
+    assert ext.infer_cell_source_and_stage('Mouse islets expressing Ins1-GFP reporter were profiled.')[0] == 'Rodent_Primary_Islet'
+    assert ext.infer_fidelity_tier('Targeted disruption of HLA-A and HLA-B in HLA-C-retained iPSCs evaded T cells and NK cells.', [], []) == 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'
+    records = [json.loads(row) for row in (ROOT/'data/extracted/ring1_study_dossiers_v0.5.jsonl').read_text().splitlines()]
+    by_id = {r['study_metadata']['pmid']: r for r in records}
+    for record in records:
+        sources = [a['gate1_substrate_and_differentiation']['cell_source_class'] for a in record['arms']]
+        if sources and all(s.startswith(('Rodent_', 'Porcine_')) for s in sources):
+            assert record['study_metadata']['max_biological_fidelity_tier'] == ext._ANIMAL_TIER
+    for pmid in ext._MIXED_PANELS:
+        record = by_id[pmid]
+        assert record['arms'][0]['gate1_substrate_and_differentiation']['cell_source_class'] == 'Mixed_Species'
+        replay = copy.deepcopy(record)
+        ext._apply_material_and_outcome_review(replay)
+        assert replay == record
+    study = by_id['19336676']
+    first, second = study['atomic_effects'][:2]
+    assert first['conditioning_context_Z']['Z8_species_age_and_sex_context'] == ext._ANIMAL_TIER
+    assert second['conditioning_context_Z']['Z8_species_age_and_sex_context'] == ext._HUMAN_CELL_TIER
+    study['atomic_effects'] = [first]
+    def score():
+        return rank.build_target_evidence_profiles([study], {})['PTPN2']['weighted_protective_score']
+    assert score() == pytest.approx(0.015)
+    first['conditioning_context_Z']['Z8_species_age_and_sex_context'] = ext._HUMAN_CELL_TIER
+    assert score() == pytest.approx(0.036)
+    first['conditioning_context_Z']['Z8_species_age_and_sex_context'] = 'No_direct_specimen_observation'
+    assert score() == 0.0
+
+
+def test_median_requires_an_arm_specific_source_pin():
+    rows = [json.loads(row) for row in (ROOT/'data/extracted/ring1_study_dossiers_v0.5.jsonl').read_text().splitlines()]
+    values = [(record['study_metadata']['pmid'], arm, arm['quantitative_readouts'].get('in_vivo_graft_survival_days_median'))
+              for record in rows for arm in record['arms']]
+    available = [(pmid, arm, value) for pmid, arm, value in values if value is not None]
+    assert sorted(value for _, _, value in available) == [12, 13.5, 24, 27]
+    for pmid, arm, value in available:
+        source = ROOT / f'data/dossiers/{pmid}.json'
+        if source.exists():
+            ft = json.loads(source.read_text())['fulltext_data_sections']
+            ext._validate_graft_survival_median(pmid, arm, value, ft)
+            with pytest.raises(ValueError, match='matching arm-specific'):
+                ext._validate_graft_survival_median(pmid, arm, value + 1, ft)
+        with pytest.raises(ValueError, match='matching arm-specific'):
+            ext._validate_graft_survival_median(pmid, arm, value, {})
+    with pytest.raises(ValueError, match='matching arm-specific'):
+        ext._validate_graft_survival_median('34407395', {'arm_id': 'assay_day'}, 28, {'results_paragraphs': ['Day 28']})
+
+
+@pytest.mark.parametrize('text, direction', [
+    ('Treated mice maintained normoglycemia whereas control mice rejected grafts within 20 days.', 'Protective_or_Improved'),
+    ('Culturing for up to 8 days did not change islet survival.', 'Neutral_or_NonInferior'),
+    ('No significant prolongation was observed.', 'Neutral_or_NonInferior'),
+])
+def test_treated_outcome_direction_and_assay_windows(text, direction):
+    assert ext.classify_sentence_direction_and_penalty(text) == (direction, False)
+    assert ext.parse_quantitative_numbers(text, direction) == (None, None, None, None, 'qualitative_statement', None)
+    assert ext.parse_quantitative_numbers('Grafts survived for 19 days.', 'Protective_or_Improved')[0] == 19
+
+
+def test_ring1_direction_rows_and_source_windows():
+    rows = [json.loads(row) for row in (ROOT/'data/extracted/ring1_atomic_effects_v0.5.jsonl').read_text().splitlines()]
+    effects = {row['effect_id']: row for row in rows}
+    for key, expected in [('pmid21458857_eff2', 'Protective_or_Improved'),
+                          ('pmid12107727_eff1', 'Protective_or_Improved'),
+                          ('pmid40042033_eff1', 'Neutral_or_NonInferior'),
+                          ('pmid9541172_eff4', 'Neutral_or_NonInferior')]:
+        assert effects[key]['effect_direction'] == expected
+    reviewed = {(row['pmid'], row['source_span']): row for row in rows}
+    for key, timepoint in ext._REVIEWED_WINDOWS.items():
+        row = reviewed[key]
+        assert row['treatment_mean'] is None and row['log_response_ratio_or_smd'] is None
+        assert row['contrast_metadata']['timepoint'] == timepoint
+        assert row['contrast_metadata']['contrast_type'] == row['statistic_type'] == 'qualitative_statement_only'
+
+
 def _graph_study_pair():
     first = json.loads((ROOT/'data/extracted/10728379.json').read_text())
     second = json.loads(json.dumps(first).replace('pmid10728379_', 'pmid10728380_'))
@@ -309,7 +456,9 @@ def test_iip_0030_curated_corpus_carrier_o2_hpsc_sources_and_atomic_split():
     # 1. Schema enum count (11 -> 12) with hPSC_Derived_Unspecified_Line and additionalProperties: false
     schema = json.loads((ROOT / 'schemas/extraction_schema_v0.2.json').read_text(encoding='utf-8'))
     cs_enum = schema['properties']['arms']['items']['properties']['gate1_substrate_and_differentiation']['properties']['cell_source_class']['enum']
-    assert len(cs_enum) == 15 and 'hPSC_Derived_Unspecified_Line' in cs_enum and 'None_Acellular_Device_or_Scaffold' in cs_enum
+    assert len(cs_enum) == 17
+    assert {'hPSC_Derived_Unspecified_Line', 'None_Acellular_Device_or_Scaffold',
+            'Porcine_Primary_Islet', 'Mixed_Species'} <= set(cs_enum)
     assert schema['properties']['arms']['items']['properties']['gate1_substrate_and_differentiation']['additionalProperties'] is False
     assert schema['properties']['arms']['items']['properties']['gate5_engraftment_niche']['additionalProperties'] is False
     assert schema['properties']['atomic_effects']['items']['additionalProperties'] is False
@@ -413,9 +562,14 @@ def test_iip_0030_curated_corpus_carrier_o2_hpsc_sources_and_atomic_split():
         assert g1['cell_line_id'] == exp_line, pmid
         assert g1['canonical_differentiation_stage_evaluated'] == exp_stg, pmid
 
-    expected_unspec = ['31756031', '34861146', '36111962', '39211191', '40173261', '40987274', '41932324', '42244553']
+    # 7 empirical unspecified-line hPSC studies; PMID:40987274 is a Developmental Cell Preview
+    # commentary (no direct specimen observation) reclassified under DEC-166 as Unspecified_In_Source_Abstract
+    # and zero-weighted in Layer 1.
+    expected_unspec = ['31756031', '34861146', '36111962', '39211191', '40173261', '41932324', '42244553']
     for pmid in expected_unspec:
         assert by_pmid[pmid]['arms'][0]['gate1_substrate_and_differentiation']['cell_source_class'] == 'hPSC_Derived_Unspecified_Line', pmid
+    assert by_pmid['40987274']['arms'][0]['gate1_substrate_and_differentiation']['cell_source_class'] == 'Unspecified_In_Source_Abstract'
+    assert by_pmid['40987274']['study_metadata']['max_biological_fidelity_tier'] == 'Tier_4_Rodent_or_Xenogeneic_Only'
 
     # Liang 36624157 atomic split (eff2 C-peptide 2.0 ng/mL + eff3 HbA1c -44%) and 3,094 total effects
     liang = by_pmid['36624157']
@@ -990,5 +1144,165 @@ def test_iip0040_carlsson2026_citation_only_and_r1_r2_validators():
         ext.validate_record_quote_and_locator_provenance(r2b_unres_doc, dossier=r2b_unres_dos)
     with _pt40.raises(ValueError, match='Unresolved verbatim_evidence_quote'):
         ext._resolve_dossier_character_span(unres_q, r2b_unres_dos, 'Abstract')
+
+
+def test_dec167_round2_audit_layer1_extractor_and_ranker_regressions():
+    """End-to-end Round-2 audit (DEC-167) regressions across extract_one_dossier() and rank_islet1_stacks.py."""
+    # 1. R2-LEAD-03: All 3 clinical/NHP regressions pass END-TO-END through extract_one_dossier()
+    def _mk_dos(pmid, title, abstract, mesh, pub_types):
+        return {
+            'pmid': pmid,
+            'title': title,
+            'abstract': abstract,
+            'journal': 'Test Journal',
+            'publication_year': 2025,
+            'mesh_terms': mesh,
+            'publication_types': pub_types,
+            'fulltext_data_sections': None,
+        }
+
+    d_p12 = ext.extract_one_dossier(_mk_dos(
+        '99998001',
+        'Phase 1/2 clinical trial of human islets after prior mouse islet work.',
+        'In this phase 1/2 clinical trial, human islets were transplanted into patients with T1D following prior mouse islet work; C-peptide improved.',
+        ['Humans'], ['Clinical Trial'],
+    ))
+    assert d_p12['study_metadata']['max_biological_fidelity_tier'] == 'Tier_1_Human_InVivo'
+
+    d_rct = ext.extract_one_dossier(_mk_dos(
+        '99998002',
+        'Randomized trial in 50 T2D patients after prior mouse islet work.',
+        'In this randomized controlled trial in 50 T2D patients building on prior mouse islet work, glycemic control improved significantly.',
+        ['Humans'], ['Randomized Controlled Trial'],
+    ))
+    assert d_rct['study_metadata']['max_biological_fidelity_tier'] == 'Tier_1_Human_InVivo'
+
+    d_nhp = ext.extract_one_dossier(_mk_dos(
+        '99998003',
+        'Rhesus macaque intraomental allografts compared with prior mouse islets.',
+        'Rhesus macaque intraomental islet allografts maintained normoglycemia without immunosuppression, extending prior mouse islet studies.',
+        ['Macaca mulatta'], ['Journal Article'],
+    ))
+    assert d_nhp['study_metadata']['max_biological_fidelity_tier'] == 'Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse'
+
+    # 2. R2-LEAD-04: sc-islet / sc-beta stem-cell abbreviations recognized end-to-end
+    d_sc = ext.extract_one_dossier(_mk_dos(
+        '99998004',
+        'Hypoimmune sc-islet and sc-\u03b2 transplantation in humanized mice.',
+        'Human sc-islets enriched for sc-\u03b2 cells secreted insulin in response to glucose in vitro.',
+        ['Humans'], ['Journal Article'],
+    ))
+    assert d_sc['arms'][0]['gate1_substrate_and_differentiation']['cell_source_class'] == 'hPSC_Derived_Unspecified_Line'
+
+    # 3. R2-EARLY-01: Observational studies (19641142, 33042009, 24584071, 41020949) do NOT receive bogus CRISPR_Cas9_KO
+    for obs_pmid in ('19641142', '33042009', '24584071', '41020949'):
+        dos_path = ROOT / f'data/dossiers/{obs_pmid}.json'
+        if dos_path.exists():
+            rec = ext.extract_one_dossier(json.loads(dos_path.read_text(encoding='utf-8')))
+            for arm in rec['arms']:
+                for edit in arm['gate2_3_4_genetic_and_epitope_edits']:
+                    assert edit['edit_modality'] != 'CRISPR_Cas9_KO', f'Observational {obs_pmid} still got CRISPR_Cas9_KO'
+
+    # 4. R2-MID-01/02/05: Mixed-study per-effect Z8 fidelity & NonIslet stage clearing
+    if (ROOT / 'data/dossiers/32485672.json').exists():
+        rec_324 = ext.extract_one_dossier(json.loads((ROOT / 'data/dossiers/32485672.json').read_text(encoding='utf-8')))
+        by_eid = {e['effect_id']: e for e in rec_324['atomic_effects']}
+        # Mouse-only panels in mixed study must stay Tier 4, human EHR stays Tier 1, hypothesis/background eff3 & eff8 zero-weighted
+        assert by_eid['pmid32485672_eff2']['conditioning_context_Z']['Z8_species_age_and_sex_context'] == ext._ANIMAL_TIER
+        assert by_eid['pmid32485672_eff4']['conditioning_context_Z']['Z8_species_age_and_sex_context'] == 'Tier_1_Human_InVivo'
+        assert by_eid['pmid32485672_eff5']['conditioning_context_Z']['Z8_species_age_and_sex_context'] == ext._ANIMAL_TIER
+        assert by_eid['pmid32485672_eff3']['conditioning_context_Z']['Z8_species_age_and_sex_context'] == 'No_direct_specimen_observation'
+        assert by_eid['pmid32485672_eff8']['conditioning_context_Z']['Z8_species_age_and_sex_context'] == 'No_direct_specimen_observation'
+    if (ROOT / 'data/dossiers/19459803.json').exists():
+        rec_194 = ext.extract_one_dossier(json.loads((ROOT / 'data/dossiers/19459803.json').read_text(encoding='utf-8')))
+        assert rec_194['study_metadata']['max_biological_fidelity_tier'] == 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'
+    if (ROOT / 'data/dossiers/29844327.json').exists():
+        rec_298 = ext.extract_one_dossier(json.loads((ROOT / 'data/dossiers/29844327.json').read_text(encoding='utf-8')))
+        assert rec_298['study_metadata']['max_biological_fidelity_tier'] != 'Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture'
+    if (ROOT / 'data/dossiers/39266581.json').exists():
+        rec_sim = ext.extract_one_dossier(json.loads((ROOT / 'data/dossiers/39266581.json').read_text(encoding='utf-8')))
+        assert all(
+            e['conditioning_context_Z'].get('Z8_species_age_and_sex_context') == 'No_direct_specimen_observation'
+            for e in rec_sim['atomic_effects']
+        )
+
+    # 5. R2-SCORE-02 / R2-SCORE-05 / R2-SCORE-09: Bracketed [INS] ignored, Without_KO not KO, CD47 not -/-, zero-mass PMIDs excluded
+    synth_study = {
+        'study_metadata': {
+            'pmid': '99998010', 'title': 'Synthetic Score Audit', 'publication_year': 2025,
+            'max_biological_fidelity_tier': 'Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse',
+            'source_text_type': 'Abstract_Only',
+        },
+        'arms': [{'arm_id': 'a1', 'gate1_substrate_and_differentiation': {'cell_source_class': 'hESC'},
+                  'gate2_3_4_genetic_and_epitope_edits': [
+                      {'gene_symbol_hgnc': 'CDK1', 'edit_modality': 'Endogenous_Locus_KI_Without_KO'},
+                      {'gene_symbol_hgnc': 'B2M', 'edit_modality': 'CRISPR_Cas9_KO'},
+                      {'gene_symbol_hgnc': 'CIITA', 'edit_modality': 'CRISPR_Cas9_KO'},
+                      {'gene_symbol_hgnc': 'CD47', 'edit_modality': 'Lentiviral_or_Transposon_OE'},
+                  ]}],
+        'atomic_effects': [
+            {
+                'effect_id': 'e_ins_readout', 'focal_arm_id': 'a1',
+                'focal_factor_X': 'CYTO_PROTECT [INS]', 'outcome_variable_Y': 'Insulin secretion',
+                'outcome_domain': 'Differentiation_Yield_and_Lineage_Purity',
+                'effect_direction': 'Protective_or_Improved',
+                'conditioning_context_Z': {'Z8_species_age_and_sex_context': 'Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse'},
+                'verbatim_evidence_quote': 'Protective factor increased INS expression.',
+                'endpoint_polarity_registry': {'polarity_class': 'Higher_Is_Better_Protective_Endpoint', 'orientation_sign': 1},
+            },
+            {
+                'effect_id': 'e_cd47', 'focal_arm_id': 'a1',
+                'focal_factor_X': 'B2M-/- CIITA-/- CD47+ hypoimmune islets', 'outcome_variable_Y': 'Graft survival',
+                'outcome_domain': 'Allogeneic_Rejection_and_Innate_NK_Macrophage',
+                'effect_direction': 'Protective_or_Improved',
+                'conditioning_context_Z': {'Z8_species_age_and_sex_context': 'Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse'},
+                'verbatim_evidence_quote': 'B2M-/- CIITA-/- CD47+ islets survived in vivo.',
+                'endpoint_polarity_registry': {'polarity_class': 'Higher_Is_Better_Protective_Endpoint', 'orientation_sign': 1},
+            },
+            {
+                'effect_id': 'e_cdk1', 'focal_arm_id': 'a1',
+                'focal_factor_X': 'CDK1 safe-cell locus knock-in', 'outcome_variable_Y': 'Teratoma ablation',
+                'outcome_domain': 'Safety_Switch_Teratoma_and_Genomic_Integrity',
+                'effect_direction': 'Protective_or_Improved',
+                'conditioning_context_Z': {'Z8_species_age_and_sex_context': 'Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse'},
+                'verbatim_evidence_quote': 'CDK1 endogenous locus KI without KO enabled dividing-cell ablation.',
+                'endpoint_polarity_registry': {'polarity_class': 'Higher_Is_Better_Protective_Endpoint', 'orientation_sign': 1},
+            },
+            {
+                'effect_id': 'e_zero_mass', 'focal_arm_id': 'a1',
+                'focal_factor_X': 'TYK2-/- knockout', 'outcome_variable_Y': 'Beta cell survival',
+                'outcome_domain': 'Cytokine_Inflammation_and_ER_Stress',
+                'effect_direction': 'Protective_or_Improved',
+                'conditioning_context_Z': {'Z8_species_age_and_sex_context': 'No_direct_specimen_observation'},
+                'verbatim_evidence_quote': 'Review mention of TYK2.',
+                'endpoint_polarity_registry': {'polarity_class': 'Higher_Is_Better_Protective_Endpoint', 'orientation_sign': 1},
+            },
+        ],
+    }
+    profs = rank.build_target_evidence_profiles([synth_study], {})
+    # Bracketed [INS] must NOT be credited as a genetic INS intervention
+    assert '99998010' not in profs.get('INS', {}).get('supporting_pmids', [])
+    # CD47 in 'B2M-/- CIITA-/- CD47+' must NEVER inherit '-/-' KO from B2M/CIITA (quarantined untyped or GOF, never KO)
+    assert profs['CD47']['n_ko_lof_effects'] == 0
+    assert profs['CD47']['n_associational_or_untyped_effects'] + profs['CD47']['n_gof_oe_effects'] >= 1
+    # CDK1 Endogenous_Locus_KI_Without_KO must NOT be classified as KO!
+    assert profs['CDK1']['n_ko_lof_effects'] == 0
+    assert profs['CDK1']['n_gof_oe_effects'] >= 1
+    # Zero-mass (No_direct_specimen_observation) must NOT inflate supporting_pmids or n_empirical_studies
+    assert profs.get('TYK2', {}).get('n_empirical_studies', 0) == 0
+    assert '99998010' not in profs.get('TYK2', {}).get('supporting_pmids', [])
+
+    # 6. R2-GY-06: Caller-supplied total base_edits >= 2 triggers GY-006 even without listed grid base-edit modules
+    gy_rules = rank.evaluate_graveyard_rules_for_stack(
+        'ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO',
+        'AUTO_NONE',
+        'CYTO_CXCL10_SWAP_PDL1_SERPINB9',
+        'ER_NONE',
+        'NICHE_TRIHORMONAL_120UM_MVF_CAO2',
+        'SAF_AAVS1_CAG_ICASP9_BIALLELIC',
+        2,
+    )
+    assert any(r['graveyard_id'] == 'GRAVEYARD_006_MULTIPLEX_BASE_PRIME_EDIT_NICKASE_TRANSLOCATIONS' for r in gy_rules)
+
 
 

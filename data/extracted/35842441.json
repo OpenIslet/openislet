@@ -48,25 +48,7 @@
         "pct_delta_sst_pos": null,
         "pct_off_target_enterochromaffin_slc18a1": null
       },
-      "gate2_3_4_genetic_and_epitope_edits": [
-        {
-          "gene_symbol_hgnc": "SLC30A8",
-          "ensembl_gene_id": "ENSG00000164756",
-          "sub_molecular_coordinate": {
-            "region_class": "Whole_Gene_Coding_CDS",
-            "exact_variant_or_swap_description": "[REDACTED_NON_OA_EXCERPT: see PMID:35842441 field=exact_variant_or_swap_description mod=CRISPR_Cas9_KO genes=SLC30A8 quote_sha256=0d18f431eb701a8fef461e91070d9b6b685d7e4108f7eb8b67763f4db3a49f52]"
-          },
-          "functional_gate": "Gate2_Autoantigen_or_Neoantigen_Stealth",
-          "target_autoantibody_or_tcr_evaded": [
-            "ZnT8A_SLC30A8"
-          ],
-          "edit_modality": "CRISPR_Cas9_KO",
-          "promoter_or_locus_context": "Not_Applicable_KO",
-          "zygosity_or_allelic_state": null,
-          "protein_or_surface_expression_fold_vs_wt": null,
-          "perturbation_class": "Loss_of_Function_KO_or_KD"
-        }
-      ],
+      "gate2_3_4_genetic_and_epitope_edits": [],
       "gate5_engraftment_niche": {
         "transplant_site": "Kidney_Capsule",
         "prevascularization_lead_time_days": null,
@@ -138,7 +120,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35842441 field=verbatim_evidence_quote genes=SLC30A8 pert=NONE quote_sha256=87ba8bc45cbb5bae7bbe39b6b06c91562b1ae65e70ee3f663ca1a62bec1e7144]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35842441 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=87ba8bc45cbb5bae7bbe39b6b06c91562b1ae65e70ee3f663ca1a62bec1e7144]",
       "focal_arm_id": "pmid35842441_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -194,7 +176,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35842441 field=verbatim_evidence_quote genes=SLC30A8 pert=NONE quote_sha256=91368707e492ada5d6133168cd5dd5613eafa56e4c7978da81f28949aa812ef0]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35842441 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=91368707e492ada5d6133168cd5dd5613eafa56e4c7978da81f28949aa812ef0]",
       "focal_arm_id": "pmid35842441_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -250,7 +232,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35842441 field=verbatim_evidence_quote genes=SLC30A8 pert=NONE quote_sha256=4c9b076181c831fae8feefb63219ddfa9699caf12005a5a4d6f5002926ac21e1]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35842441 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=4c9b076181c831fae8feefb63219ddfa9699caf12005a5a4d6f5002926ac21e1]",
       "focal_arm_id": "pmid35842441_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -306,7 +288,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35842441 field=verbatim_evidence_quote genes=SLC30A8 pert=NONE quote_sha256=da2068297055315027e7898af85089243316e0ab2f5ffd82bf1979b5a9c5dc1f]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35842441 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=da2068297055315027e7898af85089243316e0ab2f5ffd82bf1979b5a9c5dc1f]",
       "focal_arm_id": "pmid35842441_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -362,7 +344,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35842441 field=verbatim_evidence_quote genes=SLC30A8 pert=NONE quote_sha256=6633e409eb6b9ba8a447cb0434bab97113ce9af526338563ddbf7bee7437e85e]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35842441 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=6633e409eb6b9ba8a447cb0434bab97113ce9af526338563ddbf7bee7437e85e]",
       "focal_arm_id": "pmid35842441_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -418,7 +400,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35842441 field=verbatim_evidence_quote genes=SLC30A8 pert=NONE quote_sha256=060ff2f0d5d640267952b43ed5f23404f2b6fec1448099f5d59e46bd8d52fe71]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35842441 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=060ff2f0d5d640267952b43ed5f23404f2b6fec1448099f5d59e46bd8d52fe71]",
       "focal_arm_id": "pmid35842441_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -474,7 +456,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35842441 field=verbatim_evidence_quote genes=SLC30A8 pert=NONE quote_sha256=732f998267987200e780f58715e0b2a9843cca0e279122c51b44775abd11fd7d]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35842441 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=732f998267987200e780f58715e0b2a9843cca0e279122c51b44775abd11fd7d]",
       "focal_arm_id": "pmid35842441_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -530,7 +512,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35842441 field=verbatim_evidence_quote genes=SLC30A8 pert=NONE quote_sha256=e4fbd319d6fdd67d1395309f6cf261b5ff8cba63a7243cc5c53c1f0fcca5e8bd]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:35842441 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=e4fbd319d6fdd67d1395309f6cf261b5ff8cba63a7243cc5c53c1f0fcca5e8bd]",
       "focal_arm_id": "pmid35842441_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -563,7 +545,7 @@
     {
       "interaction_id": "pmid35842441_int1",
       "source_figure_or_table": "Results para 4",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
       "outcome_Y": "Autoimmune_TCR_or_AutoAb_Evasion",
       "modifier_variable_Z": "Regime dependency on SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",
@@ -576,7 +558,7 @@
     {
       "interaction_id": "pmid35842441_int2",
       "source_figure_or_table": "Results para 6",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
       "modifier_variable_Z": "Condition_1 vs. Alloreactive_CD8_CD4_TCell_or_DSA_Attack",
       "modifier_class": "Z1_Developmental_Timing_or_Stage",
@@ -602,7 +584,7 @@
     {
       "interaction_id": "pmid35842441_int4",
       "source_figure_or_table": "Results para 11",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
       "modifier_variable_Z": "Condition contrast (SLC30A8_ZnT8_Granule_Zinc_Autoantigen)",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",

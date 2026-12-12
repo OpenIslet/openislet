@@ -52,7 +52,7 @@
           "ensembl_gene_id": "ENSG00000164756",
           "sub_molecular_coordinate": {
             "region_class": "Whole_Gene_Coding_CDS",
-            "exact_variant_or_swap_description": "[REDACTED_NON_OA_EXCERPT: see PMID:42078397 field=exact_variant_or_swap_description mod=CRISPR_Cas9_KO genes=SLC30A8 quote_sha256=de106569704e4731f6425bd481d82947d53ff4e8d79ac2960104deec0f793179]"
+            "exact_variant_or_swap_description": "[REDACTED_NON_OA_EXCERPT: see PMID:42078397 field=exact_variant_or_swap_description mod=CRISPR_Cas9_KO genes=SLC30A8 quote_sha256=cfa222f466f16a3150a48d644cab50374201c8f1591fd3d9743b8ac1f09f2757]"
           },
           "functional_gate": "Gate2_Autoantigen_or_Neoantigen_Stealth",
           "target_autoantibody_or_tcr_evaded": [

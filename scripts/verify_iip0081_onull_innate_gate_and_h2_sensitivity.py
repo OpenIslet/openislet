@@ -77,8 +77,8 @@ DEFAULT_RECEIPT_REL = "data/extracted/iip0081_onull_innate_gate_and_h2_sensitivi
 
 FROZEN_SHA256_PINS: Dict[str, str] = {
     "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
-    "scripts/rank_islet1_stacks.py": "c05d5fe606219e88a72ca8de49cb97bf1d2a4760d595e5eacb690c714a9e357e",
-    "scripts/verify_track2_v2_open80.py": "d15a22a28d4595d931f8e499106674602887fa6c626b4610de6304c1e5184e53",
+    "scripts/rank_islet1_stacks.py": "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85",
+    "scripts/verify_track2_v2_open80.py": "8490c7b2ffe1fa9c96b684bb88dedb03fa1dd351fb6faae88f61d737dbe5d61b",
     "data/extracted/ws7_open80_receipt.json": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
     "data/extracted/ws3_public_section9p1_metadata.json": "24582cbe37dd243bc879eb844d41382951940962b8c2ecdd1e9f31abd0af7d7f",
     "data/extracted/ws6_4a_openv3_results.json": "613bc7b28f07bbaddc9cb27c03965f514d10e1d9402ccd56ce17e93c613a34c6",
@@ -475,6 +475,7 @@ def replay_h2_x_phi_sensitivity_and_a10_reconciliation(repo_root: Path) -> Dict[
 
             phi_map: Dict[str, Dict[str, float]] = {}
             mod_phi_seq: List[float] = []
+            lck_phi_seq: List[float] = []
             for phi in PHI_GRID:
                 pkey = f"phi_{phi:.2f}".replace(".", "p")
                 out = ws7_mod.evaluate_earned_track2_v2_portfolio(
@@ -492,6 +493,7 @@ def replay_h2_x_phi_sensitivity_and_a10_reconciliation(repo_root: Path) -> Dict[
                 m_ex = float(out["modular_exact_pct"])
                 l_ex = float(out["locked_exact_pct"])
                 mod_phi_seq.append(m_ex)
+                lck_phi_seq.append(l_ex)
                 phi_map[pkey] = {
                     "phi_inc": float(phi),
                     "modular_pct": float(out["modular_pct"]),
@@ -499,8 +501,10 @@ def replay_h2_x_phi_sensitivity_and_a10_reconciliation(repo_root: Path) -> Dict[
                     "locked_pct": float(out["locked_pct"]),
                     "locked_exact_pct": round(l_ex, 8),
                 }
-            # Monotone non-increasing in phi_inc
+            # R2-OPEN-05: Monotone non-increasing in phi_inc for BOTH modular and locked across all H2 & scenarios
             if not all(mod_phi_seq[i] >= mod_phi_seq[i + 1] - 1e-12 for i in range(len(mod_phi_seq) - 1)):
+                all_phi_monotone_ok = False
+            if not all(lck_phi_seq[i] >= lck_phi_seq[i + 1] - 1e-12 for i in range(len(lck_phi_seq) - 1)):
                 all_phi_monotone_ok = False
 
             mod50_by_h2.append((h2, phi_map["phi_0p50"]["modular_exact_pct"]))
@@ -520,11 +524,14 @@ def replay_h2_x_phi_sensitivity_and_a10_reconciliation(repo_root: Path) -> Dict[
             if abs(rec_m - rep_m) > 1e-9 or abs(rec_l - rep_l) > 1e-9:
                 all_baseline_parity_ok = False
 
-        # Monotone non-increasing as H2 decreases
-        if not all(mod50_by_h2[i][1] >= mod50_by_h2[i + 1][1] - 1e-12 for i in range(len(mod50_by_h2) - 1)):
-            all_h2_monotone_ok = False
-        if not all(lck50_by_h2[i][1] >= lck50_by_h2[i + 1][1] - 1e-12 for i in range(len(lck50_by_h2) - 1)):
-            all_h2_monotone_ok = False
+        # R2-OPEN-05: Monotone non-increasing as H2 decreases across ALL 5 phi values and BOTH modular & locked
+        h2_keys_ordered = [f"h2_{h2:.2f}".replace(".", "p") for h2 in H2_GRID]
+        for phi in PHI_GRID:
+            pkey = f"phi_{phi:.2f}".replace(".", "p")
+            for mode_k in ("modular_exact_pct", "locked_exact_pct"):
+                seq = [grid_rows[hk]["phi_sweep"][pkey][mode_k] for hk in h2_keys_ordered]
+                if not all(seq[i] >= seq[i + 1] - 1e-12 for i in range(len(seq) - 1)):
+                    all_h2_monotone_ok = False
 
         # Compute single-rounded deltas vs H2=0.80 at phi=0.50
         base_m50 = grid_rows["h2_0p80"]["phi_sweep"]["phi_0p50"]["modular_exact_pct"]
@@ -535,7 +542,7 @@ def replay_h2_x_phi_sensitivity_and_a10_reconciliation(repo_root: Path) -> Dict[
             row["delta_vs_h2_0p80_at_phi_0p50_modular_pp"] = round(m50 - base_m50, 4)
             row["delta_vs_h2_0p80_at_phi_0p50_locked_pp"] = round(l50 - base_l50, 4)
 
-        # Single-arm H2 variation (3-Arm Core and 2-Arm No-X) must be strictly affine in H2; 5-Arm is nonlinear (None)
+        # Single-arm H2 variation (3-Arm Core and 2-Arm No-X) must be strictly affine in H2 across ALL phi & modular/locked (20 series); 5-Arm is nonlinear (None)
         raw_slope_0p10_mod = grid_rows["h2_0p70"]["phi_sweep"]["phi_0p50"]["modular_exact_pct"] - base_m50
         raw_slope_0p10_lck = grid_rows["h2_0p70"]["phi_sweep"]["phi_0p50"]["locked_exact_pct"] - base_l50
         slope_per_0p10_mod = round(raw_slope_0p10_mod, 4)
@@ -543,10 +550,16 @@ def replay_h2_x_phi_sensitivity_and_a10_reconciliation(repo_root: Path) -> Dict[
         max_affine_err: Optional[float] = None
         if code in ("E3_Earned_3Arm_Locked_ZD", "E3_Earned_2Arm_noX_ZD"):
             err_acc = 0.0
-            slope_exact = (base_m50 - grid_rows["h2_0p00"]["phi_sweep"]["phi_0p50"]["modular_exact_pct"]) / 0.80
-            for h2_val, m_val in mod50_by_h2:
-                pred = base_m50 - slope_exact * (0.80 - h2_val)
-                err_acc = max(err_acc, abs(m_val - pred))
+            for phi in PHI_GRID:
+                pkey = f"phi_{phi:.2f}".replace(".", "p")
+                for mode_k in ("modular_exact_pct", "locked_exact_pct"):
+                    y_hi = grid_rows["h2_0p80"]["phi_sweep"][pkey][mode_k]
+                    y_lo = grid_rows["h2_0p00"]["phi_sweep"][pkey][mode_k]
+                    slope_exact = (y_hi - y_lo) / 0.80
+                    for h2_val, hk in zip(H2_GRID, h2_keys_ordered):
+                        y_val = grid_rows[hk]["phi_sweep"][pkey][mode_k]
+                        pred = y_hi - slope_exact * (0.80 - h2_val)
+                        err_acc = max(err_acc, abs(y_val - pred))
             if err_acc > 1e-6:
                 affine_linearity_ok = False
             max_affine_err = round(err_acc, 9)
@@ -678,6 +691,7 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
 
     # 2. Primary human NK cytotoxicity panel (n >= 6 unique CMV-serotyped donors; >= 2 CMV+, >= 2 CMV-; resting + IFN-gamma primed)
     nk = record.get("nk_cytotoxicity")
+    nk_plate_id: Any = None
     nk_donor_count = 0
     cmv_pos_count = 0
     cmv_neg_count = 0
@@ -699,6 +713,11 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
         nk_pid = nk.get("product_id")
         if not _is_clean_nonempty_str(nk_pid) or (isinstance(product_id, str) and nk_pid != product_id):
             fail_reasons.append("FAIL_NK_PRODUCT_ID_MISSING_OR_MISMATCH")
+        nk_plate_id = nk.get("plate_id")
+        if nk_plate_id is None:
+            hold_reasons.append("HOLD_MISSING_NK_PLATE_ID")
+        elif not _is_clean_nonempty_str(nk_plate_id):
+            fail_reasons.append("FAIL_INVALID_NK_PLATE_ID")
         donors = nk.get("donors")
         donor_rest_vals: List[float] = []
         donor_primed_vals: List[float] = []
@@ -813,6 +832,7 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
         if not _is_clean_nonempty_str(phago_pid) or (isinstance(product_id, str) and phago_pid != product_id):
             fail_reasons.append("FAIL_PHAGOCYTOSIS_PRODUCT_ID_MISSING_OR_MISMATCH")
         p_donors = phago.get("donor_ids")
+        phago_donor_vals: List[float] = []
         if not isinstance(p_donors, list) or len(p_donors) == 0:
             hold_reasons.append("HOLD_MISSING_PHAGOCYTOSIS_DONOR_IDS")
         else:
@@ -827,11 +847,43 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
             phago_donor_count = len(p_seen)
             if phago_donor_count < MIN_PHAGO_DONORS:
                 hold_reasons.append(f"HOLD_PHAGOCYTOSIS_UNDERPOWERED_DONORS ({phago_donor_count} < {MIN_PHAGO_DONORS})")
+
+        # R2-LATE-06: Require per-donor phagocytosis measurements and recompute empirical mean & Student-t U95
+        raw_p_vals = phago.get("donor_phagocytosis_pcts")
+        if raw_p_vals is None:
+            hold_reasons.append("HOLD_MISSING_PHAGOCYTOSIS_PER_DONOR_VALUES")
+        elif not isinstance(raw_p_vals, list):
+            fail_reasons.append("FAIL_INVALID_PHAGOCYTOSIS_PER_DONOR_VALUES_NOT_LIST")
+        elif isinstance(p_donors, list) and len(raw_p_vals) != len(p_donors):
+            fail_reasons.append(
+                f"FAIL_PHAGOCYTOSIS_PER_DONOR_COUNT_MISMATCH (values={len(raw_p_vals)} vs donor_ids={len(p_donors)})"
+            )
+        else:
+            for idx, pv in enumerate(raw_p_vals):
+                if not _is_finite_real(pv) or not (0.0 <= float(pv) <= 100.0):
+                    fail_reasons.append(f"FAIL_PHAGO_DONOR_{idx}_INVALID_VALUE")
+                else:
+                    phago_donor_vals.append(float(pv))
+
         phago_pt, phago_u95 = _validate_pct_pair(
             phago, "mean_phagocytosis_pct", "u95_phagocytosis_pct",
             max_point=MAX_PHAGO_POINT_PCT, max_u95=MAX_PHAGO_U95_PCT,
             tag="PHAGOCYTOSIS", fail_reasons=fail_reasons, hold_reasons=hold_reasons,
         )
+        if phago_pt is not None and phago_u95 is not None and len(phago_donor_vals) == phago_donor_count and phago_donor_count >= 2:
+            emp_ph, emp_ph_u95 = _empirical_mean_and_u95(phago_donor_vals)
+            if emp_ph > MAX_PHAGO_POINT_PCT + 1e-9:
+                fail_reasons.append(f"FAIL_PHAGOCYTOSIS_EMPIRICAL_MEAN_EXCEEDS_{MAX_PHAGO_POINT_PCT:.1f}PCT ({emp_ph:.2f}%)")
+            if abs(phago_pt - emp_ph) > 0.10:
+                fail_reasons.append(
+                    f"FAIL_PHAGOCYTOSIS_MEAN_DISAGREES_WITH_DONORS (reported={phago_pt:.2f} vs empirical={emp_ph:.2f})"
+                )
+            if emp_ph_u95 > MAX_PHAGO_U95_PCT + 1e-9:
+                fail_reasons.append(f"FAIL_PHAGOCYTOSIS_EMPIRICAL_U95_EXCEEDS_{MAX_PHAGO_U95_PCT:.1f}PCT ({emp_ph_u95:.2f}%)")
+            if phago_u95 + 0.15 < emp_ph_u95:
+                fail_reasons.append(
+                    f"FAIL_PHAGOCYTOSIS_REPORTED_U95_BELOW_EMPIRICAL_T95 (reported={phago_u95:.2f} vs empirical={emp_ph_u95:.2f})"
+                )
 
     # 4. Isogenic comparator & positive-control validity (anti-null-assay guard + B2M-null flow confirmation)
     ctrls = record.get("assay_controls")
@@ -839,6 +891,7 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
     wt_comp_included = False
     hla_abc_val: Optional[float] = None
     hla_e_val: Optional[float] = None
+    same_plate_verified = False
     if not isinstance(ctrls, Mapping):
         hold_reasons.append("HOLD_MISSING_ASSAY_CONTROLS")
     else:
@@ -848,6 +901,18 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
         ctrl_pid = ctrls.get("product_id")
         if not _is_clean_nonempty_str(ctrl_pid) or (isinstance(product_id, str) and ctrl_pid != product_id):
             fail_reasons.append("FAIL_ASSAY_CONTROLS_PRODUCT_ID_MISSING_OR_MISMATCH")
+        ctrl_plate_id = ctrls.get("plate_id")
+        if ctrl_plate_id is None:
+            hold_reasons.append("HOLD_MISSING_ASSAY_CONTROLS_PLATE_ID")
+        elif not _is_clean_nonempty_str(ctrl_plate_id):
+            fail_reasons.append("FAIL_INVALID_ASSAY_CONTROLS_PLATE_ID")
+        elif _is_clean_nonempty_str(nk_plate_id):
+            if ctrl_plate_id != nk_plate_id:
+                fail_reasons.append(
+                    f"FAIL_ASSAY_CONTROLS_PLATE_ID_MISMATCH (controls={ctrl_plate_id!r} vs nk={nk_plate_id!r})"
+                )
+            else:
+                same_plate_verified = True
         pos_l = ctrls.get("positive_control_nk_lysis_pct")
         if pos_l is None:
             hold_reasons.append("HOLD_MISSING_POSITIVE_CONTROL_NK_LYSIS")
@@ -980,6 +1045,7 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
         "phagocytosis_u95_pct": phago_u95,
         "positive_control_nk_lysis_pct": pos_ctrl_val,
         "isogenic_wt_comparator_included": wt_comp_included,
+        "assay_controls_same_plate_verified": same_plate_verified,
         "surface_hla_abc_pct": hla_abc_val,
         "surface_hla_e_pct": hla_e_val,
         "reportable_stratifications_complete": strat_complete,
@@ -989,6 +1055,7 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
 
 
 def make_synthetic_valid_gate52_record(product_id: str = "O-Null-v2", lot_id: str = "LOT-ONULL-SYN-001") -> Dict[str, Any]:
+    plate_id = f"PLATE-NK-{lot_id}"
     return {
         "gate_source": GATE_ID,
         "product_id": product_id,
@@ -996,6 +1063,7 @@ def make_synthetic_valid_gate52_record(product_id: str = "O-Null-v2", lot_id: st
         "nk_cytotoxicity": {
             "lot_id": lot_id,
             "product_id": product_id,
+            "plate_id": plate_id,
             "donors": [
                 {"donor_id": "NK_D01", "cmv_status": "CMV_POS", "resting_lysis_pct": 8.2, "ifng_primed_lysis_pct": 11.4},
                 {"donor_id": "NK_D02", "cmv_status": "CMV_POS", "resting_lysis_pct": 9.1, "ifng_primed_lysis_pct": 12.1},
@@ -1013,12 +1081,14 @@ def make_synthetic_valid_gate52_record(product_id: str = "O-Null-v2", lot_id: st
             "phagocytosis_nonwaivable": True,
             "waiver_requested": False,
             "donor_ids": ["MAC_D01", "MAC_D02", "MAC_D03"],
+            "donor_phagocytosis_pcts": [3.6, 4.2, 4.8],
             "mean_phagocytosis_pct": 4.2,
             "u95_phagocytosis_pct": 7.8,
         },
         "assay_controls": {
             "lot_id": lot_id,
             "product_id": product_id,
+            "plate_id": plate_id,
             "positive_control_nk_lysis_pct": 54.0,
             "isogenic_wt_comparator_included": True,
             "surface_hla_abc_pct": 0.4,
@@ -1072,6 +1142,7 @@ def run_internal_self_tests() -> Dict[str, Any]:
         d["ifng_primed_lysis_pct"] = 15.0
     r5["nk_cytotoxicity"]["resting_arm"] = {"mean_lysis_pct": 15.0, "u95_lysis_pct": 20.0}
     r5["nk_cytotoxicity"]["ifng_primed_arm"] = {"mean_lysis_pct": 15.0, "u95_lysis_pct": 20.0}
+    r5["macrophage_phagocytosis"]["donor_phagocytosis_pcts"] = [9.5, 10.0, 10.5]
     r5["macrophage_phagocytosis"]["mean_phagocytosis_pct"] = 10.0
     r5["macrophage_phagocytosis"]["u95_phagocytosis_pct"] = 15.0
     r5["assay_controls"]["positive_control_nk_lysis_pct"] = 30.0
@@ -1150,6 +1221,7 @@ def run_internal_self_tests() -> Dict[str, Any]:
     cases.append(("T25_fail_phago_u95_gt_15", evaluate_gate52_onull_innate_record(r25)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
     r26 = _clone()
     r26["macrophage_phagocytosis"]["donor_ids"] = ["MAC_D01", "MAC_D02"]
+    r26["macrophage_phagocytosis"]["donor_phagocytosis_pcts"] = [4.0, 4.4]
     cases.append(("T26_hold_phago_2_donors", evaluate_gate52_onull_innate_record(r26)["decision"] == "HOLD_GATE_52_ONULL_INNATE"))
 
     # 27-30: Assay controls (inactive pos ctrl <30%, missing WT comparator, residual HLA-ABC >=2%, residual HLA-E >=2%)
@@ -1246,6 +1318,30 @@ def run_internal_self_tests() -> Dict[str, Any]:
     r52 = _clone()
     r52["reportable_stratifications"]["cd16_subsets_lysis_pct"]["CD16_POS"] = -5.0
     cases.append(("T52_fail_negative_stratification_emits_fail", evaluate_gate52_onull_innate_record(r52)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
+
+    # 53-56 (R2-LATE-06): Per-donor phagocytosis recomputation & same-plate plate_id binding
+    r53 = _clone()
+    r53["macrophage_phagocytosis"].pop("donor_phagocytosis_pcts")
+    cases.append(("T53_hold_missing_phago_per_donor_values", evaluate_gate52_onull_innate_record(r53)["decision"] == "HOLD_GATE_52_ONULL_INNATE"))
+    r54 = _clone()
+    r54["macrophage_phagocytosis"]["donor_phagocytosis_pcts"] = [18.0, 20.0, 22.0]
+    ev54 = evaluate_gate52_onull_innate_record(r54)
+    cases.append((
+        "T54_fail_phago_summary_disagrees_with_donors",
+        ev54["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("PHAGOCYTOSIS_MEAN_DISAGREES_WITH_DONORS" in x for x in ev54["fail_reasons"]),
+    ))
+    r55 = _clone()
+    r55["assay_controls"].pop("plate_id")
+    cases.append(("T55_hold_missing_controls_plate_id", evaluate_gate52_onull_innate_record(r55)["decision"] == "HOLD_GATE_52_ONULL_INNATE"))
+    r56 = _clone()
+    r56["assay_controls"]["plate_id"] = "PLATE-OTHER-999"
+    ev56 = evaluate_gate52_onull_innate_record(r56)
+    cases.append((
+        "T56_fail_mismatched_controls_plate_id",
+        ev56["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("ASSAY_CONTROLS_PLATE_ID_MISMATCH" in x for x in ev56["fail_reasons"]),
+    ))
 
     passed_n = sum(1 for _, ok in cases if ok)
     return {

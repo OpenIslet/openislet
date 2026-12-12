@@ -69,8 +69,8 @@ def test_02_live_replay_matches_pinned_receipt_and_is_ob_deterministic() -> None
     assert pinned["first_pw_value_at_which_lead_changes"] is None
     assert pinned["declared_plausible_range_grid"]["interval_status"] == "DECLARED_PLAUSIBLE_RANGE"
     assert pinned["exploratory_replay_interval_grid"]["interval_status"] == "EXPLORATORY_REPLAY_NOT_DECLARED_PLAUSIBLE_RANGE"
-    assert pinned["exploratory_replay_interval_grid"]["scenario_a_composite_at_low"] == 0.0294
-    assert pinned["exploratory_replay_interval_grid"]["scenario_a_composite_at_high"] == 0.4456
+    assert pinned["exploratory_replay_interval_grid"]["scenario_a_composite_at_low"] == 0.0293
+    assert pinned["exploratory_replay_interval_grid"]["scenario_a_composite_at_high"] == 0.4453
     cp = pinned["continuous_interval_proof"]
     assert cp["declared_plausible_range_all_479_proof"]["proved_strictly_rank1_everywhere_in_continuum"] is True
     assert cp["exploratory_interval_all_479_proof"]["proved_strictly_rank1_everywhere_in_continuum"] is True
@@ -96,8 +96,8 @@ def test_03_documentation_facts_and_both_normative_docs_parity() -> None:
     for doc_name, txt in (("Derivations §2.1", deriv_text), ("Blueprint §3.1", bp_text)):
         for tok in (
             "[0.02, 0.20]",
-            "0.0294",
-            "0.4456",
+            "0.0293",
+            "0.4453",
             "#1 / 2,160",
             "scenario_a_rank1_at_every_grid_point = true",
             "exploratory replay interval",

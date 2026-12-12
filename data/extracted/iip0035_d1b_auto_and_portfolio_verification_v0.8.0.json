@@ -4642,9 +4642,9 @@
       "boolean_policy_keys": 122
     },
     "frozen_upstream_artifacts_sha256_verified": {
-      "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
+      "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea",
       "data/extracted/islet1_multiparadigm_portfolio_v0.8.0.json": "3ed4d53f1756b8b8615fbbc4e9a15755b9ab4968d206da61160eeb04d833cd45",
-      "data/extracted/iip0034_planar_and_portfolio_verification_v0.8.0.json": "e54c7ee4759267befd8f77fc6dd47a72452e2e1c39c1a103bf00281db39f97f1"
+      "data/extracted/iip0034_planar_and_portfolio_verification_v0.8.0.json": "1dfcb31aecddcb241ce3d272b6ef452dc36b82a41a1248c3d148eb32a1991cd4"
     }
   },
   "five_arm_autologous_portfolio_audit": {

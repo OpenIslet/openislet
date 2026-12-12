@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
 """
 OpenIslet.org (Project Islet-1) — Multi-Source Corpus Finder & Harvester (v0.3)
-Discovers and deduplicates primary experimental sources across 8 Discovery Channels:
-  1. PubMed 4-Pillar Expanded Core Queries (9 sub-pillars covering all 5 Gates & 12 Failure Modes)
-  2. PubMed Wide-Net Sensitivity Queries (--mode wide)
+Discovers and deduplicates candidate literature sources across 8 Discovery Channels:
+  1. PubMed 4-Pillar Expanded Core Queries (CORE_PILLARS sub-pillars covering all 5 Gates & 12 Failure Modes)
+  2. PubMed Wide-Net Sensitivity Queries (--mode wide; also used as a domain-filtering sensitivity pool for Channel 5 in --mode all_sources)
   3. Europe PMC Full-Text Body Target Discovery (catches 26 target genes in Results/Tables of SC-islet papers)
   4. Preprint Server Discovery via Europe PMC (SRC:PPR — bioRxiv, medRxiv, Research Square)
-  5. 1-Hop Citation-Graph Snowballing (forward citations + backward references of 44 Golden Seed PMIDs)
+  5. 1-Hop Citation-Graph Snowballing (forward citations + backward references of GOLDEN_SEED_PMIDS)
   6. HPAP (Human Pancreas Analysis Program) & nPOD Primary Human T1D Islet Multi-Omics Sub-Corpus
   7. Patent Literature Discovery via Europe PMC (SRC:PAT — WIPO/EPO/USPTO SC-islet & hypoimmune patents)
   8. NCBI GEO (GSE) Functional Genomics, CRISPR Screen & Single-Cell Datasets + Linked PMIDs
-Includes built-in recall verification against the 44-paper Golden Benchmark Seed Set and Multi-Pillar Overlap Matrix.
+Includes built-in recall verification against GOLDEN_SEED_PMIDS and Multi-Pillar Overlap Matrix.
 """
 
 import argparse
+import hashlib
 import json
 import os
+import tempfile
 import time
 import urllib.parse
 import urllib.request
@@ -25,7 +27,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 RAW_DIR = BASE_DIR / "data" / "raw"
 
-# 44 Verified Primary Experimental Golden Benchmark Seed PMIDs spanning all 12 Failure Modes (FM-1..FM-12) and all 5 Gates
+# Verified Primary Experimental Golden Benchmark Seed PMIDs spanning all 12 Failure Modes (FM-1..FM-12) and all 5 Gates
 GOLDEN_SEED_PMIDS = {
     # Gate 1 / FM-12: SC-Islet Differentiation, Maturation & Alpha/Delta Paracrine Cytoarchitecture
     "25303535": "Pagliuca/Melton 2014 Cell (First functional human SC-beta cells)",
@@ -476,7 +478,7 @@ def europepmc_search_ids(query: str, max_pages: int = 10) -> tuple[set[str], lis
 
 
 def elink_citation_snowball(seed_pmids: list[str]) -> tuple[set[str], set[str]]:
-    """Uses NCBI ELink to retrieve all primary PubMed articles that cite OR are cited by the 42 Golden Seeds."""
+    """Uses NCBI ELink to retrieve all PubMed articles that cite OR are cited by the supplied Golden Seed PMIDs."""
     params = {
         "dbfrom": "pubmed",
         "db": "pubmed",
@@ -710,6 +712,8 @@ def efetch_metadata(pmids: list[str], pillar_map: dict[str, list[str]], out_path
         raise ValueError("Requested corpus PMIDs must be unique positive numeric strings")
     requested_pmids = set(pmids)
     existing_pmids: set[str] = set()
+    existing_records: list[dict] = []
+    retained_pillars_drifted = False
     if out_path.exists():
         with open(out_path, "r", encoding="utf-8") as fin:
             for line_number, line in enumerate(fin, 1):
@@ -721,10 +725,22 @@ def efetch_metadata(pmids: list[str], pillar_map: dict[str, list[str]], out_path
                     if not isinstance(pmid, str) or not pmid.isdigit() or int(pmid) <= 0 or pmid in existing_pmids:
                         raise ValueError("invalid or duplicate PMID")
                     existing_pmids.add(pmid)
+                    if pmid in pillar_map and record.get("matched_pillars") != pillar_map[pmid]:
+                        record = dict(record)
+                        record["matched_pillars"] = list(pillar_map[pmid])
+                        retained_pillars_drifted = True
+                    existing_records.append(record)
                 except (ValueError, TypeError) as exc:
                     raise ValueError(f"Cannot resume malformed corpus {out_path.name} line {line_number}: {exc}") from exc
     if not existing_pmids <= requested_pmids:
         raise ValueError("Cannot resume a corpus containing PMIDs outside the requested query snapshot")
+    # R2-SRC-07: Reconcile retained rows' matched_pillars atomically before fetching remaining batches
+    if retained_pillars_drifted and existing_records:
+        with tempfile.NamedTemporaryFile("w", dir=out_path.parent, encoding="utf-8", delete=False) as tmp_f:
+            tmp_name = tmp_f.name
+            for rec_row in existing_records:
+                tmp_f.write(json.dumps(rec_row, ensure_ascii=False) + "\n")
+        os.replace(tmp_name, out_path)
     remaining_pmids = [p for p in pmids if p not in existing_pmids]
     if existing_pmids:
         print(f"[RESUME] {len(existing_pmids)} PMIDs already in {out_path.name}; fetching {len(remaining_pmids)} remaining...", flush=True)
@@ -841,7 +857,15 @@ def efetch_metadata(pmids: list[str], pillar_map: dict[str, list[str]], out_path
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Discover and harvest OpenIslet Evidence Corpus sources (v0.3).")
-    parser.add_argument("--mode", choices=["core", "wide", "all_sources"], default="core", help="core (9 sub-pillars), wide (broad sensitivity), or all_sources (All 8 Channels)")
+    parser.add_argument(
+        "--mode",
+        choices=["core", "wide", "all_sources"],
+        default="core",
+        help=(
+            f"core ({len(CORE_PILLARS)} sub-pillars), wide (broad sensitivity pool), or all_sources "
+            f"(Core {len(CORE_PILLARS)} + EPMC/Preprints/Snowball filtered by Wide pool/Patents/GEO)"
+        ),
+    )
     parser.add_argument("--include-reviews", action="store_true", help="Include Review/Editorial publication types")
     parser.add_argument("--dry-run-counts", action="store_true", help="Print live counts, overlap breakdown, and specialty repo manifests without downloading full PubMed XML")
     parser.add_argument("--from-cached-ids", action="store_true", help="Skip esearch discovery and fetch XML metadata directly for PMIDs in discovered_pmids_{mode}.json")
@@ -899,7 +923,8 @@ def main() -> None:
                     seen_ppr_ids.add(ppr_id)
                     preprint_records.append(ppr)
 
-        # Channel 5: 1-Hop Citation Snowballing (Cited-By + References of the 44 Golden Seeds)
+        # Channel 5: 1-Hop Citation Snowballing (Cited-By + References of GOLDEN_SEED_PMIDS)
+        n_seeds = len(GOLDEN_SEED_PMIDS)
         cited_by, refs = elink_citation_snowball(list(GOLDEN_SEED_PMIDS.keys()))
         snowball_union = cited_by | refs
         wide_union: set[str] = set()
@@ -908,23 +933,23 @@ def main() -> None:
             wide_union.update(w_ids)
         domain_filtered_snowball = snowball_union & wide_union
         new_snowball = domain_filtered_snowball - set(pillar_map.keys())
-        print(f"[CITATION SNOWBALL] 44 Golden Seeds -> {len(cited_by)} citing + {len(refs)} referenced = {len(snowball_union)} raw PMIDs")
-        print(f"[CITATION SNOWBALL] Filtered to primary islet/beta-cell/T1D domain: {len(domain_filtered_snowball)} PMIDs ({len(new_snowball)} newly discovered beyond Core 9 Sub-Pillars)")
-        print(f"[WIDE-NET SENSITIVITY POOL] Total Wide-Net Union: {len(wide_union)} primary non-review PMIDs")
+        print(f"[CITATION SNOWBALL] {n_seeds} Golden Seeds -> {len(cited_by)} citing + {len(refs)} referenced = {len(snowball_union)} raw PMIDs")
+        print(f"[CITATION SNOWBALL] Filtered to primary islet/beta-cell/T1D domain: {len(domain_filtered_snowball)} PMIDs ({len(new_snowball)} newly discovered beyond Core {len(CORE_PILLARS)} Sub-Pillars)")
+        print(f"[WIDE-NET SENSITIVITY POOL] Total Wide-Net Union (used as domain filter in all_sources): {len(wide_union)} candidate non-review PMIDs")
         for pid in domain_filtered_snowball:
-            pillar_map.setdefault(pid, []).append("Pillar5_Citation_Snowball_of_44_Golden_Seeds")
+            pillar_map.setdefault(pid, []).append("Pillar5_Citation_Snowball_Golden_Seeds")
 
         # Channel 7: Europe PMC Patent Literature (SRC:PAT)
         for pat_name, pat_q in EUROPEPMC_PATENT_QUERIES.items():
             pats = europepmc_search_patents(pat_q)
             print(f"[PATENTS] {pat_name}: {len(pats)} deduplicated patent records")
             patent_records.extend(pats)
-        if patent_records:
-            pat_file = RAW_DIR / "patents_sc_islets_hypoimmune.jsonl"
-            with open(pat_file, "w", encoding="utf-8") as fpat:
-                for pat in patent_records:
-                    fpat.write(json.dumps(pat, ensure_ascii=False) + "\n")
-            print(f"[PATENTS] Saved {len(patent_records)} patent records to {pat_file}")
+        # R2-SRC-10: Always write supplementary manifests (even when empty) so stale manifests cannot survive an empty refresh
+        pat_file = RAW_DIR / "patents_sc_islets_hypoimmune.jsonl"
+        with open(pat_file, "w", encoding="utf-8") as fpat:
+            for pat in patent_records:
+                fpat.write(json.dumps(pat, ensure_ascii=False) + "\n")
+        print(f"[PATENTS] Saved {len(patent_records)} patent records to {pat_file}")
 
         # Channel 8: NCBI GEO (db=gds) Functional Genomics & Single-Cell Datasets + Linked PMIDs
         geo_datasets, geo_linked_pmids = geo_gds_search_datasets(GEO_GDS_QUERIES)
@@ -932,30 +957,32 @@ def main() -> None:
         print(f"[GEO GDS] Total islet-verified GSE series: {len(geo_datasets)} | Linked PMIDs: {len(geo_linked_pmids)} ({len(new_geo_pmids)} newly discovered PMIDs)")
         for pid in geo_linked_pmids:
             pillar_map.setdefault(pid, []).append("Channel8_GEO_Functional_Genomics_Linked_PMID")
-        if geo_datasets:
-            geo_file = RAW_DIR / "functional_genomics_geo_datasets.json"
-            with open(geo_file, "w", encoding="utf-8") as fgeo:
-                json.dump({
-                    "generated_at": "2026-10-20",
-                    "total_gse_series": len(geo_datasets),
-                    "total_linked_pmids": len(geo_linked_pmids),
-                    "newly_discovered_pmids_from_geo": len(new_geo_pmids),
-                    "datasets": geo_datasets,
-                }, fgeo, indent=2, ensure_ascii=False)
-            print(f"[GEO GDS] Saved {len(geo_datasets)} GSE dataset records to {geo_file}")
+        geo_file = RAW_DIR / "functional_genomics_geo_datasets.json"
+        with open(geo_file, "w", encoding="utf-8") as fgeo:
+            json.dump({
+                "generated_at": "2026-10-20",
+                "source_snapshot_date": "2026-10-20",
+                "timestamp_semantics": "deterministic_source_snapshot_date_not_runtime_clock",
+                "total_gse_series": len(geo_datasets),
+                "total_linked_pmids": len(geo_linked_pmids),
+                "newly_discovered_pmids_from_geo": len(new_geo_pmids),
+                "datasets": geo_datasets,
+            }, fgeo, indent=2, ensure_ascii=False)
+        print(f"[GEO GDS] Saved {len(geo_datasets)} GSE dataset records to {geo_file}")
 
-        # Save preprint manifest
-        if preprint_records:
-            ppr_file = RAW_DIR / "preprints_sc_islets_hypoimmune.jsonl"
-            with open(ppr_file, "w", encoding="utf-8") as fp:
-                for ppr in preprint_records:
-                    fp.write(json.dumps(ppr, ensure_ascii=False) + "\n")
-            print(f"[PREPRINTS] Saved {len(preprint_records)} deduplicated bioRxiv/medRxiv/PPR records to {ppr_file}")
+        # Save preprint manifest (even when empty per R2-SRC-10)
+        ppr_file = RAW_DIR / "preprints_sc_islets_hypoimmune.jsonl"
+        with open(ppr_file, "w", encoding="utf-8") as fp:
+            for ppr in preprint_records:
+                fp.write(json.dumps(ppr, ensure_ascii=False) + "\n")
+        print(f"[PREPRINTS] Saved {len(preprint_records)} deduplicated bioRxiv/medRxiv/PPR records to {ppr_file}")
 
     all_pmids = sorted(pillar_map.keys(), reverse=True)
+    final_caught_seeds = [s for s in GOLDEN_SEED_PMIDS if s in pillar_map]
+    seed_list_sha256 = hashlib.sha256("\n".join(sorted(GOLDEN_SEED_PMIDS.keys())).encode("utf-8")).hexdigest()
     overlap_stats = compute_overlap_breakdown(pillar_map)
 
-    print(f"\n[SUMMARY] Total Deduplicated Primary PubMed PMIDs: {len(all_pmids)}")
+    print(f"\n[SUMMARY] Total Deduplicated Candidate PubMed PMIDs: {len(all_pmids)}")
     print(f"[OVERLAP] Multi-Sub-Pillar Hit Distribution: {json.dumps(overlap_stats['subpillar_hit_distribution'])}")
     print(f"[OVERLAP] Multi-Major-Pillar Hit Distribution: {json.dumps(overlap_stats['major_pillar_hit_distribution'])}")
     print(f"[OVERLAP] SC-Islet Multi-Gate Intersections: {json.dumps(overlap_stats['sc_islet_multi_gate_intersections'])}")
@@ -966,12 +993,21 @@ def main() -> None:
         with open(id_manifest, "w", encoding="utf-8") as fid:
             json.dump({
                 "generated_at": "2026-10-20",
+                "source_snapshot_date": "2026-10-20",
+                "timestamp_semantics": "deterministic_source_snapshot_date_not_runtime_clock",
                 "mode": args.mode,
+                "include_reviews": bool(args.include_reviews),
+                "core_subpillar_count": len(CORE_PILLARS),
+                "wide_pool_role_in_all_sources": "domain_filter_for_citation_snowball_not_unfiltered_union",
+                "golden_seed_count": len(GOLDEN_SEED_PMIDS),
+                "golden_seed_list_sha256": seed_list_sha256,
                 "total_deduplicated_pmids": len(all_pmids),
                 "total_preprints": len(preprint_records),
                 "total_patents": len(patent_records),
                 "total_geo_gse_series": len(geo_datasets),
-                "golden_seed_recall": f"{len(caught_seeds)}/{len(GOLDEN_SEED_PMIDS)}",
+                "core_golden_seed_recall": f"{len(caught_seeds)}/{len(GOLDEN_SEED_PMIDS)}",
+                "final_golden_seed_recall": f"{len(final_caught_seeds)}/{len(GOLDEN_SEED_PMIDS)}",
+                "golden_seed_recall": f"{len(final_caught_seeds)}/{len(GOLDEN_SEED_PMIDS)}",
                 "overlap_breakdown": overlap_stats,
                 "pmid_to_pillars": pillar_map,
             }, fid, indent=2)

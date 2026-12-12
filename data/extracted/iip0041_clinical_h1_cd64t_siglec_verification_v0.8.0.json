@@ -10,8 +10,8 @@
   "receipt_content_stage": "R17_CMC_RAW_RESCUE_OUTCOME_AND_FRACTION_CLOSURE",
   "verified_date": "2026-11-28",
   "portable_receipt_scope_note": "Portable read-only self-check performs an embedded-reference comparison against the curated 942-bp Gravina 2023 coding sequence (76300c42..., encoding UniProt P12314[1-313], published directly in Gravina et al. 2023 public Methods [PMC10188358]; independent live retrieval of that external article text lies outside the public snapshot) and verifies staged Mode-B FASTA pins, runtime-pinned side contract, executable Gate 28-A/CMC and Gate 28-B unit suites (Gate 28-C0/C1 remain prespecified research criteria outside the installed runtime evaluator), domain-guard and G2b self-tests, and locked live portfolio parity without private cache or network access; Ring-1/CEG integrity, raw RCSB mmCIF parsing, live external PMC10188358 Methods text retrieval, and full Swiss-Prot scans execute in dedicated repository and full-mode verifiers.",
-  "side_contract_sha256": "bfcbe96492b6a063335ca20f1fb43eb4227c81932ba81690046419cc20a26050",
-  "pinned_side_contract_sha256": "bfcbe96492b6a063335ca20f1fb43eb4227c81932ba81690046419cc20a26050",
+  "side_contract_sha256": "f1f3c43dc0771ccc3459cd51403719762fe5037526b86840111ea3bbf2bf3870",
+  "pinned_side_contract_sha256": "f1f3c43dc0771ccc3459cd51403719762fe5037526b86840111ea3bbf2bf3870",
   "side_contract_pin_verified": true,
   "live_h1_held": 0.88,
   "live_headline_delta_pp": 0.0,
@@ -1175,5 +1175,5 @@
     "optimize_safe_no_assert": true
   },
   "overall_status": "INSTALLED_SELF_CHECK_PASSED",
-  "portable_payload_sha256": "85cf38f814160645aed43c59e0bfd7f19d7761ba2012d231ba45f9a83675f189"
+  "portable_payload_sha256": "7a75aafc89a4d9ecb3811b63f4bb71542bf56fe382535b6bea86e845346f970a"
 }

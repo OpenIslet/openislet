@@ -50,23 +50,6 @@
       },
       "gate2_3_4_genetic_and_epitope_edits": [
         {
-          "gene_symbol_hgnc": "IFIH1",
-          "ensembl_gene_id": "ENSG00000115267",
-          "sub_molecular_coordinate": {
-            "region_class": "Whole_Gene_Coding_CDS",
-            "exact_variant_or_swap_description": "[REDACTED_NON_OA_EXCERPT: see PMID:42787837 field=exact_variant_or_swap_description mod=CRISPR_Cas9_KO genes=IFIH1 quote_sha256=5c58e582f0025300c170d5e9cb6f4eb9ce50ed483689b598ad38a45ce610d7c9]"
-          },
-          "functional_gate": "Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block",
-          "target_autoantibody_or_tcr_evaded": [
-            "None_Not_Antigen_Specific"
-          ],
-          "edit_modality": "CRISPR_Cas9_KO",
-          "promoter_or_locus_context": "Not_Applicable_KO",
-          "zygosity_or_allelic_state": null,
-          "protein_or_surface_expression_fold_vs_wt": null,
-          "perturbation_class": "Loss_of_Function_KO_or_KD"
-        },
-        {
           "gene_symbol_hgnc": "ISG15",
           "ensembl_gene_id": "ENSG00000187608",
           "sub_molecular_coordinate": {
@@ -138,7 +121,7 @@
     {
       "effect_id": "pmid42787837_eff1",
       "source_figure_or_table": "Figure 1",
-      "focal_factor_X": "IFIH1 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Amyloid_hIAPP_or_Enterovirus_Protection | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Amyloid_hIAPP_or_Enterovirus_Protection",
@@ -182,7 +165,7 @@
       "quote_source_dossier_pmid": "42787837",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "IFIH1 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "intervention_label": "CXADR_IFIH1_Enterovirus_CVB_Infection",
         "comparator_label": null,
         "endpoint_name": "Amyloid_hIAPP_or_Enterovirus_Protection",
         "timepoint": null,
@@ -194,7 +177,7 @@
     {
       "effect_id": "pmid42787837_eff2",
       "source_figure_or_table": "Figure 1",
-      "focal_factor_X": "Study_Intervention",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Amyloid_hIAPP_or_Enterovirus_Protection | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Amyloid_hIAPP_or_Enterovirus_Protection",
@@ -219,7 +202,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42787837 field=verbatim_evidence_quote genes=IFIH1 pert=NONE quote_sha256=fe2a46ddbce5da7f4ab245b39b89be1e66c435d3831e2ffbc97afe10006f93e3]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42787837 field=verbatim_evidence_quote genes=CXADR,IFIH1 pert=NONE quote_sha256=fe2a46ddbce5da7f4ab245b39b89be1e66c435d3831e2ffbc97afe10006f93e3]",
       "focal_arm_id": "pmid42787837_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -238,7 +221,7 @@
       "quote_source_dossier_pmid": "42787837",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "Study_Intervention",
+        "intervention_label": "CXADR_IFIH1_Enterovirus_CVB_Infection",
         "comparator_label": null,
         "endpoint_name": "Amyloid_hIAPP_or_Enterovirus_Protection",
         "timepoint": null,
@@ -250,7 +233,7 @@
     {
       "effect_id": "pmid42787837_eff3",
       "source_figure_or_table": "Figure 1",
-      "focal_factor_X": "Study_Intervention",
+      "focal_factor_X": "ISG15 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Metabolic_and_Biphasic_GSIS_Maturation | polarity=Higher_Is_Better_Protective_Endpoint | orientation_sign=1 | unit=qualitative_statement]",
       "outcome_domain": "Metabolic_and_Biphasic_GSIS_Maturation",
@@ -275,7 +258,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42787837 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=5c650f863a9095ce3be487a7e5b2c265fad3a85fe5918459323f108f0015906a]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42787837 field=verbatim_evidence_quote genes=ISG15 pert=GOF_OE quote_sha256=5c650f863a9095ce3be487a7e5b2c265fad3a85fe5918459323f108f0015906a]",
       "focal_arm_id": "pmid42787837_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -294,7 +277,7 @@
       "quote_source_dossier_pmid": "42787837",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "Study_Intervention",
+        "intervention_label": "ISG15 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
         "comparator_label": null,
         "endpoint_name": "Metabolic_and_Biphasic_GSIS_Maturation",
         "timepoint": null,
@@ -306,7 +289,7 @@
     {
       "effect_id": "pmid42787837_eff4",
       "source_figure_or_table": "Figure 1",
-      "focal_factor_X": "Study_Intervention",
+      "focal_factor_X": "ISG15 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -331,7 +314,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42787837 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=8ee071efc751d8055d049dda10e2d5bf21e4ab00eb1bb919293d349e032ec0bf]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42787837 field=verbatim_evidence_quote genes=ISG15 pert=GOF_OE quote_sha256=8ee071efc751d8055d049dda10e2d5bf21e4ab00eb1bb919293d349e032ec0bf]",
       "focal_arm_id": "pmid42787837_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -350,7 +333,7 @@
       "quote_source_dossier_pmid": "42787837",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "Study_Intervention",
+        "intervention_label": "ISG15 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
@@ -362,7 +345,7 @@
     {
       "effect_id": "pmid42787837_eff5",
       "source_figure_or_table": "Figure 5",
-      "focal_factor_X": "Study_Intervention",
+      "focal_factor_X": "ISG15 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Amyloid_hIAPP_or_Enterovirus_Protection | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Amyloid_hIAPP_or_Enterovirus_Protection",
@@ -387,7 +370,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42787837 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=8a99f9490f373c32a39506d35d8bfaca47b18785997167a4b3b9e15b9c40f5a3]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42787837 field=verbatim_evidence_quote genes=ISG15 pert=GOF_OE quote_sha256=8a99f9490f373c32a39506d35d8bfaca47b18785997167a4b3b9e15b9c40f5a3]",
       "focal_arm_id": "pmid42787837_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -406,7 +389,7 @@
       "quote_source_dossier_pmid": "42787837",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "Study_Intervention",
+        "intervention_label": "ISG15 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
         "comparator_label": null,
         "endpoint_name": "Amyloid_hIAPP_or_Enterovirus_Protection",
         "timepoint": null,
@@ -443,7 +426,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42787837 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=1f3af22e72128e4fef75c909179589b23acaaeca9c6a777816be5696caae9320]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42787837 field=verbatim_evidence_quote genes=ISG15 pert=NONE quote_sha256=1f3af22e72128e4fef75c909179589b23acaaeca9c6a777816be5696caae9320]",
       "focal_arm_id": "pmid42787837_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -474,7 +457,7 @@
     {
       "effect_id": "pmid42787837_eff7",
       "source_figure_or_table": "Figure 5",
-      "focal_factor_X": "Study_Intervention",
+      "focal_factor_X": "ISG15 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Amyloid_hIAPP_or_Enterovirus_Protection | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Amyloid_hIAPP_or_Enterovirus_Protection",
@@ -499,7 +482,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42787837 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=fad28e1a372b217a5f1a922b66393f583a1dee26c33d36c3b87a8170a2602f7c]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42787837 field=verbatim_evidence_quote genes=ISG15 pert=GOF_OE quote_sha256=fad28e1a372b217a5f1a922b66393f583a1dee26c33d36c3b87a8170a2602f7c]",
       "focal_arm_id": "pmid42787837_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -518,7 +501,7 @@
       "quote_source_dossier_pmid": "42787837",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "Study_Intervention",
+        "intervention_label": "ISG15 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
         "comparator_label": null,
         "endpoint_name": "Amyloid_hIAPP_or_Enterovirus_Protection",
         "timepoint": null,
@@ -555,7 +538,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42787837 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=d949a0acbd37ed69c918a4868ea1037c1b87c149ad24213786dc2748b62c78fa]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:42787837 field=verbatim_evidence_quote genes=ISG15 pert=NONE quote_sha256=d949a0acbd37ed69c918a4868ea1037c1b87c149ad24213786dc2748b62c78fa]",
       "focal_arm_id": "pmid42787837_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -588,7 +571,7 @@
     {
       "interaction_id": "pmid42787837_int1",
       "source_figure_or_table": "Figure 5",
-      "focal_factor_X": "Study_Intervention",
+      "focal_factor_X": "ISG15 (Lentiviral_or_Transposon_OE — Gate4_Intrinsic_Amyloid_or_Viral_Receptor_Shield)",
       "outcome_Y": "Amyloid_hIAPP_or_Enterovirus_Protection",
       "modifier_variable_Z": "Alloreactive_CD8_CD4_TCell_or_DSA_Attack vs. Condition_2",
       "modifier_class": "Z3_Immune_Effector_Subset_or_Cytokine_Pathway",
@@ -627,7 +610,7 @@
     {
       "interaction_id": "pmid42787837_int4",
       "source_figure_or_table": "Results para 1",
-      "focal_factor_X": "IFIH1 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "outcome_Y": "Amyloid_hIAPP_or_Enterovirus_Protection",
       "modifier_variable_Z": "Regime dependency on CXADR_IFIH1_Enterovirus_CVB_Infection",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",
@@ -684,7 +667,7 @@
     "collateral_and_pleiotropic_findings": [],
     "residual_failure_and_escape_vectors": [
       {
-        "arm_or_intervention": "IFIH1 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "arm_or_intervention": "CXADR_IFIH1_Enterovirus_CVB_Infection",
         "residual_loss_or_limitation": "[REDACTED_NON_OA_EXCERPT: see PMID:42787837 field=omitted_text quote_sha256=012ef211b132acbfb6a04ebbe75caf6f64efc945a88ec902638770d7894afa10]",
         "escape_mechanism_identified": "[REDACTED_NON_OA_EXCERPT: see PMID:42787837 field=omitted_text quote_sha256=f19caba159792e52e14d77468504aceee0ff53864b1f78d0d52eca6d0e911cc8]",
         "complementary_lever_needed": "Empirical head-to-head comparison required"

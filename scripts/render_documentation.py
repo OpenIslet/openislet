@@ -52,6 +52,8 @@ RENDER_EXEMPT_DOCS = frozenset({
     'IIP_0070_STAGE0_TESTING_HARVEST_AND_HARDWARE_GRAVEYARD.md',
     'IIP_0071_GATE43_STAGE7_MATURATION_COMPARATORS.md',
     'IIP_0072_SIMPLIFICATION_LINEAR_ZWIT_BRUSH_AND_DESIGN_D_IBMIR.md',
+    'DEC_151_ENTRY.md',
+    'DEC_152_ENTRY.md',
     'DEC_154_ENTRY.md',
     'WEBSITE_BOOKING_A_DELTA_SPEC.md',
     'IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md',
@@ -208,6 +210,17 @@ def f(value, digits=2):
     return 'unavailable' if value is None else f'{value:,.{digits}f}' if isinstance(value,(int,float)) else str(value)
 
 
+def _analytic_means(patient):
+    audit = patient.get("editing_complexity_and_manufacturing_sensitivity_audit_v80_009", {})
+    personalized = audit.get("conditional_on_release_qc_mean_personalized_survival_pct")
+    standard = audit.get("conditional_on_release_qc_mean_standardized_plan_a_survival_pct")
+    if personalized is not None and standard is not None:
+        return f(personalized, 4), f(standard, 4)
+    # Older atlases only supply the pair rounded to hundredths.
+    return (f(patient.get("global_analytic_expected_5yr_survival_personalized_compiled_pct"), 2),
+            f(patient.get("global_analytic_expected_5yr_survival_standardized_plan_a_pct"), 2))
+
+
 def narratives(facts):
     c=facts['corpus']; l1=facts['layer1']; l2=facts['layer2']; l4=facts['layer4']; l5=facts['layer5']
     a=l1.get('audit_ledger',{}); registry=a.get('registry',{}); search=a.get('search',{})
@@ -228,6 +241,7 @@ def narratives(facts):
     wt6=wt.get('stage6_neurog3_ep_fraction'); change=(stage6/wt6-1)*100 if stage6 is not None and wt6 else None
     shell=l4['lead'].get('wigner_seitz_120um_cluster_pericellular_shell_audit_v80_001',{})
     p=l5['patient']; s=l5['summary']; lead=l4['lead']
+    personalized, standard = _analytic_means(p)
     shrinking=l4['shrinking_core'].get('coupled_shrinking_core_regimes',[])
     shrink_text='; '.join(str(row.get('scenario_id',row.get('regime_id','shrinking-core scenario')))+': '+f(row.get('min_slab_po2_across_14_days_mmhg'),2)+' mmHg at '+f(row.get('time_of_min_slab_po2_hours'),0)+' h' for row in shrinking)
     challenge=l4['challenge']
@@ -242,7 +256,7 @@ def narratives(facts):
       'layer2':f"Layer 2 uses the pinned release pairing {l2.get('release_pairing')} and contains {l2['profile_count']} literature-anchored stage-specific prior profiles with 1,000 independent prior-scenario draws per endpoint; it is not a fitted dynamic GRN/ODE or held-out validated differentiation predictor. Arm 1B constitutive EEF1A1 drives antisense CD47 and inducible sense 5xISRE drives HLA-E. Computed Arm 1A/1B Hour-0 CD47 is {f(arm1a.get('hour0_basal_cd47_molecules_per_cell'),0)}/{f(cd47,0)} molecules/cell; Arm 1B/WT is {f(ratio,8)}x. Resting Arm 1B HLA-E is {f(arm1b.get('hour0_resting_unstimulated_hlae_molecules_per_cell'),0)} and IFNg24h HLA-E {f(arm1b.get('ifng_24h_induced_hlae_molecules_per_cell'),0)}; the resting endpoint is {resting_relation} the assumed 15,000 threshold. Exact edited beta/alpha/delta/iEC density is unmeasured, with a preregistered Stage-0 acceptance target for Hour-0 density. TYK2-KO Stage-6 prior is {f(stage6,3)} versus {f(wt6,3)} WT ({f(change,1)}%); this is distinct from the transcript-level endpoint. {CANDIDATE}; anti-silencing function requires head-to-head lineage qualification against the published CBX3-side fragment. The local 3,118-row AVI table is quarantined in the private cache: end-to-end batch generation provenance for the full 3,118-row table is incomplete (as a whole it is not a certified model scan), a limited 28 Oct 2026 live re-run against alphagenome v0.10.0 verified 59/59 sampled rows (9 candidate edits plus 50 random rows), AlphaGenome non-commercial output terms conflict with CC-BY-4.0 public redistribution, and zero AlphaGenome outputs are shipped publicly or used as active ranking weights or insertion-safety certifications. Scenario-B P2A profiles are unsupported provisional comparators; the exact 2A-free Scenario-B donor/prediction remains unavailable.",
       'layer3':STRUCTURE1+' '+STRUCTURE2+' The 21-residue linker-2 path includes unresolved HLA-E Gly1 between the 20-aa (G4S)4 linker and HLA-E Ser2 N; 73.50 A contour, 0.4234 extension, 9.901 pN are coarse WLC quantities. The 3CDG reference-crystal Arg107 C-alpha distance is 17.02 A, nearest-heavy-atom distance 14.82 A; neither is a measured engineered Gly107 geometry. Foldseek is a cached-hit replay with missing historical database/tool/date provenance, not a reproducible original search. 8H4X was superseded by 8ZCR (Yan, Zhou et al., 2024, Acta Crystallogr F 80:286-293; DOI:10.1107/S2053230X24009439; PMID:39382088). Exact-product function remains unresolved.',
       'layer4':f"Layer 4 is a conditional model, not validated graft survival. The physical source lamina half-width fraction is {f(l4['geometry'].get('selected_source_lamina_half_width_fraction'),2)}; its continuous central volume is derived from that same geometry and control-volume overlap at every mesh. Nominal minimum slab oxygen is {f(lead.get('min_slab_po2_across_14_days_mmhg'),2)} mmHg at {f(lead.get('time_of_min_slab_po2_hours'),0)} h. The {f(lead.get('min_120um_cluster_core_po2_mmhg'),2)}-mmHg homogenized fixed-surface Dirichlet core is an upper-bound screen; operative uniform-supply / conservative gel-only two-zone cores are {f(shell.get('two_zone_fv_uniform_supply_120um_core_po2_mmhg'),2)}/{f(shell.get('two_zone_fv_gel_only_supply_120um_core_po2_mmhg'),2)} mmHg. Physical supply topology remains a Stage-2 assay gate; mesh error is evaluated on unrounded values, with NUMERICALLY_UNRESOLVED whenever an uncertainty interval straddles the threshold. Reference fixed-functional-beta-IEQ ODE curves have pde_coupling_applied=false and cannot inherit a PDE-derived full-product verdict; matched PDE/ODE states are identified separately. Reference ODE outputs: {reference_ode_text}. {challenge_text} Nominal modeled peak peroxide is {f(lead.get('max_interstitial_h2o2_uM'),3)} uM and maximum pH {f(lead.get('max_interstitial_ph'),3)}.",
-      'layer5':f"Layer 5 is an illustrative assigned-rule population simulator, not a clinical forecast. Personalized analytic expectation is {f(p.get('global_analytic_expected_5yr_survival_personalized_compiled_pct'),4)}%, standardized Plan A analytic {f(p.get('global_analytic_expected_5yr_survival_standardized_plan_a_pct'),4)}%; sampled personalized {f(p.get('global_5yr_survival_personalized_dna_compiled_openislet_pct'),2)}%. Analytic ancestry gap is {f(s.get('analytic_max_ancestry_disparity_gap_personalized_pct',p.get('analytic_max_ancestry_disparity_gap_personalized_pct_v80_065')),2)} percentage points; sampled gap {f(s.get('sampled_max_ancestry_disparity_gap_personalized_pct',p.get('max_ancestry_disparity_gap_personalized_pct')),2)} points, with finite sample/seed scope. Genome-wide off-target enumeration is NOT_ENUMERATED and coding-hit count is null; assigned illustrative three-mismatch panel scores are not exhaustive genome/exome scans or empirical HiFi-SpCas9 specificity. Variant identity is source-verified dbSNP interval identity; rare-variant screening frequencies are explicit assumed priors, with gnomAD row-level AC/AN validation pending. Manufacturing yield is null/NOT_MEASURED; exp(-lambda_K*max(0,K-4))*gamma_B**B is a dimensionless engineering utility discount. The executable optional TYK2 design is PEmax+epegRNA. CGBE remains an unimplemented contingency requiring an engineered SpG/SpRY-compatible PAM, editing-window/bystander ledger and separate validation; no CGBE guide is qualified here.",
+      'layer5':f"Layer 5 is an illustrative assigned-rule population simulator, not a clinical forecast. Personalized analytic expectation is {personalized}%, standardized Plan A analytic {standard}%; sampled personalized {f(p.get('global_5yr_survival_personalized_dna_compiled_openislet_pct'),2)}%. Analytic ancestry gap is {f(s.get('analytic_max_ancestry_disparity_gap_personalized_pct',p.get('analytic_max_ancestry_disparity_gap_personalized_pct_v80_065')),2)} percentage points; sampled gap {f(s.get('sampled_max_ancestry_disparity_gap_personalized_pct',p.get('max_ancestry_disparity_gap_personalized_pct')),2)} points, with finite sample/seed scope. Genome-wide off-target enumeration is NOT_ENUMERATED and coding-hit count is null; assigned illustrative three-mismatch panel scores are not exhaustive genome/exome scans or empirical HiFi-SpCas9 specificity. Variant identity is source-verified dbSNP interval identity; rare-variant screening frequencies are explicit assumed priors, with gnomAD row-level AC/AN validation pending. Manufacturing yield is null/NOT_MEASURED; exp(-lambda_K*max(0,K-4))*gamma_B**B is a dimensionless engineering utility discount. The executable optional TYK2 design is PEmax+epegRNA. CGBE remains an unimplemented contingency requiring an engineered SpG/SpRY-compatible PAM, editing-window/bystander ledger and separate validation; no CGBE guide is qualified here.",
       'design':f"HIP-Core executes all {len(l1['protocol'].get('runs',[]))} coded rows, including all 11 repeat/bridge/lead rows, across 25 distinct genotypes. The quoted covariance/power applies to 108 independent run-nested clones or 75 shared-genotype clones; 61-clone power is UNEVALUATED with null SE/MDE. Current factor sums are {list(l1['protocol'].get('column_sums_across_36_runs_by_factor',{}).values())}; +1 counts are {list(l1['protocol'].get('plus_one_counts_across_36_runs_by_factor',{}).values())}."
     }
 
@@ -442,6 +456,64 @@ def _protect_link_destinations(text, prefix):
     return text, protected
 
 
+def _current_summary(line, facts, filename):
+    """Refresh only the labelled live summaries, leaving dated milestones intact."""
+    if filename == "CLAUDE.md" and line.startswith("- **`data/raw/corpus_manifest_all_sources.jsonl`"):
+        return (f"- **`data/raw/corpus_manifest_all_sources.jsonl`** contains {facts['discovery_manifest']['jsonl_rows']:,} "
+                "PubMed rows. See `discovery_manifest` in `data/extracted/documentation_facts_v0.8.0.json` "
+                "for PMID reconciliation.")
+    spec = facts.get("blueprint_spec_registry") or {}
+    counts = spec.get("counts") or {}
+    if not counts:
+        return line
+    version = spec["versioning"]
+    total = counts["graveyard_total"]
+    grid, off = counts["graveyard_grid"], counts["graveyard_offgrid"]
+    last = f"GY-{total:03d}"
+    revision = f"`{version['draft_revision']}`"
+    decisions = f"through `{version['latest_iip']}`, latest decision `{version['latest_decision']}`"
+    if filename == "ISLET-1-BLUEPRINT.md":
+        if line.startswith("**Version:**") and "Spec Registry" in line:
+            line = re.sub(r"Spec Registry `[^`]+` \[`data/protocols/blueprint_spec_registry\.json`, through [^]]+\]",
+                          f"Spec Registry {revision} [`data/protocols/blueprint_spec_registry.json`, {decisions}]", line)
+            line = re.sub(r"`\d+` Idea Graveyard rules `GY-001`–`GY-\d+`",
+                          f"`{total}` Idea Graveyard rules `GY-001`–`{last}`", line)
+        elif line.startswith("### 9.0 Layer 1") and "current live totals" in line:
+            line = re.sub(r"`\d+` Idea Graveyard rules including `GY-037`–`GY-\d+`",
+                          f"`{total}` Idea Graveyard rules including `GY-037`–`{last}`", line)
+    elif filename == "README.md":
+        if line.startswith("> - **What it is:**"):
+            line = re.sub(r"blueprint \((?:`v[^`]+`, through `IIP-\d+`, latest decision `DEC-\d+`, baseline )?(?=`v0\.8\.0` open draft, )",
+                          f"blueprint ({revision}, {decisions}, baseline ", line)
+            line = re.sub(r"`\d+` machine-actionable Idea Graveyard rules \([^)]*\)",
+                          f"`{total}` machine-actionable Idea Graveyard rules (`{grid}` grid + `{off}` off-grid, `GY-001`–`{last}`)", line)
+        elif line.startswith("| **[`data/graveyard/idea_graveyard_v0.5.json`]"):
+            line = re.sub(r"Executable Idea Graveyard \([^)]*\)",
+                          f"Executable Idea Graveyard (`{total}` total rules, `{grid}` grid + `{off}` off-grid, `GY-001`–`{last}`)", line)
+    elif filename == "CLAUDE.md" and line.startswith("- **`data/graveyard/idea_graveyard_v0.5.json`"):
+        line = (f"- **`data/graveyard/idea_graveyard_v0.5.json`** records `{total}` total entries "
+                f"(`{grid}` executable grid rules + `{off}` off-grid Stage-0 guardrails, `GY-001`–`{last}`). "
+                "`scripts/rank_islet1_stacks.py` enforces the grid rules. Each entry records "
+                "`curation_status` and `evidence_basis_class`.")
+    return line
+
+
+def _refresh_exempt_scope(text, facts):
+    """An exempt protocol may carry an older generated footer. Preserve all other bytes."""
+    start = "<!-- OPENISLET_CURRENT_LAYER_SCOPE -->"
+    end = "<!-- OPENISLET_CURRENT_LAYER_SCOPE_END -->"
+    _validate_markers(text, start, end)
+    if start not in text:
+        return text
+    head, scope = text.split(start)
+    scope, tail = scope.split(end)
+    personalized, standard = _analytic_means(facts["layer5"]["patient"])
+    scope = re.sub(r"Personalized analytic expectation is [\d.,]+%, standardized Plan A analytic [\d.,]+%",
+                   f"Personalized analytic expectation is {personalized}%, standardized Plan A analytic {standard}%",
+                   scope, count=1)
+    return head + start + scope + end + tail
+
+
 def render_text(text, facts, filename):
     # Fenced examples and diagrams are authored literals, not replacement inputs.
     fences=[];unclosed_key=None
@@ -547,6 +619,8 @@ def render_text(text, facts, filename):
     table_width=None
     for row_index,line in enumerate(source_lines):
         original=line
+        if filename in ("ISLET-1-BLUEPRINT.md", "CLAUDE.md", "README.md"):
+            line = _current_summary(line, facts, filename)
         if line.startswith('|'):
             next_line=source_lines[row_index+1] if row_index+1 < len(source_lines) else ''
             if next_line.startswith('|') and re.fullmatch(r'[| :\-\t]+',next_line):
@@ -572,6 +646,15 @@ def render_text(text, facts, filename):
             line=line.replace('and tested with', 'and proposed for testing with').replace('insulated by', 'proposed insulation using')
         # Refresh generated labels too: idempotence must not freeze a prior
         # artifact snapshot when the scientific source objects change.
+        if filename == "ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md" and line.startswith("   - **Anonymous Read Access:**"):
+            corpus = facts["corpus"]
+            profiles = facts["layer1"]["audit_ledger"].get("profile_counts", {})
+            line = (f"   - **Anonymous Read Access:** The full Ring-1 inventory contains {corpus['studies']:,} studies, "
+                    f"{corpus['arms']:,} arms and {corpus['atomic_effects']:,} atomic effects. "
+                    f"The active graph contains {f(corpus.get('quantitative_lrr_effects_count'), 0)} numeric LRR records. "
+                    f"The ranking ledger reports {f(profiles.get('candidate_target_profiles_with_typed_numeric_lrr'), 0)} "
+                    "auxiliary non-stack profiles with numeric LRR evidence. See the generated corpus block for subset counts. "
+                    "Anyone can inspect conflicting evidence and check the Idea Graveyard locally or via `https://mcp.openislet.org/mcp`.")
         if line.startswith('- **Validated Ring-1 records:**'):
             line='- **Validated Ring-1 records:** '+n['corpus']+' Private dossier caches are excluded from public redistribution.'
         elif line.lstrip().startswith('- Current corpus:'):
@@ -753,8 +836,10 @@ def render_text(text, facts, filename):
 
 
 def _publish_document_batch(prepared,rollback_journal=None):
-    try:from .study_artifact_exports import publish_byte_artifacts
-    except ImportError:from study_artifact_exports import publish_byte_artifacts
+    if __package__:
+        from .study_artifact_exports import publish_byte_artifacts
+    else:
+        from study_artifact_exports import publish_byte_artifacts
     publish_byte_artifacts({path:text.encode('utf-8') for path,text in prepared.items()},rollback_journal=rollback_journal)
 
 
@@ -763,8 +848,10 @@ def write_documentation(root: Path | str, manifest_pin_count: int, render: bool 
     _safe_location(root)
     if isinstance(manifest_pin_count,bool) or not isinstance(manifest_pin_count,int) or manifest_pin_count<0: raise ValueError('manifest_pin_count must be a nonnegative integer')
     if type(render) is not bool:raise ValueError('render must be boolean')
-    try:from .study_artifact_exports import PublicationLease
-    except ImportError:from study_artifact_exports import PublicationLease
+    if __package__:
+        from .study_artifact_exports import PublicationLease
+    else:
+        from study_artifact_exports import PublicationLease
     with PublicationLease(root/'.openislet-documentation.lock') as lease:
         return _write_documentation_locked(root,manifest_pin_count,render,lease,rollback_journal)
 
@@ -777,17 +864,17 @@ def _write_documentation_locked(root,manifest_pin_count,render,lease=None,rollba
         doc_candidates = [root/'README.md', root/'CLAUDE.md', root/'ISLET-1-BLUEPRINT.md', *sorted((root/'docs').glob('*.md'))]
         for path in [p for p in doc_candidates if p.exists()]:
             if path.name in RENDER_EXEMPT_DOCS:
-                # REM-29: README.md syncs manifest pinned-file/atomic-effect counts for CHK-16;
-                # exempt protocol docs carrying a legacy GENERATED_FACTS header refresh ONLY that
-                # machine block (leaving 100% of authored body prose untouched); all other exempt
-                # protocol/decision/note docs remain strictly 0-byte untouched.
+                # Keep authored protocol prose intact. Only refresh the marked
+                # facts header and the analytic pair in a marked scope footer.
                 text=_read_regular(path).decode('utf-8')
                 if path.name == 'README.md':
+                    text = ''.join(_current_summary(line, facts, path.name) for line in text.splitlines(keepends=True))
                     text=re.sub(r'[\d,]+(?= atomic effects)',f"{facts['corpus']['atomic_effects']:,}",text)
                     text=re.sub(r'`[\d,]+`(?= pinned files)', '`'+f"{manifest_pin_count:,}"+'`', text)
                     prepared[path]=text
                 elif START in text and END in text:
                     updated=re.sub(re.escape(START)+r'.*?'+re.escape(END),lambda _m: facts_block(facts),text,count=1,flags=re.S)
+                    updated = _refresh_exempt_scope(updated, facts)
                     if updated!=text:
                         prepared[path]=updated
                 continue

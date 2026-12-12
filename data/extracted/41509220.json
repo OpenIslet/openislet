@@ -48,25 +48,7 @@
         "pct_delta_sst_pos": null,
         "pct_off_target_enterochromaffin_slc18a1": null
       },
-      "gate2_3_4_genetic_and_epitope_edits": [
-        {
-          "gene_symbol_hgnc": "IFIH1",
-          "ensembl_gene_id": "ENSG00000115267",
-          "sub_molecular_coordinate": {
-            "region_class": "Whole_Gene_Coding_CDS",
-            "exact_variant_or_swap_description": "[REDACTED_NON_OA_EXCERPT: see PMID:41509220 field=exact_variant_or_swap_description mod=CRISPR_Cas9_KO genes=IFIH1 quote_sha256=1fd60b5406ce3a895dc679a6051bb890463999059c63f3ab5376ca534d03c14c]"
-          },
-          "functional_gate": "Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block",
-          "target_autoantibody_or_tcr_evaded": [
-            "None_Not_Antigen_Specific"
-          ],
-          "edit_modality": "CRISPR_Cas9_KO",
-          "promoter_or_locus_context": "Not_Applicable_KO",
-          "zygosity_or_allelic_state": null,
-          "protein_or_surface_expression_fold_vs_wt": null,
-          "perturbation_class": "Loss_of_Function_KO_or_KD"
-        }
-      ],
+      "gate2_3_4_genetic_and_epitope_edits": [],
       "gate5_engraftment_niche": {
         "transplant_site": "InVitro_Only",
         "prevascularization_lead_time_days": null,
@@ -113,7 +95,7 @@
     {
       "effect_id": "pmid41509220_eff1",
       "source_figure_or_table": "Figure 1.",
-      "focal_factor_X": "IFIH1 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Amyloid_hIAPP_or_Enterovirus_Protection | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Amyloid_hIAPP_or_Enterovirus_Protection",
@@ -157,7 +139,7 @@
       "quote_source_dossier_pmid": "41509220",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "IFIH1 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "intervention_label": "CXADR_IFIH1_Enterovirus_CVB_Infection",
         "comparator_label": null,
         "endpoint_name": "Amyloid_hIAPP_or_Enterovirus_Protection",
         "timepoint": null,
@@ -169,7 +151,7 @@
     {
       "effect_id": "pmid41509220_eff2",
       "source_figure_or_table": "Figure 1.",
-      "focal_factor_X": "IFIH1 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Amyloid_hIAPP_or_Enterovirus_Protection | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Amyloid_hIAPP_or_Enterovirus_Protection",
@@ -194,7 +176,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41509220 field=verbatim_evidence_quote genes=IFIH1 pert=NONE quote_sha256=4cb6f5fe5b3d56b01d1890474bdb75210800e9a2512ee89b4a47f8e0c495ba8b]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41509220 field=verbatim_evidence_quote genes=CXADR,IFIH1 pert=NONE quote_sha256=4cb6f5fe5b3d56b01d1890474bdb75210800e9a2512ee89b4a47f8e0c495ba8b]",
       "focal_arm_id": "pmid41509220_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -213,7 +195,7 @@
       "quote_source_dossier_pmid": "41509220",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "IFIH1 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "intervention_label": "CXADR_IFIH1_Enterovirus_CVB_Infection",
         "comparator_label": null,
         "endpoint_name": "Amyloid_hIAPP_or_Enterovirus_Protection",
         "timepoint": null,
@@ -306,7 +288,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41509220 field=verbatim_evidence_quote genes=IFIH1 pert=NONE quote_sha256=5baf9ffbf327a532f88138ec4c85e0d0d2844fe4bd7ad60d8f2a8c5d97e50caf]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41509220 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=5baf9ffbf327a532f88138ec4c85e0d0d2844fe4bd7ad60d8f2a8c5d97e50caf]",
       "focal_arm_id": "pmid41509220_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -362,7 +344,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41509220 field=verbatim_evidence_quote genes=IFIH1 pert=NONE quote_sha256=06f4c4acb6f6d3b858611c5751eef40a55072306b514e813d88b802a8cc6bf6f]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41509220 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=06f4c4acb6f6d3b858611c5751eef40a55072306b514e813d88b802a8cc6bf6f]",
       "focal_arm_id": "pmid41509220_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -393,7 +375,7 @@
     {
       "effect_id": "pmid41509220_eff6",
       "source_figure_or_table": "Figure 5.",
-      "focal_factor_X": "IFIH1 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Cytokine_IFN_NFkB_or_ER_Stress_Survival | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
@@ -418,7 +400,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41509220 field=verbatim_evidence_quote genes=IFIH1 pert=NONE quote_sha256=8b666d7997ede427e98dee04ba185cca288f06c7a32dd7c1a49ff9b2a4009fc2]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41509220 field=verbatim_evidence_quote genes=CXADR,IFIH1 pert=NONE quote_sha256=8b666d7997ede427e98dee04ba185cca288f06c7a32dd7c1a49ff9b2a4009fc2]",
       "focal_arm_id": "pmid41509220_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -437,7 +419,7 @@
       "quote_source_dossier_pmid": "41509220",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "IFIH1 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "intervention_label": "CXADR_IFIH1_Enterovirus_CVB_Infection",
         "comparator_label": null,
         "endpoint_name": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
         "timepoint": null,
@@ -474,7 +456,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41509220 field=verbatim_evidence_quote genes=IFIH1 pert=NONE quote_sha256=7309ae7795bf6d3a04255d937416511a3f2e84a18cc06896bc1b2b7ee4d86e82]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41509220 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=7309ae7795bf6d3a04255d937416511a3f2e84a18cc06896bc1b2b7ee4d86e82]",
       "focal_arm_id": "pmid41509220_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -505,7 +487,7 @@
     {
       "effect_id": "pmid41509220_eff8",
       "source_figure_or_table": "Figure 5.",
-      "focal_factor_X": "IFIH1 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Amyloid_hIAPP_or_Enterovirus_Protection | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Amyloid_hIAPP_or_Enterovirus_Protection",
@@ -530,7 +512,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41509220 field=verbatim_evidence_quote genes=IFIH1 pert=NONE quote_sha256=4d863e4366aa635a207cdee8a99203a7eca901049236f1f01696d4a1bdad9e5e]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:41509220 field=verbatim_evidence_quote genes=CXADR,IFIH1 pert=NONE quote_sha256=4d863e4366aa635a207cdee8a99203a7eca901049236f1f01696d4a1bdad9e5e]",
       "focal_arm_id": "pmid41509220_arm1",
       "comparator_arm_id": null,
       "p_value_relation": null,
@@ -549,7 +531,7 @@
       "quote_source_dossier_pmid": "41509220",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "IFIH1 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "intervention_label": "CXADR_IFIH1_Enterovirus_CVB_Infection",
         "comparator_label": null,
         "endpoint_name": "Amyloid_hIAPP_or_Enterovirus_Protection",
         "timepoint": null,
@@ -563,7 +545,7 @@
     {
       "interaction_id": "pmid41509220_int1",
       "source_figure_or_table": "Figure 5.",
-      "focal_factor_X": "IFIH1 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "outcome_Y": "Amyloid_hIAPP_or_Enterovirus_Protection",
       "modifier_variable_Z": "Alloreactive_CD8_CD4_TCell_or_DSA_Attack vs. Condition_2",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",
@@ -576,7 +558,7 @@
     {
       "interaction_id": "pmid41509220_int2",
       "source_figure_or_table": "Figure 5.",
-      "focal_factor_X": "IFIH1 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "outcome_Y": "Amyloid_hIAPP_or_Enterovirus_Protection",
       "modifier_variable_Z": "Alloreactive_CD8_CD4_TCell_or_DSA_Attack vs. Condition_2",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",
@@ -589,7 +571,7 @@
     {
       "interaction_id": "pmid41509220_int3",
       "source_figure_or_table": "Figure 6.",
-      "focal_factor_X": "IFIH1 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "outcome_Y": "Amyloid_hIAPP_or_Enterovirus_Protection",
       "modifier_variable_Z": "Alloreactive_CD8_CD4_TCell_or_DSA_Attack vs. Condition_2",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",
@@ -602,7 +584,7 @@
     {
       "interaction_id": "pmid41509220_int4",
       "source_figure_or_table": "Results para 1",
-      "focal_factor_X": "IFIH1 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+      "focal_factor_X": "CXADR_IFIH1_Enterovirus_CVB_Infection",
       "outcome_Y": "Amyloid_hIAPP_or_Enterovirus_Protection",
       "modifier_variable_Z": "Regime dependency on CXADR_IFIH1_Enterovirus_CVB_Infection",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",
@@ -659,7 +641,7 @@
     "collateral_and_pleiotropic_findings": [],
     "residual_failure_and_escape_vectors": [
       {
-        "arm_or_intervention": "IFIH1 (CRISPR_Cas9_KO — Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block)",
+        "arm_or_intervention": "CXADR_IFIH1_Enterovirus_CVB_Infection",
         "residual_loss_or_limitation": "[REDACTED_NON_OA_EXCERPT: see PMID:41509220 field=omitted_text quote_sha256=d47f717e64e252e7aa9ce6e54c20d6a9f59202776fbb3dca26daa6ff7c40cf4c]",
         "escape_mechanism_identified": "[REDACTED_NON_OA_EXCERPT: see PMID:41509220 field=omitted_text quote_sha256=b9983f4db2c54fd1b32edb92c2f4b10945fc3a8f68fda981b98ff0029e6883ca]",
         "complementary_lever_needed": "Empirical head-to-head comparison required"

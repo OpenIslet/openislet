@@ -1,7 +1,9 @@
 # GATE-40 (`IIP-0062` / `DEC-143`): Optional Non-Design-A 14-Day Local Pirfenidone Anti-Fibrotic Coating Feasibility Protocol (`H4`)
 
+> **Lifecycle Status (`DEC-154` / `IIP-0072`): `RETIRED — HISTORICAL_COUNTERFACTUAL_ONLY`.** Under `DEC-154` (`IIP-0072`), the 14-day local pirfenidone PLGA coating was **retired from the operative primary architecture** (superseded by the drug-free linear zwitterionic brush in `IIP-0072` / `GY-040`). `GATE-40` is preserved solely as a historical counterfactual feasibility verifier for Booking A Wave-7 audit reproducibility (`+0.00 pp` live credit; never active in operative primary qualification or Track 2).
+
 - **Protocol ID:** `GATE-40` (`IIP-0062`, `DEC-143`; note `IIP-0059` / `DEC-140` / `GATE-38` (`#59`), `IIP-0060` / `DEC-141` / `GATE-39` (`#60`), and `IIP-0061` / `DEC-142` (`#61`, Layer-1 normative prose sync; zero `GATE`/`GY` slots) are occupied)
-- **Status:** Held Stage-0 Feasibility Comparator (`release_authorizing = False`; `live_ledger_authenticated = False`; offline pass verdict `PASS_STAGE0_OFFLINE_VERIFIED_PENDING_LIVE_LEDGER`; `+0.00 pp` live wet-lab credit today)
+- **Status:** **RETIRED (`DEC-154` / `IIP-0072`) — `HISTORICAL_COUNTERFACTUAL_ONLY`** (originally held Stage-0 feasibility comparator; `release_authorizing = False`; `live_ledger_authenticated = False`; offline pass verdict `PASS_STAGE0_OFFLINE_VERIFIED_PENDING_LIVE_LEDGER`; `+0.00 pp` live wet-lab credit today)
 - **Epistemic Evidence Tier:** `cellgemma_e4b_in_silico_prior` (Step-0 falsifying `G1` checks failed on BOTH preregistered tracks — locked hard stop; CellGemma rankings are strictly retrospective exploratory watch-item generators, not proof)
 - **Pinned Immutable Technical Dossier (`v0.9.0`):** `docs/IIP_DRAFT_A_PIRFENIDONE_LOCAL_ANTIFBR_IEC_H4.md` (`sha256: 481d49fe92b103a12919fe68599a65ee1568868a91e21a95e7d63c283d28a41a`)
 - **Zero-GPU Provenance & Verifiers:** `data/extracted/cellgemma_islet_v0_1_receipt.json` (`portable_payload_sha256: ba72c6eb81f29be7ab1f0b2ef17ca6397eb342f1a2788913475919f48f89e2ab`), `scripts/verify_cellgemma_islet_v0_1.py` (`10/10` PASS), `data/extracted/wave7_cellgemma_iip0062_0065_2p24_portfolio_v0.9.0.json` (`portable_payload_sha256: fa7be2f561f0fbce2b5ba15a54510a7037e5d1c3db69cb9a04b7c47f01cf8908`), `scripts/verify_wave7_cellgemma_2p24_rebase.py` (`802/802` gate self-tests PASS)
@@ -10,7 +12,7 @@
 
 ## 1. Canonical Wave-6 Scope Rebinding & Zero-Spillover Product-Route Firewall
 
-1. **Active Primary Qualification Scope (ONLY two `Zero-CaO2` non-Design-A pairings):**
+1. **Historical Qualification Scope (Retired under `DEC-154` / `IIP-0072`; historically limited to two `Zero-CaO2` non-Design-A pairings):**
    - `ISLET1_DESIGN_Y_V3` on `R3P` (active priority; `DUAL_TBP_ICASP9_PLUS_CDK1_HSVTK`), and
    - `ISLET1_DESIGN_B_V090` on `R2` (active secondary; `TBP::iCasp9`).
    - `ISLET1_DESIGN_B_V090` on `R1` is hard-rejected (`FAIL_OUT_OF_ACTIVE_GATE_SCOPE_PRODUCT_ROUTE`).
@@ -33,16 +35,16 @@ Anchored to landed Wave-6 (`71.7864%` 6-arm central modular / `70.5959%` locked 
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Landed Wave-6 6-Arm Central Baseline | `71.7864%` | `+0.0000` | `70.5959%` | `74.9586%` | `0.0000` |
 | `IIP-0062` Standalone — Both Active Pairs (`Y/R3P` + `B/R2`) Full Staged (Low / Central / High) | `72.3368%` / **`72.5295%`** / `72.7223%` | `+0.5504` / **`+0.7431`** / `+0.9358` | `71.3975%` | `75.6259%` | `0.0000` |
-| `IIP-0062` Single-Pair Decomposition (Central): `Y/R3P` only / `B/R2` only | `72.2891%` / `72.1716%` | `+0.5027` / `+0.3852` | `71.1176%` / `71.0231%` | `75.6259%` | `0.0000` |
+| `IIP-0062` Single-Pair Decomposition (Central): `Y/R3P` only / `B/R2` only | `72.2891%` / `72.1716%` | `+0.5027` / `+0.3852` | `71.1176%` / `71.0231%` | `75.2514%` / `75.2514%` | `0.0000` |
 | `IIP-0062` Standalone — Conservative Fixed-Ceiling (Low / Central / High; net of `-0.0256 pp` A segregation) | `71.7767%` / `71.7827%` / `71.7887%` | `-0.0098` / `-0.0037` / `+0.0023` | `70.6634%` | `74.6272%` | `0.0000` |
 | Combined Wave-7 (`IIP-0062` + `0063` + `0064`, `omega_H4 = 0.50`) — Full Staged (Low / Central / High) | `72.9751%` / **`73.5239%`** / `74.0671%` | `+1.1887` / **`+1.7375`** / `+2.2807` | `72.4180%` | `76.7345%` | `0.0000`* |
-| Combined Wave-7 — Zero-H2-Ceiling-Lift Diagnostic (Central) | `73.3177%` | `+1.5313` | `72.2446%` | `76.3705%` | `0.0000`* |
-| Combined Wave-7 — Conservative Fixed-Ceiling (Low / Central / High) | `71.9194%` / `72.0048%` / `72.0879%` | `+0.1333` / `+0.2175` / `+0.3029` | `70.9608%` | `74.6272%` | `0.0000`* |
+| Combined Wave-7 — Zero-H2-Ceiling-Lift Diagnostic (Central) | `73.3177%` | `+1.5313` | `72.2343%` | `76.3705%` | `0.0000`* |
+| Combined Wave-7 — Conservative Fixed-Ceiling (Low / Central / High) | `71.9194%` / `72.0040%` / `72.0879%` | `+0.1330` / `+0.2175` / `+0.3014` | `70.9594%` | `74.6272%` | `0.0000`* |
 
 - **\*Coating Spillover Column Definition:** Measures uncoated `(X/D/Z, B/R1)` drift caused by coatings relative to the genetic-held reference (Wave-6 baseline for standalone `IIP-0062`; standalone `IIP-0064`-only for Combined Wave-7, where genetic `IIP-0064` independently lifts uncoated `X/D/Z` to `70.7628%` and `B/R1` to `35.9488%` while coating spillover remains `0.000000 pp`).
-
-- **What "Fixed-Ceiling" Holds Fixed:** Fixed-Ceiling scenarios hold all underlying systemic hurdle ceiling parameters fixed at Wave-6 (`c2_univ = 0.950`, `c3_base = 0.942`, `c4_univ = 0.950`, `c4_pouch_bx = c4_r3p = 0.870`). The displayed Effective Ceiling (`74.6272%` vs Wave-6 `74.9586%`) is the product of effective per-hurdle `1 - d_h[0]` caps under the coated-route graph where `Design A` is restricted to uncoated `R1` (`INC_A_DRUGFREE`), slightly reducing `1 - d4[0]` when `c4` ceilings are held fixed.
-- **Exact `192`-State Pre-Wet-Lab Average (`Arm Z` strictly uncoated across all 192 primary states):** `64.4372%` (`+0.9641 pp` vs Wave-6 `63.4731%`; Conservative `62.6901%`, Upper `66.3101%`), or `64.1368%–64.2480%` under Foundry-conditional `IIP-0064` eligibility.
+- **Single-pair ceilings** count H2 and H4 success only on the six base arms and the one active pair. The archived single-pair rows retain the looser both-pair bound of `75.6259%`. Modular and locked scores already exclude the inactive pair.
+- **Fixed ceilings** retain `c2_univ = c4_univ = 0.950`, `c4_r1 = c4_r2 = c4_r3p = 0.850` and `c4_r4 = 0.870`. The product uses H1 and H2 any-arm success, the shared H3 cap `0.942` and H4 any-arm success. Switching H4 from the Wave-6 route cap `93.8193%` to any-arm success `93.4045%` explains the change from `74.9586%` to `74.6272%`. Restricting Design A to `R1` changes the combined fixed central modular score by `-0.0223 pp` and leaves the ceiling unchanged.
+- **Exact `192`-State Pre-Wet-Lab Average (`Arm Z` strictly uncoated across all 192 primary states):** `64.4372%` (`+0.9641 pp` vs Wave-6 `63.4731%`; Conservative `62.6874%`, Upper `66.3044%`), or `64.1368%–64.2480%` under Foundry-conditional `IIP-0064` eligibility.
 
 ---
 

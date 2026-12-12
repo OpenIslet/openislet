@@ -17,7 +17,7 @@
       "Pillar2_Immune_Cloaking_Autoantigen_Neoantigen_Stealth",
       "Pillar4_Engraftment_Vascularization_Oxygenation_Devices"
     ],
-    "max_biological_fidelity_tier": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
+    "max_biological_fidelity_tier": "Tier_1_Human_InVivo"
   },
   "screening_decision": {
     "included": true,
@@ -33,7 +33,7 @@
       "sample_size_n": null,
       "sample_size_unit": null,
       "gate1_substrate_and_differentiation": {
-        "cell_source_class": "Unspecified_In_Source_Abstract",
+        "cell_source_class": "hPSC_Derived_Unspecified_Line",
         "cell_line_id": null,
         "donor_hla_profile": null,
         "protocol_backbone": null,

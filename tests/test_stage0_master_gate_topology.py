@@ -3,7 +3,7 @@
 End-to-End CI Regression Suite for Read-Only Shadow-Mode Master Stage-0 Gate Topology (DEC-150).
 
 Covers:
-  1. Static topology integrity, DAG acyclicity, disk paths, and release-wide exact totals (24+2 gates, 10+32=42 graveyard, 12 published arms).
+  1. Static topology integrity, DAG acyclicity, disk paths, and release-wide gate, graveyard and arm totals.
   2. Pure-stdlib / zero-assert / zero-wetlab_contract AST enforcement + -B vs -O -B byte determinism.
   3. Live end-to-end cross-gate handoff tests wired to real companion verifiers:
        - GATE-45 (verify_iip0068) -> GATE-36 (verify_iip0057) & Shadow Aggregator
@@ -244,23 +244,45 @@ def test_04_live_end_to_end_cross_gate_handoffs() -> None:
     assert res44_diag["release_authorizing"] is False
     assert res44_diag["component_scope"] == "DIAGNOSTIC_TRACE_ONLY"
 
-    # (c-1) Real passing verify_iip0067 GATE-44 receipt passes shadow bundle consistency
+    # (c-1) Preserve both producer outputs in the same archived-lot test envelope.
+    v45 = _load_mod("scripts/verify_iip0045_cao2_coupled_gate31.py", "openislet_v45_handoff_t04")
     req_a = topo_mod.compute_required_gates(topo, arm_code="A", route_id="R1")["required_gates"]
     lot_a = obs44["lot_id"]
-    recs_a_pass = [topo_mod._mk_gate_receipt(g, lot_a, "ISLET1_DESIGN_A_V080_REF") for g in req_a if g != "GATE-44"]
-    recs_a_pass.append({
-        **res44_full,
-        "lot_id": lot_a,
-        "product_id": "ISLET1_DESIGN_A_V080_REF",
-        "evidence_tier": "AUTHENTICATED_ARCHIVED_WETLAB",
-        "observation_sha256": topo_mod._sha256_bytes(topo_mod._canonical_json(res44_full).encode("utf-8")),
-    })
-    ev_pass44 = topo_mod.evaluate_release_bundle(
-        {"lot_id": lot_a, "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": recs_a_pass},
-        topo,
-    )
-    assert ev_pass44["shadow_bundle_consistent"] is True, ev_pass44
-    assert ev_pass44["release_authorizing"] is False
+    historical = v45.evaluate_gate31_coupled_cao2_lot(v45._reference_passing_lot_fixture())
+    assert historical["component_qualification_passed"] is True
+    assert historical["release_authorizing"] is False
+    # A baseline component result cannot replace the stricter DEC-134 co-check.
+    legacy = topo_mod.adapt_gate_envelope(historical, topo)
+    assert "GATE-31: DEC134_COMPONENT_QUALIFICATION_NOT_CONFIRMED" in legacy["scope_violations"]
+    for arm in ("A", "X"):
+        obs = {**obs44, "design_family": arm}
+        result31 = v45.evaluate_gate31_stage0_release_dec134(obs)
+        result44 = v67.evaluate_gate44_po2_excursion_cadence(obs)
+        co = result44["diagnostics"]["gate31_dec134_co_check"]
+        assert result31["component_qualification_passed"] is co["component_qualification_passed"] is True
+        assert result31["release_authorizing"] is co["release_authorizing"] is False
+        assert result31["authority_scope"] == co["authority_scope"] == "COMPONENT_QUALIFICATION_ONLY"
+        assert result44["release_authorizing"] is True
+        plan = topo_mod.compute_required_gates(topo, arm_code=arm, route_id="R1")
+        pid = plan["product_id"]
+        records = [
+            topo_mod._mk_gate_receipt(g, lot_a, pid)
+            for g in plan["required_gates"] if g not in {"GATE-31", "GATE-44"}
+        ]
+        for result in (result31, result44):
+            records.append({
+                **result, "lot_id": lot_a, "product_id": pid,
+                "evidence_tier": "AUTHENTICATED_ARCHIVED_WETLAB",
+                "observation_sha256": topo_mod._sha256_bytes(topo_mod._canonical_json(result).encode("utf-8")),
+            })
+        ev = topo_mod.evaluate_release_bundle(
+            {"lot_id": lot_a, "arm_code": arm, "product_id": pid, "route_id": "R1", "gate_receipts": records},
+            topo,
+        )
+        assert ev["shadow_bundle_consistent"] is True, ev
+        assert ev["authority_scope"] == "SHADOW_DIAGNOSTIC_ONLY"
+        assert ev["release_authorizing"] is False
+        assert ev["live_odds_delta_pp"] == 0.0
 
     # (c-2) Diagnostic-only verify_iip0067 GATE-44 receipt rejected
     recs_a_diag = [topo_mod._mk_gate_receipt(g, lot_a, "ISLET1_DESIGN_A_V080_REF") for g in req_a if g != "GATE-44"]
@@ -792,7 +814,7 @@ def test_09_stage2_redteam_nested_scope_verdict_wave7_and_downgrade_regressions(
     assert any("RESEARCH_PILOT_SCOPE_REJECTED_ON_NON_RESEARCH_GATE" in v for v in ev_res["hard_violations"])
 
     # 1G: Wave-7 GATE-42 active_drug_free_modules=["GATE-36-SHIELD"] & *_receipt alias smuggling blocked
-    b_w7s = _mk_clean_bundle(topo_mod, topo, "X", "ISLET1_DESIGN_X_V090", "R2", ["GY032_CHANNEL_C"], "LOT-S2-1G1")
+    b_w7s = _mk_clean_bundle(topo_mod, topo, "X", "ISLET1_DESIGN_X_V090", "R1", ["GY032_CHANNEL_C"], "LOT-S2-1G1")
     for r in b_w7s["gate_receipts"]:
         if r["gate_id"] == "GATE-42":
             r["active_drug_free_modules"] = ["GATE-36-SHIELD"]
@@ -800,7 +822,7 @@ def test_09_stage2_redteam_nested_scope_verdict_wave7_and_downgrade_regressions(
     assert ev_w7s["shadow_bundle_consistent"] is False
     assert any("UNDECLARED_SHIELD_HANDOFF_ON_GATE-42" in v for v in ev_w7s["hard_violations"])
 
-    b_w7r = _mk_clean_bundle(topo_mod, topo, "X", "ISLET1_DESIGN_X_V090", "R2", ["GY032_CHANNEL_C"], "LOT-S2-1G2")
+    b_w7r = _mk_clean_bundle(topo_mod, topo, "X", "ISLET1_DESIGN_X_V090", "R1", ["GY032_CHANNEL_C"], "LOT-S2-1G2")
     for r in b_w7r["gate_receipts"]:
         if r["gate_id"] == "GATE-42":
             r["live_gate32_debris_recall_receipt"] = {
@@ -1031,7 +1053,7 @@ def test_10_stage2_redteam_s2_high01_high02_medium01_medium03_and_low03() -> Non
     assert ev_g44d["shadow_bundle_consistent"] is False
     assert any("GATE44_DIAGNOSTICS_COCHECK_NOT_EXECUTED" in v for v in ev_g44d["hard_violations"])
     assert any("GATE44_DIAGNOSTICS_COCHECK_EXIT_CODE_FAILED" in v for v in ev_g44d["hard_violations"])
-    assert any("GATE44_DIAGNOSTICS_COCHECK_RELEASE_AUTHORIZING_FALSE" in v for v in ev_g44d["hard_violations"])
+    assert any("GATE44_DIAGNOSTICS_COCHECK_COMPONENT_NOT_QUALIFIED" in v for v in ev_g44d["hard_violations"])
     assert any("GATE44_DIAGNOSTICS_COCHECK_VERDICT_NOT_PASSING" in v for v in ev_g44d["hard_violations"])
 
     # Poisoned derived_summary on BOTH top-level and nested GATE-45 rejected
@@ -1315,7 +1337,7 @@ def test_11_live_end_to_end_producer_to_topology_interop_iip0057_cuff_and_wave7_
     assert ev_w7_leg["shadow_bundle_consistent"] is False
     assert any("GATE-42_HANDOFF_REJECTED_NON_GATE45_PRODUCER" in v for v in ev_w7_leg["hard_violations"])
 
-    # INS-only Wave-7 GATE-42 with N/A sentinels passes when optional_modules=["INS_L82I", "GY032_CHANNEL_C"]!
+    # The archived INS-only handoff remains internally consistent but cannot re-enter the current plan.
     g36_ins_only = v7._sign_receipt({
         **g36_w7_cuff,
         "active_drug_free_modules": ["GATE-36-INS"],
@@ -1324,7 +1346,9 @@ def test_11_live_end_to_end_producer_to_topology_interop_iip0057_cuff_and_wave7_
         "gate39_cuff_stratum_coverage_receipt": topo_mod.WAVE7_G39_NA_SENTINEL,
     })
     mods_ins = ["INS_L82I", "GY032_CHANNEL_C"]
-    req_ins = topo_mod.compute_required_gates(topo, arm_code="Y", route_id=ry, optional_modules=mods_ins)["required_gates"]
+    req_ins = topo_mod.compute_required_gates(
+        topo, arm_code="Y", route_id=ry, optional_modules=mods_ins, historical_replay=True,
+    )["required_gates"]
     ins_recs = [topo_mod._mk_gate_receipt(g, ly, py) for g in req_ins]
     for r in ins_recs:
         if r["gate_id"] == "GATE-42":
@@ -1333,9 +1357,11 @@ def test_11_live_end_to_end_producer_to_topology_interop_iip0057_cuff_and_wave7_
             r["foundry_v2_gate36_evidence"] = g36_ins_only
     ev_ins_ok = topo_mod.evaluate_release_bundle(
         {"lot_id": ly, "arm_code": "Y", "product_id": py, "route_id": ry, "optional_modules": mods_ins, "gate_receipts": ins_recs},
-        topo,
+        topo, historical_replay=True,
     )
-    assert ev_ins_ok["shadow_bundle_consistent"] is True, ev_ins_ok
+    assert ev_ins_ok["hard_violations"] == []
+    assert ev_ins_ok["hold_reasons"] == ["DEC154_HISTORICAL_REPLAY_ONLY"]
+    assert ev_ins_ok["shadow_bundle_consistent"] is False
 
 
 def test_12_stage2_review_adversarial_hardening() -> None:
@@ -1482,7 +1508,7 @@ def test_12_stage2_review_adversarial_hardening() -> None:
     )
     assert any("CONFLICTING_ALIAS_KEYS_JOINT" in v for v in ad_bool_int["scope_violations"])
 
-    # 5. Full 4-way multi-module GATE-36-* sub-gate bundle (SHIELD + CUFF_V2 + INS_L82I + INVVAX) passes & is order-invariant
+    # 5. The historical four-module record remains order-invariant and stays on hold.
     mods4 = ["SHIELD", "CUFF_V2", "INS_L82I", "INVVAX"]
     b4 = _mk_clean_bundle(topo_mod, topo, "B", "ISLET1_DESIGN_B_V090", "R2", mods4, "LOT-R2-4MOD")
     old36 = next(r for r in b4["gate_receipts"] if r["gate_id"] == "GATE-36")
@@ -1493,10 +1519,25 @@ def test_12_stage2_review_adversarial_hardening() -> None:
         {"gate_source": "GATE-36-INS", "lot_id": "LOT-R2-4MOD", "product_id": "ISLET1_DESIGN_B_V090", "decision": "PASS_GATE_36_INS", "authority_scope": "CLINICAL_LOT_RELEASE", "evidence_tier": "AUTHENTICATED_ARCHIVED_WETLAB", "archive_sha256": "3" * 64},
         {"gate_source": "GATE-36-INVVAX", "lot_id": "LOT-R2-4MOD", "product_id": "ISLET1_DESIGN_B_V090", "decision": "PASS_GATE_36_INVVAX", "authority_scope": "CLINICAL_LOT_RELEASE", "evidence_tier": "AUTHENTICATED_ARCHIVED_WETLAB", "archive_sha256": "4" * 64},
     ])
-    ev4_a = topo_mod.evaluate_release_bundle(b4, topo)
-    ev4_b = topo_mod.evaluate_release_bundle({**b4, "gate_receipts": list(reversed(b4["gate_receipts"]))}, topo)
-    assert ev4_a["shadow_bundle_consistent"] is True, ev4_a["hard_violations"]
+    ev4_a = topo_mod.evaluate_release_bundle(b4, topo, historical_replay=True)
+    ev4_b = topo_mod.evaluate_release_bundle(
+        {**b4, "gate_receipts": list(reversed(b4["gate_receipts"]))}, topo, historical_replay=True,
+    )
+    assert ev4_a["hard_violations"] == []
+    assert ev4_a["hold_reasons"] == ["DEC154_HISTORICAL_REPLAY_ONLY"]
+    assert ev4_a["shadow_bundle_consistent"] is False
     assert ev4_a["bundle_evaluation_sha256"] == ev4_b["bundle_evaluation_sha256"]
+
+    # The three retained modules still pass the current shadow check in either order.
+    b3 = {
+        **b4,
+        "optional_modules": [m for m in mods4 if m != "INS_L82I"],
+        "gate_receipts": [r for r in b4["gate_receipts"] if r.get("gate_source") != "GATE-36-INS"],
+    }
+    ev3 = topo_mod.evaluate_release_bundle(b3, topo)
+    ev3_rev = topo_mod.evaluate_release_bundle({**b3, "gate_receipts": list(reversed(b3["gate_receipts"]))}, topo)
+    assert ev3["shadow_bundle_consistent"] is True and ev3["release_authorizing"] is False
+    assert ev3["bundle_evaluation_sha256"] == ev3_rev["bundle_evaluation_sha256"]
 
     # 6. verify_iip0057 <-> topology parity across COMPANION_CUFF_STRATUM_COVERAGE + release_authorizing=False vs True
     arm_m, _ = v57.load_and_verify_arm_manifest(ROOT / "data/protocols/wave6_canonical_arm_manifest.json")
@@ -1870,7 +1911,7 @@ def test_13_stage3_medium01_02_03_05_and_low02_03_05_regressions() -> None:
             r["bank_id"] = by
             r.pop("gate39_cuff_stratum_coverage_record", None)
             r["foundry_v2_gate36_evidence"] = fv2_cuff_only
-    ev_l02 = topo_mod.evaluate_release_bundle(b_l02, topo)
+    ev_l02 = topo_mod.evaluate_release_bundle(b_l02, topo, historical_replay=True)
     assert ev_l02["shadow_bundle_consistent"] is False
     assert any("GATE-42_FOUNDRY_V2_MISSING_DECLARED_INS_L82I_MODULE" in v for v in ev_l02["hard_violations"])
 
@@ -2050,7 +2091,16 @@ def test_stage4_real_gate51_producer_integration_and_tamper_rejection() -> None:
     # 1. Real clean-pass GATE-51 receipt (Design A v0.8.0 canonical bridge) plugs directly into shadow bundle
     obs_clean = g51_mod._baseline_passing_stage0_observations()
     obs_clean["canonical_arm_product_id"] = "ISLET1_DESIGN_A_V080_REF"
-    res51_clean = g51_mod.evaluate_gate51_cd47_phagocytosis_waiver(obs_clean, repo_root=ROOT)
+    # R2-LATE-01: Default call with missing evidence_tier MUST fail closed (never release_authorizing)
+    res51_missing_tier = g51_mod.evaluate_gate51_cd47_phagocytosis_waiver(obs_clean, repo_root=ROOT)
+    assert res51_missing_tier["passed"] is False and res51_missing_tier["release_authorizing"] is False
+    assert res51_missing_tier["verdict"] == "HOLD_DEC159_MISSING_EVIDENCE_TIER"
+    res51_clean = g51_mod.evaluate_gate51_cd47_phagocytosis_waiver(
+        obs_clean,
+        evidence_tier="AUTHENTICATED_ARCHIVED_WETLAB",
+        trusted_archive_attestation=g51_mod._make_trusted_archive_attestation(obs_clean),
+        repo_root=ROOT,
+    )
     assert res51_clean["passed"] is True and res51_clean["verdict"] == "PASS_GATE51_NO_WAIVER_REQUIRED"
     lot_clean = res51_clean["lot_id"]
     recs_clean = [topo_mod._mk_gate_receipt(g, lot_clean, "ISLET1_DESIGN_A_V080_REF") for g in req_a if g != "GATE-51"]
@@ -2066,7 +2116,13 @@ def test_stage4_real_gate51_producer_integration_and_tamper_rejection() -> None:
     obs_wav, led_wav = g51_mod._make_fully_governed_cd47_waiver_fixture(
         185000.0, 1000.0, extra_obs={"canonical_arm_product_id": "ISLET1_DESIGN_A_V080_REF"}
     )
-    res51_wav = g51_mod.evaluate_gate51_cd47_phagocytosis_waiver(obs_wav, trusted_waiver_ledger=led_wav, repo_root=ROOT)
+    res51_wav = g51_mod.evaluate_gate51_cd47_phagocytosis_waiver(
+        obs_wav,
+        trusted_waiver_ledger=led_wav,
+        evidence_tier="AUTHENTICATED_ARCHIVED_WETLAB",
+        trusted_archive_attestation=g51_mod._make_trusted_archive_attestation(obs_wav),
+        repo_root=ROOT,
+    )
     assert res51_wav["passed"] is True and res51_wav["verdict"] == "PASS_GATE51_GOVERNED_CD47_SOFT_CLIFF_WAIVER"
     recs_wav = [topo_mod._mk_gate_receipt(g, res51_wav["lot_id"], "ISLET1_DESIGN_A_V080_REF") for g in req_a if g != "GATE-51"]
     recs_wav.append(res51_wav)
@@ -2084,7 +2140,12 @@ def test_stage4_real_gate51_producer_integration_and_tamper_rejection() -> None:
         "obs_phagocytosis_index_se": 0.05,
         "cd47_playbook_200k_and_5pct_phago_waiver_approved": True,
     })
-    res51_fail = g51_mod.evaluate_gate51_cd47_phagocytosis_waiver(obs_fail, repo_root=ROOT)
+    res51_fail = g51_mod.evaluate_gate51_cd47_phagocytosis_waiver(
+        obs_fail,
+        evidence_tier="AUTHENTICATED_ARCHIVED_WETLAB",
+        trusted_archive_attestation=g51_mod._make_trusted_archive_attestation(obs_fail),
+        repo_root=ROOT,
+    )
     assert res51_fail["passed"] is False
     recs_fail = [topo_mod._mk_gate_receipt(g, res51_fail["lot_id"], "ISLET1_DESIGN_A_V080_REF") for g in req_a if g != "GATE-51"]
     recs_fail.append(res51_fail)
@@ -2140,3 +2201,246 @@ def test_stage4_real_gate51_producer_integration_and_tamper_rejection() -> None:
         assert any(tok in v for v in ev_shad["hard_violations"]), (tok, ev_shad["hard_violations"])
 
 
+
+
+def test_wave7_owner_route_scope_parity_and_dec154_retirements() -> None:
+    """Enumerate every base plan and every single-module extension, including archived ones."""
+    master = _load_mod("scripts/verify_stage0_master_gate_topology.py", "master_route_parity")
+    owner = _load_mod("scripts/verify_wave7_cellgemma_2p24_rebase.py", "wave7_route_parity")
+    topology = json.loads(TOPO_PATH.read_text(encoding="utf-8"))
+    overlay = topology["historical_replay_overlay"]
+    retired = overlay["module_gates"]
+    assert retired == {"INS_L82I": ["GATE-36"], "PIRFENIDONE_H4": ["GATE-40"]}
+    assert set(overlay["allowed_arms"]) == {"B", "X", "Y", "D", "Z"}
+    assert overlay["retired_by"] == "DEC-154" and overlay["release_authorizing"] is False
+    blocked = set()
+    base_count = current_count = archive_count = 0
+    for arm, spec in topology["arm_applicability_matrix"].items():
+        options = spec["optional_module_gates"]
+        assert retired.keys().isdisjoint(options)
+        assert "GATE-40" in spec["forbidden_gates"]
+        for route in spec["allowed_routes"]:
+            pair = {"arm_code": arm, "route_id": route}
+            base = master.compute_required_gates(topology, **pair)
+            assert base["violations"] == []
+            base_count += 1
+            receipts = [
+                master._mk_gate_receipt(g, "LOT-SCOPE", spec["product_id"]) for g in base["required_gates"]
+            ]
+            archive = retired if arm in overlay["allowed_arms"] else {}
+            for name, gates in (options | archive).items():
+                args = {**pair, "optional_modules": [name]}
+                current = master.compute_required_gates(topology, **args)
+                bundle = {**args, "lot_id": "LOT-SCOPE", "product_id": spec["product_id"], "gate_receipts": receipts}
+                if name in retired:
+                    archive_count += 1
+                    assert any("RETIRED_MODULE" in v for v in current["violations"])
+                    assert current["optional_modules"] == []
+                    assert current["required_gates"] == base["required_gates"]
+                    rejected = master.evaluate_release_bundle(bundle, topology)
+                    assert any("RETIRED_MODULE" in v for v in rejected["hard_violations"])
+                    plan = master.compute_required_gates(topology, **args, historical_replay=True)
+                else:
+                    current_count += 1
+                    plan = current
+                if name in ("PIRFENIDONE_H4", "DEUCRAVACITINIB_TYK2", "GY032_CHANNEL_C"):
+                    coating = name != "GY032_CHANNEL_C"
+                    # Query only the owning verifier's route classification. No evidence is supplied.
+                    _, track, failures, *_ = owner._validate_canonical_binding_v6(
+                        {**pair, "target_arm": arm, "product_id": spec["product_id"], "bank_id": "BANK-SCOPE", "lot_id": "LOT-SCOPE"},
+                        allow_design_a=not coating, coating_gate=coating, phase="EXACT_PRODUCT",
+                    )
+                    out_of_scope = any(code in failures for code in (
+                        "FAIL_OUT_OF_ACTIVE_GATE_SCOPE_PRODUCT_ROUTE",
+                        "FAIL_DEFERRED_X_REQUIRES_R1_COUPLED_GATE31_SCOPE",
+                    ))
+                    if out_of_scope:
+                        blocked.add((arm, route, name))
+                        assert any("MODULE_ROUTE_NOT_ALLOWED" in v for v in plan["violations"])
+                        assert plan["required_gates"] == base["required_gates"]
+                        result = master.evaluate_release_bundle(bundle, topology, historical_replay=name in retired)
+                        assert any("MODULE_ROUTE_NOT_ALLOWED" in v for v in result["hard_violations"])
+                        continue
+                    scope = plan["wave7_module_scopes"][name]
+                    assert scope["route_track"] == (track if coating else "COMPARATOR_ONLY")
+                assert plan["violations"] == []
+                assert set(plan["required_gates"]) == set(base["required_gates"]) | set(gates)
+    assert (base_count, current_count, archive_count) == (30, 76, 20)
+    assert blocked == {
+        (arm, route, name)
+        for arm, route in (("B", "R1"), ("X", "R2"), ("D", "R3P"))
+        for name in ("PIRFENIDONE_H4", "DEUCRAVACITINIB_TYK2")
+    } | {("X", "R2", "GY032_CHANNEL_C")}
+
+
+def test_archive_and_contingency_do_not_promote_to_current_shadow_pass() -> None:
+    master = _load_mod("scripts/verify_stage0_master_gate_topology.py", "master_dec154")
+    topology = json.loads(TOPO_PATH.read_text(encoding="utf-8"))
+    pid = topology["arm_applicability_matrix"]["Z"]["product_id"]
+    for name in ("INS_L82I", "PIRFENIDONE_H4", "DEUCRAVACITINIB_TYK2"):
+        archived = name in topology["historical_replay_overlay"]["module_gates"]
+        args = {"arm_code": "Z", "route_id": "R4", "optional_modules": [name]}
+        plan = master.compute_required_gates(topology, **args, historical_replay=archived)
+        receipts = [master._mk_gate_receipt(g, "LOT-REPLAY", pid) for g in plan["required_gates"]]
+        bundle = {**args, "lot_id": "LOT-REPLAY", "product_id": pid, "gate_receipts": receipts}
+        result = master.evaluate_release_bundle(bundle, topology, historical_replay=archived)
+        assert result["hard_violations"] == []
+        assert result["shadow_status"] == "SHADOW_HOLD_INCOMPLETE_OR_NONCLINICAL_SCOPE"
+        assert result["release_authorizing"] is False and result["live_odds_delta_pp"] == 0.0
+        if archived:
+            assert "DEC154_HISTORICAL_REPLAY_ONLY" in result["hold_reasons"]
+            current = master.evaluate_release_bundle(bundle, topology)
+            assert any("RETIRED_MODULE" in v for v in current["hard_violations"])
+        else:
+            assert result["wave7_module_scopes"][name]["policy"] == "TRACK1_COLD_STORAGE_CONTINGENCY_ONLY"
+            assert "GATE-41_TRACK1_COLD_STORAGE_CONTINGENCY_ONLY" in result["hold_reasons"]
+
+
+def test_r2_gates_02_native_gate0v_gate38_gate39_direct_shadow_adaptation() -> None:
+    """R2-GATES-02: Native outputs from GATE-0V (composite_verdict), GATE-38 (verify_iip0059),
+    and GATE-39 (verify_iip0060) adapt directly via adapt_gate_envelope() without synthetic
+    _mk_gate_receipt wrappers, strictly preserving physical_qualification_complete=False & holds."""
+    master = _load_mod("scripts/verify_stage0_master_gate_topology.py", "master_r2g02")
+    g0v = _load_mod("scripts/evaluate_gate0v_composite_release.py", "g0v_r2g02")
+    g38 = _load_mod("scripts/verify_iip0059_five_transgene_joint_coverage_gate.py", "g38_r2g02")
+    g39 = _load_mod("scripts/verify_iip0060_cuff_stratum_coverage_gate.py", "g39_r2g02")
+    topology = json.loads(TOPO_PATH.read_text(encoding="utf-8"))
+
+    # 1. Native GATE-0V non-dict / hold output adapts cleanly without wrapper and preserves HOLD + physical_qualification_complete=False
+    raw_0v_hold = g0v.evaluate_composite_clinical_release(
+        "not_a_dict", legacy_evaluator=None, gate0v_evaluator=None
+    )
+    assert raw_0v_hold["gate_id"] == "GATE-0V" and raw_0v_hold["producer_gate_id"] == "GATE-0V"
+    ad_0v_hold = master.adapt_gate_envelope(raw_0v_hold, topology)
+    assert ad_0v_hold["gate_id"] == "GATE-0V"
+    assert ad_0v_hold["decision"] == "HOLD_COMPOSITE_RELEASE"
+    assert ad_0v_hold["decision_passes"] is False
+    assert ad_0v_hold["release_authorizing"] is False
+    assert any("PHYSICAL_QUALIFICATION_INCOMPLETE_BLOCKED" in v for v in ad_0v_hold["scope_violations"])
+
+    # Native GATE-0V PASS_COMPOSITE_CLINICAL_RELEASE shape still preserves physical_qualification_complete=False blocking!
+    raw_0v_pass_like = {
+        "gate_id": "GATE-0V",
+        "producer_gate_id": "GATE-0V",
+        "composite_verdict": "PASS_COMPOSITE_CLINICAL_RELEASE",
+        "release_authorizing": True,
+        "physical_qualification_complete": False,
+        "lot_binding": {"lot_id": "LOT-0V-NAT-01", "product_variant_id": "ISLET1_DESIGN_Y_V3", "mcb_id": "MCB-Y-01"},
+        "hard_stops": [],
+        "holds": [],
+    }
+    ad_0v_pass = master.adapt_gate_envelope(raw_0v_pass_like, topology)
+    assert ad_0v_pass["gate_id"] == "GATE-0V"
+    assert ad_0v_pass["decision"] == "PASS_COMPOSITE_CLINICAL_RELEASE"
+    assert ad_0v_pass["lot_id"] == "LOT-0V-NAT-01"
+    assert ad_0v_pass["product_id"] == "ISLET1_DESIGN_Y_V3"
+    assert any("PHYSICAL_QUALIFICATION_INCOMPLETE_BLOCKED" in v for v in ad_0v_pass["scope_violations"])
+
+    # 2. Native GATE-38 (verify_iip0059) output adapts directly without synthetic wrapper
+    sc38 = json.loads((ROOT / "data/protocols/iip0059_five_transgene_joint_coverage_side_contract_v0.9.0.json").read_text(encoding="utf-8"))
+    lot38 = {
+        "product_id": "ISLET1_DESIGN_A_V080_REF",
+        "lot_id": "LOT-G38-NAT-01",
+        "obs_hour0_cd47_mean_molecules_per_cell": 366000.0,
+        "obs_hypoxic_72h_biological_replicate_donors": [
+            {"donor_id": "DON-A1", "n_cells": 500, "k_passing": 472},
+            {"donor_id": "DON-A2", "n_cells": 500, "k_passing": 474},
+            {"donor_id": "DON-A3", "n_cells": 500, "k_passing": 471},
+        ],
+        "obs_hypoxic_72h_per_axis_marginals_above_threshold": {
+            "CD47_IgV_GPI": 0.968, "HLAE_SCT": 0.977, "PDL1": 0.999, "SERPINB9": 0.998, "iCasp9": 0.990,
+        },
+        "obs_hypoxic_72h_sigma_ln_by_axis": {
+            "CD47_IgV_GPI": 0.26, "HLAE_SCT": 0.25, "PDL1": 0.22, "SERPINB9": 0.24, "iCasp9": 0.23,
+        },
+        "obs_hypoxic_72h_stress_o2_regime": "72h_2pct_O2_15mmHg_16p7mM_glc_cytokines_DEC050_052",
+        "obs_hypoxic_72h_marginal_stress_o2_regime": "72h_2pct_O2_15mmHg_16p7mM_glc_cytokines_DEC050_052",
+        "obs_hypoxic_72h_calibration_chains_verified": {
+            "CD47_IgV_GPI": True, "HLAE_SCT": True, "PDL1": True, "SERPINB9": True, "iCasp9": True,
+        },
+        "obs_hypoxic_15mmhg_f_isr_translation_ratio": 0.85,
+        "obs_hypoxic_15mmhg_f_isr_translation_ratio_se": 0.03,
+    }
+    raw_38 = g38.evaluate_gate38_lot(lot38, sc38)
+    assert raw_38["gate_id"] == "GATE-38" and raw_38["producer_gate_id"] == "GATE-38"
+    ad_38 = master.adapt_gate_envelope(raw_38, topology)
+    assert ad_38["gate_id"] == "GATE-38"
+    assert ad_38["decision"] == "PASS_GATE38_JOINT_COVERAGE_AND_DEPENDENCE"
+    assert ad_38["decision_passes"] is True
+    assert ad_38["lot_id"] == "LOT-G38-NAT-01"
+    assert ad_38["product_id"] == "ISLET1_DESIGN_A_V080_REF"
+    assert ad_38["scope_violations"] == []
+
+    # 3. Native GATE-39 (verify_iip0060) output adapts directly without synthetic wrapper
+    sc39 = json.loads((ROOT / "data/protocols/iip0060_cuff_stratum_coverage_side_contract_v0.9.0.json").read_text(encoding="utf-8"))
+    lot39 = {
+        "product_id": "ISLET1_DESIGN_Y_V3",
+        "lot_id": "LOT-G39-NAT-01",
+        "assembled_device_lot_scope": "DEV-SCOPE-NAT-01",
+        "cuff_present": True,
+        "cuff_bioconjugation_arm": "CUFF_V2_ACELLULAR_SCR1_THBD_CD200",
+        "streptavidin_free_cuff_verified": True,
+        "streptavidin_free_verification_evidence": {
+            "residual_sa_ng_per_cm2": 0.0,
+            "assay_receipt_sha256": "c" * 64,
+        },
+        "stratum_batch_receipts": [
+            {
+                "cuff_serum_challenge_stratum": "NORMAL_DONOR_SERA",
+                "single_stratum_status": g39.CLEARED_STATUS,
+                "obs_cuff_serum_donor_count": 12,
+                "obs_cuff_serum_failing_donor_count": 0,
+                "lot_id": "LOT-G39-NAT-01",
+                "assembled_device_lot_scope": "DEV-SCOPE-NAT-01",
+                "donor_ids": [f"NORM-{i:02d}" for i in range(1, 13)],
+            },
+            {
+                "cuff_serum_challenge_stratum": "HIGH_ANTI_PEG_IGG_GT_500NG_ML",
+                "single_stratum_status": g39.CLEARED_STATUS,
+                "obs_cuff_serum_donor_count": 12,
+                "obs_cuff_serum_failing_donor_count": 0,
+                "lot_id": "LOT-G39-NAT-01",
+                "assembled_device_lot_scope": "DEV-SCOPE-NAT-01",
+                "donor_ids": [f"HPEG-{i:02d}" for i in range(1, 13)],
+                "donor_anti_peg_igg_ng_ml": [550.0, 620.0, 710.0, 780.0, 820.0, 890.0, 910.0, 940.0, 980.0, 1150.0, 1420.0, 2100.0],
+                "anti_peg_donors_ge_1000ng_ml": 3,
+            },
+        ],
+    }
+    raw_39 = g39.evaluate_gate39_cuff_coverage(lot39, sc39)
+    assert raw_39["gate_id"] == "GATE-39" and raw_39["producer_gate_id"] == "GATE-39"
+    ad_39 = master.adapt_gate_envelope(raw_39, topology)
+    assert ad_39["gate_id"] == "GATE-39"
+    assert ad_39["decision"] == "PASS_GATE39_CUFF_STRATUM_COVERAGE"
+    assert ad_39["decision_passes"] is True
+    assert ad_39["lot_id"] == "LOT-G39-NAT-01"
+    assert ad_39["product_id"] == "ISLET1_DESIGN_Y_V3"
+    assert ad_39["scope_violations"] == []
+
+
+def test_r2_gates_04_gate41_dec154_contingency_pairs_reconciled_with_iip0072() -> None:
+    """R2-GATES-04: Separate active DEC-154 contingency-eligible pairs ((Y, R3P), (B, R2)) matching
+    ELIGIBLE_TRACK1_COATED_PAIRS in verify_iip0072 from historical/sensitivity coating routes."""
+    master = _load_mod("scripts/verify_stage0_master_gate_topology.py", "master_r2g04")
+    from scripts import verify_iip0072_simplification_zwit_dimbir as v72
+    topology = json.loads(TOPO_PATH.read_text(encoding="utf-8"))
+    assert v72.ELIGIBLE_TRACK1_COATED_PAIRS == frozenset({("ISLET1_DESIGN_Y_V3", "R3P"), ("ISLET1_DESIGN_B_V090", "R2")})
+
+    for arm, route, exp_elig in (
+        ("Y", "R3P", True),
+        ("B", "R2", True),
+        ("X", "R1", False),
+        ("Y", "R4", False),
+        ("D", "R4", False),
+        ("Z", "R3P", False),
+        ("Z", "R4", False),
+    ):
+        plan = master.compute_required_gates(
+            topology, arm_code=arm, route_id=route, optional_modules=["DEUCRAVACITINIB_TYK2"]
+        )
+        g41_sc = plan["wave7_module_scopes"]["DEUCRAVACITINIB_TYK2"]
+        assert g41_sc["dec154_current_contingency_eligible"] is exp_elig, (arm, route, g41_sc)
+        if exp_elig:
+            assert g41_sc["dec154_eligibility_tier"] == "DEC154_ACTIVE_CONTINGENCY_PAIR"
+        else:
+            assert g41_sc["dec154_eligibility_tier"] == "HISTORICAL_OR_SENSITIVITY_COATING_ROUTE_ONLY"

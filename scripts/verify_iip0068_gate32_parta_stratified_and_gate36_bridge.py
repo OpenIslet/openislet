@@ -1035,6 +1035,17 @@ def export_gate36_live_gate32_record(
         "part_a_off_target_unblocked_u95_non_adjudicating": derived.get("part_a_off_target_unblocked_u95_non_adjudicating"),
         "source_observation_sha256": obs_sha,
         "enrollment_roster_sha256": roster_sha,
+        "enrolled_donor_ids_sha256": derived.get("enrolled_donor_ids_sha256"),
+        "gate30_cohort_pairing_verified": bool(derived.get("gate30_cohort_pairing_verified", False)),
+        "gate30_cohort_pairing_status": derived.get(
+            "gate30_cohort_pairing_status",
+            "EXTERNAL_QA_PREREQUISITE_NOT_SOFTWARE_VERIFIED",
+        ),
+        "gate30_roster_sha256": derived.get("gate30_roster_sha256"),
+        "part_b_enrolled_donors_total": derived.get("part_b_enrolled_donors_total"),
+        "part_b_rostered_donors": derived.get("part_b_rostered_donors"),
+        "part_b_valid_baseline_recall_donors": derived.get("part_b_valid_baseline_recall_donors"),
+        "part_b_valid_of_enrolled_fraction": derived.get("part_b_valid_of_enrolled_fraction"),
         "channel_a_credit_cap_f": gate45_result.get("channel_a_credit_cap_f"),
         "trackb_atg_triggered": gate45_result.get("trackb_atg_triggered"),
         "producer_gate_id": GATE_ID,
@@ -1635,6 +1646,48 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
         and r32_u95["verdict"] == "FAIL"
         and any("LIVE_GATE32_PART_A_ONTARGET_U95_GT_0P30_FAIL" in x for x in r32_u95["reasons"]),
         f"leg={r32_leg['verdict']}, u95={r32_u95['verdict']}",
+    )
+
+    # T33 (R2-MATH-02): Gate 45 propagates Gate-30 cohort pairing provenance & valid-of-enrolled floor to Gate 36 record!
+    obs_g30_45 = build_reference_passing_gate45_observation(assay_identity=base_meta)
+    g30_ids_45 = [d["donor_id"] for d in obs_g30_45["part_b_six_arm_deconvolution"]["donors"]]
+    g30_p45 = {
+        "planned_analysis_looks": 1,
+        "predeclared_per_donor_unit_count_n": 66,
+        "predeclared_per_donor_unit_counts": {did: 66 for did in g30_ids_45},
+        "preregistration_timestamp_utc": "2026-11-28T00:00:00Z",
+        "roster_donor_ids": g30_ids_45,
+        "roster_id": "ROSTER_SHIELD_T1D_PREREG_V1",
+        "single_look_fixed_horizon_plan_locked": True,
+    }
+    g30_sha_45 = hashlib.sha256(
+        json.dumps(g30_p45, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    obs_g30_45["part_b_six_arm_deconvolution"]["gate30_preregistered_roster"] = {**g30_p45, "roster_sha256": g30_sha_45}
+    r33_ok = evaluate_gate45_stratified_debris_and_bridge(obs_g30_45, side_contract)
+    rec33 = export_gate36_live_gate32_record(r33_ok)
+    obs_g30_bad = copy.deepcopy(obs_g30_45)
+    bad_ids_45 = [f"DISJOINT_DONOR_{i:02d}" for i in range(1, 10)]
+    g30_p45_bad = {
+        **g30_p45,
+        "roster_donor_ids": bad_ids_45,
+        "predeclared_per_donor_unit_counts": {did: 66 for did in bad_ids_45},
+    }
+    g30_sha_45_bad = hashlib.sha256(
+        json.dumps(g30_p45_bad, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    obs_g30_bad["part_b_six_arm_deconvolution"]["gate30_preregistered_roster"] = {**g30_p45_bad, "roster_sha256": g30_sha_45_bad}
+    r33_bad = evaluate_gate45_stratified_debris_and_bridge(obs_g30_bad, side_contract)
+    _rec(
+        "T33_r2_math_02_gate30_cohort_pairing_and_attrition_bridge",
+        r33_ok["verdict"] == "PASS_GATE_45_STRATIFIED_DEBRIS_RECALL_AND_BRIDGE"
+        and rec33 is not None
+        and rec33["gate30_cohort_pairing_verified"] is True
+        and rec33["gate30_cohort_pairing_status"] == "VERIFIED_AGAINST_GATE30_PREREGISTERED_ROSTER"
+        and rec33["gate30_roster_sha256"] == g30_sha_45
+        and rec33["part_b_valid_of_enrolled_fraction"] == 1.0
+        and r33_bad["verdict"] == "HOLD_INVALID_OR_MISSING_INPUT",
+        f"ok={r33_ok['verdict']}, bad={r33_bad['verdict']}",
     )
 
     return results

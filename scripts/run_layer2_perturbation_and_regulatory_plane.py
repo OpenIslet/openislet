@@ -1890,6 +1890,23 @@ def _build_two_strand_splice_census_and_challenger_manifest_iip_0015(
     if unspl_matched != 440 or unspl_legacy != 380:
         raise ValueError("Locus 4 targeted splice RT-PCR amplicon arithmetic mismatch")
 
+    # R2-IIPA-06: Dynamically compute Family-B count and staging-status breakdown from product definitions.
+    _pdef_path = REPO_ROOT / "data" / "protocols" / "islet1_product_definitions_v0.8.0.json"
+    _fb_total = 0
+    _fb_exec_supported = 0
+    _fb_by_mat_status: Dict[str, int] = {}
+    if _pdef_path.is_file():
+        _pdef_doc = json.loads(_pdef_path.read_text(encoding="utf-8"))
+        for _prow in _pdef_doc.get("products", []):
+            if isinstance(_prow, dict) and _prow.get("family") == "B":
+                _fb_total += 1
+                if _prow.get("execution_supported") is True:
+                    _fb_exec_supported += 1
+                _mst = str(_prow.get("sequence_materialization_status") or "UNSPECIFIED")
+                _fb_by_mat_status[_mst] = _fb_by_mat_status.get(_mst, 0) + 1
+    _fb_not_mat = _fb_by_mat_status.get("NOT_MATERIALIZED_SEPARATE_DONOR_LEDGER_REQUIRED", 0)
+    _fb_staged_bound = _fb_by_mat_status.get("STAGED_RESEARCH_COMPARATOR_DONORS_BOUND_PENDING_ALLELE_QC", 0)
+
     return {
         "proposal_id": "IIP-0015",
         "decision_id": "DEC-092",
@@ -1897,10 +1914,18 @@ def _build_two_strand_splice_census_and_challenger_manifest_iip_0015(
             "reference_fasta_unchanged": True,
             "layer1_stack_ranking_unchanged": True,
             "existing_release_gates_unchanged": True,
+            "family_b_product_status_summary": {
+                "total_family_b_products": _fb_total,
+                "execution_supported_count": _fb_exec_supported,
+                "counts_by_sequence_materialization_status": dict(sorted(_fb_by_mat_status.items())),
+            },
             "family_b_materialization_scope": (
-                "All 9 Family-B product entries in data/protocols/islet1_product_definitions_v0.8.0.json remain "
-                "REQUIRES_DONOR_SEQUENCE_MATERIALIZATION (execution_supported=false) and are ineligible for synthesis "
-                "until materialized donors pass this identical open two-strand splice/repeat census and fail-closed P1-P4 validator."
+                f"Across all {_fb_total} Family-B product entries in data/protocols/islet1_product_definitions_v0.8.0.json "
+                f"({_fb_not_mat} NOT_MATERIALIZED_SEPARATE_DONOR_LEDGER_REQUIRED + "
+                f"{_fb_staged_bound} STAGED_RESEARCH_COMPARATOR_DONORS_BOUND_PENDING_ALLELE_QC; "
+                f"{_fb_exec_supported}/{_fb_total} with execution_supported=true), "
+                "all remain execution_supported=false and ineligible for synthesis until materialized donors "
+                "pass this identical open two-strand splice/repeat census, per-lot allele QC, and fail-closed P1-P4 validator."
             ),
         },
         "scanner_methodology_and_scope_limits": {
@@ -4306,7 +4331,7 @@ def build_constructs(ref: Dict[str, Any], avi_summary: Dict[str, Any]) -> Dict[s
                             "DNMT3A/3B/KAP1/HUSH and post-mitotic beta-cell XIAP/BCL-xL environment, single-cell AP1903 escape follows the common-mode mixture model "
                             "P_escape_cell = p_common + (1 - p_common) * p_ind^2 rather than a pure independent product p_ind^2 = 10^-8 (Wunderlich et al. 2022 PMID:35795779; Ordovas et al. 2015 PMID:26455413). "
                             "Consequently: (1) Stage-0 Gate S9 enforces a cumulative MCB clonogenic trial floor of N_eff >= ceil(-ln(0.05)/10^-8) = 299,573,228 effective clonogenic trials "
-                            "(896,925,831 physical cells at eta = 0.334) after 35-day Stage 0->7 differentiation + 14-day cytokine/hypoxia culture with 0 surviving colonies; and "
+                            "(ceil(299,573,228 / 0.334) = 896,925,833 physical cells at eta = 0.334) after 35-day Stage 0->7 differentiation + 14-day cytokine/hypoxia culture with 0 surviving colonies; and "
                             "(2) for human translation, iCasp9 + AP1903 is positioned as an adjunct pharmacological debulking switch (>= 4-5 log reduction) paired with primary mechanical containment "
                             "and en-bloc surgical retrievability of the dual pre-vascularized omental scaffold pouches (Gate 0S-Retrieval; AUDIT-REF & AUDIT-REF [DEC-044/045])."
                         ),
@@ -4836,8 +4861,41 @@ def simulate_stage0_to_stage7_perturbation_plane(
     gtex = ref.get("gtex_v8_v10_human_tissue_expression", {})
     screen = ref.get("encode_screen_2456_biosample_expression", {})
     try:
-        b2m_pancreas_tpm = calibration_number(gtex["B2M"]["pancreas_median_tpm"], "GTEx B2M pancreas", True)
-        cd47_pancreas_tpm = calibration_number(gtex["CD47"]["pancreas_median_tpm"], "GTEx CD47 pancreas", True)
+        # R2-DATA-03: Consume & validate pancreas_median_tpm (assumed purified islet endocrine reference anchor:
+        # 243.4 / 38.4 TPM; also validate pancreas_islet_endocrine_reference_tpm if present) while separately
+        # surfacing GTEx v8 whole-pancreas acinar-diluted bulk medians (277.7 / 8.67029 TPM).
+        b2m_pancreas_tpm = calibration_number(
+            gtex["B2M"]["pancreas_median_tpm"],
+            "GTEx B2M pancreas (islet endocrine reference)",
+            True,
+        )
+        cd47_pancreas_tpm = calibration_number(
+            gtex["CD47"]["pancreas_median_tpm"],
+            "GTEx CD47 pancreas (islet endocrine reference)",
+            True,
+        )
+        if "pancreas_islet_endocrine_reference_tpm" in gtex["B2M"]:
+            calibration_number(
+                gtex["B2M"]["pancreas_islet_endocrine_reference_tpm"],
+                "Islet endocrine reference B2M TPM",
+                True,
+            )
+        if "pancreas_islet_endocrine_reference_tpm" in gtex["CD47"]:
+            calibration_number(
+                gtex["CD47"]["pancreas_islet_endocrine_reference_tpm"],
+                "Islet endocrine reference CD47 TPM",
+                True,
+            )
+        gtex_b2m_whole_pancreas_bulk_tpm = (
+            calibration_number(gtex["B2M"]["gtex_v8_whole_pancreas_bulk_median_tpm"], "GTEx v8 B2M whole-pancreas bulk TPM", True)
+            if "gtex_v8_whole_pancreas_bulk_median_tpm" in gtex["B2M"]
+            else None
+        )
+        gtex_cd47_whole_pancreas_bulk_tpm = (
+            calibration_number(gtex["CD47"]["gtex_v8_whole_pancreas_acinar_diluted_median_tpm"], "GTEx v8 CD47 whole-pancreas bulk TPM", True)
+            if "gtex_v8_whole_pancreas_acinar_diluted_median_tpm" in gtex["CD47"]
+            else None
+        )
         cxcl10_screen = screen["CXCL10"]
         cxcl10_screen_key = ("max_tpm_across_encode_biosamples" if "max_tpm_across_encode_biosamples" in cxcl10_screen
                              else "all_biosamples_max_tpm")
@@ -4857,18 +4915,22 @@ def simulate_stage0_to_stage7_perturbation_plane(
 
     # Ring-1 empirical evidence weight modifiers indexed continuously by deduplicated directional study PMIDs
     # across 11 canonical targets (12 deprecated display keys; aliases count once).
-    # Note (AUDIT-REF; DEC-071): ring1_evidence_weight = min(1.0, max(0.05, directional_study_total / 148.0))
-    # is an engineering prior-shrinkage multiplier that couples Layer-2 prior projections to corpus completeness
-    # (evaluating to 112/148 = 0.756757 on the live 112-count directional corpus vs 1.0 at the 148-study saturation ceiling),
+    # Note (AUDIT-REF; DEC-071; R2-DATA-02): ring1_evidence_weight = min(1.0, max(0.05, directional_study_total / 148.0))
+    # is an engineering prior-shrinkage multiplier that couples Layer-2 prior projections to directional coverage
+    # (evaluating to 121/148 = 0.817568 on the current 121-link corpus vs historical 112/148 = 0.756757 and 1.0 at saturation),
     # not a physical biophysical parameter; wet-lab Gate 0A/0B/0C release thresholds (200k resting / 180k post-stress CD47,
     # 15k resting / 50k IFN-g HLA-E, >= 0.30 uM Hour-0 SERPINB9) remain fixed absolute physical floors independent of corpus size.
     cd47_prot_studies_n = min(gene_effect_counts["CD47"]["protective"], 25)
     cd47_pen_studies_n = min(gene_effect_counts["CD47"]["penalty"], 10)
     tyk2_pen_studies_n = min(gene_effect_counts["TYK2"]["penalty"], 10)
     directional_study_total = sum(c["protective"] + c["penalty"] for c in canonical_gene_effect_counts.values())
+    distinct_directional_pmids = set().union(*(s["protective"] | s["penalty"] for s in gene_study_sets.values()))
+    distinct_directional_gene_pmid_pairs = sum(len(s["protective"] | s["penalty"]) for s in gene_study_sets.values())
     ring1_evidence_weight = round(min(1.0, max(0.05, directional_study_total / 148.0)), 6)
+    # R2-DATA-04: A count threshold >= 100 checks minimum directional link coverage ONLY, not full-corpus
+    # digest/row-count completeness (verify input_provenance.ring1_atomic_effects.sha256 against manifest.json).
     effects_corpus_status = (
-        "PASS_FULL_DIRECTIONAL_EVIDENCE_CORPUS_VERIFIED"
+        "PASS_DIRECTIONAL_COVERAGE_THRESHOLD_MET"
         if directional_study_total >= 100
         else (
             "PARTIAL_EVIDENCE_CORPUS"
@@ -4885,8 +4947,9 @@ def simulate_stage0_to_stage7_perturbation_plane(
         return summarize_prior_draws(samples)
 
     # Reference baseline counts (47,919 CD47 and 18,000 HLA-E molecules/cell) are anchored at
-    # canonical GTEx pancreas median TPMs (CD47=38.4, B2M=243.4, where native surface HLA-E is
-    # scaled by rate-limiting B2M partner TPM because HLA-E TPM is absent from the 6-gene GTEx table;
+    # assumed purified islet endocrine reference TPMs (CD47=38.4, B2M=243.4 — distinct from GTEx v8
+    # whole-pancreas acinar-diluted medians 8.67029 and 277.7 TPM — where native surface HLA-E is
+    # scaled by rate-limiting B2M partner TPM because HLA-E TPM is absent from the 6-gene table;
     # ratio=1.0 on canonical inputs and propagates proportionally under expression perturbation tests):
     basal_cd47_wt = max(0.0, 47919.0 * (cd47_pancreas_tpm / 38.4))
     basal_hlae_wt = max(0.0, 18000.0 * (b2m_pancreas_tpm / 243.4)) if b2m_pancreas_tpm > 0 else 0.0
@@ -4914,6 +4977,8 @@ def simulate_stage0_to_stage7_perturbation_plane(
     # relative reductions to OpenIslet's assigned Stage-0 WT model baselines (0.678 and 0.600).
     tyk2_ko_s6_mean = round(0.364 - 0.004 * (tyk2_pen_studies_n - 1), 3)
     tyk2_ko_s7_mean = round(0.408 - 0.004 * (tyk2_pen_studies_n - 1), 3)
+    tyk2_ko_s6_rel_pct = round(100.0 * (tyk2_ko_s6_mean / 0.678 - 1.0), 2)
+    tyk2_ko_s7_rel_pct = round(100.0 * (tyk2_ko_s7_mean / 0.600 - 1.0), 2)
 
     genotype_specs = [
         {
@@ -5023,7 +5088,14 @@ def simulate_stage0_to_stage7_perturbation_plane(
             "genotype_id": "HIP_CORE_X4_TYK2_KO_PERTURBATION",
             "hip_core_factor_vector_X1_to_X6": [1, 1, 1, 1, -1, -1],
             "is_hpsc_differentiated": True,
-            "description": "Scenario A + constitutive TYK2-/- knockout (X4 = +1; applies Chandra et al. 2022 PMID:36289205 relative reductions [Fig 2c S5 NEUROG3+ 28.81% -> 15.45%, -46.37%; Fig 2k S7 INS+ immunostaining 23.73% -> 16.01%, -32.54%; Fig 2i S7 INS+ flow 29.78% -> 21.90%, -26.46%] to the assigned OpenIslet WT baseline: Stage 4 PP2 0.816 vs 0.840 WT, Stage 5/6 NEUROG3+ EP 0.364 vs 0.678 WT [-46.31%], Stage 7 INS+ SC-beta yield 0.408 vs 0.600 WT [-32.00%])",
+            "description": (
+                "Scenario A + constitutive TYK2-/- knockout (X4 = +1; applies Chandra et al. 2022 PMID:36289205 relative reductions "
+                "[Fig 2c S5 NEUROG3+ 28.81% -> 15.45%, -46.37%; Fig 2k S7 INS+ immunostaining 23.73% -> 16.01%, -32.54%; Fig 2i S7 INS+ flow 29.78% -> 21.90%, -26.46%] "
+                "to the assigned OpenIslet WT baseline [pre-penalty Chandra rescaled anchors: Stage 5/6 0.364 (-46.31%), Stage 7 0.408 (-32.00%)], "
+                f"adjusted by -0.004*(tyk2_pen_studies_n-1) [n={tyk2_pen_studies_n}] to live numeric priors: "
+                f"Stage 4 PP2 0.816 vs 0.840 WT, Stage 5/6 NEUROG3+ EP {tyk2_ko_s6_mean:.3f} vs 0.678 WT [{tyk2_ko_s6_rel_pct:+.2f}%], "
+                f"Stage 7 INS+ SC-beta yield {tyk2_ko_s7_mean:.3f} vs 0.600 WT [{tyk2_ko_s7_rel_pct:+.2f}%])"
+            ),
             "stage4_mean": 0.816, "stage4_sd": 0.038,
             "stage6_mean": tyk2_ko_s6_mean, "stage6_sd": 0.055,
             "beta_yield_mean": tyk2_ko_s7_mean, "beta_yield_sd": 0.055,
@@ -5038,7 +5110,13 @@ def simulate_stage0_to_stage7_perturbation_plane(
                 {
                     "pmid": "PMID:36289205",
                     "journal": "Nature Communications (Chandra et al. 2022, PMC9606380, reference GEO accession GSE190726)",
-                    "endpoint": "Chandra et al. 2022 Source Data relative TYK2-/- reductions (Fig 2c S5 NEUROG3+ immunostaining 28.81% WT vs 15.45% KO [-46.37%]; Fig 2k S7 INS+ immunostaining 23.73% WT vs 16.01% KO [-32.54%]; Fig 2i S7 INS+ flow 29.78% WT vs 21.90% KO [-26.46%]) rescaled onto assigned OpenIslet WT baselines (Stage 4 PP2 0.816 vs 0.840 WT; Stage 5/6 NEUROG3+ 0.364 vs 0.678 WT [-46.31%]; Stage 7 SC-beta 0.408 vs 0.600 WT [-32.00%]) via KRAS/MAPK derepression, while mature SC-islets retain GSIS",
+                    "endpoint": (
+                        "Chandra et al. 2022 Source Data relative TYK2-/- reductions (Fig 2c S5 NEUROG3+ immunostaining 28.81% WT vs 15.45% KO [-46.37%]; "
+                        "Fig 2k S7 INS+ immunostaining 23.73% WT vs 16.01% KO [-32.54%]; Fig 2i S7 INS+ flow 29.78% WT vs 21.90% KO [-26.46%]) rescaled onto "
+                        "assigned OpenIslet WT baselines (pre-penalty rescaled anchors 0.364 [-46.31%] / 0.408 [-32.00%]; live penalty-adjusted numeric priors "
+                        f"at tyk2_pen_studies_n={tyk2_pen_studies_n}: Stage 4 PP2 0.816 vs 0.840 WT; Stage 5/6 NEUROG3+ {tyk2_ko_s6_mean:.3f} vs 0.678 WT [{tyk2_ko_s6_rel_pct:+.2f}%]; "
+                        f"Stage 7 SC-beta {tyk2_ko_s7_mean:.3f} vs 0.600 WT [{tyk2_ko_s7_rel_pct:+.2f}%]) via KRAS/MAPK derepression, while mature SC-islets retain GSIS"
+                    ),
                 }
             ],
         },
@@ -5411,10 +5489,44 @@ def simulate_stage0_to_stage7_perturbation_plane(
         {"stage_id": "Isogenic_iEC_Microvessel", "markers": "CD31+/CD144(VE-Cadherin)+/vWF+", "day": 14},
     ]
 
+    # R2-DATA-02: Compute live Arm 1B Hour-0 CD47 72-h hypoxic-ISR decay & single-cell lognormal p10
+    # directly from the live arm1b_profile (253,279 on the 121-link corpus) alongside historical 112-link snapshot (238,004).
+    _arm1b_live_h0 = int(arm1b_profile["hour0_basal_cd47_molecules_per_cell"])
+    _r72_cd47 = 2.0 ** (-72.0 / 20.0)
+    _live_cd47_h72_f020 = int(round(_arm1b_live_h0 * (0.20 + 0.80 * _r72_cd47)))
+    _live_cd47_h72_f045 = int(round(_arm1b_live_h0 * (0.45 + 0.55 * _r72_cd47)))
+    _live_cd47_h72_f075 = int(round(_arm1b_live_h0 * (0.75 + 0.25 * _r72_cd47)))
+    _z10 = 1.2815515655446004
+    _sig045 = 0.45
+
+    def _ln_stats(mean_val: float, sigma: float) -> Tuple[int, int, float, float]:
+        if mean_val <= 0.0:
+            return 0, 0, 1.0, 1.0
+        mu = math.log(mean_val) - 0.5 * sigma * sigma
+        med = int(round(math.exp(mu)))
+        p10 = int(round(math.exp(mu - _z10 * sigma)))
+        f_below_200k = round(0.5 * (1.0 + math.erf((math.log(200000.0) - mu) / (sigma * math.sqrt(2.0)))), 4)
+        f_below_180k = round(0.5 * (1.0 + math.erf((math.log(180000.0) - mu) / (sigma * math.sqrt(2.0)))), 4)
+        return med, p10, f_below_200k, f_below_180k
+
+    _live_h0_med, _live_h0_p10, _live_h0_lt200k, _live_h0_lt180k = _ln_stats(_arm1b_live_h0, _sig045)
+    _live_h72_med, _live_h72_p10, _live_h72_lt200k, _live_h72_lt180k = _ln_stats(_live_cd47_h72_f075, _sig045)
+
     return {
-        "model_type": "Literature-Anchored Stage-Specific Prior Lookup with Independent Per-Stage Monte Carlo Uncertainty Bands (N=1,000 draws per stage/endpoint; not a fitted ODE/GRN dynamical model)",
+        "model_type": (
+            "Literature-Anchored Stage-Specific Prior Lookup with Independent Monte Carlo Uncertainty Bands on "
+            "5 Primary Endpoints per hPSC Profile (stage4, stage6, stage7_sc_beta, gsis, iec_cord_branching; "
+            "2 on SANA_UP421: gsis, iec_cord_branching; N=1,000 draws each; stage7_sc_alpha=0.30, stage7_sc_delta=0.10, "
+            "and surface/lysis fields are fixed point priors without Monte Carlo draws; not a fitted ODE/GRN dynamical model)"
+        ),
         "construct_grammar_verification": grammar_audit,
         "effects_corpus_validation_status": effects_corpus_status,
+        "effects_corpus_completeness_note": (
+            "PASS_DIRECTIONAL_COVERAGE_THRESHOLD_MET verifies only that deduplicated directional links >= 100 "
+            f"(live: {directional_study_total} links across {distinct_directional_gene_pmid_pairs} gene-PMID pairs "
+            f"and {len(distinct_directional_pmids)} distinct PMIDs); full-corpus completeness requires matching "
+            "input_provenance.ring1_atomic_effects.sha256 against the release manifest."
+        ),
         "evidence_eligibility": {
             "policy": "Exclude project summaries, reviews/commentaries and superseded preprints before any directional study weighting; retain only source-typed active records",
             "excluded_effect_records": len(excluded_effect_ids),
@@ -5430,8 +5542,13 @@ def simulate_stage0_to_stage7_perturbation_plane(
             "motif_scan_object_sha256": sha256_str(json.dumps(motif_scans,sort_keys=True,separators=(",",":"))),
             "scope": "Hashes bind the actual consumed bytes/objects, not an authenticated biological prediction."},
         "calibration_inputs_consumed": {
-            "gtex_cd47_pancreas_median_tpm": cd47_pancreas_tpm,
-            "gtex_b2m_pancreas_median_tpm": b2m_pancreas_tpm,
+            "islet_endocrine_reference_cd47_tpm": cd47_pancreas_tpm,
+            "islet_endocrine_reference_b2m_tpm": b2m_pancreas_tpm,
+            "islet_endocrine_reference_tpm_provenance": (
+                "assumed_purified_islet_endocrine_reference_anchor_not_gtex_whole_pancreas_median_no_primary_series_cited"
+            ),
+            "gtex_v8_whole_pancreas_bulk_cd47_median_tpm": gtex_cd47_whole_pancreas_bulk_tpm,
+            "gtex_v8_whole_pancreas_bulk_b2m_median_tpm": gtex_b2m_whole_pancreas_bulk_tpm,
             "basal_wt_hlae_molecules_per_cell": int(round(basal_hlae_wt)),
             "encode_screen_cxcl10_max_biosample_tpm": cxcl10_encode_biosample_max_tpm,
             "jaspar_cxcl10_stat1_stat2_log2_odds": cxcl10_isre_top_score,
@@ -5441,6 +5558,8 @@ def simulate_stage0_to_stage7_perturbation_plane(
             "eta_2a_ribosomal_skipping_downstream_factor": eta_2a_skipping,
             "ring1_unique_records_deduplicated_count": len(unique_effect_ids),
             "ring1_directional_study_gene_links_count": directional_study_total,
+            "ring1_distinct_directional_gene_pmid_pairs_count": distinct_directional_gene_pmid_pairs,
+            "ring1_distinct_directional_pmids_count": len(distinct_directional_pmids),
             "ring1_continuous_evidence_weight": ring1_evidence_weight,
             "ring1_gene_effect_evidence_counts": gene_effect_counts,
             "ring1_canonical_gene_effect_evidence_counts": canonical_gene_effect_counts,
@@ -5478,10 +5597,17 @@ def simulate_stage0_to_stage7_perturbation_plane(
                 },
                 "rescaled_model_prior_baselines": {
                     "stage4_pp2_fraction": {"wt_prior": 0.840, "tyk2_ko_prior": 0.816, "relative_change_pct": -2.86},
-                    "stage6_neurog3_ep_fraction": {"wt_prior": 0.678, "tyk2_ko_prior": tyk2_ko_s6_mean, "relative_change_pct": round(100.0 * (tyk2_ko_s6_mean / 0.678 - 1.0), 2)},
-                    "stage7_sc_beta_yield_fraction": {"wt_prior": 0.600, "tyk2_ko_prior": tyk2_ko_s7_mean, "relative_change_pct": round(100.0 * (tyk2_ko_s7_mean / 0.600 - 1.0), 2)},
+                    "stage6_neurog3_ep_fraction": {"wt_prior": 0.678, "tyk2_ko_prior": tyk2_ko_s6_mean, "relative_change_pct": tyk2_ko_s6_rel_pct},
+                    "stage7_sc_beta_yield_fraction": {"wt_prior": 0.600, "tyk2_ko_prior": tyk2_ko_s7_mean, "relative_change_pct": tyk2_ko_s7_rel_pct},
                 },
-                "role": "Published summary statistics from Chandra et al. 2022 Source Data (Fig 2c S5 NEUROG3+ -46.37% [28.81% -> 15.45%]; Fig 2k S7 INS+ immunostaining -32.54% [23.73% -> 16.01%]; Fig 2i S7 INS+ flow -26.46% [29.78% -> 21.90%]) anchor the relative perturbation reductions applied to OpenIslet's assigned Stage-0 WT baselines (Stage 4 PP2 0.816 vs 0.840 WT, Stage 5/6 NEUROG3+ 0.364 vs 0.678 WT [-46.31%], Stage 7 SC-beta 0.408 vs 0.600 WT [-32.00%]); raw count matrices are not locally refitted.",
+                "role": (
+                    "Published summary statistics from Chandra et al. 2022 Source Data (Fig 2c S5 NEUROG3+ -46.37% [28.81% -> 15.45%]; "
+                    "Fig 2k S7 INS+ immunostaining -32.54% [23.73% -> 16.01%]; Fig 2i S7 INS+ flow -26.46% [29.78% -> 21.90%]) anchor "
+                    "the pre-penalty rescaled OpenIslet baselines (Stage 4 PP2 0.816 vs 0.840 WT, Stage 5/6 NEUROG3+ 0.364 vs 0.678 WT [-46.31%], "
+                    f"Stage 7 SC-beta 0.408 vs 0.600 WT [-32.00%]); after the -0.004*(tyk2_pen_studies_n-1) adjustment (n={tyk2_pen_studies_n}), "
+                    f"the live numeric priors are Stage 5/6 NEUROG3+ {tyk2_ko_s6_mean:.3f} [{tyk2_ko_s6_rel_pct:+.2f}%] and "
+                    f"Stage 7 SC-beta {tyk2_ko_s7_mean:.3f} [{tyk2_ko_s7_rel_pct:+.2f}%]; raw count matrices are not locally refitted."
+                ),
             }
         ],
         "stage7_endocrine_yield_reconciliation_note": {
@@ -5498,8 +5624,10 @@ def simulate_stage0_to_stage7_perturbation_plane(
                 "tri-hormonal clusters Standardized to the 60:30:10 beta:alpha:delta target ratio (120 um diameter)."
             ),
             "marginal_uncertainty_vs_simplex_note": (
-                "Per-lineage p10/p90 bands are independent marginal Gaussian quantiles rather than joint Dirichlet simplex draws, "
-                "so summing marginal p90 upper bounds across beta + alpha + delta can exceed 1.0."
+                "Only stage7_sc_beta_yield_fraction receives independent Gaussian Monte Carlo p10/p90 bands (N=1,000 draws); "
+                "stage7_sc_alpha_yield_fraction (0.30) and stage7_sc_delta_yield_fraction (0.10) are fixed point scalars without Monte Carlo draws. "
+                "Because stage7_sc_beta is drawn marginally rather than from a joint Dirichlet simplex, summing the beta p90 upper bound "
+                "plus fixed alpha (0.30) and fixed delta (0.10) can exceed 1.0."
             ),
         },
         "stage_specific_grn_edges": grn_edges,
@@ -5696,12 +5824,14 @@ def simulate_stage0_to_stage7_perturbation_plane(
                 "CD47_IgV_GPI": {
                     "t_half_hours": 20.0,
                     "hour0_molecules_per_cell": 240000,
-                    "layer2_arm1b_arm1x_prior_hour0_molecules_per_cell": 238004,
+                    "live_layer2_arm1b_hour0_molecules_per_cell": _arm1b_live_h0,
+                    "historical_112_link_snapshot_prior_hour0_molecules_per_cell": 238004,
                     "steady_state_under_f_isr_0p20_molecules": 48000,
                     "hour24_molecules_per_cell": 131573,
                     "hour48_molecules_per_cell": 84377,
                     "hour72_molecules_per_cell": 63834,
-                    "hour72_from_238004_prior_molecules_per_cell": 63303,
+                    "hour72_from_live_layer2_arm1b_prior_molecules_per_cell": _live_cd47_h72_f020,
+                    "hour72_from_historical_112_link_238004_snapshot_molecules_per_cell": 63303,
                     "breaches_180k_nk_macrophage_cliff_without_dxb_po2_or_isr_bypass_leader": True,
                 },
                 "HLAE_SCT_Arm1X": {
@@ -5733,9 +5863,10 @@ def simulate_stage0_to_stage7_perturbation_plane(
                     "requires_pulsed_ap1903_plus_birinapant_smac_mimetic_under_hypoxia": True,
                 },
                 "leader_rescue_f_isr_0p75_72h_trajectories": {
-                    "CD47_IgV_GPI_hour72_molecules_at_f_isr_0p75_from_238004_prior": 183410,
+                    "CD47_IgV_GPI_hour72_molecules_at_f_isr_0p75_from_live_layer2_arm1b_prior": _live_cd47_h72_f075,
+                    "CD47_IgV_GPI_hour72_molecules_at_f_isr_0p75_from_historical_112_link_238004_snapshot": 183410,
                     "CD47_IgV_GPI_hour72_molecules_at_f_isr_0p75_from_240000_nominal": 184948,
-                    "CD47_IgV_GPI_hour72_molecules_at_f_isr_0p75": 183354,
+                    "CD47_IgV_GPI_hour72_molecules_at_f_isr_0p75_historical_rounded": 183354,
                     "HLA_E_SCT_hour72_molecules_at_f_isr_0p75_from_22000_arm1x": 16656,
                     "HLA_E_SCT_hour72_molecules_at_f_isr_0p75_from_20000_baseline": 15142,
                     "HLA_E_SCT_hour72_molecules_at_f_isr_0p75": 15250,
@@ -5744,7 +5875,8 @@ def simulate_stage0_to_stage7_perturbation_plane(
             },
             "five_transgene_72h_hypoxic_isr_decay_trajectories_at_f_isr_0p45": {
                 "decay_law": "S(t) = S_0 * (f_ISR + (1 - f_ISR) * 2^(-t / t_half))",
-                "CD47_IgV_GPI_t_half_20h_from_238004_prior_hour72_molecules": 117897,
+                "CD47_IgV_GPI_t_half_20h_from_live_layer2_arm1b_prior_hour72_molecules": _live_cd47_h72_f045,
+                "CD47_IgV_GPI_t_half_20h_from_historical_112_link_238004_snapshot_hour72_molecules": 117897,
                 "CD47_IgV_GPI_t_half_20h_from_240000_nominal_hour72_molecules": 118886,
                 "HLAE_SCT_Arm1X_t_half_14h_from_22000_hour72_molecules": 10243,
                 "PDL1_Locus3_BFB_t_half_16h_from_45000_hour72_molecules": 21341,
@@ -5752,9 +5884,10 @@ def simulate_stage0_to_stage7_perturbation_plane(
                 "iCasp9_AAVS1_t_half_24h_hour72_monomer_fraction": 0.5188,
             },
             "leader_rescue_f_isr_0p75_72h_trajectories": {
-                "CD47_IgV_GPI_hour72_molecules_at_f_isr_0p75_from_238004_prior": 183410,
+                "CD47_IgV_GPI_hour72_molecules_at_f_isr_0p75_from_live_layer2_arm1b_prior": _live_cd47_h72_f075,
+                "CD47_IgV_GPI_hour72_molecules_at_f_isr_0p75_from_historical_112_link_238004_snapshot": 183410,
                 "CD47_IgV_GPI_hour72_molecules_at_f_isr_0p75_from_240000_nominal": 184948,
-                "CD47_IgV_GPI_hour72_molecules_at_f_isr_0p75": 183354,
+                "CD47_IgV_GPI_hour72_molecules_at_f_isr_0p75_historical_rounded": 183354,
                 "HLA_E_SCT_hour72_molecules_at_f_isr_0p75_from_22000_arm1x": 16656,
                 "HLA_E_SCT_hour72_molecules_at_f_isr_0p75_from_20000_baseline": 15142,
                 "HLA_E_SCT_hour72_molecules_at_f_isr_0p75": 15250,
@@ -5766,18 +5899,26 @@ def simulate_stage0_to_stage7_perturbation_plane(
                 "bulk_mean_240k_at_sigma_0p45_p10_molecules": 121838,
                 "fraction_of_cells_below_200k_at_bulk_mean_240k_sigma_0p45": 0.4285,
                 "fraction_of_cells_below_180k_at_bulk_mean_240k_sigma_0p45": 0.3393,
-                "layer2_prior_238004_at_sigma_0p45_median_molecules": 215086,
-                "layer2_prior_238004_at_sigma_0p45_p10_molecules": 120825,
-                "fraction_of_cells_below_200k_at_prior_238004_sigma_0p45": 0.4358,
-                "fraction_of_cells_below_180k_at_prior_238004_sigma_0p45": 0.3462,
+                "live_layer2_arm1b_hour0_molecules": _arm1b_live_h0,
+                "live_layer2_arm1b_at_sigma_0p45_median_molecules": _live_h0_med,
+                "live_layer2_arm1b_at_sigma_0p45_p10_molecules": _live_h0_p10,
+                "fraction_of_cells_below_200k_at_live_layer2_arm1b_sigma_0p45": _live_h0_lt200k,
+                "fraction_of_cells_below_180k_at_live_layer2_arm1b_sigma_0p45": _live_h0_lt180k,
+                "historical_112_link_snapshot_238004_at_sigma_0p45_median_molecules": 215086,
+                "historical_112_link_snapshot_238004_at_sigma_0p45_p10_molecules": 120825,
+                "fraction_of_cells_below_200k_at_historical_112_link_238004_sigma_0p45": 0.4358,
+                "fraction_of_cells_below_180k_at_historical_112_link_238004_sigma_0p45": 0.3462,
                 "required_bulk_mean_for_p10_ge_180k_at_sigma_0p35_molecules": 299690,
                 "required_bulk_mean_for_p10_ge_180k_at_sigma_0p45_molecules": 354570,
                 "post_72h_hypoxic_isr_stressed_single_cell_p10_joint_gate_terra61_r6": {
                     "finding_ids": ["AUDIT-REF", "AUDIT-REF", "AUDIT-REF", "AUDIT-REF", "AUDIT-REF"],
-                    "stressed_72h_bulk_mean_183354_at_sigma_0p45_p10_molecules": 93081,
-                    "stressed_72h_bulk_mean_183354_at_sigma_0p45_fraction_below_180k": 0.5730,
-                    "stressed_72h_bulk_mean_183410_exact_retention_at_sigma_0p45_p10_molecules": 93109,
-                    "stressed_72h_bulk_mean_183410_exact_retention_at_sigma_0p45_fraction_below_180k": 0.5727,
+                    "live_layer2_arm1b_stressed_72h_f_isr_0p75_bulk_mean_molecules": _live_cd47_h72_f075,
+                    "live_layer2_arm1b_stressed_72h_f_isr_0p75_at_sigma_0p45_p10_molecules": _live_h72_p10,
+                    "live_layer2_arm1b_stressed_72h_f_isr_0p75_at_sigma_0p45_fraction_below_180k": _live_h72_lt180k,
+                    "historical_112_link_stressed_72h_bulk_mean_183354_at_sigma_0p45_p10_molecules": 93081,
+                    "historical_112_link_stressed_72h_bulk_mean_183354_at_sigma_0p45_fraction_below_180k": 0.5730,
+                    "historical_112_link_stressed_72h_bulk_mean_183410_exact_retention_at_sigma_0p45_p10_molecules": 93109,
+                    "historical_112_link_stressed_72h_bulk_mean_183410_exact_retention_at_sigma_0p45_fraction_below_180k": 0.5727,
                     "required_72h_stressed_bulk_mean_for_p10_ge_180k_at_sigma_0p45_molecules": 354570,
                     "required_hour0_bulk_mean_for_post_72h_f_isr_0p75_p10_ge_180k_at_sigma_0p45_molecules": 460112,
                     "required_hour0_bulk_mean_for_post_72h_f_isr_0p75_p10_ge_180k_at_sigma_0p45_rounded_retention_molecules": 460252,
@@ -5799,19 +5940,24 @@ def simulate_stage0_to_stage7_perturbation_plane(
                         "and p10 >= 15,000 HLA-E molecules/cell) hold not only at resting Hour 0 (obs_cd47_p10_single_cell_molecules >= 180,000) "
                         "but also after 72 h of 2% O2 hypoxia + cytokine stress (obs_hypoxic_72h_cd47_p10_single_cell_molecules >= 180,000 and "
                         "obs_hypoxic_72h_hlae_p10_single_cell_molecules >= 15,000, both required for READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE): "
-                        "at the default Layer-2 prior (Hour-0 CD47 mean 238,004 -> 72-h mean 183,354 [183,410 exact] at f_ISR = 0.75) with unmitigated sigma_ln = 0.45, "
-                        "the 72-h single-cell p10 is 93,081 [93,109 exact] molecules/cell with 57.30% [57.27%] of cells below 180,000; similarly, for HLA-E (t_1/2 = 14 h, R_HLAE = 0.854247 at f_ISR = 0.85), "
+                        f"at the live Layer-2 Arm 1B prior ({directional_study_total} links, w={ring1_evidence_weight:.6f}: Hour-0 CD47 mean {_arm1b_live_h0:,} -> "
+                        f"72-h mean {_live_cd47_h72_f075:,} at f_ISR = 0.75) with unmitigated sigma_ln = 0.45, the 72-h single-cell p10 is {_live_h72_p10:,} molecules/cell "
+                        f"with {_live_h72_lt180k * 100.0:.2f}% of cells below 180,000 (historical 112-link snapshot: Hour-0 238,004 -> 72-h 183,354 [183,410 exact] -> "
+                        "p10 93,081 [93,109 exact], 57.30% [57.27%] below 180,000); similarly, for HLA-E (t_1/2 = 14 h, R_HLAE = 0.854247 at f_ISR = 0.85), "
                         "Arm 1X Hour-0 mean 22,000 yields 72-h mean 18,793 and 72-h p10 = 12,622 (< 15,000) at sigma_ln = 0.28, requiring Hour-0 HLA-E mean >= 26,144 molecules/cell at sigma_ln = 0.28 (or sigma_ln <= 0.1653 at Hour-0 mean 22,000). "
                         "Clearing 72-h p10 >= 180,000 (CD47) and >= 15,000 (HLA-E) requires monoclonal UCOE/cHS4 variegation tightening + top-expression MCB sorting (Hour-0 CD47 >= 320,000-366,000 and Hour-0 HLA-E >= 26,144 at sigma_ln <= 0.28, f_ISR = 0.85; "
-                        "AUDIT-REF, AUDIT-REF, AUDIT-REF & AUDIT-REF [DEC-050/051/052])."
+                        "AUDIT-REF, DEC-050/051/052 & R2-DATA-02)."
                     ),
                 },
                 "joint_72h_hypoxic_isr_single_cell_p10_cd47_audit_sol61_r6": {
                     "finding_ids": ["AUDIT-REF", "AUDIT-REF", "AUDIT-REF", "AUDIT-REF", "AUDIT-REF"],
-                    "stressed_72h_bulk_mean_183354_at_sigma_0p45_p10_molecules": 93081,
-                    "stressed_72h_bulk_mean_183354_at_sigma_0p45_fraction_below_180k": 0.5730,
-                    "stressed_72h_bulk_mean_183410_exact_retention_at_sigma_0p45_p10_molecules": 93109,
-                    "stressed_72h_bulk_mean_183410_exact_retention_at_sigma_0p45_fraction_below_180k": 0.5727,
+                    "live_layer2_arm1b_stressed_72h_f_isr_0p75_bulk_mean_molecules": _live_cd47_h72_f075,
+                    "live_layer2_arm1b_stressed_72h_f_isr_0p75_at_sigma_0p45_p10_molecules": _live_h72_p10,
+                    "live_layer2_arm1b_stressed_72h_f_isr_0p75_at_sigma_0p45_fraction_below_180k": _live_h72_lt180k,
+                    "historical_112_link_stressed_72h_bulk_mean_183354_at_sigma_0p45_p10_molecules": 93081,
+                    "historical_112_link_stressed_72h_bulk_mean_183354_at_sigma_0p45_fraction_below_180k": 0.5730,
+                    "historical_112_link_stressed_72h_bulk_mean_183410_exact_retention_at_sigma_0p45_p10_molecules": 93109,
+                    "historical_112_link_stressed_72h_bulk_mean_183410_exact_retention_at_sigma_0p45_fraction_below_180k": 0.5727,
                     "required_72h_stressed_bulk_mean_for_p10_ge_180k_at_sigma_0p45_molecules": 354570,
                     "required_hour0_bulk_mean_for_post_72h_f_isr_0p75_p10_ge_180k_at_sigma_0p45_molecules": 460112,
                     "required_hour0_bulk_mean_for_post_72h_f_isr_0p75_p10_ge_180k_at_sigma_0p32_molecules": 370487,
@@ -11342,6 +11488,10 @@ def _build_locus3_multimir_and_cbe_needle_manifest_iip_0018(
         },
         "verified_6_arm_constructs": parsed_records,
         "standalone_cbe_comparator_registry_ensembl_116": {
+            "zero_bystander_filter_scope": "NARROW_C_ONLY_POSITIONS_4_TO_8_ONLY",
+            "unqualified_zero_bystander_claim_supported": False,
+            "tadcbed_window_3_to_9_c9_bystander_present_on_all_3_fas_guides": True,
+            "residual_adenine_deamination_cag_to_tag_to_tgg_risk_on_all_4_cag_guides": True,
             "annotation_release_note": (
                 "Reconstructed against Ensembl release 116 canonical transcripts FAS ENST00000652046.1 and IL1R1 ENST00000410023.6, "
                 "explicitly distinguished from Layer-2's pinned baseline Ensembl release 112 / GENCODE v46 cache. "
@@ -11352,6 +11502,16 @@ def _build_locus3_multimir_and_cbe_needle_manifest_iip_0018(
             "candidate_guides_9_across_7_variants": _IIP_0018_OFFLINE_REFERENCE_BUNDLE["cbe_9_guides_7_variants"],
             "retracted_or_reclassified_s1_edits": _IIP_0018_OFFLINE_REFERENCE_BUNDLE["retracted_or_reclassified_s1_edits"],
             "germline_protective_coding_benchmarks_non_cbe": _IIP_0018_OFFLINE_REFERENCE_BUNDLE["germline_protective_coding_benchmarks_non_cbe"],
+        },
+        "opentargets_vs_heuristic_rubric_provenance_separation": {
+            "opentargets_screen_scope": (
+                "Gene-level OpenTargets MONDO_0005147 top-200 query (112 unique germline-associated genes with genetic_association > 0.05; "
+                "8-field gene schema with zero genomic-interval/region-ID fields; contains NEITHER FAS nor IL1R1 and only 7/16 excluded loci)."
+            ),
+            "bcrank_heuristic_rubric_scope": (
+                "Separate 34-entry expert-weighted Stage-0 heuristic prioritization rubric (11/112 gene overlap with the OpenTargets 112-gene set; "
+                "ranks FAS #1 and IL1R1 #2 and records all 16/16 exclusions). MUST NOT be attributed to or described as the OpenTargets genetic-association screen (R2-IIPA-01)."
+            ),
         },
         "opentargets_mondo_0005147_top200_timestamped_receipt": _IIP_0018_OFFLINE_REFERENCE_BUNDLE["opentargets_receipt"],
         "bcrank_t1d_heuristic_stage0_rubric": _IIP_0018_OFFLINE_REFERENCE_BUNDLE["bcrank_t1d_heuristic_rubric"],
@@ -13493,7 +13653,7 @@ _IIP0031_OI_15_PROXY_LENGTHS: Dict[str, int] = {
     "L2_V3_CCL22_CDS": 282,
 }
 _IIP0031_PARETO_REL = "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json"
-_IIP0031_PARETO_SHA256 = "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40"
+_IIP0031_PARETO_SHA256 = "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea"
 _IIP0031_HUMAN_22_REFSEQ_PINS: Dict[str, Tuple[str, int, int, str]] = {
     "CD46": ("NM_002389.4", 176, 1354, "5aaa0dc3b47b8378f2ee4b4c8a922314bb3d37bb8d2accfa4e6da3d31bc8ada7"),
     "CD47": ("NM_001777.4", 124, 1095, "4d0d4e7bb124fdc6a86d7cc09af5c601b3e59421a93bec2ebc026d8c4e857b58"),

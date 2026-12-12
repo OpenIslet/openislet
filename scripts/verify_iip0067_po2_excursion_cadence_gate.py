@@ -131,8 +131,9 @@ def compute_po2_trace_excursion_metrics(
     po2_se_mmhg: Any = None,
 ) -> Dict[str, Any]:
     """
-    Recompute exact piecewise-linear and conservative upper-bound sub-threshold
-    exposure durations plus nominal and L95 minima directly from a time-resolved pO2 trace.
+    Compute crossing durations and sampled nominal and L95 minima. The interval
+    union bounds exposure under piecewise-linear interpolation only. Sensor
+    uncertainty cannot bound cumulative excursions between observations.
 
     Returns dict with `valid: bool`, `error: Optional[str]`, and metrics when valid.
     """
@@ -212,8 +213,8 @@ def compute_po2_trace_excursion_metrics(
 
     def _conservative_interval_union_sub(t_vec: List[float], p_vec: List[float], tau: float) -> float:
         """
-        Conservative upper bound on sub-threshold duration: any interval [t_i, t_{i+1}]
-        with EITHER endpoint strictly below tau counts its full width dt_i.
+        Bound the interpolated duration by counting the full width of every
+        interval with either endpoint strictly below tau.
         """
         total = 0.0
         for i in range(len(t_vec) - 1):
@@ -423,14 +424,27 @@ def evaluate_gate44_po2_excursion_cadence(
     if run_gate31_co_check:
         g31_mod = _load_gate31_module()
         g31_res = g31_mod.evaluate_gate31_stage0_release_dec134(payload)
-        gate31_co_check_passed = bool(g31_res.get("exit_code") == 0 and g31_res.get("release_authorizing") is True)
+        # DEC-166: the DEC-134 component result never grants standalone release.
+        gate31_co_check_passed = (
+            g31_res.get("exit_code") == 0
+            and g31_res.get("verdict") == "PASS_GATE_31_COUPLED_CAO2_LOT"
+            and g31_res.get("policy_decision_id") == "DEC-134"
+            and g31_res.get("authority_decision_id") == "DEC-166"
+            and g31_res.get("authority_scope") == "COMPONENT_QUALIFICATION_ONLY"
+            and g31_res.get("component_qualification_passed") is True
+            and g31_res.get("release_authorizing") is False
+        )
         diag["gate31_dec134_co_check"] = {
-            "verdict": g31_res.get("verdict"),
-            "exit_code": g31_res.get("exit_code"),
-            "release_authorizing": g31_res.get("release_authorizing"),
-            "hard_stops": g31_res.get("hard_stops", []),
-            "holds": g31_res.get("holds", []),
+            "executed": True,
+            "lot_id": payload.get("lot_id"),
+            **{key: g31_res.get(key) for key in (
+                "verdict", "exit_code", "policy_decision_id", "authority_decision_id",
+                "authority_scope", "component_qualification_passed", "release_authorizing",
+                "hard_stops", "holds",
+            )},
         }
+        if not gate31_co_check_passed and not (g31_res.get("hard_stops") or g31_res.get("holds")):
+            holds.append("HOLD_GATE31_COMPONENT_QUALIFICATION_NOT_CONFIRMED")
         hard_stops.extend(g31_res.get("hard_stops", []))
         holds.extend(g31_res.get("holds", []))
     else:
@@ -566,6 +580,8 @@ def evaluate_gate44_po2_excursion_cadence(
             if isinstance(slab_mode, str)
             else None
         )
+        adjudication_po2_vec = trace.get("po2_mmhg")
+        diag["multisite_recomputed_min_used"] = False
         if site_cls not in set(coord_pol["allowed_site_classes"]):
             holds.append(f"HOLD_DEC148_PO2_MEASUREMENT_SITE_NON_WORST_FACE:site={site_cls!r}")
         else:
@@ -628,16 +644,28 @@ def evaluate_gate44_po2_excursion_cadence(
                             "HOLD_DEC148_MULTISITE_RAW_SENSOR_TRACES_INVALID:each sensor requires unique sensor_id, in-envelope z_um, and valid po2_mmhg vector."
                         )
                     else:
+                        recomputed_min_vec = [
+                            min(vec[t_i] for vec in sens_vecs) for t_i in range(len(raw_times))
+                        ]
                         for t_i in range(len(raw_po2)):
                             if not _is_finite_real(raw_po2[t_i]):
+                                holds.append(
+                                    f"HOLD_DEC148_MULTISITE_RAW_SENSOR_TRACES_INVALID:non-finite submitted po2_mmhg at idx={t_i}"
+                                )
                                 sens_ok = False
                                 break
-                            expected_min = min(vec[t_i] for vec in sens_vecs)
+                            expected_min = recomputed_min_vec[t_i]
                             if abs(float(raw_po2[t_i]) - expected_min) > 1e-4:
                                 holds.append(
                                     f"HOLD_DEC148_MULTISITE_POINTWISE_MIN_MISMATCH:idx={t_i},submitted={float(raw_po2[t_i]):.4f},recomputed_min={expected_min:.4f}"
                                 )
                                 break
+                        # R2-OXY-01: Adjudicate excursion & hard-floor metrics on the exact
+                        # recomputed pointwise minimum from raw sensor traces so <= 1e-4 display
+                        # rounding on submitted po2_mmhg can never mask a 15.0 or 10.0 mmHg crossing
+                        # (nor induce a false hard stop when raw sensors stay above threshold).
+                        adjudication_po2_vec = recomputed_min_vec
+                        diag["multisite_recomputed_min_used"] = True
             if z_bounds is None or not _is_finite_real(z_coord):
                 holds.append(
                     f"HOLD_DEC148_PO2_MEASUREMENT_SITE_NON_WORST_FACE:slab_mode={slab_mode!r},z_um={z_coord!r}"
@@ -650,10 +678,10 @@ def evaluate_gate44_po2_excursion_cadence(
                         f"outside [{z_bounds[0]}, {z_bounds[1]}] for {slab_mode}"
                     )
 
-        # 7. Recompute trace metrics directly from (times_h, po2_mmhg) + uncertainty
+        # 7. Recompute trace metrics directly from (times_h, adjudication_po2_vec) + uncertainty
         metrics = compute_po2_trace_excursion_metrics(
             trace.get("times_h"),
-            trace.get("po2_mmhg"),
+            adjudication_po2_vec,
             threshold_mmhg=float(req["sub_15mmhg_threshold_mmhg"]),
             sensor_po2_u95_mmhg=trace.get("sensor_po2_u95_mmhg"),
             po2_se_mmhg=trace.get("po2_se_mmhg"),
@@ -915,7 +943,8 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
     r4 = evaluate_gate44_po2_excursion_cadence(legacy_bare, side_contract)
     _rec(
         "T04_legacy_bare_scalar_blocked_by_gate44",
-        legacy_g31["release_authorizing"] is True
+        legacy_g31["component_qualification_passed"] is True
+        and legacy_g31["release_authorizing"] is False
         and r4["exit_code"] == 2
         and r4["release_authorizing"] is False
         and r4["verdict"] == "HOLD_DEC148_PO2_TRACE_MISSING_OR_MALFORMED",
@@ -950,7 +979,8 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
     r5 = evaluate_gate44_po2_excursion_cadence(daily_64_80, side_contract)
     _rec(
         "T05_fvm_interior_64h_0p80_daily_decimation_blocked",
-        legacy_daily["release_authorizing"] is True
+        legacy_daily["component_qualification_passed"] is True
+        and legacy_daily["release_authorizing"] is False
         and r5["exit_code"] == 2
         and r5["release_authorizing"] is False
         and any("HOLD_DEC134_EXCURSION_CADENCE_UNSPECIFIED_OR_TOO_COARSE" in h for h in r5["holds"]),
@@ -1345,6 +1375,100 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
         "T30_p05_g31_g44_binding_mismatch_hard_stop",
         r30_lot["exit_code"] == 3 and r30_d99["exit_code"] == 3,
         f"lot={r30_lot['verdict']}, d99={r30_d99['verdict']}",
+    )
+
+    # T31 (R2-OXY-01): Multi-site rounding within 1e-4 cannot mask 15.0 or 10.0 mmHg crossings
+    # nor trigger false hard stops when raw sensors stay above threshold
+    n_pts = len(base["po2_trace"]["times_h"])
+    raw_15_breach = [15.49996] * n_pts
+    sub_15_rounded_up = [15.5000] * n_pts
+    lot_15_up = {
+        **base,
+        "obs_po2_below_15mmhg_cumulative_h": 0.0,
+        "obs_po2_min_mmhg": 15.0,
+        "po2_trace": {
+            **ms_pass_lot["po2_trace"],
+            "po2_mmhg": sub_15_rounded_up,
+            "multi_site_sensor_traces": [
+                {"sensor_id": "S1", "z_um": -97.5, "po2_mmhg": list(raw_15_breach)},
+                {"sensor_id": "S2", "z_um": -95.0, "po2_mmhg": [v + 0.5 for v in raw_15_breach]},
+                {"sensor_id": "S3", "z_um": 96.0, "po2_mmhg": [v + 1.0 for v in raw_15_breach]},
+            ],
+        },
+    }
+    r31_15_up = evaluate_gate44_po2_excursion_cadence(lot_15_up, side_contract)
+
+    raw_10_breach = [17.0] * n_pts
+    raw_10_breach[36] = 10.49996
+    sub_10_rounded_up = [17.0] * n_pts
+    sub_10_rounded_up[36] = 10.5000
+    lot_10_up = {
+        **base,
+        "obs_po2_below_15mmhg_cumulative_h": 2.0,
+        "obs_po2_min_mmhg": 10.0,
+        "po2_trace": {
+            **ms_pass_lot["po2_trace"],
+            "po2_mmhg": sub_10_rounded_up,
+            "multi_site_sensor_traces": [
+                {"sensor_id": "S1", "z_um": -97.5, "po2_mmhg": list(raw_10_breach)},
+                {"sensor_id": "S2", "z_um": -95.0, "po2_mmhg": [v + 0.5 for v in raw_10_breach]},
+                {"sensor_id": "S3", "z_um": 96.0, "po2_mmhg": [v + 1.0 for v in raw_10_breach]},
+            ],
+        },
+    }
+    r31_10_up = evaluate_gate44_po2_excursion_cadence(lot_10_up, side_contract)
+
+    raw_15_safe = [15.50004] * n_pts
+    sub_15_rounded_dn = [15.49996] * n_pts
+    lot_15_dn = {
+        **base,
+        "obs_po2_below_15mmhg_cumulative_h": 0.0,
+        "obs_po2_min_mmhg": 15.0,
+        "po2_trace": {
+            **ms_pass_lot["po2_trace"],
+            "po2_mmhg": sub_15_rounded_dn,
+            "multi_site_sensor_traces": [
+                {"sensor_id": "S1", "z_um": -97.5, "po2_mmhg": list(raw_15_safe)},
+                {"sensor_id": "S2", "z_um": -95.0, "po2_mmhg": [v + 0.5 for v in raw_15_safe]},
+                {"sensor_id": "S3", "z_um": 96.0, "po2_mmhg": [v + 1.0 for v in raw_15_safe]},
+            ],
+        },
+    }
+    r31_15_dn = evaluate_gate44_po2_excursion_cadence(lot_15_dn, side_contract)
+
+    raw_10_safe = [17.0] * n_pts
+    raw_10_safe[36] = 10.50004
+    sub_10_rounded_dn = [17.0] * n_pts
+    sub_10_rounded_dn[36] = 10.49996
+    lot_10_dn = {
+        **base,
+        "obs_po2_below_15mmhg_cumulative_h": 2.0,
+        "obs_po2_min_mmhg": 10.0,
+        "po2_trace": {
+            **ms_pass_lot["po2_trace"],
+            "po2_mmhg": sub_10_rounded_dn,
+            "multi_site_sensor_traces": [
+                {"sensor_id": "S1", "z_um": -97.5, "po2_mmhg": list(raw_10_safe)},
+                {"sensor_id": "S2", "z_um": -95.0, "po2_mmhg": [v + 0.5 for v in raw_10_safe]},
+                {"sensor_id": "S3", "z_um": 96.0, "po2_mmhg": [v + 1.0 for v in raw_10_safe]},
+            ],
+        },
+    }
+    r31_10_dn = evaluate_gate44_po2_excursion_cadence(lot_10_dn, side_contract)
+
+    _rec(
+        "T31_multisite_raw_min_used_for_15mmhg_and_10mmhg_both_directions",
+        r31_15_up["exit_code"] == 3
+        and r31_15_up["release_authorizing"] is False
+        and r31_15_up["diagnostics"]["trace_metrics"]["conservative_upper_bound_h"] == 72.0
+        and r31_10_up["exit_code"] == 3
+        and r31_10_up["release_authorizing"] is False
+        and any("BREACHES_10MMHG_HARD_FLOOR" in h for h in r31_10_up["hard_stops"])
+        and r31_15_dn["exit_code"] == 0
+        and r31_15_dn["release_authorizing"] is True
+        and r31_10_dn["exit_code"] == 0
+        and r31_10_dn["release_authorizing"] is True,
+        f"15_up={r31_15_up['exit_code']}, 10_up={r31_10_up['exit_code']}, 15_dn={r31_15_dn['exit_code']}, 10_dn={r31_10_dn['exit_code']}",
     )
 
     return results

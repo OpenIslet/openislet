@@ -57,6 +57,19 @@ def test_cli_check_parity_b_and_ob_with_cleanroom_lint():
         assert res["live_pdb_checks_passed"] == 12
 
 
+def test_cleanroom_lint_installed_draft(tmp_path: Path):
+    mod = _load_mod()
+    (tmp_path / DRAFT_PATH.name).write_bytes(DRAFT_PATH.read_bytes())
+    expected = json.loads(RECEIPT_PATH.read_text(encoding="utf-8"))["gy_tbd_graveyard_spec"]["pmids"]
+    assert set(expected) == set(mod.EXPECTED_GY_TBD_PMIDS)
+    result = mod.lint_cleanroom_directory(tmp_path, expected_draft_pmids=expected)
+    assert result["cleanroom_lint_verified"] is True, result
+    assert result["scanned_files"] == 1
+    assert result["unique_pmids_found"] == len(set(expected) | {"39382088"})
+    assert result["draft_pmid_mismatch"] == []
+    assert result["orphan_header_pmids"] == []
+
+
 def test_cleanroom_lint_rejects_empty_dir_and_manifest_integrity_faults():
     mod = _load_mod()
     with tempfile.TemporaryDirectory() as td:

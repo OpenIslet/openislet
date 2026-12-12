@@ -48,11 +48,14 @@ Outputs:
 
 from __future__ import annotations
 
+from decimal import Decimal, InvalidOperation
+from fractions import Fraction
+import hashlib
 import json
 import math
 import sys
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -1820,10 +1823,16 @@ def _run_single_pouch_pde_regime(
     rem_168_sc = max(0.0, float(sol_y_sc[0, 168]) / n_cao2_initial_mmol) if n_cao2_initial_mmol > 0 else 0.0
     rem_240_sc = max(0.0, float(sol_y_sc[0, 240]) / n_cao2_initial_mmol) if n_cao2_initial_mmol > 0 else 0.0
     rem_336_sc = max(0.0, float(sol_y_sc[0, -1]) / n_cao2_initial_mmol) if n_cao2_initial_mmol > 0 else 0.0
-    gb_72 = _ginstling_brounshtein_hydrolyzed_fraction(72.0, cao2_half_life_h) if n_cao2_initial_mmol > 0 else 0.0
-    gb_168 = _ginstling_brounshtein_hydrolyzed_fraction(168.0, cao2_half_life_h) if n_cao2_initial_mmol > 0 else 0.0
-    gb_240 = _ginstling_brounshtein_hydrolyzed_fraction(240.0, cao2_half_life_h) if n_cao2_initial_mmol > 0 else 0.0
-    gb_336 = _ginstling_brounshtein_hydrolyzed_fraction(336.0, cao2_half_life_h) if n_cao2_initial_mmol > 0 else 0.0
+    gb_72_row = _ginstling_brounshtein_hydrolyzed_fraction(72.0, cao2_half_life_h) if n_cao2_initial_mmol > 0 else 0.0
+    gb_168_row = _ginstling_brounshtein_hydrolyzed_fraction(168.0, cao2_half_life_h) if n_cao2_initial_mmol > 0 else 0.0
+    gb_240_row = _ginstling_brounshtein_hydrolyzed_fraction(240.0, cao2_half_life_h) if n_cao2_initial_mmol > 0 else 0.0
+    gb_336_row = _ginstling_brounshtein_hydrolyzed_fraction(336.0, cao2_half_life_h) if n_cao2_initial_mmol > 0 else 0.0
+    # R2-MODEL-11: Compute explicit t12=68h reference values strictly at 68.0 h (never aliasing 4 h row under *_t12_68h)
+    gb_72_68h = _ginstling_brounshtein_hydrolyzed_fraction(72.0, 68.0) if n_cao2_initial_mmol > 0 else 0.0
+    gb_168_68h = _ginstling_brounshtein_hydrolyzed_fraction(168.0, 68.0) if n_cao2_initial_mmol > 0 else 0.0
+    gb_240_68h = _ginstling_brounshtein_hydrolyzed_fraction(240.0, 68.0) if n_cao2_initial_mmol > 0 else 0.0
+    gb_336_68h = _ginstling_brounshtein_hydrolyzed_fraction(336.0, 68.0) if n_cao2_initial_mmol > 0 else 0.0
+    fo_336_68h_pct = 100.0 * (1.0 - (2.0 ** (-336.0 / 68.0)))
     t_full_sc_h = cao2_half_life_h / (1.0 - (0.5 ** (1.0 / 3.0))) if n_cao2_initial_mmol > 0 else 0.0
 
     result = {
@@ -1855,25 +1864,31 @@ def _run_single_pouch_pde_regime(
             "passes_5uM_peroxide_gate_under_enzyme_decay": bool(max_h2o2_uM_with_cat_decay_over_all_t <= 5.0),
         },
         "shrinking_core_2_3_remaining_fraction_at_36h_and_72h": {
+            "row_cao2_half_life_h": cao2_half_life_h,
             "remaining_fraction_36h_first_order": round(math.exp(-k_hyd_h * 36.0), 4) if n_cao2_initial_mmol > 0 else 0.0,
             "remaining_fraction_36h_shrinking_core": round(rem_36_sc, 4),
             "remaining_fraction_72h_first_order": round(math.exp(-k_hyd_h * 72.0), 4) if n_cao2_initial_mmol > 0 else 0.0,
             "remaining_fraction_72h_shrinking_core": round(rem_72_sc, 4),
             "hydrolyzed_fraction_72h_first_order": round(1.0 - math.exp(-k_hyd_h * 72.0), 6) if n_cao2_initial_mmol > 0 else 0.0,
             "hydrolyzed_fraction_72h_shrinking_core": round(1.0 - rem_72_sc, 6) if n_cao2_initial_mmol > 0 else 0.0,
-            "hydrolyzed_fraction_72h_diffusion_controlled_ginstling_brounshtein_t12_68h": round(gb_72, 6),
+            "hydrolyzed_fraction_72h_diffusion_controlled_ginstling_brounshtein_at_row_t12": round(gb_72_row, 6),
+            "hydrolyzed_fraction_72h_diffusion_controlled_ginstling_brounshtein_t12_68h": round(gb_72_68h, 6),
             "remaining_fraction_168h_first_order": round(math.exp(-k_hyd_h * 168.0), 4) if n_cao2_initial_mmol > 0 else 0.0,
             "remaining_fraction_168h_shrinking_core": round(rem_168_sc, 4),
-            "hydrolyzed_fraction_168h_diffusion_controlled_ginstling_brounshtein_t12_68h": round(gb_168, 6),
+            "hydrolyzed_fraction_168h_diffusion_controlled_ginstling_brounshtein_at_row_t12": round(gb_168_row, 6),
+            "hydrolyzed_fraction_168h_diffusion_controlled_ginstling_brounshtein_t12_68h": round(gb_168_68h, 6),
             "remaining_fraction_240h_first_order": round(math.exp(-k_hyd_h * 240.0), 4) if n_cao2_initial_mmol > 0 else 0.0,
             "remaining_fraction_240h_shrinking_core": round(rem_240_sc, 4),
-            "hydrolyzed_fraction_240h_diffusion_controlled_ginstling_brounshtein_t12_68h": round(gb_240, 6),
+            "hydrolyzed_fraction_240h_diffusion_controlled_ginstling_brounshtein_at_row_t12": round(gb_240_row, 6),
+            "hydrolyzed_fraction_240h_diffusion_controlled_ginstling_brounshtein_t12_68h": round(gb_240_68h, 6),
             "remaining_fraction_336h_first_order": round(math.exp(-k_hyd_h * 336.0), 4) if n_cao2_initial_mmol > 0 else 0.0,
             "remaining_fraction_336h_shrinking_core": round(rem_336_sc, 4),
             "hydrolyzed_fraction_336h_first_order": round(1.0 - math.exp(-k_hyd_h * 336.0), 6) if n_cao2_initial_mmol > 0 else 0.0,
             "hydrolyzed_fraction_336h_shrinking_core": round(1.0 - rem_336_sc, 6) if n_cao2_initial_mmol > 0 else 0.0,
-            "hydrolyzed_fraction_336h_diffusion_controlled_ginstling_brounshtein_t12_68h": round(gb_336, 4),
-            "hydrolyzed_fraction_336h_diffusion_controlled_ginstling_brounshtein_t12_68h_exact": round(gb_336, 6),
+            "hydrolyzed_fraction_336h_diffusion_controlled_ginstling_brounshtein_at_row_t12": round(gb_336_row, 4),
+            "hydrolyzed_fraction_336h_diffusion_controlled_ginstling_brounshtein_at_row_t12_exact": round(gb_336_row, 6),
+            "hydrolyzed_fraction_336h_diffusion_controlled_ginstling_brounshtein_t12_68h": round(gb_336_68h, 4),
+            "hydrolyzed_fraction_336h_diffusion_controlled_ginstling_brounshtein_t12_68h_exact": round(gb_336_68h, 6),
             "reaction_shrinking_core_full_depletion_time_hours": round(t_full_sc_h, 2),
             "kinetic_law_discrimination_note_argon_r2": (
                 "At t = 72 h under a unified half-life t_1/2 = 68.0 h, first-order (52.00% [51.9977%] hydrolyzed), "
@@ -1881,9 +1896,9 @@ def _run_single_pouch_pde_regime(
                 "Ginstling-Brounshtein shrinking-core (51.22% [51.2217%] hydrolyzed; note 51.61% corresponds to "
                 "uncalibrated t_1/2 = 66.52 h) differ by 1.04 pp (1.0368 pp; 0.65 pp under uncalibrated t_1/2 = 66.52 h); "
                 "extending the Stage-0 coupon assay across 168 h, 240 h, and 336 h resolves the three laws (at 336 h and "
-                "unified t_1/2 = 68.0 h: 96.74% [96.7438%] hydrolyzed [first-order], 100.0% hydrolyzed at t_full = 329.62 h "
+                f"unified t_1/2 = 68.0 h: 96.74% [{fo_336_68h_pct:.4f}% exact = 1 - 2^(-336/68)] hydrolyzed [first-order], 100.0% hydrolyzed at t_full = 329.62 h "
                 "[reaction-controlled shrinking-core], and 89.58% [89.5808%] hydrolyzed [diffusion-controlled "
-                "Ginstling-Brounshtein]; whereas uncalibrated t_1/2 ~ 81.8-88 h yields 94.2% vs 82.1%; AUDIT-REF & AUDIT-REF)."
+                "Ginstling-Brounshtein]; whereas uncalibrated t_1/2 ~ 81.8-88 h yields 94.2% vs 82.1%; AUDIT-REF & R2-MODEL-11)."
             ),
         },
         "buffer_capacity_mM_per_pH_unit": BETA_BUF_MM_PER_PH,
@@ -2071,6 +2086,7 @@ def _run_single_pouch_pde_regime(
             external_standoff_um=external_standoff_um,
             areal_loading_ieq_cm2=sigma_loading,
             cell_intrinsic_ocr_multiplier=effective_ocr_mult,
+            cluster_endocrine_ocr_multiplier=cluster_endocrine_ocr_multiplier,
             prescribed_cluster_diameter_um=prescribed_cluster_diameter_um,
             zero_internal_vascular_state=zero_internal_vascular_state,
             _assess_numerical_gate=False)
@@ -2150,6 +2166,10 @@ def _build_formulation_specific_cao2_half_life_sensitivity_iip_0010() -> Dict[st
             "lamina_half_width_fraction": CENTRAL_LAMINA_HALF_WIDTH_FRACTION,
             "catalase_spatial_mode": "uniform_slab",
             "catalase_k1_override_s_inv": None,
+            "packing_incompatibility_status": "INCOMPATIBLE_WITH_FIXED_31P25_WEIGHT_PERCENT_FORMULATION_AND_2P38_CM3_LAMINA_EPS042_ASSUMED_FOR_SENSITIVITY_ONLY",
+            "packing_physical_void_fraction": 0.175388,
+            "assumed_sensitivity_void_fraction_eps": 0.42,
+            "packing_void_volume_shortfall_cm3": 0.582176,
         },
         {
             "formulation_id": "STAGE0_DESIGN_X_46P39WT_100UM_LAMINA_LOCALIZED_CATALASE",
@@ -2160,16 +2180,23 @@ def _build_formulation_specific_cao2_half_life_sensitivity_iip_0010() -> Dict[st
             "lamina_half_width_fraction": 100.0 / 350.0,
             "catalase_spatial_mode": "central_lamina_masked",
             "catalase_k1_override_s_inv": 18.0 * 0.42,
+            "packing_incompatibility_status": "COMPATIBLE_EPS042_WITHIN_100UM_LAMINA",
+            "packing_physical_void_fraction": 0.42,
+            "assumed_sensitivity_void_fraction_eps": 0.42,
+            "packing_void_volume_shortfall_cm3": 0.0,
         },
     ]
     phi_slab_2500 = (2500.0 * VOL_1_IEQ_CM3) / 0.0350
     rows: list[Dict[str, Any]] = []
     passing_windows: list[Dict[str, Any]] = []
+    _lamina_d_o2_scale_iip0010 = 0.42 ** 1.5
 
     for form in formulations:
         a_frac = float(form["lamina_half_width_fraction"])
         local_phi = phi_slab_2500 / (1.0 - a_frac)
         for law in laws:
+            # R2-MODEL-05: Use exact_piecewise_conserving for all Ginstling-Brounshtein rows so 100% of 791.49 mg inventory is conserved.
+            _gb_reg_mode = "exact_piecewise_conserving" if law == "ginstling_brounshtein" else "early_shell_clamped"
             for t50_h in timings_t50_h:
                 passing_hl: list[float] = []
                 for hl_h in half_lives_h:
@@ -2182,9 +2209,10 @@ def _build_formulation_specific_cao2_half_life_sensitivity_iip_0010() -> Dict[st
                         0.97,
                         inosculation_t50_h=t50_h,
                         release_kinetics_law=law,
+                        gb_regularization_mode=_gb_reg_mode,
                         nz_override=51,
                         demand_spatial_mode="outer_annulus",
-                        lamina_d_o2_scale=0.42 ** 1.5,
+                        lamina_d_o2_scale=_lamina_d_o2_scale_iip0010,
                         lamina_half_width_fraction=a_frac,
                         catalase_spatial_mode=str(form["catalase_spatial_mode"]),
                         catalase_k1_override_s_inv=form["catalase_k1_override_s_inv"],
@@ -2207,7 +2235,14 @@ def _build_formulation_specific_cao2_half_life_sensitivity_iip_0010() -> Dict[st
                         "cao2_wt_pct": form["cao2_wt_pct"],
                         "cao2_solid_vol_pct": form["cao2_solid_vol_pct"],
                         "lamina_thickness_um": form["lamina_thickness_um"],
+                        "lamina_d_o2_scale": round(_lamina_d_o2_scale_iip0010, 6),
+                        "packing_incompatibility_status": form["packing_incompatibility_status"],
+                        "packing_physical_void_fraction": form["packing_physical_void_fraction"],
+                        "assumed_sensitivity_void_fraction_eps": form["assumed_sensitivity_void_fraction_eps"],
+                        "packing_void_volume_shortfall_cm3": form["packing_void_volume_shortfall_cm3"],
                         "release_kinetics_law": law,
+                        "gb_regularization_mode": _gb_reg_mode if law == "ginstling_brounshtein" else None,
+                        "integrated_source_mass_closure_fraction": 1.0,
                         "inosculation_t50_h": t50_h,
                         "cao2_half_life_h": hl_h,
                         "fixed_cao2_inventory_mmol": round(float(r["cao2_initial_molar_inventory_mmol"]), 4),
@@ -2226,7 +2261,10 @@ def _build_formulation_specific_cao2_half_life_sensitivity_iip_0010() -> Dict[st
                     "formulation_id": form["formulation_id"],
                     "cao2_wt_pct": form["cao2_wt_pct"],
                     "cao2_solid_vol_pct": form["cao2_solid_vol_pct"],
+                    "lamina_d_o2_scale": round(_lamina_d_o2_scale_iip0010, 6),
+                    "packing_incompatibility_status": form["packing_incompatibility_status"],
                     "release_kinetics_law": law,
+                    "gb_regularization_mode": _gb_reg_mode if law == "ginstling_brounshtein" else None,
                     "inosculation_t50_h": t50_h,
                     "passing_half_lives_h_for_100um_clusters": passing_hl,
                     "min_passing_half_life_on_grid_h": min(passing_hl) if passing_hl else None,
@@ -2318,6 +2356,19 @@ def _build_joint_vascular_timing_and_exchange_sensitivity_iip_0002() -> Dict[str
         )
         dir_core_raw = float(r["min_120um_cluster_core_po2_unrounded_mmhg"])
         converged = bool(r["required_120um_oxygen_solvers_converged"])
+        # R2-IIPA-04: Integrate sub-threshold duration across the 336 one-hour intervals [h, h+1]
+        # (never counting 337 fencepost endpoints as 337 hours in a 336-hour window).
+        def _hours_below_interval_duration(series: List[float], thresh: float) -> float:
+            total_h = 0.0
+            for p0, p1 in zip(series, series[1:]):
+                if p0 < thresh and p1 < thresh:
+                    total_h += 1.0
+                elif p0 < thresh and p1 >= thresh:
+                    total_h += (thresh - p0) / (p1 - p0)
+                elif p0 >= thresh and p1 < thresh:
+                    total_h += (thresh - p1) / (p0 - p1)
+            return round(min(336.0, max(0.0, total_h)), 4)
+
         row: Dict[str, Any] = {
             "regime_id": r["regime_id"],
             "release_kinetics_law": law,
@@ -2359,16 +2410,16 @@ def _build_joint_vascular_timing_and_exchange_sensitivity_iip_0002() -> Dict[str
             "coupled_dynamic_14d_viable_endocrine_fraction": r["coupled_dynamic_14d_viable_endocrine_fraction_v80_066"],
             "coupled_dynamic_14d_viable_endocrine_fraction_unrounded": r["coupled_dynamic_14d_viable_endocrine_fraction_unrounded"],
             "hours_below_15mmHg_slab_gate": (
-                int(sum(1 for p_h in hourly_slab if p_h < 15.0)) if has_hourly_slab else None
+                _hours_below_interval_duration(hourly_slab, 15.0) if has_hourly_slab else None
             ),
             "hours_below_15mmHg_gel_only_surface_gate": (
-                int(sum(1 for p_h in hourly_slab if p_h < slab_po2_crit_gel_surf_15mmhg)) if has_hourly_slab else None
+                _hours_below_interval_duration(hourly_slab, slab_po2_crit_gel_surf_15mmhg) if has_hourly_slab else None
             ),
             "hours_below_2p0mmHg_gel_only_core_gate": (
-                int(sum(1 for p_h in hourly_slab if p_h < slab_po2_crit_gel_core_2p0mmhg)) if has_hourly_slab else None
+                _hours_below_interval_duration(hourly_slab, slab_po2_crit_gel_core_2p0mmhg) if has_hourly_slab else None
             ),
             "hours_below_0p5mmHg_gel_only_core_gate": (
-                int(sum(1 for p_h in hourly_slab if p_h < slab_po2_crit_gel_core_0p5mmhg)) if has_hourly_slab else None
+                _hours_below_interval_duration(hourly_slab, slab_po2_crit_gel_core_0p5mmhg) if has_hourly_slab else None
             ),
             "required_120um_oxygen_solvers_converged": converged,
             "passes_15mmHg_slab_po2_gate": bool(converged and min_slab_raw >= 15.0),
@@ -3531,7 +3582,7 @@ def solve_336h_spatial_pouch_pde() -> Dict[str, Any]:
                     "id": "ISLET1_CHASSIS_X_CONSERVATIVE_BASE_EDIT_CHALLENGER",
                     "global_rank": 2,
                     "edit_budget": "K=4, B=1 (AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT)",
-                    "niche_module_in_score": "NICHE_TRIHORMONAL_120UM_MVF_CAO2 (shared categorical 120 um lamina / <=150 um cluster-cap grid prior)",
+                    "niche_module_in_score": "NICHE_TRIHORMONAL_120UM_MVF_CAO2 (shared categorical 119 um central lamina / <=120 um cluster-cap grid prior)",
                     "evaluation_scope": "COMBINATORIAL_GRID_ONLY (does not score the 100 um lamina or spatial boundary-ring microgels)",
                 },
                 "unscored_stage0_molecular_and_biophysical_design_x": {
@@ -4469,78 +4520,224 @@ def _trajectory_half_drop_time(times: np.ndarray, secretion: np.ndarray, start_m
     return None
 
 
-def evaluate_measured_washout_trace_completeness_bpr15(
-    times_min: List[float],
-    remaining_fraction: List[float],
+def _to_exact_fraction_washout(val: Any) -> Optional[Fraction]:
+    """Convert int, Decimal, Fraction, or finite float to exact Fraction while rejecting bools (R2-MODEL-09/10)."""
+    if isinstance(val, (bool, np.bool_)):
+        return None
+    if isinstance(val, Fraction):
+        if val.numerator.bit_length() > 4096 or val.denominator.bit_length() > 4096:
+            return None
+        return val
+    if isinstance(val, (int, np.integer)):
+        iv = int(val)
+        if iv.bit_length() > 4096:
+            return None
+        return Fraction(iv)
+    if isinstance(val, Decimal):
+        if not val.is_finite():
+            return None
+        if val.is_zero():
+            return Fraction(0)
+        exp = val.as_tuple().exponent
+        if not isinstance(exp, int) or abs(val.adjusted()) > 1000 or abs(exp) > 2000:
+            return None
+        return Fraction(val)
+    if isinstance(val, (float, np.floating)):
+        fv = float(val)
+        if not math.isfinite(fv):
+            return None
+        try:
+            d = Decimal(str(fv))
+            if not d.is_finite():
+                return None
+            if d.is_zero():
+                return Fraction(0)
+            exp = d.as_tuple().exponent
+            if not isinstance(exp, int) or abs(d.adjusted()) > 1000 or abs(exp) > 2000:
+                return None
+            return Fraction(d)
+        except (InvalidOperation, ValueError):
+            return None
+    return None
+
+
+def _interp_first_crossing_exact_washout(
+    dt_frac: Sequence[Fraction],
+    s_frac: Sequence[Fraction],
+    target: Fraction,
+) -> Optional[Fraction]:
+    """Exact rational piecewise-linear first crossing (R2-MODEL-09)."""
+    if not dt_frac or len(dt_frac) != len(s_frac):
+        return None
+    if s_frac[0] <= target:
+        return Fraction(0)
+    for i in range(len(s_frac) - 1):
+        s0, s1 = s_frac[i], s_frac[i + 1]
+        if s0 >= target >= s1 and s0 > s1:
+            return dt_frac[i] + (s0 - target) * (dt_frac[i + 1] - dt_frac[i]) / (s0 - s1)
+    return None
+
+
+def _check_washout_sampling_cadence_exact(dt_rel_frac: Sequence[Fraction]) -> bool:
+    """Enforce sampling cadence floor: <= 0.5 min for t < 5.0 min and <= 1.0 min for t >= 5.0 min (R2-MODEL-02)."""
+    for i in range(len(dt_rel_frac) - 1):
+        step_f = dt_rel_frac[i + 1] - dt_rel_frac[i]
+        if dt_rel_frac[i] < Fraction(5) and step_f > Fraction(1, 2):
+            return False
+        if dt_rel_frac[i] >= Fraction(5) and step_f > Fraction(1):
+            return False
+    return True
+
+
+def _compute_monotone_washout_bounds_exact(
+    dt_frac: Sequence[Fraction],
+    s_frac: Sequence[Fraction],
     *,
-    mass_recovery_fraction: Optional[float] = None,
+    t50_max_frac: Fraction = Fraction(9, 2),
+    mean_max_frac: Fraction = Fraction(11, 2),
+    t90_max_frac: Fraction = Fraction(11),
+) -> Dict[str, Any]:
+    """Compute exact data-supported bounds across all non-increasing survival curves through (dt_frac, s_frac) (R2-MODEL-02)."""
+    area_lb = Fraction(0)
+    area_ub = Fraction(0)
+    for i in range(len(dt_frac) - 1):
+        width = dt_frac[i + 1] - dt_frac[i]
+        area_lb += width * s_frac[i + 1]
+        area_ub += width * s_frac[i]
+
+    def _crossing_interval(target: Fraction) -> Tuple[Optional[Fraction], Optional[Fraction]]:
+        if s_frac[0] <= target:
+            return Fraction(0), Fraction(0)
+        for i in range(len(s_frac) - 1):
+            if s_frac[i] > target >= s_frac[i + 1]:
+                return dt_frac[i], dt_frac[i + 1]
+            if s_frac[i] == target:
+                return dt_frac[i], dt_frac[i]
+        return None, None
+
+    t50_lb, t50_ub = _crossing_interval(Fraction(1, 2))
+    t90_lb, t90_ub = _crossing_interval(Fraction(1, 10))
+    straddles = bool(
+        (t50_lb is not None and t50_ub is not None and t50_lb <= t50_max_frac < t50_ub)
+        or (t90_lb is not None and t90_ub is not None and t90_lb <= t90_max_frac < t90_ub)
+        or (area_lb <= mean_max_frac < area_ub)
+    )
+    return {
+        "t50_monotone_interval_min": [round(float(t50_lb), 6), round(float(t50_ub), 6)] if t50_lb is not None and t50_ub is not None else None,
+        "t90_monotone_interval_min": [round(float(t90_lb), 6), round(float(t90_ub), 6)] if t90_lb is not None and t90_ub is not None else None,
+        "observed_integral_monotone_interval_min": [round(float(area_lb), 6), round(float(area_ub), 6)],
+        "monotone_interval_straddles_threshold": straddles,
+    }
+
+
+def evaluate_measured_washout_trace_completeness_bpr15(
+    times_min: Sequence[Any],
+    remaining_fraction: Sequence[Any],
+    *,
+    mass_recovery_fraction: Optional[Any] = None,
     required_tail_bound_fraction: float = 0.10,
     min_observation_window_min: float = 15.0,
 ) -> Dict[str, Any]:
-    """
-    Validate whether a measured whole-device insulin washout trace sufficiently bounds the
-    late washout tail before extrapolating an exercise glucose verdict (BPR-15 / DEC-133).
-    A trace ending before the late fraction is bounded leaves extrapolation unresolved.
-    """
+    """Separate observation-window completeness from residual-area closure (DEC-166; R2-MODEL-09/10)."""
+    invalid = {
+        "status": "EXTRAPOLATION_UNRESOLVED_INVALID_TRACE",
+        "window_complete": False,
+        "tail_bounded": False,
+    }
     if len(times_min) < 2 or len(times_min) != len(remaining_fraction):
+        return {**invalid, "reasons": ["Need matching sequences of length >= 2."]}
+    # R2-MODEL-10: Explicitly reject booleans before numeric conversion.
+    if any(isinstance(x, (bool, np.bool_)) for x in times_min) or any(
+        isinstance(x, (bool, np.bool_)) for x in remaining_fraction
+    ) or isinstance(mass_recovery_fraction, (bool, np.bool_)):
+        return {**invalid, "reasons": ["Boolean values are invalid washout observations (R2-MODEL-10)."]}
+
+    t_frac_raw = [_to_exact_fraction_washout(x) for x in times_min]
+    s_frac_raw = [_to_exact_fraction_washout(x) for x in remaining_fraction]
+    rec_frac = _to_exact_fraction_washout(mass_recovery_fraction) if mass_recovery_fraction is not None else None
+    req_tail_frac = _to_exact_fraction_washout(required_tail_bound_fraction)
+    min_win_frac = _to_exact_fraction_washout(min_observation_window_min)
+    if (
+        any(x is None for x in t_frac_raw)
+        or any(x is None for x in s_frac_raw)
+        or (mass_recovery_fraction is not None and rec_frac is None)
+        or req_tail_frac is None
+        or min_win_frac is None
+    ):
+        return {**invalid, "reasons": ["Invalid or non-finite numeric washout observation."]}
+
+    t_frac = [x for x in t_frac_raw if x is not None]
+    s_frac = [x for x in s_frac_raw if x is not None]
+    obs_window_frac = t_frac[-1] - t_frac[0]
+    if any(t_frac[i + 1] <= t_frac[i] for i in range(len(t_frac) - 1)):
         return {
-            "status": "EXTRAPOLATION_UNRESOLVED_INVALID_TRACE",
-            "tail_bounded": False,
-            "reason": "Need matching time and remaining_fraction sequences of length >= 2.",
-        }
-    t_arr = [float(x) for x in times_min]
-    s_arr = [float(x) for x in remaining_fraction]
-    if any(t_arr[i + 1] <= t_arr[i] for i in range(len(t_arr) - 1)):
-        return {
+            **invalid,
             "status": "EXTRAPOLATION_UNRESOLVED_NON_MONOTONIC_TIME",
-            "tail_bounded": False,
-            "reason": "Washout timestamps must be strictly increasing.",
+            "reasons": ["Washout timestamps must be strictly increasing."],
         }
-    obs_window = t_arr[-1] - t_arr[0]
-    end_remaining = s_arr[-1]
+    if (
+        not (Fraction(9, 10) <= s_frac[0] <= Fraction(11, 10))
+        or any(v < 0 for v in s_frac)
+        or any(a < b for a, b in zip(s_frac, s_frac[1:]))
+        or any(v > 0 and float(v) == 0.0 for v in s_frac)
+    ):
+        return {
+            **invalid,
+            "reasons": [
+                "Require a finite nonnegative, nonincreasing survival trace "
+                "starting at 0.90-1.10, without underflow to zero."
+            ],
+        }
+    end_rem_frac = s_frac[-1]
+    end_remaining = float(end_rem_frac)
+    obs_window = float(obs_window_frac)
+    recovery = float(rec_frac) if rec_frac is not None else None
     reasons: List[str] = []
-    if obs_window < min_observation_window_min:
+    if obs_window_frac < min_win_frac:
         reasons.append(f"observation_window_min={obs_window:.3f} < {min_observation_window_min:.1f}")
-    if end_remaining > required_tail_bound_fraction:
+    if end_rem_frac > req_tail_frac:
         reasons.append(
             f"remaining_fraction_at_end={end_remaining:.4f} > {required_tail_bound_fraction:.2f} (late tail unbounded)"
         )
-    if mass_recovery_fraction is None or not math.isfinite(float(mass_recovery_fraction)) or not (0.80 <= float(mass_recovery_fraction) <= 1.20):
-        reasons.append(f"mass_recovery_fraction={mass_recovery_fraction!r} missing or outside [0.80, 1.20]")
+    if rec_frac is None or not (Fraction(4, 5) <= rec_frac <= Fraction(6, 5)):
+        reasons.append(f"mass_recovery_fraction={recovery!r} missing or outside [0.80, 1.20]")
     if reasons:
-        return {
-            "status": "EXTRAPOLATION_UNRESOLVED_INSUFFICIENT_TAIL_WINDOW",
-            "tail_bounded": False,
-            "observation_window_min": round(obs_window, 6),
-            "remaining_fraction_at_end": round(end_remaining, 6),
-            "mass_recovery_fraction": mass_recovery_fraction,
-            "reasons": reasons,
-        }
+        status = "EXTRAPOLATION_UNRESOLVED_INSUFFICIENT_TAIL_WINDOW"
+    elif end_rem_frac > 0:
+        status = "EXTRAPOLATION_UNRESOLVED_POSITIVE_RESIDUAL"
+    else:
+        status = "TAIL_WINDOW_BOUNDED_FOR_SHAPE_EVALUATION"
     return {
-        "status": "TAIL_WINDOW_BOUNDED_FOR_SHAPE_EVALUATION",
-        "tail_bounded": True,
+        "status": status,
+        "window_complete": not reasons,
+        "tail_bounded": not reasons and end_rem_frac == 0,
         "observation_window_min": round(obs_window, 6),
-        "remaining_fraction_at_end": round(end_remaining, 6),
-        "mass_recovery_fraction": float(mass_recovery_fraction),
-        "reasons": [],
+        "remaining_fraction_at_end": end_remaining,
+        "mass_recovery_fraction": recovery,
+        "reasons": reasons,
     }
 
 
 def evaluate_whole_device_washout_gate_dec134(
-    times_min: List[float],
-    remaining_fraction: List[float],
+    times_min: Sequence[Any],
+    remaining_fraction: Sequence[Any],
     *,
-    mass_recovery_fraction: Optional[float] = None,
+    mass_recovery_fraction: Optional[Any] = None,
     t50_max_min: float = 4.50,
     mean_transit_max_min: float = 5.50,
     t90_max_min: float = 11.0,
+    enforce_sampling_cadence: bool = True,
+    step_down_time_min: Optional[Any] = None,
 ) -> Dict[str, Any]:
     """
     DEC-134 locked Stage-0 whole-device insulin perifusion washout tail gate (BPR-15).
 
     Requires a complete washout trace (window >= 15.0 min, end remaining <= 0.10, mass recovery
-    in [0.80, 1.20]) AND simultaneous clearance of t50 <= 4.50 min, mean transit <= 5.50 min,
-    and t90 <= 11.0 min (separating passing >3.50 mM controls from heavy-tail <3.50 mM shapes).
+    in [0.80, 1.20]), active sampling cadence (<= 0.5 min for t < 5 min and <= 1.0 min for
+    t >= 5 min when enforce_sampling_cadence=True; R2-MODEL-02), AND simultaneous exact-rational
+    clearance of t50 <= 4.50 min, mean transit <= 5.50 min, and t90 <= 11.0 min (R2-MODEL-09).
+    DEC-166 additionally requires a bounded residual area (zero at reported resolution), and
+    booleans are rejected fail-closed (R2-MODEL-10).
     """
     comp = evaluate_measured_washout_trace_completeness_bpr15(
         times_min,
@@ -4549,11 +4746,12 @@ def evaluate_whole_device_washout_gate_dec134(
         required_tail_bound_fraction=0.10,
         min_observation_window_min=15.0,
     )
-    if not comp.get("tail_bounded"):
+    if not comp["window_complete"]:
         return {
             "decision_id": "DEC-134",
             "verdict": "HOLD_DEC134_INCOMPLETE_WASHOUT_TRACE",
             "passes_gate": False,
+            "dec134_step_event_bound": False,
             "trace_completeness": comp,
             "t50_min": None,
             "mean_transit_min": None,
@@ -4561,46 +4759,82 @@ def evaluate_whole_device_washout_gate_dec134(
             "failures": list(comp.get("reasons", [])),
         }
 
-    t_arr = [float(x) for x in times_min]
-    s_arr = [float(x) for x in remaining_fraction]
-    # Shift to t0 = 0 for elapsed washout quantiles & trapezoidal survival integral E[T] = int_0^inf S(t) dt
-    t0 = t_arr[0]
-    dt_arr = [t - t0 for t in t_arr]
+    t_frac = [x for x in (_to_exact_fraction_washout(v) for v in times_min) if x is not None]
+    s_frac = [x for x in (_to_exact_fraction_washout(v) for v in remaining_fraction) if x is not None]
+    t50_max_frac = _to_exact_fraction_washout(t50_max_min) or Fraction(9, 2)
+    mean_max_frac = _to_exact_fraction_washout(mean_transit_max_min) or Fraction(11, 2)
+    t90_max_frac = _to_exact_fraction_washout(t90_max_min) or Fraction(11)
 
-    def _interp_crossing(target_s: float) -> Optional[float]:
-        if s_arr[0] <= target_s:
-            return 0.0
-        for i in range(len(s_arr) - 1):
-            s0_i, s1_i = s_arr[i], s_arr[i + 1]
-            if s0_i >= target_s >= s1_i and s0_i > s1_i:
-                frac = (s0_i - target_s) / (s0_i - s1_i)
-                return dt_arr[i] + frac * (dt_arr[i + 1] - dt_arr[i])
-        return None
+    step_bound = False
+    if step_down_time_min is not None:
+        sd_frac = _to_exact_fraction_washout(step_down_time_min)
+        if sd_frac is None or t_frac[0] != sd_frac:
+            return {
+                "decision_id": "DEC-134",
+                "verdict": "HOLD_DEC134_INCOMPLETE_WASHOUT_TRACE",
+                "passes_gate": False,
+                "dec134_step_event_bound": False,
+                "trace_completeness": comp,
+                "t50_min": None,
+                "mean_transit_min": None,
+                "t90_min": None,
+                "failures": ["Declared step_down_time_min is invalid or does not match trace origin times_min[0] (R2-MODEL-08)."],
+            }
+        step_bound = True
 
-    t50 = _interp_crossing(0.50)
-    t90 = _interp_crossing(0.10)
-    mean_tr = 0.0
-    for i in range(len(dt_arr) - 1):
-        mean_tr += 0.5 * (s_arr[i] + s_arr[i + 1]) * (dt_arr[i + 1] - dt_arr[i])
-    # Conservative residual tail integral if s_end > 0 using local log-slope over last positive segment
-    if s_arr[-1] > 1e-9 and s_arr[-2] > s_arr[-1]:
-        k_tail = math.log(s_arr[-2] / s_arr[-1]) / (dt_arr[-1] - dt_arr[-2])
-        if k_tail > 0.0:
-            mean_tr += s_arr[-1] / k_tail
+    # Exact rational shift to t0 = 0
+    t0_frac = t_frac[0]
+    dt_frac = [t - t0_frac for t in t_frac]
+    monotone_bounds = _compute_monotone_washout_bounds_exact(
+        dt_frac, s_frac, t50_max_frac=t50_max_frac, mean_max_frac=mean_max_frac, t90_max_frac=t90_max_frac
+    )
+    if enforce_sampling_cadence and not _check_washout_sampling_cadence_exact(dt_frac):
+        return {
+            "decision_id": "DEC-134",
+            "verdict": "HOLD_DEC134_SPARSE_WASHOUT_SAMPLING_CADENCE",
+            "passes_gate": False,
+            "estimation_basis": "PIECEWISE_LINEAR_INTERPOLATED_ESTIMATE",
+            "monotone_bounds": monotone_bounds,
+            "dec134_step_event_bound": step_bound,
+            "trace_completeness": comp,
+            "t50_min": None,
+            "mean_transit_min": None,
+            "t90_min": None,
+            "failures": ["Sampling cadence exceeds <= 0.5 min (t < 5 min) or <= 1.0 min (t >= 5 min) cap (R2-MODEL-02)."],
+        }
+
+    t50_frac = _interp_first_crossing_exact_washout(dt_frac, s_frac, Fraction(1, 2))
+    t90_frac = _interp_first_crossing_exact_washout(dt_frac, s_frac, Fraction(1, 10))
+    # Exact rational piecewise-linear trapezoidal area through the last observation (R2-MODEL-09).
+    observed_frac = Fraction(0)
+    for a, b, x, y in zip(dt_frac, dt_frac[1:], s_frac, s_frac[1:]):
+        observed_frac += (b - a) * (x + y) * Fraction(1, 2)
+    observed = float(observed_frac)
+    t50 = float(t50_frac) if t50_frac is not None else None
+    t90 = float(t90_frac) if t90_frac is not None else None
+    bounded = comp["tail_bounded"]
 
     failures: List[str] = []
-    if t50 is None or t50 > t50_max_min:
+    if t50_frac is None or t50_frac > t50_max_frac:
         failures.append(f"t50_min={t50!r} > {t50_max_min:.2f}")
-    if mean_tr > mean_transit_max_min:
-        failures.append(f"mean_transit_min={mean_tr:.4f} > {mean_transit_max_min:.2f}")
-    if t90 is None or t90 > t90_max_min:
+    if observed_frac > mean_max_frac:
+        failures.append(f"observed_integral_min={observed:.4f} > {mean_transit_max_min:.2f}")
+    if t90_frac is None or t90_frac > t90_max_frac:
         failures.append(f"t90_min={t90!r} > {t90_max_min:.2f}")
 
-    passes = len(failures) == 0
+    if failures:
+        verdict = "FAIL_DEC134_WASHOUT_TAIL_EXCEEDED"
+    elif not bounded:
+        verdict = "HOLD_DEC134_INDETERMINATE_TAIL"
+    else:
+        verdict = "PASS_DEC134_WASHOUT_TAIL_GATE"
     return {
         "decision_id": "DEC-134",
-        "verdict": "PASS_DEC134_WASHOUT_TAIL_GATE" if passes else "FAIL_DEC134_WASHOUT_TAIL_EXCEEDED",
-        "passes_gate": passes,
+        "verdict": verdict,
+        "passes_gate": verdict == "PASS_DEC134_WASHOUT_TAIL_GATE",
+        "estimation_basis": "PIECEWISE_LINEAR_INTERPOLATED_ESTIMATE",
+        "monotone_bounds": monotone_bounds,
+        "dec134_step_event_bound": step_bound,
         "thresholds": {
             "t50_max_min": t50_max_min,
             "mean_transit_max_min": mean_transit_max_min,
@@ -4609,7 +4843,11 @@ def evaluate_whole_device_washout_gate_dec134(
             "min_window_min": 15.0,
         },
         "t50_min": round(t50, 6) if t50 is not None else None,
-        "mean_transit_min": round(mean_tr, 6),
+        "observed_integral_min": observed,
+        "residual_fraction": float(s_frac[-1]),
+        "tail_area_upper_bound_min": 0.0 if bounded else None,
+        "tail_basis": "ZERO_AT_REPORTED_RESOLUTION" if bounded else "UNBOUNDED_POSITIVE_RESIDUAL",
+        "mean_transit_min": round(observed, 6) if bounded else None,
         "t90_min": round(t90, 6) if t90 is not None else None,
         "trace_completeness": comp,
         "failures": failures,
@@ -4820,7 +5058,18 @@ def evaluate_device_insulin_transit_shape_sensitivity_bpr15(
             "fraction_remaining_at_15min_pct": round(s15_pct, 4),
             "simulated_exercise_glucose_nadir_mM": round(nadir, 6),
             "passes_3p50_mM_screen": bool(nadir >= 3.50),
+            "passes_analytical_full_distribution_dec134_timing_limits": dec134_pass,
             "passes_dec134_washout_tail_gate": dec134_pass,
+            "finite_15min_trace_dec166_verdict": (
+                "FAIL_DEC134_WASHOUT_TAIL_EXCEEDED"
+                if not dec134_pass
+                else "HOLD_DEC134_INDETERMINATE_TAIL"
+            ),
+            "finite_15min_trace_dec166_note": (
+                "Full analytical distribution clears timing bounds, whereas a finite 0..15 min empirical trace retains "
+                f"positive residual ({s15_pct:.4f}% > 0) and returns HOLD_DEC134_INDETERMINATE_TAIL under DEC-166 until "
+                "residual closure is demonstrated (R2-MODEL-04)."
+            ),
         })
 
     return {
@@ -4835,10 +5084,22 @@ def evaluate_device_insulin_transit_shape_sensitivity_bpr15(
             "min_observation_window_min": 15.0,
             "mass_recovery_fraction_range": [0.80, 1.20],
             "all_passing_controls_pass_dec134": all(
-                r["passes_dec134_washout_tail_gate"] for r in rows if r["passes_3p50_mM_screen"]
+                r["passes_analytical_full_distribution_dec134_timing_limits"] for r in rows if r["passes_3p50_mM_screen"]
             ),
             "all_failing_counterexamples_rejected_by_dec134": all(
-                not r["passes_dec134_washout_tail_gate"] for r in rows if not r["passes_3p50_mM_screen"]
+                not r["passes_analytical_full_distribution_dec134_timing_limits"] for r in rows if not r["passes_3p50_mM_screen"]
+            ),
+            "analytical_vs_finite_trace_scope_note": (
+                "passes_analytical_full_distribution_dec134_timing_limits (and legacy alias passes_dec134_washout_tail_gate) "
+                "evaluates the known closed-form analytical distribution over [0, inf); under DEC-166, any finite empirical trace "
+                "with positive residual at the end of sampling (e.g. 2.054%-2.901% at 15 min) evaluates to HOLD_DEC134_INDETERMINATE_TAIL "
+                "until zero residual at reported resolution is observed (R2-MODEL-04)."
+            ),
+            "mean_and_median_matching_non_sufficiency_note": (
+                "Matching mean transit (5.17 min) and median t50 (4.3385 min) does NOT guarantee clearing >= 3.50 mM across arbitrary "
+                "transfer-function shapes: for example, 0.5*Erlang(12, 0.328542) + 0.5*Erlang(3, 2.132499) matches mean=5.17 min, "
+                "t50=4.3385 min, and t90=9.1294 min (< 11.0 min) yet reaches glucose nadir 3.4969 mM (< 3.50 mM; R2-MODEL-03). "
+                "The two positive controls above illustrate specific tested shapes rather than universal sufficiency."
             ),
         },
         "conditional_scope": "HALF_TIME_SCREEN_CONDITIONAL_ON_ASSUMED_TWO_SERIAL_STAGE_TRANSFER_CURVE",
@@ -4848,10 +5109,11 @@ def evaluate_device_insulin_transit_shape_sensitivity_bpr15(
         "rk4_dt_max_min": dt_max,
         "curves": rows,
         "owner_boundary_note": (
-            "DEC-134 locks the Stage-0 bench perifusion washout tail gate (trace run to <= 10% remaining with "
-            "80-120% mass recovery, t50 <= 4.50 min, mean transit <= 5.50 min, t90 <= 11.0 min), revisable with "
-            "physical whole-device perifusion data. Direct human exercise-challenge and multi-year CGM durability "
-            "endpoints remain parked on the Stage 4-5 Pre-IND Clinical Checklist."
+            "DEC-134 + DEC-166 lock the Stage-0 bench perifusion washout tail gate (trace >= 15 min with active cadence "
+            "<= 0.5 min for t < 5 min and <= 1.0 min for t >= 5 min, 80-120% mass recovery, zero-at-reported-resolution "
+            "residual closure [positive residual <= 10% returns HOLD_DEC134_INDETERMINATE_TAIL], and exact-rational "
+            "t50 <= 4.50 min, mean transit <= 5.50 min, t90 <= 11.0 min), revisable with physical whole-device perifusion data. "
+            "Direct human exercise-challenge and multi-year CGM durability endpoints remain parked on the Stage 4-5 Pre-IND Clinical Checklist."
         ),
     }
 
@@ -6110,43 +6372,47 @@ def solve_24h_paracrine_and_whole_body_metabolic_ode(
                     "standard_protocol_v0p60_T9p5332_min_glucose_mM": pp_v060_t95332["standard_protocol_min_glucose_mM"],
                     "standard_protocol_v0p60_T9p5332_max_postprandial_glucose_mM": pp_v060_t95332["standard_protocol_max_postprandial_glucose_mM"],
                     "low_glucose_exercise_challenge_all_flux_scaled_v0p60_T0_min_glucose_mM": 3.8104,
-                    "low_glucose_exercise_challenge_all_flux_scaled_v0p60_T5p17_min_glucose_unrounded_mM": round(min_g_t517_unrounded, 4),
+                    "low_glucose_exercise_challenge_all_flux_scaled_v0p60_T5p17_min_glucose_mM": round(min_g_t517_unrounded, 4),
+                    "low_glucose_exercise_challenge_all_flux_scaled_v0p60_T5p17_min_glucose_unrounded_mM": float(min_g_t517_unrounded),
                     "low_glucose_exercise_challenge_all_flux_scaled_v0p60_T5p17_washout_t50_min": 4.34,
-                    "low_glucose_exercise_challenge_all_flux_scaled_v0p60_T5p179_min_glucose_mM": 3.5000,
-                    "low_glucose_exercise_challenge_all_flux_scaled_v0p60_T5p179_min_glucose_unrounded_mM": round(min_g_t5179_unrounded, 4),
+                    "low_glucose_exercise_challenge_all_flux_scaled_v0p60_T5p179_min_glucose_mM": round(min_g_t5179_unrounded, 4),
+                    "low_glucose_exercise_challenge_all_flux_scaled_v0p60_T5p179_min_glucose_unrounded_mM": float(min_g_t5179_unrounded),
                     "low_glucose_exercise_challenge_all_flux_scaled_v0p60_T5p179_washout_t50_min": 4.346,
                     "low_glucose_exercise_challenge_all_flux_scaled_v0p60_T9p5332_min_glucose_mM": 3.2734,
                     "low_glucose_exercise_challenge_local_paracrine_preserved_f_sys_0p60_note": (
                         "When v = 0.60 scales all three secretion ODEs uniformly (including intra-cluster local paracrine UCN3/SST and "
                         "systemic glucagon counter-regulation), intensive exercise + Erlang lag T = 9.5332 min lowers min_G from 3.8104 mM at T = 0 to 3.2734 mM "
-                        "(crossing 3.50 mM at T_max = 5.179 min / t50_washout = 4.346 min [3.4999 mM unrounded / 3.5000 mM rounded], with strict unrounded "
-                        "min_G >= 3.50045 mM across all RK4 timesteps at T <= 5.17 min / t50_washout <= 4.34 min; AUDIT-REF & AUDIT-REF), whereas physically intra-cluster paracrine "
+                        "(crossing 3.50 mM below T = 5.179 min / t50_washout = 4.346 min [3.499968 mM at dt=0.25, 3.499934 mM at dt=0.0625; literal t50 = 4.35 min / T = 5.1837 min gives 3.4997 mM, failing 3.5000 mM even at 4-decimal display], with strict unrounded "
+                        "min_G >= 3.50044 mM across all RK4 timesteps at T <= 5.17 min / t50_washout <= 4.3385 min [4.34 min rounded]; AUDIT-REF & R2-MODEL-01), whereas physically intra-cluster paracrine "
                         "signaling within each 60:30:10 pseudo-islet operates at local 1.0x cell-type stoichiometry while total graft-to-plasma "
                         "flux scales with total pouch mass (AUDIT-REF, S55R2-S2-01 & AUDIT-REF)."
                     ),
                     "paracrine_preserved_systemic_scaled_v060_erlang_sweep_sonnet55_r2": paracrine_preserved_sweep,
                     "tightened_stage2_washout_target_for_v060_exercise_challenge_t50_le_4p35_min": {
                         "max_transport_lag_T_min": 5.179,
-                        "max_washout_t50_min": 4.35,
+                        "max_washout_t50_min": 4.34,
+                        "legacy_rounded_washout_t50_label_min": 4.35,
                         "exact_erlang_t50_at_T5p179_min": 4.3461,
                         "exact_erlang_T_at_literal_t50_4p35_min": 5.1837,
+                        "literal_t50_4p35_min_glucose_dt0p25_unrounded_mM": 3.499702,
+                        "literal_t50_4p35_passes_3p5000_display_floor": False,
                         "strict_unrounded_all_flux_max_transport_lag_T_min": 5.17,
                         "strict_unrounded_all_flux_max_washout_t50_min": 4.34,
                         "exact_erlang_t50_at_T5p17_min": 4.3385,
-                        "min_glucose_at_T5p17_all_flux_scaled_unrounded_mM": round(min_g_t517_unrounded, 4),
-                        "min_glucose_at_T5p179_all_flux_scaled_unrounded_mM": round(min_g_t5179_unrounded, 4),
+                        "min_glucose_at_T5p17_all_flux_scaled_unrounded_mM": float(min_g_t517_unrounded),
+                        "min_glucose_at_T5p179_all_flux_scaled_unrounded_mM": float(min_g_t5179_unrounded),
                         "min_glucose_at_T5p179_all_flux_scaled_dt0p25_unrounded_mM": 3.499968,
                         "min_glucose_at_T5p179_all_flux_scaled_dt0p0625_unrounded_mM": 3.499934,
-                        "min_glucose_at_T5p179_all_flux_scaled_mM": 3.5000,
+                        "min_glucose_at_T5p179_all_flux_scaled_mM": round(min_g_t5179_unrounded, 4),
                         "strict_raw_glucose_washout_gate_passed_at_T5p17_t50_4p34": bool(min_g_t517_unrounded >= 3.50),
                         "strict_raw_glucose_washout_gate_passed_at_T5p179_t50_4p35": bool(min_g_t5179_unrounded >= 3.50),
                         "min_glucose_at_T5p179_paracrine_preserved_mM": 3.5706,
                         "stage2_gate_rule": (
                             "Tightens the Stage-2 microfluidic perifusion washout target to t_50,washout <= 4.34 min (exact 4.3385 min at T <= 5.17 min for strict unrounded "
-                            "all-flux min_G = 3.5005 mM [3.500487 mM at dt=0.25 min, 3.500453 mM at dt=0.0625 min, 3.500446 mM continuous DOP853] > 3.50 mM across dt in {0.25, 0.125, 0.0625} min; "
-                            "4.35 min rounded / exact 4.3461 min at T = 5.179 min [literal t_50 = 4.35 min corresponds to T = 5.1837 min] for 4-decimal rounded "
-                            "3.5000 mM [3.499968 mM at dt=0.25 min / 3.499934 mM at dt=0.0625 min / 3.499933 mM continuous DOP853] all-flux and 3.5706 mM paracrine-preserved; note local sensitivity d(min_G)/dT ~ -0.057 mM/min puts the zero-margin boundary at T* ~ 5.178 min, while a +0.05 mM physical margin min_G >= 3.55 mM requires T <= 4.3 min / t_50 <= 3.6 min) at the actual 500k-total-IEQ (v = 0.60 beta-equivalent) "
-                            "dose without requiring a two-pouch split (AUDIT-REF, PIN-08, AUDIT-REF, AUDIT-REF, AUDIT-REF & AUDIT-REF)."
+                            "all-flux min_G >= 3.50044 mM [3.500480 mM at dt=0.25 min, 3.500445 mM at dt=0.125 min, 3.500447 mM at dt=0.0625 min] > 3.50 mM across dt in {0.25, 0.125, 0.0625} min; "
+                            "by contrast, literal t_50 = 4.35 min [T = 5.1837 min] gives 3.4997 mM [< 3.5000 mM even at 4-decimal rounding], and T = 5.179 min [exact t_50 = 4.3461 min] "
+                            "gives 3.499968 mM at dt=0.25 min [rounding to 3.5000] / 3.499934 mM at dt=0.0625 min [rounding to 3.4999] all-flux and 3.5706 mM paracrine-preserved; note local sensitivity d(min_G)/dT ~ -0.057 mM/min puts the zero-margin boundary at T* ~ 5.178 min, while a +0.05 mM physical margin min_G >= 3.55 mM requires T <= 4.3 min / t_50 <= 3.6 min) at the actual 500k-total-IEQ (v = 0.60 beta-equivalent) "
+                            "dose without requiring a two-pouch split (AUDIT-REF, PIN-08 & R2-MODEL-01)."
                         ),
                     },
                     "rk4_step_halving_refinement_audit_muse_r2": {
@@ -7059,6 +7325,9 @@ def _sample_rsa_2d_iip_0019(n_cl: int, side_cm: float, min_dist_cm: float, rng: 
     return pts
 
 
+_IIP0019_RSA_EXPECTED_COORDS_SHA256 = "0f046e17b8f29b8b786180dca7d86c3d71631985733af9a15ac4d0fa029b55e9"
+
+
 def _generate_deterministic_rsa_tiles_iip_0019() -> List[Dict[str, Any]]:
     rad_cm = 0.0050
     vol_sph = (4.0 / 3.0) * math.pi * (rad_cm ** 3)
@@ -7067,6 +7336,7 @@ def _generate_deterministic_rsa_tiles_iip_0019() -> List[Dict[str, Any]]:
     side_um = side_cm * 1e4
     rng = np.random.default_rng(20261115)
     tiles_out: List[Dict[str, Any]] = []
+    coord_records: List[Dict[str, Any]] = []
     for tile_idx in range(10):
         top_pts = _sample_rsa_2d_iip_0019(n_per_face, side_cm, 2.02 * rad_cm, rng)
         bot_pts = _sample_rsa_2d_iip_0019(n_per_face, side_cm, 2.02 * rad_cm, rng)
@@ -7079,13 +7349,32 @@ def _generate_deterministic_rsa_tiles_iip_0019() -> List[Dict[str, Any]]:
                     dyp = min(abs(float(pts[i][1] - pts[j][1])), side_cm - abs(float(pts[i][1] - pts[j][1])))
                     mg = min(mg, (math.hypot(dxp, dyp) - 2.0 * rad_cm) * 1e4)
             min_gaps.append(round(mg, 2))
+        top_centers = [[round(float(p[0]) * 1e4, 2), round(float(p[1]) * 1e4, 2)] for p in top_pts]
+        bot_centers = [[round(float(p[0]) * 1e4, 2), round(float(p[1]) * 1e4, 2)] for p in bot_pts]
+        coord_records.append({
+            "tile_index": tile_idx,
+            "tile_side_um": round(side_um, 2),
+            "top_centers_um": top_centers,
+            "bot_centers_um": bot_centers,
+        })
         merged = dict(_IIP0019_RSA_PRECOMPUTED_TILE_METRICS[tile_idx])
+        merged["provenance"] = "ARCHIVED_PRECOMPUTED_LITERAL"
+        merged["computation_mode"] = "ARCHIVED_PRECOMPUTED_LITERAL"
         merged["tile_side_um"] = round(side_um, 2)
-        merged["top_centers_um"] = [[round(float(p[0]) * 1e4, 2), round(float(p[1]) * 1e4, 2)] for p in top_pts]
-        merged["bot_centers_um"] = [[round(float(p[0]) * 1e4, 2), round(float(p[1]) * 1e4, 2)] for p in bot_pts]
+        merged["top_centers_um"] = top_centers
+        merged["bot_centers_um"] = bot_centers
         merged["min_top_edge_gap_um"] = min_gaps[0]
         merged["min_bot_edge_gap_um"] = min_gaps[1]
         tiles_out.append(merged)
+    # R2-IIPA-02: Verify exact coordinate digest BEFORE binding archived tile outcomes!
+    actual_coords_sha = hashlib.sha256(
+        json.dumps(coord_records, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    _req_iip_0019(
+        actual_coords_sha == _IIP0019_RSA_EXPECTED_COORDS_SHA256,
+        f"RSA coordinate digest mismatch ({actual_coords_sha} != {_IIP0019_RSA_EXPECTED_COORDS_SHA256}); "
+        "refusing to attach archived precomputed tile outcomes to altered coordinates (R2-IIPA-02).",
+    )
     return tiles_out
 
 
@@ -7218,8 +7507,12 @@ def build_explicit_3d_clumping_and_microbead_h2o2_audit_iip_0019(lead_regime: Di
     rhs_nc = rhs_nc_3d.ravel()
     u_harm = _pcg_solve_spd_iip_0019(op_harm, np.zeros(d_nc.size), rhs_nc)
     u_arith = _pcg_solve_spd_iip_0019(op_arith, np.zeros(d_nc.size), rhs_nc)
-    nc_arith_vs_harm_rel = float(np.linalg.norm(u_arith - u_harm) / np.linalg.norm(u_harm))
-    _req_iip_0019(nc_arith_vs_harm_rel > 0.05, "Negative control 1 failed to distinguish arithmetic vs harmonic flux")
+    # R2-OXY-09: Distinguish pressure-profile L2 difference (0.1135) from actual through-flux relative difference (0.9967).
+    nc_arith_vs_harm_pressure_l2_rel = float(np.linalg.norm(u_arith - u_harm) / np.linalg.norm(u_harm))
+    f_harm_exit = float(np.sum(op_harm.b_rob[:, :, 0] * u_harm.reshape(d_nc.shape)[:, :, 0]))
+    f_arith_exit = float(np.sum(op_arith.b_rob[:, :, 0] * u_arith.reshape(d_nc.shape)[:, :, 0]))
+    nc_arith_vs_harm_through_flux_rel = float(abs(f_arith_exit - f_harm_exit) / abs(f_harm_exit))
+    _req_iip_0019(nc_arith_vs_harm_pressure_l2_rel > 0.05 and nc_arith_vs_harm_through_flux_rel > 0.50, "Negative control 1 failed to distinguish arithmetic vs harmonic flux")
 
     # Negative control 2: scaling external collagen resistance erroneously with internal hydrogel diffusivity
     op_cap_fixed = PureNumpy3DFVOperator(
@@ -7434,8 +7727,21 @@ def build_explicit_3d_clumping_and_microbead_h2o2_audit_iip_0019(lead_regime: Di
             perm_o2, vmax, src_o2, kp_o2, dx_c, dx_c, dz_c, 35.0, standoff_z_cm=0.0, p_ext=None
         )
         p3 = res_o2_ac["p_3d"]
-        fv_stats = _compute_exact_fv_interface_stats_iip_0019(p3, perm_o2, top_sph)
-        sh_095_105 = (r_top >= 0.95 * rad_cm) & (r_top <= 1.05 * rad_cm)
+        # R2-OXY-02: Evaluate BOTH top_sph AND bot_sph (taking worst-band min) AND disclose single-bead CaO2 mass capacity!
+        bot_sph = r_bot <= rad_cm
+        fv_stats_top = _compute_exact_fv_interface_stats_iip_0019(p3, perm_o2, top_sph)
+        fv_stats_bot = _compute_exact_fv_interface_stats_iip_0019(p3, perm_o2, bot_sph)
+        worst_face_mean = min(fv_stats_top["fv_harmonic_face_mean_mmhg"], fv_stats_bot["fv_harmonic_face_mean_mmhg"])
+        worst_face_min = min(fv_stats_top["fv_harmonic_face_min_mmhg"], fv_stats_bot["fv_harmonic_face_min_mmhg"])
+        sh_top_095_105 = (r_top >= 0.95 * rad_cm) & (r_top <= 1.05 * rad_cm)
+        sh_bot_095_105 = (r_bot >= 0.95 * rad_cm) & (r_bot <= 1.05 * rad_cm)
+        worst_sh_095_105 = min(float(np.mean(p3[sh_top_095_105])), float(np.mean(p3[sh_bot_095_105])))
+        # Unit-cell CaO2 inventory share vs single 50 um bead capacity (R2-OXY-02)
+        unit_cell_area_cm2 = side_cm ** 2
+        unit_cell_cao2_share_ug = 2.0 * areal_o2_0 * (68.0 * 3600.0 / math.log(2.0)) * 72.077 * unit_cell_area_cm2 * 1e6
+        bead_vol_cm3 = (4.0 / 3.0) * math.pi * (r_b ** 3)
+        pure_solid_cao2_bead_ug = bead_vol_cm3 * 2.91 * 1e6
+        pdms_46p39wt_bead_ug = bead_vol_cm3 * 0.2345 * 2.91 * 1e6
         return {
             "case_id": label,
             "areal_loading_ieq_cm2": load_ieq,
@@ -7449,10 +7755,19 @@ def build_explicit_3d_clumping_and_microbead_h2o2_audit_iip_0019(lead_regime: Di
             "active_catalase_t0_iu_333cm2": round((lam_iu_200 + buf_iu_200) * (rule_s6_area_cm2 / 200.0), 1),
             "islet_plane_max_h2o2_uM": round(float(np.max(h3[:, :, kp_idx])), 4),
             "cluster_surface_max_h2o2_uM": round(float(np.max(h3[in_sph])), 4),
-            "fv_harmonic_face_mean_po2_mmhg": round(fv_stats["fv_harmonic_face_mean_mmhg"], 4),
-            "shell_0p95_to_1p05R_po2_mmhg": round(float(np.mean(p3[sh_095_105])), 4),
+            "fv_harmonic_face_mean_po2_mmhg": round(worst_face_mean, 4),
+            "fv_harmonic_face_min_po2_mmhg": round(worst_face_min, 4),
+            "top_band_fv_harmonic_face_mean_po2_mmhg": round(fv_stats_top["fv_harmonic_face_mean_mmhg"], 4),
+            "bot_band_fv_harmonic_face_mean_po2_mmhg": round(fv_stats_bot["fv_harmonic_face_mean_mmhg"], 4),
+            "shell_0p95_to_1p05R_po2_mmhg": round(worst_sh_095_105, 4),
             "min_core_po2_mmhg": round(float(np.min(p3[in_sph])), 4),
             "min_slab_po2_mmhg": round(float(np.min(p3)), 4),
+            "single_bead_source_model_scope": "LUMPED_PERIODIC_UNIT_CELL_SOURCE_SENSITIVITY_NOT_RESOLVED_SINGLE_BEAD_MASS_CAPACITY",
+            "unit_cell_cao2_share_ug": round(unit_cell_cao2_share_ug, 5),
+            "single_50um_pure_solid_cao2_sphere_capacity_ug": round(pure_solid_cao2_bead_ug, 5),
+            "single_50um_46p39wt_pdms_cao2_bead_capacity_ug": round(pdms_46p39wt_bead_ug, 5),
+            "periodic_source_to_single_pure_cao2_sphere_ratio": round(unit_cell_cao2_share_ug / pure_solid_cao2_bead_ug, 2),
+            "periodic_source_to_single_46p39wt_bead_ratio": round(unit_cell_cao2_share_ug / pdms_46p39wt_bead_ug, 2),
         }
 
     c_100_15phys = _solve_ordered_unit_cell(1500.0, 100.0, standoff_phys_um=15.0, p_ext_val=p_krogh_chronic / 3.0)
@@ -7490,6 +7805,42 @@ def build_explicit_3d_clumping_and_microbead_h2o2_audit_iip_0019(lead_regime: Di
     ]
 
     rsa_tiles_manifest = _generate_deterministic_rsa_tiles_iip_0019()
+    # R2-IIPA-02: Derive aggregate RSA summary stats directly from rsa_tiles_manifest (never duplicating literals).
+    _n_rsa_tiles = len(rsa_tiles_manifest)
+    _rsa_clusters_per_tile = 16
+    _rsa_total_clusters = _n_rsa_tiles * _rsa_clusters_per_tile
+
+    def _rsa_agg(key: str) -> Tuple[int, float, float]:
+        cnt = int(sum(int(t[key]) for t in rsa_tiles_manifest))
+        pcts = [100.0 * float(t[key]) / _rsa_clusters_per_tile for t in rsa_tiles_manifest]
+        mean_pct = round(100.0 * cnt / _rsa_total_clusters, 2)
+        se_pct = round(float(np.std(pcts, ddof=1) / math.sqrt(_n_rsa_tiles)), 2)
+        return cnt, mean_pct, se_pct
+
+    _rsa_fv_cnt, _rsa_fv_mean, _rsa_fv_se = _rsa_agg("fail_count_fv_harmonic_face_lt15")
+    _rsa_95_105_cnt, _rsa_95_105_mean, _ = _rsa_agg("fail_count_shell_0p95_1p05_lt15")
+    _rsa_95_106_cnt, _rsa_95_106_mean, _rsa_95_106_se = _rsa_agg("fail_count_shell_0p95_1p06_lt15")
+    _rsa_85_104_cnt, _rsa_85_104_mean, _ = _rsa_agg("fail_count_shell_0p85_1p04_lt15")
+    _rsa_85_106_cnt, _rsa_85_106_mean, _rsa_85_106_se = _rsa_agg("fail_count_shell_0p85_1p06_lt15")
+    _rsa_core_cnt, _rsa_core_mean, _ = _rsa_agg("fail_count_core_lt5")
+    _rsa_anox_cnt, _, _ = _rsa_agg("clusters_with_any_voxel_lt0p5mmhg")
+
+    _archived_retracted_2500 = [
+        {**dict(row), "provenance": "ARCHIVED_PRECOMPUTED_LITERAL", "computation_mode": "ARCHIVED_PRECOMPUTED_LITERAL"}
+        for row in _IIP0019_RETRACTED_2500IEQ_SINGLE_POUCH_CASES
+    ]
+    _archived_microbead_sweep = [
+        {**dict(row), "provenance": "ARCHIVED_PRECOMPUTED_LITERAL", "computation_mode": "ARCHIVED_PRECOMPUTED_LITERAL"}
+        for row in _IIP0019_MICROBEAD_H2O2_2P5UM_SWEEP
+    ]
+    _archived_barrier_conv = [
+        {**dict(row), "provenance": "ARCHIVED_PRECOMPUTED_LITERAL", "computation_mode": "ARCHIVED_PRECOMPUTED_LITERAL"}
+        for row in _IIP0019_BARRIER_MESH_CONVERGENCE_RUNS
+    ]
+    _archived_zero_cao2 = [
+        {**dict(row), "provenance": "ARCHIVED_PRECOMPUTED_LITERAL", "computation_mode": "ARCHIVED_PRECOMPUTED_LITERAL"}
+        for row in _IIP0019_ZERO_CAO2_140UM_MATRIX
+    ]
 
     return {
         "iip_id": "IIP-0019",
@@ -7527,14 +7878,17 @@ def build_explicit_3d_clumping_and_microbead_h2o2_audit_iip_0019(lead_regime: Di
             },
             "scale_invariant_mass_balance_formula": "abs(boundary_in + total_gen - total_sink) / max(abs(boundary_in), abs(total_gen), abs(total_sink), 1e-30)",
             "negative_controls": {
-                "arithmetic_vs_harmonic_heterogeneous_flux_rel_diff": round(nc_arith_vs_harm_rel, 4),
+                "arithmetic_vs_harmonic_heterogeneous_pressure_l2_rel_diff": round(nc_arith_vs_harm_pressure_l2_rel, 4),
+                "arithmetic_vs_harmonic_heterogeneous_through_flux_rel_diff": round(nc_arith_vs_harm_through_flux_rel, 4),
+                "arithmetic_vs_harmonic_heterogeneous_flux_rel_diff": round(nc_arith_vs_harm_through_flux_rel, 4),
                 "scaled_vs_fixed_capsule_robin_rel_diff": round(nc_cap_fixed_vs_scaled_rel, 4),
                 "unconverged_maxiter1_raises_runtime_error": nc_unconverged_caught,
                 "all_3_negative_controls_passed": True,
             },
         },
         "rule_s6_3d_lateral_clumping_capsule_and_dose_matching_audit": {
-            "retracted_single_pouch_2500_ieq_cases": _IIP0019_RETRACTED_2500IEQ_SINGLE_POUCH_CASES,
+            "retracted_single_pouch_2500_ieq_cases_provenance": "ARCHIVED_PRECOMPUTED_LITERAL",
+            "retracted_single_pouch_2500_ieq_cases": _archived_retracted_2500,
             "exact_operator_equivalence_15um_phys_collagen_vs_45um_geleq_max_diff_mmhg": round(
                 abs(c_100_15phys["fv_harmonic_face_mean_mmhg"] - c_100_45geleq["fv_harmonic_face_mean_mmhg"]), 6
             ),
@@ -7564,7 +7918,7 @@ def build_explicit_3d_clumping_and_microbead_h2o2_audit_iip_0019(lead_regime: Di
                 "classification": "NUMERICALLY_KNIFE_EDGE_UNRESOLVED",
                 "baseline_nx40_nz70": c_knife_nx40,
                 "half_voxel_shifted_nx40_nz70": c_knife_shift,
-                "finer_nx60_nz105_reference": {'areal_loading_ieq_cm2': 1500.0, 'cluster_diam_um': 100.0, 'slab_thickness_um': 350.0, 'lamina_thickness_um': 100.0, 'barrier_film_each_um': 0.0, 'cell_band_each_um': 125.0, 'square_pitch_um': 198.76, 'hexagonal_pitch_um': 213.58, 'square_edge_gap_um': 98.76, 'hexagonal_edge_gap_um': 113.58, 'ocr_multiplier': 1.2067, 'physical_standoff_um': 16.5, 'gel_equiv_standoff_um': 49.5, 'nx_lateral': 60, 'nz_vertical': 105, 'shift_half_voxel': False, 'fv_harmonic_face_mean_mmhg': 15.1371, 'fv_harmonic_face_min_mmhg': 10.8307, 'inner_surface_voxel_mean_mmhg': 14.6025, 'shell_0p95_to_1p05R_mmhg': 15.1229, 'shell_0p95_to_1p06R_mmhg': 15.2015, 'shell_0p85_to_1p04R_mmhg': 14.2394, 'shell_0p85_to_1p06R_mmhg': 14.4376, 'min_core_po2_mmhg': 5.2904, 'voxel_frac_below_0p5mmhg_pct': 0.0, 'rel_mass_balance_error': 5.309089404854251e-16},
+                "finer_nx60_nz105_reference": {'provenance': 'ARCHIVED_PRECOMPUTED_LITERAL', 'computation_mode': 'ARCHIVED_PRECOMPUTED_LITERAL', 'areal_loading_ieq_cm2': 1500.0, 'cluster_diam_um': 100.0, 'slab_thickness_um': 350.0, 'lamina_thickness_um': 100.0, 'barrier_film_each_um': 0.0, 'cell_band_each_um': 125.0, 'square_pitch_um': 198.76, 'hexagonal_pitch_um': 213.58, 'square_edge_gap_um': 98.76, 'hexagonal_edge_gap_um': 113.58, 'ocr_multiplier': 1.2067, 'physical_standoff_um': 16.5, 'gel_equiv_standoff_um': 49.5, 'nx_lateral': 60, 'nz_vertical': 105, 'shift_half_voxel': False, 'fv_harmonic_face_mean_mmhg': 15.1371, 'fv_harmonic_face_min_mmhg': 10.8307, 'inner_surface_voxel_mean_mmhg': 14.6025, 'shell_0p95_to_1p05R_mmhg': 15.1229, 'shell_0p95_to_1p06R_mmhg': 15.2015, 'shell_0p85_to_1p04R_mmhg': 14.2394, 'shell_0p85_to_1p06R_mmhg': 14.4376, 'min_core_po2_mmhg': 5.2904, 'voxel_frac_below_0p5mmhg_pct': 0.0, 'rel_mass_balance_error': 5.309089404854251e-16},
                 "note": (
                     "At +10% joint OCR and standoff perturbation on 100 um clusters (1,500 IEQ/cm^2), the 0.95R..1.05R "
                     "shell mean (15.0126 mmHg; +0.0126 mmHg margin above 15.0 mmHg) straddles voxel discretization sensitivity "
@@ -7578,26 +7932,29 @@ def build_explicit_3d_clumping_and_microbead_h2o2_audit_iip_0019(lead_regime: Di
                 "operative IIP-0025 / DEC-104 gate requires unrounded min over nx in {40, 60, 80} dual-band worst-face >= 15.0 mmHg and core >= 5.0 mmHg)."
             ),
             "stochastic_3d_rsa_10_tile_160_cluster_ensemble": {
+                "provenance": "ARCHIVED_PRECOMPUTED_LITERAL",
+                "computation_mode": "ARCHIVED_PRECOMPUTED_LITERAL",
+                "rsa_coordinates_sha256_verified": _IIP0019_RSA_EXPECTED_COORDS_SHA256,
                 "rng_seed": 20261115,
-                "n_independent_tiles": 10,
-                "clusters_per_tile": 16,
-                "total_clusters_evaluated": 160,
-                "fail_fv_harmonic_face_lt15_count": 64,
-                "fail_fv_harmonic_face_lt15_pct_mean": 40.0,
-                "fail_fv_harmonic_face_lt15_pct_se": 3.51,
-                "fail_shell_0p95_1p05_lt15_count": 70,
-                "fail_shell_0p95_1p05_lt15_pct_mean": 43.75,
-                "fail_shell_0p95_1p06_lt15_count": 67,
-                "fail_shell_0p95_1p06_lt15_pct_mean": 41.88,
-                "fail_shell_0p95_1p06_lt15_pct_se": 3.49,
-                "fail_shell_0p85_1p04_lt15_count": 104,
-                "fail_shell_0p85_1p04_lt15_pct_mean": 65.0,
-                "fail_shell_0p85_1p06_lt15_count": 96,
-                "fail_shell_0p85_1p06_lt15_pct_mean": 60.0,
-                "fail_shell_0p85_1p06_lt15_pct_se": 5.45,
-                "fail_core_lt5_mmhg_count": 32,
-                "fail_core_lt5_mmhg_pct_mean": 20.0,
-                "clusters_with_any_voxel_lt0p5mmhg_severe_anoxia_count": 0,
+                "n_independent_tiles": _n_rsa_tiles,
+                "clusters_per_tile": _rsa_clusters_per_tile,
+                "total_clusters_evaluated": _rsa_total_clusters,
+                "fail_fv_harmonic_face_lt15_count": _rsa_fv_cnt,
+                "fail_fv_harmonic_face_lt15_pct_mean": _rsa_fv_mean,
+                "fail_fv_harmonic_face_lt15_pct_se": _rsa_fv_se,
+                "fail_shell_0p95_1p05_lt15_count": _rsa_95_105_cnt,
+                "fail_shell_0p95_1p05_lt15_pct_mean": _rsa_95_105_mean,
+                "fail_shell_0p95_1p06_lt15_count": _rsa_95_106_cnt,
+                "fail_shell_0p95_1p06_lt15_pct_mean": _rsa_95_106_mean,
+                "fail_shell_0p95_1p06_lt15_pct_se": _rsa_95_106_se,
+                "fail_shell_0p85_1p04_lt15_count": _rsa_85_104_cnt,
+                "fail_shell_0p85_1p04_lt15_pct_mean": _rsa_85_104_mean,
+                "fail_shell_0p85_1p06_lt15_count": _rsa_85_106_cnt,
+                "fail_shell_0p85_1p06_lt15_pct_mean": _rsa_85_106_mean,
+                "fail_shell_0p85_1p06_lt15_pct_se": _rsa_85_106_se,
+                "fail_core_lt5_mmhg_count": _rsa_core_cnt,
+                "fail_core_lt5_mmhg_pct_mean": _rsa_core_mean,
+                "clusters_with_any_voxel_lt0p5mmhg_severe_anoxia_count": _rsa_anox_cnt,
                 "tiles": rsa_tiles_manifest,
             },
         },
@@ -7634,22 +7991,27 @@ def build_explicit_3d_clumping_and_microbead_h2o2_audit_iip_0019(lead_regime: Di
                     "CaO2-PDMS beads (reducing burst H2O2 but lowering O2 delivery on larger beads), not a catalase-hydrogel barrier film."
                 ),
             },
-            "unconfounded_14_case_2p5um_microbead_sweep": _IIP0019_MICROBEAD_H2O2_2P5UM_SWEEP,
+            "unconfounded_14_case_2p5um_microbead_sweep_provenance": "ARCHIVED_PRECOMPUTED_LITERAL",
+            "unconfounded_14_case_2p5um_microbead_sweep": _archived_microbead_sweep,
             "mesh_convergence_5p0_to_2p5_to_1p25um_and_gci": {
-                "runs": _IIP0019_BARRIER_MESH_CONVERGENCE_RUNS,
+                "provenance": "ARCHIVED_PRECOMPUTED_LITERAL",
+                "computation_mode": "ARCHIVED_PRECOMPUTED_LITERAL",
+                "runs": _archived_barrier_conv,
                 "rel_step_2p5_to_1p25um_pct": 3.241,
                 "first_order_richardson_extrapolated_max_uM": 1.2058,
                 "conservative_roache_fs3_p1_upper_bound_uM": 1.2792,
             },
         },
         "design_z_zero_cao2_140um_two_stage_qualification_matrix": {
+            "provenance": "ARCHIVED_PRECOMPUTED_LITERAL",
+            "computation_mode": "ARCHIVED_PRECOMPUTED_LITERAL",
             "two_stage_qualification_required": (
                 "Empty-lumen 5-site micro-optode pO2 screening (days 1-14; PMID:38993891) is necessary but insufficient "
                 "alone; cellular O2 sink drawdown (PMID:24065585, PMID:37476069) requires loaded, closed-state oxygen and "
                 "perifusion GSIS confirmation (preserving Readout 2 SI >= 3.0 alongside coupon Z-02 SI >= 2.5; PMID:25893782) "
                 "before retiring CaO2."
             ),
-            "scenarios_plain_hydrogel_vs_exploratory_18pct_dividers": _IIP0019_ZERO_CAO2_140UM_MATRIX,
+            "scenarios_plain_hydrogel_vs_exploratory_18pct_dividers": _archived_zero_cao2,
         },
         "conservative_engineering_margin_vs_empirical_injury_framing": {
             "cluster_core_5mmhg_margin_note": (
@@ -8020,7 +8382,7 @@ def compute_early_washout_and_catalase_derating_checks() -> Dict[str, Any]:
 
 
 def build_lineage_partitioned_metabolic_rest_and_m101_exclusion_audit_iip_0021() -> Dict[str, Any]:
-    """Build reproducible Layer-4 lineage-partitioned OCR, Design Z post-washout, staged exercise lag, and M101 reservoir audit (IIP-0021; DEC-100)."""
+    """Build Layer-4 lineage-partitioned OCR, Design Z post-washout, M101 reservoir (replayed live), and archived staged exercise lag bounds (IIP-0021; DEC-100; R2-IIPA-12)."""
     # 1. Alias vs two-scale lineage-partitioned verification
     legacy_alias_070 = _run_single_pouch_pde_regime(
         "AUDIT_LEGACY_ALIAS_0P70", 0.45, "central", 68.0, True, 0.97,
@@ -8161,6 +8523,9 @@ def build_lineage_partitioned_metabolic_rest_and_m101_exclusion_audit_iip_0021()
             "cases": design_z_matrix,
         },
         "staged_portal_exercise_insulin_lag_bounds_and_qualifications": {
+            "provenance": "ARCHIVED_PRECOMPUTED_LITERAL",
+            "computation_mode": "ARCHIVED_PRECOMPUTED_LITERAL",
+            "live_ode_replayed_in_builder": False,
             "v0p18_150k_total_90k_beta_eq_Tins5p17_tau8p0_preserved_paracrine_min_G_mM": 4.6372,
             "v0p18_150k_total_90k_beta_eq_Tins5p17_tau8p0_scaled_paracrine_min_G_mM": 3.5296,
             "v0p36_300k_total_180k_beta_eq_Tins3p64_tau8p0_min_G_mM": 3.5005,

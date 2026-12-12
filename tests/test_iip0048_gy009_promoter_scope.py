@@ -53,10 +53,10 @@ def test_iip0048_materialized_b2m_constructs_use_internal_promoters_not_endogeno
         assert eef1a1_anti in seq, f"Missing EEF1A1_anti in {hdr}"
         assert isre_sense in seq, f"Missing Syn_5xISRE_minP_sense in {hdr}"
 
-    # Verify Layer 2 atlas records resting Arm 1B HLA-E = 11,772 < 15,000 gate
+    # Verify Layer 2 atlas records resting Arm 1B HLA-E = 11,682 (DEC-167 cleaned 120-link corpus) < 15,000 gate
     l2 = json.loads(LAYER2_PATH.read_text(encoding="utf-8"))
     l2_str = json.dumps(l2)
-    assert '"resting_hlae_molecules_per_cell": 11772' in l2_str
+    assert '"resting_hlae_molecules_per_cell": 11682' in l2_str
     assert "IFN_INDUCIBLE_HLAE_RESTING_BELOW_15K_THRESHOLD" in l2_str
 
 
@@ -104,7 +104,7 @@ def test_iip0048_gy009_rescoped_while_preserving_immutable_machine_pins():
 def test_iip0048_python_evaluator_and_blueprint_sync_with_frozen_pareto_invariant():
     assert (
         hashlib.sha256(PARETO_PATH.read_bytes()).hexdigest()
-        == "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40"
+        == "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea"
     )
 
     sys.path.insert(0, str(ROOT / "scripts"))
@@ -157,7 +157,7 @@ def test_iip0048_2160_stack_scores_and_penalties_bit_invariant_except_gy009_reas
     new_digest = hashlib.sha256(
         json.dumps(stacks, sort_keys=True, separators=(",", ":")).encode("utf-8")
     ).hexdigest()
-    assert new_digest == "b312c63a4bbd8026e62fcd08cbda4cb09614a8d802a82198b49f8ce366b57254"
+    assert new_digest == "6da26865e3de441bef80fb1a3b3ebeff5763d012f2ead3f47813a16b200d6082"
 
     old_reason = (
         "Requires QuantiBRITE Hour-0 verification that resting endogenous B2M promoter achieves "
@@ -174,4 +174,5 @@ def test_iip0048_2160_stack_scores_and_penalties_bit_invariant_except_gy009_reas
     reverted_digest = hashlib.sha256(
         json.dumps(stacks, sort_keys=True, separators=(",", ":")).encode("utf-8")
     ).hexdigest()
-    assert reverted_digest == "01b299c548e21dee6f50ab5fbb6baee1aa39021e7ad7514c4abd563c9d931ce5"
+    # Same corrected inputs with the 432 former GY-009 reasons restored.
+    assert reverted_digest == "091b3e60e047dc47f93a47739a6516029f9144250d7056558e912d08ac236c3d"

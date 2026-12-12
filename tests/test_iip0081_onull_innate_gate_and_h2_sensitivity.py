@@ -214,6 +214,19 @@ def test_03_b_vs_ob_determinism_crlf_guard_and_gate52_cli_adversarial(tmp_path: 
     assert _run_eval('{"lot_id": "A", "lot_id": "B"}', "dup.json").returncode != 0
     assert _run_eval('{"lot_id": "A", "positive_control_nk_lysis_pct": NaN}', "nan.json").returncode != 0
 
+    # 5. R2-LATE-06: Per-donor phagocytosis recomputation & same-plate plate_id binding
+    bad_phago_d = mod.make_synthetic_valid_gate52_record()
+    bad_phago_d["macrophage_phagocytosis"]["donor_phagocytosis_pcts"] = [14.0, 15.0, 16.0]
+    rc_pd = _run_eval(json.dumps(bad_phago_d), "bad_phago_donors.json")
+    assert rc_pd.returncode == 2
+    assert any("PHAGOCYTOSIS_MEAN_DISAGREES_WITH_DONORS" in x for x in json.loads(rc_pd.stdout)["fail_reasons"])
+
+    bad_plate = mod.make_synthetic_valid_gate52_record()
+    bad_plate["assay_controls"]["plate_id"] = "PLATE-MISMATCH"
+    rc_pl = _run_eval(json.dumps(bad_plate), "bad_plate.json")
+    assert rc_pl.returncode == 2
+    assert any("ASSAY_CONTROLS_PLATE_ID_MISMATCH" in x for x in json.loads(rc_pl.stdout)["fail_reasons"])
+
 
 def test_04_live_cross_producer_gate52_into_master_topology_aggregator() -> None:
     """Raw shadow GATE-52 output holds until wrapped in an authenticated COMPONENT_QUALIFICATION_ONLY custody envelope."""

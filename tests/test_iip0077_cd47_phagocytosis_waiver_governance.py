@@ -77,6 +77,28 @@ def test_02_deterministic_b_and_ob_cli_full_body_receipt_parity() -> None:
 
 def test_03_live_reproduction_of_iip0077_bypasses_and_redteam_regressions() -> None:
     mod = _load_mod()
+
+    def _eval_auth(obs_in: dict, *, trusted_waiver_ledger=None):
+        return mod.evaluate_gate51_cd47_phagocytosis_waiver(
+            obs_in,
+            trusted_waiver_ledger=trusted_waiver_ledger,
+            evidence_tier="AUTHENTICATED_ARCHIVED_WETLAB",
+            trusted_archive_attestation=mod._make_trusted_archive_attestation(obs_in),
+            repo_root=ROOT,
+        )
+
+    # 0. R2-LATE-01: Omitting evidence_tier OR omitting archive provenance attestation fails closed
+    obs_base = mod._baseline_passing_stage0_observations()
+    res_missing_tier = mod.evaluate_gate51_cd47_phagocytosis_waiver(obs_base, repo_root=ROOT)
+    assert res_missing_tier["passed"] is False and res_missing_tier["release_authorizing"] is False
+    assert res_missing_tier["verdict"] == "HOLD_DEC159_MISSING_EVIDENCE_TIER"
+
+    res_no_arc = mod.evaluate_gate51_cd47_phagocytosis_waiver(
+        obs_base, evidence_tier="AUTHENTICATED_ARCHIVED_WETLAB", repo_root=ROOT
+    )
+    assert res_no_arc["passed"] is False and res_no_arc["release_authorizing"] is False
+    assert "HOLD_DEC159_UNVERIFIED_ARCHIVE_PROVENANCE_MISSING" in res_no_arc["hold_reasons"]
+
     # 1. Phagocytosis 10.0% bypasses frozen wetlab_contract.py on bare boolean, blocked by GATE-51
     obs_phago = mod._baseline_passing_stage0_observations()
     obs_phago.update({
@@ -84,7 +106,7 @@ def test_03_live_reproduction_of_iip0077_bypasses_and_redteam_regressions() -> N
         "obs_phagocytosis_index_se": 0.05,
         "cd47_playbook_200k_and_5pct_phago_waiver_approved": True,
     })
-    res_phago = mod.evaluate_gate51_cd47_phagocytosis_waiver(obs_phago, repo_root=ROOT)
+    res_phago = _eval_auth(obs_phago)
     assert res_phago["legacy_contract_lot_release_readiness_tier"] == mod.LEGACY_READY_TIER
     assert res_phago["passed"] is False and res_phago["pass"] is False
     assert res_phago["release_authorizing"] is False
@@ -97,7 +119,7 @@ def test_03_live_reproduction_of_iip0077_bypasses_and_redteam_regressions() -> N
         "obs_cd47_hour0_molecules_se": 100.0,
         "cd47_playbook_200k_and_5pct_phago_waiver_approved": True,
     })
-    res_cd47 = mod.evaluate_gate51_cd47_phagocytosis_waiver(obs_cd47, repo_root=ROOT)
+    res_cd47 = _eval_auth(obs_cd47)
     assert res_cd47["legacy_contract_lot_release_readiness_tier"] == mod.LEGACY_READY_TIER
     assert res_cd47["passed"] is False
     assert "HOLD_DEC159_WAIVER_BOUND_SCOPE_KEY_MISSING_OR_INVALID" in res_cd47["hold_reasons"]
@@ -106,7 +128,7 @@ def test_03_live_reproduction_of_iip0077_bypasses_and_redteam_regressions() -> N
 
     # 3. Fully governed resting CD47 soft-cliff waiver with external ledger clears GATE-51
     obs_ok, ledger_ok = mod._make_fully_governed_cd47_waiver_fixture(185000.0, 1000.0)
-    res_ok = mod.evaluate_gate51_cd47_phagocytosis_waiver(obs_ok, trusted_waiver_ledger=ledger_ok, repo_root=ROOT)
+    res_ok = _eval_auth(obs_ok, trusted_waiver_ledger=ledger_ok)
     assert res_ok["passed"] is True and res_ok["pass"] is True, res_ok["hold_reasons"]
     assert res_ok["verdict"] == "PASS_GATE51_GOVERNED_CD47_SOFT_CLIFF_WAIVER"
     assert res_ok["release_authorizing"] is True
@@ -118,15 +140,27 @@ def test_03_live_reproduction_of_iip0077_bypasses_and_redteam_regressions() -> N
     obs_tamp, ledger_tamp = mod._make_fully_governed_cd47_waiver_fixture(195000.0, 5000.0)
     obs_tamp["obs_cd47_hour0_molecules"] = 52000.0
     obs_tamp["obs_cd47_hour0_molecules_se"] = 100.0
-    res_tamp = mod.evaluate_gate51_cd47_phagocytosis_waiver(obs_tamp, trusted_waiver_ledger=ledger_tamp, repo_root=ROOT)
+    res_tamp = _eval_auth(obs_tamp, trusted_waiver_ledger=ledger_tamp)
     assert res_tamp["passed"] is False
     assert "HOLD_DEC159_WAIVER_RECORD_SHA256_MISMATCH_WITH_TRUSTED_LEDGER" in res_tamp["hold_reasons"]
 
     # 5. Companion NaN returns clean fail-closed dict (zero uncaught exception)
     obs_nan, ledger_nan = mod._make_fully_governed_cd47_waiver_fixture()
     obs_nan["cd47_waiver_repeat_phagocytosis_assay"]["donor_phagocytosis_pcts"] = [float("nan"), 3.0, 3.1, 2.9]
-    res_nan = mod.evaluate_gate51_cd47_phagocytosis_waiver(obs_nan, trusted_waiver_ledger=ledger_nan, repo_root=ROOT)
+    res_nan = mod.evaluate_gate51_cd47_phagocytosis_waiver(
+        obs_nan, trusted_waiver_ledger=ledger_nan, evidence_tier="AUTHENTICATED_ARCHIVED_WETLAB", repo_root=ROOT
+    )
     assert res_nan["passed"] is False and res_nan["exit_code"] == 2
+
+    # 6. R2-LATE-05: Constant decimal triplets with IEEE-754 nonzero float variance residuals are caught
+    for val in (0.1, 0.3, 0.7, 1.4):
+        obs_const, ledger_const = mod._make_fully_governed_cd47_waiver_fixture()
+        obs_const["cd47_waiver_repeat_phagocytosis_assay"]["donor_ids"] = ["HD-1", "HD-2", "HD-3"]
+        obs_const["cd47_waiver_repeat_phagocytosis_assay"]["donor_phagocytosis_pcts"] = [val, val, val]
+        ledger_const["approved_waivers"][0]["waiver_record_sha256"] = mod.compute_waiver_record_sha256(obs_const)
+        res_const = _eval_auth(obs_const, trusted_waiver_ledger=ledger_const)
+        assert res_const["passed"] is False, (val, res_const)
+        assert any("REPEAT_PHAGOCYTOSIS_ZERO_INTERDONOR_VARIANCE" in h for h in res_const["hold_reasons"]), (val, res_const["hold_reasons"])
 
 
 def test_04_normative_playbook_blueprint_gy018_and_manifest_pins() -> None:

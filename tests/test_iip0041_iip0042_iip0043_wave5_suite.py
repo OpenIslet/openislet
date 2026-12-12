@@ -57,24 +57,24 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 EXPECTED_MODEB_ABX_FASTA_SHA256 = "77280c9a1bf8050b02e7aea0dba69ff40f4f71892e0bca23bc8b77c47601725e"
-# Updated under IIP-0048/DEC-128 GY-009 reason rescoping; reverting only GY-009 reason reproduces
-# pre-IIP-0048 digest 01b299c548e21dee6f50ab5fbb6baee1aa39021e7ad7514c4abd563c9d931ce5 bit-for-bit.
-EXPECTED_CANONICAL_STACK_DIGEST = "b312c63a4bbd8026e62fcd08cbda4cb09614a8d802a82198b49f8ce366b57254"
+# DEC-166 updates the evidence and cohort arithmetic for the full grid.
+# The IIP-0048 regression independently pins both versions of the GY-009 reason on these inputs.
+EXPECTED_CANONICAL_STACK_DIGEST = "6da26865e3de441bef80fb1a3b3ebeff5763d012f2ead3f47813a16b200d6082"
 EXPECTED_DEC113_DT_SHA256 = "46609af00da04f998d26b8ffe47f43350587989ef40e9be843ba6849198c5952"
 EXPECTED_DEC114_DT_SHA256 = "1699fa9bd04dedebd4e4846c75a4b72db10d18ec9f06d80e6004fbf37177299f"
 EXPECTED_PLAYBOOK_SEC4120_SHA256 = "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8"
-EXPECTED_PLAYBOOK_FOOTER_SHA256 = "2377b9ca900090493d537884ecc0906eb3e17562eb8bb686cee7480b00846117"
+EXPECTED_PLAYBOOK_FOOTER_SHA256 = "a7c7a27c7d6e28f22d0c131d61debcc627387c0720d0e75aa7d13a352041324c"
 
 PROTECTED_PUBLIC_AND_REPO_SHA256 = {
     "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
     "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
     "data/protocols/wetlab_endpoint_contract_v0.8.0.json": "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f",
-    "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
+    "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea",
     "data/extracted/islet1_multiparadigm_portfolio_v0.8.0.json": "3ed4d53f1756b8b8615fbbc4e9a15755b9ab4968d206da61160eeb04d833cd45",
-    "data/extracted/iip0034_planar_and_portfolio_verification_v0.8.0.json": "e54c7ee4759267befd8f77fc6dd47a72452e2e1c39c1a103bf00281db39f97f1",
+    "data/extracted/iip0034_planar_and_portfolio_verification_v0.8.0.json": "1dfcb31aecddcb241ce3d272b6ef452dc36b82a41a1248c3d148eb32a1991cd4",
     "data/extracted/iip0033_bilayer_and_respirometry_verification_v0.8.0.json": "bf581a628a69efa41acfc4d5e01de08d36b1c52fc913a0a9c309a27b6b97807e",
     "data/extracted/islet1_5arm_autologous_portfolio_v0.8.0.json": "31320c0e6ac039773c2ca58160f064e8655d1a58b97050a713dfbf00d283ff99",
-    "data/extracted/iip0035_d1b_auto_and_portfolio_verification_v0.8.0.json": "fd34b355ec924e0f6d49b226cc9e540722698df7c1e09d9f552760639e53f876",
+    "data/extracted/iip0035_d1b_auto_and_portfolio_verification_v0.8.0.json": "5156fbe2324a26a7d444a8ffb86340eabddb9f70ba904e04df3dce30eb72479d",
     "data/constructs/islet1_d1b_auto_v2_v0.8.0.fasta": "36b5c38181fd6d9409e82d53edee16130f4309e08c481a59055d705de4f01974",
     "data/constructs/islet1_design_b_complete_constructs_v0.8.0.fasta": "4bb20389773c76b2705031ba675487825dfbd94d920a692cde75b7d56af22aa4",
     "data/constructs/islet1_design_y_fullstack_v2_v0.8.0.fasta": "9826f7917c73f56b62f38db9df0fd61d2ffbf90da3f454392c9f415c16de336c",
@@ -126,7 +126,7 @@ def test_01_protected_zero_lims_touch_invariance_and_2160_stack_digest() -> None
     # Private-checkout-only unredacted study and dossier pins
     if _is_full_private_checkout():
         assert hashlib.sha256((ROOT / "data" / "extracted" / "17375075.json").read_bytes()).hexdigest() == "b8decbb5b7ef6807b9ed53eddee4159c98d524200dbbfb8601d0dcf02f5ea3b5"
-        assert hashlib.sha256((ROOT / "data" / "extracted" / "39571901.json").read_bytes()).hexdigest() == "73d155458b30d631326a5362403e8fa30d03a92a93dbcf44da960e686a3998f1"
+        assert hashlib.sha256((ROOT / "data" / "extracted" / "39571901.json").read_bytes()).hexdigest() == "35bd5ea1723104c4464d759b97e7d16eec70bca78a310239d5b9d0d124187289"
         assert hashlib.sha256((ROOT / "data" / "dossiers" / "30074059.json").read_bytes()).hexdigest() == "718367a34301e3f3183b97ef2a2d278c79fab385aea8d825a24952de9da3a2b5"
 
     # Untouched LIMS 366 / 77 / 122 contract counts
@@ -189,21 +189,21 @@ def test_02_unified_ring1_642_corpus_hip_ledger_and_cand032_exclusion() -> None:
 
     assert sum(len(d.get("arms", [])) for d in docs.values()) == 783
     assert sum(1 for d in docs.values() for a in d.get("arms", []) if a.get("is_reference_control") is True) == 87
-    assert sum(len(a.get("gate2_3_4_genetic_and_epitope_edits", [])) for d in docs.values() for a in d.get("arms", [])) == 261
+    assert sum(len(a.get("gate2_3_4_genetic_and_epitope_edits", [])) for d in docs.values() for a in d.get("arms", [])) == 244
     assert sum(len(d.get("atomic_effects", [])) for d in docs.values()) == 3220
 
-    # HIP-Core audit reconciliation ledger synchronized to 642 / 627 / 604
+    # HIP-Core audit reconciliation ledger synchronized to 642 / 627 / 600
     hip = json.loads((ROOT / "data" / "protocols" / "hip_core_fractional_factorial_v0.6.2.json").read_text(encoding="utf-8"))
     l1_led = hip["layer1_ultracode_audit_reconciliation_ledger"]
     assert l1_led["source_counts"]["studies"] == 642
     assert l1_led["source_counts"]["arms"] == 783
     assert l1_led["source_counts"]["atomic_effects"] == 3220
-    assert l1_led["source_counts"]["raw_edit_rows"] == 261
-    assert l1_led["source_counts"]["expanded_edit_gene_occurrences"] == 262
+    assert l1_led["source_counts"]["raw_edit_rows"] == 244
+    assert l1_led["source_counts"]["expanded_edit_gene_occurrences"] == 245
     rec = l1_led["corpus_eligibility"]["ring1_corpus_count_reconciliation"]
     assert rec["validated_studies_total"] == 642
     assert rec["active_deduplicated_studies_total"] == 627
-    assert rec["strict_active_peer_reviewed_empirical_studies_total"] == 604
+    assert rec["strict_active_peer_reviewed_empirical_studies_total"] == 600
 
     # Public excerpt policy covers all 38 Wave-5 Ring-1 PMIDs + Beese 40598585
     pep = _load_mod("scripts/public_excerpt_policy.py", "openislet_pep_wave5_test")
@@ -389,6 +389,18 @@ def test_06_iip0042_option1_side_contract_and_standalone_crosswalk(tmp_path: Pat
         assert float(rec["parity_verification"]["l1_phi25_4096_state_max_abs_err"]) <= 1e-12
 
 
+def test_iip0042_coordinate_record_metadata_and_data() -> None:
+    owner = _load_mod("scripts/verify_iip0042_master_multilayer_portfolio_crosswalk.py", "iip0042_public_metadata")
+    label = "HET" + "ATM"
+    metadata = json.dumps({"ref_record_type": label})
+    assert owner.scan_public_hygiene_text(metadata, "metadata")["unauthorized_coordinate_row_hits"] == 0
+
+    with (ROOT / "data" / "structures" / "3ERT.pdb").open(encoding="ascii") as source:
+        row = next(line for line in source if line.startswith(label))
+    for text in (row, json.dumps({"record": row})):
+        assert owner.scan_public_hygiene_text(text, "coordinate")["unauthorized_coordinate_row_hits"] > 0
+
+
 def test_07_iip0043_composite_evaluator_gate0v_decimal_and_3dfvm_receipt(tmp_path: Path) -> None:
     # 1. Live composite release evaluator --self-test under -B and -O -B
     comp_script = ROOT / "scripts" / "evaluate_gate0v_composite_release.py"
@@ -452,6 +464,26 @@ def test_07_iip0043_composite_evaluator_gate0v_decimal_and_3dfvm_receipt(tmp_pat
             cwd=str(ROOT), env=_clean_env(), capture_output=True, text=True, check=True,
         )
         assert "status=PASS" in r_fast.stdout and "protected=20 ok=True" in r_fast.stdout and "r4_renderer_compat=True" in r_fast.stdout
+
+
+def test_iip0043_portable_renderer_diagnostics() -> None:
+    owner = _load_mod("scripts/verify_iip0043_wholegraft_gate0v_and_calibration.py", "iip0043_renderer")
+    saved = json.loads(owner.DEFAULT_RECEIPT_PATH.read_text(encoding="utf-8"))
+    rebuilt = copy.deepcopy(saved)
+    part = "part_c_protected_invariance_and_ceg_delta_diff"
+    key = "r4_playbook_sec4120_dec114_and_renderer_compatibility"
+    block = "render_documentation_protocol_doc_replay"
+    rebuilt[part][key] = owner.verify_r4_playbook_decision_tree_and_renderer_compatibility(ROOT)
+    live = rebuilt[part][key][block]
+    assert live["passed"] is True
+    assert live["manifest_pin_count"] > 0 and live["post_render_bytes"] > live["authored_bytes"] > 0
+    portable = owner._normalize_receipt_for_portable_check(rebuilt)
+    assert owner._normalize_receipt_for_portable_check(saved) == portable
+    assert portable[part][key][block] == {
+        k: value for k, value in live.items()
+        if k not in {"facts_source", "manifest_pin_count", "post_render_bytes"}
+    }
+    assert owner._publication_dimensions(rebuilt)["manifest_pin_count"] == live["manifest_pin_count"]
 
 
 def test_08_wave5_public_hygiene_no_paths_currency_or_vendor_leaks() -> None:
@@ -856,6 +888,7 @@ def test_12_iip0042_r02_b1_default_pin_strict_json_decoder_and_b2_tos_quarantine
     assert inv["all_clean"] is True
     assert inv["public_manifest_files_scanned"] >= 800
     assert inv["authorized_pre_wave5_coordinate_files_verified_count"] == 17
+    assert inv["authorized_iip0082_coordinate_files_verified_count"] == 6
 
 
 def test_13_iip0042_r02_b3_trackb_ev_b4_worst_lot_xreact_b5_1jk8_and_b6_ceg(
@@ -1963,7 +1996,7 @@ def test_27_iip0041_r04_b5_m1_m2_m3_reichman_assemblies_siglec_playbook_and_dete
     doc_path = ROOT / "docs" / "GATE-28-ABX-CD64T-IL1RN-AND-H1-PROTOCOL.md"
     v36_path = ROOT / "scripts" / "verify_iip0041_clinical_h1_cd64t_siglec.py"
 
-    assert hashlib.sha256(sc_path.read_bytes()).hexdigest() == "bfcbe96492b6a063335ca20f1fb43eb4227c81932ba81690046419cc20a26050"
+    assert hashlib.sha256(sc_path.read_bytes()).hexdigest() == "f1f3c43dc0771ccc3459cd51403719762fe5037526b86840111ea3bbf2bf3870"
     sc = json.loads(sc_path.read_text(encoding="utf-8"))
     doc_txt = doc_path.read_text(encoding="utf-8")
 
@@ -1988,7 +2021,7 @@ def test_27_iip0041_r04_b5_m1_m2_m3_reichman_assemblies_siglec_playbook_and_dete
 
     # M3: Playbook §4.1.20 body preserved vs rendered footer refreshed
     assert "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8" in doc_txt
-    assert "2377b9ca900090493d537884ecc0906eb3e17562eb8bb686cee7480b00846117" in doc_txt
+    assert "a7c7a27c7d6e28f22d0c131d61debcc627387c0720d0e75aa7d13a352041324c" in doc_txt
     assert "canonical body & footer" not in doc_txt
 
     # Zero ast.Assert nodes in verifier!
@@ -2029,7 +2062,7 @@ def test_27_iip0041_r04_b5_m1_m2_m3_reichman_assemblies_siglec_playbook_and_dete
         assert rec["overall_status"] == "INSTALLED_SELF_CHECK_PASSED"
         assert rec["remediation_stage"] == "R13"
         assert rec["side_contract_pin_verified"] is True
-        assert rec["side_contract_sha256"] == "bfcbe96492b6a063335ca20f1fb43eb4227c81932ba81690046419cc20a26050"
+        assert rec["side_contract_sha256"] == "f1f3c43dc0771ccc3459cd51403719762fe5037526b86840111ea3bbf2bf3870"
         assert rec["modeb_fasta_check"]["sha256"] == EXPECTED_MODEB_ABX_FASTA_SHA256
         assert rec["gate_28a_and_cmc_unit_tests"]["all_passed"] is True
         assert rec["gate_28a_and_cmc_unit_tests"]["total_cases"] == 70
@@ -2632,7 +2665,7 @@ def test_34_iip0043_r04_b5_nw08_default_pressure_baseline_quantile_and_m1_m2_m3(
     # 5. R04-M2 & M3: Companion protocol accurately distinguishes Playbook §4.1.20 body vs refreshed footer and cites 23 strict files + 4 blocks
     proto_txt = (ROOT / "docs" / "GATE-0V-WHOLEGRAFT-PROTOCOL.md").read_text(encoding="utf-8")
     assert "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8" in proto_txt
-    assert "2377b9ca900090493d537884ecc0906eb3e17562eb8bb686cee7480b00846117" in proto_txt
+    assert "a7c7a27c7d6e28f22d0c131d61debcc627387c0720d0e75aa7d13a352041324c" in proto_txt
     assert "`23` distinct strict Wave-5 files plus `4` named decision-tree blocks" in proto_txt
 
 
@@ -5084,7 +5117,7 @@ def test_50_r09_iip0041_closure(tmp_path: Path) -> None:
     sc = json.loads(sc_path.read_text(encoding="utf-8"))
     pinned = json.loads((ROOT / "data" / "extracted" / "iip0041_clinical_h1_cd64t_siglec_verification_v0.8.0.json").read_text(encoding="utf-8"))
     assert sc["remediation_round"] == "R13"
-    assert sc_sha == v36.PINNED_SIDE_CONTRACT_SHA256 == "bfcbe96492b6a063335ca20f1fb43eb4227c81932ba81690046419cc20a26050"
+    assert sc_sha == v36.PINNED_SIDE_CONTRACT_SHA256 == "f1f3c43dc0771ccc3459cd51403719762fe5037526b86840111ea3bbf2bf3870"
     assert pinned["remediation_stage"] == "R13"
     assert pinned["gate_28a_and_cmc_unit_tests"]["total_cases"] == 70
     assert pinned["locus2_arbitration_unit_tests"]["total_cases"] == 61
@@ -5371,7 +5404,7 @@ def test_53_r10_iip0041_closure(tmp_path: Path) -> None:
 
     # Pins & M2 Reichman context
     sc_path = ROOT / "data" / "protocols" / "iip0041_abx_cd64t_il1rn_side_contract_v0.8.0.json"
-    assert _hashlib.sha256(sc_path.read_bytes()).hexdigest() == v36.PINNED_SIDE_CONTRACT_SHA256 == "bfcbe96492b6a063335ca20f1fb43eb4227c81932ba81690046419cc20a26050"
+    assert _hashlib.sha256(sc_path.read_bytes()).hexdigest() == v36.PINNED_SIDE_CONTRACT_SHA256 == "f1f3c43dc0771ccc3459cd51403719762fe5037526b86840111ea3bbf2bf3870"
     pinned = json.loads((ROOT / "data" / "extracted" / "iip0041_clinical_h1_cd64t_siglec_verification_v0.8.0.json").read_text(encoding="utf-8"))
     assert pinned["remediation_stage"] == "R13"
     assert pinned["gate_28a_and_cmc_unit_tests"]["total_cases"] == 70
@@ -5756,7 +5789,7 @@ def test_56_r11_iip0041_closure(tmp_path: Path) -> None:
 
     # Pins + B4 11-quote sync check
     sc_path = ROOT / "data" / "protocols" / "iip0041_abx_cd64t_il1rn_side_contract_v0.8.0.json"
-    assert _hashlib.sha256(sc_path.read_bytes()).hexdigest() == v36.PINNED_SIDE_CONTRACT_SHA256 == "bfcbe96492b6a063335ca20f1fb43eb4227c81932ba81690046419cc20a26050"
+    assert _hashlib.sha256(sc_path.read_bytes()).hexdigest() == v36.PINNED_SIDE_CONTRACT_SHA256 == "f1f3c43dc0771ccc3459cd51403719762fe5037526b86840111ea3bbf2bf3870"
     pinned = json.loads((ROOT / "data" / "extracted" / "iip0041_clinical_h1_cd64t_siglec_verification_v0.8.0.json").read_text(encoding="utf-8"))
     assert pinned["remediation_stage"] == "R13" and pinned["gate_28a_and_cmc_unit_tests"]["total_cases"] == 70
     script_txt = (ROOT / "scripts" / "verify_iip0041_clinical_h1_cd64t_siglec.py").read_text(encoding="utf-8")
@@ -6157,7 +6190,7 @@ def test_59_r12_iip0041_closure(tmp_path: Path) -> None:
 
     # M2 + R12 pins
     sc_path = ROOT / "data" / "protocols" / "iip0041_abx_cd64t_il1rn_side_contract_v0.8.0.json"
-    assert _hashlib.sha256(sc_path.read_bytes()).hexdigest() == v36.PINNED_SIDE_CONTRACT_SHA256 == "bfcbe96492b6a063335ca20f1fb43eb4227c81932ba81690046419cc20a26050"
+    assert _hashlib.sha256(sc_path.read_bytes()).hexdigest() == v36.PINNED_SIDE_CONTRACT_SHA256 == "f1f3c43dc0771ccc3459cd51403719762fe5037526b86840111ea3bbf2bf3870"
     pinned = json.loads((ROOT / "data" / "extracted" / "iip0041_clinical_h1_cd64t_siglec_verification_v0.8.0.json").read_text(encoding="utf-8"))
     assert pinned["remediation_stage"] == "R13" and pinned["gate_28a_and_cmc_unit_tests"]["total_cases"] == 70
     assert "Gate 28-A/CMC and Gate 28-B unit suites (Gate 28-C0/C1 remain prespecified research criteria outside the installed runtime evaluator)" in pinned["portable_receipt_scope_note"]
@@ -6558,7 +6591,7 @@ def test_62_r13_iip0041_closure(tmp_path: Path) -> None:
 
     # M2 + R13 pins
     sc_path = ROOT / "data" / "protocols" / "iip0041_abx_cd64t_il1rn_side_contract_v0.8.0.json"
-    assert _hashlib.sha256(sc_path.read_bytes()).hexdigest() == v36.PINNED_SIDE_CONTRACT_SHA256 == "bfcbe96492b6a063335ca20f1fb43eb4227c81932ba81690046419cc20a26050"
+    assert _hashlib.sha256(sc_path.read_bytes()).hexdigest() == v36.PINNED_SIDE_CONTRACT_SHA256 == "f1f3c43dc0771ccc3459cd51403719762fe5037526b86840111ea3bbf2bf3870"
     pinned = json.loads((ROOT / "data" / "extracted" / "iip0041_clinical_h1_cd64t_siglec_verification_v0.8.0.json").read_text(encoding="utf-8"))
     assert pinned["remediation_stage"] == "R13" and pinned["gate_28a_and_cmc_unit_tests"]["total_cases"] == 70
     assert "embedded-reference comparison" in pinned["portable_receipt_scope_note"].lower()

@@ -594,7 +594,7 @@ def test_muse_wonder_convergence_round1_remediations_and_upgrades() -> None:
         bx = l1["champion_challenger_portfolio"]["blueprint_x_stage0_molecular_challenger_spec"]
         assert bx["candidate_arithmetic_donor_length_derivation_bp"] == 4056
         assert bx["fully_loaded_arm1x_donor_length_with_spa_maz4_and_20aa_l1_bp"] == 4225
-        assert bx["off_grid_molecular_design_x_locus1_and_lamina_counterfactual_projection_muse_r1"]["off_grid_design_x_constitutive_hlae_composite_utility_projection"] == 0.1170
+        assert bx["off_grid_molecular_design_x_locus1_and_lamina_counterfactual_projection_muse_r1"]["off_grid_design_x_constitutive_hlae_composite_utility_projection"] == 0.1167
         assert bx["stage0_arm1x_2cubed_deconfounding_subdesign_astra_r1"]["two_batch_hip_core_matched_sigma_run_pp"] == 5.4314
 
     hip_p = json.loads((ROOT / "data/protocols/hip_core_fractional_factorial_v0.6.2.json").read_text(encoding="utf-8"))
@@ -851,7 +851,7 @@ def test_sonnet55_r2_convergence_round2_step5_remediations() -> None:
         l1 = json.loads((ROOT / "data/extracted/islet1_candidate_stack_rankings.json").read_text(encoding="utf-8"))
         bx = l1["champion_challenger_portfolio"]["blueprint_x_stage0_molecular_challenger_spec"]
         proj = bx["off_grid_molecular_design_x_locus1_and_lamina_counterfactual_projection_muse_r1"]
-        assert proj["unconditional_composite_utility_if_graveyard_009_retained"] == 0.1093
+        assert proj["unconditional_composite_utility_if_graveyard_009_retained"] == 0.1091
         sub = bx["stage0_arm1x_2cubed_deconfounding_subdesign_astra_r1"]
         assert "arm1x_tier_endpoint_role_distinction_sonnet55_r2" in sub
         assert sub["mandatory_satellite_status"] == "MANDATORY_STAGE0_LINKER_DECONFOUNDING_CONTROL"
@@ -977,7 +977,7 @@ def test_muse_wonder_r2_convergence_round2_step6_remediations() -> None:
     assert gb["dxb_100um_cluster_surface_and_core_po2_gel_only_mmhg"] == [16.48, 8.64]
     assert "joint_ginstling_ocr1p097x_pb32p5_corner_muse_r2" in gb
     bridge = l4["part_b_24h_trihormonal_paracrine_and_whole_body_metabolic_ode"]["parameter_literature_provenance_table_v80_091"]["total_endocrine_ieq_to_beta_equivalent_ieq_dose_bridge_sol61_r2"]["joint_actual_dose_v060_and_erlang_lag_qualification_astra_r2"]
-    assert bridge["tightened_stage2_washout_target_for_v060_exercise_challenge_t50_le_4p35_min"]["max_washout_t50_min"] == 4.35
+    assert bridge["tightened_stage2_washout_target_for_v060_exercise_challenge_t50_le_4p35_min"]["max_washout_t50_min"] == 4.34
     assert bridge["rk4_step_halving_refinement_audit_muse_r2"]["verified_nadir_discretization_drift_within_0p0002_mM"] is True
 
     # 5. Layer 5: Off-target heuristic freeze (hsu_2013_mit_off_target_score is None), HLA-Cw*0402 >=75.30 uM lower bound, SP-2C inference tag, and SP-3C sensitivity grid
@@ -1004,8 +1004,8 @@ def test_argon_r3_convergence_round3_step1_remediations() -> None:
         assert "DEC-029" in reg["decision_ids"]
         triad = reg["tier1_stage0_execution_triad_80pct_focus"]
         cf = triad["B_Stratified_KIR_SubBank_PlanB_and_Bprime"]["graveyard_005_and_010_counterfactual_sensitivity_sonnet55_r2"]
-        assert cf["exact_composite_trajectory_50_50_ped_lada"] == [0.0674, 0.0624, 0.0589]
-        assert cf["exact_pediatric_trajectory"] == [0.0665, 0.0613, 0.0579]
+        assert cf["exact_composite_trajectory_50_50_ped_lada"] == [0.0670, 0.0620, 0.0586]
+        assert cf["exact_pediatric_trajectory"] == [0.0661, 0.0609, 0.0576]
 
     # 2. Layer 2: Unconditional 3-locus PAM+seed shield bundle HA_R coordinate precision (nt 17 CXCL10, nt 14 AAVS1)
     l2 = json.loads((ROOT / "data/extracted/layer2_regulatory_and_perturbation_atlas.json").read_text(encoding="utf-8"))
@@ -1057,11 +1057,11 @@ def test_sol61_convergence_round3_step2_dec030_remediations() -> None:
     """Verify DEC-030 (Audit Convergence Round 3 Step 2) across Layers 1-5 & wet-lab contract."""
     ROOT = Path(__file__).resolve().parent.parent
 
-    # 1. Layer 1: Split-batch S1-A/S1-B GLS covariance, 0.1161 vs 0.1162 utility, 0.2559 rounded power, 898.2M physical cells, and 7.4225 vs 16.7269 condition numbers
+    # 1. Layer 1: Split-batch S1-A/S1-B GLS covariance, full-precision utility projection, 0.2559 rounded power, 898.2M physical cells, and 7.4225 vs 16.7269 condition numbers
     if (ROOT / "data/extracted/islet1_candidate_stack_rankings.json").exists():
         l1 = json.loads((ROOT / "data/extracted/islet1_candidate_stack_rankings.json").read_text(encoding="utf-8"))
         bx = l1["champion_challenger_portfolio"]["blueprint_x_stage0_molecular_challenger_spec"]
-        assert bx["off_grid_molecular_design_x_locus1_and_lamina_counterfactual_projection_muse_r1"]["off_grid_design_x_constitutive_hlae_composite_utility_projection_exact_unrounded_inputs"] == 0.1170
+        assert bx["off_grid_molecular_design_x_locus1_and_lamina_counterfactual_projection_muse_r1"]["off_grid_design_x_constitutive_hlae_composite_utility_projection_exact_unrounded_inputs"] == 0.1167
         sub8 = bx["stage0_arm1x_2cubed_deconfounding_subdesign_astra_r1"]["standalone_two_sided_power_approximation_note_muse_r2"]
         assert sub8["normal_approx_power_rounded_sigma_run_5p43_exact"] == 0.2559
         assert sub8["clone_only_sigma_eps_zero_sigma_run_sqrt_64_over_3_pp"] == 4.6188
@@ -1220,7 +1220,13 @@ def test_astra_ultracode_convergence_round3_step4_dec033_remediations() -> None:
     ]
     assert all("AAVS1_CD47" not in r["decoded_genotype"] and "X2_CD47" in r["decoded_genotype"] for r in added40)
     mcb_d = hip_p["whole_product_clonogenic_safety_model"]["clonogenic_validation_tier_distinction"]
-    assert mcb_d["one_time_mcb_qualification"]["required_physical_cells_plated_at_clopper_pearson_lower_95pct_efficiency_26p961pct"] == 1111135446
+    # Apply the integer Poisson floor before dividing by the displayed efficiency.
+    floor = 299_573_228
+    for name in ("one_time_mcb_qualification", "master_cell_bank_pooled_validation"):
+        summary = mcb_d[name]
+        assert summary["physical_cells_plated_n"] == (floor * 1000 + 333) // 334 == 896_925_833
+        lower = summary["required_physical_cells_plated_at_clopper_pearson_lower_95pct_efficiency_26p961pct"]
+        assert lower == (floor * 100_000 + 26_960) // 26_961 == 1_111_135_448
     assert mcb_d["routine_per_lot_sub_lot_screen"]["required_physical_cells_plated_at_33p4pct_detection_efficiency"] == 29940120
 
     # 2. Layer 2: Materialized 4,128-bp SPA+S3+15aaL1 satellite control donor and corrected sense HLA-E coordinates (1801..3318)
@@ -1295,8 +1301,8 @@ def test_sonnet55_and_astra_specialists_dec034_remediations() -> None:
     if (ROOT / "data/extracted/islet1_candidate_stack_rankings.json").exists():
         l1 = json.loads((ROOT / "data/extracted/islet1_candidate_stack_rankings.json").read_text(encoding="utf-8"))
         b_proj = l1["champion_challenger_portfolio"]["abxyz_champion_contender_wildcard_tournament_registry_dec020"]["tier1_stage0_execution_triad_80pct_focus"]["B_Stratified_KIR_SubBank_PlanB_and_Bprime"]["graveyard_005_and_010_counterfactual_sensitivity_sonnet55_r2"]
-        assert b_proj["design_b_prime_k5_b1_counterfactual_projection_sonnet55_r3"]["projected_composite_utility_at_k5_b1"] == 0.0783
-        assert b_proj["design_b_prime_k5_b1_counterfactual_projection_sonnet55_r3"]["projected_pediatric_utility_at_k5_b1"] == 0.0772
+        assert b_proj["design_b_prime_k5_b1_counterfactual_projection_sonnet55_r3"]["projected_composite_utility_at_k5_b1"] == 0.0778
+        assert b_proj["design_b_prime_k5_b1_counterfactual_projection_sonnet55_r3"]["projected_pediatric_utility_at_k5_b1"] == 0.0767
     hip_p = json.loads((ROOT / "data/protocols/hip_core_fractional_factorial_v0.6.2.json").read_text(encoding="utf-8"))
     assert "mode_b_genotype_and_clone_sharing_note_astra_s1" in hip_p["hip_core_40run_full_rank_2fi_plus_quadratic_q3_bridge_option_astra_r1"]
     from scripts import rank_islet1_stacks as ranker
@@ -2306,7 +2312,7 @@ def test_sol61_ultracode_r4_dec038_biological_redteam_upgrades() -> None:
         )
         assert p_entry["lot_release_cleared"] is False
 
-    # - R5-05 & R5-S2-01: CAST-seq depth < 62,958 hold, MCB clonogenic trials < 299,573,228 hold, and DX-S requires >= 299,573,227 effective clonogenic trials
+    # - R5-05 & R5-S2-01: CAST-seq depth < 62,958 hold, MCB clonogenic trials < 299,573,228 hold, and DX-S requires >= 299,573,228 effective clonogenic trials
     dt_cast_low_depth = wetlab.evaluate_stage0_decision_tree(
         {
             **core_14_panel,
@@ -2672,7 +2678,7 @@ def test_sol61_ultracode_r4_dec038_biological_redteam_upgrades() -> None:
     # - AUDIT-REF: 4-hazard competing-risks decomposition (85.7575% additive, 86.5048% multiplicative)
     pop_r5 = l5["part_b_personalized_patient_compiler_and_10k_population_trial"]["editing_complexity_and_manufacturing_sensitivity_audit_v80_009"]["b_prime_4digit_hlac_alloreactivity_and_b_prime_sct_pivot_audit_muse_r3"]["hazard_active_cohort_sensitivity_audit_sonnet55_r4"]["population_simulation_with_cmv_nkg2c_and_sensitization_sonnet55_r5"]
     assert pop_r5["four_hazard_competing_risks_decomposition_from_100pct"]["pre_clearance_unscreened_4hazard_additive_survival_pct"] == 85.7575
-    assert pop_r5["pre_clearance_independent_competing_risks_multiplicative_survival_pct"] == 86.5048
+    assert pop_r5["pre_clearance_independent_competing_risks_multiplicative_survival_pct"] == 86.5359
     # - AUDIT-REF: HLA-E*01:01 (Arg107 in 3CDG) vs HLA-E*01:03 (Gly107 in pinned donors) and SERPINB9 t_half = 6.0h
     assert "Arg107Gly" in omega_r5["hlae_0101_gly107_vs_0103_arg107_audit"]["hlae_0103_canonical_substitution"]
     assert isr_r5["five_transgene_72h_hypoxic_isr_decay_trajectories_at_f_isr_0p20"]["SERPINB9_Locus3_BFB"]["t_half_hours"] == 6.0
@@ -2800,7 +2806,8 @@ def test_sol61_ultracode_r4_dec038_biological_redteam_upgrades() -> None:
     )
     assert dt_72h_p10_fail["resolved_architecture_assignments"]["lot_maturation_status"] == "HOLD_PLAYBOOK_CD47_200K_OR_PHAGO_5PCT_OR_HYPOXIC_RETENTION_CLIFF_FAILED"
     p10_72h_audit = l2["stage0_to_stage7_perturbation_plane"]["coupled_five_transgene_hypoxic_isr_surface_decay_and_leader_rescue_audit_sonnet55_r5"]["single_cell_lognormal_variegation_and_p10_floor_gate"]
-    assert p10_72h_audit["joint_72h_hypoxic_isr_single_cell_p10_cd47_audit_sol61_r6"]["stressed_72h_bulk_mean_183354_at_sigma_0p45_p10_molecules"] == 93081
+    assert p10_72h_audit["joint_72h_hypoxic_isr_single_cell_p10_cd47_audit_sol61_r6"]["historical_112_link_stressed_72h_bulk_mean_183354_at_sigma_0p45_p10_molecules"] == 93081
+    assert p10_72h_audit["joint_72h_hypoxic_isr_single_cell_p10_cd47_audit_sol61_r6"]["live_layer2_arm1b_stressed_72h_f_isr_0p75_at_sigma_0p45_p10_molecules"] > 93081
     assert p10_72h_audit["joint_72h_hypoxic_isr_single_cell_p10_cd47_audit_sol61_r6"]["required_72h_stressed_bulk_mean_for_p10_ge_180k_at_sigma_0p45_molecules"] == 354570
     assert p10_72h_audit["mandatory_stage0_gate_0a_pass_criteria"]["obs_hypoxic_72h_cd47_p10_single_cell_molecules_min"] == 180000
 
@@ -3908,7 +3915,7 @@ def test_sol61_ultracode_r4_dec038_biological_redteam_upgrades() -> None:
     assert "WPREmut6_5prime_core_135bp" in _r9_bf_node["ssa_direct_repeat_elimination_audit_argon_r4"]["l3_bfc_3915bp_single_promoter_bicistron"]
     assert _r9_bf_node["ssa_direct_repeat_elimination_audit_argon_r4"]["exact_50mer_window_repeat_audit_kimi31_r4"]["l3_bfc_3915bp_bicistronic_duplicated_50mer_windows"] == 0
     _r9_cd47_note = json.loads((ROOT / "data/raw/layer2_genomic_and_jaspar_reference.json").read_text(encoding="utf-8"))["gtex_v8_v10_human_tissue_expression"]["CD47"]["coordinate_convention_note"]
-    assert "0.756757) yields Arm 1B = 238,004" in _r9_cd47_note and "4.966803x" in _r9_cd47_note
+    assert "0.756757) yielded 238,004" in _r9_cd47_note and "4.966803x" in _r9_cd47_note
     assert "283,828" in _r9_cd47_note and "299,103" in _r9_cd47_note
     # - R9-S2-L5-01 & R9-S1-L5-01: NO_SCT and UNMATERIALIZED trigger the absent-cloak penalty on both field paths,
     #   and rare_snp_pam_disrupted=True unconditionally triggers HOLD_RARE_SNP_PAM_DISRUPTED even when carrier flags are omitted/False
@@ -4044,7 +4051,7 @@ def test_sol61_ultracode_r4_dec038_biological_redteam_upgrades() -> None:
     # - AUDIT-REF: Layer 5 baseline_97p50_conditioning_scope dynamically formats 96.00% K=4 [96.0046%]
     _r9_s4_l5 = json.loads((ROOT / "data/extracted/layer5_personalized_patient_and_crispr_atlas.json").read_text(encoding="utf-8"))
     _r9_s4_scope = _r9_s4_l5["part_b_personalized_patient_compiler_and_10k_population_trial"]["editing_complexity_and_manufacturing_sensitivity_audit_v80_009"]["b_prime_4digit_hlac_alloreactivity_and_b_prime_sct_pivot_audit_muse_r3"]["hazard_active_cohort_sensitivity_audit_sonnet55_r4"]["baseline_97p50_conditioning_scope"]
-    assert "96.00% K=4 [96.0046%] complexity-discounted" in _r9_s4_scope
+    assert "96.00% K=4 mixed-B [96.0046%] complexity-discounted" in _r9_s4_scope
     assert "96.65%" not in _r9_s4_scope
 
     # 36. DEC-077 (Audit Convergence Round 9 Step 5 Layers 1-5 Audit) regression checks:
@@ -4058,7 +4065,7 @@ def test_sol61_ultracode_r4_dec038_biological_redteam_upgrades() -> None:
     # - L1A-01 & GF-01: ISLET-1-BLUEPRINT.md documents 19.99-23.07 pp t_13 MDE for 38-run 4-bridge high-VIF 2FI, sigma_run = 5.43 pp (5.4314 pp) vs 4.90 pp, and 0.1041 (0.104090 unrounded) for Scenario A
     assert "19.99–23.07 pp" in _r9_s2_bp_md and "5.43\\text{ pp}" in _r9_s2_bp_md
     assert "**`0.1041`** [`0.104090` unrounded" in _r9_s2_bp_md
-    # - L1B-F1, L1B-F2, R9-S1-L3A-01: Unified Slot -> Grid ID -> Stage-0 Product Variant ID roster, IEEE-754 binary64 cohort-rounded average + reverse=True tie-break, and WT alpha3 Asp227/Thr228 conditional default vs D227K/T228A satellite coupon
+    # - L1B-F1, L1B-F2, R9-S1-L3A-01: Unified Slot -> Grid ID -> Stage-0 Product Variant ID roster, full-precision cohort mean + reverse=True tie-break, and WT alpha3 Asp227/Thr228 conditional default vs D227K/T228A satellite coupon
     if _r9_rank_atlas is not None:
         _r9_s5_slots = _r9_rank_atlas["champion_challenger_portfolio"]["slots"]
         assert "ISLET1_A_STAR_4LOCUS" in _r9_s5_slots["A"]["stage0_product_variant_ids"]
@@ -4343,10 +4350,11 @@ def test_sol61_ultracode_r4_dec038_biological_redteam_upgrades() -> None:
     assert _comp_none["host_modifier_genotypes_and_dosing"]["optional_field_input_provenance"]["donor_ifih1_rs1990760_genotype"] == "DEFAULT_IMPUTED_NOT_MEASURED"
     assert _comp_none["host_modifier_genotypes_and_dosing"]["donor_ifih1_rs1990760_provenance"]["input_status"] == "UNMEASURED_PROVENANCE_ONLY"
     _comp_unm = _l5_mod.compile_personalized_patient_blueprint({**_pat_base, "donor_ifih1_rs1990760_genotype": "UNMEASURED"})
+    assert _comp_unm["host_modifier_genotypes_and_dosing"]["optional_field_input_provenance"]["donor_ifih1_rs1990760_genotype"] == "UNMEASURED_PROVENANCE_ONLY"
     assert _comp_unm["host_modifier_genotypes_and_dosing"]["donor_ifih1_rs1990760_provenance"]["input_status"] == "UNMEASURED_PROVENANCE_ONLY"
     for _d_ifih1 in ("C/C", "C/T", "T/C", "T/T"):
         _comp_var = _l5_mod.compile_personalized_patient_blueprint({**_pat_base, "donor_ifih1_rs1990760_genotype": _d_ifih1})
-        assert _comp_var["host_modifier_genotypes_and_dosing"]["optional_field_input_provenance"]["donor_ifih1_rs1990760_genotype"] == "MEASURED_PATIENT_INPUT"
+        assert _comp_var["host_modifier_genotypes_and_dosing"]["optional_field_input_provenance"]["donor_ifih1_rs1990760_genotype"] == "SUPPLIED_INPUT"
         assert _comp_var["host_modifier_genotypes_and_dosing"]["donor_ifih1_rs1990760_provenance"]["input_status"] == "MEASURED_DONOR_INPUT"
         assert _comp_var["editing_complexity_and_manufacturing_accounting_v80_009"]["k_dsb_or_indel_chromosomal_loci"] == _comp_unm["editing_complexity_and_manufacturing_accounting_v80_009"]["k_dsb_or_indel_chromosomal_loci"]
         assert _comp_var["editing_complexity_and_manufacturing_accounting_v80_009"]["b_prime_or_base_edit_loci"] == _comp_unm["editing_complexity_and_manufacturing_accounting_v80_009"]["b_prime_or_base_edit_loci"]
@@ -5576,7 +5584,12 @@ def test_sol61_ultracode_r4_dec038_biological_redteam_upgrades() -> None:
     )
     assert _dt_t_borderline["lot_release_readiness_tier"] != "READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE"
     _tost_res = wc_iip24.evaluate_donor_blocked_contrast_and_welch_tost_iip0024(n_pts=80)
-    assert _tost_res["welch_90pct_tost_power_on_0p75_1p3333_pct"]["lots_6_plus_3"]["drift_plus15pct"] < 50.0
+    # R2-IIPB-01: Verify exact n=6 (8.046%) vs n=3 (12.087%) asymptotic-z Type-I inflation and matched-drift Welch TOST power pairs
+    assert abs(_tost_res["asymptotic_z_type1_error_pct"]["m_eq_6_df5"] - 8.046) < 0.02
+    assert abs(_tost_res["asymptotic_z_type1_error_pct"]["m_eq_3_df2"] - 12.087) < 0.02
+    assert 39.0 <= _tost_res["welch_90pct_tost_power_on_0p75_1p3333_pct"]["lots_6_plus_3"]["drift_plus15pct"] < 50.0
+    assert 60.0 <= _tost_res["welch_90pct_tost_power_on_0p75_1p3333_pct"]["lots_6_plus_6"]["drift_plus15pct"] <= 65.0
+    assert 70.0 <= _tost_res["welch_90pct_tost_power_on_0p75_1p3333_pct"]["lots_6_plus_3"]["drift_0pct"] <= 74.5
     assert _tost_res["welch_90pct_tost_power_on_0p75_1p3333_pct"]["lots_6_plus_6"]["drift_0pct"] >= 96.0
     assert _tost_res["welch_90pct_tost_power_on_0p75_1p3333_pct"]["lots_6_plus_6"]["boundary_type1_sd_0p06_vs_0p15_pct"] <= 5.2
 
@@ -9528,13 +9541,13 @@ def test_55_iip0031_locus2_modeb_comparators_rule_s11_and_tier6b_per_fraction_th
 
     # --- LAYER 1 2,160/2,160 & OQ-016 INVARIANCE ---
     pareto_path = ROOT / "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json"
-    assert hashlib.sha256(pareto_path.read_bytes()).hexdigest() == "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40"
+    assert hashlib.sha256(pareto_path.read_bytes()).hexdigest() == "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea"
     l1_pareto = json.loads(pareto_path.read_text(encoding="utf-8"))
     assert len(l1_pareto["evaluated_stacks"]) == 2160
     rk_mod = _load_mod("rk_iip0031_55", ROOT / "scripts/rank_islet1_stacks.py")
     oq16 = rk_mod._build_odds_composition_and_profile_scope_audit_iip_0003()
     assert oq16["open_question_id"] == "OQ-016"
-    assert hashlib.sha256(json.dumps(oq16, sort_keys=True).encode("utf-8")).hexdigest() == "643be72f0a76699ddb97266f584c226f752bb50c658d2835ea5ef136461af6f6"
+    assert hashlib.sha256(json.dumps(oq16, sort_keys=True).encode("utf-8")).hexdigest() == "14ebe1f445b24d7396e74296d22726210527a73beff4d80feadb87ad23c4f923"
 
 
 S9_TEST_ENDPOINTS = {

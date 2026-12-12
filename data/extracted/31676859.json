@@ -47,25 +47,7 @@
         "pct_delta_sst_pos": null,
         "pct_off_target_enterochromaffin_slc18a1": null
       },
-      "gate2_3_4_genetic_and_epitope_edits": [
-        {
-          "gene_symbol_hgnc": "SLC30A8",
-          "ensembl_gene_id": "ENSG00000164756",
-          "sub_molecular_coordinate": {
-            "region_class": "Whole_Gene_Coding_CDS",
-            "exact_variant_or_swap_description": "[REDACTED_NON_OA_EXCERPT: see PMID:31676859 field=exact_variant_or_swap_description mod=CRISPR_Cas9_KO genes=SLC30A8 quote_sha256=38cb6bcf41b6ed348063ab06dd41ff9bfff22b324e5da9e3acbd02060db65511]"
-          },
-          "functional_gate": "Gate2_Autoantigen_or_Neoantigen_Stealth",
-          "target_autoantibody_or_tcr_evaded": [
-            "ZnT8A_SLC30A8"
-          ],
-          "edit_modality": "CRISPR_Cas9_KO",
-          "promoter_or_locus_context": "Not_Applicable_KO",
-          "zygosity_or_allelic_state": null,
-          "protein_or_surface_expression_fold_vs_wt": null,
-          "perturbation_class": "Loss_of_Function_KO_or_KD"
-        }
-      ],
+      "gate2_3_4_genetic_and_epitope_edits": [],
       "gate5_engraftment_niche": {
         "transplant_site": "Unspecified_InVivo_or_Source_Site",
         "prevascularization_lead_time_days": null,
@@ -112,7 +94,7 @@
     {
       "effect_id": "pmid31676859_eff1",
       "source_figure_or_table": "Results para 8",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=%]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -156,7 +138,7 @@
       "quote_source_dossier_pmid": "31676859",
       "statistic_type": "single_arm_descriptive_only",
       "contrast_metadata": {
-        "intervention_label": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+        "intervention_label": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
@@ -168,7 +150,7 @@
     {
       "effect_id": "pmid31676859_eff2",
       "source_figure_or_table": "Results para 8",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=%]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -212,7 +194,7 @@
       "quote_source_dossier_pmid": "31676859",
       "statistic_type": "single_arm_descriptive_only",
       "contrast_metadata": {
-        "intervention_label": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+        "intervention_label": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
@@ -249,7 +231,7 @@
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse"
       },
-      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:31676859 field=verbatim_evidence_quote genes=SLC30A8 pert=NONE quote_sha256=be7f480fe0d1f053bdfec40580dd6bf09525bd9cfd4175cc90f32e2c64b33619]",
+      "verbatim_evidence_quote": "[REDACTED_NON_OA_EXCERPT: see PMID:31676859 field=verbatim_evidence_quote genes=NONE pert=NONE quote_sha256=be7f480fe0d1f053bdfec40580dd6bf09525bd9cfd4175cc90f32e2c64b33619]",
       "focal_arm_id": "pmid31676859_arm1",
       "comparator_arm_id": null,
       "p_value_relation": "=",
@@ -280,7 +262,7 @@
     {
       "effect_id": "pmid31676859_eff4",
       "source_figure_or_table": "Results para 2",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -324,7 +306,7 @@
       "quote_source_dossier_pmid": "31676859",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+        "intervention_label": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
@@ -336,7 +318,7 @@
     {
       "effect_id": "pmid31676859_eff5",
       "source_figure_or_table": "Results para 5",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Metabolic_and_Biphasic_GSIS_Maturation | polarity=Higher_Is_Better_Protective_Endpoint | orientation_sign=1 | unit=qualitative_statement]",
       "outcome_domain": "Metabolic_and_Biphasic_GSIS_Maturation",
@@ -380,7 +362,7 @@
       "quote_source_dossier_pmid": "31676859",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+        "intervention_label": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
         "comparator_label": null,
         "endpoint_name": "Metabolic_and_Biphasic_GSIS_Maturation",
         "timepoint": null,
@@ -392,7 +374,7 @@
     {
       "effect_id": "pmid31676859_eff6",
       "source_figure_or_table": "Results para 5",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -436,7 +418,7 @@
       "quote_source_dossier_pmid": "31676859",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+        "intervention_label": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
@@ -448,7 +430,7 @@
     {
       "effect_id": "pmid31676859_eff7",
       "source_figure_or_table": "Results para 9",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Autoimmune_TCR_or_AutoAb_Evasion | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Autoimmune_TCR_or_AutoAb_Evasion",
@@ -492,7 +474,7 @@
       "quote_source_dossier_pmid": "31676859",
       "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
-        "intervention_label": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+        "intervention_label": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
         "comparator_label": null,
         "endpoint_name": "Autoimmune_TCR_or_AutoAb_Evasion",
         "timepoint": null,
@@ -504,7 +486,7 @@
     {
       "effect_id": "pmid31676859_eff8",
       "source_figure_or_table": "Results para 9",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
       "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=%]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
@@ -548,7 +530,7 @@
       "quote_source_dossier_pmid": "31676859",
       "statistic_type": "single_arm_descriptive_only",
       "contrast_metadata": {
-        "intervention_label": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+        "intervention_label": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
         "timepoint": null,
@@ -562,7 +544,7 @@
     {
       "interaction_id": "pmid31676859_int1",
       "source_figure_or_table": "Results para 7",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
       "modifier_variable_Z": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen vs. MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "modifier_class": "Z2_Genetic_Background_Zygosity_or_Surface_MFI_Dose",
@@ -575,7 +557,7 @@
     {
       "interaction_id": "pmid31676859_int2",
       "source_figure_or_table": "Results para 8",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
       "modifier_variable_Z": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen vs. Condition_2",
       "modifier_class": "Z1_Developmental_Timing_or_Stage",
@@ -588,7 +570,7 @@
     {
       "interaction_id": "pmid31676859_int3",
       "source_figure_or_table": "Results para 8",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
       "outcome_Y": "Autoimmune_TCR_or_AutoAb_Evasion",
       "modifier_variable_Z": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen vs. MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "modifier_class": "Z2_Genetic_Background_Zygosity_or_Surface_MFI_Dose",
@@ -601,7 +583,7 @@
     {
       "interaction_id": "pmid31676859_int4",
       "source_figure_or_table": "Results para 8",
-      "focal_factor_X": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+      "focal_factor_X": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
       "outcome_Y": "Differentiation_Yield_and_Lineage_Purity",
       "modifier_variable_Z": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen vs. Condition_2",
       "modifier_class": "Z8_Species_Donor_Age_or_Recipient_Sex",
@@ -658,7 +640,7 @@
     "collateral_and_pleiotropic_findings": [],
     "residual_failure_and_escape_vectors": [
       {
-        "arm_or_intervention": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+        "arm_or_intervention": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
         "residual_loss_or_limitation": "[REDACTED_NON_OA_EXCERPT: see PMID:31676859 field=omitted_text quote_sha256=58d437d309cab3a5205b6fae3c6484c48a6e975b8a1f5e87c93425e30e88e24c]",
         "escape_mechanism_identified": "[REDACTED_NON_OA_EXCERPT: see PMID:31676859 field=omitted_text quote_sha256=492c94127fcad2f47d6ee978ac594003dca8bf3f79dd419be34bf8b80a05b544]",
         "complementary_lever_needed": "Empirical head-to-head comparison required"
@@ -670,7 +652,7 @@
         "complementary_lever_needed": "Empirical head-to-head comparison required"
       },
       {
-        "arm_or_intervention": "SLC30A8 (CRISPR_Cas9_KO — Gate2_Autoantigen_or_Neoantigen_Stealth)",
+        "arm_or_intervention": "SLC30A8_ZnT8_Granule_Zinc_Autoantigen",
         "residual_loss_or_limitation": "[REDACTED_NON_OA_EXCERPT: see PMID:31676859 field=omitted_text quote_sha256=15feed72660c5d966f00fb6aaf904c32581f67cb802eb7826cb42dbe69b4f2cf]",
         "escape_mechanism_identified": "[REDACTED_NON_OA_EXCERPT: see PMID:31676859 field=omitted_text quote_sha256=b3f7982fddc3f623da5f38d153bc3c2d7b593246db5b099a8be38b6b6e539e00]",
         "complementary_lever_needed": "Empirical head-to-head comparison required"

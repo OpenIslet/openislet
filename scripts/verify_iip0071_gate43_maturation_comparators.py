@@ -65,7 +65,7 @@ SCHEMA_VERSION = "openislet_iip0071_gate43_maturation_comparators_v14.0.0"
 
 # Pinned live OpenIslet GATE-43 script SHA-256 (lexical root + relative child non-symlink check + read-once + exec(compile(raw_bytes)))
 PINNED_LIVE_GATE43_SCRIPT_SHA256 = (
-    "dec2b98b1ad53212ad9f75ee366ccf7ed6ff62483981ba95a432d23fc96f1d23"
+    "045ee338590a31dcde1bd7a06c47c4b6d65091c59d2d34c3a40c44ea41ff0d71"
 )
 
 # Pinned intact baseline + exact verbatim enacted GATE-43 amendment digests
@@ -88,7 +88,7 @@ EXPECTED_PHASE1_PORTABLE_SHA256 = (
 )
 EXPECTED_PHASE1_SCHEMA_VERSION = "openislet_phase1_megawave_w8_w9_receipt_v1.5.0"
 PINNED_PHASE1_EVALUATOR_SHA256 = (
-    "d884276e3073e374d1dd6b05aa2173849bc09d199a7631becd90edcc3aedde03"
+    "3c47a6a5dc98fd21b6ed91d24f1c6ea559d3fa892b4fb0813212c7acd7ce7dbf"
 )
 
 # Closed oxygen stratum & location allowlists for D2_OXYGEN_TRACE archives
@@ -905,6 +905,7 @@ INTRINSIC_NET2_OVER_NET1_TAU5_EXACT = min_intrinsic_net2_over_net1_for_si2(5.0)
 
 
 def verify_biophysics_second_pulse() -> Dict[str, Any]:
+    # Illustrative assumptions shared with IIP-0070, without a frozen source trace.
     l1, h1, l2_base, h2 = 10.30, 49.30, 6.64, 13.99
     net1 = h1 - l1
     net2_target1 = h2 - l2_base
@@ -977,6 +978,20 @@ def verify_biophysics_second_pulse() -> Dict[str, Any]:
             "as illustrative model sensitivities; assay acceptance rests strictly on measured SI1, SI2, "
             "Peak1/Basal1, KCl, Gate 0M, Fieller, and Gate Resp-1 OCR."
         ),
+        "model_input_provenance_disclosure": {
+            "pmid31068696_citation_scope": "QUALITATIVE_BIOLOGICAL_CONTEXT_ONLY_NO_DIGITIZED_SOURCE_ROW_EXTRACTION_CLAIMED",
+            "target1_constants_assumption_status": "UNLINKED_ILLUSTRATIVE_MODEL_PARAMETER_ASSUMPTION_NO_FROZEN_TRACE_ROW_CLAIMED",
+            "target1_parameters": {
+                "l1": l1, "h1": h1, "l2": l2_base, "h2": h2,
+                "net1": net1, "net2": round(net2_target1, 6),
+                "net2_over_net1": round(ratio_target1, 6),
+            },
+            "moderate_and_high_reserve_assumptions": {
+                "assumption_status": "UNLINKED_ILLUSTRATIVE_SENSITIVITY_ASSUMPTION",
+                "mod050_net2_over_net1": 0.50,
+                "age1w3_class_net2_over_net1": 0.78,
+            },
+        },
         "reference_parameters": {
             "T_L2_min": 15.0,
             "T_H2_min": 20.0,
@@ -8343,7 +8358,7 @@ _CANONICAL_PMID_SPECS: Tuple[Dict[str, Any], ...] = (
         "journal_sub": "Nature",
         "doi": "10.1038/s41586-019-1168-5",
         "abstract_tokens": ("differentiation", "insulin"),
-        "role": "Second-pulse reference traces (target1 / age1w3)",
+        "role": "Qualitative SC-islet differentiation and perifusion context only",
     },
     {
         "pmid": "40501998",
@@ -8894,9 +8909,10 @@ def _replay_phase1_h2_0p92_held_fixed(
     """
     Deterministically recompute ALL THREE primary Booking A held-fixed Design D H2 = 0.92
     (`mw_c5_dimbir_on = False`) scenarios by loading the SHA-256-pinned shared Phase-1 evaluator
-    (`verify_phase1_megawave_2p24.py`) read-once via `exec(compile(raw_bytes))` in memory, reusing
-    the already SHA-256-pinned `verify_wave7_cellgemma_2p24_rebase` module (zero extra disk reads,
-    zero disk writes, zero `importlib.util.spec_from_file_location`).
+    (`verify_phase1_megawave_2p24.py`) read-once via `exec(compile(raw_bytes))` in memory, passing
+    the verified `verify_wave7_cellgemma_2p24_rebase.py` path explicitly via
+    `_OPENISLET_EXPLICIT_WAVE7_SCRIPT_PATH` so Phase-1 compiles its isolated arithmetic namespace
+    deterministically (R2-ORDER-03; zero disk writes, zero `importlib.util.spec_from_file_location`).
     """
     require(not phase1_script_path.is_symlink(), "Symlinked Phase-1 evaluator script rejected")
     require(phase1_script_path.is_file(), f"Phase-1 evaluator script missing: {phase1_script_path.name}")
@@ -8915,6 +8931,9 @@ def _replay_phase1_h2_0p92_held_fixed(
     prev_path = list(sys.path)
     p1_mod = types.ModuleType("_openislet_phase1_megawave_pinned")
     p1_mod.__file__ = str(phase1_script_path.resolve(strict=True))
+    w7_file = getattr(w7_mod, "__file__", None)
+    if w7_file:
+        p1_mod.__dict__["_OPENISLET_EXPLICIT_WAVE7_SCRIPT_PATH"] = str(w7_file)
     try:
         sys.modules["verify_wave7_cellgemma_2p24_rebase"] = w7_mod
         exec(compile(raw_bytes, p1_mod.__file__, "exec"), p1_mod.__dict__)
@@ -9100,6 +9119,8 @@ def verify_gate28a_and_portfolio_parity(
     phase1_receipt_path: Path,
     phase1_script_path: Optional[Path] = None,
     openislet_root: Optional[Path] = None,
+    *,
+    require_live_evaluator: bool = True,
 ) -> Dict[str, Any]:
     require(phase1_receipt_path.is_file(), "Phase 1 Mega-Wave receipt file missing")
     p1 = strict_load_json(phase1_receipt_path)
@@ -9221,6 +9242,11 @@ def verify_gate28a_and_portfolio_parity(
     if phase1_script_path is not None and phase1_script_path.is_file():
         primary_h2_0p92 = _replay_phase1_h2_0p92_held_fixed(phase1_script_path, openislet_root)
     else:
+        require(
+            not require_live_evaluator,
+            "R2-ORDER-04 fail-closed: live Phase-1 parity requires verify_phase1_megawave_2p24.py "
+            "(missing or non-file phase1_script_path)",
+        )
         primary_h2_0p92 = dict(_canonical_pinned_section_d()["primary_booking_a_strict_gate42_design_d_h2_0p92_held_fixed"])
 
     computed_sec_d: Dict[str, Any] = {
@@ -9475,7 +9501,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if mode == "frozen":
         pubmed_dir, phase1_path, phase1_script = _resolve_frozen_shared_paths(script_dir, args.pubmed_dir, args.phase1_receipt)
         sec_c = verify_cached_pubmed_records(pubmed_dir)
-        sec_d = verify_gate28a_and_portfolio_parity(phase1_path, phase1_script, openislet_root)
+        sec_d = verify_gate28a_and_portfolio_parity(phase1_path, phase1_script, openislet_root, require_live_evaluator=True)
+        section_d_mode = "live_replayed"
         sec_e = audit_ast_and_public_hygiene(script_path, script_dir)
         if openislet_root is not None:
             verify_installed_layout_contract(openislet_root, require_amendment_folded_in=False)
@@ -9489,11 +9516,18 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             if args.pubmed_dir is not None
             else _canonical_section_c_summary()
         )
-        sec_d = (
-            verify_gate28a_and_portfolio_parity(args.phase1_receipt, None, openislet_root)
-            if args.phase1_receipt is not None
-            else _canonical_pinned_section_d()
-        )
+        if args.phase1_receipt is not None:
+            inst_p1_script = openislet_root / "scripts" / "verify_phase1_megawave_2p24.py"
+            if not inst_p1_script.is_file():
+                sib_p1 = args.phase1_receipt.parent / "verify_phase1_megawave_2p24.py"
+                inst_p1_script = sib_p1 if sib_p1.is_file() else inst_p1_script
+            sec_d = verify_gate28a_and_portfolio_parity(
+                args.phase1_receipt, inst_p1_script, openislet_root, require_live_evaluator=True
+            )
+            section_d_mode = "live_replayed"
+        else:
+            sec_d = _canonical_pinned_section_d()
+            section_d_mode = "pinned_summary"
         sec_e = audit_ast_and_public_hygiene(script_path, None)
         default_receipt = openislet_root / "data" / "extracted" / "iip0071_gate43_maturation_comparators_verification_v0.9.0.json"
 
@@ -9545,6 +9579,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     print(f"  Live GATE-43 adapter & amendment tests: {sec_b['tests_passed']}/{sec_b['tests_total']} PASS")
     print(f"  In-memory CLI/CRLF/installed tests:     {sec_cli['tests_passed']}/{sec_cli['tests_total']} PASS")
+    print(f"  Section D portfolio parity telemetry:   section_d_mode={section_d_mode}")
     print(f"  Literature bibliography PMIDs pinned:   {sec_c['verified_pmid_count']}/10 (Barsby 2022 36136756 verified)")
     print(f"  AST assert nodes: {sec_e['verifier_ast_assert_nodes']} | bare except: {sec_e['verifier_bare_except_nodes']} | tempfile imports: {sec_e['verifier_tempfile_imports']}")
     print(f"  portable_payload_sha256: {portable_sha}")

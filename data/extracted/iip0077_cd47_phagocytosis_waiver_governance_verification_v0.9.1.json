@@ -6,7 +6,7 @@
   "gate_id": "GATE-51",
   "iip_id": "IIP-0077",
   "live_odds_delta_pp": 0.0,
-  "receipt_sha256": "d70eb5ceef3e5e3f97f85475fff42906ee8656414e10d741982ff50992208d5f",
+  "receipt_sha256": "0c7b93581e0923744f8359d4ef04856914ba9b2ab735e01aa320ff51f0e9b93b",
   "release_authorizing": false,
   "schema_version": "iip0077_cd47_phagocytosis_waiver_governance_verification_v0.9.1",
   "self_tests": [
@@ -41,14 +41,14 @@
       "test_id": "T06_gate51_blocks_c3b_phagocytosis_upper95_above_5pct"
     },
     {
-      "detail": "PASS_GATE51_NO_WAIVER_REQUIRED (AUTHENTICATED_ARCHIVED_WETLAB)",
+      "detail": "default=HOLD_DEC159_MISSING_EVIDENCE_TIER|no_arc=HOLD_DEC159_UNVERIFIED_ARCHIVE_PROVENANCE_MISSING|auth=PASS_GATE51_NO_WAIVER_REQUIRED",
       "passed": true,
-      "test_id": "T07_clean_lot_no_waiver_passes_clinical_release_with_topology_fields"
+      "test_id": "T07_clean_lot_requires_explicit_tier_and_archive_attestation"
     },
     {
-      "detail": "SYNTHETIC_SELF_TEST",
+      "detail": "syn=SYNTHETIC_SELF_TEST|unv=HOLD_DEC159_UNAUTHENTICATED_EVIDENCE_TIER",
       "passed": true,
-      "test_id": "T08_synthetic_tier_never_release_authorizing"
+      "test_id": "T08_synthetic_and_unverified_tiers_never_release_authorizing"
     },
     {
       "detail": "legacy=READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE | gate51_holds=6",
@@ -91,7 +91,7 @@
       "test_id": "T15_bad_reason_cross_batch_replay_and_revoked_blocked"
     },
     {
-      "detail": "sr=HOLD_DEC159_REPEAT_PHAGOCYTOSIS_NOT_INDEPENDENT_RUN|u95=HOLD_DEC159_REPEAT_PHAGOCYTOSIS_UPPER95_ABOVE_5PCT:5.4321|zvar=HOLD_DEC159_REPEAT_PHAGOCYTOSIS_ZERO_INTERDONOR_VARIANCE:mean=5.0000|mur=HOLD_DEC159_REPEAT_PHAGOCYTOSIS_NONHUMAN_OR_UNSPECIFIED_SPECIES",
+      "detail": "sr=HOLD_DEC159_REPEAT_PHAGOCYTOSIS_NOT_INDEPENDENT_RUN|u95=HOLD_DEC159_REPEAT_PHAGOCYTOSIS_UPPER95_ABOVE_5PCT:5.4321|zvar=HOLD_DEC159_REPEAT_PHAGOCYTOSIS_ZERO_INTERDONOR_VARIANCE:mean=5.0000|zvar03=HOLD_DEC159_REPEAT_PHAGOCYTOSIS_ZERO_INTERDONOR_VARIANCE:mean=0.3000|zvar14=HOLD_DEC159_REPEAT_PHAGOCYTOSIS_ZERO_INTERDONOR_VARIANCE:mean=1.4000|mur=HOLD_DEC159_REPEAT_PHAGOCYTOSIS_NONHUMAN_OR_UNSPECIFIED_SPECIES",
       "passed": true,
       "test_id": "T16_repeat_phago_same_run_u95_zero_var_and_nonhuman_blocked"
     },

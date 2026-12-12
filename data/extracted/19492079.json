@@ -374,15 +374,15 @@
       "source_figure_or_table": "Results para 1",
       "focal_factor_X": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
-      "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=hours]",
+      "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Qualitative_or_Unoriented_Endpoint | orientation_sign=0 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
-      "treatment_mean": 24.0,
+      "treatment_mean": null,
       "treatment_sd_or_sem": null,
       "treatment_n": null,
       "control_mean": null,
       "control_sd_or_sem": null,
       "control_n": null,
-      "measurement_unit": "hours",
+      "measurement_unit": "qualitative_statement",
       "log_response_ratio_or_smd": null,
       "p_value": null,
       "effect_direction": "Protective_or_Improved",
@@ -405,7 +405,7 @@
       "direction_adjudication_method": "rule_based_heuristic",
       "dispersion_type": "Not_Reported_in_Source_Sentence",
       "n_unit": "unspecified_in_source",
-      "censoring_note": "Not_Time_To_Event_Endpoint",
+      "censoring_note": "No treatment event time reported",
       "endpoint_polarity_registry": {
         "polarity_class": "Qualitative_or_Unoriented_Endpoint",
         "orientation_sign": 0,
@@ -414,15 +414,15 @@
       "dossier_sha256": "76eea53db9c5ffb43c4bc1f8e4a05a823a820c4425d824d31ef6f533b826541b",
       "source_span": "fulltext_data_sections.results_paragraphs[0][528:685]|norm=exact",
       "quote_source_dossier_pmid": "19492079",
-      "statistic_type": "single_arm_descriptive_only",
+      "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
         "intervention_label": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
-        "timepoint": "24 hours",
+        "timepoint": "Culture for 24 hours",
         "population_or_model": "Rodent_Beta_Cell_Line_NIT1_MIN6_INS1 (Tier_4_Rodent_or_Xenogeneic_Only)",
-        "units": "hours",
-        "contrast_type": "single_arm_descriptive_only"
+        "units": "qualitative_statement",
+        "contrast_type": "qualitative_statement_only"
       }
     },
     {

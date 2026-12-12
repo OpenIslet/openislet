@@ -50,23 +50,6 @@
       },
       "gate2_3_4_genetic_and_epitope_edits": [
         {
-          "gene_symbol_hgnc": "CXCL10",
-          "ensembl_gene_id": "ENSG00000169245",
-          "sub_molecular_coordinate": {
-            "region_class": "Whole_Gene_Coding_CDS",
-            "exact_variant_or_swap_description": "[REDACTED_NON_OA_EXCERPT: see PMID:38351043 field=exact_variant_or_swap_description mod=CRISPR_Cas9_KO genes=CXCL10 quote_sha256=71347d3740c8292b5e891452e03de4b0820560abd3bff2ab107690bdcd997c22]"
-          },
-          "functional_gate": "Gate4_Intrinsic_IFN_JAK_STAT_NFkB_Block",
-          "target_autoantibody_or_tcr_evaded": [
-            "None_Not_Antigen_Specific"
-          ],
-          "edit_modality": "CRISPR_Cas9_KO",
-          "promoter_or_locus_context": "Not_Applicable_KO",
-          "zygosity_or_allelic_state": null,
-          "protein_or_surface_expression_fold_vs_wt": null,
-          "perturbation_class": "Loss_of_Function_KO_or_KD"
-        },
-        {
           "gene_symbol_hgnc": "TYK2",
           "ensembl_gene_id": "ENSG00000105397",
           "sub_molecular_coordinate": {

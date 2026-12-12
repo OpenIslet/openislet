@@ -3782,3 +3782,17 @@ def test_27_stage2_redteam_s2_high03_gate39_non_promotion_and_low01_whitespace()
     r_ews = mod.evaluate_gate36_ins_l82i(o_ews, arm_manifest, trusted_evidence_store=ins_store)
     assert r_ews["verdict"] == "FAIL" and r_ews["promotion_authorized"] is False, r_ews
     assert any("leading/trailing whitespace" in x for x in r_ews["reasons"]), r_ews["reasons"]
+
+
+def test_r2_ref_08_h3_ledger_uses_canonical_gate36_sources() -> None:
+    mod = _load_verifier()
+    rec = json.loads((ROOT / "data/extracted/iip0057_foundry_v2_shield_invvax_insl82i_cuffv2_v0.9.0.json").read_text(encoding="utf-8"))
+    expected = list(mod.CANONICAL_GATE36_MODULE_SOURCES.values())
+    rows = rec["part_d_invvax_h3_sensitivity_and_master_parity"]["h3_scenario_input_ledger"]["arm_level_inputs_and_gates"]
+    for row in rows:
+        if row["arm"] == "A":
+            assert row["qualifying_gates"] == ["FROZEN_INVARIANT"]
+        else:
+            assert row["qualifying_gates"] == expected
+            assert all(g.startswith("GATE-36-") for g in row["qualifying_gates"])
+            assert "legacy_qualifying_gate_aliases" in row and len(row["legacy_qualifying_gate_aliases"]) == 4

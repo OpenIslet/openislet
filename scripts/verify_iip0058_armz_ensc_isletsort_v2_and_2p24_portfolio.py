@@ -81,7 +81,7 @@ EXPECTED_CANONICAL_MANIFEST_CANON_SHA256 = "9e84e0b64925f9fdeb9450b364728a4076fa
 EXPECTED_MASTER_CONTRACT_SHA256 = "53f90447f1f32213adff883f26d30aa1268f4848e6d3d1d946c03d9c7c8a8b42"
 EXPECTED_MASTER_CONTRACT_FILE_SHA256 = "2108aa272bfe657c2767ba0f10961443fa280d5f074a84d5578d42c204fff35a"
 EXPECTED_SIDE_CONTRACT_SHA256 = "7e5f523b145a5611d89b4abcaaad52479d3bf29f7f260b287fb6860e80d448b6"
-EXPECTED_PROTOCOL_DOC_SHA256 = "bb34386a1ec6ff2aa485bebe9c0cf6583921b6761128742a31eb05ad7a15cf4c"
+EXPECTED_PROTOCOL_DOC_SHA256 = "629406040dd2cb3686f294722c66f0034baa8af3fd5284d8550244d7bc36afcd"
 EXPECTED_GY036_SHA256 = "eaa35e07c8b70b70d6fe452b26d04c404de99dc0fcfac4bf7171df5530584ba4"
 GP2_ARCHIVE_REQUIRED_RELEASE_FIELDS: tuple[str, ...] = (
     "input_gp2_pos_pct",
@@ -2601,6 +2601,41 @@ def eval_wave6_unified_state(
     )
 
 
+def compute_c1_gated_c3_counterfactual_24state_ev() -> dict[str, Any]:
+    """R2-REF-01 event-semantics counterfactual: recompute 24-state EV when C3 credit is gated on C1 pass."""
+    states_transfer: dict[tuple[bool, bool, str, bool], dict[str, Any]] = {}
+    states_c1_gated: dict[tuple[bool, bool, str, bool], dict[str, Any]] = {}
+    for c1 in (False, True):
+        for c2 in (False, True):
+            for c3 in ("none", "partial", "full"):
+                for c4 in (False, True):
+                    key = (c1, c2, c3, c4)
+                    states_transfer[key] = eval_wave6_unified_state(
+                        f"W6_c1{int(c1)}_c2{int(c2)}_{c3}_c4{int(c4)}",
+                        c1_pass=c1, c2_pass=c2, c3_level=c3, c4_pass=c4,
+                        enforce_prerequisites=True,
+                    )
+                    eff_c3 = c3 if c1 else "none"
+                    states_c1_gated[key] = eval_wave6_unified_state(
+                        f"W6_c1gated_c1{int(c1)}_c2{int(c2)}_{eff_c3}_c4{int(c4)}",
+                        c1_pass=c1, c2_pass=c2, c3_level=eff_c3, c4_pass=c4,
+                        enforce_prerequisites=True,
+                    )
+    c3_priors = {"none": 0.45, "partial": 0.415, "full": 0.135}
+    ev_transfer = 0.0
+    ev_c1_gated = 0.0
+    for (c1, c2, c3, c4), st in states_transfer.items():
+        w = (0.50 if c1 else 0.50) * (0.50 if c2 else 0.50) * c3_priors[c3] * (0.40 if c4 else 0.60)
+        ev_transfer += w * st["modular_exact"]
+        ev_c1_gated += w * states_c1_gated[(c1, c2, c3, c4)]["modular_exact"]
+    return {
+        "c3_v080_parent_transfer_central_modular_pct": round(ev_transfer, 4),
+        "c3_strictly_c1_gated_central_modular_pct": round(ev_c1_gated, 4),
+        "delta_c1_gated_vs_transfer_pp": round(ev_c1_gated - ev_transfer, 4),
+        "all_pass_modular_pct_invariant": states_transfer[(True, True, "full", True)]["modular_pct"],
+    }
+
+
 def _pack_scenario(res: dict[str, Any], *, ref_honest: Optional[float] = None) -> dict[str, Any]:
     d: dict[str, Any] = {
         "locked_exact": res["locked_exact"],
@@ -3081,7 +3116,7 @@ _CANONICAL_ALLO_HIPSC_PRODUCTS = frozenset({
     "ISLET1_DESIGN_X_V090",
     "ISLET1_DESIGN_Y_V3",
 })
-_CANONICAL_ALLO_ENSC_PRODUCTS = frozenset({"ISLET1_ARM_Z_ENSC_V090"})
+_CANONICAL_ALLO_ENSC_PRODUCTS = frozenset({"ISLET1_ARM_Z_ENSC_V090", "Arm-Z-Open-EP"})
 _CANONICAL_AUTO_PRODUCTS = frozenset({"ISLET1_DESIGN_D1B_LEAN_K2"})
 _CANONICAL_ALL_PRODUCTS = _CANONICAL_ALLO_HIPSC_PRODUCTS | _CANONICAL_ALLO_ENSC_PRODUCTS | _CANONICAL_AUTO_PRODUCTS
 _CANONICAL_GINS_RESERVE_PRODUCTS = frozenset({"ISLET1_ARM_Z_GINS_WAVE7_RESERVE"})
@@ -3254,6 +3289,8 @@ _GATE0V_BANK_ONLY_DECISIONS = frozenset({"PASS_WHOLEGRAFT_BANK_QUALIFICATION", "
 _GATE0V_CLINICAL_DECISIONS = frozenset({"PASS_WHOLEGRAFT_LOT_RELEASE_SURROGATE", "PASS_COMPOSITE_CLINICAL_RELEASE"})
 _GATE34_CLINICAL_DECISIONS = frozenset({"PASS", "PASS_GATE34_CLINICAL_LOT_RELEASE", "PASS_GATE34_CLINICAL_PROMOTION"})
 _GATE34_BANK_ONLY_DECISIONS = frozenset({"PASS_GATE34_BANK_QUALIFICATION", "STAGE_LIMITED_BANK_QUALIFIED"})
+_GATE48_CLINICAL_DECISIONS = frozenset({"PASS", "PASS_GATE48_CLINICAL_LOT_RELEASE", "PASS_OPENSWITCH2_DUAL_FAILSAFE"})
+_GATE48_BANK_ONLY_DECISIONS = frozenset({"PASS_GATE48_BANK_QUALIFICATION", "STAGE_LIMITED_BANK_QUALIFIED"})
 _GATE5_PASS_DECISIONS = frozenset({"PASS_GATE5_OQ012_CLONOGENIC_ERADICATION", "PASS_GATE5_OQ012", "PASS"})
 _MAX_SAFE_INT_COUNT = 10**18
 
@@ -6646,8 +6683,10 @@ def evaluate_gate35_ensc_p19_singlepass(
     product_id = payload.get("product_id")
     if product_id is None:
         holds.append("MISSING_product_id")
-    elif not _is_nonempty_str(product_id) or product_id != "ISLET1_ARM_Z_ENSC_V090":
+    elif not _is_nonempty_str(product_id) or product_id not in _CANONICAL_ALLO_ENSC_PRODUCTS:
         failures.append("FAIL_PRODUCT_ID_NOT_CANONICAL_ARM_Z_ENSC")
+    is_open_ensc = product_id == "Arm-Z-Open-EP"
+    expected_pid = product_id if (_is_nonempty_str(product_id) and product_id in _CANONICAL_ALLO_ENSC_PRODUCTS) else "ISLET1_ARM_Z_ENSC_V090"
 
     # Seedline & baseline oncogene/BCOR
     seed = payload.get("seedline_source")
@@ -6820,21 +6859,28 @@ def evaluate_gate35_ensc_p19_singlepass(
             if caller_tr_canon is None or (parent_canon_reagents is not None and caller_tr_canon != parent_canon_reagents):
                 failures.append("FAIL_CALLER_TERMINAL_REAGENTS_ALIAS_CONFLICT")
 
-    # 1. Unified lot-linked W6-C1 Gate 34 Dual-FailSafe record (explicitly REJECTING live GATE-32 role collision!)
+    # 1. Unified lot-linked Dual-FailSafe record:
+    #    - Reference Arm Z (ISLET1_ARM_Z_ENSC_V090): W6-C1 GATE-34 (rejecting live GATE-32 role collision)
+    #    - Open-Track Arm-Z-Open-EP (R2-LATE-04): GATE-48 OpenSwitch-2 (strictly rejecting forbidden GATE-34 & GATE-32!)
     raw_dfs = payload.get("dual_failsafe_record")
     if isinstance(raw_dfs, Mapping) and raw_dfs.get("gate_source") == "GATE-32":
         failures.append("FAIL_DUAL_FAILSAFE_LIVE_GATE32_SHIELD_DEBRIS_ROLE_COLLISION")
+    if is_open_ensc and isinstance(raw_dfs, Mapping) and raw_dfs.get("gate_source") == "GATE-34":
+        failures.append("FAIL_OPEN_ENSC_FORBIDDEN_GATE34_DEPENDENCY")
+    expected_dfs_gate = "GATE-48" if is_open_ensc else "GATE-34"
+    dfs_clinical_decs = _GATE48_CLINICAL_DECISIONS if is_open_ensc else _GATE34_CLINICAL_DECISIONS
+    dfs_bank_decs = _GATE48_BANK_ONLY_DECISIONS if is_open_ensc else _GATE34_BANK_ONLY_DECISIONS
     arch_dfs = _verify_upstream_evidence_record(
         raw_dfs,
         "dual_failsafe_record",
-        expected_gate_source="GATE-34",
-        expected_product_id="ISLET1_ARM_Z_ENSC_V090",
+        expected_gate_source=expected_dfs_gate,
+        expected_product_id=expected_pid,
         expected_lot_id=valid_lot,
         expected_bank_id=valid_mcb,
         expected_bank_origin="allogeneic_EnSC",
         expected_construct_manifest_sha256=valid_construct_sha,
         parent_evidence_tier=valid_tier,
-        allowed_wetlab_decisions=_GATE34_CLINICAL_DECISIONS | _GATE34_BANK_ONLY_DECISIONS,
+        allowed_wetlab_decisions=dfs_clinical_decs | dfs_bank_decs,
         allowed_wetlab_scopes=frozenset({"CLINICAL_LOT_RELEASE", "BANK_QUALIFICATION_ONLY"}),
         trusted_evidence_store=trusted_evidence_store,
         holds=holds,
@@ -6848,13 +6894,33 @@ def evaluate_gate35_ensc_p19_singlepass(
         is_g34_bank_only_valid = (
             valid_tier == "AUTHENTICATED_ARCHIVED_WETLAB"
             and scope_34 == "BANK_QUALIFICATION_ONLY"
-            and dec_34 in _GATE34_BANK_ONLY_DECISIONS
+            and dec_34 in dfs_bank_decs
             and bank_34 is True
             and promo_34 is False
         )
         prim_sw_34 = arch_dfs.get("primary_switch")
         sec_sw_34 = arch_dfs.get("secondary_switch")
-        if is_g34_bank_only_valid:
+        if is_open_ensc:
+            # Open-Track Arm-Z-Open-EP is GATE-48 OpenSwitch-2 bound; proprietary iCasp9 is forbidden!
+            if isinstance(prim_sw_34, str) and "icasp9" in prim_sw_34.lower():
+                failures.append("FAIL_OPEN_ENSC_FORBIDDEN_PROPRIETARY_ICASP9_SWITCH")
+            if isinstance(sec_sw_34, str) and "icasp9" in sec_sw_34.lower():
+                failures.append("FAIL_OPEN_ENSC_FORBIDDEN_PROPRIETARY_ICASP9_SWITCH")
+            if is_g34_bank_only_valid:
+                g34_bank_ok = True
+            else:
+                if arch_dfs.get("dual_switch_qualified") is not True:
+                    failures.append("FAIL_DUAL_FAILSAFE_NOT_QUALIFIED")
+                if valid_tier == "AUTHENTICATED_ARCHIVED_WETLAB":
+                    if scope_34 == "CLINICAL_LOT_RELEASE":
+                        if dec_34 not in dfs_clinical_decs or bank_34 is not True or promo_34 is not True:
+                            failures.append("FAIL_GATE48_SCOPE_AUTHORITY_CONTRADICTION")
+                        else:
+                            g34_clinical_ok = True
+                            g34_bank_ok = True
+                    elif scope_34 == "BANK_QUALIFICATION_ONLY":
+                        failures.append("FAIL_GATE48_SCOPE_AUTHORITY_CONTRADICTION")
+        elif is_g34_bank_only_valid:
             # C1 (iip0055) legitimately emits primary_switch=None/secondary_switch=None/dual_switch_qualified=False
             # on STAGE_LIMITED_BANK_QUALIFIED; reject wrong switches if populated, and withhold clinical promotion.
             if prim_sw_34 is not None and prim_sw_34 != "TBP::iCasp9":
@@ -6884,7 +6950,7 @@ def evaluate_gate35_ensc_p19_singlepass(
         payload.get("gate0v_5lineage_record"),
         "gate0v_5lineage_record",
         expected_gate_source="GATE-0V",
-        expected_product_id="ISLET1_ARM_Z_ENSC_V090",
+        expected_product_id=expected_pid,
         expected_lot_id=valid_lot,
         expected_bank_id=valid_mcb,
         expected_bank_origin="allogeneic_EnSC",
@@ -6953,7 +7019,7 @@ def evaluate_gate35_ensc_p19_singlepass(
         payload.get("gate5_oq012_record"),
         "gate5_oq012_record",
         expected_gate_source="GATE-5",
-        expected_product_id="ISLET1_ARM_Z_ENSC_V090",
+        expected_product_id=expected_pid,
         expected_lot_id=valid_lot,
         expected_bank_id=valid_mcb,
         expected_bank_origin="allogeneic_EnSC",
@@ -7027,7 +7093,7 @@ def evaluate_gate35_ensc_p19_singlepass(
         payload.get("genomic_qc_record"),
         "genomic_qc_record",
         expected_gate_source="GENOMIC-QC-GY006",
-        expected_product_id="ISLET1_ARM_Z_ENSC_V090",
+        expected_product_id=expected_pid,
         expected_lot_id=valid_lot,
         expected_bank_id=valid_mcb,
         expected_bank_origin="allogeneic_EnSC",
@@ -7631,7 +7697,7 @@ def evaluate_gate35_ensc_p19_singlepass(
         payload.get("current_assay_evidence_record"),
         "current_assay_evidence_record",
         expected_gate_source="GATE-37-ENSC",
-        expected_product_id="ISLET1_ARM_Z_ENSC_V090",
+        expected_product_id=expected_pid,
         expected_lot_id=valid_lot,
         expected_bank_id=valid_mcb,
         expected_bank_origin="allogeneic_EnSC",
@@ -8245,6 +8311,9 @@ def evaluate_gate35_ensc_p19_singlepass(
         "terminal_reagent_registry_version": ENSC_TERMINAL_REAGENT_REGISTRY_V2["registry_version"],
         "mutually_exclusive_lineage_sum_pct": _safe_round_finite(lineage_sum_pct, 4),
     }
+    if is_open_ensc:
+        extra["ensc_track_scope"] = "OPEN_TRACK_ENSC_GATE48_BOUND"
+        extra["upstream_failsafe_gate"] = "GATE-48"
 
     # Separate bank-only vs clinical lot-release authority on AUTHENTICATED_ARCHIVED_WETLAB (Review #4 / Audit R4-07)
     if not failures and not holds and valid_tier == "AUTHENTICATED_ARCHIVED_WETLAB":

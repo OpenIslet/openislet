@@ -41,10 +41,10 @@ def test_frozen_lims_side_contracts_pareto_and_line37_invariants() -> None:
     assert _sha256(ROOT / "scripts/wetlab_contract.py") == "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2"
     assert _sha256(ROOT / "scripts/ingest_wetlab_results.py") == "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1"
     assert _sha256(ROOT / "data/protocols/wetlab_endpoint_contract_v0.8.0.json") == "757bc1d9c2722c129cc4fd5962e8995b9f5bc5f7035f8530f5716da9aa2ac26f"
-    assert _sha256(ROOT / "data/protocols/iip0041_abx_cd64t_il1rn_side_contract_v0.8.0.json") == "bfcbe96492b6a063335ca20f1fb43eb4227c81932ba81690046419cc20a26050"
-    assert _sha256(ROOT / "data/protocols/iip0042_portfolio_and_trackb_side_contract_v0.8.0.json") == "5d9d0e9fd85f403f38128bcab3bbd57ee209fa3e0e5952b791bc8bc1545d4ea3"
-    assert _sha256(ROOT / "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json") == "200adc3881c3f870905e4a184954742b3f784620d623ba36bd18cac27e5fe417"
-    assert _sha256(ROOT / "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json") == "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40"
+    assert _sha256(ROOT / "data/protocols/iip0041_abx_cd64t_il1rn_side_contract_v0.8.0.json") == "f1f3c43dc0771ccc3459cd51403719762fe5037526b86840111ea3bbf2bf3870"
+    assert _sha256(ROOT / "data/protocols/iip0042_portfolio_and_trackb_side_contract_v0.8.0.json") == "de64b1989dae4c8f23d9c5e11543ea2198232b1cd6ac217db03bb907cf1ebc46"
+    assert _sha256(ROOT / "data/protocols/iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json") == "2003eab3e9e41e7752498029e781ea21f39b257a2d9cfcb809bfe6f7f794ad1c"
+    assert _sha256(ROOT / "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json") == "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea"
 
     bp_lines = (ROOT / "ISLET-1-BLUEPRINT.md").read_text(encoding="utf-8").splitlines()
     assert "Illustrative 4-Hurdle Conditional Engineering Judgements" in bp_lines[36]
@@ -270,7 +270,8 @@ def test_bpr15_device_insulin_transit_shape_sensitivity_and_trace_completeness()
     full_trace = l4.evaluate_measured_washout_trace_completeness_bpr15(
         [0.0, 4.34, 10.0, 20.0, 30.0], [1.0, 0.50, 0.10, 0.01, 0.002], mass_recovery_fraction=0.98
     )
-    assert full_trace["tail_bounded"] is True
+    assert full_trace["window_complete"] is True
+    assert full_trace["tail_bounded"] is False
 
 
 def test_bpr09_selected_physical_route_loading_and_forced_pouch_control() -> None:
@@ -437,7 +438,8 @@ def test_dec134_locked_stage0_bench_specs_gate31_and_washout() -> None:
     # 1. Passing DEC-134 Stage-0 release fixture (60 h branch, <=4 h sub-15, >=10 mmHg, z=70 um, n>=6 paired blocks)
     base = v45._reference_dec134_stage0_release_lot_fixture()
     ok = v45.evaluate_gate31_stage0_release_dec134(base)
-    assert ok["exit_code"] == 0 and ok["release_authorizing"] is True
+    assert ok["exit_code"] == 0 and ok["component_qualification_passed"] is True
+    assert ok["release_authorizing"] is False and ok["authority_scope"] == "COMPONENT_QUALIFICATION_ONLY"
     assert ok["policy_decision_id"] == "DEC-134"
     assert ok["diagnostics"]["dec134_stage0_bench_policy"]["dec134_legacy_36h_default_physical_lots_count"] == 0
 
@@ -473,11 +475,27 @@ def test_dec134_locked_stage0_bench_specs_gate31_and_washout() -> None:
     assert r_unpaired["exit_code"] == 2 and r_unpaired["release_authorizing"] is False
     assert any("DEC134_GATE31C_REQUIRES_PAIRED_BLOCKS_N_GE_6" in h for h in r_unpaired["holds"])
 
-    # BPR-15: DEC-134 whole-device insulin washout tail gate passes 2-stage curve & rejects heavy tails / truncated traces
+    # A fully specified analytical law and a finite trace of that law carry different information.
     ts = [0.25 * i for i in range(121)]  # 0..30 min
     tau_pub = 5.17 / 2.0
     s_pub = [(1.0 + t / tau_pub) * math.exp(-t / tau_pub) for t in ts]
-    w_pass = l4.evaluate_whole_device_washout_gate_dec134(ts, s_pub, mass_recovery_fraction=0.98)
+    finite = l4.evaluate_whole_device_washout_gate_dec134(ts, s_pub, mass_recovery_fraction=0.98)
+    assert finite["verdict"] == "HOLD_DEC134_INDETERMINATE_TAIL"
+    assert finite["mean_transit_min"] is None and finite["residual_fraction"] > 0
+    # Compact support control with all three limits attained exactly (densified to satisfy R2-MODEL-02 cadence).
+    from fractions import Fraction
+    _knots = [(Fraction(0), Fraction(1)), (Fraction(9, 2), Fraction(1, 2)), (Fraction(11), Fraction(1, 10)), (Fraction(29, 2), Fraction(0)), (Fraction(15), Fraction(0))]
+    def _pw(t_f: Fraction) -> Fraction:
+        for (a, sa), (b, sb) in zip(_knots, _knots[1:]):
+            if a <= t_f <= b:
+                return sa + (sb - sa) * (t_f - a) / (b - a)
+        raise AssertionError(t_f)
+    _dense_t = sorted(set([Fraction(i, 2) for i in range(11)] + [Fraction(i) for i in range(6, 16)] + [k[0] for k in _knots]))
+    w_pass = l4.evaluate_whole_device_washout_gate_dec134(
+        _dense_t, [_pw(t_f) for t_f in _dense_t], mass_recovery_fraction=0.98
+    )
+    assert w_pass["mean_transit_min"] == 5.50 and w_pass["tail_area_upper_bound_min"] == 0
+    assert w_pass["tail_basis"] == "ZERO_AT_REPORTED_RESOLUTION"
     assert w_pass["passes_gate"] is True and w_pass["verdict"] == "PASS_DEC134_WASHOUT_TAIL_GATE"
     assert w_pass["t50_min"] <= 4.50 and w_pass["mean_transit_min"] <= 5.50 and w_pass["t90_min"] <= 11.0
 
@@ -505,3 +523,72 @@ def test_dec134_locked_stage0_bench_specs_gate31_and_washout() -> None:
     assert b15_gate["all_passing_controls_pass_dec134"] is True
     assert b15_gate["all_failing_counterexamples_rejected_by_dec134"] is True
 
+
+def test_dec166_positive_washout_residual_has_no_identifiable_upper_area() -> None:
+    """Known full means exceed the cap despite acceptable finite-window timings."""
+    import verify_iip0070_stage0_harvest as harvest
+
+    owner = harvest.load_live_dec134_evaluator(ROOT)
+    curves = (
+        (lambda t: .93 * math.exp(-t / .7) + .05 * math.exp(-t / 8) + .02 * math.exp(-t / 240),
+         .93 * .7 + .05 * 8 + .02 * 240, 5.851),
+        (lambda t: .95 * math.exp(-t / 3.3) + .05 * math.exp(-t / 55),
+         .95 * 3.3 + .05 * 55, 5.885),
+        (lambda t: round(.09 + .91 * math.exp(-t), 6), math.inf, math.inf),
+        (lambda t: .96 * (1 + t / 2.55) * math.exp(-t / 2.55)
+         + .02 * math.exp(-t / 8) + .02 * math.exp(-t / 150),
+         .96 * 2 * 2.55 + .02 * 8 + .02 * 150, 8.056),
+    )
+    for survival, exact_mean, expected in curves:
+        assert math.isclose(exact_mean, expected) and exact_mean > 5.5
+        for stop in (15, 60):
+            times = [i / 4 for i in range(4 * stop + 1)]
+            remaining = [survival(t) for t in times]
+            kwargs = {"mass_recovery_fraction": 1 - remaining[-1]}
+            result = owner(times, remaining, **kwargs)
+            ref = harvest._canonical_dec134_parity_reference(times, remaining, **kwargs)
+            assert all(result[k] == v for k, v in ref.items())
+            assert harvest._validate_dec134_delegate_result(result, ref)[0] is None
+            assert result["passes_gate"] is False
+            assert result["mean_transit_min"] is None
+            assert result["tail_area_upper_bound_min"] is None
+            assert result["residual_fraction"] == remaining[-1]
+            # Independent composite trapezoid on the uniform quarter-minute grid.
+            area = (math.fsum(remaining[1:-1]) + (1 + remaining[-1]) / 2) / 4
+            assert math.isclose(result["observed_integral_min"], area)
+            if stop == 15:
+                if math.isinf(exact_mean):
+                    assert remaining[-2:] == [.09, .09]
+                    assert math.isclose(area, 2.2647335)
+                assert result["t50_min"] <= 4.50 and result["t90_min"] <= 11.0
+                assert area < 5.50
+            expected_verdict = "FAIL_DEC134_WASHOUT_TAIL_EXCEEDED" if area > 5.50 else "HOLD_DEC134_INDETERMINATE_TAIL"
+            assert result["verdict"] == expected_verdict
+
+
+def test_dec166_no_residual_rounding_or_non_survival_closure() -> None:
+    from decimal import Decimal
+
+    gate = l4.evaluate_whole_device_washout_gate_dec134
+    # Dense grid satisfying R2-MODEL-02 cadence (<=0.5 min for t<5, <=1.0 min for t>=5)
+    times = [i * 0.5 for i in range(11)] + [float(i) for i in range(6, 16)]
+    def _base_rem(end_val):
+        pts = [(0.0, 1.0), (2.0, 0.5), (5.0, 0.1), (10.0, 0.01), (15.0, 0.0)]
+        vals = []
+        for t in times[:-1]:
+            for (a, sa), (b, sb) in zip(pts, pts[1:]):
+                if a <= t <= b:
+                    vals.append(sa + (sb - sa) * (t - a) / (b - a))
+                    break
+        vals.append(end_val)
+        return vals
+    tiny = gate(times, _base_rem(1e-300), mass_recovery_fraction=1)
+    assert tiny["verdict"] == "HOLD_DEC134_INDETERMINATE_TAIL"
+    assert tiny["trace_completeness"]["remaining_fraction_at_end"] == 1e-300
+    for end in (Decimal("1e-500"), math.nan, math.inf, -.01):
+        assert gate(times, _base_rem(end), mass_recovery_fraction=1)["passes_gate"] is False
+    reb_vals = _base_rem(0.0)
+    reb_vals[-3] = 0.005
+    reb_vals[-2] = 0.010
+    rebound = gate(times, reb_vals, mass_recovery_fraction=1)
+    assert rebound["verdict"] == "HOLD_DEC134_INCOMPLETE_WASHOUT_TRACE"

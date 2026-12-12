@@ -70,9 +70,9 @@ PARETO_REL_PATH = "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.
 DECISION_TREE_REL_PATH = "data/protocols/stage0_decision_tree_v1.json"
 PLAYBOOK_REL_PATH = "docs/STAGE-0-EXECUTION-PLAYBOOK.md"
 
-EXPECTED_PARETO_SHA256 = "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40"
+EXPECTED_PARETO_SHA256 = "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea"
 EXPECTED_IIP0034_PORTFOLIO_SHA256 = "3ed4d53f1756b8b8615fbbc4e9a15755b9ab4968d206da61160eeb04d833cd45"
-EXPECTED_IIP0034_VERIF_SHA256 = "e54c7ee4759267befd8f77fc6dd47a72452e2e1c39c1a103bf00281db39f97f1"
+EXPECTED_IIP0034_VERIF_SHA256 = "1dfcb31aecddcb241ce3d272b6ef452dc36b82a41a1248c3d148eb32a1991cd4"
 EXPECTED_DEC114_DECISION_TREE_SHA256 = "1699fa9bd04dedebd4e4846c75a4b72db10d18ec9f06d80e6004fbf37177299f"
 EXPECTED_DEC114_PLAYBOOK_SEC4120_SHA256 = "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8"
 
@@ -2594,7 +2594,7 @@ def _extract_dec_from_cell_threshold(threshold_str: str, pattern: str, label: st
 
 # Updated from da7f53e8... (114/148) -> 2377b9ca... (121/148) after community #36-#40 + Wave-5 Ring-1 expansion (604->642) refreshed Layer-2 atlas;
 # Playbook §4.1.20 canonical body SHA (e3fb5ec7...) & frozen IIP-0035 JSON (9361b7ba...) remain 0-byte unchanged.
-EXPECTED_PLAYBOOK_LAYER_SCOPE_BODY_SHA256 = "2377b9ca900090493d537884ecc0906eb3e17562eb8bb686cee7480b00846117"
+EXPECTED_PLAYBOOK_LAYER_SCOPE_BODY_SHA256 = "a7c7a27c7d6e28f22d0c131d61debcc627387c0720d0e75aa7d13a352041324c"
 
 
 def _strict_typed_equal(a: Any, b: Any) -> bool:

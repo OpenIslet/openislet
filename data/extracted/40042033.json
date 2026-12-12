@@ -94,18 +94,18 @@
       "source_figure_or_table": "Abstract",
       "focal_factor_X": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
       "comparator_X0": "Single-arm or qualitative observation (no paired numeric control in sentence)",
-      "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Higher_Is_Better_Protective_Endpoint | orientation_sign=1 | unit=days]",
+      "outcome_variable_Y": "[Endpoint: Differentiation_Yield_and_Lineage_Purity | polarity=Higher_Is_Better_Protective_Endpoint | orientation_sign=1 | unit=qualitative_statement]",
       "outcome_domain": "Differentiation_Yield_and_Lineage_Purity",
-      "treatment_mean": 8.0,
+      "treatment_mean": null,
       "treatment_sd_or_sem": null,
       "treatment_n": null,
       "control_mean": null,
       "control_sd_or_sem": null,
       "control_n": null,
-      "measurement_unit": "days",
+      "measurement_unit": "qualitative_statement",
       "log_response_ratio_or_smd": null,
       "p_value": null,
-      "effect_direction": "Protective_or_Improved",
+      "effect_direction": "Neutral_or_NonInferior",
       "secretome_or_differentiation_penalty_observed": false,
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Primary_Mature_Islet",
@@ -125,7 +125,7 @@
       "direction_adjudication_method": "rule_based_heuristic",
       "dispersion_type": "Not_Reported_in_Source_Sentence",
       "n_unit": "unspecified_in_source",
-      "censoring_note": "Right-censored at last reported follow-up timepoint if graft remained functional",
+      "censoring_note": "No treatment event time reported",
       "endpoint_polarity_registry": {
         "polarity_class": "Higher_Is_Better_Protective_Endpoint",
         "orientation_sign": 1,
@@ -134,15 +134,15 @@
       "dossier_sha256": "6f25330a0130e89e33e0c50b69b9ca59dcaa8d4ffbc337df13c2eded604185fd",
       "source_span": "abstract[1141:1275]|norm=exact",
       "quote_source_dossier_pmid": "40042033",
-      "statistic_type": "single_arm_descriptive_only",
+      "statistic_type": "qualitative_statement_only",
       "contrast_metadata": {
         "intervention_label": "MAFA_NKX6_1_PDX1_BetaCell_Identity",
         "comparator_label": null,
         "endpoint_name": "Differentiation_Yield_and_Lineage_Purity",
-        "timepoint": "8 days",
+        "timepoint": "Culture up to 8 days",
         "population_or_model": "Rodent_Primary_Islet (Tier_4_Rodent_or_Xenogeneic_Only)",
-        "units": "days",
-        "contrast_type": "right_censored_followup_observation"
+        "units": "qualitative_statement",
+        "contrast_type": "qualitative_statement_only"
       }
     },
     {

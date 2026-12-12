@@ -6,9 +6,9 @@
     "baseline_schema_version": "v0.8.0",
     "baseline_release_date": "2026-11-01",
     "latest_iip": "IIP-0083",
-    "latest_decision": "DEC-165",
+    "latest_decision": "DEC-166",
     "draft_revision": "v0.8.0-iip0083",
-    "last_updated": "2026-12-11"
+    "last_updated": "2026-12-12"
   },
   "counts": {
     "ceg_studies": 1259,
@@ -397,9 +397,9 @@
           "coated_route_leak_pp": 0.0,
           "standalone_pct": 26.9961,
           "layer1_grid_rank": 1,
-          "layer1_composite_score": 0.1094,
-          "layer1_child_score": 0.1078,
-          "layer1_adult_score": 0.1109
+          "layer1_composite_score": 0.1091,
+          "layer1_child_score": 0.1075,
+          "layer1_adult_score": 0.1106
         },
         {
           "canonical_id": "B",
@@ -428,9 +428,9 @@
           "active_anti_fbr_coating": "Passive drug-free <= 3.5 um linear zwitterionic polymer brush (IIP-0072; GATE-40 pirfenidone retired; GATE-41 deucravacitinib Track-1 cold-storage contingency only)",
           "ins_l82i_retired_by_iip0072": true,
           "layer1_grid_rank": 25,
-          "layer1_composite_score": 0.0675,
-          "layer1_child_score": 0.0665,
-          "layer1_adult_score": 0.0684
+          "layer1_composite_score": 0.067,
+          "layer1_child_score": 0.0661,
+          "layer1_adult_score": 0.068
         },
         {
           "canonical_id": "X",
@@ -460,9 +460,9 @@
           "distinct_from_open_design": "Open-C / X-Open-v2 (Track 2 open-access arm)",
           "ins_l82i_retired_by_iip0072": true,
           "layer1_grid_rank": 2,
-          "layer1_composite_score": 0.1056,
-          "layer1_child_score": 0.1041,
-          "layer1_adult_score": 0.107
+          "layer1_composite_score": 0.1052,
+          "layer1_child_score": 0.1038,
+          "layer1_adult_score": 0.1067
         }
       ],
       "staged_3": [
@@ -936,7 +936,7 @@
       "grid_rule": false,
       "title_or_summary": "Installing protective TYK2 p.Pro1104Ala (rs34536443; PMID:27807284) on HLA-C-retaining Design B2 converts internal SPPTKFLEL into SAPTKFLEL with a preferred P2-Ala HLA-C anchor (28.59-65.94 nM across HLA-C*12:03, C*16:01, and C*03:04...",
       "contribution_id": "IIP-0017",
-      "decision_id": ""
+      "decision_id": "DEC-095"
     },
     {
       "id": "GY-012",
@@ -945,16 +945,16 @@
       "grid_rule": false,
       "title_or_summary": "Secreted soluble endothelial IL1R2 alone cannot outcompete membrane IL1R1 + cis IL1RAcP ternary assembly on adjacent beta cells without co-secreted soluble sIL1RAcP (PMID:22426547, PMID:20802483, PMID:12530978), and knocking out...",
       "contribution_id": "IIP-0018",
-      "decision_id": ""
+      "decision_id": "DEC-096"
     },
     {
       "id": "GY-013",
       "source_id": "OFFGRID_GUARD_005_XENO_CATALASE_UNCOATED_CAO2_PLUMES_AND_UNHYDROLYZED_MALEIMIDE_CUFF",
       "severity_level": "BLOCK",
       "grid_rule": false,
-      "title_or_summary": "Commercial bovine (UniProt P00432; 50.58% foreign 8-11mers) or fungal Aspergillus niger (P55303; 99.93% foreign 8-11mers) catalase introduces foreign xeno-antigens into a drug-free graft, uncoated edge-touching CaO2 microbeads generate...",
+      "title_or_summary": "Commercial bovine (UniProt P00432; 50.58% foreign 8-11mer peptide windows vs human proteome — in-silico sequence proxy, not whole-sequence mismatch or measured immune-response rate) or fungal Aspergillus niger (P55303; 99.93% foreign...",
       "contribution_id": "IIP-0020",
-      "decision_id": ""
+      "decision_id": "DEC-099"
     },
     {
       "id": "GY-014",
@@ -963,7 +963,7 @@
       "grid_rule": false,
       "title_or_summary": "In a closed 10 mL avascular slab at 50,000 IEQ/mL, standalone 5 g/L M101 extracellular hemoglobin holds 2.17 umol O2 (vs 5,490.6 umol from 791.5 mg CaO2) and releases only 0.19-0.28 umol above 15 mmHg (< 9 seconds of 72h demand...",
       "contribution_id": "IIP-0021",
-      "decision_id": ""
+      "decision_id": "DEC-100"
     },
     {
       "id": "GY-015",
@@ -972,7 +972,7 @@
       "grid_rule": false,
       "title_or_summary": "CD155 Ala67Thr (rs1058402) reduced primary NK lysis (0.34/0.41/0.41) on HLA-A2+ MHC-I-intact SC-beta cells (PMID:41202120) and improved bivalent CD155-Fc TIGIT/CD226 binding ratio (0.271 -> 0.804, PMID:35947095; monovalent SPR in...",
       "contribution_id": "IIP-0022",
-      "decision_id": ""
+      "decision_id": "DEC-101"
     },
     {
       "id": "GY-016",
@@ -981,7 +981,7 @@
       "grid_rule": false,
       "title_or_summary": "Mouse islet and human EndoC-betaH1 models resist canonical RIPK1/RIPK3/MLKL necroptosis (PMID:36707047, PMID:39004142, PMID:25301392), including pMLKL phosphorylation without death, whereas vascular endothelial cells can undergo...",
       "contribution_id": "IIP-0022",
-      "decision_id": ""
+      "decision_id": "DEC-101"
     },
     {
       "id": "GY-017",
@@ -990,7 +990,7 @@
       "grid_rule": false,
       "title_or_summary": "Using Cas9 double-strand breaks with large bacterial plasmids for >10 kb multigenic knock-in drives NHEJ vector-backbone capture, concatemers, and p53 selection (PMID:31570731, PMID:36008610), standard attB-in-genome Bxb1 polarity...",
       "contribution_id": "IIP-0023",
-      "decision_id": ""
+      "decision_id": "DEC-102"
     },
     {
       "id": "GY-018",
@@ -999,7 +999,7 @@
       "grid_rule": false,
       "title_or_summary": "Carrying LOT_SCOPE or ASSEMBLED_DEVICE_LOT_SCOPE measurements forward across distinct differentiation lots or device assemblies lets an untested Stage-7 lot inherit prior clonal/functional clearance despite differentiation-emergent 1q32.1...",
       "contribution_id": "IIP-0024",
-      "decision_id": ""
+      "decision_id": "DEC-103"
     },
     {
       "id": "GY-019",
@@ -1008,7 +1008,7 @@
       "grid_rule": false,
       "title_or_summary": "Comparing engineered construct arms across unblocked hPSC donor backgrounds confounds construct attribution with 5-46% inter-donor iPSC trait variance (44.35% false >25% shifts at sigma_donor = 0.20 vs 0.13% under Donor-1 paired lot...",
       "contribution_id": "IIP-0024",
-      "decision_id": ""
+      "decision_id": "DEC-103"
     },
     {
       "id": "GY-020",
@@ -1017,7 +1017,7 @@
       "grid_rule": false,
       "title_or_summary": "Gating 3D encapsulated islet oxygen competence on spatial-mean harmonic-face or shell-mean pO2 masks focal boundary hypoxia below the 15.0 mmHg GSIS floor (ordered 100-um clusters at 1,500 IEQ/cm^2 report 17.0804 mmHg spatial mean while...",
       "contribution_id": "IIP-0025",
-      "decision_id": ""
+      "decision_id": "DEC-104"
     },
     {
       "id": "GY-021",
@@ -1026,7 +1026,7 @@
       "grid_rule": false,
       "title_or_summary": "Substituting fixed dbSnp155 screening priors across 56 target-window loci misses three PASS gnomAD v4.1 WGS variants >= 0.1% in AFR/SAS/ASJ (rs142469968 CIITA 0.212% AFR, rs946359931 AAVS1 0.290% SAS with exome absent, and rs373614901...",
       "contribution_id": "IIP-0026",
-      "decision_id": ""
+      "decision_id": "DEC-105"
     },
     {
       "id": "GY-022",
@@ -1035,7 +1035,7 @@
       "grid_rule": false,
       "title_or_summary": "Knocking protective transgenes (CD47-IgV-GPI, SERPINB9, or PD-L1) into the endogenous chr11p15.5 INS 3'-UTR behind a 2,638-nt EIF4G2 (DAP5) non-canonical translation element (OQ-011) leaves the 48.58% non-beta graft compartment (alpha...",
       "contribution_id": "IIP-0026",
-      "decision_id": ""
+      "decision_id": "DEC-105"
     },
     {
       "id": "GY-023",
@@ -1044,7 +1044,7 @@
       "grid_rule": false,
       "title_or_summary": "Certifying longitudinal islet proteostasis from an optional standalone 72-h A11 dot-blot fails because A11 binds generic non-IAPP soluble oligomers (PMID:12702875) while IAPP amyloid accumulates over 4-24 weeks in human SC-islet/islet...",
       "contribution_id": "IIP-0028",
-      "decision_id": ""
+      "decision_id": "DEC-106"
     },
     {
       "id": "GY-024",
@@ -1053,7 +1053,7 @@
       "grid_rule": false,
       "title_or_summary": "Extending Stage 6-7 maturation with terminal ALK5i II / TGFb-inhibitor continuation suppresses dynamic GSIS peak ~8-9-fold (Velazco-Cruz et al. 2019 PMID:30661993 Fig. 5F), whereas Balboa et al. 2022 (PMID:35241836) and protocol companion...",
       "contribution_id": "IIP-0029",
-      "decision_id": ""
+      "decision_id": "DEC-108"
     },
     {
       "id": "GY-025",
@@ -1062,7 +1062,7 @@
       "grid_rule": false,
       "title_or_summary": "Provisional Stage-0 guardrail pending wet-lab qualification (IIP-0031; DEC-110): deploying unshielded CIITA Exon-5 HDR donors without mandatory gRNA PAM/seed co-conversion or without auditing all 8 RefSeq CIITA NM_* transcripts (plus...",
       "contribution_id": "IIP-0031",
-      "decision_id": ""
+      "decision_id": "DEC-110"
     },
     {
       "id": "GY-026",
@@ -1071,7 +1071,7 @@
       "grid_rule": false,
       "title_or_summary": "Six net-new molecular, structural, clinical, and safety-switch dead ends or compatibility holds are barred from promotion into active scored Islet-1 stacks (note: card-level curation_status='corroborated' aggregates mixed sub-item...",
       "contribution_id": "IIP-0032",
-      "decision_id": ""
+      "decision_id": "DEC-111"
     },
     {
       "id": "GY-027",
@@ -1080,7 +1080,7 @@
       "grid_rule": false,
       "title_or_summary": "Provisional Stage-0 guardrail consolidating Hurdle-4 oxygenation, packing, respirometry, and held active-hardware traps as documented closed-form off-grid cautions (note: IIP-0032 records these closed-form algebraic mass-balance...",
       "contribution_id": "IIP-0032",
-      "decision_id": ""
+      "decision_id": "DEC-111"
     },
     {
       "id": "GY-028",
@@ -1089,7 +1089,7 @@
       "grid_rule": false,
       "title_or_summary": "Three verified Stage-0 Hurdle-4 physical-geometry, respirometry, and cylindrical pre-vascularized channel traps are provisionally held out of scored Islet-1 designs and Stage-0 release protocols, extending GY-020 and GY-027 with +0.00 pp...",
       "contribution_id": "IIP-0033",
-      "decision_id": ""
+      "decision_id": "DEC-112"
     },
     {
       "id": "GY-029",
@@ -1098,7 +1098,7 @@
       "grid_rule": false,
       "title_or_summary": "Constitutive genetic pancreatic ST6GAL1 overexpression is permanently disqualified as an Islet-1 Siglec-7/-9 sialoglycan cloaking strategy (IIP-0041 / DEC-120; deterministic verification in...",
       "contribution_id": "IIP-0041",
-      "decision_id": ""
+      "decision_id": "DEC-120"
     },
     {
       "id": "GY-030",
@@ -1107,7 +1107,7 @@
       "grid_rule": false,
       "title_or_summary": "Five live pre-IND viral-safety and stress-state suicide-switch blindspots are permanently blocked across all five Islet-1 portfolio architectures (IIP-0043 / DEC-122; deterministic replay in...",
       "contribution_id": "IIP-0043",
-      "decision_id": ""
+      "decision_id": "DEC-122"
     },
     {
       "id": "GY-031",
@@ -1116,7 +1116,7 @@
       "grid_rule": false,
       "title_or_summary": "Four Route-1 CaO2 oxygenation qualification shortcuts are permanently blocked strictly across CaO2-bearing Route 1 assemblies in Designs A and X (Design B carries no CaO2; IIP-0045 / DEC-125; deterministic 3D FVM and lot-gate replay in...",
       "contribution_id": "IIP-0045",
-      "decision_id": ""
+      "decision_id": "DEC-125"
     },
     {
       "id": "GY-032",
@@ -1125,7 +1125,7 @@
       "grid_rule": false,
       "title_or_summary": "Crediting IL1R1/IL1RN and FAS blockade with full bystander-cytokine protection while STAT1 (GY-001) and TNFRSF1A (GY-016) remain intact, or testing TNF-alpha only inside pooled triple-cytokine (IL-1beta + TNF-alpha + IFN-gamma; Playbook...",
       "contribution_id": "IIP-0049",
-      "decision_id": ""
+      "decision_id": "DEC-129"
     },
     {
       "id": "GY-033",
@@ -1150,9 +1150,9 @@
       "source_id": "OFFGRID_GUARD_025_MINIPROTEIN_PK_COLLAPSE_CONVERGED_SHIELD_SELECTIVITY_UNGATED_PE4MAX_AND_UNPRUNED_CUFF_TRAPS",
       "severity_level": "BLOCK",
       "grid_rule": false,
-      "title_or_summary": "Five red-team-verified prospective Stage-0 biologics, prime-editing, inverse-vaccine, and acellular-cuff dead ends are permanently blocked across OpenIslet v0.9.0 (provisional next-free IIP-0057 / DEC-138 / GATE-36 / GY-035 in staging...",
+      "title_or_summary": "Five red-team-verified prospective Stage-0 biologics, prime-editing, inverse-vaccine, and acellular-cuff dead ends are permanently blocked across OpenIslet v0.9.0 (canonical folded-in IIP-0057 / DEC-138 / GATE-36 / GY-035; staged...",
       "contribution_id": "IIP-0057",
-      "decision_id": ""
+      "decision_id": "DEC-138"
     },
     {
       "id": "GY-036",
@@ -1237,18 +1237,18 @@
     }
   ],
   "source_sha256": {
-    "data/extracted/context_evidence_graph_v1.json": "b825f6baf8de9e2ec90bfe51ae3bc65658f0533ce7002587bbb399795c971c37",
-    "data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json": "1363a366605af0c74db4e5fc8ff876a4d7f9d5bb67c59ee5b50796c4e4001b7e",
-    "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
-    "data/extracted/layer3_structural_verification_atlas.json": "5647f213e48c592bc565321e7612d30288fe12ebe5194a7f2c6147511a8e41e1",
+    "data/extracted/context_evidence_graph_v1.json": "3a94dfe0fa3a69556628800001adf6868f2a10172076a1413549b69aa95db697",
+    "data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json": "bc01f8dc3bbd845805eefece75275b03ff11851d41ea50d095f934277b4cec79",
+    "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea",
+    "data/extracted/layer3_structural_verification_atlas.json": "1c560495fe19a5227b8d352b798543d816914c5c66b95968ec9bda58419c5f2f",
     "data/extracted/phase1_megawave_receipt.json": "00632b86f0f4b183f52a657668358cce3310889ff92084cf38a6a05806b6af3c",
-    "data/extracted/receipt_iip0069.json": "242512731f75a337975d46cc8fa2f614f7896cb2702bb77396def41b2052ec72",
-    "data/extracted/receipt_iip0072.json": "1f4f095edd25a65847b1fcebd41839b12200c5ee97824cb626b489757bb701ae",
+    "data/extracted/receipt_iip0069.json": "9e69f889b96e7eeff37fafa3cf7a66b94a4d6794b5cf757fe6404b69574895ad",
+    "data/extracted/receipt_iip0072.json": "75a2e042ec94ab2ea2d0e1a6a317e7feb8b8eaa47b56d835e0930182a02427f1",
     "data/extracted/ws3_public_section9p1_metadata.json": "24582cbe37dd243bc879eb844d41382951940962b8c2ecdd1e9f31abd0af7d7f",
     "data/extracted/ws6_4a_openv3_results.json": "613bc7b28f07bbaddc9cb27c03965f514d10e1d9402ccd56ce17e93c613a34c6",
     "data/extracted/ws7_open80_receipt.json": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
-    "data/graveyard/idea_graveyard_v0.5.json": "b0f8ea137bfdd2fb69f14928dd708d7e338549d176e80bd614fddcd16cdcf820",
-    "data/protocols/stage0_master_gate_topology_v0.9.1.json": "07a90fa48dae78cea2c0af4a8c3d137c8a812355fd40fc63ed4fd7c41dc8488a",
+    "data/graveyard/idea_graveyard_v0.5.json": "fd87b654718567fd5e8d25093e748065459bd4115241f14b8af458f2c2d234b1",
+    "data/protocols/stage0_master_gate_topology_v0.9.1.json": "723743cb157bf736e25e8cc85cbd01b266b06cd7e869c64b647b85bf4cb4ffac",
     "data/protocols/wave6_canonical_arm_manifest.json": "0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235"
   }
 }

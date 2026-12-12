@@ -17,7 +17,8 @@
       "Pillar2_Immune_Cloaking_Autoantigen_Neoantigen_Stealth",
       "Pillar3_Intrinsic_BetaCell_Genetic_Resilience_Amyloid_Viral"
     ],
-    "max_biological_fidelity_tier": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"
+    "max_biological_fidelity_tier": "Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture",
+    "evidence_scope_limits": "CHIMERIC_EFFECTOR_REPORTER_PROVENANCE: Human MEL1 hESC-derived HLA-A*02:01 sBCs co-cultured with immortalized murine 5KC T-cell hybridoma transductants expressing human T1D donor TCR alpha/beta (secreting mouse IL-2); all 8 extracted Figs 1-3 effects are Neutral_or_NonInferior (0.0 directional weight)."
   },
   "screening_decision": {
     "included": true,
@@ -154,7 +155,7 @@
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Stage4_PancreaticProgenitor_PDX1_NKX6_1",
         "Z2_genetic_background_and_allelic_dose": "hESC",
-        "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
+        "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity [Chimeric effector: human T1D TCR alpha/beta in murine 5KC T-cell hybridoma reporter]",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
@@ -187,7 +188,8 @@
         "population_or_model": "hESC (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
-      }
+      },
+      "effect_notes": "CHIMERIC_EFFECTOR_REPORTER_PROVENANCE: Human MEL1 hESC-derived HLA-A*02:01 sBCs co-cultured with immortalized murine 5KC T-cell hybridoma transductants expressing human T1D donor TCR alpha/beta (secreting mouse IL-2); all 8 extracted Figs 1-3 effects are Neutral_or_NonInferior (0.0 directional weight)."
     },
     {
       "effect_id": "pmid36497105_eff2",
@@ -210,7 +212,7 @@
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Stage4_PancreaticProgenitor_PDX1_NKX6_1",
         "Z2_genetic_background_and_allelic_dose": "hESC",
-        "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
+        "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity [Chimeric effector: human T1D TCR alpha/beta in murine 5KC T-cell hybridoma reporter]",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
@@ -243,7 +245,8 @@
         "population_or_model": "hESC (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
-      }
+      },
+      "effect_notes": "CHIMERIC_EFFECTOR_REPORTER_PROVENANCE: Human MEL1 hESC-derived HLA-A*02:01 sBCs co-cultured with immortalized murine 5KC T-cell hybridoma transductants expressing human T1D donor TCR alpha/beta (secreting mouse IL-2); all 8 extracted Figs 1-3 effects are Neutral_or_NonInferior (0.0 directional weight)."
     },
     {
       "effect_id": "pmid36497105_eff3",
@@ -266,7 +269,7 @@
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Stage4_PancreaticProgenitor_PDX1_NKX6_1",
         "Z2_genetic_background_and_allelic_dose": "hESC",
-        "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
+        "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity [Chimeric effector: human T1D TCR alpha/beta in murine 5KC T-cell hybridoma reporter]",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
@@ -299,7 +302,8 @@
         "population_or_model": "hESC (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
-      }
+      },
+      "effect_notes": "CHIMERIC_EFFECTOR_REPORTER_PROVENANCE: Human MEL1 hESC-derived HLA-A*02:01 sBCs co-cultured with immortalized murine 5KC T-cell hybridoma transductants expressing human T1D donor TCR alpha/beta (secreting mouse IL-2); all 8 extracted Figs 1-3 effects are Neutral_or_NonInferior (0.0 directional weight)."
     },
     {
       "effect_id": "pmid36497105_eff4",
@@ -322,7 +326,7 @@
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Stage4_PancreaticProgenitor_PDX1_NKX6_1",
         "Z2_genetic_background_and_allelic_dose": "hESC",
-        "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
+        "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity [Chimeric effector: human T1D TCR alpha/beta in murine 5KC T-cell hybridoma reporter]",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
@@ -355,7 +359,8 @@
         "population_or_model": "hESC (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
-      }
+      },
+      "effect_notes": "CHIMERIC_EFFECTOR_REPORTER_PROVENANCE: Human MEL1 hESC-derived HLA-A*02:01 sBCs co-cultured with immortalized murine 5KC T-cell hybridoma transductants expressing human T1D donor TCR alpha/beta (secreting mouse IL-2); all 8 extracted Figs 1-3 effects are Neutral_or_NonInferior (0.0 directional weight)."
     },
     {
       "effect_id": "pmid36497105_eff5",
@@ -378,7 +383,7 @@
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Stage4_PancreaticProgenitor_PDX1_NKX6_1",
         "Z2_genetic_background_and_allelic_dose": "hESC",
-        "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
+        "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity [Chimeric effector: human T1D TCR alpha/beta in murine 5KC T-cell hybridoma reporter]",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
@@ -411,7 +416,8 @@
         "population_or_model": "hESC (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
-      }
+      },
+      "effect_notes": "CHIMERIC_EFFECTOR_REPORTER_PROVENANCE: Human MEL1 hESC-derived HLA-A*02:01 sBCs co-cultured with immortalized murine 5KC T-cell hybridoma transductants expressing human T1D donor TCR alpha/beta (secreting mouse IL-2); all 8 extracted Figs 1-3 effects are Neutral_or_NonInferior (0.0 directional weight)."
     },
     {
       "effect_id": "pmid36497105_eff6",
@@ -434,7 +440,7 @@
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Stage4_PancreaticProgenitor_PDX1_NKX6_1",
         "Z2_genetic_background_and_allelic_dose": "hESC",
-        "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
+        "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity [Chimeric effector: human T1D TCR alpha/beta in murine 5KC T-cell hybridoma reporter]",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
@@ -467,7 +473,8 @@
         "population_or_model": "hESC (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
-      }
+      },
+      "effect_notes": "CHIMERIC_EFFECTOR_REPORTER_PROVENANCE: Human MEL1 hESC-derived HLA-A*02:01 sBCs co-cultured with immortalized murine 5KC T-cell hybridoma transductants expressing human T1D donor TCR alpha/beta (secreting mouse IL-2); all 8 extracted Figs 1-3 effects are Neutral_or_NonInferior (0.0 directional weight)."
     },
     {
       "effect_id": "pmid36497105_eff7",
@@ -490,7 +497,7 @@
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Stage4_PancreaticProgenitor_PDX1_NKX6_1",
         "Z2_genetic_background_and_allelic_dose": "hESC",
-        "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
+        "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity [Chimeric effector: human T1D TCR alpha/beta in murine 5KC T-cell hybridoma reporter]",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
@@ -523,7 +530,8 @@
         "population_or_model": "hESC (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
-      }
+      },
+      "effect_notes": "CHIMERIC_EFFECTOR_REPORTER_PROVENANCE: Human MEL1 hESC-derived HLA-A*02:01 sBCs co-cultured with immortalized murine 5KC T-cell hybridoma transductants expressing human T1D donor TCR alpha/beta (secreting mouse IL-2); all 8 extracted Figs 1-3 effects are Neutral_or_NonInferior (0.0 directional weight)."
     },
     {
       "effect_id": "pmid36497105_eff8",
@@ -546,7 +554,7 @@
       "conditioning_context_Z": {
         "Z1_developmental_stage_and_timing": "Stage4_PancreaticProgenitor_PDX1_NKX6_1",
         "Z2_genetic_background_and_allelic_dose": "hESC",
-        "Z3_immune_effector_and_stressor_pathway": "Cytokine_IFN_NFkB_or_ER_Stress_Survival",
+        "Z3_immune_effector_and_stressor_pathway": "Cytokine_IFN_NFkB_or_ER_Stress_Survival [Chimeric effector: human T1D TCR alpha/beta in murine 5KC T-cell hybridoma reporter]",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
         "Z6_microenvironment_oxygen_and_vascular_niche": "InVitro_Only",
@@ -579,7 +587,8 @@
         "population_or_model": "hESC (Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture)",
         "units": "qualitative_statement",
         "contrast_type": "qualitative_statement_only"
-      }
+      },
+      "effect_notes": "CHIMERIC_EFFECTOR_REPORTER_PROVENANCE: Human MEL1 hESC-derived HLA-A*02:01 sBCs co-cultured with immortalized murine 5KC T-cell hybridoma transductants expressing human T1D donor TCR alpha/beta (secreting mouse IL-2); all 8 extracted Figs 1-3 effects are Neutral_or_NonInferior (0.0 directional weight)."
     }
   ],
   "effect_modifier_interactions": [

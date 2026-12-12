@@ -774,6 +774,9 @@ def build_target_evidence_profiles(studies: list[dict], omics: dict) -> dict:
                 "gof_signed_lrr_weighted_sum": 0.0,
                 "gof_signed_lrr_weight_total": 0.0,
                 "supporting_pmids": [],
+                "arm_mentioned_pmids": [],
+                "n_arm_mentioned_empirical_studies": 0,
+                "zero_mass_excluded_effects_count": 0,
                 "counter_evidence_pmids": [],
             }
 
@@ -812,6 +815,114 @@ def build_target_evidence_profiles(studies: list[dict], omics: dict) -> dict:
     for g in all_study_genes:
         ensure_gene(g)
 
+    # R2-SCORE-01, R2-SCORE-04 & R2-EARLY-01: Known non-empirical reviews, computational models, and non-interventional observational cohorts
+    _KNOWN_NONEMPIRICAL_REVIEW_PMIDS = frozenset({"19203089", "33299929", "36884282", "40987274"})
+    _KNOWN_COMPUTATIONAL_NONEMPIRICAL_PMIDS = frozenset({"39266581", "39919147"})
+    _KNOWN_OBSERVATIONAL_NON_INTERVENTIONAL_PMIDS = frozenset({"19641142", "33042009", "24584071", "41020949"})
+    _HUMAN_FOCAL_ARM_CLASSES = frozenset({
+        "hESC", "iPSC_healthy_donor", "iPSC_T1D_or_LADA_patient", "CiPSC_chemically_induced",
+        "hPSC_Derived_Unspecified_Line", "Primary_Human_Islet", "EndoC_betaH1_or_H2_H3",
+    })
+    _GENERIC_PATHWAY_LABEL_RE = re.compile(
+        r"\b[A-Za-z0-9]+_[A-Za-z0-9_]+(?:Inflammasome|Axis|Pathway|Challenge|Identity|Coupling|Scaffolds|Attack|Checkpoint|Protection|Stealth|Shield|Block)\b",
+        flags=re.IGNORECASE,
+    )
+    _BRACKETED_READOUT_TAG_RE = re.compile(r"\[[A-Za-z0-9_-]{2,15}\]")
+
+    def _resolve_observation_fidelity_weight(
+        eff_obj: dict,
+        arm_by_id_map: dict[str, dict],
+        study_w: float,
+    ) -> float:
+        """R2-SCORE-03: Resolve typed observation fidelity weight without silently inheriting study-max on mouse/in-vitro free-text Z8."""
+        typed_tier = eff_obj.get("observation_fidelity_tier")
+        if typed_tier == "No_direct_specimen_observation":
+            return 0.0
+        if isinstance(typed_tier, str) and typed_tier in FIDELITY_WEIGHTS:
+            return min(study_w, FIDELITY_WEIGHTS[typed_tier])
+        ctx_raw = (eff_obj.get("conditioning_context_Z") or {}).get("Z8_species_age_and_sex_context")
+        if ctx_raw == "No_direct_specimen_observation":
+            return 0.0
+        if isinstance(ctx_raw, str) and ctx_raw in FIDELITY_WEIGHTS:
+            inferred_w = FIDELITY_WEIGHTS[ctx_raw]
+        else:
+            # Free-text Z8: inspect focal arm cell_source_class and Z8 species/assay cues instead of blind study-max fallback
+            inferred_w = study_w
+            focal_arm = arm_by_id_map.get(str(eff_obj.get("focal_arm_id") or ""))
+            arm_src = str(((focal_arm or {}).get("gate1_substrate_and_differentiation") or {}).get("cell_source_class") or "")
+            if arm_src.startswith(("Rodent_", "Porcine_")):
+                inferred_w = min(inferred_w, FIDELITY_WEIGHTS["Tier_4_Rodent_or_Xenogeneic_Only"])
+            ctx_l = str(ctx_raw or "").lower()
+            if ctx_l:
+                has_humanized_or_nhp = any(
+                    k in ctx_l
+                    for k in ("humanized", "hu-pbmc", "nsg", "scid", "blt mice", "rhesus", "cynomolgus", "macaque", "non-human primate", "nonhuman primate")
+                )
+                has_human_cell = (
+                    arm_src in _HUMAN_FOCAL_ARM_CLASSES
+                    or any(
+                        k in ctx_l
+                        for k in ("human", "patient", "cadaveric", "hesc", "hipsc", "ipsc", "sc-islet", "sc-beta", "endoc")
+                    )
+                )
+                has_rodent_only = any(
+                    k in ctx_l
+                    for k in ("mice", "mouse", "murine", "rat", "rats", "rodent", "nod", "akita", "c57bl", "balb/c", "min6", "nit-1", "ins-1")
+                ) and not has_humanized_or_nhp and not has_human_cell
+                if has_rodent_only:
+                    inferred_w = min(inferred_w, FIDELITY_WEIGHTS["Tier_4_Rodent_or_Xenogeneic_Only"])
+                elif any(
+                    k in ctx_l
+                    for k in ("co-culture", "coculture", "in vitro", "primary human nk", "human primary nk", "primary human pbmc")
+                ) and not any(k in ctx_l for k in ("in vivo", "clinical trial", "recipient", "implanted", "transplanted", "mice", "mouse", "rhesus", "macaque")):
+                    inferred_w = min(inferred_w, FIDELITY_WEIGHTS["Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture"])
+        # Always enforce focal arm rodent/porcine cap even if Z8 was missing
+        focal_arm = arm_by_id_map.get(str(eff_obj.get("focal_arm_id") or ""))
+        arm_src = str(((focal_arm or {}).get("gate1_substrate_and_differentiation") or {}).get("cell_source_class") or "")
+        if arm_src.startswith(("Rodent_", "Porcine_")):
+            inferred_w = min(inferred_w, FIDELITY_WEIGHTS["Tier_4_Rodent_or_Xenogeneic_Only"])
+        return min(study_w, inferred_w)
+
+    def _classify_arm_edit_direction(edit_types: set[str], pert_classes: set[str]) -> str | None:
+        """R2-SCORE-05: Map exact edit_modality / perturbation_class enums without matching 'KO' inside 'Without_KO'."""
+        norm_ets = {str(x).strip().upper() for x in edit_types if str(x).strip()}
+        norm_pcs = {str(x).strip().upper() for x in pert_classes if str(x).strip()}
+        is_gof = bool(
+            norm_ets & {
+                "ENDOGENOUS_LOCUS_KI_WITHOUT_KO",
+                "LENTIVIRAL_OR_TRANSPOSON_OE",
+                "SAFEHARBOR_KI_AAVS1_GAPDH_CLYBL",
+                "CRISPRA_ACTIVATION",
+                "TRANSIENT_MRNA_OR_SURFACE_TETHERING",
+            }
+            or norm_pcs & {"GAIN_OF_FUNCTION_OE_OR_KI", "GAIN_OF_FUNCTION_OR_TRANSGENIC_ARMORING"}
+            or any(
+                any(tok in et for tok in ("OVEREXPRESSION", "KNOCKIN", "KNOCK-IN", "_KI_WITHOUT_KO", "TRANSGENE", "GAIN"))
+                for et in norm_ets
+            )
+        )
+        # Strip 'WITHOUT_KO' so negated labels never trigger KO
+        sanitized_ets = [et.replace("WITHOUT_KO", "") for et in norm_ets]
+        is_ko = bool(
+            norm_pcs & {"LOSS_OF_FUNCTION_KO_OR_KD"}
+            or any(
+                any(tok in et for tok in ("KNOCKOUT", "CRISPR_CAS9_KO", "CRISPR_CAS12A_MULTIPLEX_KO", "CRISPR_CAS12B_MULTIPLEX_KO", "DELETION", "SHRNA", "LOSS", "INHIBITOR"))
+                or bool(re.search(r"(?:^|_)KO(?:$|_)", et))
+                for et in sanitized_ets
+            )
+            or (
+                any(any(tok in et for tok in ("BASEEDIT", "PRIMEEDIT")) for et in sanitized_ets)
+                and not is_gof
+            )
+        )
+        if is_gof and not is_ko:
+            return "GOF_OE"
+        if is_ko and not is_gof:
+            return "KO_LOF"
+        return None
+
+    scored_typed_pmids_by_gene: dict[str, set[str]] = {}
+
     ordered_studies = sorted(
         studies, key=lambda d: str(d.get("study_metadata", {}).get("pmid", ""))
     )
@@ -819,14 +930,25 @@ def build_target_evidence_profiles(studies: list[dict], omics: dict) -> dict:
         meta = doc.get("study_metadata", {})
         pmid = str(meta.get("pmid", ""))
         src_type = meta.get("source_text_type", "")
+        excl_reason = str((doc.get("screening_decision") or {}).get("exclusion_reason") or "").lower()
+        scope_limits = str(meta.get("evidence_scope_limits") or "")
         is_project_summary = src_type == "Project_Summary"
         is_citation_only = src_type == "Citation_Only_No_Abstract_Indexed"
-        is_review = src_type == "Review_or_Commentary"
+        is_review = (
+            src_type == "Review_or_Commentary"
+            or "review" in excl_reason
+            or pmid in _KNOWN_NONEMPIRICAL_REVIEW_PMIDS
+        )
+        is_non_empirical_computational = (
+            scope_limits.startswith("NON_EMPIRICAL_COMPUTATIONAL_")
+            or pmid in _KNOWN_COMPUTATIONAL_NONEMPIRICAL_PMIDS
+        )
         is_superseded_preprint = (
             src_type == "Preprint_Superseded_By_Peer_Reviewed"
             or bool(meta.get("superseded_by_pmid"))
         )
         arms_list = doc.get("arms", [])
+        arm_by_id = {str(a.get("arm_id") or ""): a for a in arms_list if isinstance(a, dict)}
         _conditioning_tokens = (
             "lymphodeplet", "fludarabine", "cyclophosphamide", "flu/cy",
             "bendamustine", "myeloablat", "total body irradiation",
@@ -880,6 +1002,7 @@ def build_target_evidence_profiles(studies: list[dict], omics: dict) -> dict:
             or is_citation_only
             or is_superseded_preprint
             or is_review
+            or is_non_empirical_computational
             or is_confounded_nonislet_conditioned
             or is_nonislet_vascular_endothelial_mhc
         )
@@ -891,6 +1014,7 @@ def build_target_evidence_profiles(studies: list[dict], omics: dict) -> dict:
 
         study_genes = set()
         study_gene_edit_types: dict[str, set[str]] = {}
+        study_gene_pert_classes: dict[str, set[str]] = {}
         for arm in doc.get("arms", []):
             for ed in arm.get("gate2_3_4_genetic_and_epitope_edits", []):
                 raw_g = str(ed.get("gene_symbol_hgnc") or "")
@@ -898,10 +1022,13 @@ def build_target_evidence_profiles(studies: list[dict], omics: dict) -> dict:
                     study_genes.add(g)
                     ensure_gene(g)
                     et = str(ed.get("edit_modality") or ed.get("edit_type") or "").strip()
+                    pc = str(ed.get("perturbation_class") or "").strip()
                     if et:
                         study_gene_edit_types.setdefault(g, set()).add(et)
                         if et not in target_stats[g]["arm_edit_modalities_observed"]:
                             target_stats[g]["arm_edit_modalities_observed"].append(et)
+                    if pc:
+                        study_gene_pert_classes.setdefault(g, set()).add(pc)
 
         for g in study_genes:
             st = target_stats[g]
@@ -912,37 +1039,43 @@ def build_target_evidence_profiles(studies: list[dict], omics: dict) -> dict:
                 st["n_citation_only_records_excluded_from_weights"] += 1
             elif is_superseded_preprint:
                 st["n_superseded_preprint_records_excluded_from_weights"] += 1
-            elif is_review:
+            elif is_review or is_non_empirical_computational:
                 st["n_review_records_excluded_from_weights"] += 1
             elif is_confounded_nonislet_conditioned or is_nonislet_vascular_endothelial_mhc:
                 st["n_confounded_nonislet_records_excluded_from_weights"] += 1
             else:
-                st["n_empirical_studies"] += 1
+                st["n_arm_mentioned_empirical_studies"] += 1
             if is_human:
                 st["n_human_tier1_to_3_studies"] += 1
             else:
                 st["n_rodent_tier4_studies"] += 1
-            if pmid and not is_non_weighted_record and pmid not in st["supporting_pmids"]:
-                st["supporting_pmids"].append(pmid)
+            if pmid and not is_non_weighted_record and pmid not in st["arm_mentioned_pmids"]:
+                st["arm_mentioned_pmids"].append(pmid)
 
         study_effs = doc.get("atomic_effects", [])
         n_effs_in_study = max(1, len(study_effs))
-        # Citation_Only_No_Abstract_Indexed (42430558), Project_Summary, and Preprint_Superseded_By_Peer_Reviewed (40832357 -> 41202120) are excluded from quantitative evidence weights (A02/A08/A10 + IIP-0040)
-        eff_weight = 0.0 if is_non_weighted_record else (0.12 * w) / float(n_effs_in_study)
-
+        # Citation_Only_No_Abstract_Indexed (42430558), Project_Summary, Preprint_Superseded_By_Peer_Reviewed,
+        # Review_or_Commentary, and Non-Empirical Computational simulations are excluded from quantitative weights.
         marker_readout_genes = {"INS", "GCG", "SST", "CHGA", "NKX6-1", "PDX1", "MAFA"}
         for eff in study_effs:
+            # R2-SCORE-03: Typed / arm-grounded / free-text-guarded observation fidelity weight
+            effect_w = _resolve_observation_fidelity_weight(eff, arm_by_id, w)
+            eff_weight = 0.0 if is_non_weighted_record else (0.12 * effect_w) / float(n_effs_in_study)
             focal_only = eff.get("focal_factor_X") or ""
-            focal_only_upper = focal_only.upper()
+            # R2-SCORE-02: Strip bracketed readout tags (e.g. [INS], [HLA-C]) and generic snake_case pathway labels
+            # before matching intervened target genes so readout/pathway labels never earn genetic edit credit.
+            focal_clean = _GENERIC_PATHWAY_LABEL_RE.sub(" ", _BRACKETED_READOUT_TAG_RE.sub(" ", focal_only))
+            focal_clean_upper = focal_clean.upper()
             q_str = eff.get("verbatim_evidence_quote") or ""
             for field_name, field_text in (("focal_factor_X", focal_only), ("verbatim_evidence_quote", q_str)):
                 if "[REDACTED_NON_OA_EXCERPT:" in field_text or "[REDACTED_CONSERVATIVE_EXCERPT:" in field_text:
                     declared_field = re.search(r"\bfield=([A-Za-z0-9_]+)", field_text)
                     if not validate_public_excerpt_token(field_text, expected_pmid=pmid) or declared_field is None or declared_field[1] != field_name:
                         raise ValueError(f"{pmid}:{eff.get('effect_id')}: invalid source-bound opaque {field_name}")
-            fx = focal_only + " " + q_str
+            fx = focal_clean + " " + q_str
             fx_upper = fx.upper()
-            redacted_genes_matches = re.findall(r"\bgenes=([A-Za-z0-9_,-]+)", fx) if ("[REDACTED_NON_OA_EXCERPT:" in fx or "[REDACTED_CONSERVATIVE_EXCERPT:" in fx) else []
+            raw_fx = focal_only + " " + q_str
+            redacted_genes_matches = re.findall(r"\bgenes=([A-Za-z0-9_,-]+)", raw_fx) if ("[REDACTED_NON_OA_EXCERPT:" in raw_fx or "[REDACTED_CONSERVATIVE_EXCERPT:" in raw_fx) else []
             if redacted_genes_matches:
                 g_tag_val = redacted_genes_matches[-1]
                 matched_genes = set()
@@ -950,23 +1083,30 @@ def build_target_evidence_profiles(studies: list[dict], omics: dict) -> dict:
                     for g_tok in g_tag_val.split(","):
                         g_tok = g_tok.strip()
                         if g_tok:
-                            # Opaque metadata permits the same public aliases
-                            # as source text. Preserve the target identity and
-                            # deduplicate aliases before accumulating evidence.
                             g_tok = alias_map.get(g_tok, g_tok)
                             ensure_gene(g_tok)
                             matched_genes.add(g_tok)
             else:
                 matched_genes = set()
+                # Check if focal_only was exclusively a generic pathway label with no arm-edited genes
+                focal_is_pure_pathway_label = bool(
+                    focal_only.strip()
+                    and not focal_clean.strip()
+                    and _GENERIC_PATHWAY_LABEL_RE.search(focal_only)
+                )
                 for g in list(target_stats.keys()):
-                    text_for_g = focal_only if (g in marker_readout_genes and g not in study_genes) else fx
-                    text_for_g_upper = focal_only_upper if (g in marker_readout_genes and g not in study_genes) else fx_upper
+                    if focal_is_pure_pathway_label and g not in study_genes:
+                        continue
+                    text_for_g = focal_clean if (g in marker_readout_genes and g not in study_genes) else fx
+                    text_for_g_upper = focal_clean_upper if (g in marker_readout_genes and g not in study_genes) else fx_upper
                     if g.upper() in text_for_g_upper:
                         if MATCH(g, text_for_g, text_for_g_upper):
                             matched_genes.add(g)
                 for alias, canonical in alias_map.items():
-                    text_for_a = focal_only if (canonical in marker_readout_genes and canonical not in study_genes) else fx
-                    text_for_a_upper = focal_only_upper if (canonical in marker_readout_genes and canonical not in study_genes) else fx_upper
+                    if focal_is_pure_pathway_label and canonical not in study_genes:
+                        continue
+                    text_for_a = focal_clean if (canonical in marker_readout_genes and canonical not in study_genes) else fx
+                    text_for_a_upper = focal_clean_upper if (canonical in marker_readout_genes and canonical not in study_genes) else fx_upper
                     if alias in text_for_a_upper:
                         if AMATCH(alias, text_for_a, text_for_a_upper):
                             ensure_gene(canonical)
@@ -982,14 +1122,14 @@ def build_target_evidence_profiles(studies: list[dict], omics: dict) -> dict:
                 lrr = _finite_real(lrr, f"{pmid}:{eff.get('effect_id')} LRR")
             orient_sign = _effect_orientation(eff)
 
-            redacted_pert_matches = re.findall(r"\bpert=(GOF_OE|KO_LOF|BOTH|NONE)\b", fx) if ("[REDACTED_NON_OA_EXCERPT:" in fx or "[REDACTED_CONSERVATIVE_EXCERPT:" in fx) else []
+            redacted_pert_matches = re.findall(r"\bpert=(GOF_OE|KO_LOF|BOTH|NONE)\b", raw_fx) if ("[REDACTED_NON_OA_EXCERPT:" in raw_fx or "[REDACTED_CONSERVATIVE_EXCERPT:" in raw_fx) else []
             if redacted_pert_matches:
                 p_tag_val = redacted_pert_matches[-1]
                 has_explicit_gof_tokens = p_tag_val in ("GOF_OE", "BOTH")
                 has_explicit_ko_tokens = p_tag_val in ("KO_LOF", "BOTH")
             else:
                 has_explicit_gof_tokens = any(
-                    tok in focal_only_upper or tok in fx_upper
+                    tok in focal_clean_upper or tok in fx_upper
                     for tok in (
                         "OVEREXPRESSION", "OVEREXPRESS", "KNOCK-IN", "KNOCKIN", "TRANSGENE",
                         "TRANSGENIC", "ECTOPIC", "LENTIVIRAL", "GAIN-OF-FUNCTION", "GAIN OF FUNCTION",
@@ -997,7 +1137,7 @@ def build_target_evidence_profiles(studies: list[dict], omics: dict) -> dict:
                     )
                 )
                 has_explicit_ko_tokens = any(
-                    tok in focal_only_upper or tok in fx_upper
+                    tok in focal_clean_upper or tok in fx_upper
                     for tok in (
                         "KNOCKOUT", " KO ", " KO,", " KO.", "-/-", "−/−", "DEFICIENT", "DEFICIENCY",
                         "DELETION", "NULL", "ABLATION", "SILENCING", "SHRNA", "SIRNA", "LOSS-OF-FUNCTION",
@@ -1005,30 +1145,62 @@ def build_target_evidence_profiles(studies: list[dict], omics: dict) -> dict:
                     )
                 )
 
+            # R2-SCORE-05: Detect multi-component mixed-direction effects (e.g. B2M-/- CIITA-/- CD47+)
+            # so '-/-' from B2M/CIITA is NEVER broadcast onto CD47+!
+            has_mixed_ko_and_plus = bool(
+                re.search(r"(?:-/-|−/−|\bKO\b)", focal_clean_upper)
+                and re.search(r"\b(?:CD47|HLA-E|CD274|PD-L1|SERPINB9|TNFAIP3)\+", focal_clean_upper)
+            )
+
             for g in matched_genes:
                 st = target_stats[g]
-                if pmid and not is_non_weighted_record and pmid not in st["supporting_pmids"]:
-                    st["supporting_pmids"].append(pmid)
+                g_arm_dir = _classify_arm_edit_direction(
+                    study_gene_edit_types.get(g, set()),
+                    study_gene_pert_classes.get(g, set()),
+                )
+                g_local_plus = bool(re.search(rf"(?<![A-Z0-9]){re.escape(g.upper())}\+", focal_clean_upper))
+                g_local_ko = bool(
+                    re.search(
+                        rf"(?<![A-Z0-9]){re.escape(g.upper())}\s*(?:-/-|−/−|\bKO\b|KNOCKOUT|NULL|DEFICIENT|DELETION)",
+                        focal_clean_upper,
+                    )
+                )
 
-                arm_ets = " ".join(sorted(study_gene_edit_types.get(g, set()))).upper()
-                is_gof_default = st.get("default_perturbation_direction") == "Gain_of_Function_or_KnockIn"
-                if has_explicit_gof_tokens and not has_explicit_ko_tokens:
+                # R2-EARLY-01: Observational non-interventional pathology / human germline variant association studies
+                # must NEVER receive engineered KO_LOF or GOF_OE intervention credit.
+                is_obs_non_interventional = (
+                    pmid in _KNOWN_OBSERVATIONAL_NON_INTERVENTIONAL_PMIDS
+                    or scope_limits.startswith("TIER1_OBSERVATIONAL_")
+                    or "non-interventional" in focal_clean.lower()
+                )
+                if is_obs_non_interventional:
+                    pert_dir = "ASSOCIATIONAL_OR_UNTYPED"
+                # R2-SCORE-05: Quarantine multi-component mixed-direction combo targets whose direction conflicts with text KO tokens
+                elif has_mixed_ko_and_plus and (g_local_plus or g_arm_dir == "GOF_OE") and not g_local_ko:
+                    pert_dir = "ASSOCIATIONAL_OR_UNTYPED"
+                elif g_arm_dir is not None and not (
+                    (has_explicit_gof_tokens and not has_explicit_ko_tokens and g_arm_dir == "KO_LOF")
+                    or (has_explicit_ko_tokens and not has_explicit_gof_tokens and g_arm_dir == "GOF_OE" and not g_local_ko)
+                ):
+                    pert_dir = g_arm_dir
+                elif has_explicit_gof_tokens and not has_explicit_ko_tokens:
                     pert_dir = "GOF_OE"
                 elif has_explicit_ko_tokens and not has_explicit_gof_tokens:
-                    pert_dir = "KO_LOF"
-                elif any(
-                    t in arm_ets
-                    for t in (
-                        "OVEREXPRESSION", "KNOCKIN", "KNOCK-IN", "TRANSGENE", "GAIN",
-                        "LENTIVIRAL_OR_TRANSPOSON_OE", "SAFEHARBOR_KI_AAVS1_GAPDH_CLYBL",
-                        "CRISPRA_ACTIVATION", "TRANSIENT_MRNA_OR_SURFACE_TETHERING",
-                    )
-                ) and not any(t in arm_ets for t in ("KNOCKOUT", "CRISPR_CAS9_KO", "CRISPR_CAS12A_MULTIPLEX_KO", "CRISPR_CAS12B_MULTIPLEX_KO", "DELETION", "LOSS")):
-                    pert_dir = "GOF_OE"
-                elif any(t in arm_ets for t in ("KNOCKOUT", "KO", "DELETION", "BASEEDIT", "PRIMEEDIT", "SHRNA", "LOSS")):
-                    pert_dir = "KO_LOF"
+                    # Never broadcast KO tokens onto a gene whose matched arm edit is strictly GOF_OE unless locally KO'd
+                    if g_arm_dir == "GOF_OE" and not g_local_ko:
+                        pert_dir = "ASSOCIATIONAL_OR_UNTYPED"
+                    else:
+                        pert_dir = "KO_LOF"
+                elif g_arm_dir is not None:
+                    pert_dir = g_arm_dir
                 else:
                     pert_dir = "ASSOCIATIONAL_OR_UNTYPED"
+
+                # R2-SCORE-09: Zero-mass observations (eff_weight <= 0.0) must NOT inflate typed effect counters,
+                # supporting_pmids, counter_evidence_pmids, or n_empirical_studies.
+                if eff_weight <= 0.0:
+                    st["zero_mass_excluded_effects_count"] += 1
+                    continue
 
                 if pert_dir == "GOF_OE":
                     st["n_gof_oe_effects"] += 1
@@ -1037,17 +1209,17 @@ def build_target_evidence_profiles(studies: list[dict], omics: dict) -> dict:
                 else:
                     st["n_associational_or_untyped_effects"] += 1
 
-                explicit_dir = (
-                    "GOF_OE"
-                    if (has_explicit_gof_tokens and not has_explicit_ko_tokens)
-                    else ("KO_LOF" if (has_explicit_ko_tokens and not has_explicit_gof_tokens) else None)
-                )
                 eff_bucket = pert_dir
                 if eff_bucket == "ASSOCIATIONAL_OR_UNTYPED":
                     st.setdefault("contextual_untyped_effects", []).append({
                         "pmid": pmid, "effect_id": eff.get("effect_id"), "direction": direction,
-                        "reason": "No donor intervention type; not consumed as KO/GOF efficacy"})
+                        "reason": "No unambiguous single-gene donor intervention type; not consumed as KO/GOF efficacy"})
                     continue
+
+                if pmid and not is_non_weighted_record:
+                    scored_typed_pmids_by_gene.setdefault(g, set()).add(pmid)
+                    if pmid not in st["supporting_pmids"]:
+                        st["supporting_pmids"].append(pmid)
 
                 # Compute oriented signed LRR (preserving exact sign-flip sensitivity)
                 oriented_lrr = None
@@ -1103,7 +1275,11 @@ def build_target_evidence_profiles(studies: list[dict], omics: dict) -> dict:
 
     for g, st in target_stats.items():
         w_tot = st["signed_lrr_weight_total"]
-        n_emp = st.get("n_empirical_studies", st["n_studies_total"])
+        # R2-SCORE-09: Tie n_empirical_studies (and sparsity SE denominator) strictly to studies
+        # contributing >= 1 typed positive-mass observation (separate from arm_mentioned_pmids).
+        n_emp = len(scored_typed_pmids_by_gene.get(g, set()))
+        st["n_empirical_studies"] = n_emp
+        st["arm_mentioned_pmids"] = sorted(st["arm_mentioned_pmids"])[:25]
         raw_mean_lrr = (st["signed_lrr_weighted_sum"] / w_tot) if w_tot > 0 else 0.0
         def shrunk_mean(weight: float, signed_sum: float) -> float:
             if weight <= 0:
@@ -1295,9 +1471,10 @@ def evaluate_graveyard_rules_for_stack(
     allo_k: str, auto_k: str, cyto_k: str, er_k: str, niche_k: str, saf_k: str, total_b: int
 ) -> list[dict]:
     """
-    Executable Idea Graveyard Rule Engine (Audit §6.4 + Audit A08/A09 + Grok P2-2).
-    Dynamically reads severity_level, curation_status, and trigger_pattern.requires_any_module from
-    data/graveyard/idea_graveyard_v0.5.json so JSON rule updates immediately drive stack blocking and warnings.
+    Executable Idea Graveyard Rule Engine (Audit §6.4 + Audit A08/A09 + DEC-027 + R2-GY-07).
+    Reads severity_level, curation_status, and trigger_pattern.requires_any_module from
+    data/graveyard/idea_graveyard_v0.5.json and validates policy fields fail-closed against
+    canonical DEC-027 declarations (preventing silent JSON policy drift).
     """
     selected = [(allo_k, ALLO_CLOAK_MODULES), (auto_k, AUTOANTIGEN_MODULES),
                 (cyto_k, CYTOKINE_GRANZYME_MODULES), (er_k, ER_AMYLOID_MODULES),
@@ -1356,16 +1533,10 @@ def evaluate_graveyard_rules_for_stack(
             "severity_level": _sev("GRAVEYARD_005_HLA_C_MINUS21T_LEADER_PEPTIDE_NKG2A_BLINDSPOT", "WARN"),
             "reason": "Requires HLA-C haplotype selection (Xu 2019 PMID:30853558) and empirical verification that a single retained HLA-C allele supplies sufficient leader peptide to stabilize surface HLA-E after HLA-A/HLA-B deletion (Ramsuran 2018 PMID:29302013; Parent 2021 PMID:34407395; Lin 2023 PMID:37264229).",
         })
-    if _matches_gy(
-        "GRAVEYARD_006_MULTIPLEX_BASE_PRIME_EDIT_NICKASE_TRANSLOCATIONS",
-        {
-            "AUTO_FULL_KO_G6PC2_SLC30A8_PLUS_BASE_INS_GAD2_IAPP_CXADR",
-            "ER_RNLS_KO_PLUS_IAPP_PRAMLINTIDE",
-            "AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT",
-            "ER_IAPP_PRAMLINTIDE_RNLS_WT",
-        },
-        extra_cond=(total_b >= 2),
-    ):
+    # R2-GY-06: Align GY-006 with connector semantics: fire whenever total_b >= 2
+    # (whether from on-grid base-edit modules or caller-supplied off-grid base edits;
+    # identical on all 2,160 native grid stacks since non-trigger modules have native B=0).
+    if total_b >= 2:
         triggered.append({
             "graveyard_id": "GRAVEYARD_006_MULTIPLEX_BASE_PRIME_EDIT_NICKASE_TRANSLOCATIONS",
             "severity_level": _sev("GRAVEYARD_006_MULTIPLEX_BASE_PRIME_EDIT_NICKASE_TRANSLOCATIONS", "WARN"),
@@ -1460,15 +1631,9 @@ def signed_gene_signal(
             net_s = _finite_real(st.get("net_evidence_and_constraint_score", 0.0), f"{g} evidence score")
         term = _finite_real(eff_scale * (slope * net_s), f"{g} scaled gene signal")
         total = _finite_real(total + term, "Accumulated gene signal")
-    bound_scale = (hi_b / 4.5) if total >= 0 else (abs(lo_b) / 4.5)
-    # Compare before multiplying; overflow must never become a positive score.
-    if bound_scale == 0:
-        return 0.0
-    if total >= 0 and total >= hi_b / bound_scale:
-        return hi_b
-    if total < 0 and total <= lo_b / bound_scale:
-        return lo_b
-    return max(lo_b, min(hi_b, total * bound_scale))
+    # R2-SCORE-08: Direct saturation clamp on cumulative per-branch gene signal
+    # (never rescale interior values linearly when clip bounds vary during MC sensitivity).
+    return max(lo_b, min(hi_b, total))
 
 
 # Immutable per-evaluation snapshot. Hot-loop lookups never touch the filesystem.
@@ -1782,13 +1947,22 @@ def compute_series_system_utility(
         if recipient_context == "Pediatric_Early_Onset_T1D"
         else (pw * 3.75 + _rdelta("Gate2B_Autoimmune_T1D_Memory_and_Indirect_APC_Stealth", "base_intercept_lada", 0.30))
     )
-    if allo_k in ("ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO", "ALLO_B2M_CIITA_KO_CD47_LENTI", "ALLO_B2M_KO_PDL1_A20_KI"):
+    if allo_k in ("ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO", "ALLO_B2M_CIITA_KO_CD47_LENTI"):
         logit_g2b += (
             pw * 6.875
             - pw * 3.125
             + _pdelta("indirect_apc_presentation_residual_hazard_cap", -0.25, "Gate2B_Autoimmune_T1D_Memory_and_Indirect_APC_Stealth", "B2M_NULL_DIRECT_CLOAK_PLUS_INDIRECT_APC_DISCOUNT", 0.30)
             + _rdelta("Gate2B_Autoimmune_T1D_Memory_and_Indirect_APC_Stealth", "B2M_NULL_DIRECT_CLOAK_PLUS_INDIRECT_APC_DISCOUNT", 0.30)
             + signed_gene_signal(target_profiles, ["CIITA", "CD47"], scale=0.22, branch_key="Gate2B_ALLO_B2M_NULL")
+        )
+    elif allo_k == "ALLO_B2M_KO_PDL1_A20_KI":
+        # R2-SCORE-06: Benchmark 2 (VCTX210: B2M-/- + PD-L1 KI + TNFAIP3/A20 KI) lacks CIITA-/- and CD47,
+        # so Gate 2B must NOT add signed_gene_signal(['CIITA', 'CD47']).
+        logit_g2b += (
+            pw * 6.875
+            - pw * 3.125
+            + _pdelta("indirect_apc_presentation_residual_hazard_cap", -0.25, "Gate2B_Autoimmune_T1D_Memory_and_Indirect_APC_Stealth", "B2M_NULL_DIRECT_CLOAK_PLUS_INDIRECT_APC_DISCOUNT", 0.30)
+            + _rdelta("Gate2B_Autoimmune_T1D_Memory_and_Indirect_APC_Stealth", "B2M_NULL_DIRECT_CLOAK_PLUS_INDIRECT_APC_DISCOUNT", 0.30)
         )
     elif allo_k == "ALLO_HLA_C_RETAINED_SUPERDONOR_PLUS_TYK2_KO":
         if auto_k == "AUTO_NONE":
@@ -2082,7 +2256,11 @@ def run_combinatorial_multi_gate_search(target_profiles: dict) -> list[dict]:
         lada = compute_series_system_utility(
             allo_k, auto_k, cyto_k, er_k, niche_k, saf_k, target_profiles, "Adult_Onset_LADA"
         )
-        raw_composite = w_ped * ped["series_system_joint_survival_probability"] + w_adult * lada["series_system_joint_survival_probability"]
+        # Preserve precision before the block zeroes the two cohort scores.
+        raw_composite = (
+            w_ped * ped["series_system_joint_survival_probability_unrounded"]
+            + w_adult * lada["series_system_joint_survival_probability_unrounded"]
+        )
         graveyard_flags = evaluate_graveyard_rules_for_stack(
             allo_k, auto_k, cyto_k, er_k, niche_k, saf_k, total_base_edits
         )
@@ -2100,14 +2278,7 @@ def run_combinatorial_multi_gate_search(target_profiles: dict) -> list[dict]:
             lada["lower_10pct_cred_bound"] = 0.0
             lada["lower_10pct_cred_bound_with_b_edit_quadratic_discount"] = 0.0
             lada["heuristic_conservative_floor_index"] = 0.0
-            composite = 0.0
-            exact_comp_unrounded = 0.0
-        else:
-            composite = raw_composite
-            exact_comp_unrounded = (
-                w_ped * ped["series_system_joint_survival_probability_unrounded"]
-                + w_adult * lada["series_system_joint_survival_probability_unrounded"]
-            )
+        exact_comp_unrounded = 0.0 if has_block else raw_composite
 
         results.append({
             "combination_id": f"{allo_k}__{auto_k}__{cyto_k}__{er_k}__{niche_k}__{saf_k}",
@@ -2129,7 +2300,7 @@ def run_combinatorial_multi_gate_search(target_profiles: dict) -> list[dict]:
             "unblocked_diagnostic_utility": round(raw_composite, 4),
             "utility_pediatric_early_onset_t1d": ped,
             "utility_adult_onset_lada": lada,
-            "composite_series_system_utility": round(composite, 4),
+            "composite_series_system_utility": round(exact_comp_unrounded, 4),
             "composite_series_system_utility_unrounded": exact_comp_unrounded,
             "triggered_graveyard_rules": graveyard_flags,
         })
@@ -2138,10 +2309,17 @@ def run_combinatorial_multi_gate_search(target_profiles: dict) -> list[dict]:
     rounded_tie_counts = Counter(
         (r["is_feasible_candidate"], r["composite_series_system_utility"]) for r in results
     )
+    exact_tie_counts = Counter(
+        (r["is_feasible_candidate"], r["composite_series_system_utility_unrounded"]) for r in results
+    )
     for idx, r in enumerate(results, 1):
         r["global_rank_among_all_combinations"] = idx
+        # R2-SYNC-10: rank_tie_group_size counts 4-decimal display-rounded ties; exact_unrounded_tie_group_size counts exact ties
         r["rank_tie_group_size"] = rounded_tie_counts[
             (r["is_feasible_candidate"], r["composite_series_system_utility"])
+        ]
+        r["exact_unrounded_tie_group_size"] = exact_tie_counts[
+            (r["is_feasible_candidate"], r["composite_series_system_utility_unrounded"])
         ]
     return results
 
@@ -2969,8 +3147,25 @@ def compute_paired_mcnemar_and_phi_ab_concordance_audit_iip_0028() -> dict:
     }
 
 
-def _build_odds_composition_and_profile_scope_audit_iip_0003() -> dict:
+def _build_odds_composition_and_profile_scope_audit_iip_0003(all_combos: list[dict] | None = None) -> dict:
     """Re-judged four-hurdle conditional scenario specification, score/rank measure labels, and OQ-016 (IIP-0003; reassessed 2026-11-16 after IIP-0016..IIP-0020)."""
+    # Callers replaying the audit independently may lack a private ranking cache.
+    if all_combos is None:
+        _, studies, omics = load_inputs()
+        all_combos = run_combinatorial_multi_gate_search(build_target_evidence_profiles(studies, omics))
+    by_id = {row["combination_id"]: row for row in all_combos}
+    named = {a["architecture_id"]: by_id[a["matched_combinatorial_search_id"]] for a in CANDIDATE_ARCHITECTURES}
+    a = named["ISLET1_CHASSIS_A_UNIVERSAL_LEAN_4LOCUS"]
+    b = named["ISLET1_CHASSIS_B_HLA_C_RETAINED_6LOCUS_HYPOTHESIS"]
+    x = next(row for row in all_combos if row["is_feasible_candidate"] and row is not a and row is not b)
+    designs = {"Design_A": a, "Design_X_grid_2": x, "Design_B_grid_25": b}
+    ped_field = "utility_pediatric_early_onset_t1d"
+    raw_field = "series_system_joint_survival_probability_unrounded"
+
+    def child_rank(row):
+        # Competition ranking gives the same position to identical scores.
+        return 1 + sum(other[ped_field][raw_field] > row[ped_field][raw_field] for other in all_combos)
+
     h1_a, h1_b, h1_x, h1_3 = 0.88, 0.88, 0.88, 0.88
     h2_a, h2_b, h2_x, h2_3 = 0.78, 0.79, 0.82, 0.87
     h3_a, h3_b, h3_x, h3_3 = 0.57, 0.64, 0.73, 0.86
@@ -3187,28 +3382,22 @@ def _build_odds_composition_and_profile_scope_audit_iip_0003() -> dict:
         },
         "section3_score_and_rank_measure_reconciliation": {
             "overall_50_50_composite_score": {
-                "Design_A": 0.1094,
-                "Design_X_grid_2": 0.1056,
-                "Design_B_grid_25": 0.0675,
-                "definition": "Equal 50:50 weight on Pediatric_Early_Onset_T1D and Adult_Onset_LADA (composite_series_system_utility)",
+                **{key: row["composite_series_system_utility"] for key, row in designs.items()},
+                "definition": "Equal 50:50 weight on the unrounded pediatric and adult indices, rounded once for display.",
             },
             "childrens_pediatric_t1d_score": {
-                "Design_A": 0.1078,
-                "Design_X_grid_2": 0.1041,
-                "Design_B_grid_25": 0.0665,
+                **{key: row[ped_field]["series_system_joint_survival_probability"] for key, row in designs.items()},
                 "definition": "Pediatric_Early_Onset_T1D cohort utility (utility_pediatric_early_onset_t1d.series_system_joint_survival_probability)",
             },
             "adults_lada_score": {
-                "Design_A": 0.1109,
-                "Design_X_grid_2": 0.1070,
-                "Design_B_grid_25": 0.0684,
+                **{key: row["utility_adult_onset_lada"]["series_system_joint_survival_probability"] for key, row in designs.items()},
                 "definition": "Adult_Onset_LADA cohort utility (utility_adult_onset_lada.series_system_joint_survival_probability)",
             },
             "rank_column_measure": "overall_50_50_composite_score",
             "rank_column_explanation": (
-                "global_rank_among_all_combinations (#1 for Design A, #2 for Design X, #25 for Design B out of 2,160) "
-                "is sorted on the overall 50:50 composite score (composite_series_system_utility_unrounded / composite_series_system_utility "
-                "in _combination_order_key). On the children's score alone (Pediatric_Early_Onset_T1D), Design A ranks #1, Design X ranks #2, and Design B ranks #24."
+                "The grid ranks feasible rows by the full-precision 50:50 composite before tie-breaking. "
+                f"On the children's score alone, Design A ranks #{child_rank(a)}, Design X ranks #{child_rank(x)}, "
+                f"and Design B ranks #{child_rank(b)}."
             ),
         },
         "new_open_question": {
@@ -3466,9 +3655,10 @@ def _compute_direct_output_logit_sensitivity_analysis(
             "scenario_b_rank_max": max(b_ranks),
         }
 
-    # Shared-parameter registry perturbation Monte Carlo (Audit R6 + AUDIT-REF + AUDIT-REF):
-    # Perturbs all 48 literal gate-offset terms across the 6 gates, all 8/8 auxiliary_evaluator_hyperparameters
-    # groups (39 auxiliary scalar leaves), and all 6/6 ENGINEERING_PRIORS_AND_SENSITIVITY_TABLE entries,
+    # Shared-parameter registry perturbation Monte Carlo (Audit R6 + AUDIT-REF + R2-SYNC-09):
+    # Perturbs all 46 net gate-logit offsets (from 48 source literal terms across the 6 gates),
+    # all 8/8 auxiliary_evaluator_hyperparameters groups (39 auxiliary scalar leaves; clip bounds drawn
+    # as 1 symmetric scalar applied to [-hi, +hi]), and all 6/6 ENGINEERING_PRIORS_AND_SENSITIVITY_TABLE entries,
     # rebuilding target_profiles inside each draw so upstream evidence/omics hyperparameter draws propagate
     # end-to-end into target_profiles -> gate logits -> stack rankings.
     import copy
@@ -3484,7 +3674,7 @@ def _compute_direct_output_logit_sensitivity_analysis(
             "rebuilds_upstream_target_profiles_per_draw": bool(studies is not None and omics is not None),
             "auxiliary_groups_sampled": [
                 "signed_gene_signal_slope (1 scalar)",
-                "signed_gene_signal_clip_bounds (2 scalars)",
+                "signed_gene_signal_clip_bounds (1 symmetric scalar draw applied to [-hi, +hi] 2-element bound)",
                 "gene_signal_scales_by_gate_and_branch (22 scalars)",
                 "cd47_gsis_penalty_scale (1 scalar)",
                 "lrr_shrinkage_hyperparameters (2 scalars: prior_weight, per_empirical_study_slope)",
@@ -5132,7 +5322,17 @@ def build_champion_challenger_portfolio(ranked_architectures: list[dict], all_co
     a_g3_disp = round(a_g3_prob_unrounded, 4)
     x_g3_disp = round(x_g3_prob_unrounded, 4)
     a_comp_disp = round(a_comp_unrounded, 4)
-    x_comp_disp = round(a_comp_disp * x_g3_disp / a_g3_disp, 4)
+    x_comp_disp = round(x_comp_unrounded, 4)
+    x_grid_score = emergent_x["composite_series_system_utility_unrounded"]
+    x_grid_text = f"{x_grid_score:.4f} ({x_grid_score!r} unrounded)"
+    x_ties = [
+        f"#{row['global_rank_among_all_combinations']} {row['combination_id']}"
+        for row in non_ab_feasible if row["composite_series_system_utility_unrounded"] == x_grid_score
+    ]
+    x_tie_note = (
+        " Exact tie resolved by _combination_order_key (reverse=True) among " + ", ".join(x_ties) + "."
+        if len(x_ties) > 1 else ""
+    )
     rel_gain_exact_pct = round(100.0 * (x_g3_prob_unrounded / a_g3_prob_unrounded - 1.0), 2)
 
     b_ped_u = arch_b["utility_pediatric_early_onset_t1d"]
@@ -5152,6 +5352,11 @@ def build_champion_challenger_portfolio(ranked_architectures: list[dict], all_co
     b_comp_gy10_m015 = b_comp_gy10 * b_g3_ratio_m015
     b_ped_gy10_m020 = b_ped_gy10 * b_g3_ratio_m020
     b_comp_gy10_m020 = b_comp_gy10 * b_g3_ratio_m020
+    b_discount_ratio = engineering_complexity_discount(5, 1) / engineering_complexity_discount(6, 1)
+    b_projected = round(b_comp_unrounded * b_discount_ratio, 4)
+    b_ped_projected = round(b_ped_unrounded * b_discount_ratio, 4)
+    b_gy10_projected = round(b_comp_gy10 * b_discount_ratio, 4)
+    b_ped_gy10_projected = round(b_ped_gy10 * b_discount_ratio, 4)
 
     champion_challenger_portfolio = {
         "decision_id": "DEC-007",
@@ -5172,7 +5377,13 @@ def build_champion_challenger_portfolio(ranked_architectures: list[dict], all_co
             "B": {
                 "slot_id": "B",
                 "architecture_id": arch_b["architecture_id"],
-                "role": "HLA-C-Retained KIR-Matched Superdonor Comparator (Scored Grid #25: K=6, B=1 ISLET1_B1_6LOCUS_TYK2_KO_INS [0.0673] + K=5, B=1 ISLET1_B2_5LOCUS_TYK2_PE counterfactual [0.0782 complexity-discount sensitivity with gate logits held fixed; 0.0724 dropping +0.25 Gate-2B INS credit; 0.0569 full AUTO_NONE with TYK2-KO Gate-1 penalty or 0.0629 with TYK2 P1104A WT-yield]; Promoted Unscored Stage-0 Molecular Plan B'-SCT: K=4, B=0 ISLET1_B_SCT_C1_CIITA / ISLET1_B_SCT_C2_CIITA / ISLET1_B_SCT_C1C2_CIITA [counterfactual 0.1084])",
+                "role": (
+                    f"HLA-C-Retained KIR-Matched Superdonor Comparator. Scored grid #{arch_b['global_rank_among_all_combinations']} "
+                    f"ISLET1_B1_6LOCUS_TYK2_KO_INS [{b_comp_unrounded:.4f}]. "
+                    f"ISLET1_B2_5LOCUS_TYK2_PE counterfactual [{b_projected:.4f} with gate logits held fixed, "
+                    f"{b_gy10_projected:.4f} without the Gate-2B credit]. "
+                    f"Unscored Stage-0 Plan B'-SCT [counterfactual {a_comp_disp:.4f}]."
+                ),
                 "matched_combinatorial_search_id": arch_b["matched_combinatorial_search_id"],
                 "global_rank": arch_b["global_rank_among_all_combinations"],
                 "K": arch_b["genomic_locus_edit_count_K"],
@@ -5193,7 +5404,11 @@ def build_champion_challenger_portfolio(ranked_architectures: list[dict], all_co
                 "slot_id": "X",
                 "architecture_id": "ISLET1_CHASSIS_X_EMERGENT_CHALLENGER",
                 "grid_alias": "X-grid (ISLET1_CHASSIS_X_CONSERVATIVE_BASE_EDIT_CHALLENGER)",
-                "role": "Highest-ranked feasible non-A/non-B grid challenger (K=4, B=1 conservative prime/base-edit challenger inheriting the categorical NICHE_TRIHORMONAL_120UM_MVF_CAO2 120 um lamina / <=150 um cluster-cap indicator on the 2,160-stack grid; exact utility tie at #2/#3 between #2 AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT + ER_NONE [K=4, B=1, discount = 0.9650] and #3 AUTO_NONE + ER_IAPP_PRAMLINTIDE_RNLS_WT [K=4, B=1, discount = 0.9650] at 0.10463976892871349 exact unrounded composite utility [0.10463977 8-dec; 0.1046 both direct 4-dec and IEEE-754 binary64 cohort-rounded average round((0.1032 + 0.1061)/2, 4) = round(0.10464999999999999, 4) = 0.1046], resolved to #2 under reverse=True sort by the Gate-2B T1D autoantigen stealth priority tie-breaker for AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT while #3 ER_IAPP_PRAMLINTIDE_RNLS_WT serves as the Gate-4 ER/amyloid Pareto watchlist challenger, whereas K=5, B=0 AUTO_NONE + ER_RNLS_KO [discount = exp(-0.15) = 0.860708] ranks #9 at 0.08189922 [0.0819]); strictly distinct from unscored off-grid Stage-0 molecular/biophysical Design X (K=4, B=0, 100 um PDMS-CaO2 lamina / 125 um cell bands / 46.39 wt% CaO2 / <=100 um cluster cap + spatial boundary-ring microgel geometry evaluated in dedicated Layer-4 PDE scenarios: ISLET1_A4_X_MOL_RNLS_WT, ISLET1_A4_DXS_ARM1C_L4CD47, ISLET1_A4_L3_BFB_BASALFLOOR, ISLET1_COMP_R4_X_BFB_DXB_LOWLOAD1500; L1B-F1, L1B-F2 & IIP-0009 / DEC-087)",
+                "role": (
+                    f"Highest-ranked feasible non-A/non-B grid challenger, #{emergent_x['global_rank_among_all_combinations']} "
+                    f"with composite utility {x_grid_text}.{x_tie_note} "
+                    "The separate off-grid Stage-0 Design X proposal is unscored."
+                ),
                 "evaluation_scope": "COMBINATORIAL_GRID_ONLY",
                 "molecular_proposal_included_in_score": False,
                 "matched_combinatorial_search_id": emergent_x["combination_id"],
@@ -5253,18 +5468,19 @@ def build_champion_challenger_portfolio(ranked_architectures: list[dict], all_co
                 "off_grid_design_x_constitutive_hlae_composite_utility_projection_exact_unrounded_inputs": round(x_comp_unrounded, 4),
                 "unconditional_composite_utility_if_graveyard_009_retained": a_comp_disp,
                 "off_grid_projection_conditionality_status_sonnet55_r2": "CONDITIONAL_ON_HOUR0_HLAE_15000_MOLECULES_PER_CELL_GATE_REMOVING_GRAVEYARD_009_MINUS_0P20_LOGIT",
-                "relative_composite_gain_over_champion_a_pct": 7.06,
+                "relative_composite_gain_over_champion_a_pct": rel_gain_exact_pct,
                 "legacy_rounded_relative_composite_gain_pct_reference": 7.07,
                 "relative_composite_gain_over_champion_a_exact_unrounded_inputs_pct": rel_gain_exact_pct,
                 "relative_composite_gain_from_4dec_gate3_ratio_pct": round(100.0 * (x_g3_disp / a_g3_disp - 1.0), 2),
                 "derivation_note": (
-                    "While the 2,160-stack grid evaluates fixed locus indicators (where X-grid = ISLET1_CHASSIS_X_CONSERVATIVE_BASE_EDIT_CHALLENGER "
-                    "has K=4, B=1, utility = 0.1046 [0.10463976892871349 exact unrounded / 0.10463977 8-dec / 0.1046 both direct 4-dec and IEEE-754 binary64 cohort-rounded average round((0.1032 + 0.1061)/2, 4) = round(0.10464999999999999, 4) = 0.1046], inheriting the shared categorical NICHE_TRIHORMONAL_120UM_MVF_CAO2 indicator), unscored off-grid Stage-0 molecular/biophysical Design X (K=4, B=0, discount = 1.0000; IIP-0009 / DEC-087) replaces Arm 1B's resting-attenuated "
-                    "Syn_5xISRE_minP promoter (10,890 molecules/cell at Hour 0 [< 15,000 NKG2A threshold; 0.6050x WT 18,000], incurring the -0.20 resting NK vulnerability penalty on Gate 3) "
-                    "with constitutive HLA-E expression (Arm 1C promoter-trapped B2M::HLA-E SCT in DX-S or Arm 1A-lite EEF1A1_core) plus "
-                    "AAVS1::iCasp9-GSG-P2A-CD47-IgV-GPI and the 100 um PDMS-CaO2 lamina (125 um cell bands, 46.39 wt% CaO2, eps = 0.42, <=100 um clusters; evaluated in dedicated Layer-4 PDE scenarios without altering the 2,160-stack Gate 5 prior). Removing the "
-                    "-0.20 Hour-0 resting HLA-E discount (GRAVEYARD_009; sigma(0.5594227 + 0.20) = 0.681228 vs 0.636319 while GRAVEYARD_010's -0.25 stays) increases Gate 3 pediatric survival from 0.6363 to 0.6812 (+4.49 pp) and lifts "
-                    f"projected off-grid K=4, B=0 composite utility from 0.1084 ({a_comp_unrounded:.8f} unrounded) to 0.1160 (0.1084 * 0.6812 / 0.6363 = 0.116050 from displayed 4-decimal inputs; 0.1161 [{x_comp_unrounded:.8f}] from exact unrounded evaluator inputs; exact relative gain is +7.06% [7.0577% unrounded / 7.0564% from 0.6812/0.6363; legacy +7.07% retained in legacy_rounded_relative_composite_gain_pct_reference]; strictly conditional on passing Decision Experiment #1 Hour-0 HLA-E >= 15,000 molecules/cell; unconditional baseline equals 0.1084; AUDIT-REF, D1-02, Q2-X4, L1B-F2 [DEC-077], IIP-0008 [DEC-086] & IIP-0009 [DEC-087])."
+                    f"Scored grid challenger utility = {x_grid_text}. The off-grid proposal remains unscored. "
+                    f"The conditional Gate 3 sensitivity uses {a_g3_disp:.4f} to {x_g3_disp:.4f} "
+                    f"({100.0 * (x_g3_prob_unrounded - a_g3_prob_unrounded):+.2f} pp). "
+                    f"Using full-precision evaluator inputs, the projected composite changes from {a_comp_disp:.4f} "
+                    f"({a_comp_unrounded!r} unrounded) to {x_comp_disp:.4f} ({x_comp_unrounded!r} unrounded), "
+                    f"a relative change of {rel_gain_exact_pct:+.2f}%. "
+                    f"The unconditional baseline remains {a_comp_disp:.4f} pending Decision Experiment #1 "
+                    "(GRAVEYARD_009, IIP-0008 and IIP-0009)."
                 ),
             },
             "genomic_budget": "Proposed K=4, B=0; utility discount 1 is not measured manufacturing yield",
@@ -5548,19 +5764,22 @@ def build_champion_challenger_portfolio(ranked_architectures: list[dict], all_co
                             "b_base_edits": 1,
                             "engineering_complexity_discount_k5_b1": round(engineering_complexity_discount(5, 1), 6),
                             "engineering_complexity_discount_k6_b1_reference": round(engineering_complexity_discount(6, 1), 6),
-                            "complexity_discount_ratio_k5_over_k6": round(engineering_complexity_discount(5, 1) / engineering_complexity_discount(6, 1), 6),
-                            "projected_composite_utility_at_k5_b1": round(b_comp_unrounded * (engineering_complexity_discount(5, 1) / engineering_complexity_discount(6, 1)), 4),
-                            "projected_pediatric_utility_at_k5_b1": round(b_ped_unrounded * (engineering_complexity_discount(5, 1) / engineering_complexity_discount(6, 1)), 4),
-                            "projected_composite_with_gy010_at_k5_b1": round(b_comp_gy10 * (engineering_complexity_discount(5, 1) / engineering_complexity_discount(6, 1)), 4),
-                            "projected_pediatric_with_gy010_at_k5_b1": round(b_ped_gy10 * (engineering_complexity_discount(5, 1) / engineering_complexity_discount(6, 1)), 4),
+                            "complexity_discount_ratio_k5_over_k6": round(b_discount_ratio, 6),
+                            "projected_composite_utility_at_k5_b1": b_projected,
+                            "projected_pediatric_utility_at_k5_b1": b_ped_projected,
+                            "projected_composite_with_gy010_at_k5_b1": b_gy10_projected,
+                            "projected_pediatric_with_gy010_at_k5_b1": b_ped_gy10_projected,
                             "projected_composite_auto_none_tyk2_ko_gate1_retained_at_k5_b1": 0.0569,
                             "projected_pediatric_auto_none_tyk2_ko_gate1_retained_at_k5_b1": 0.0556,
                             "projected_composite_auto_none_tyk2_p1104a_wt_gate1_yield_at_k5_b1": 0.0629,
                             "projected_pediatric_auto_none_tyk2_p1104a_wt_gate1_yield_at_k5_b1": 0.0615,
                             "note": (
-                                "Separates the grid-evaluated K=6, B=1 Chassis B (ISLET1_B1_6LOCUS_TYK2_KO_INS, complexity discount exp(-0.15*2)*0.965 = 0.714890 [0.7148895830 exact], composite = 0.0673, pediatric = 0.0664) "
-                                "from the K=5, B=1 Design B-prime edit-budget sensitivity counterfactual (ISLET1_B2_5LOCUS_TYK2_PE [5 DSB loci: cis-linked HLA-A/HLA-B + CIITA + CXCL10 + AAVS1 + 1 TYK2 P1104A prime edit; omitting B1's INS leader/DRiP base edit to isolate a single B=1 edit, whereas retaining both TYK2 P1104A PE and INS base edit would be K=5, B=2 with discount 0.801514] or chr6-free CIITA::B2M-G4S4-HLA-C knock-in [K=4] + 5th DSB locus + TYK2 P1104A PE, "
-                                "complexity discount exp(-0.15*1)*0.965 = 0.830583 [0.8305831973 exact]: holding all 6 gate logits fixed yields a pure 1.161834x complexity-discount sensitivity of 0.0782 composite / 0.0771 pediatric; dropping the +0.25 Gate-2B INS-edit credit [equivalent to symmetric GRAVEYARD_010 -0.25 Gate-2B logit shift] yields 0.0724 composite / 0.0711 pediatric; and re-evaluating the full AUTO_NONE Gate-2B branch [-0.65 pediatric / -0.50 LADA Gate-2B logit shift relative to AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT] yields 0.0569 composite / 0.0556 pediatric if the -0.32 TYK2-KO Gate-1 penalty is retained or 0.0629 composite / 0.0615 pediatric if hypomorphic TYK2 P1104A preserves WT Gate-1 differentiation yield; AUDIT-REF, AUDIT-REF, L1B-F2 & L1B-COD-01 [DEC-077/DEC-078])."
+                                f"The K=6, B=1 grid comparator scores {b_comp_unrounded:.4f} composite and "
+                                f"{b_ped_unrounded:.4f} pediatric. The K=5, B=1 sensitivity with fixed gate logits "
+                                f"gives {b_projected:.4f} composite and {b_ped_projected:.4f} pediatric. "
+                                f"Removing the Gate-2B credit gives {b_gy10_projected:.4f} composite and "
+                                f"{b_ped_gy10_projected:.4f} pediatric. The separate AUTO_NONE values remain "
+                                "fixed historical examples (DEC-077/DEC-078)."
                             ),
                         },
                         "note": (
@@ -7394,7 +7613,10 @@ def main() -> None:
                 "global_rank_among_all_combinations": c["global_rank_among_all_combinations"],
                 "unswitched_immune_evasive_clinical_hold": c.get("unswitched_immune_evasive_clinical_hold", False),
             }
-        if not c.get("unswitched_immune_evasive_clinical_hold", False) and not c.get("multiplex_base_edit_plus_dsb_translocation_risk_flag", False):
+        # R2-SCORE-07: Explicitly require an active safety switch (saf_k != 'SAF_NONE') and B <= 1
+        # so unswitched (SAF_NONE) and B > 1 stacks NEVER leak into 'Best safety-switched design' (Table 3B).
+        has_safety_switch = not c["combination_id"].endswith("__SAF_NONE")
+        if has_safety_switch and c["total_base_edits_B"] <= 1 and not c.get("unswitched_immune_evasive_clinical_hold", False):
             if k not in clinical_switched_pareto_by_k or c["composite_series_system_utility"] > clinical_switched_pareto_by_k[k]["composite_series_system_utility"]:
                 clinical_switched_pareto_by_k[k] = c
     for k, p_row in pareto_by_k.items():
@@ -7434,6 +7656,13 @@ def main() -> None:
         arch_out["search_grid_lower_10pct_cred_bound_pediatric"] = c["utility_pediatric_early_onset_t1d"]["lower_10pct_cred_bound"]
         arch_out["lower_10pct_cred_bound_with_b_edit_quadratic_discount_pediatric"] = c["utility_pediatric_early_onset_t1d"]["lower_10pct_cred_bound_with_b_edit_quadratic_discount"]
         arch_out["triggered_graveyard_rules"] = c["triggered_graveyard_rules"]
+        # R2-BIO-05: Interpolate live rank and 4-decimal composite into clinical_modality_separation_note
+        if "clinical_modality_separation_note" in arch_out and isinstance(arch_out["clinical_modality_separation_note"], str):
+            arch_out["clinical_modality_separation_note"] = re.sub(
+                r"\(rank #\d+/2,160, composite \d+\.\d+\)",
+                f"(rank #{c['global_rank_among_all_combinations']}/2,160, composite {c['composite_series_system_utility']:.4f})",
+                arch_out["clinical_modality_separation_note"],
+            )
         ranked_architectures.append(arch_out)
 
     ranked_architectures.sort(
@@ -7619,7 +7848,7 @@ def main() -> None:
         "target_per_clonogenic_cell_escape_bound_p_escape": 1.0e-8,
         "lot_release_clonogenic_assay_cells_screened_for_95pct_confidence": 3.0e8,
         "exact_clonogenic_assay_cells_for_95pct_confidence_unrounded": 299573227.3553991,
-        "required_physical_cells_plated_at_33p4pct_detection_efficiency": 896925831,
+        "required_physical_cells_plated_at_33p4pct_detection_efficiency": 896925833,
         "required_physical_cells_plated_for_literal_300M_effective_cells_at_33p4pct": 898203593,
         "master_cell_bank_pooled_validation_cells_plated": 3.0e8,
         "lot_release_feasible_sub_lot_aliasing_cells_plated": 1.0e7,
@@ -7641,9 +7870,9 @@ def main() -> None:
                 "and the 1.335e8 vascular iEC/iPericyte stream (13,350 residual proliferating cells if f_prolif <= 10^-4, or 93,350 total "
                 "pan-lineage clonogenic opportunities per 9.335e8-cell graft): at p_escape <= 1.0e-8, pan-lineage Poisson hazard is "
                 "lambda_total = 93,350 * 1.0e-8 = 9.335e-4 < 1.0e-3 (P(>=1 escape) = 0.0009331), keeping P_escape_total = q + (1 - q)*r_iid <= 1.0e-3 "
-                "requires q <= (10^-3 - r_iid)/(1 - r_iid) = 0.0000669981 (~6.70e-5, vs 6.696e-5 under linear union-bound subtraction), and achieving N_eff = 299,573,227.36 "
-                "effective clonogenic opportunities at empirical spike-in detection efficiency eta_detection = 0.334 requires plating "
-                "N_input = 299,573,227.36 / 0.334 = 896,925,831 (~8.97e8) physical clonogenic cells across cumulative MCB qualification lots "
+                "requires q <= (10^-3 - r_iid)/(1 - r_iid) = 0.0000669981 (~6.70e-5, vs 6.696e-5 under linear union-bound subtraction), and the policy floor is N_eff >= 299,573,228 "
+                "effective clonogenic opportunities. At nominal eta_detection = 0.334 the corresponding count is "
+                "N_input = ceil(299,573,228 / 0.334) = 896,925,833 (~8.97e8) physical clonogenic cells across cumulative MCB qualification lots "
                 "(AUDIT-REF & S55R2-D1-05)."
             ),
         },
@@ -7675,17 +7904,17 @@ def main() -> None:
             "master_cell_bank_pooled_validation": {
                 "cells_plated_n": 3.0e8,
                 "cells_plated_n_is_effective_clonogenic_opportunities_legacy_alias": True,
-                "cells_plated_n_unit_semantics_note": "Deprecated effective-opportunity alias (N_eff = 3.0e8); use physical_cells_plated_n (896,925,831 for exact 10^-8 bound or 898,203,593 for literal 300M) for physical cell plating.",
+                "cells_plated_n_unit_semantics_note": "Deprecated effective-opportunity alias (N_eff = 3.0e8); use physical_cells_plated_n (896,925,833 for the integer Poisson floor or 898,203,593 for literal 300M) for physical cell plating.",
                 "effective_clonogenic_opportunities_n": 3.0e8,
                 "effective_clonogenic_opportunities_screened_n_eff": 3.0e8,
                 "effective_clonogenic_opportunities_for_1e8_bound_unrounded_n": 299573227.3553991,
-                "effective_clonogenic_opportunities_at_896925831_physical_cells_n": 299573227.554,
-                "physical_cells_plated_n": 896925831,
-                "physical_cells_plated_at_eta_0p334_n_input": 896925831,
-                "physical_cells_plated_for_1e8_bound_at_eta_0p334_n": 896925831,
+                "effective_clonogenic_opportunities_at_896925833_physical_cells_n": 299573228.222,
+                "physical_cells_plated_n": 896925833,
+                "physical_cells_plated_at_eta_0p334_n_input": 896925833,
+                "physical_cells_plated_for_1e8_bound_at_eta_0p334_n": 896925833,
                 "physical_cells_plated_for_literal_300M_at_eta_0p334_n": 898203593,
-                "physical_cells_plated_for_1e8_bound_at_clopper_pearson_eta_l95_0p269610_n": 1111135446,
-                "required_physical_cells_plated_at_clopper_pearson_lower_95pct_efficiency_26p961pct": 1111135446,
+                "physical_cells_plated_for_1e8_bound_at_clopper_pearson_eta_l95_0p269610_n": 1111135448,
+                "required_physical_cells_plated_at_clopper_pearson_lower_95pct_efficiency_26p961pct": 1111135448,
                 "spike_in_detection_efficiency_point_estimate_50_of_150": 0.333333,
                 "spike_in_detection_efficiency_nominal_protocol_eta": 0.334,
                 "spike_in_detection_efficiency_clopper_pearson_lower_95pct_eta_l95": 0.269610,
@@ -7695,9 +7924,9 @@ def main() -> None:
                 "wunderlich_2022_zero_event_upper_95pct_bound": 3.7447e-9,
                 "joint_confidence_and_pan_lineage_scope_qualification_astra_r3": (
                     "Reconciles exact vs rounded denominators and qualification scope (AUDIT-REF & S2-L1-06): "
-                    "(1) N_eff = -ln(0.05)/10^-8 = 299,573,227.36 effective clonogenic opportunities yields p_95 = 1.0000e-8 and requires ceil(299,573,227.36 / 0.334) = 896,925,831 physical cells at nominal eta = 0.334 "
+                    "(1) The zero-event 95% Poisson bound -ln(0.05)/n gives a continuous reference of 299,573,227.36 at 10^-8. The exact binomial Clopper-Pearson bound 1 - 0.05^(1/n) reaches 10^-8 at 299,573,226 trials. The integer Poisson floor gives ceil(299,573,228 / 0.334) = 896,925,833 physical cells at nominal eta = 0.334 "
                     "(whereas literal rounded N_eff = 300,000,000 yields p_95 = 9.9858e-9 and requires ceil(300,000,000 / 0.334) = 898,203,593 physical cells); "
-                    "(2) in the 50/150 = 0.333333 empirical spike-in calibration, the one-sided 95% Clopper-Pearson lower bound is eta_L95 = Beta_inv(0.05; 50, 101) = 0.269610 (requiring ceil(299,573,227.36 / 0.269610) = 1,111,135,446 physical cells if propagating eta_L95, with Bonferroni/union-bound simultaneous confidence >= 90% across two independent 95% bounds or >= 85% across three); "
+                    "(2) in the 50/150 = 0.333333 empirical spike-in calibration, the one-sided 95% Clopper-Pearson lower bound is eta_L95 = Beta_inv(0.05; 50, 101) = 0.269610 (requiring ceil(299,573,228 / 0.269610) = 1,111,135,448 physical cells if propagating eta_L95, with Bonferroni/union-bound simultaneous confidence >= 90% across two independent 95% bounds or >= 85% across three); "
                     "(3) because StemFlex + AP+ colony counting specifically assays residual hPSCs, pan-lineage N_prolif = 93,350 qualification additionally requires parallel post-AP1903 proliferative recovery screening of the 13,350 vascular iEC/iPericyte stream in EGM-2/pericyte medium with CD31+/CD144+/PDGFRB+/EdU+ readout; "
                     "(4) N_prolif = 93,350 represents the implant-time residual Ki67+ clonogenic pool (requiring pre-implant biallelic iCasp9 verification so post-engraftment vascular/stromal turnover cannot expand an unswitched clone)."
                 ),
@@ -7706,18 +7935,18 @@ def main() -> None:
                     "qualification pooled across 3-5 qualification differentiation campaigns (~1 clinical-dose equivalent total), whereas routine clinical lot release "
                     "uses the N_eff = 1.0x10^7 sub-lot clonogenic assay (29,940,120 physical cells plated at eta = 0.334) paired with targeted duplex sequencing of iCasp9 and promoter CpG methylation bisulfite sequencing (S55R2-D1-09 & AUDIT-REF)."
                 ),
-                "role": "Cumulative pre-clinical Master Cell Bank (MCB) qualification required to demonstrate p_escape <= 10^-8 across >=2.9957x10^8 (~3.0x10^8) effective clonogenic opportunities (896,925,831 physical clonogenic cells plated at eta_detection = 0.334 for exact 10^-8 bound, or 898,203,593 physical cells for literal 300M effective opportunities; <=0.08% endocrine-only / <=0.0933% pan-lineage i.i.d. per-dose risk; Wunderlich et al. 2022 PMID:35795779).",
+                "role": "Cumulative pre-clinical Master Cell Bank (MCB) qualification required to demonstrate p_escape <= 10^-8 across >=299,573,228 (~3.0x10^8) effective clonogenic opportunities (896,925,833 physical clonogenic cells plated at eta_detection = 0.334 for the integer Poisson floor, or 898,203,593 physical cells for literal 300M effective opportunities; <=0.08% endocrine-only / <=0.0933% pan-lineage i.i.d. per-dose risk; Wunderlich et al. 2022 PMID:35795779).",
             },
             "one_time_mcb_qualification": {
                 "cells_plated_n": 3.0e8,
                 "cells_plated_n_is_effective_clonogenic_opportunities_legacy_alias": True,
-                "cells_plated_n_unit_semantics_note": "Deprecated effective-opportunity alias (N_eff = 3.0e8); use physical_cells_plated_n (896,925,831 for exact 10^-8 bound or 898,203,593 for literal 300M) for physical cell plating.",
+                "cells_plated_n_unit_semantics_note": "Deprecated effective-opportunity alias (N_eff = 3.0e8); use physical_cells_plated_n (896,925,833 for the integer Poisson floor or 898,203,593 for literal 300M) for physical cell plating.",
                 "effective_clonogenic_opportunities_n": 3.0e8,
                 "effective_clonogenic_opportunities_screened_n_eff": 3.0e8,
                 "effective_clonogenic_opportunities_for_1e8_bound_unrounded_n": 299573227.3553991,
-                "physical_cells_plated_n": 896925831,
+                "physical_cells_plated_n": 896925833,
                 "physical_cells_plated_for_literal_300M_at_eta_0p334_n": 898203593,
-                "required_physical_cells_plated_at_clopper_pearson_lower_95pct_efficiency_26p961pct": 1111135446,
+                "required_physical_cells_plated_at_clopper_pearson_lower_95pct_efficiency_26p961pct": 1111135448,
                 "spike_in_detection_efficiency_nominal_protocol_eta": 0.334,
                 "spike_in_detection_efficiency_clopper_pearson_lower_95pct_eta_l95": 0.269610,
                 "zero_event_upper_95pct_per_cell_bound_at_299p57M_p95": 1.0000e-8,
@@ -7742,7 +7971,7 @@ def main() -> None:
                 "When endocrine-only r_iid = 1 - (1 - 10^-8)^(8e4) = 7.9968e-4, keeping P_escape_total = q + (1 - q)*r_iid <= 1.0e-3 requires q <= 2.005e-4; "
                 "when pan-lineage r_iid = 1 - (1 - 10^-8)^(93,350) = 9.33064516e-4 (including 13,350 vascular iEC/iPericyte proliferating cells), keeping P_escape_total <= 1.0e-3 "
                 "requires exact q <= (10^-3 - r_iid)/(1 - r_iid) = 0.000066998080 (~6.70e-5, where rounded-up 6.70e-5 gives P_escape_total = 0.0010000019 and linear union-bound subtraction gives 6.6935e-5; "
-                "plating N_eff = -ln(0.05)/10^-8 = 299,573,227.36 effective cells at point-estimate eta = 0.334 requires 896,925,831 physical cells [or N_eff / eta_95_lower when propagating the Clopper-Pearson lower 95% confidence bound on the 50/150 spike-in recovery], whereas literal N_eff = 300,000,000 requires 898,203,593 physical cells, and if non-proliferating Stage-7 cells do not form colonies in the clonogenic assay then N_eff denominators count MACS-enriched proliferating/Ki67+ cells plated rather than bulk post-mitotic beta cells). "
+                "the integer Poisson floor N_eff >= 299,573,228 at nominal eta = 0.334 corresponds to 896,925,833 physical cells [or ceil(299,573,228 / eta_95_lower) when propagating the Clopper-Pearson lower 95% confidence bound on the 50/150 spike-in recovery], whereas literal N_eff = 300,000,000 requires 898,203,593 physical cells, and if non-proliferating Stage-7 cells do not form colonies in the clonogenic assay then N_eff denominators count MACS-enriched proliferating/Ki67+ cells plated rather than bulk post-mitotic beta cells). "
                 "Crucially, q_max = 6.70e-5 is a conditional preclinical risk-budget parameter (proving q_common <= q_max via non-parametric zero-failure batch testing 1 - 0.05^(1/n_batches) <= q_max would require "
                 "ceil(ln(0.05)/ln(1 - 0.000066998080)) = 44,713 independent differentiation batches at exact unrounded q_max, or ceil(ln(0.05)/ln(1 - 6.70e-5)) = 44,711 batches at literal rounded 6.70e-5), and the Stage-0 5-aza-dC / BCL2L1 spike-in assay is a mechanistic positive-control challenge rather than an empirical prevalence bound on q_common (AUDIT-REF, AUDIT-REF & AUDIT-REF)."
             ),
@@ -8962,7 +9191,7 @@ def main() -> None:
         "ranked_candidate_architectures": ranked_architectures,
         "target_gene_evidence_and_constraint_profiles": target_profiles,
         "hip_core_fractional_factorial_protocol": hip_core_protocol,
-        "odds_composition_and_profile_scope_audit_iip_0003": _build_odds_composition_and_profile_scope_audit_iip_0003(),
+        "odds_composition_and_profile_scope_audit_iip_0003": _build_odds_composition_and_profile_scope_audit_iip_0003(all_combos),
         "step7_high_value_of_information_gaps": [
             {
                 "voi_id": "DECISION_EXP_1_HOUR0_B2M_PROMOTER_SURFACE_DENSITY",
@@ -9005,8 +9234,8 @@ def main() -> None:
                 "voi_id": "OQ_017_STAGE1_MULTILINEAGE_IMMUNE_ISLET_COCULTURE_STRESS_TEST_IIP_0007",
                 "open_question_id": "OQ-017",
                 "title": "Can a Stage-1 multi-lineage immune–islet co-culture catch cross-talk missed by split effector assays without obscuring which edit failed?",
-                "why_needed": "Raised by K Morris (GitHub @kmorris-islet) in IIP-0007 (https://github.com/openislet/openislet/issues/7). Stage-0 Readouts 3A, 3B and 3C test T cells, NK subsets and macrophages in separate wells so each edit gets a clean causal pass/fail read, which leaves open how macrophage-derived IL-1beta/TNF-alpha, NK IFN-gamma, shed autoantigen uptake by host APCs, and post-stress glucose-stimulated insulin secretion interact in one combined human microtissue before mouse studies.",
-                "kill_criterion": "Keep Stage-0 Readouts 3A, 3B and 3C separate and mandatory for causal factor attribution; at Stage 1, evaluate a supplementary combined human PBMC/APC/NK/macrophage co-culture only after pre-qualifying baseline alloreactive vs T1D-specific background lysis, multi-lineage viability over 48-72 h, and dynamic perifusion recovery from microgel-embedded clusters.",
+                "why_needed": "Raised by K Morris (GitHub @kmorris-islet) in IIP-0007 (https://github.com/openislet/openislet/issues/7). Stage-0 Readout 2 (T cells) and Readouts 3A, 3B and 3C (macrophage phagocytosis, FACS-sorted NK subsets, and receptor-blockade/complement/trogocytosis) test immune effectors in separate wells so each edit gets a clean causal pass/fail read, which leaves open how macrophage-derived IL-1beta/TNF-alpha, NK IFN-gamma, shed autoantigen uptake by host APCs, and post-stress glucose-stimulated insulin secretion interact in one combined human microtissue before mouse studies.",
+                "kill_criterion": "Keep Stage-0 Readout 2 and Readouts 3A, 3B and 3C separate and mandatory for causal factor attribution; at Stage 1, evaluate a supplementary combined human PBMC/APC/NK/macrophage co-culture only after pre-qualifying baseline alloreactive vs T1D-specific background lysis, multi-lineage viability over 48-72 h, and dynamic perifusion recovery from microgel-embedded clusters.",
             },
         ],
     }

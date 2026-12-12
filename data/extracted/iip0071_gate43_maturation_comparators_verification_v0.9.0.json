@@ -12,8 +12,8 @@
   "pinned_base_gate43_protocol_sha256": "32e3c976870d6cbc0237b37628b45a0f8fde8de3cdf6c321c5a24031f3293e31",
   "pinned_folded_gate43_protocol_sha256": "c8301eb3d6a7523a557dc9c4b9dd07616339099fdb815d6778433701d8413d87",
   "pinned_gate43_amendment_bundle_sha256": "aa48f9664abcb1896b545c03a65fdd7e1700db89e9a3e280711ef47d7a080c37",
-  "pinned_live_gate43_script_sha256": "dec2b98b1ad53212ad9f75ee366ccf7ed6ff62483981ba95a432d23fc96f1d23",
-  "portable_payload_sha256": "735accc1bf6aa11446ad62fd0720cde5985f72a0afe715db258b952274a576d3",
+  "pinned_live_gate43_script_sha256": "045ee338590a31dcde1bd7a06c47c4b6d65091c59d2d34c3a40c44ea41ff0d71",
+  "portable_payload_sha256": "7295c23da9c0db7432bed066cf1bb41991502f91912b0e0b58ba05cb74102ed9",
   "rejected_candidates": [
     "CD24",
     "CD24_KI",
@@ -99,6 +99,24 @@
         "t50_min_2dp": 3.47,
         "t50_min_exact": 3.465736,
         "tau_min": 5.0
+      }
+    },
+    "model_input_provenance_disclosure": {
+      "moderate_and_high_reserve_assumptions": {
+        "age1w3_class_net2_over_net1": 0.78,
+        "assumption_status": "UNLINKED_ILLUSTRATIVE_SENSITIVITY_ASSUMPTION",
+        "mod050_net2_over_net1": 0.5
+      },
+      "pmid31068696_citation_scope": "QUALITATIVE_BIOLOGICAL_CONTEXT_ONLY_NO_DIGITIZED_SOURCE_ROW_EXTRACTION_CLAIMED",
+      "target1_constants_assumption_status": "UNLINKED_ILLUSTRATIVE_MODEL_PARAMETER_ASSUMPTION_NO_FROZEN_TRACE_ROW_CLAIMED",
+      "target1_parameters": {
+        "h1": 49.3,
+        "h2": 13.99,
+        "l1": 10.3,
+        "l2": 6.64,
+        "net1": 39.0,
+        "net2": 7.35,
+        "net2_over_net1": 0.188462
       }
     },
     "model_sensitivity_role": "ILLUSTRATIVE_MODEL_SENSITIVITY_ONLY_NOT_ASSAY_ACCEPTANCE_GATE",
@@ -963,7 +981,7 @@
         "doi": "10.1038/s41586-019-1168-5",
         "first_author_prefix": "Veres A",
         "pmid": "31068696",
-        "role": "Second-pulse reference traces (target1 / age1w3)",
+        "role": "Qualitative SC-islet differentiation and perifusion context only",
         "year": "2019"
       },
       "35241836": {
@@ -1079,7 +1097,7 @@
       "live_gate28a_regulated_non_a_90_only_design_d_h2_0p92_delta_vs_bg_pp": 1.0026,
       "live_gate28a_regulated_non_a_90_only_design_d_h2_0p92_locked_pct": 72.9348,
       "live_gate28a_regulated_non_a_90_only_design_d_h2_0p92_modular_pct": 74.0524,
-      "phase1_evaluator_sha256": "d884276e3073e374d1dd6b05aa2173849bc09d199a7631becd90edcc3aedde03",
+      "phase1_evaluator_sha256": "3c47a6a5dc98fd21b6ed91d24f1c6ea559d3fa892b4fb0813212c7acd7ce7dbf",
       "provenance": "replayed_from_sha_pinned_phase1_evaluator_mw_c5_dimbir_on_false"
     },
     "section4_joint_hypothetical_multi_assumption_sensitivities_not_gate28a": {

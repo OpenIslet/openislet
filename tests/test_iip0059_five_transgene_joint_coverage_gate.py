@@ -34,12 +34,12 @@ def test_iip0059_verifier_passes_all_self_tests_and_matches_receipt():
             text=True,
             check=True,
         )
-        assert "PASS: GATE-38 (IIP-0059 / DEC-140) self_tests=20/20" in proc.stdout
+        assert "PASS: GATE-38 (IIP-0059 / DEC-140) self_tests=21/21" in proc.stdout
 
     receipt = json.loads(RECEIPT_PATH.read_text(encoding="utf-8"))
     assert receipt["overall_status"] == "PASSED"
-    assert receipt["self_tests_passed"] == 20
-    assert receipt["self_tests_total"] == 20
+    assert receipt["self_tests_passed"] == 21
+    assert receipt["self_tests_total"] == 21
     assert receipt["live_odds_delta_pp"] == 0.0
     assert receipt["side_contract_sha256"] == _sha256(SIDE_CONTRACT_PATH)
 
@@ -239,3 +239,57 @@ def test_iip0059_low04_nonbool_blind_flag_and_cd47_physical_ceiling():
         res_none_se = v59.evaluate_gate38_lot({**full_pass, se_k: None}, sc)
         assert res_none_se["pass"] is False
         assert any("HOLD_INVALID_EXTERNAL_SE" in r for r in res_none_se["reasons"]), (se_k, res_none_se)
+
+
+def test_iip0059_r2_iipc_04_and_gates_02_exact_frechet_boundaries():
+    """R2-IIPC-04: Exact Fréchet upper (1200/1260) and lower (65/70) boundaries do not falsely fail; R2-GATES-02: gate_id emitted."""
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from scripts import verify_iip0059_five_transgene_joint_coverage_gate as v59
+
+    sc = json.loads(SIDE_CONTRACT_PATH.read_text(encoding="utf-8"))
+    axes = sc["arm_scoping_table"]["ISLET1_DESIGN_Y_V3"]["active_axes"]
+    allowed_regime = sc["stress_regime_matching_rule"]["allowed_matched_regimes"][0]
+    base = {
+        "product_id": "ISLET1_DESIGN_Y_V3",
+        "lot_id": "LOT-FRECHET-EQ",
+        "obs_hypoxic_72h_stress_o2_regime": allowed_regime,
+        "obs_hypoxic_72h_marginal_stress_o2_regime": allowed_regime,
+        "obs_hour0_cd47_mean_molecules_per_cell": 250_000.0,
+        "obs_hypoxic_15mmhg_f_isr_translation_ratio": 0.80,
+        "obs_hypoxic_15mmhg_f_isr_translation_ratio_se": 0.03,
+        "obs_hypoxic_72h_calibration_chains_verified": {ax: True for ax in axes},
+        "obs_hypoxic_72h_sigma_ln_by_axis": {ax: 0.25 for ax in axes},
+    }
+
+    # Exact upper Fréchet equality: 1200/1260 = 0.9523809523809523 vs round(hi,8)=0.95238095 (diff 2.38e-9 > 1e-9)
+    res_hi = v59.evaluate_gate38_lot(
+        {
+            **base,
+            "obs_hypoxic_72h_per_axis_marginals_above_threshold": {ax: 1200 / 1260 for ax in axes},
+            "obs_hypoxic_72h_biological_replicate_donors": [
+                {"donor_id": "D1", "n_cells": 420, "k_passing": 400},
+                {"donor_id": "D2", "n_cells": 420, "k_passing": 400},
+                {"donor_id": "D3", "n_cells": 420, "k_passing": 400},
+            ],
+        },
+        sc,
+    )
+    assert res_hi["pass"] is True, res_hi
+    assert res_hi["gate_id"] == "GATE-38" and res_hi["producer_gate_id"] == "GATE-38"
+    assert res_hi["lot_id"] == "LOT-FRECHET-EQ" and res_hi["product_id"] == "ISLET1_DESIGN_Y_V3"
+
+    # Exact lower Fréchet equality: 5*(69/70)-4 = 65/70 = 0.92857142857... vs round(lo,8)=0.92857143
+    res_lo = v59.evaluate_gate38_lot(
+        {
+            **base,
+            "obs_hypoxic_72h_per_axis_marginals_above_threshold": {ax: 69 / 70 for ax in axes},
+            "obs_hypoxic_72h_biological_replicate_donors": [
+                {"donor_id": "D1", "n_cells": 700, "k_passing": 650},
+                {"donor_id": "D2", "n_cells": 700, "k_passing": 650},
+                {"donor_id": "D3", "n_cells": 700, "k_passing": 650},
+            ],
+        },
+        sc,
+    )
+    assert res_lo["pass"] is True, res_lo

@@ -176,6 +176,71 @@ def semantic_mutation_controls(doc, dossier, effect_id):
     return result
 
 
+def _historical_decision_pins(manifest):
+    """Bind archived SHA references to an exact decision and line, never to the current digest pool."""
+    # The archived IIP-0034/0035 verification outputs, DEC-150 IIP-0044
+    # output, DEC-132 Pareto table and DEC-160..163 ranker predate the
+    # current release. Keep their full artifact hashes, even for shorthand.
+    portfolio = {
+        "e54c7ee4759267befd8f77fc6dd47a72452e2e1c39c1a103bf00281db39f97f1",
+        "fd34b355ec924e0f6d49b226cc9e540722698df7c1e09d9f552760639e53f876",
+    }
+    foundry = {"b7b615f4c4c6dcfe1aeea23921e384fb4be32a205786fd0fa429dad74645edd6"}
+    pareto = {
+        "460ebc1939eb98b38627eaa7d6603c086e5a75c127fc1ddeced0d5a325305f40",
+        "591ddeb9a706c0bc95fc509765b512aadad8a403287a796e63dd52e7db548575",
+    }
+    ranker = {
+        "c05d5fe606219e88a72ca8de49cb97bf1d2a4760d595e5eacb690c714a9e357e",
+        "d15a22a28d4595d931f8e499106674602887fa6c626b4610de6304c1e5184e53",
+    }
+    pre_dec167_wave = {
+        "dec2b98b1ad53212ad9f75ee366ccf7ed6ff62483981ba95a432d23fc96f1d23",
+        "d15a22a28d4595d931f8e499106674602887fa6c626b4610de6304c1e5184e53",
+    }
+
+    # DEC-155..158 cite upstream evidence recorded in this public receipt.
+    # Use its full digests only after checking its own release pin.
+    path = "data/extracted/receipt_iip0073_0076_wave.json"
+    raw = (ROOT / path).read_bytes()
+    wave = set()
+    if hashlib.sha256(raw).hexdigest() == manifest.get("artifacts", {}).get(path, {}).get("sha256"):
+        wave = set(re.findall(r'"([0-9a-f]{64})"', raw.decode("utf-8")))
+    return {
+        (111, "3e11491310f8d251ab7bbd3e489032798873e47bac4f120c1bb45091c2f6201a"): pareto,
+        (132, "2bb816744338cb2c8e969bc42ebbabbfed873adc8a4d490134c0519ea160769d"): portfolio,
+        (132, "b7f073ac051486b2189185bc40182549a8f20256940d8ddbc7df7d97904a18e4"): foundry,
+        (133, "54fbf2108b2b271bd8caaf673cd5a80fcdcb7bdebc73e5f80b4e78dcbc2cf4c5"): pareto,
+        (153, "87a244712b8695cb3c90c728c3e857ca90d26395d5f1dec0027e05b59ba673b4"): pre_dec167_wave,
+        (155, "b2b8ad95386c0220bc98cf4d600baf5a9e6ecbec17c979f36e7bcaa38d721470"): pre_dec167_wave,
+        (155, "14441bc778f2d1a819e880c40d3da578d62f84047e5e512c424aba3d4d849f27"): wave,
+        (155, "7c0cc5fd0e531bf82f5f21082e2cf9499e85c2069330158b03555f56ba3014a5"): wave,
+        (156, "c99595821d1d1a4105e67fb92af07b9c1c9bd7ebb564d9436cb04377e1f4735d"): wave,
+        (156, "8140e861d737ab8ff18592dc7d0116ccc7f48a5d6ac1278b430354410dba1857"): wave,
+        (156, "0a78c3c70efbedb5591de87fecd8cc93c2f261ba51ceafd17fa1322b761a3275"): wave,
+        (157, "b2f240c8a9ca8a438659c1b81e570abeb481720e61351b41875b23f77e9698ba"): wave,
+        (158, "c86fc3799b0617305fc6ce7e3e6b6bb1c1845eec7927d0cf5226f67eb2a38c0f"): wave,
+        (158, "c13ca29caaec90ab599bdec1fbf92ffc0607eca9a9d60ba349d85da4a97899b0"): wave,
+        (160, "19a2727c5de459447a02d13f49d53d5989c89d6acb3517b278e521241ec4d3fc"): ranker,
+        (161, "e4634dec092b29493e841f38c6744f70641a1de72338d840ea983e07aa73de7a"): ranker,
+        (162, "8c2e2695cf2681cdef07b697f23cc1d59d1d185bc62be97d3bda93b0b13da39a"): ranker,
+        (163, "b19c1b0b6b29f6f365196836fa8df3aa07e16e0bfb6b9f0c66fc85e114ab4708"): ranker,
+    }
+
+
+def _historical_decision_match(pins, doc, text, match):
+    if doc != "docs/PROJECT-DECISIONS-LOG.md":
+        return False
+    start = text.rfind("\n", 0, match.start()) + 1
+    line = text[start:].partition("\n")[0]
+    heading = text[:start].rsplit("\n## ", 1)[-1]
+    decision = re.match(r"DEC-(\d+)\b", heading)
+    if not decision:
+        return False
+    key = (int(decision[1]), hashlib.sha256(line.encode("utf-8")).hexdigest())
+    return sum(digest.startswith(match[1]) for digest in pins.get(key, ())) == 1
+
+
 def run_acceptance_suite(out_path: Path) -> int:
     graph, studies, omics = rank.load_inputs()
     profiles = rank.build_target_evidence_profiles(studies, omics)
@@ -215,6 +280,7 @@ def run_acceptance_suite(out_path: Path) -> int:
     # 2. Whole-record regeneration parity on non-curated dossiers
     regen_mismatches = 0
     regen_checked = 0
+    unresolved_classification = set()
     for p in sorted((ROOT / "data" / "extracted").glob("*.json")):
         if not p.stem.isdigit() or p.stem in curated:
             continue
@@ -223,20 +289,29 @@ def run_acceptance_suite(out_path: Path) -> int:
             continue
         regen_checked += 1
         comm = json.loads(p.read_text(encoding="utf-8"))
-        reg = ext.extract_one_dossier(json.loads(dp.read_text(encoding="utf-8")))
+        dossier = json.loads(dp.read_text(encoding="utf-8"))
+        reg = ext.extract_one_dossier(dossier, replay_v05_snapshot=True)
+        # The original source and the complete exported row must still match.
+        # Surface every disagreement with the current classifier separately.
+        if p.stem in ext._UNREVIEWED_V05_DOSSIERS:
+            if ext.extract_one_dossier(dossier) != reg:
+                unresolved_classification.add(p.stem)
         if comm != reg:
             regen_mismatches += 1
     chk02_status: bool | str = (
         "SKIPPED_PUBLIC_BUNDLE_NO_PRIVATE_DOSSIERS"
         if is_public_bundle
-        else (regen_mismatches == 0 and regen_checked == len(studies) - len(curated))
+        else (regen_mismatches == 0 and regen_checked == len(studies) - len(curated)
+              and unresolved_classification == set(ext._UNREVIEWED_V05_DOSSIERS))
     )
     add_check(
         "CHK-02",
         "reproducibility",
-        "Committed extractor deterministically reproduces whole-record non-curated study files (or explicitly skips when private dossiers are absent in public bundle)",
+        "Versioned v0.5 replay reproduces complete non-curated records and enumerates outstanding material classifications (or explicitly skips when private dossiers are absent in public bundle)",
         chk02_status,
-        {"mismatched_studies": regen_mismatches, "dossiers_checked": regen_checked, "is_public_bundle": is_public_bundle},
+        {"mismatched_studies": regen_mismatches, "dossiers_checked": regen_checked,
+         "unadjudicated_classification_differences": len(unresolved_classification),
+         "is_public_bundle": is_public_bundle},
     )
 
     # 3. Comparative arm integrity
@@ -275,12 +350,18 @@ def run_acceptance_suite(out_path: Path) -> int:
     gy_entries = gy_doc["graveyard_entries"]
     offgrid_guards = (gy_doc.get("off_grid_molecular_dead_end_guardrails") or {}).get("guardrails") or []
     offgrid_card_ids = [g.get("graveyard_card_id") for g in offgrid_guards]
+    expected_offgrid_ids = {f"GY-{i:03d}" for i in range(11, 45)}
     offgrid_ok = (
         len(gy_entries) == 10
-        and len(offgrid_guards) >= 10
+        and len(offgrid_guards) >= 34
         and len(set(offgrid_card_ids)) == len(offgrid_card_ids)
-        and {"GY-011", "GY-012", "GY-013", "GY-014", "GY-015", "GY-016", "GY-017", "GY-018", "GY-019", "GY-020", "GY-021", "GY-022", "GY-023", "GY-024", "GY-025", "GY-026", "GY-027", "GY-028"}.issubset(set(offgrid_card_ids))
-        and all(g.get("severity_level") in ("BLOCK", "WARN") and bool(g.get("pmids")) for g in offgrid_guards)
+        and expected_offgrid_ids.issubset(set(offgrid_card_ids))
+        and all(
+            g.get("severity_level") in ("BLOCK", "WARN")
+            and bool(g.get("pmids"))
+            and str(g.get("decision_id", "")).startswith("DEC-")
+            for g in offgrid_guards
+        )
     )
     fired_counts = Counter(
         r["graveyard_id"] for c in combos for r in (c.get("triggered_graveyard_rules") or [])
@@ -289,7 +370,7 @@ def run_acceptance_suite(out_path: Path) -> int:
     add_check(
         "CHK-05",
         "graveyard",
-        "Every grid Graveyard rule fires on at least one stack and all off-grid Stage-0 guardrails (GY-011..GY-017) carry structured severity and PMIDs",
+        "Every grid Graveyard rule fires on at least one stack and all off-grid Stage-0 guardrails (GY-011..GY-044) carry structured severity, decision_id, and PMIDs",
         len(unreached) == 0 and offgrid_ok,
         {"unreached": unreached, "offgrid_card_ids": offgrid_card_ids, "fired": dict(fired_counts)},
     )
@@ -815,7 +896,7 @@ def run_acceptance_suite(out_path: Path) -> int:
         and len(pareto_doc.get("evaluated_stacks", [])) == len(combos)
         and len(pareto_doc.get("pareto_frontier_by_edit_count_K", [])) == 8
         and step45.get("rank") == 45
-        and step45.get("child_score") == 0.0531
+        and step45.get("child_score") == 0.0530
         and "[DEC-" not in pareto_raw
         and re.search(r"_[a-z]+\d*_r\d+\b", pareto_raw) is None
     )
@@ -1074,12 +1155,13 @@ def run_acceptance_suite(out_path: Path) -> int:
     for pref8, full_set in l2_hex_by_prefix8.items():
         if len(full_set) > 1:
             chk19_failures.append({"subcheck": "19E.layer2_8hex_prefix_collision", "prefix8": pref8, "digests": sorted(full_set)})
+    history_19 = _historical_decision_pins(manifest_19) if doc_texts_19["docs/PROJECT-DECISIONS-LOG.md"] else {}
     n_digest_refs_19 = 0
     for dname in doc_files_19:
         dtext_19 = doc_texts_19.get(dname, "")
         for m in re.finditer(r"SHA-256 `([0-9a-f]{64})`", dtext_19):
             n_digest_refs_19 += 1
-            if m.group(1) not in known_digests_19:
+            if m.group(1) not in known_digests_19 and not _historical_decision_match(history_19, dname, dtext_19, m):
                 chk19_failures.append({"subcheck": "19D.unresolved_sha256", "doc": dname, "sha256": m.group(1)})
         for m_pref in re.finditer(r"SHA-256 prefix `([0-9a-f]{16,64})`", dtext_19):
             n_digest_refs_19 += 1
@@ -1089,7 +1171,9 @@ def run_acceptance_suite(out_path: Path) -> int:
         for m_short in re.finditer(r"`(?:sha256 )?([0-9a-f]{8,64})\.\.\.`", dtext_19):
             n_digest_refs_19 += 1
             short_hex = m_short.group(1)
-            if not any(full_d.startswith(short_hex) for full_d in known_digests_19):
+            if not any(full_d.startswith(short_hex) for full_d in known_digests_19) and not _historical_decision_match(
+                history_19, dname, dtext_19, m_short
+            ):
                 chk19_failures.append({"subcheck": "19E.unresolved_shorthand_sha256_prefix", "doc": dname, "sha256_prefix": short_hex})
         if "results/current/" in dtext_19 or "3,701 bp" in dtext_19:
             chk19_failures.append({"subcheck": "19A.stale_playbook_path_or_length", "doc": dname})

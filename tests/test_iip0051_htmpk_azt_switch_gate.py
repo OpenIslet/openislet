@@ -238,3 +238,26 @@ def test_iip0051_red_team_exposure_span_per_day_auc_poisson_and_overflow() -> No
             obs_al[key] = bad_alias
             r_al = v51.evaluate_gate33_htmpk_azt_switch(obs_al)
             assert r_al["verdict"] == "FAIL_GATE33_RETIRED_ON_WAVE6_PLUS_ARMS", (key, bad_alias, r_al)
+
+    # R2-MATH-05: AP1903 comparator cannot exceed resolvable ceiling (6.0 on 1e6*0.35 rejected; explicit comparator denominator supported)
+    obs_comp_over = v51._build_valid_obs()
+    obs_comp_over["clonogenic_kill_assay"]["ap1903_comparator_l95_log10_kill"] = 6.0
+    assert v51.evaluate_gate33_htmpk_azt_switch(obs_comp_over)["verdict"] == "HOLD_INVALID_OR_MISSING_INPUT"
+
+    obs_comp_den = v51._build_valid_obs()
+    obs_comp_den["clonogenic_kill_assay"].update({
+        "comparator_n_plated": 10_000_000,
+        "comparator_eta": 0.35,
+        "comparator_observed_surviving_colonies": 0,
+        "ap1903_comparator_l95_log10_kill": 6.0,
+    })
+    assert v51.evaluate_gate33_htmpk_azt_switch(obs_comp_den)["verdict"] == "PASS_GATE33_HTMPK_DIVIDING_SWITCH_QUALIFIED"
+
+    obs_comp_den_over = v51._build_valid_obs()
+    obs_comp_den_over["clonogenic_kill_assay"].update({
+        "comparator_n_plated": 1_000_000,
+        "comparator_eta": 0.35,
+        "comparator_observed_surviving_colonies": 5,
+        "ap1903_comparator_l95_log10_kill": 4.85,  # max resolvable with k=5 is ~4.52
+    })
+    assert v51.evaluate_gate33_htmpk_azt_switch(obs_comp_den_over)["verdict"] == "HOLD_INVALID_OR_MISSING_INPUT"

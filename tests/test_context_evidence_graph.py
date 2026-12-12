@@ -17,6 +17,17 @@ def _load_module(rel_path: str, module_name: str):
     return mod
 
 
+def test_graveyard_labels_in_graph_and_compact_atlas() -> None:
+    builder = _load_module("scripts/build_context_evidence_graph.py", "openislet_ceg_labels")
+    grid = json.loads((REPO_ROOT / builder.GRAVEYARD_REL_PATH).read_text(encoding="utf-8"))["graveyard_entries"]
+    expected = {row["graveyard_id"]: (row["category"], row["severity"]) for row in grid}
+    for path, key in [(builder.CEG_REL_PATH, "graveyard_index"), (builder.ATLAS_REL_PATH, "graveyard_evidence_index")]:
+        rows = json.loads((REPO_ROOT / path).read_text(encoding="utf-8"))[key]
+        actual = {row["graveyard_id"]: (row["category"], row["severity"]) for row in rows}
+        if len(rows) != len(grid) or len(rows) != 10 or actual != expected:
+            raise AssertionError(f"{path} must expose the ten canonical category and severity pairs")
+
+
 def test_context_evidence_graph_integrity_and_replay() -> None:
     ceg_mod = _load_module("scripts/build_context_evidence_graph.py", "openislet_ceg_builder")
     manifest_mod = _load_module("scripts/generate_release_manifest.py", "openislet_release_manifest")

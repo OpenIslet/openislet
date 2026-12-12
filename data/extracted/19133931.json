@@ -47,7 +47,7 @@
       },
       "gate2_3_4_genetic_and_epitope_edits": [],
       "gate5_engraftment_niche": {
-        "transplant_site": "Portal_Vein_Intrahepatic",
+        "transplant_site": "Omental_Pouch",
         "prevascularization_lead_time_days": null,
         "in_dish_vascular_assembly": "None_Avascular_Islet",
         "oxygen_bridge_72h_carrier": "None",
@@ -113,7 +113,7 @@
         "Z3_immune_effector_and_stressor_pathway": "Allo_T_Cell_or_DSA_Survival",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Omental_Pouch",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
@@ -169,7 +169,7 @@
         "Z3_immune_effector_and_stressor_pathway": "InVivo_Glycemic_Cure_and_Graft_Longevity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Omental_Pouch",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
@@ -225,7 +225,7 @@
         "Z3_immune_effector_and_stressor_pathway": "Differentiation_Yield_and_Lineage_Purity",
         "Z4_metabolic_and_glucose_load_state": "Study assay condition",
         "Z5_cytoarchitecture_and_cluster_diameter": "3D islet / SC-islet cluster or monolayer",
-        "Z6_microenvironment_oxygen_and_vascular_niche": "Portal_Vein_Intrahepatic",
+        "Z6_microenvironment_oxygen_and_vascular_niche": "Omental_Pouch",
         "Z7_promoter_and_epigenetic_context": "Study construct / endogenous locus",
         "Z8_species_age_and_sex_context": "Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse"
       },
