@@ -1,0 +1,1351 @@
+{
+  "all_verification_checks_passed": true,
+  "analytic_fourier_limiting_cases": {
+    "dirichlet_clean_uniform_slab_H120um": {
+      "exact_analytic": {
+        "biot_number": null,
+        "diffusive_holdup_min": 0.4,
+        "fibrin_um": 0.0,
+        "flux_at_0min": 1.0,
+        "flux_at_15min_pct": 0.314324,
+        "flux_at_30min_pct": 0.00082627,
+        "h_um": 120.0,
+        "mean_transit_analytic_min": 2.924716,
+        "mode_weight_sum": 0.99898679,
+        "n_modes": 200,
+        "t50_analytic_min": 2.190535,
+        "t90_analytic_min": 6.264677,
+        "top_adiabatic": false
+      },
+      "fvm_nz_refinement": [
+        {
+          "abs_error_vs_analytic_min": 0.005865,
+          "nz": 12,
+          "t50_3d_fvm_min": 2.1964
+        },
+        {
+          "abs_error_vs_analytic_min": 0.001465,
+          "nz": 24,
+          "t50_3d_fvm_min": 2.192
+        },
+        {
+          "abs_error_vs_analytic_min": 0.000365,
+          "nz": 48,
+          "t50_3d_fvm_min": 2.1909
+        }
+      ],
+      "monotone_convergence_to_analytic": true,
+      "within_analytic_tol": true
+    },
+    "reaction_limited_fast_diffusion_asymptote_1000xD": {
+      "abs_error_min": 0.0004,
+      "exact_asymptote_t50_min": 1.75,
+      "fvm_t50_min": 1.7504,
+      "within_analytic_tol": true
+    },
+    "robin_10um_fibrin_uniform_slab_H120um": {
+      "abs_error_vs_analytic_min": 0.000401,
+      "exact_analytic": {
+        "biot_number": 3.0,
+        "diffusive_holdup_min": 0.8,
+        "fibrin_um": 10.0,
+        "flux_at_0min": 1.0,
+        "flux_at_15min_pct": 0.387787,
+        "flux_at_30min_pct": 0.00101938,
+        "h_um": 120.0,
+        "mean_transit_analytic_min": 3.324716,
+        "mode_weight_sum": 0.99999998,
+        "n_modes": 160,
+        "t50_analytic_min": 2.627499,
+        "t90_analytic_min": 6.791146,
+        "top_adiabatic": false
+      },
+      "fvm_nz48_t50_min": 2.6279,
+      "within_analytic_tol": true
+    },
+    "unilateral_top_adiabatic_robin_10um_fibrin_uniform_slab_H120um": {
+      "abs_error_vs_analytic_min": 0.000339,
+      "exact_analytic": {
+        "biot_number": 6.0,
+        "diffusive_holdup_min": 2.4,
+        "fibrin_um": 10.0,
+        "flux_at_0min": 1.0,
+        "flux_at_15min_pct": 1.865941,
+        "flux_at_30min_pct": 0.01030558,
+        "h_um": 120.0,
+        "mean_transit_analytic_min": 4.924716,
+        "mode_weight_sum": 0.99999994,
+        "n_modes": 160,
+        "t50_analytic_min": 4.083161,
+        "t90_analytic_min": 9.775336,
+        "top_adiabatic": true
+      },
+      "fvm_nz48_t50_min": 4.0835,
+      "within_analytic_tol": true
+    },
+    "unilateral_top_adiabatic_uniform_slab_H120um": {
+      "abs_error_vs_analytic_min": 0.000371,
+      "exact_analytic": {
+        "biot_number": null,
+        "diffusive_holdup_min": 1.6,
+        "fibrin_um": 0.0,
+        "flux_at_0min": 1.0,
+        "flux_at_15min_pct": 0.859009,
+        "flux_at_30min_pct": 0.00252401,
+        "h_um": 120.0,
+        "mean_transit_analytic_min": 4.124716,
+        "mode_weight_sum": 0.99898679,
+        "n_modes": 200,
+        "t50_analytic_min": 3.375729,
+        "t90_analytic_min": 8.333397,
+        "top_adiabatic": true
+      },
+      "fvm_nz48_t50_min": 3.3761,
+      "within_analytic_tol": true
+    }
+  },
+  "authority_scope": "READ_ONLY_STAGE5_TRANSPORT_VERIFICATION",
+  "bpr15_equal_half_time_counterexample": {
+    "cross_check_vs_openislet_layer4": [
+      {
+        "curve_id": "published_two_equal_serial_stages",
+        "independent_nadir_dt0p10_mM": 3.500447,
+        "independent_nadir_dt0p25_mM": 3.50048,
+        "independent_passes_nadir_screen": true,
+        "independent_t50_min": 4.338527,
+        "independent_t90_min": 10.054927,
+        "nadir_abs_diff_dt0p25_mM": 0.0,
+        "openislet_nadir_mM": 3.50048,
+        "openislet_passes_nadir_screen": true,
+        "openislet_t50_min": 4.338527,
+        "openislet_t90_min": 10.054927
+      },
+      {
+        "curve_id": "one_exponential_passage_same_t50",
+        "independent_nadir_dt0p10_mM": 3.45767,
+        "independent_nadir_dt0p25_mM": 3.457694,
+        "independent_passes_nadir_screen": false,
+        "independent_t50_min": 4.338527,
+        "independent_t90_min": 14.412275,
+        "nadir_abs_diff_dt0p25_mM": 0.0,
+        "openislet_nadir_mM": 3.457694,
+        "openislet_passes_nadir_screen": false,
+        "openislet_t50_min": 4.338527,
+        "openislet_t90_min": 14.412275
+      },
+      {
+        "curve_id": "two_parallel_80pct_fast_20pct_slow_same_t50",
+        "independent_nadir_dt0p10_mM": 3.430705,
+        "independent_nadir_dt0p25_mM": 3.430707,
+        "independent_passes_nadir_screen": false,
+        "independent_t50_min": 4.338527,
+        "independent_t90_min": 19.172922,
+        "nadir_abs_diff_dt0p25_mM": 0.0,
+        "openislet_nadir_mM": 3.430707,
+        "openislet_passes_nadir_screen": false,
+        "openislet_t50_min": 4.338527,
+        "openislet_t90_min": 19.172922
+      }
+    ],
+    "independent_reproduction": {
+      "curves": [
+        {
+          "checks_schema_kinetic_adjudication": {
+            "exact_rational_endpoints": {
+              "area_lb": "1008938829884289099987/200000000000000000000",
+              "area_ub_obs": "2117866167940785194779/400000000000000000000",
+              "t50_lo": "17/4",
+              "t50_ub": "9/2",
+              "t90_lo": "10/1",
+              "t90_ub": "41/4",
+              "tail_ub_delta": null,
+              "total_area_ub": null
+            },
+            "finding": "unresolved",
+            "mean_transit_min": null,
+            "observed_lower_bound_transit_min": 5.044694,
+            "reason_code": "HOLD_DEC134_INDETERMINATE_TAIL",
+            "t50_min": 4.339655,
+            "t50_monotone_interval_min": [
+              4.25,
+              4.5
+            ],
+            "t90_min": 10.056479,
+            "t90_monotone_interval_min": [
+              10.0,
+              10.25
+            ]
+          },
+          "curve_id": "published_two_equal_serial_stages",
+          "independent_rk4_nadir_dt0p10_mM": 3.500447,
+          "independent_rk4_nadir_dt0p25_mM": 3.50048,
+          "mean_transit_min": 5.17,
+          "passes_nadir_screen": true,
+          "rk4_step_convergence_diff_mM": 3.275e-05,
+          "t50_min": 4.338527,
+          "t90_min": 10.054927,
+          "tail_s15_pct": 2.054
+        },
+        {
+          "checks_schema_kinetic_adjudication": {
+            "exact_rational_endpoints": {
+              "area_lb": "12168315097487721029/2000000000000000000",
+              "area_ub_obs": "25328342361858196847/4000000000000000000",
+              "t50_lo": "17/4",
+              "t50_ub": "9/2",
+              "t90_lo": "57/4",
+              "t90_ub": "29/2",
+              "tail_ub_delta": null,
+              "total_area_ub": null
+            },
+            "finding": "outside_bound",
+            "mean_transit_min": null,
+            "observed_lower_bound_transit_min": 6.084158,
+            "reason_code": "TAIL_OR_TRANSIT_BOUND_BREACHED",
+            "t50_min": 4.339671,
+            "t50_monotone_interval_min": [
+              4.25,
+              4.5
+            ],
+            "t90_min": 14.41341,
+            "t90_monotone_interval_min": [
+              14.25,
+              14.5
+            ]
+          },
+          "curve_id": "one_exponential_passage_same_t50",
+          "independent_rk4_nadir_dt0p10_mM": 3.45767,
+          "independent_rk4_nadir_dt0p25_mM": 3.457694,
+          "mean_transit_min": 6.259171,
+          "passes_nadir_screen": false,
+          "rk4_step_convergence_diff_mM": 2.378e-05,
+          "t50_min": 4.338527,
+          "t90_min": 14.412275,
+          "tail_s15_pct": 9.1038
+        },
+        {
+          "checks_schema_kinetic_adjudication": {
+            "exact_rational_endpoints": {
+              "area_lb": "5701676378929184709/800000000000000000",
+              "area_ub_obs": "5891243716315928769/800000000000000000",
+              "t50_lo": "17/4",
+              "t50_ub": "9/2",
+              "t90_lo": "19/1",
+              "t90_ub": "77/4",
+              "tail_ub_delta": null,
+              "total_area_ub": null
+            },
+            "finding": "outside_bound",
+            "mean_transit_min": null,
+            "observed_lower_bound_transit_min": 7.127095,
+            "reason_code": "TAIL_OR_TRANSIT_BOUND_BREACHED",
+            "t50_min": 4.339846,
+            "t50_monotone_interval_min": [
+              4.25,
+              4.5
+            ],
+            "t90_min": 19.173717,
+            "t90_monotone_interval_min": [
+              19.0,
+              19.25
+            ]
+          },
+          "curve_id": "two_parallel_80pct_fast_20pct_slow_same_t50",
+          "independent_rk4_nadir_dt0p10_mM": 3.430705,
+          "independent_rk4_nadir_dt0p25_mM": 3.430707,
+          "mean_transit_min": 8.342958,
+          "passes_nadir_screen": false,
+          "rk4_step_convergence_diff_mM": 2.31e-06,
+          "t50_min": 4.338527,
+          "t90_min": 19.172922,
+          "tail_s15_pct": 14.0129
+        }
+      ],
+      "decisions_reverse_across_nadir_screen": true,
+      "nadir_threshold_mM": 3.5,
+      "shared_t50_min": 4.338527,
+      "t90_span_min": [
+        10.054927,
+        19.172922
+      ]
+    },
+    "max_nadir_diff_at_dt0p25_mM": 0.0
+  },
+  "diffusivity_pm20pct_sensitivity": {
+    "r3p_bilayer_H180_clean": {
+      "adjudication": "unresolved",
+      "crosses_t50_decision_boundary": true,
+      "sweeps": [
+        {
+          "d_ins_cm2_s": 4e-07,
+          "d_multiplier": 0.8,
+          "passes_t50_screen": false,
+          "t50_3d_fvm_min": 3.0982,
+          "t90_spectral_min": 7.567081
+        },
+        {
+          "d_ins_cm2_s": 5e-07,
+          "d_multiplier": 1.0,
+          "passes_t50_screen": true,
+          "t50_3d_fvm_min": 2.8492,
+          "t90_spectral_min": 7.135455
+        },
+        {
+          "d_ins_cm2_s": 6e-07,
+          "d_multiplier": 1.2,
+          "passes_t50_screen": true,
+          "t50_3d_fvm_min": 2.6753,
+          "t90_spectral_min": 6.866968
+        }
+      ],
+      "t50_screen_max_min": 3.0
+    },
+    "tier1_bilayer_1200IEQ_H120_10um": {
+      "adjudication": "inside_bound_within_pm20pct_d",
+      "crosses_t50_decision_boundary": false,
+      "sweeps": [
+        {
+          "d_ins_cm2_s": 4e-07,
+          "d_multiplier": 0.8,
+          "passes_t50_screen": true,
+          "t50_3d_fvm_min": 2.9398,
+          "t90_spectral_min": 7.207165
+        },
+        {
+          "d_ins_cm2_s": 5e-07,
+          "d_multiplier": 1.0,
+          "passes_t50_screen": true,
+          "t50_3d_fvm_min": 2.7105,
+          "t90_spectral_min": 6.875147
+        },
+        {
+          "d_ins_cm2_s": 6e-07,
+          "d_multiplier": 1.2,
+          "passes_t50_screen": true,
+          "t50_3d_fvm_min": 2.5524,
+          "t90_spectral_min": 6.66876
+        }
+      ],
+      "t50_screen_max_min": 3.0
+    }
+  },
+  "dimensional_and_conservation_verification": {
+    "buckingham_pi_length_diffusivity_invariance": {
+      "fvm_t50_2xL_4xD_min": 2.7105,
+      "fvm_t50_abs_diff_min": 0.0,
+      "fvm_t50_base_min": 2.7105,
+      "passed": true,
+      "spectral_t90_2xL_4xD_min": 6.875147,
+      "spectral_t90_abs_diff_min": 0.0,
+      "spectral_t90_base_min": 6.875147,
+      "transform": "L -> 2*L, D -> 4*D (preserves Fo = D*t/H^2 and Bi)"
+    },
+    "mass_and_flux_conservation": {
+      "all_conservation_bounds_passed": true,
+      "max_holdup_identity_abs_error_min": 1e-08,
+      "max_independent_bdf2_cum_rel_mbe": 2.038e-14,
+      "max_independent_bdf2_step_rel_mbe": 7.9811e-14,
+      "max_openislet_cum_rel_mbe": 9.9842e-13,
+      "max_openislet_ss_rel_mbe": 1.2901e-13,
+      "max_openislet_step_rel_mbe": 1.5396e-12
+    },
+    "time_scale_scaling_law": {
+      "fvm_t50_abs_diff_min": 5e-05,
+      "fvm_t50_base_min": 2.7105,
+      "fvm_t50_expected_half_min": 1.35525,
+      "fvm_t50_observed_half_min": 1.3552,
+      "passed": true,
+      "spectral_t50_abs_diff_min": 1e-06,
+      "spectral_t50_base_min": 2.710423,
+      "spectral_t50_observed_half_min": 1.355211,
+      "spectral_t90_abs_diff_min": 1e-06,
+      "spectral_t90_base_min": 6.875147,
+      "spectral_t90_observed_half_min": 3.437574,
+      "transform": "D -> 2*D, t50_intrinsic -> 0.5*t50_intrinsic (halves t50 and t90)"
+    }
+  },
+  "failed_verification_checks": [],
+  "gpu_spend_usd": 0.0,
+  "heterogeneous_3d_direct_crosscheck": {
+    "asymmetric_bilayer_adiabatic_robin_crosscheck": {
+      "bdf2_t50_abs_diff_min": 0.000129,
+      "bdf2_t90_abs_diff_min": 3.1e-05,
+      "independent_direct_3d": {
+        "bilayer": true,
+        "d_islet_cm2_s": 2.5e-07,
+        "d_matrix_cm2_s": 5e-07,
+        "fibrin_um": 10.0,
+        "grid": [
+          8,
+          8,
+          12
+        ],
+        "mean_transit_3d_spectral_min": 5.216303,
+        "ss_rel_mass_balance_error": 3.9413e-14,
+        "t50_independent_3d_bdf2_min": 4.328829,
+        "t50_independent_direct_3d_min": 4.328655,
+        "t90_independent_3d_bdf2_min": 10.298806,
+        "t90_independent_direct_3d_min": 10.298775,
+        "tail_s15_pct": 2.395044,
+        "top_adiabatic": true
+      },
+      "openislet_fvm_t50_min": 4.3287,
+      "t50_abs_diff_min": 4.5e-05,
+      "within_solver_tol": true
+    },
+    "bdf2_t50_abs_diff_min": 0.000124,
+    "bdf2_t90_abs_diff_min": 4.5e-05,
+    "independent_direct_3d": {
+      "bilayer": false,
+      "d_islet_cm2_s": 2.5e-07,
+      "d_matrix_cm2_s": 5e-07,
+      "fibrin_um": 10.0,
+      "grid": [
+        8,
+        8,
+        12
+      ],
+      "mean_transit_3d_spectral_min": 3.525101,
+      "ss_rel_mass_balance_error": 3.3307e-16,
+      "t50_independent_3d_bdf2_min": 2.831924,
+      "t50_independent_direct_3d_min": 2.831791,
+      "t90_independent_3d_bdf2_min": 7.003642,
+      "t90_independent_direct_3d_min": 7.003687,
+      "tail_s15_pct": 0.421966,
+      "top_adiabatic": false
+    },
+    "openislet_fvm_t50_min": 2.8318,
+    "t50_abs_diff_min": 9e-06,
+    "within_solver_tol": true
+  },
+  "inspected_openislet_scripts_sha256": {
+    "scripts/run_layer4_tissue_and_metabolic_twin.py": "67fa13aabc0c5af03b16bd52bc47306a0522cae7b21c13162f8d167a0a60c7f5",
+    "scripts/verify_iip0056_route4_omentum_and_exvivo_rest.py": "3c2508e60ebf3d60d61d6f769ad5781f9beecea550a8479860adeed3556e4f56",
+    "scripts/verify_iip0070_stage0_harvest.py": "3e5b2e90552a448418158c06d99488a5845a4763b4fcc5f71907e3d6ef0176c6"
+  },
+  "live_odds_delta_pp": 0.0,
+  "measurement_run_integrity_sha256": "35ea229f168f97dd65d8866f67edb7775af8ae50b17c39b93707800a32512fb9",
+  "mesh_and_timestep_convergence_study": {
+    "case": "tier1_bilayer_1200IEQ_H120_10um_max_admitted",
+    "spatial_meshes": [
+      {
+        "fvm_t50_min": 2.7119,
+        "fvm_vs_spectral_t50_abs_diff_min": 6.2e-05,
+        "grid": [
+          12,
+          12,
+          16
+        ],
+        "mean_transit_min": 3.407341,
+        "spectral_t50_min": 2.711838,
+        "spectral_t90_min": 6.877072,
+        "tail_s15_pct": 0.401229
+      },
+      {
+        "fvm_t50_min": 2.7105,
+        "fvm_vs_spectral_t50_abs_diff_min": 7.7e-05,
+        "grid": [
+          18,
+          18,
+          24
+        ],
+        "mean_transit_min": 3.406014,
+        "spectral_t50_min": 2.710423,
+        "spectral_t90_min": 6.875147,
+        "tail_s15_pct": 0.400916
+      },
+      {
+        "fvm_t50_min": 2.7101,
+        "fvm_vs_spectral_t50_abs_diff_min": 7.3e-05,
+        "grid": [
+          27,
+          27,
+          36
+        ],
+        "mean_transit_min": 3.405663,
+        "spectral_t50_min": 2.710027,
+        "spectral_t90_min": 6.874524,
+        "tail_s15_pct": 0.400813
+      }
+    ],
+    "spatial_t50_spread_min": 0.001811,
+    "spatial_t90_spread_min": 0.002548,
+    "temporal_bdf2_dt_convergence": [
+      {
+        "abs_err_t50_vs_exact_dt0_min": 0.00064,
+        "abs_err_t90_vs_exact_dt0_min": 0.000146,
+        "bdf2_t50_min": 2.711063,
+        "bdf2_t90_min": 6.875001,
+        "dt_s": 4.0
+      },
+      {
+        "abs_err_t50_vs_exact_dt0_min": 0.000156,
+        "abs_err_t90_vs_exact_dt0_min": 1.8e-05,
+        "bdf2_t50_min": 2.710579,
+        "bdf2_t90_min": 6.875129,
+        "dt_s": 2.0
+      },
+      {
+        "abs_err_t50_vs_exact_dt0_min": 3.9e-05,
+        "abs_err_t90_vs_exact_dt0_min": 1e-06,
+        "bdf2_t50_min": 2.710462,
+        "bdf2_t90_min": 6.875146,
+        "dt_s": 1.0
+      },
+      {
+        "abs_err_t50_vs_exact_dt0_min": 9e-06,
+        "abs_err_t90_vs_exact_dt0_min": 3e-06,
+        "bdf2_t50_min": 2.710432,
+        "bdf2_t90_min": 6.875144,
+        "dt_s": 0.5
+      }
+    ],
+    "uniform_spatial_refinement_ratio": 1.5
+  },
+  "new_coupled_multiphysics_rewrite_deferred": true,
+  "openislet_solver_limitations_observed": {
+    "hardcoded_240_step_cap_triggered_at_dt_0p5s": true,
+    "piecewise_zc_default_discontinuity_at_170um": {
+      "h_169p9_um_t50_min": 3.1852,
+      "h_170p0_um_t50_min": 3.3343,
+      "jump_min": 0.1491,
+      "note": "When z_c_um=None, compute_3d_fvm_insulin_shutoff_t50 switches margin discontinuously from 5 um (h<170) to 15 um (h>=170); callers testing scaling must pass z_c_um explicitly."
+    },
+    "step_cap_error_message": "3D FVM insulin shut-off failed to cross 50%",
+    "stops_at_t50_omits_t90_and_tail": true
+  },
+  "portable_payload_sha256": "7f5755798809afb4f8d71bb9aa136f8d97eb6bd728382f1eaf3da675735a213a",
+  "release_authorizing": false,
+  "schema_version": "openislet_checks_stage5_transport_verification_v1.0.0",
+  "stage5_conditional_model_claim_record": {
+    "assessment_key": "4aa1650c100e7361af99bd58b799c0c68c496e3f08887a28bfd78763208b2b83",
+    "assessment_spec": {
+      "applicability_spec": {
+        "domain": "uniform_and_heterogeneous_3d_fvm_insulin_shutoff"
+      },
+      "calibration_spec": {
+        "type": "synthetic_uncalibrated_transport_verification"
+      },
+      "rule_id": "ASTRA-STAGE5-SINGLE-TRANSPORT-VERIFICATION",
+      "rule_version": "1.0.0",
+      "threshold_spec": {
+        "analytic_tol_min": 0.005,
+        "bpr15_glucose_nadir_min_mM": 3.5,
+        "bpr15_nadir_agreement_tol_mM": 0.0001,
+        "buckingham_fvm_tol_min": 0.0001,
+        "buckingham_spectral_tol_min": 1e-05,
+        "conservation_tol": 1e-10,
+        "contract_version": "stage5-thresholds-v1",
+        "dec134_mean_transit_max_min": 5.5,
+        "dec134_t50_max_min": 4.5,
+        "dec134_t90_max_min": 11.0,
+        "dt_finest_tol_min": 0.0001,
+        "holdup_identity_tol_min": 1e-06,
+        "solver_agreement_tol_min": 0.001,
+        "t50_screen_max_min": 3.0,
+        "time_scale_fvm_tol_min": 0.0005,
+        "time_scale_spectral_tol_min": 1e-05
+      }
+    },
+    "claim_id": "CLM-S5-MODEL-TRANSPORT-SHUTOFF-001",
+    "claim_statement": "Synthetic uncalibrated transport verification of OpenIslet's existing 3D FVM insulin shut-off solver (compute_3d_fvm_insulin_shutoff_t50) under threshold contract (stage5-thresholds-v1: analytic_tol=0.005 min, solver_tol=0.001 min, t50_screen_max=3.00 min, nadir_min=3.50 mM): all 18 numerical verification checks passed (max rel MBE=1.54e-12, 4 exact analytical Fourier slab limits max err=0.000401 min, max uniform spectral diff=0.000091 min, max uniform BDF2 diff=0.000166 min, max uniform BDF2 t90 diff=0.000041 min, max het-3D spectral diff=0.000045 min, max het-3D BDF2 diff=0.000129 min), while +/-20% diffusivity uncertainty on R3P H180 clean crosses the 3.00 min screen (2.6753-3.0982 min -> unresolved) and the BPR-15 4.338527 min counterexample confirms t_50 alone cannot settle glycemic safety without full washout tail curves (t_90, mean transit, S(15), physical perifusion).",
+    "claimed_inference_tags": [],
+    "context": {
+      "assay_or_protocol": "Stage-5 independent PDE verification (analytic limits, independent solvers, BPR-15 counterexample)",
+      "denominator_definition": "6 valid-domain FVM cases + 4 analytic limits + 2 het-3D cases + 3 BPR-15 counterexample curves",
+      "exclusions": [
+        "Synthetic model verification ONLY; establishes zero physical device safety, viability, or clinical efficacy.",
+        "Existing compute_3d_fvm_insulin_shutoff_t50 stops at t_50 without computing t_90 or late tail; independent full-trace solver supplied t_90 and S(15).",
+        "New coupled multiphysics solver rewrite is explicitly DEFERRED unless a named unresolved decision requires it."
+      ],
+      "horizon": "0-30 min washout transient (0-1440 min ODE exercise window for BPR-15)",
+      "population_or_material": "Synthetic 3D Fickian hydrogel/islet insulin diffusion model (non-physical)"
+    },
+    "display_prose": "Existing 3D FVM insulin shut-off solver verified numerically against exact analytic limits (analytic_tol=0.005 min, solver_tol=0.001 min) and independent spectral/BDF2 solvers; physical decision remains unresolved pending DEC-134 / GATE-47 perifusion data (synthetic model evidence only; new multiphysics rewrite deferred).",
+    "endpoint": {
+      "censored": false,
+      "endpoint_id": "ENDPT-STAGE5-INSULIN-SHUTOFF-VERIFICATION",
+      "metric_name": "t50_t90_mean_transit_and_bpr15_nadir",
+      "reference_plateau_defined": true,
+      "time_origin_defined": true,
+      "unit": "min_and_mM"
+    },
+    "evidence_payload": {
+      "assessed_run_key": "23ec354a4f89e03c25eb049a73decff65ba6a64a76894e8e8b971ce81597f73a",
+      "assumptions": [
+        "Fickian passive insulin diffusion with constant effective diffusivity D_ins = 5.0e-7 cm^2/s in hydrogel and uniform cluster source.",
+        "Intrinsic islet secretion shut-off modeled as first-order exponential decay with t50_intrinsic = 1.75 min.",
+        "External vascular bed modeled as zero-concentration sink (C=0) across an idealized uniform fibrin resistance film (0.5x D).",
+        "No convective washout, cellular internalization, binding/adsorption hysteresis, or physical perifusion calibration."
+      ],
+      "bound_spec": {
+        "analytic_tol_min": 0.005,
+        "bpr15_exercise_nadir_min_mM": 3.5,
+        "bpr15_nadir_agreement_tol_mM": 0.0001,
+        "buckingham_fvm_tol_min": 0.0001,
+        "buckingham_spectral_tol_min": 1e-05,
+        "conservation_tol": 1e-10,
+        "contract_version": "stage5-thresholds-v1",
+        "dec134_full_washout_bounds_min": {
+          "mean_transit_max": 5.5,
+          "t50_max": 4.5,
+          "t90_max": 11.0
+        },
+        "dt_finest_tol_min": 0.0001,
+        "holdup_identity_tol_min": 1e-06,
+        "solver_agreement_tol_min": 0.001,
+        "t50_screen_max_min": 3.0,
+        "time_scale_fvm_tol_min": 0.0005,
+        "time_scale_spectral_tol_min": 1e-05
+      },
+      "clinical_or_biological_safety_established": false,
+      "computed_quantities": {
+        "all_verification_checks_passed": true,
+        "failed_verification_checks": [],
+        "heterogeneous_3d_asymmetric_bilayer_bdf2_t50_abs_diff_min": 0.000129,
+        "heterogeneous_3d_asymmetric_bilayer_bdf2_t90_abs_diff_min": 3.1e-05,
+        "heterogeneous_3d_asymmetric_bilayer_t50_abs_diff_min": 4.5e-05,
+        "heterogeneous_3d_bdf2_t50_abs_diff_min": 0.000124,
+        "heterogeneous_3d_bdf2_t90_abs_diff_min": 4.5e-05,
+        "heterogeneous_3d_t50_abs_diff_min": 9e-06,
+        "max_fvm_vs_bdf2_t50_diff_min": 0.000166,
+        "max_fvm_vs_spectral_t50_diff_min": 9.1e-05,
+        "max_uniform_bdf2_diff_min": 0.000166,
+        "max_uniform_spectral_diff_min": 9.1e-05,
+        "max_uniform_spectral_vs_bdf2_t50_diff_min": 0.000176,
+        "max_uniform_spectral_vs_bdf2_t90_diff_min": 4.1e-05,
+        "r3p_H180_10um_adverse_t50_min": 3.4351,
+        "r3p_H180_clean_pm20pct_D_t50_range_min": [
+          2.6753,
+          3.0982
+        ],
+        "sars_unilateral_adverse_t50_min": 3.4584,
+        "tier1_1200IEQ_H120_10um_mean_transit_min": 3.406014,
+        "tier1_1200IEQ_H120_10um_t50_min": 2.7105,
+        "tier1_1200IEQ_H120_10um_t90_min": 6.875147
+      },
+      "counterexample_summary": {
+        "decisions_reverse_across_nadir_screen": true,
+        "nadir_threshold_mM": 3.5,
+        "shared_t50_min": 4.338527,
+        "t90_span_min": [
+          10.054927,
+          19.172922
+        ]
+      },
+      "model_id": "verify_iip0056.compute_3d_fvm_insulin_shutoff_t50",
+      "model_out_of_scope": false,
+      "model_uncalibrated_or_failed_benchmark": true,
+      "model_version": "sha256:3c2508e60ebf3d60",
+      "new_solver_deferral_reason": "Per Astra 6.3 Section 2.2 (P2) & Stage-5 stop-rule: defer any new coupled multiphysics PDE rewrite unless a named, unresolved engineering decision survives existing-solver and bounding checks and cannot be answered by the existing transport calculation. Priority goes to independent physical whole-device perifusion data (DEC-134 / GATE-47 G47-02).",
+      "new_solver_deferred": true,
+      "payload_type": "conditional_model",
+      "release_authorizing": false,
+      "synthetic_model_evidence": true,
+      "uncertainty_crosses_decision_boundary": true,
+      "valid_domain": {
+        "d_ins_cm2_s_nominal": 5e-07,
+        "fibrin_um_tested": [
+          0.0,
+          10.0
+        ],
+        "h_um_tested": [
+          95.0,
+          120.0,
+          180.0
+        ],
+        "openislet_solver_step_cap_limitation": "Hardcoded range(1, 240) loop fails with RuntimeError if 239*dt_s < t50 (verified triggered at dt_s=0.5s: True) and halts immediately at t50 without computing t90/tail.",
+        "t50_intrinsic_min": 1.75
+      },
+      "verification_checks": {
+        "analytic_adiabatic_passed": true,
+        "analytic_adiabatic_robin_passed": true,
+        "analytic_dirichlet_passed": true,
+        "analytic_reaction_limited_fast_diffusion_passed": true,
+        "analytic_robin_passed": true,
+        "bpr15_equal_t50_counterexample_reproduced": true,
+        "bpr15_nadir_agreement_passed": true,
+        "dimensional_invariance_passed": true,
+        "dt_convergence_bdf2_passed": true,
+        "het_3d_bdf2_agreement_passed": true,
+        "het_3d_spectral_agreement_passed": true,
+        "independent_solver_agreement_passed": true,
+        "mass_flux_conservation_passed": true,
+        "time_scale_scaling_passed": true,
+        "tracer_anti_rebasing_verified": true,
+        "uniform_bdf2_t50_agreement_passed": true,
+        "uniform_bdf2_t90_agreement_passed": true,
+        "uniform_spectral_t50_agreement_passed": true
+      }
+    },
+    "evidence_type": "conditional_model",
+    "inputs": {
+      "code_and_runtime": {
+        "verifier": "verify_stage5_transport_check",
+        "version": "1.0.0"
+      },
+      "configuration": {
+        "dt_s_sweep": [
+          4.0,
+          2.0,
+          1.0,
+          0.5
+        ],
+        "measurement_run_integrity_sha256": "35ea229f168f97dd65d8866f67edb7775af8ae50b17c39b93707800a32512fb9",
+        "spatial_meshes": [
+          [
+            12,
+            16
+          ],
+          [
+            18,
+            24
+          ],
+          [
+            27,
+            36
+          ]
+        ]
+      },
+      "consumed_fields": {
+        "bpr15_shared_t50_min": 4.338527,
+        "d_insulin_hydrogel_cm2_s": 5e-07,
+        "insulin_intrinsic_t50_min": 1.75,
+        "insulin_target_t50_min": 3.0,
+        "valid_domain_case_count": 6
+      },
+      "coordinate_convention": "3d-cartesian-periodic-xy-robin-z",
+      "model_and_stochastic_settings": {
+        "deterministic": true,
+        "gpu_spend_usd": 0.0
+      },
+      "multiplicity": 6,
+      "ordered_relationships": [
+        "monolayer_p150_H95_clean",
+        "tier1_bilayer_1200IEQ_H120_clean",
+        "tier1_bilayer_1200IEQ_H120_10um_max_admitted",
+        "r3p_bilayer_H180_clean",
+        "r3p_bilayer_H180_10um_adverse_fail",
+        "sars_unilateral_2500IEQ_H120_adverse_fail"
+      ],
+      "raw_source_digests": {
+        "data/protocols/blueprint_spec_registry.json": "2ef08257efff6a6a9af9243cf647ee96d80984432de60bb86d1c794a0878fc79",
+        "scripts/run_layer4_tissue_and_metabolic_twin.py": "67fa13aabc0c5af03b16bd52bc47306a0522cae7b21c13162f8d167a0a60c7f5",
+        "scripts/verify_iip0056_route4_omentum_and_exvivo_rest.py": "3c2508e60ebf3d60d61d6f769ad5781f9beecea550a8479860adeed3556e4f56",
+        "scripts/verify_iip0070_stage0_harvest.py": "3e5b2e90552a448418158c06d99488a5845a4763b4fcc5f71907e3d6ef0176c6"
+      },
+      "reference_snapshots": {
+        "blueprint_spec_registry_sha256": "2ef08257efff6a6a9af9243cf647ee96d80984432de60bb86d1c794a0878fc79"
+      },
+      "units": {
+        "diffusivity": "cm^2/s",
+        "glucose_nadir": "mM",
+        "t50": "min",
+        "t90": "min"
+      }
+    },
+    "linked_dispositions": [],
+    "live_odds_delta_pp": 0.0,
+    "odds_mutation_permitted": false,
+    "open_adverse_findings": [],
+    "ownership": {
+      "decision_it_may_change": "Defer new multiphysics rewrite and enforce full-curve washout reporting (t_50 + t_90 + tail + origin) before DEC-134 / GATE-47 bench qualification",
+      "named_reviewer": "Independent Transport & Metabolic Modeling Reviewer",
+      "owning_source": "scripts/verify_iip0056_route4_omentum_and_exvivo_rest.py"
+    },
+    "provenance": {
+      "independent_public_reproducibility_verified": true,
+      "nodes": [
+        {
+          "license_class": "APACHE-2.0",
+          "node_id": "src:scripts/verify_iip0056_route4_omentum_and_exvivo_rest.py",
+          "private_fingerprint_present": false,
+          "public_redistribution_permitted": true,
+          "rights_withdrawn": false,
+          "rule_c3_quarantined": false,
+          "selection_relied_on_restricted_model": false
+        },
+        {
+          "license_class": "APACHE-2.0",
+          "node_id": "src:scripts/run_layer4_tissue_and_metabolic_twin.py",
+          "private_fingerprint_present": false,
+          "public_redistribution_permitted": true,
+          "rights_withdrawn": false,
+          "rule_c3_quarantined": false,
+          "selection_relied_on_restricted_model": false
+        },
+        {
+          "license_class": "APACHE-2.0",
+          "node_id": "src:scripts/verify_iip0070_stage0_harvest.py",
+          "private_fingerprint_present": false,
+          "public_redistribution_permitted": true,
+          "rights_withdrawn": false,
+          "rule_c3_quarantined": false,
+          "selection_relied_on_restricted_model": false
+        }
+      ],
+      "rights_status": "permitted_public"
+    },
+    "publication_permission": {
+      "permitted": true,
+      "reasons": [],
+      "restricted_node_ids": [],
+      "status": "PERMITTED_PUBLIC",
+      "text_lint_hits": [],
+      "withdrawn_node_ids": []
+    },
+    "run_key": "23ec354a4f89e03c25eb049a73decff65ba6a64a76894e8e8b971ce81597f73a",
+    "schema_version": "openislet_checks_claim_v1.0.0",
+    "state": {
+      "applicability": "required_applicable",
+      "authority": "requires_stage0_wetlab",
+      "execution": "completed",
+      "finding": "unresolved",
+      "freshness": "current"
+    },
+    "subject": {
+      "product_id": "compute_3d_fvm_insulin_shutoff_t50",
+      "product_revision": "3c2508e60ebf",
+      "subject_id": "TransportModel:3D_FVM_Insulin_Shutoff_t50:verify_iip0056",
+      "subject_type": "component"
+    }
+  },
+  "synthetic_model_evidence": true,
+  "threshold_contract": {
+    "analytic_tol_min": 0.005,
+    "bpr15_glucose_nadir_min_mM": 3.5,
+    "bpr15_nadir_agreement_tol_mM": 0.0001,
+    "buckingham_fvm_tol_min": 0.0001,
+    "buckingham_spectral_tol_min": 1e-05,
+    "conservation_tol": 1e-10,
+    "contract_version": "stage5-thresholds-v1",
+    "dec134_mean_transit_max_min": 5.5,
+    "dec134_t50_max_min": 4.5,
+    "dec134_t90_max_min": 11.0,
+    "dt_finest_tol_min": 0.0001,
+    "holdup_identity_tol_min": 1e-06,
+    "solver_agreement_tol_min": 0.001,
+    "t50_screen_max_min": 3.0,
+    "time_scale_fvm_tol_min": 0.0005,
+    "time_scale_spectral_tol_min": 1e-05
+  },
+  "tracer_step_origin_anti_rebasing_check": {
+    "checks_schema_late_origin_reason_code": "MISSING_TIME_ORIGIN_NO_REBASING_ALLOWED",
+    "checks_schema_rebasing_applied": false,
+    "iip0070_late_origin_hold_token": "HOLD_HARVEST1_TRACER_ORIGIN_MISSING_OR_CENSORED",
+    "late_first_observation_rejected_by_iip0070": true,
+    "valid_origin_zero_accepted": true
+  },
+  "valid_domain_fvm_and_independent_crosschecks": [
+    {
+      "case_id": "monolayer_p150_H95_clean",
+      "checks_schema_full_trace_adjudication": {
+        "analytical_tail_upper_bound_min": 2.015e-05,
+        "exact_rational_endpoints": {
+          "area_lb": "516113631/200000000",
+          "area_ub_obs": "316021681/100000000",
+          "t50_lo": "2/1",
+          "t50_ub": "5/2",
+          "t90_lo": "6/1",
+          "t90_ub": "7/1",
+          "tail_ub_delta": "32235577993623/1600000000000000000",
+          "total_area_ub": "5056379131577993623/1600000000000000000"
+        },
+        "finding": "inside_bound",
+        "mean_transit_min": 2.870392,
+        "mean_transit_status": "bounded_by_analytical_tail_upper_bound",
+        "mean_transit_upper_bound_min": 3.160237,
+        "observed_lower_bound_transit_min": 2.580568,
+        "reason_code": "ALL_CURVE_BOUNDS_SATISFIED",
+        "residual_fraction_at_end": 7.98e-06,
+        "t50_min": 2.120211,
+        "t50_monotone_interval_min": [
+          2.0,
+          2.5
+        ],
+        "t90_min": 6.205627,
+        "t90_monotone_interval_min": [
+          6.0,
+          7.0
+        ],
+        "trace_source": "synthetic_model_spectral_reference",
+        "trapezoidal_interpolated_transit_estimate_min": 2.870392
+      },
+      "dec134_finite_15min_policy_basis": "fixed_DEC134_layer4_15min_window_hold_check",
+      "dec134_finite_15min_verdict": "HOLD_DEC134_INDETERMINATE_TAIL",
+      "fvm_vs_bdf2_t50_abs_diff_min": 4.2e-05,
+      "fvm_vs_spectral_t50_abs_diff_min": 9.1e-05,
+      "independent_reference": {
+        "amplitude_j0": 1.0,
+        "asymptotic_baseline": 0.0,
+        "bdf2_direct_thomas": {
+          "cumulative_bdf2_rel_mass_balance_error": 2.1861e-15,
+          "max_step_bdf2_rel_mass_balance_error": 4.5538e-15,
+          "observed_integral_30min": 2.866904,
+          "ss_rel_mass_balance_error": 0.0,
+          "t50_min": 2.111658,
+          "t90_min": 6.175788,
+          "tail_s15_pct": 0.303443,
+          "tail_s30_pct": 0.00079766
+        },
+        "right_censored": false,
+        "spectral_exact_in_time": {
+          "holdup_identity_abs_error_min": 0.0,
+          "mean_transit_min": 2.86678,
+          "quadrature_mean_transit_60min": 2.86678,
+          "ss_rel_mass_balance_error": 3.3307e-15,
+          "t50_min": 2.111609,
+          "t90_min": 6.175766,
+          "tail_s15_pct": 0.303445,
+          "tail_s30_pct": 0.00079767
+        },
+        "time_origin_min": 0.0
+      },
+      "openislet_3d_fvm": {
+        "bilayer": false,
+        "cumulative_rel_mass_balance_error": 1.408e-13,
+        "fibrin_um": 0.0,
+        "grid": [
+          18,
+          18,
+          20
+        ],
+        "h_um": 95.0,
+        "margin_below_3min_s": 53.3,
+        "max_step_rel_mass_balance_error": 1.8108e-13,
+        "passes_lt_3p0_min": true,
+        "pitch_um": 150.0,
+        "ss_rel_mass_balance_error": 1.2434e-14,
+        "t50_3d_fvm_min": 2.1117,
+        "top_adiabatic": false
+      },
+      "spectral_vs_bdf2_t50_abs_diff_min": 4.9e-05,
+      "spectral_vs_bdf2_t90_abs_diff_min": 2.2e-05
+    },
+    {
+      "case_id": "tier1_bilayer_1200IEQ_H120_clean",
+      "checks_schema_full_trace_adjudication": {
+        "analytical_tail_upper_bound_min": 2.156e-05,
+        "exact_rational_endpoints": {
+          "area_lb": "271771699/100000000",
+          "area_ub_obs": "165149901/50000000",
+          "t50_lo": "2/1",
+          "t50_ub": "5/2",
+          "t90_lo": "6/1",
+          "t90_ub": "7/1",
+          "tail_ub_delta": "539026934652139/25000000000000000000",
+          "total_area_ub": "82575489526934652139/25000000000000000000"
+        },
+        "finding": "inside_bound",
+        "mean_transit_min": 3.010358,
+        "mean_transit_status": "bounded_by_analytical_tail_upper_bound",
+        "mean_transit_upper_bound_min": 3.30302,
+        "observed_lower_bound_transit_min": 2.717717,
+        "reason_code": "ALL_CURVE_BOUNDS_SATISFIED",
+        "residual_fraction_at_end": 8.54e-06,
+        "t50_min": 2.28487,
+        "t50_monotone_interval_min": [
+          2.0,
+          2.5
+        ],
+        "t90_min": 6.394096,
+        "t90_monotone_interval_min": [
+          6.0,
+          7.0
+        ],
+        "trace_source": "synthetic_model_spectral_reference",
+        "trapezoidal_interpolated_transit_estimate_min": 3.010358
+      },
+      "dec134_finite_15min_policy_basis": "fixed_DEC134_layer4_15min_window_hold_check",
+      "dec134_finite_15min_verdict": "HOLD_DEC134_INDETERMINATE_TAIL",
+      "fvm_vs_bdf2_t50_abs_diff_min": 8.1e-05,
+      "fvm_vs_spectral_t50_abs_diff_min": 4e-06,
+      "independent_reference": {
+        "amplitude_j0": 1.0,
+        "asymptotic_baseline": 0.0,
+        "bdf2_direct_thomas": {
+          "cumulative_bdf2_rel_mass_balance_error": 8.012e-16,
+          "max_step_bdf2_rel_mass_balance_error": 5.9288e-15,
+          "observed_integral_30min": 3.006135,
+          "ss_rel_mass_balance_error": 8.8818e-16,
+          "t50_min": 2.273981,
+          "t90_min": 6.3484,
+          "tail_s15_pct": 0.324915,
+          "tail_s30_pct": 0.00085411
+        },
+        "right_censored": false,
+        "spectral_exact_in_time": {
+          "holdup_identity_abs_error_min": 1e-08,
+          "mean_transit_min": 3.006014,
+          "quadrature_mean_transit_60min": 3.006014,
+          "ss_rel_mass_balance_error": 8.8818e-15,
+          "t50_min": 2.273896,
+          "t90_min": 6.34838,
+          "tail_s15_pct": 0.324919,
+          "tail_s30_pct": 0.00085412
+        },
+        "time_origin_min": 0.0
+      },
+      "openislet_3d_fvm": {
+        "bilayer": true,
+        "cumulative_rel_mass_balance_error": 4.7041e-13,
+        "fibrin_um": 0.0,
+        "grid": [
+          18,
+          18,
+          24
+        ],
+        "h_um": 120.0,
+        "margin_below_3min_s": 43.56,
+        "max_step_rel_mass_balance_error": 6.1635e-13,
+        "passes_lt_3p0_min": true,
+        "pitch_um": 116.45,
+        "ss_rel_mass_balance_error": 3.6637e-15,
+        "t50_3d_fvm_min": 2.2739,
+        "top_adiabatic": false
+      },
+      "spectral_vs_bdf2_t50_abs_diff_min": 8.5e-05,
+      "spectral_vs_bdf2_t90_abs_diff_min": 2e-05
+    },
+    {
+      "case_id": "tier1_bilayer_1200IEQ_H120_10um_max_admitted",
+      "checks_schema_full_trace_adjudication": {
+        "analytical_tail_upper_bound_min": 2.661e-05,
+        "exact_rational_endpoints": {
+          "area_lb": "155434341/50000000",
+          "area_ub_obs": "742642341/200000000",
+          "t50_lo": "5/2",
+          "t50_ub": "3/1",
+          "t90_lo": "6/1",
+          "t90_ub": "7/1",
+          "tail_ub_delta": "13305255014598467/500000000000000000000",
+          "total_area_ub": "1856619157755014598467/500000000000000000000"
+        },
+        "finding": "inside_bound",
+        "mean_transit_min": 3.410949,
+        "mean_transit_status": "bounded_by_analytical_tail_upper_bound",
+        "mean_transit_upper_bound_min": 3.713238,
+        "observed_lower_bound_transit_min": 3.108687,
+        "reason_code": "ALL_CURVE_BOUNDS_SATISFIED",
+        "residual_fraction_at_end": 1.054e-05,
+        "t50_min": 2.719244,
+        "t50_monotone_interval_min": [
+          2.5,
+          3.0
+        ],
+        "t90_min": 6.895465,
+        "t90_monotone_interval_min": [
+          6.0,
+          7.0
+        ],
+        "trace_source": "synthetic_model_spectral_reference",
+        "trapezoidal_interpolated_transit_estimate_min": 3.410949
+      },
+      "dec134_finite_15min_policy_basis": "fixed_DEC134_layer4_15min_window_hold_check",
+      "dec134_finite_15min_verdict": "HOLD_DEC134_INDETERMINATE_TAIL",
+      "fvm_vs_bdf2_t50_abs_diff_min": 7.9e-05,
+      "fvm_vs_spectral_t50_abs_diff_min": 7.7e-05,
+      "independent_reference": {
+        "amplitude_j0": 1.0,
+        "asymptotic_baseline": 0.0,
+        "bdf2_direct_thomas": {
+          "cumulative_bdf2_rel_mass_balance_error": 2.1171e-15,
+          "max_step_bdf2_rel_mass_balance_error": 1.0301e-14,
+          "observed_integral_30min": 3.406132,
+          "ss_rel_mass_balance_error": 1.1102e-15,
+          "t50_min": 2.710579,
+          "t90_min": 6.875129,
+          "tail_s15_pct": 0.400903,
+          "tail_s30_pct": 0.00105386
+        },
+        "right_censored": false,
+        "spectral_exact_in_time": {
+          "holdup_identity_abs_error_min": 0.0,
+          "mean_transit_min": 3.406014,
+          "quadrature_mean_transit_60min": 3.406014,
+          "ss_rel_mass_balance_error": 8.4377e-15,
+          "t50_min": 2.710423,
+          "t90_min": 6.875147,
+          "tail_s15_pct": 0.400916,
+          "tail_s30_pct": 0.00105389
+        },
+        "time_origin_min": 0.0
+      },
+      "openislet_3d_fvm": {
+        "bilayer": true,
+        "cumulative_rel_mass_balance_error": 1.2327e-13,
+        "fibrin_um": 10.0,
+        "grid": [
+          18,
+          18,
+          24
+        ],
+        "h_um": 120.0,
+        "margin_below_3min_s": 17.37,
+        "max_step_rel_mass_balance_error": 1.7587e-13,
+        "passes_lt_3p0_min": true,
+        "pitch_um": 116.45,
+        "ss_rel_mass_balance_error": 8.8818e-16,
+        "t50_3d_fvm_min": 2.7105,
+        "top_adiabatic": false
+      },
+      "spectral_vs_bdf2_t50_abs_diff_min": 0.000156,
+      "spectral_vs_bdf2_t90_abs_diff_min": 1.8e-05
+    },
+    {
+      "case_id": "r3p_bilayer_H180_clean",
+      "checks_schema_full_trace_adjudication": {
+        "analytical_tail_upper_bound_min": 2.977e-05,
+        "exact_rational_endpoints": {
+          "area_lb": "323892489/100000000",
+          "area_ub_obs": "770595151/200000000",
+          "t50_lo": "5/2",
+          "t50_ub": "3/1",
+          "t90_lo": "7/1",
+          "t90_ub": "8/1",
+          "tail_ub_delta": "29766405431141543/1000000000000000000000",
+          "total_area_ub": "3853005521405431141543/1000000000000000000000"
+        },
+        "finding": "inside_bound",
+        "mean_transit_min": 3.54595,
+        "mean_transit_status": "bounded_by_analytical_tail_upper_bound",
+        "mean_transit_upper_bound_min": 3.853006,
+        "observed_lower_bound_transit_min": 3.238925,
+        "reason_code": "ALL_CURVE_BOUNDS_SATISFIED",
+        "residual_fraction_at_end": 1.179e-05,
+        "t50_min": 2.85558,
+        "t50_monotone_interval_min": [
+          2.5,
+          3.0
+        ],
+        "t90_min": 7.159014,
+        "t90_monotone_interval_min": [
+          7.0,
+          8.0
+        ],
+        "trace_source": "synthetic_model_spectral_reference",
+        "trapezoidal_interpolated_transit_estimate_min": 3.54595
+      },
+      "dec134_finite_15min_policy_basis": "fixed_DEC134_layer4_15min_window_hold_check",
+      "dec134_finite_15min_verdict": "HOLD_DEC134_INDETERMINATE_TAIL",
+      "fvm_vs_bdf2_t50_abs_diff_min": 0.000117,
+      "fvm_vs_spectral_t50_abs_diff_min": 5.8e-05,
+      "independent_reference": {
+        "amplitude_j0": 1.0,
+        "asymptotic_baseline": 0.0,
+        "bdf2_direct_thomas": {
+          "cumulative_bdf2_rel_mass_balance_error": 1.3841e-14,
+          "max_step_bdf2_rel_mass_balance_error": 3.3089e-14,
+          "observed_integral_30min": 3.540814,
+          "ss_rel_mass_balance_error": 8.8818e-16,
+          "t50_min": 2.849317,
+          "t90_min": 7.135414,
+          "tail_s15_pct": 0.44828,
+          "tail_s30_pct": 0.00117861
+        },
+        "right_censored": false,
+        "spectral_exact_in_time": {
+          "holdup_identity_abs_error_min": 0.0,
+          "mean_transit_min": 3.540698,
+          "quadrature_mean_transit_60min": 3.540698,
+          "ss_rel_mass_balance_error": 2.6867e-14,
+          "t50_min": 2.849142,
+          "t90_min": 7.135455,
+          "tail_s15_pct": 0.448299,
+          "tail_s30_pct": 0.00117866
+        },
+        "time_origin_min": 0.0
+      },
+      "openislet_3d_fvm": {
+        "bilayer": true,
+        "cumulative_rel_mass_balance_error": 9.9842e-13,
+        "fibrin_um": 0.0,
+        "grid": [
+          18,
+          18,
+          24
+        ],
+        "h_um": 180.0,
+        "margin_below_3min_s": 9.05,
+        "max_step_rel_mass_balance_error": 1.2188e-12,
+        "passes_lt_3p0_min": true,
+        "pitch_um": 104.16,
+        "ss_rel_mass_balance_error": 1.5543e-15,
+        "t50_3d_fvm_min": 2.8492,
+        "top_adiabatic": false
+      },
+      "spectral_vs_bdf2_t50_abs_diff_min": 0.000175,
+      "spectral_vs_bdf2_t90_abs_diff_min": 4.1e-05
+    },
+    {
+      "case_id": "r3p_bilayer_H180_10um_adverse_fail",
+      "checks_schema_full_trace_adjudication": {
+        "analytical_tail_upper_bound_min": 4.85e-05,
+        "exact_rational_endpoints": {
+          "area_lb": "764241659/200000000",
+          "area_ub_obs": "447248439/100000000",
+          "t50_lo": "3/1",
+          "t50_ub": "7/2",
+          "t90_lo": "8/1",
+          "t90_ub": "9/1",
+          "tail_ub_delta": "4849980053708473/100000000000000000000",
+          "total_area_ub": "447253288980053708473/100000000000000000000"
+        },
+        "finding": "inside_bound",
+        "mean_transit_min": 4.146846,
+        "mean_transit_status": "bounded_by_analytical_tail_upper_bound",
+        "mean_transit_upper_bound_min": 4.472533,
+        "observed_lower_bound_transit_min": 3.821208,
+        "reason_code": "ALL_CURVE_BOUNDS_SATISFIED",
+        "residual_fraction_at_end": 1.921e-05,
+        "t50_min": 3.437707,
+        "t50_monotone_interval_min": [
+          3.0,
+          3.5
+        ],
+        "t90_min": 8.130544,
+        "t90_monotone_interval_min": [
+          8.0,
+          9.0
+        ],
+        "trace_source": "synthetic_model_spectral_reference",
+        "trapezoidal_interpolated_transit_estimate_min": 4.146846
+      },
+      "dec134_finite_15min_policy_basis": "fixed_DEC134_layer4_15min_window_hold_check",
+      "dec134_finite_15min_verdict": "HOLD_DEC134_INDETERMINATE_TAIL",
+      "fvm_vs_bdf2_t50_abs_diff_min": 8.6e-05,
+      "fvm_vs_spectral_t50_abs_diff_min": 8.2e-05,
+      "independent_reference": {
+        "amplitude_j0": 1.0,
+        "asymptotic_baseline": 0.0,
+        "bdf2_direct_thomas": {
+          "cumulative_bdf2_rel_mass_balance_error": 2.038e-14,
+          "max_step_bdf2_rel_mass_balance_error": 7.9811e-14,
+          "observed_integral_30min": 4.140796,
+          "ss_rel_mass_balance_error": 1.7764e-15,
+          "t50_min": 3.435186,
+          "t90_min": 8.112107,
+          "tail_s15_pct": 0.714265,
+          "tail_s30_pct": 0.00192072
+        },
+        "right_censored": false,
+        "spectral_exact_in_time": {
+          "holdup_identity_abs_error_min": 0.0,
+          "mean_transit_min": 4.140698,
+          "quadrature_mean_transit_60min": 4.140698,
+          "ss_rel_mass_balance_error": 5.3735e-14,
+          "t50_min": 3.435018,
+          "t90_min": 8.112096,
+          "tail_s15_pct": 0.714316,
+          "tail_s30_pct": 0.00192092
+        },
+        "time_origin_min": 0.0
+      },
+      "openislet_3d_fvm": {
+        "bilayer": true,
+        "cumulative_rel_mass_balance_error": 9.593e-13,
+        "fibrin_um": 10.0,
+        "grid": [
+          18,
+          18,
+          24
+        ],
+        "h_um": 180.0,
+        "margin_below_3min_s": -26.1,
+        "max_step_rel_mass_balance_error": 1.3331e-12,
+        "passes_lt_3p0_min": false,
+        "pitch_um": 104.16,
+        "ss_rel_mass_balance_error": 2.176e-14,
+        "t50_3d_fvm_min": 3.4351,
+        "top_adiabatic": false
+      },
+      "spectral_vs_bdf2_t50_abs_diff_min": 0.000168,
+      "spectral_vs_bdf2_t90_abs_diff_min": 1.1e-05
+    },
+    {
+      "case_id": "sars_unilateral_2500IEQ_H120_adverse_fail",
+      "checks_schema_full_trace_adjudication": {
+        "analytical_tail_upper_bound_min": 6.595e-05,
+        "exact_rational_endpoints": {
+          "area_lb": "388397371/100000000",
+          "area_ub_obs": "113535193/25000000",
+          "t50_lo": "3/1",
+          "t50_ub": "7/2",
+          "t90_lo": "8/1",
+          "t90_ub": "9/1",
+          "tail_ub_delta": "6594559031903453/100000000000000000000",
+          "total_area_ub": "454147366559031903453/100000000000000000000"
+        },
+        "finding": "inside_bound",
+        "mean_transit_min": 4.212691,
+        "mean_transit_status": "bounded_by_analytical_tail_upper_bound",
+        "mean_transit_upper_bound_min": 4.541474,
+        "observed_lower_bound_transit_min": 3.883974,
+        "reason_code": "ALL_CURVE_BOUNDS_SATISFIED",
+        "residual_fraction_at_end": 2.612e-05,
+        "t50_min": 3.460085,
+        "t50_monotone_interval_min": [
+          3.0,
+          3.5
+        ],
+        "t90_min": 8.458435,
+        "t90_monotone_interval_min": [
+          8.0,
+          9.0
+        ],
+        "trace_source": "synthetic_model_spectral_reference",
+        "trapezoidal_interpolated_transit_estimate_min": 4.212691
+      },
+      "dec134_finite_15min_policy_basis": "fixed_DEC134_layer4_15min_window_hold_check",
+      "dec134_finite_15min_verdict": "HOLD_DEC134_INDETERMINATE_TAIL",
+      "fvm_vs_bdf2_t50_abs_diff_min": 0.000166,
+      "fvm_vs_spectral_t50_abs_diff_min": 1e-05,
+      "independent_reference": {
+        "amplitude_j0": 1.0,
+        "asymptotic_baseline": 0.0,
+        "bdf2_direct_thomas": {
+          "cumulative_bdf2_rel_mass_balance_error": 1.7094e-15,
+          "max_step_bdf2_rel_mass_balance_error": 5.9221e-14,
+          "observed_integral_30min": 4.206567,
+          "ss_rel_mass_balance_error": 5.5511e-16,
+          "t50_min": 3.458566,
+          "t90_min": 8.417845,
+          "tail_s15_pct": 0.887285,
+          "tail_s30_pct": 0.0026113
+        },
+        "right_censored": false,
+        "spectral_exact_in_time": {
+          "holdup_identity_abs_error_min": 1e-08,
+          "mean_transit_min": 4.206488,
+          "quadrature_mean_transit_60min": 4.206488,
+          "ss_rel_mass_balance_error": 3.4861e-14,
+          "t50_min": 3.45839,
+          "t90_min": 8.417807,
+          "tail_s15_pct": 0.887347,
+          "tail_s30_pct": 0.0026117
+        },
+        "time_origin_min": 0.0
+      },
+      "openislet_3d_fvm": {
+        "bilayer": true,
+        "cumulative_rel_mass_balance_error": 9.5807e-13,
+        "fibrin_um": 0.0,
+        "grid": [
+          16,
+          16,
+          20
+        ],
+        "h_um": 120.0,
+        "margin_below_3min_s": -27.51,
+        "max_step_rel_mass_balance_error": 1.5396e-12,
+        "passes_lt_3p0_min": false,
+        "pitch_um": 80.68,
+        "ss_rel_mass_balance_error": 1.2901e-13,
+        "t50_3d_fvm_min": 3.4584,
+        "top_adiabatic": true
+      },
+      "spectral_vs_bdf2_t50_abs_diff_min": 0.000176,
+      "spectral_vs_bdf2_t90_abs_diff_min": 3.8e-05
+    }
+  ]
+}

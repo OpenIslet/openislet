@@ -885,6 +885,18 @@ def _generate_release_manifest() -> None:
         "data/extracted/iip0083_cross_species_translation_traps_and_effector_priming_v0.9.1.json",
         "scripts/verify_iip0083_cross_species_translation_traps_and_effector_priming.py",
         "tests/test_iip0083_cross_species_translation_traps_and_effector_priming.py",
+        "docs/OPENISLET-PRELAB-TESTING-PIPELINE-ARCHITECTURE.md",
+        "docs/IIP-0084-CHECKS-V1-CLAIM-LEVEL-VERIFICATION-LEDGER.md",
+        "scripts/checks_schema_v1.py",
+        "scripts/reconcile_stage1_post_audit.py",
+        "scripts/build_stage4_evidence_ledger.py",
+        "scripts/verify_stage5_transport_check.py",
+        "scripts/build_stage6_retrospective_cases.py",
+        "scripts/build_stage7_public_snapshot.py",
+        "scripts/verify_iip0084_checks_v1.py",
+        "data/extracted/iip0084_stage5_transport_verification.json",
+        "tests/test_iip0084_checks_v1_refusals.py",
+        "tests/test_iip0084_stage5_transport_and_checks.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:
