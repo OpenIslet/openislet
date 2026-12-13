@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 SCRIPTS_DIR = Path(__file__).resolve().parent.parent / "scripts"
+IS_PUBLIC_BUNDLE = (Path(__file__).resolve().parent.parent / ".openislet_public_bundle").is_file()
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
@@ -1220,6 +1221,7 @@ class TestSchemaHardeningAndStage1Integration(unittest.TestCase):
         self.assertFalse(rej["publication_accepted"])
         self.assertTrue(any("CONFLATED_RING1_AND_CEG_STUDIES" in r for r in rej["reasons"]))
 
+    @unittest.skipIf(IS_PUBLIC_BUNDLE, "Stage-1 full-repo reconciler requires private working repository files excluded from public export bundle")
     def test_stage1_snapshot_live_reconciliation_and_determinism(self) -> None:
         """Verify Stage 1 snapshot live read-only recomputation determinism and post-audit counts."""
         fresh_snap = r1.build_stage1_reconciliation_snapshot()
@@ -1867,6 +1869,7 @@ class TestAdversarialHardeningRegressions(unittest.TestCase):
             )
 
 
+@unittest.skipIf(IS_PUBLIC_BUNDLE, "Stage-1 full-repo reconciler requires private working repository files excluded from public export bundle")
 class TestStage1PostAuditCompletenessAndHygiene(unittest.TestCase):
     """Verifies all post-audit DEC-167 Stage 1 additions, contradiction detectors, Stage-6 exposure & AST hygiene."""
 
@@ -3521,6 +3524,7 @@ class TestAstraRound01Remediations(unittest.TestCase):
         self.assertTrue(bad_p03_cov["claim_rejected"])
         self.assertTrue(any("MALFORMED_LOCI_COVERED_ENTRY" in r for r in bad_p03_cov["rejection_reasons"]))
 
+    @unittest.skipIf(IS_PUBLIC_BUNDLE, "Stage-1 full-repo reconciler requires private working repository files excluded from public export bundle")
     def test_astra_r01_21_stage1_exact_gate48_and_gate52_hold_ids(self) -> None:
         snap = r1.build_stage1_reconciliation_snapshot()
         hold_ids = {h["hold_id"] for h in snap["open_holds"]}

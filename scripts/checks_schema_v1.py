@@ -1353,9 +1353,9 @@ def compute_public_bundle_allowlist(manifest: Mapping[str, Any]) -> Set[str]:
     }
     pub_inv = manifest.get("public_export_file_inventory")
     if isinstance(pub_inv, list) and all(isinstance(x, str) for x in pub_inv):
-        required &= set(pub_inv)
+        required &= set(pub_inv) | {"manifest.json"}
     elif isinstance(pub_inv, Mapping):
-        required &= {str(k) for k in pub_inv.keys()}
+        required &= {str(k) for k in pub_inv.keys()} | {"manifest.json"}
     return required
 
 

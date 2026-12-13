@@ -1569,8 +1569,8 @@
       "bytes": 59703
     },
     "scripts/checks_schema_v1.py": {
-      "sha256": "c01b2923c2c385d10b332848b9504cb9dc7cf6ffd82855cc13204f8743e12679",
-      "bytes": 303949
+      "sha256": "24caebd8fc9b58c35df6f7907ee5cfa88b57da90061c830bbabd84841131ef57",
+      "bytes": 303989
     },
     "scripts/reconcile_stage1_post_audit.py": {
       "sha256": "8632031db9e66cebfb40a0d07c49ea43a7143018dd482fd9ad4454633083588f",
@@ -1601,8 +1601,8 @@
       "bytes": 50550
     },
     "tests/test_iip0084_checks_v1_refusals.py": {
-      "sha256": "17a4a20db053b9fbd666a699af8d1f309a815f20c0fed88118885533c9e270b1",
-      "bytes": 207739
+      "sha256": "9829e0f071f12de1f5e34bb213151a1d36d6efba0dd165267caf572f46e829c7",
+      "bytes": 208278
     },
     "tests/test_iip0084_stage5_transport_and_checks.py": {
       "sha256": "b5af87410b0359467422300d3e2af7a3734709a318c8110c9253dcdb3af0bff0",
