@@ -39,7 +39,7 @@ class TestIIP0084Stage5AndHygiene(unittest.TestCase):
         self.assertEqual(res["gpu_spend_usd"], 0.0)
         self.assertFalse(res["release_authorizing"])
         self.assertTrue(res["stage5_all_verification_checks_passed"])
-        self.assertTrue(res["stage5_receipt_matches_bytes"])
+        self.assertTrue(res["stage5_semantic_parity"])
         self.assertTrue(res["hygiene"]["passed"])
 
     def test_stage5_exact_rational_boundary_3p713238_and_sticky_reassessment(self) -> None:

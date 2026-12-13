@@ -79,11 +79,66 @@ def audit_iip0084_hygiene(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     }
 
 
+_BLAS_DERIVED_HASH_KEYS = frozenset(
+    {
+        "portable_payload_sha256",
+        "measurement_run_integrity_sha256",
+        "assessed_run_key",
+        "assessment_key",
+        "run_key",
+    }
+)
+
+
+def _compare_stage5_cross_platform(
+    disk_obj: Any,
+    fresh_obj: Any,
+    *,
+    path: str = "$",
+    float_tol: float = 1e-6,
+    mismatches: Optional[List[str]] = None,
+) -> List[str]:
+    errs = mismatches if mismatches is not None else []
+    if type(disk_obj) is not type(fresh_obj):
+        if isinstance(disk_obj, (int, float)) and isinstance(fresh_obj, (int, float)) and not isinstance(disk_obj, bool) and not isinstance(fresh_obj, bool):
+            if abs(float(disk_obj) - float(fresh_obj)) > float_tol:
+                errs.append(f"{path}: {disk_obj!r} != {fresh_obj!r}")
+            return errs
+        errs.append(f"{path}: type {type(disk_obj).__name__} != {type(fresh_obj).__name__}")
+        return errs
+    if isinstance(disk_obj, dict):
+        if set(disk_obj.keys()) != set(fresh_obj.keys()):
+            errs.append(f"{path}: keys differ ({sorted(set(disk_obj) ^ set(fresh_obj))})")
+            return errs
+        for k in sorted(disk_obj.keys()):
+            if k in _BLAS_DERIVED_HASH_KEYS:
+                continue
+            _compare_stage5_cross_platform(
+                disk_obj[k], fresh_obj[k], path=f"{path}.{k}", float_tol=float_tol, mismatches=errs
+            )
+        return errs
+    if isinstance(disk_obj, list):
+        if len(disk_obj) != len(fresh_obj):
+            errs.append(f"{path}: len {len(disk_obj)} != {len(fresh_obj)}")
+            return errs
+        for i, (a, b) in enumerate(zip(disk_obj, fresh_obj)):
+            _compare_stage5_cross_platform(a, b, path=f"{path}[{i}]", float_tol=float_tol, mismatches=errs)
+        return errs
+    if isinstance(disk_obj, float):
+        if abs(disk_obj - fresh_obj) > float_tol:
+            errs.append(f"{path}: float drift {disk_obj!r} vs {fresh_obj!r} (> {float_tol})")
+        return errs
+    if disk_obj != fresh_obj:
+        errs.append(f"{path}: {disk_obj!r} != {fresh_obj!r}")
+    return errs
+
+
 def verify_iip0084(
     *,
     repo_root: Path = REPO_ROOT,
     stage5_receipt: Optional[Path] = None,
     check_bytes: bool = True,
+    strict_bytes: bool = False,
 ) -> Dict[str, Any]:
     jsonschema.Draft202012Validator.check_schema(cs.CLAIM_RECORD_JSON_SCHEMA_V1)
     jsonschema.Draft202012Validator.check_schema(cs.CLAIM_RECORD_JSON_SCHEMA_V1_STRICT)
@@ -94,16 +149,29 @@ def verify_iip0084(
     rendered = s5.canonical_json_bytes(report)
 
     receipt_matches = False
+    semantic_parity = False
+    parity_mismatches: List[str] = []
     if check_bytes:
         if not receipt_path.is_file():
             raise FileNotFoundError(f"Missing IIP-0084 Stage-5 receipt: {receipt_path}")
-        receipt_matches = receipt_path.read_bytes() == rendered
-        if not receipt_matches:
-            raise ValueError(f"Byte drift detected in {receipt_path}")
+        disk_bytes = receipt_path.read_bytes()
+        disk_report = json.loads(disk_bytes.decode("utf-8"))
+        fresh_report = json.loads(rendered.decode("utf-8"))
+        s5.validate_stage5_transport_receipt(disk_report)
+        receipt_matches = disk_bytes == rendered
+        parity_mismatches = _compare_stage5_cross_platform(disk_report, fresh_report)
+        semantic_parity = len(parity_mismatches) == 0
+        if not semantic_parity:
+            raise ValueError(
+                f"Stage-5 semantic drift detected in {receipt_path}: {parity_mismatches[:5]}"
+            )
+        if strict_bytes and not receipt_matches:
+            raise ValueError(f"Strict byte drift detected in {receipt_path}")
     else:
         receipt_path.parent.mkdir(parents=True, exist_ok=True)
         receipt_path.write_bytes(rendered)
         receipt_matches = True
+        semantic_parity = True
 
     hygiene = audit_iip0084_hygiene(repo_root)
     if not hygiene["passed"]:
@@ -119,20 +187,29 @@ def verify_iip0084(
         "stage5_portable_payload_sha256": str(report["portable_payload_sha256"]),
         "stage5_measurement_run_integrity_sha256": str(report["measurement_run_integrity_sha256"]),
         "stage5_receipt_matches_bytes": receipt_matches,
+        "stage5_semantic_parity": semantic_parity,
         "hygiene": hygiene,
-        "passed": bool(report["all_verification_checks_passed"]) and receipt_matches and hygiene["passed"],
+        "passed": bool(report["all_verification_checks_passed"])
+        and semantic_parity
+        and (receipt_matches if strict_bytes else True)
+        and hygiene["passed"],
     }
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Verify IIP-0084 / DEC-168 /checks v1 artifacts.")
     parser.add_argument("--repo-root", type=Path, default=REPO_ROOT)
-    parser.add_argument("--check", action="store_true", help="Verify on-disk Stage-5 receipt byte-for-byte.")
+    parser.add_argument("--check", action="store_true", help="Verify on-disk Stage-5 receipt integrity & cross-platform parity.")
+    parser.add_argument("--strict-bytes", action="store_true", help="Require exact same-host byte identity in addition to cross-platform parity.")
     parser.add_argument("--write", action="store_true", help="Regenerate on-disk Stage-5 receipt.")
     parser.add_argument("--json", action="store_true", help="Emit JSON summary.")
     args = parser.parse_args(argv)
 
-    result = verify_iip0084(repo_root=args.repo_root, check_bytes=(not args.write))
+    result = verify_iip0084(
+        repo_root=args.repo_root,
+        check_bytes=(not args.write),
+        strict_bytes=bool(args.strict_bytes),
+    )
     if args.json:
         print(json.dumps(result, indent=2, sort_keys=True))
     else:
