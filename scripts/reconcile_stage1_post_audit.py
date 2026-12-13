@@ -3115,6 +3115,22 @@ def inspect_stage6_exposure_and_tracer_pins(
             "data/graveyard/idea_graveyard_v0.5.json",
         }
     )
+    stage6_self_audit_excluded_paths = frozenset(
+        {
+            "docs/IIP-0084-CHECKS-V1-CLAIM-LEVEL-VERIFICATION-LEDGER.md",
+            "docs/OPENISLET-PRELAB-TESTING-PIPELINE-ARCHITECTURE.md",
+            "scripts/checks_schema_v1.py",
+            "scripts/reconcile_stage1_post_audit.py",
+            "scripts/build_stage4_evidence_ledger.py",
+            "scripts/verify_stage5_transport_check.py",
+            "scripts/build_stage6_retrospective_cases.py",
+            "scripts/build_stage7_public_snapshot.py",
+            "scripts/verify_iip0084_checks_v1.py",
+            "data/extracted/iip0084_stage5_transport_verification.json",
+            "tests/test_iip0084_checks_v1_refusals.py",
+            "tests/test_iip0084_stage5_transport_and_checks.py",
+        }
+    )
     buckets: Dict[str, Dict[str, List[str]]] = {
         spec["candidate_key"]: {
             "ring1_extracted_files": [],
@@ -3130,6 +3146,8 @@ def inspect_stage6_exposure_and_tracer_pins(
 
     for f in scan_files:
         rel = str(f.relative_to(repo))
+        if rel in stage6_self_audit_excluded_paths:
+            continue
         txt_lower = f.read_text(encoding="utf-8", errors="replace").lower()
         for key, (needles, bnd_pat) in term_matchers.items():
             if not any(ndl in txt_lower for ndl in needles):

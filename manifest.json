@@ -1573,8 +1573,8 @@
       "bytes": 303949
     },
     "scripts/reconcile_stage1_post_audit.py": {
-      "sha256": "fa72b671f81e9738e02bb82c7ee32ccbe8b3dc9bbc6c7ce8e49d9edae37423fa",
-      "bytes": 172600
+      "sha256": "8632031db9e66cebfb40a0d07c49ea43a7143018dd482fd9ad4454633083588f",
+      "bytes": 173460
     },
     "scripts/build_stage4_evidence_ledger.py": {
       "sha256": "e6c880ac6efe961f5e3a35e1a1e6f0b088f04e7b17b1d0398b4d28f99be97d33",
