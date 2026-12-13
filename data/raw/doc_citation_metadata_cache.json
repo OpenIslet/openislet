@@ -1,7 +1,7 @@
 {
  "_meta": {
   "purpose": "offline snapshot for tests/test_citations_resolve.py; bibliographic facts only (first author, year, journal, title)",
-  "retrieved": "2026-12-12",
+  "retrieved": "2026-12-13",
   "source": "NCBI E-utilities esummary (db=pubmed)"
  },
  "pmids": {
@@ -1688,6 +1688,12 @@
    "journal": "Biomed Microdevices",
    "pubdate_year": "2014",
    "title": "Variation in diffusion of gases through PDMS due to plasma surface treatment and storage conditions."
+  },
+  "24167261": {
+   "first_author": "Ludwig B",
+   "journal": "Proc Natl Acad Sci U S A",
+   "pubdate_year": "2013",
+   "title": "Transplantation of human islets without immunosuppression."
   },
   "24187131": {
    "first_author": "Chin YK",
@@ -3507,6 +3513,12 @@
    "pubdate_year": "2022",
    "title": "Function and composition of pancreatic islet cell implants in omentum of type 1 diabetes patients."
   },
+  "34861146": {
+   "first_author": "Ramzy A",
+   "journal": "Cell Stem Cell",
+   "pubdate_year": "2021",
+   "title": "Implanted pluripotent stem-cell-derived pancreatic endoderm cells secrete glucose-responsive C-peptide in patients with type 1 diabetes."
+  },
   "34954144": {
    "first_author": "Overway EM",
    "journal": "J Biol Chem",
@@ -3518,6 +3530,12 @@
    "journal": "Cell Death Dis",
    "pubdate_year": "2022",
    "title": "Cell-to-cell variability in inducible Caspase9-mediated cell death."
+  },
+  "35028608": {
+   "first_author": "Shapiro AMJ",
+   "journal": "Cell Rep Med",
+   "pubdate_year": "2021",
+   "title": "Insulin expression and C-peptide in type 1 diabetes subjects implanted with stem cell-derived pancreatic endoderm cells in an encapsulation device."
   },
   "35046043": {
    "first_author": "Wang Q",
@@ -4352,6 +4370,12 @@
    "journal": "Cell stem cell",
    "pubdate_year": "2024",
    "title": "Human vascularized macrophage-islet organoids to model immune-mediated pancreatic β cell pyroptosis upon viral infection."
+  },
+  "39266581": {
+   "first_author": "Holst-Hansen T",
+   "journal": "NPJ Syst Biol Appl",
+   "pubdate_year": "2024",
+   "title": "Tipping-point transition from transient to persistent inflammation in pancreatic islets."
   },
   "39326417": {
    "first_author": "Wang S",
