@@ -309,16 +309,16 @@
       "bytes": 20970
     },
     "docs/PROJECT-DECISIONS-LOG.md": {
-      "sha256": "bdf16f8c84332e326f3258c20d3358166c02bb731cb0e731bd0518c6313e8f02",
-      "bytes": 1087298
+      "sha256": "ec2f8ff2f96cd77597aec64ef32f1c02e514fbae983f08bad4c23428e7180952",
+      "bytes": 1087289
     },
     "docs/OPENISLET-2026-2030-MASTER-TIMELINE.md": {
       "sha256": "9c42a296f5aab5cf8d75361505cf8cfc42ebd3e5ac1fc83816a9d5a4ca395305",
       "bytes": 32751
     },
     "docs/STAGE-0-EXECUTION-PLAYBOOK.md": {
-      "sha256": "2967a290c2ce633725fa66e5045ee613868c4b3fc69a211cbe00e79235940090",
-      "bytes": 279155
+      "sha256": "fd908fdd602256bab386770072d77b28b8df038bb3c2608a94ad299dd5e95d0d",
+      "bytes": 279146
     },
     "docs/SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md": {
       "sha256": "bb13686ae2d494bfd999c19b6150914f49d72e58373a6669d706f2d35911a5bb",
@@ -689,8 +689,8 @@
       "bytes": 935385
     },
     "scripts/render_documentation.py": {
-      "sha256": "11b295bc66a3b8f6a0a41c1e772fe882ec045a2cc60a86e33c749d928bb8dc06",
-      "bytes": 75641
+      "sha256": "a87a39eb1dd74540a8a0952e89526723435b5f2ff01d5faf0b946af3090e8192",
+      "bytes": 75632
     },
     "data/protocols/islet1_product_definitions_v0.8.0.json": {
       "sha256": "e792e69451d5b7854666f7eec21f1117ed52f1898d74ecae690c4ea30dc0e58b",
@@ -853,8 +853,8 @@
       "bytes": 363140
     },
     "scripts/generate_release_manifest.py": {
-      "sha256": "c81284710716976c5522a2ecce8fccd6e6be5632abf4b1c5702efc9211b3a701",
-      "bytes": 160010
+      "sha256": "0321d2d39bcbd9b4f93c07aa97a31d52876828d761a76273f4325c960999c667",
+      "bytes": 160001
     },
     "scripts/harvest_corpus.py": {
       "sha256": "5879a6402d1d4aa5a88f2383cb4052096152c85ae9b1447ae0b3b7f35b61468e",
@@ -1609,10 +1609,10 @@
       "bytes": 4795
     },
     "docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md": {
-      "sha256": "b7c0afa568f49f83150dfa82149518ade6fa54dbf44aef9f70268e1af5480a1a",
-      "bytes": 13693
+      "sha256": "3fdbbaae8c3c9756ba073d2757ebf9e734831c4d4c30e4544ff08cd99d2af5d9",
+      "bytes": 13684
     },
-    "docs/IIP-0085-OPEN80-COMP-6X6-AND-READOUT-GUARDS-PROTOCOL.md": {
+    "docs/OPEN80-COMP-6X6-AND-READOUT-GUARDS-PROTOCOL.md": {
       "sha256": "9567261ca297ef900496b6ecaced87278d288d4f1f5dfdb655a9d404d23ca1d7",
       "bytes": 4460
     },
@@ -1621,8 +1621,8 @@
       "bytes": 3136362
     },
     "scripts/verify_iip0085_open80_class0_six_arm_research_frontier.py": {
-      "sha256": "4cbb5027b0c6d072de076721a5541cd5ec706d47c373911cf0c7b2fef568ab8d",
-      "bytes": 66736
+      "sha256": "8410e909730b033259feceda39526a3479ff9e71af67b40d795a809bd0d9fef8",
+      "bytes": 66727
     },
     "tests/test_iip0085_open80_class0_frontier.py": {
       "sha256": "62a5b494800ad456efb4db9659f97a31addebcca8bf424708dd3261c6bcedaf2",
@@ -9015,7 +9015,6 @@
     "docs/IIP-0083-CROSS-SPECIES-TRANSLATION-TRAPS-AND-EFFECTOR-PRIMING.md",
     "docs/IIP-0084-CHECKS-V1-CLAIM-LEVEL-VERIFICATION-LEDGER.md",
     "docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md",
-    "docs/IIP-0085-OPEN80-COMP-6X6-AND-READOUT-GUARDS-PROTOCOL.md",
     "docs/IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md",
     "docs/IIP_0070_STAGE0_TESTING_HARVEST_AND_HARDWARE_GRAVEYARD.md",
     "docs/IIP_0071_GATE43_STAGE7_MATURATION_COMPARATORS.md",
@@ -9032,6 +9031,7 @@
     "docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md",
     "docs/ISLET-1-MASTER-SPEC-v0.1.md",
     "docs/ISLET-1-SYNTHESIS-REPORT-v0.4.md",
+    "docs/OPEN80-COMP-6X6-AND-READOUT-GUARDS-PROTOCOL.md",
     "docs/OPENISLET-PRELAB-TESTING-PIPELINE-ARCHITECTURE.md",
     "docs/PREDIFF-HYPOXIA-PRIMING-QUALIFICATION-NOTE.md",
     "docs/PROJECT-ISLET-1-RING1-DISCOVERY-ATLAS-AND-STRATEGY.md",

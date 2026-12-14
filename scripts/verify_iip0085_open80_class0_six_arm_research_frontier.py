@@ -844,7 +844,7 @@ def verify_source_hygiene(repo_root: Path) -> dict[str, int]:
     ]
     text_paths = py_paths + [
         repo_root / "docs" / "IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md",
-        repo_root / "docs" / "IIP-0085-OPEN80-COMP-6X6-AND-READOUT-GUARDS-PROTOCOL.md",
+        repo_root / "docs" / "OPEN80-COMP-6X6-AND-READOUT-GUARDS-PROTOCOL.md",
         repo_root / "data" / "extracted" / "iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json",
     ]
     host_pat = re.compile(r"(" + "/" + r"Users/|/" + r"home/|C:\\" + r"Users\\)", re.I)
