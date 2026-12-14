@@ -897,6 +897,11 @@ def _generate_release_manifest() -> None:
         "data/extracted/iip0084_stage5_transport_verification.json",
         "tests/test_iip0084_checks_v1_refusals.py",
         "tests/test_iip0084_stage5_transport_and_checks.py",
+        "docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md",
+        "docs/GATE-53-OPEN80-COMP-6X6-AND-READOUT-GUARDS.md",
+        "data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json",
+        "scripts/verify_iip0085_open80_class0_six_arm_research_frontier.py",
+        "tests/test_iip0085_open80_class0_frontier.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:
