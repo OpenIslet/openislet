@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-IIP-0085 (DEC-169 / GATE-53): Standalone 12-Stage Exact-Rational & Structural Verifier
+IIP-0085 (DEC-169 / GATE-COMP-6x6-OPEN): Standalone 12-Stage Exact-Rational & Structural Verifier
 for the Open80 Class-0 Six-Allele, Six-Route Conditional Open Research Frontier.
 
 Pure Python standard library (Python 3.9+, zero third-party dependencies, zero
@@ -47,7 +47,7 @@ from typing import Any, Callable, Sequence
 
 CONTRIBUTION_ID = "IIP-0085"
 DECISION_ID = "DEC-169"
-GATE_ID = "GATE-53"
+GATE_ID = "GATE-COMP-6x6-OPEN"
 Q = Fraction
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RECEIPT = ROOT / "data" / "extracted" / "iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json"
@@ -844,7 +844,7 @@ def verify_source_hygiene(repo_root: Path) -> dict[str, int]:
     ]
     text_paths = py_paths + [
         repo_root / "docs" / "IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md",
-        repo_root / "docs" / "GATE-53-OPEN80-COMP-6X6-AND-READOUT-GUARDS.md",
+        repo_root / "docs" / "IIP-0085-OPEN80-COMP-6X6-AND-READOUT-GUARDS-PROTOCOL.md",
         repo_root / "data" / "extracted" / "iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json",
     ]
     host_pat = re.compile(r"(" + "/" + r"Users/|/" + r"home/|C:\\" + r"Users\\)", re.I)
@@ -1267,7 +1267,7 @@ def run_verification(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="IIP-0085 / DEC-169 / GATE-53 12-stage verifier")
+    parser = argparse.ArgumentParser(description="IIP-0085 / DEC-169 / GATE-COMP-6x6-OPEN 12-stage verifier")
     parser.add_argument("--receipt", type=Path, default=DEFAULT_RECEIPT)
     parser.add_argument("--repo-root", type=Path, default=ROOT)
     parser.add_argument("--quiet", action="store_true")

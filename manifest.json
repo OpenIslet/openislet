@@ -309,16 +309,16 @@
       "bytes": 20970
     },
     "docs/PROJECT-DECISIONS-LOG.md": {
-      "sha256": "80dc31c236aec42ac7c08d59af7a8a12de9c8ef50b31638f9a89ea4b3d09785d",
-      "bytes": 1087082
+      "sha256": "bdf16f8c84332e326f3258c20d3358166c02bb731cb0e731bd0518c6313e8f02",
+      "bytes": 1087298
     },
     "docs/OPENISLET-2026-2030-MASTER-TIMELINE.md": {
       "sha256": "9c42a296f5aab5cf8d75361505cf8cfc42ebd3e5ac1fc83816a9d5a4ca395305",
       "bytes": 32751
     },
     "docs/STAGE-0-EXECUTION-PLAYBOOK.md": {
-      "sha256": "9fc274b97a12c24a623d3e2df139a4a91f84081ed90e71a759ef0b35c2c3de89",
-      "bytes": 279134
+      "sha256": "2967a290c2ce633725fa66e5045ee613868c4b3fc69a211cbe00e79235940090",
+      "bytes": 279155
     },
     "docs/SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md": {
       "sha256": "bb13686ae2d494bfd999c19b6150914f49d72e58373a6669d706f2d35911a5bb",
@@ -689,8 +689,8 @@
       "bytes": 935385
     },
     "scripts/render_documentation.py": {
-      "sha256": "96672ba37395a957cb211d6af426eacb51fd765b0d7d0696070e7531be28643b",
-      "bytes": 75631
+      "sha256": "11b295bc66a3b8f6a0a41c1e772fe882ec045a2cc60a86e33c749d928bb8dc06",
+      "bytes": 75641
     },
     "data/protocols/islet1_product_definitions_v0.8.0.json": {
       "sha256": "e792e69451d5b7854666f7eec21f1117ed52f1898d74ecae690c4ea30dc0e58b",
@@ -853,8 +853,8 @@
       "bytes": 363140
     },
     "scripts/generate_release_manifest.py": {
-      "sha256": "c2fd6ead3dd0241a5f1e8b135743f6fb0b6b8582feb28de56727b553e03d6625",
-      "bytes": 160000
+      "sha256": "c81284710716976c5522a2ecce8fccd6e6be5632abf4b1c5702efc9211b3a701",
+      "bytes": 160010
     },
     "scripts/harvest_corpus.py": {
       "sha256": "5879a6402d1d4aa5a88f2383cb4052096152c85ae9b1447ae0b3b7f35b61468e",
@@ -1609,24 +1609,24 @@
       "bytes": 4795
     },
     "docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md": {
-      "sha256": "eb724dbbfd8db4a71c6d69424a5592741b749305b105a1edf618f985f3fc24e1",
-      "bytes": 13615
+      "sha256": "b7c0afa568f49f83150dfa82149518ade6fa54dbf44aef9f70268e1af5480a1a",
+      "bytes": 13693
     },
-    "docs/GATE-53-OPEN80-COMP-6X6-AND-READOUT-GUARDS.md": {
-      "sha256": "bf22b1f87a30dc1f8c8a810bac09c8ff3f211f4b4371137dcbe61be1ca9d7ba5",
-      "bytes": 4288
+    "docs/IIP-0085-OPEN80-COMP-6X6-AND-READOUT-GUARDS-PROTOCOL.md": {
+      "sha256": "9567261ca297ef900496b6ecaced87278d288d4f1f5dfdb655a9d404d23ca1d7",
+      "bytes": 4460
     },
     "data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json": {
-      "sha256": "a1f687d64bc80e56251b6d549322852a98db3080c0c1bdd346c795538d79e4b7",
-      "bytes": 3136352
+      "sha256": "64382a783043a5014aa8ebbf47421474b0f4759ea59e8c8146855fe372f6cb60",
+      "bytes": 3136362
     },
     "scripts/verify_iip0085_open80_class0_six_arm_research_frontier.py": {
-      "sha256": "5b896abc45bb341a43852b49d985b56bad63446bbe0c92b3a4fcf2ff5ed9c9b2",
-      "bytes": 66693
+      "sha256": "4cbb5027b0c6d072de076721a5541cd5ec706d47c373911cf0c7b2fef568ab8d",
+      "bytes": 66736
     },
     "tests/test_iip0085_open80_class0_frontier.py": {
-      "sha256": "099f163bba1cd592a26027c1b6d2b6c0cddff144da592eb5aef54e35aca3a550",
-      "bytes": 3819
+      "sha256": "62a5b494800ad456efb4db9659f97a31addebcca8bf424708dd3261c6bcedaf2",
+      "bytes": 3841
     },
     "data/extracted/10202046.json": {
       "sha256": "9a017146495eff8f937b68c887f31480467ac33932f338e98c743032b493abbd",
@@ -9010,12 +9010,12 @@
     "docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md",
     "docs/GATE-51-CD47-PHAGOCYTOSIS-WAIVER-GOVERNANCE-AND-NONWAIVABLE-PHAGOCYTOSIS-PROTOCOL.md",
     "docs/GATE-52-ONULL-INNATE-NK-MACROPHAGE-PROTOCOL.md",
-    "docs/GATE-53-OPEN80-COMP-6X6-AND-READOUT-GUARDS.md",
     "docs/IIP-0082-POSTTRANSLATIONAL-SWITCH-ESCAPE-AND-PHOSPHO-PANEL.md",
     "docs/IIP-0082-THERAPEUTICS-AND-JUST-DIAGNOSED-KINASE-UPDATE.md",
     "docs/IIP-0083-CROSS-SPECIES-TRANSLATION-TRAPS-AND-EFFECTOR-PRIMING.md",
     "docs/IIP-0084-CHECKS-V1-CLAIM-LEVEL-VERIFICATION-LEDGER.md",
     "docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md",
+    "docs/IIP-0085-OPEN80-COMP-6X6-AND-READOUT-GUARDS-PROTOCOL.md",
     "docs/IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md",
     "docs/IIP_0070_STAGE0_TESTING_HARVEST_AND_HARDWARE_GRAVEYARD.md",
     "docs/IIP_0071_GATE43_STAGE7_MATURATION_COMPARATORS.md",

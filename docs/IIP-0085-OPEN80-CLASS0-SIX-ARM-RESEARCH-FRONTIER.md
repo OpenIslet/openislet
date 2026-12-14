@@ -1,7 +1,7 @@
-# IIP-0085 (`DEC-169` / `GATE-53`): Open80 Class-0 Six-Allele, Six-Route Conditional Open Research Frontier & Compatibility Verification
+# IIP-0085 (`DEC-169` / `GATE-COMP-6x6-OPEN`): Open80 Class-0 Six-Allele, Six-Route Conditional Open Research Frontier & Compatibility Verification
 
 **Contribution:** `IIP-0085` ([GitHub Issue `#85`](https://github.com/OpenIslet/openislet/issues/85))  
-**Decision:** `DEC-169` · **Stage-0 Gate:** `GATE-53` (`docs/GATE-53-OPEN80-COMP-6X6-AND-READOUT-GUARDS.md`)  
+**Decision:** `DEC-169` · **Research Protocol:** `GATE-COMP-6x6-OPEN` (`docs/IIP-0085-OPEN80-COMP-6X6-AND-READOUT-GUARDS-PROTOCOL.md`; `0` new numbered Stage-0 topology gates)  
 **Verifier & Machine Receipt:** [`scripts/verify_iip0085_open80_class0_six_arm_research_frontier.py`](../scripts/verify_iip0085_open80_class0_six_arm_research_frontier.py) · [`data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json`](../data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json)  
 **Epistemic & Governance Locks:** `live_wetlab_credit_pp = +0.00 pp` · `published_open_active_baselines_unchanged = True` (`63.71%` frozen 3-arm core; `69.94%` central / `66.87%` strict 5-arm staged E3) · `published_reference_baselines_unchanged = True` (`54.12%` core / `73.52%` staged) · `active_gy036_gins_credit = HELD_PENDING_GATE_37_GINS` · `fto_clearance_inferred = False` · `release_authorized = False` · Native `chr11p13 CD59` / `IRIS-1`/`IRIS-2` preserved **100% unedited** (`B = 0` base edits; `docs/STAGE-0-EXECUTION-PLAYBOOK.md`).
 

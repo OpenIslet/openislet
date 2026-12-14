@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pytest / unittest CI regression suite for IIP-0085 (DEC-169 / GATE-53):
+"""Pytest / unittest CI regression suite for IIP-0085 (DEC-169 / GATE-COMP-6x6-OPEN):
 Open80 Class-0 Six-Allele, Six-Route Conditional Research Frontier.
 
 Zero `assert` statements (executes cleanly under `python3 -B -O -m pytest -p no:cacheprovider`).
@@ -29,7 +29,7 @@ class TestIIP0085Open80Class0Frontier(unittest.TestCase):
         res = v85.run_verification(self.receipt_path, ROOT, verbose=False)
         self.assertEqual(res["contribution_id"], "IIP-0085")
         self.assertEqual(res["decision_id"], "DEC-169")
-        self.assertEqual(res["gate_id"], "GATE-53")
+        self.assertEqual(res["gate_id"], "GATE-COMP-6x6-OPEN")
         self.assertEqual(res["stages_passed"], 12)
         self.assertEqual(res["fixed_k4_graphs_certified"], 82215)
         self.assertEqual(res["fixed_k4_exceptions_certified"], 24)
