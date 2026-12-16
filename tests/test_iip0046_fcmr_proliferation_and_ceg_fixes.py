@@ -56,10 +56,10 @@ def test_02_ceg_v1_item3_m2831_polarity_and_fcmr_reclassification() -> None:
     ceg = json.loads(ceg_path.read_text(encoding="utf-8"))
 
     # Exact entity counts stay invariant
-    assert len(ceg["studies"]) == 1259
-    assert len(ceg["arms"]) == 7975
-    assert len(ceg["outcomes"]) == 14397
-    assert len(ceg["edges"]) == 2602
+    assert len(ceg["studies"]) == 1289
+    assert len(ceg["arms"]) == 8023
+    assert len(ceg["outcomes"]) == 14458
+    assert len(ceg["edges"]) == 2632
 
     # Item 3: M2831:O4 (TOSO downregulation induced beta-cell apoptosis) flipped from inverted favorable -> unfavorable_or_toxic
     o4 = ceg["outcomes"]["M2831:O4"]

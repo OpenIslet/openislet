@@ -2,12 +2,12 @@
   "schema_version": "openislet_layer1_context_evidence_graph_atlas_v1.0",
   "status": "COMPLETE_LAYER1_CONTEXT_EVIDENCE_GRAPH_ATLAS_V1",
   "evidence_class": "STRUCTURED_LITERATURE_CONTEXT_EVIDENCE_GRAPH",
-  "scope_and_scoring_separation_note": "Maps 1,259 total CEG records (1,230 empirical primary studies, 11 trial registry protocols, 7 regulatory/guidance documents, 4 computational/modeling-primary records, 4 correspondence/secondary summary, and 3 superseded preprint duplicates), 7,975 experimental/control arms, 14,397 structured outcomes, and 2,602 blueprint links across all five Islet-1 biological gates and 20 effector pathways, screened from 4,015 deduplicated candidate records. The Layer-1 2,160-stack prior-anchored scenario evaluator retains its 642-study Ring-1 scoring baseline unchanged (+0.00 pp under the CEG v1 quality sweep and tier-split cutover) unless an explicit Islet Improvement Proposal updates a module parameter or Idea Graveyard rule.",
+  "scope_and_scoring_separation_note": "Maps 1,289 total CEG records (1,260 empirical primary studies, 11 trial registry protocols, 7 regulatory/guidance documents, 4 computational/modeling-primary records, 4 correspondence/secondary summary, and 3 superseded preprint duplicates), 8,023 arms or observation groups, 14,458 structured outcomes, and 2,632 blueprint links across five biological gates, 20 effector pathways and clinical context. The historical funnel reports 4,015 screening records. The separate 30-study descriptive supplement has four prior register matches. The Layer-1 2,160-stack prior-anchored scenario evaluator retains its 642-study Ring-1 scoring baseline unchanged (+0.00 pp under the CEG v1 quality sweep and tier-split cutover) unless an explicit Islet Improvement Proposal updates a module parameter or Idea Graveyard rule.",
   "summary": {
     "screened_candidate_records_total": 4015,
     "candidates_advanced_total": 3339,
-    "ceg_records_total": 1259,
-    "primary_empirical_studies_extracted": 1230,
+    "ceg_records_total": 1289,
+    "primary_empirical_studies_extracted": 1260,
     "trial_registry_protocols_in_ceg": 11,
     "regulatory_or_guidance_records_in_ceg": 7,
     "computational_models_in_ceg": 4,
@@ -15,14 +15,14 @@
     "superseded_preprint_duplicates_in_ceg": 3,
     "ring1_core_records_in_ceg_total": 404,
     "ring1_empirical_core_studies_in_ceg": 400,
-    "new_expansion_empirical_studies_in_ceg": 830,
-    "non_r1_ceg_records_total": 855,
+    "new_expansion_empirical_studies_in_ceg": 860,
+    "non_r1_ceg_records_total": 885,
     "ring1_scoring_baseline_studies_unchanged": 642,
-    "experimental_and_control_arms_total": 7975,
-    "structured_outcomes_total": 14397,
-    "outcomes_cited_by_blueprint_links": 9214,
+    "experimental_and_control_arms_total": 8023,
+    "structured_outcomes_total": 14458,
+    "outcomes_cited_by_blueprint_links": 9275,
     "background_arm_outcomes_retained": 5183,
-    "blueprint_links_total": 2602,
+    "blueprint_links_total": 2632,
     "biological_effector_nodes_total": 20,
     "graveyard_rules_indexed_total": 10,
     "unresolved_outcome_citations": 0,
@@ -1503,10 +1503,260 @@
       }
     ]
   },
+  "descriptive_supplement": {
+    "scope": "Separate from the historical screening funnel. Prior master matches indicate discovery only. Earlier dispositions remain unknown. No unique combined screening count claimed.",
+    "records": [
+      {
+        "queue_id": "PMID:10365884",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 1,
+        "outcomes": 2,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:12923442",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 1,
+        "outcomes": 2,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:14510705",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 1,
+        "outcomes": 1,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:17175364",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 2,
+        "outcomes": 1,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:19005394",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 1,
+        "outcomes": 2,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:19295312",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 1,
+        "outcomes": 3,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:19638525",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 2,
+        "outcomes": 1,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:19885346",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 2,
+        "outcomes": 2,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:19920782",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 2,
+        "outcomes": 1,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:20009097",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 3,
+        "outcomes": 2,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:20692408",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 1,
+        "outcomes": 4,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:21669043",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 1,
+        "outcomes": 1,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:23763601",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 1,
+        "outcomes": 2,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:24041683",
+        "prior_master_match": "M1169",
+        "studies": 1,
+        "arms": 4,
+        "outcomes": 4,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:25034311",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 1,
+        "outcomes": 3,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:25187365",
+        "prior_master_match": "M1125",
+        "studies": 1,
+        "arms": 2,
+        "outcomes": 2,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:25853639",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 2,
+        "outcomes": 1,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:31727387",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 2,
+        "outcomes": 2,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:33023311",
+        "prior_master_match": "M1000",
+        "studies": 1,
+        "arms": 1,
+        "outcomes": 3,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:33350048",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 2,
+        "outcomes": 2,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:33541688",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 1,
+        "outcomes": 1,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:34355503",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 2,
+        "outcomes": 3,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:35289777",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 2,
+        "outcomes": 2,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:35415216",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 2,
+        "outcomes": 2,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:36204182",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 2,
+        "outcomes": 2,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:37087752",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 1,
+        "outcomes": 2,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:38178958",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 1,
+        "outcomes": 1,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:38820448",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 1,
+        "outcomes": 4,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:39349170",
+        "prior_master_match": "M1892",
+        "studies": 1,
+        "arms": 2,
+        "outcomes": 1,
+        "edges": 1
+      },
+      {
+        "queue_id": "PMID:39898493",
+        "prior_master_match": null,
+        "studies": 1,
+        "arms": 1,
+        "outcomes": 2,
+        "edges": 1
+      }
+    ],
+    "prior_master_matches": 4,
+    "studies": 30,
+    "arms": 48,
+    "outcomes": 61,
+    "edges": 30
+  },
   "record_class_distribution": {
     "computational_model_or_simulation": 4,
     "correspondence_or_secondary_summary": 4,
-    "empirical_primary_study": 1230,
+    "empirical_primary_study": 1260,
     "regulatory_or_guidance_document": 7,
     "superseded_preprint_duplicate": 3,
     "trial_registry_protocol": 11
@@ -1514,7 +1764,7 @@
   "study_identifier_types": {
     "DOI": 3,
     "NCT": 11,
-    "PMID": 1066,
+    "PMID": 1096,
     "SPL set id": 1,
     "URL": 5,
     "doi": 3,
@@ -1523,7 +1773,7 @@
   },
   "fidelity_tier_distribution": {
     "studies_by_manuscript_tier": {
-      "T1_Human_Clinical": 184,
+      "T1_Human_Clinical": 214,
       "T2_NHP": 67,
       "T3_Humanized_Mouse": 151,
       "T4B_Human_CellLine_InVitro": 202,
@@ -1533,7 +1783,7 @@
       "T6_Biophysical_Model_or_Regulatory": 16
     },
     "outcomes_by_manuscript_tier": {
-      "T1_Human_Clinical": 1485,
+      "T1_Human_Clinical": 1546,
       "T2_NHP": 721,
       "T3_Humanized_Mouse": 1931,
       "T4B_Human_CellLine_InVitro": 2320,
@@ -1546,7 +1796,7 @@
   "outcome_distributions": {
     "by_direction": {
       "context_dependent_or_mixed": 3275,
-      "descriptive_or_neutral": 68,
+      "descriptive_or_neutral": 129,
       "favorable_to_intervention": 5449,
       "null_or_no_difference": 1847,
       "unfavorable_or_toxic": 3218,
@@ -1555,17 +1805,17 @@
     "by_stat_type": {
       "adjusted_difference_95ci": 5,
       "change_from_baseline_mean_sem_and_wilcoxon_p": 1,
-      "descriptive_scalar": 1048,
+      "descriptive_scalar": 1075,
       "fold_change": 762,
       "hazard_or_odds_ratio": 75,
       "mean_sd": 407,
-      "mean_sem": 524,
+      "mean_sem": 525,
       "mean_unspecified_spread": 314,
-      "median_iqr": 55,
-      "median_no_iqr": 67,
-      "proportion_or_rate": 2089,
+      "median_iqr": 57,
+      "median_no_iqr": 68,
+      "proportion_or_rate": 2106,
       "qualitative_no_pvalue": 117,
-      "qualitative_statement_only": 52,
+      "qualitative_statement_only": 65,
       "qualitative_with_pvalue": 8562,
       "threshold_or_limit": 319
     }
@@ -1575,19 +1825,19 @@
       "contradicts": 4,
       "noninformative": 21,
       "novel_upgrade_hypothesis": 638,
-      "scoping_qualification": 883,
+      "scoping_qualification": 913,
       "supports": 1056
     },
     "by_incorporation": {
       "already_accounted_for": 335,
       "not_yet_accounted_for": 1038,
-      "unknown": 1229
+      "unknown": 1259
     },
     "by_applicability": {
       "domain_mismatch": 67,
       "justified_bridge": 1441,
       "matched_domain": 310,
-      "unvalidated_transfer": 784
+      "unvalidated_transfer": 814
     }
   },
   "gate_and_design_claim_balance": {
@@ -1596,9 +1846,9 @@
         "contradicts": 1,
         "noninformative": 4,
         "novel_upgrade_hypothesis": 175,
-        "scoping_qualification": 195,
+        "scoping_qualification": 197,
         "supports": 265,
-        "total_links": 640
+        "total_links": 642
       },
       "2A": {
         "contradicts": 1,
@@ -1643,9 +1893,9 @@
         "contradicts": 1,
         "noninformative": 5,
         "novel_upgrade_hypothesis": 11,
-        "scoping_qualification": 39,
+        "scoping_qualification": 67,
         "supports": 15,
-        "total_links": 71
+        "total_links": 99
       }
     },
     "by_design": {
@@ -1653,17 +1903,17 @@
         "contradicts": 4,
         "noninformative": 20,
         "novel_upgrade_hypothesis": 625,
-        "scoping_qualification": 857,
+        "scoping_qualification": 887,
         "supports": 1037,
-        "total_links": 2543
+        "total_links": 2573
       },
       "B": {
         "contradicts": 3,
         "noninformative": 19,
         "novel_upgrade_hypothesis": 586,
-        "scoping_qualification": 755,
+        "scoping_qualification": 785,
         "supports": 896,
-        "total_links": 2259
+        "total_links": 2289
       },
       "D1b": {
         "scoping_qualification": 6,
@@ -1674,9 +1924,9 @@
         "contradicts": 3,
         "noninformative": 19,
         "novel_upgrade_hypothesis": 579,
-        "scoping_qualification": 744,
+        "scoping_qualification": 774,
         "supports": 890,
-        "total_links": 2235
+        "total_links": 2265
       },
       "Y": {
         "noninformative": 1,
@@ -18655,6 +18905,26 @@
       ]
     },
     {
+      "queue_id": "PMID:10365884",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "10365884",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 1,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 1999,
+      "pmid": "10365884",
+      "doi": "10.1016/s0002-9610(99)00078-1"
+    },
+    {
       "queue_id": "PMID:10429675",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -18844,6 +19114,26 @@
       ]
     },
     {
+      "queue_id": "PMID:12923442",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "12923442",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 1,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2003,
+      "pmid": "12923442",
+      "doi": "10.1097/01.TP.0000076624.79720.14"
+    },
+    {
       "queue_id": "PMID:1334978",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -18866,6 +19156,26 @@
       "effector_topics": [
         "EFF:Microvascular_Inosculation_Angiogenesis_IBMIR"
       ]
+    },
+    {
+      "queue_id": "PMID:14510705",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "14510705",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 1,
+      "outcomes_count": 1,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2003,
+      "pmid": "14510705",
+      "doi": "10.1046/j.1600-6143.2003.00218.x"
     },
     {
       "queue_id": "PMID:14566337",
@@ -18979,6 +19289,26 @@
         "EFF:Oxygen_ReactionDiffusion_Hypoxia_HIF1a_Necrosis",
         "EFF:Glycolysis_Mitochondria_KATP_Ca2_Exocytosis"
       ]
+    },
+    {
+      "queue_id": "PMID:17175364",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "17175364",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 2,
+      "outcomes_count": 1,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2006,
+      "pmid": "17175364",
+      "doi": "10.1016/j.transproceed.2006.10.113"
     },
     {
       "queue_id": "PMID:17375075",
@@ -19212,6 +19542,27 @@
       ]
     },
     {
+      "queue_id": "PMID:19005394",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "19005394",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 1,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2008,
+      "pmid": "19005394",
+      "pmcid": "PMC2741424",
+      "doi": "10.1097/TP.0b013e31818a7f45"
+    },
+    {
       "queue_id": "PMID:19262615",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -19254,6 +19605,27 @@
       ]
     },
     {
+      "queue_id": "PMID:19295312",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "19295312",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 1,
+      "outcomes_count": 3,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2009,
+      "pmid": "19295312",
+      "pmcid": "PMC2741421",
+      "doi": "10.1097/TP.0b013e31819279a8"
+    },
+    {
       "queue_id": "PMID:19555051",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -19277,6 +19649,110 @@
       ]
     },
     {
+      "queue_id": "PMID:19638525",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "19638525",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 2,
+      "outcomes_count": 1,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2009,
+      "pmid": "19638525",
+      "pmcid": "PMC2713623",
+      "doi": "10.2337/dc08-1685"
+    },
+    {
+      "queue_id": "PMID:19885346",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "19885346",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 2,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2008,
+      "pmid": "19885346",
+      "pmcid": "PMC2771498",
+      "doi": "10.1177/193229680800200208"
+    },
+    {
+      "queue_id": "PMID:19920782",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "19920782",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 2,
+      "outcomes_count": 1,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2009,
+      "pmid": "19920782",
+      "pmcid": "PMC2805912",
+      "doi": "10.1097/TP.0b013e3181b4bdbb"
+    },
+    {
+      "queue_id": "PMID:20009097",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "20009097",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 3,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2010,
+      "pmid": "20009097",
+      "pmcid": "PMC2827526",
+      "doi": "10.2337/dc09-1387"
+    },
+    {
+      "queue_id": "PMID:20692408",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "20692408",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 1,
+      "outcomes_count": 4,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2010,
+      "pmid": "20692408",
+      "doi": "10.1016/j.transproceed.2010.05.079"
+    },
+    {
       "queue_id": "PMID:2139669",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -19298,6 +19774,26 @@
       "effector_topics": [
         "EFF:Apoptosis_Caspase_ERStress_UPR"
       ]
+    },
+    {
+      "queue_id": "PMID:21669043",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "21669043",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 1,
+      "outcomes_count": 1,
+      "links_count": 1,
+      "gates_touched": [
+        "1"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2012,
+      "pmid": "21669043",
+      "doi": "10.3727/096368911X580617"
     },
     {
       "queue_id": "PMID:21743387",
@@ -19514,6 +20010,27 @@
       ]
     },
     {
+      "queue_id": "PMID:23763601",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "23763601",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 1,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2013,
+      "pmid": "23763601",
+      "pmcid": "PMC4063279",
+      "doi": "10.1111/ajt.12323"
+    },
+    {
       "queue_id": "PMID:23935835",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -19538,6 +20055,27 @@
         "EFF:Glycolysis_Mitochondria_KATP_Ca2_Exocytosis",
         "EFF:Apoptosis_Caspase_ERStress_UPR"
       ]
+    },
+    {
+      "queue_id": "PMID:24041683",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "24041683",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 4,
+      "outcomes_count": 4,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2013,
+      "pmid": "24041683",
+      "pmcid": "PMC3816855",
+      "doi": "10.2337/dc13-0128"
     },
     {
       "queue_id": "PMID:24222351",
@@ -19565,6 +20103,48 @@
       ]
     },
     {
+      "queue_id": "PMID:25034311",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "25034311",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 1,
+      "outcomes_count": 3,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2014,
+      "pmid": "25034311",
+      "pmcid": "PMC4801517",
+      "doi": "10.1007/s00592-014-0627-6"
+    },
+    {
+      "queue_id": "PMID:25187365",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "25187365",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 2,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2015,
+      "pmid": "25187365",
+      "pmcid": "PMC4303963",
+      "doi": "10.2337/db14-0690"
+    },
+    {
       "queue_id": "PMID:25491100",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -19589,6 +20169,26 @@
         "EFF:Chemokine_SASP_Recruitment_CXCL10_CCL2",
         "EFF:Glycolysis_Mitochondria_KATP_Ca2_Exocytosis"
       ]
+    },
+    {
+      "queue_id": "PMID:25853639",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "25853639",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 2,
+      "outcomes_count": 1,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2016,
+      "pmid": "25853639",
+      "doi": "10.3727/096368915X687958"
     },
     {
       "queue_id": "PMID:26061776",
@@ -20138,6 +20738,26 @@
       "doi": "10.1038/s41467-019-12449-2"
     },
     {
+      "queue_id": "PMID:31727387",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "31727387",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 2,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2020,
+      "pmid": "31727387",
+      "doi": "10.1016/j.jpedsurg.2019.10.007"
+    },
+    {
       "queue_id": "PMID:31757674",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -20236,6 +20856,69 @@
         "EFF:Leukocyte_Endothelial_Adhesion_ICAM1_LFA1",
         "EFF:Macrophage_Myeloid_SIRPa_Phagocytosis"
       ]
+    },
+    {
+      "queue_id": "PMID:33023311",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "33023311",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 1,
+      "outcomes_count": 3,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2020,
+      "pmid": "33023311",
+      "pmcid": "PMC7784499",
+      "doi": "10.1177/0963689720952343"
+    },
+    {
+      "queue_id": "PMID:33350048",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "33350048",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 2,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2021,
+      "pmid": "33350048",
+      "pmcid": "PMC8217396",
+      "doi": "10.1111/ajt.16462"
+    },
+    {
+      "queue_id": "PMID:33541688",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "33541688",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 1,
+      "outcomes_count": 1,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2021,
+      "pmid": "33541688",
+      "pmcid": "PMC10123923",
+      "doi": "10.1016/j.amjsurg.2021.01.030"
     },
     {
       "queue_id": "PMID:33599743",
@@ -20406,6 +21089,27 @@
       ]
     },
     {
+      "queue_id": "PMID:34355503",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "34355503",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 2,
+      "outcomes_count": 3,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2022,
+      "pmid": "34355503",
+      "pmcid": "PMC9292186",
+      "doi": "10.1111/ajt.16785"
+    },
+    {
       "queue_id": "PMID:34380648",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -20451,6 +21155,48 @@
       "effector_topics": [
         "EFF:Humoral_DSA_FcR_ADCC_Complement_CDC"
       ]
+    },
+    {
+      "queue_id": "PMID:35289777",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "35289777",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 2,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2022,
+      "pmid": "35289777",
+      "pmcid": "PMC9311279",
+      "doi": "10.1097/TP.0000000000004088"
+    },
+    {
+      "queue_id": "PMID:35415216",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "35415216",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 2,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2022,
+      "pmid": "35415216",
+      "pmcid": "PMC8989781",
+      "doi": "10.1097/TXD.0000000000001314"
     },
     {
       "queue_id": "PMID:35725270",
@@ -20501,6 +21247,27 @@
       ]
     },
     {
+      "queue_id": "PMID:36204182",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "36204182",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 2,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2022,
+      "pmid": "36204182",
+      "pmcid": "PMC9529061",
+      "doi": "10.1097/TXD.0000000000001367"
+    },
+    {
       "queue_id": "PMID:36560629",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -20544,6 +21311,27 @@
       "effector_topics": [
         "EFF:BetaCell_Maturation_Identity_TF_Network"
       ]
+    },
+    {
+      "queue_id": "PMID:37087752",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "37087752",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 1,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2023,
+      "pmid": "37087752",
+      "pmcid": "PMC10124982",
+      "doi": "10.1080/19382014.2023.2202092"
     },
     {
       "queue_id": "PMID:37106062",
@@ -20733,6 +21521,27 @@
       ]
     },
     {
+      "queue_id": "PMID:38178958",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "38178958",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 1,
+      "outcomes_count": 1,
+      "links_count": 1,
+      "gates_touched": [
+        "1"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2024,
+      "pmid": "38178958",
+      "pmcid": "PMC10765278",
+      "doi": "10.1210/jcemcr/luad171"
+    },
+    {
       "queue_id": "PMID:38246194",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -20820,6 +21629,27 @@
       "effector_topics": [
         "EFF:CD4_Th_Treg_Axis"
       ]
+    },
+    {
+      "queue_id": "PMID:38820448",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "38820448",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 1,
+      "outcomes_count": 4,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2024,
+      "pmid": "38820448",
+      "pmcid": "PMC13233038",
+      "doi": "10.1097/MPA.0000000000002376"
     },
     {
       "queue_id": "PMID:38844131",
@@ -20989,6 +21819,27 @@
       ]
     },
     {
+      "queue_id": "PMID:39349170",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "39349170",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 2,
+      "outcomes_count": 1,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2025,
+      "pmid": "39349170",
+      "pmcid": "PMC11878653",
+      "doi": "10.1016/j.ajt.2024.09.032"
+    },
+    {
       "queue_id": "PMID:39382088",
       "record_class": "empirical_primary_study",
       "id_type": "PMID",
@@ -21079,6 +21930,27 @@
         "EFF:BetaCell_Maturation_Identity_TF_Network",
         "EFF:Epigenetic_CpG_Methylation_Promoter_Silencing"
       ]
+    },
+    {
+      "queue_id": "PMID:39898493",
+      "record_class": "empirical_primary_study",
+      "id_type": "PMID",
+      "id_value": "39898493",
+      "fidelity_tier": "T1_Human_Clinical",
+      "arms_count": 1,
+      "outcomes_count": 2,
+      "links_count": 1,
+      "gates_touched": [
+        "cross_cutting"
+      ],
+      "link_relations": {
+        "scoping_qualification": 1
+      },
+      "evidence_use": "descriptive_only",
+      "pub_year": 2025,
+      "pmid": "39898493",
+      "pmcid": "PMC12061378",
+      "doi": "10.1097/FTD.0000000000001306"
     },
     {
       "queue_id": "PMID:39915484",

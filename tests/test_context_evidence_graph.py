@@ -47,10 +47,10 @@ def test_context_evidence_graph_integrity_and_replay() -> None:
 
     counts = ceg_mod.verify_ceg_payload(ceg, repo_root=REPO_ROOT)
     assert counts == {
-        "studies": 1259,
-        "arms": 7975,
-        "outcomes": 14397,
-        "edges": 2602,
+        "studies": 1289,
+        "arms": 8023,
+        "outcomes": 14458,
+        "edges": 2632,
         "effectors": 20,
         "graveyard_index": 10,
     }
@@ -310,6 +310,7 @@ def test_context_evidence_graph_integrity_and_replay() -> None:
     with _tempfile.TemporaryDirectory() as _td:
         _tdp = Path(_td)
         _raw_g = {
+            "descriptive_supplement": ceg["descriptive_supplement"],
             "study_contexts": ceg["studies"],
             "variable_nodes": ceg["arms"],
             "outcome_nodes": ceg["outcomes"],
@@ -485,9 +486,9 @@ def test_context_evidence_graph_integrity_and_replay() -> None:
     _bad_dup_edge["edges"].append(_m69_clone)
     _bad_dup_edge["studies"]["M0069"]["links_count"] += 1
     _bad_dup_edge["counts"]["edges"] += 1
-    with _pytest.raises(ValueError, match="Duplicate edge_id|Expected 2,602"):
+    with _pytest.raises(ValueError, match="Duplicate edge_id|Expected 2,632"):
         ceg_mod.verify_ceg_payload(_bad_dup_edge, repo_root=REPO_ROOT)
-    # Also test duplicate edge_id preserving exact total edge count (2,483)
+    # Also test duplicate edge_id preserving the total number of edges
     _bad_dup_edge2 = _copy.deepcopy(ceg)
     _e_idx_drop = next(i for i, e in enumerate(_bad_dup_edge2["edges"]) if e["edge_id"] == "M0088:L1")
     _dropped = _bad_dup_edge2["edges"].pop(_e_idx_drop)
@@ -548,8 +549,8 @@ def test_context_evidence_graph_integrity_and_replay() -> None:
     replayed_atlas = ceg_mod.build_layer1_atlas_from_ceg(ceg)
     replayed_bytes = (json.dumps(replayed_atlas, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
     assert atlas_bytes == replayed_bytes
-    assert atlas["summary"]["ceg_records_total"] == 1259
-    assert atlas["summary"]["primary_empirical_studies_extracted"] == 1230
+    assert atlas["summary"]["ceg_records_total"] == 1289
+    assert atlas["summary"]["primary_empirical_studies_extracted"] == 1260
     assert atlas["summary"]["trial_registry_protocols_in_ceg"] == 11
     assert atlas["summary"]["regulatory_or_guidance_records_in_ceg"] == 7
     assert atlas["summary"]["computational_models_in_ceg"] == 4
@@ -557,19 +558,19 @@ def test_context_evidence_graph_integrity_and_replay() -> None:
     assert atlas["summary"]["superseded_preprint_duplicates_in_ceg"] == 3
     assert atlas["summary"]["ring1_core_records_in_ceg_total"] == 404
     assert atlas["summary"]["ring1_empirical_core_studies_in_ceg"] == 400
-    assert atlas["summary"]["new_expansion_empirical_studies_in_ceg"] == 830
-    assert atlas["summary"]["non_r1_ceg_records_total"] == 855
+    assert atlas["summary"]["new_expansion_empirical_studies_in_ceg"] == 860
+    assert atlas["summary"]["non_r1_ceg_records_total"] == 885
     assert atlas["record_class_distribution"] == {
         "computational_model_or_simulation": 4,
         "correspondence_or_secondary_summary": 4,
-        "empirical_primary_study": 1230,
+        "empirical_primary_study": 1260,
         "regulatory_or_guidance_document": 7,
         "superseded_preprint_duplicate": 3,
         "trial_registry_protocol": 11,
     }
-    assert atlas["summary"]["experimental_and_control_arms_total"] == 7975
-    assert atlas["summary"]["structured_outcomes_total"] == 14397
-    assert atlas["summary"]["blueprint_links_total"] == 2602
+    assert atlas["summary"]["experimental_and_control_arms_total"] == 8023
+    assert atlas["summary"]["structured_outcomes_total"] == 14458
+    assert atlas["summary"]["blueprint_links_total"] == 2632
     assert atlas["summary"]["ring1_scoring_baseline_studies_unchanged"] == 642
     assert atlas["summary"]["inline_verbatim_quotes_shipped"] == 0
     assert atlas["summary"]["unresolved_outcome_citations"] == 0
@@ -581,16 +582,16 @@ def test_context_evidence_graph_integrity_and_replay() -> None:
         mf_counts = mf["counts"]
         assert mf_counts["extracted_studies_total"] == 642
         assert mf_counts["extracted_atomic_effects_total"] == 3220
-        assert mf_counts["ceg_studies_total"] == 1259
-        assert mf_counts["ceg_empirical_primary_studies_total"] == 1230
+        assert mf_counts["ceg_studies_total"] == 1289
+        assert mf_counts["ceg_empirical_primary_studies_total"] == 1260
         assert mf_counts["ceg_trial_registry_protocols_total"] == 11
         assert mf_counts["ceg_regulatory_or_guidance_records_total"] == 7
         assert mf_counts["ceg_computational_models_total"] == 4
         assert mf_counts["ceg_correspondence_secondary_total"] == 4
         assert mf_counts["ceg_superseded_preprint_duplicates_total"] == 3
-        assert mf_counts["ceg_arms_total"] == 7975
-        assert mf_counts["ceg_outcomes_total"] == 14397
-        assert mf_counts["ceg_blueprint_links_total"] == 2602
+        assert mf_counts["ceg_arms_total"] == 8023
+        assert mf_counts["ceg_outcomes_total"] == 14458
+        assert mf_counts["ceg_blueprint_links_total"] == 2632
 
 
 def test_ceg_v1_tier_split_backfill_and_quality_repairs() -> None:
@@ -695,3 +696,34 @@ def test_ceg_v1_tier_split_backfill_and_quality_repairs() -> None:
     bad_title["studies"]["M0147"]["title"] = "Preprint DOI 10.64898/2026.05.29.728814"
     with _pytest.raises(ValueError, match="placeholder title"):
         ceg_mod.verify_ceg_payload(bad_title, repo_root=REPO_ROOT)
+
+
+def test_descriptive_supplement_rejects_changes() -> None:
+    import copy
+    mod = _load_module("scripts/build_context_evidence_graph.py", "ceg_supplement")
+    graph = json.loads((REPO_ROOT / mod.CEG_REL_PATH).read_bytes())
+    atlas = mod.build_layer1_atlas_from_ceg(graph)
+    assert atlas["descriptive_supplement"] == graph["descriptive_supplement"]
+    assert len([s for s in atlas["study_index"] if s.get("evidence_use") == "descriptive_only"]) == 30
+    assert mod._verify_descriptive_supplement(graph) == 30
+    for key in ("PMID:35415216:O2", "PMID:37087752:O2"):
+        assert key not in graph["outcomes"]
+        assert all(key not in row["cited_outcome_tuples"] for row in graph["edges"])
+    for record, field, value in (
+        (graph["studies"]["PMID:33023311"], "ranking_eligible", True),
+        (graph["arms"]["VAR:PMID:20692408:A1"], "pooling_eligible", True),
+        (graph["outcomes"]["PMID:34355503:O1"], "quantitative_summary", "Changed result"),
+        (graph["outcomes"]["PMID:25853639:O1"], "source_pin", {}),
+        (next(x for x in graph["edges"] if x["queue_id"] == "PMID:35415216"), "primary_certification_eligible", True),
+        (graph["descriptive_supplement"], "prior_master_matches", 0),
+    ):
+        old = copy.deepcopy(record[field])
+        record[field] = value
+        try:
+            mod._verify_descriptive_supplement(graph)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"Accepted changed descriptive field {field}")
+        finally:
+            record[field] = old

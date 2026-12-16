@@ -660,7 +660,7 @@
     "data/extracted/9701263.json": "850d97e396adbbbb43f61f0c860244ed657ace2d5c5e191759a82126eaf0e740",
     "data/extracted/9734483.json": "30c3a7e5a29fddecfcf8363cc5403b7c6155756d7f1d9a7ba0666588c7aa070b",
     "data/raw/layer2_genomic_and_jaspar_reference.json": "cb256a5002389ee5f3184a728cd55248d751a903a65ab16aa6659601179b2e24",
-    "data/protocols/blueprint_spec_registry.json": "2ef08257efff6a6a9af9243cf647ee96d80984432de60bb86d1c794a0878fc79",
+    "data/protocols/blueprint_spec_registry.json": "ff42c4d3f68cf72b9fb611d8f1de92f2354d10869c041c49857abfd6717b3567",
     "data/extracted/iip0078_pw_base_scale_rank_invariance_v0.9.1.json": "f0540c6bc0dd7290d5d2ee023828faffa1399dd7424bf7abf837560d6f31d590"
   },
   "blueprint_spec_registry": {
@@ -673,12 +673,12 @@
       "last_updated": "2026-12-12"
     },
     "counts": {
-      "ceg_studies": 1259,
-      "ceg_empirical_studies": 1230,
+      "ceg_studies": 1289,
+      "ceg_empirical_studies": 1260,
       "ceg_non_empirical_studies": 29,
-      "ceg_arms": 7975,
-      "ceg_outcomes": 14397,
-      "ceg_links": 2602,
+      "ceg_arms": 8023,
+      "ceg_outcomes": 14458,
+      "ceg_links": 2632,
       "ceg_screened": 4015,
       "graveyard_total": 44,
       "graveyard_grid": 10,

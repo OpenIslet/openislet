@@ -3,21 +3,20 @@
 
 Produces two deterministic, rights-aware public artifacts under `data/extracted/`:
   1. `data/extracted/context_evidence_graph_v1.json`
-     Full structured T1D Context-Evidence Graph across 1,234 total CEG records
-     (1,207 empirical_primary_study + 11 trial_registry_protocol + 7 regulatory_or_guidance_document
-     + 4 computational_model_or_simulation + 2 correspondence_or_secondary_summary + 3 superseded_preprint_duplicate),
-     7,914 experimental and control arms, 14,351 structured outcomes,
-     2,570 blueprint claim/contradiction/scoping links, 20 biological effector
-     nodes, and 10 Idea Graveyard cross-links. All third-party verbatim quotes
-     are withheld (`quote_sha256` + `source_pin` retained) and source-overlapping
-     prose spans (>=6-word normalized source shingles or >=40-character dossier
-     substrings) are replaced with non-expressive structured descriptors.
+     The graph contains 1,259 historical records and 30 descriptive studies.
+     Its counts include observation groups alongside experimental arms. The
+     historical screening funnel excludes the separate descriptive supplement.
+     The supplement cannot enter ranking, pooling or primary certification.
+     The public verifier checks reviewed values and references. Verification
+     against original source text requires separate source access.
+     Verbatim excerpts are withheld. Outcome pins retain source coordinates
+     and digests where available. A changed supplement needs renewed review.
   2. `data/extracted/layer1_context_evidence_graph_atlas.json`
      Compact Layer-1 summary and per-study/per-gate/per-effector index derived
      deterministically from `context_evidence_graph_v1.json` + screening counts.
 
 In a public checkout (with no local raw import arguments), running this script
-validates `context_evidence_graph_v1.json` end-to-end and deterministically
+validates the public graph structure and pinned values and deterministically
 reconstructs `layer1_context_evidence_graph_atlas.json`.
 """
 
@@ -506,6 +505,8 @@ def build_layer1_atlas_from_ceg(ceg: dict[str, Any]) -> dict[str, Any]:
             "gates_touched": sorted(study_gates.get(qid) or []),
             "link_relations": dict(sorted(study_relations[qid].items())),
         }
+        if s.get("evidence_use") == "descriptive_only":
+            rec["evidence_use"] = "descriptive_only"
         if s.get("pub_year") is not None:
             rec["pub_year"] = s["pub_year"]
         for opt in ("pmid", "pmcid", "doi"):
@@ -526,9 +527,9 @@ def build_layer1_atlas_from_ceg(ceg: dict[str, Any]) -> dict[str, Any]:
             f"{record_class_counts['computational_model_or_simulation']:,} computational/modeling-primary records, "
             f"{record_class_counts['correspondence_or_secondary_summary']:,} correspondence/secondary summary, and "
             f"{record_class_counts['superseded_preprint_duplicate']:,} superseded preprint duplicates), "
-            f"{len(arms):,} experimental/control arms, {len(outcomes):,} structured outcomes, and {len(edges):,} blueprint links "
-            f"across all five Islet-1 biological gates and 20 effector pathways, screened from "
-            f"{ceg['screening_funnel']['screened_records_total']:,} deduplicated candidate records. "
+            f"{len(arms):,} arms or observation groups, {len(outcomes):,} structured outcomes, and {len(edges):,} blueprint links "
+            f"across five biological gates, 20 effector pathways and clinical context. The historical funnel reports "
+            f"{ceg['screening_funnel']['screened_records_total']:,} screening records. The separate 30-study descriptive supplement has four prior register matches. "
             "The Layer-1 2,160-stack prior-anchored scenario evaluator retains its 642-study Ring-1 scoring baseline "
             "unchanged (+0.00 pp under the CEG v1 quality sweep and tier-split cutover) unless an explicit Islet Improvement Proposal "
             "updates a module parameter or Idea Graveyard rule."
@@ -559,6 +560,7 @@ def build_layer1_atlas_from_ceg(ceg: dict[str, Any]) -> dict[str, Any]:
             "inline_verbatim_quotes_shipped": 0,
         },
         "screening_funnel": ceg["screening_funnel"],
+        "descriptive_supplement": ceg["descriptive_supplement"],
         "record_class_distribution": dict(sorted(record_class_counts.items())),
         "study_identifier_types": dict(sorted(id_types.items())),
         "fidelity_tier_distribution": {
@@ -584,6 +586,75 @@ def build_layer1_atlas_from_ceg(ceg: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+# The historical funnel ends with Wave 6. This supplement never adds scoring evidence.
+_SUPPLEMENT_SHA256 = "a25d452522f7007c6f3d152a5910f32355433cf8a98560ce93bb9dbb544e598c"
+_SUPPLEMENT_QIDS = frozenset([
+    "PMID:10365884",
+    "PMID:12923442",
+    "PMID:14510705",
+    "PMID:17175364",
+    "PMID:19005394",
+    "PMID:19295312",
+    "PMID:19638525",
+    "PMID:19885346",
+    "PMID:19920782",
+    "PMID:20009097",
+    "PMID:20692408",
+    "PMID:21669043",
+    "PMID:23763601",
+    "PMID:24041683",
+    "PMID:25034311",
+    "PMID:25187365",
+    "PMID:25853639",
+    "PMID:31727387",
+    "PMID:33023311",
+    "PMID:33350048",
+    "PMID:33541688",
+    "PMID:34355503",
+    "PMID:35289777",
+    "PMID:35415216",
+    "PMID:36204182",
+    "PMID:37087752",
+    "PMID:38178958",
+    "PMID:38820448",
+    "PMID:39349170",
+    "PMID:39898493",
+])
+
+
+def _verify_descriptive_supplement(ceg: dict[str, Any]) -> int:
+    supplement = ceg.get("descriptive_supplement")
+    if not isinstance(supplement, dict):
+        raise ValueError("Missing descriptive supplement")
+    native = {}
+    for group in ("studies", "arms", "outcomes", "edges"):
+        items = ceg[group]
+        if ceg["counts"].get(group) != len(items):
+            raise ValueError(f"Descriptive supplement count mismatch for {group}")
+        rows = ((e["edge_id"], e) for e in items) if group == "edges" else items.items()
+        for key, row in rows:
+            if row.get("queue_id") not in _SUPPLEMENT_QIDS:
+                if row.get("evidence_use") == "descriptive_only":
+                    raise ValueError(f"Untracked descriptive supplement row {key}")
+                continue
+            if (key in native or row.get("evidence_use") != "descriptive_only"
+                    or any(row.get(f) is not False for f in (
+                        "ranking_eligible", "pooling_eligible", "primary_certification_eligible"))):
+                raise ValueError(f"Invalid descriptive supplement scope for {key}")
+            native[key] = row
+    if not _SUPPLEMENT_QIDS <= native.keys() or len(native) != 169:
+        raise ValueError("Incomplete descriptive supplement")
+    for e in ceg["edges"]:
+        for oid in e.get("cited_outcome_tuples", []):
+            if ((oid in native) != (e["edge_id"] in native)):
+                raise ValueError("Cross-scope citation in descriptive supplement")
+    payload = json.dumps([supplement, native], sort_keys=True, ensure_ascii=False,
+                         allow_nan=False, separators=(",", ":")).encode("utf-8")
+    if hashlib.sha256(payload).hexdigest() != _SUPPLEMENT_SHA256:
+        raise ValueError("Descriptive supplement changed since review")
+    return len(_SUPPLEMENT_QIDS)
+
+
 def verify_ceg_payload(ceg: dict[str, Any], repo_root: Path = REPO_ROOT, *, require_sources: bool = False) -> dict[str, int]:
     """Fail-closed structural, referential, and rights verification of `context_evidence_graph_v1.json`."""
     studies = ceg.get("studies")
@@ -593,14 +664,14 @@ def verify_ceg_payload(ceg: dict[str, Any], repo_root: Path = REPO_ROOT, *, requ
     effectors = ceg.get("effectors")
     graveyard = ceg.get("graveyard_index")
 
-    if not isinstance(studies, dict) or len(studies) != 1259:
-        raise ValueError(f"Expected 1,259 studies in CEG (1,234 baseline + 25 Wave-6), got {len(studies) if isinstance(studies, dict) else type(studies)}")
-    if not isinstance(arms, dict) or len(arms) != 7975:
-        raise ValueError(f"Expected 7,975 arms in CEG (7,914 baseline + 61 Wave-6), got {len(arms) if isinstance(arms, dict) else type(arms)}")
-    if not isinstance(outcomes, dict) or len(outcomes) != 14397:
-        raise ValueError(f"Expected 14,397 outcomes in CEG (14,351 baseline + 46 Wave-6), got {len(outcomes) if isinstance(outcomes, dict) else type(outcomes)}")
-    if not isinstance(edges, list) or len(edges) != 2602:
-        raise ValueError(f"Expected 2,602 edges in CEG (2,570 baseline + 32 Wave-6), got {len(edges) if isinstance(edges, list) else type(edges)}")
+    if not isinstance(studies, dict) or len(studies) != 1289:
+        raise ValueError(f"Expected 1,289 studies in CEG (1,259 historical + 30 descriptive), got {len(studies) if isinstance(studies, dict) else type(studies)}")
+    if not isinstance(arms, dict) or len(arms) != 8023:
+        raise ValueError(f"Expected 8,023 arms in CEG (7,975 historical + 48 descriptive), got {len(arms) if isinstance(arms, dict) else type(arms)}")
+    if not isinstance(outcomes, dict) or len(outcomes) != 14458:
+        raise ValueError(f"Expected 14,458 outcomes in CEG (14,397 historical + 61 descriptive), got {len(outcomes) if isinstance(outcomes, dict) else type(outcomes)}")
+    if not isinstance(edges, list) or len(edges) != 2632:
+        raise ValueError(f"Expected 2,632 edges in CEG (2,602 historical + 30 descriptive), got {len(edges) if isinstance(edges, list) else type(edges)}")
     # Audit R7-01: Unconditional canonical map-key vs embedded record ID parity & global edge_id uniqueness!
     for _mk_s, _st_chk in studies.items():
         if not isinstance(_st_chk, dict) or not isinstance(_mk_s, str) or _st_chk.get("queue_id") != _mk_s:
@@ -719,7 +790,8 @@ def verify_ceg_payload(ceg: dict[str, Any], repo_root: Path = REPO_ROOT, *, requ
         raise ValueError(f"CEG screening_funnel mismatch: ring1 ({_sf_r1}) + new ({_sf_new}) != screened_records_total ({_sf_total})")
     if _sf_adv + _sf_park + _sf_excl != _sf_total:
         raise ValueError(f"CEG screening_funnel mismatch: advanced ({_sf_adv}) + parked ({_sf_park}) + excluded ({_sf_excl}) != screened_records_total ({_sf_total})")
-    if _sf_w1 != len(studies) or _sf_w1 + _sf_rem != _sf_adv:
+    _extra = _verify_descriptive_supplement(ceg)
+    if _sf_w1 + _extra != len(studies) or _sf_w1 + _sf_rem != _sf_adv:
         raise ValueError(f"CEG screening_funnel mismatch: wave1 ({_sf_w1}) + remaining ({_sf_rem}) != candidates_advanced_total ({_sf_adv})")
 
     # Foreign-key integrity
@@ -2185,6 +2257,33 @@ def import_and_materialize(
                 )
 
     guard = _SourceGuard(study_shingles, dossier_texts)
+    # Validate the already reviewed native supplement before the legacy importer
+    # normalizes the older rows. Never treat its groups as new screening events.
+    names = {"studies": "study_contexts", "arms": "variable_nodes", "outcomes": "outcome_nodes"}
+    before = {k: raw[v] for k, v in names.items()}
+    before["edges"] = raw["edges"]
+    _verify_descriptive_supplement({
+        **before, "counts": {k: len(rows) for k, rows in before.items()},
+        "descriptive_supplement": raw.get("descriptive_supplement"),
+    })
+    supplement_rows = {}
+    for key, name in names.items():
+        supplement_rows[key] = {k: v for k, v in raw[name].items() if v["queue_id"] in _SUPPLEMENT_QIDS}
+        raw[name] = {k: v for k, v in raw[name].items() if v["queue_id"] not in _SUPPLEMENT_QIDS}
+    supplement_edges = [e for e in raw["edges"] if e["queue_id"] in _SUPPLEMENT_QIDS]
+    raw["edges"] = [e for e in raw["edges"] if e["queue_id"] not in _SUPPLEMENT_QIDS]
+    # A newly supplied source packet can invalidate a formerly reviewed paraphrase.
+    # Reject such a change for re-review instead of editing a digest-bound record.
+    for collection in [*supplement_rows.values(), {e["edge_id"]: e for e in supplement_edges}]:
+        for record in collection.values():
+            for name, value in record.items():
+                if name in ("title", "journal", "first_author", "senior_author", "source_pin"):
+                    continue
+                if isinstance(value, str) and (guard.overlaps(record["queue_id"], value)
+                        or any(value[i:i + 40] in guard.dossier_prefixes_40
+                               for i in range(len(value) - 39))):
+                    raise ValueError(f"Descriptive supplement source overlap at {record['queue_id']}.{name}")
+
 
     def clean_text(qid: str, field: str, value: Any, meta: dict[str, Any]) -> Any:
         if not isinstance(value, str):
@@ -2658,7 +2757,14 @@ def import_and_materialize(
     elif isinstance(_raw_w6_led, list) and len(_raw_w6_led) == 25:
         screening_funnel["wave6_delta_record_level_screening_ledger"] = list(_raw_w6_led)
 
+    # The historical ledger above remains an exact replay of the original scope.
+    studies.update(supplement_rows["studies"])
+    arms.update(supplement_rows["arms"])
+    outcomes.update(supplement_rows["outcomes"])
+    edges.extend(supplement_edges)
+    rc_import = Counter(classify_ceg_study_record(s) for s in studies.values())
     ceg_payload: dict[str, Any] = {
+        "descriptive_supplement": raw["descriptive_supplement"],
         "schema_version": "openislet_context_evidence_graph_v1.0",
         "graph_name": "OpenIslet T1D Context-Evidence Graph",
         "graph_acronym": "CEG",
@@ -2691,7 +2797,8 @@ def import_and_materialize(
             f"{len(arms):,} arms, {len(outcomes):,} outcomes, and {len(edges):,} blueprint links. "
             "Layer-1 2,160-stack prior-anchored scenario scores remain invariant on the 642-study Ring-1 baseline "
             "(+0.00 pp under Wave-5 IIP-0041/IIP-0042/IIP-0043, the DEC-124 CEG v1 quality sweep, and Wave-6 staged CEG delta) "
-            "unless explicitly updated through an accepted Islet Improvement Proposal."
+            "unless explicitly updated through an accepted Islet Improvement Proposal. "
+            "The screening funnel ends at 1,259 graph records. A separate 30-study supplement supplies descriptive context only."
         ),
         "counts": {
             "screened_records_total": screening_funnel["screened_records_total"],

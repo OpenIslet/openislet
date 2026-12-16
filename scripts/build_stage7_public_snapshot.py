@@ -2926,7 +2926,7 @@ def build_graveyard_12arm_selector_spec(
     Preserves 100% backward compatibility for A/B/X combinatorial-grid evaluation while
     adding canonical routing for all 12 published Open & Reference arms without fabricating
     combinatorial-grid scores for off-grid designs, and strictly separates Ring-1 (642) vs
-    CEG (1,259) study denominators.
+    CEG record denominators for the selected registry.
     """
     web_audit = stage1["export_and_cross_surface_contract"]["website_cross_surface_audit"]
     sd = snapshot["study_denominators"]

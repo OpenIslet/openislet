@@ -2128,10 +2128,10 @@ def test_07_ceg_1182_typed_arms_crosslink_provenance_and_sourceguard(tmp_path: P
     ceg = json.loads((ROOT / "data" / "extracted" / "context_evidence_graph_v1.json").read_text(encoding="utf-8"))
     bceg = _load_mod("scripts/build_context_evidence_graph.py", "openislet_bceg_iip0035_test")
     assert len(bceg.CURATED_INELIGIBLE_EDGE_IDS) == 183
-    assert len(ceg["studies"]) == 1259
-    assert len(ceg["arms"]) == 7975
-    assert len(ceg["outcomes"]) == 14397
-    assert len(ceg["edges"]) == 2602
+    assert len(ceg["studies"]) == 1289
+    assert len(ceg["arms"]) == 8023
+    assert len(ceg["outcomes"]) == 14458
+    assert len(ceg["edges"]) == 2632
     elig = sum(1 for e in ceg["edges"] if e.get("primary_certification_eligible") is True)
     inelig = sum(1 for e in ceg["edges"] if e.get("primary_certification_eligible") is False)
     assert elig >= 2232 and inelig >= 338 and (elig + inelig) == len(ceg["edges"])

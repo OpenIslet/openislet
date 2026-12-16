@@ -11,12 +11,12 @@
     "last_updated": "2026-12-12"
   },
   "counts": {
-    "ceg_studies": 1259,
-    "ceg_empirical_studies": 1230,
+    "ceg_studies": 1289,
+    "ceg_empirical_studies": 1260,
     "ceg_non_empirical_studies": 29,
-    "ceg_arms": 7975,
-    "ceg_outcomes": 14397,
-    "ceg_links": 2602,
+    "ceg_arms": 8023,
+    "ceg_outcomes": 14458,
+    "ceg_links": 2632,
     "ceg_screened": 4015,
     "graveyard_total": 44,
     "graveyard_grid": 10,
@@ -1237,7 +1237,7 @@
     }
   ],
   "source_sha256": {
-    "data/extracted/context_evidence_graph_v1.json": "3a94dfe0fa3a69556628800001adf6868f2a10172076a1413549b69aa95db697",
+    "data/extracted/context_evidence_graph_v1.json": "c16cf40c04e1c0d39fbe02aaca76fd98ebfda7a6f56ecfe9a7e187d596e1e4a3",
     "data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json": "bc01f8dc3bbd845805eefece75275b03ff11851d41ea50d095f934277b4cec79",
     "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea",
     "data/extracted/layer3_structural_verification_atlas.json": "1c560495fe19a5227b8d352b798543d816914c5c66b95968ec9bda58419c5f2f",

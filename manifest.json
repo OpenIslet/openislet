@@ -111,16 +111,16 @@
     "extracted_atomic_effects_total": 3220,
     "ceg_screened_records_total": 4015,
     "ceg_candidates_advanced_total": 3339,
-    "ceg_studies_total": 1259,
-    "ceg_empirical_primary_studies_total": 1230,
+    "ceg_studies_total": 1289,
+    "ceg_empirical_primary_studies_total": 1260,
     "ceg_trial_registry_protocols_total": 11,
     "ceg_regulatory_or_guidance_records_total": 7,
     "ceg_computational_models_total": 4,
     "ceg_correspondence_secondary_total": 4,
     "ceg_superseded_preprint_duplicates_total": 3,
-    "ceg_arms_total": 7975,
-    "ceg_outcomes_total": 14397,
-    "ceg_blueprint_links_total": 2602,
+    "ceg_arms_total": 8023,
+    "ceg_outcomes_total": 14458,
+    "ceg_blueprint_links_total": 2632,
     "ceg_effector_nodes_total": 20,
     "extracted_thresholds_total": 5,
     "extracted_failure_modes_total": 718,
@@ -281,31 +281,31 @@
       "bytes": 1157
     },
     "ISLET-1-BLUEPRINT.md": {
-      "sha256": "b68ae95cd51ad237c6f9f06543a5aebab4413451b2aa1071e867d9d298e42c9d",
-      "bytes": 295812
+      "sha256": "7f2b154c03af363153d88409f072c20b097c5d49ecfb9e339d0862505aa0fd42",
+      "bytes": 296300
     },
     "README.md": {
-      "sha256": "8ed2c7516cf66ac8520cacb457decda1cd639b360569a5ed8beba32d34a6b7d3",
-      "bytes": 11527
+      "sha256": "bb41a84e66da9fc6f77bf9805f2ce695d48a2244d816c53e97b3498bd23a067f",
+      "bytes": 11654
     },
     "docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md": {
-      "sha256": "c0fb25cac846d767d773236882edf37cb56d8faa47ebcb18dcbd71584f70f231",
+      "sha256": "dc458935cc2889e44e5e0d462174b7f675a1f2b1a9c1334f92102d6011cc226c",
       "bytes": 75266
     },
     "docs/ISLET-1-MASTER-SPEC-v0.1.md": {
-      "sha256": "0d6e3915b1ce0cfdf3231827b71888f65bfeb7e183925200138e49a566a62a52",
+      "sha256": "7300d3769e4005f56b636a4701f155606ee2e668bc32e2a46c68a20200e3102d",
       "bytes": 110992
     },
     "docs/ISLET-1-SYNTHESIS-REPORT-v0.4.md": {
-      "sha256": "a40736c60a746ea906422cc28359c7552b6dfa7ba7da116ddc50bbeed2490126",
+      "sha256": "8c6062d3f0d437a64eb1fa23b2b0fb63e2822e964e266aab2548344239095360",
       "bytes": 17046
     },
     "docs/ISLET-1-CANDIDATE-BLUEPRINTS-AND-OPTIMIZER-v0.2.md": {
-      "sha256": "5fc8e15f451ee2e3a415c2306be48c5f42fc58e77d7f08902d87cec6f9841275",
+      "sha256": "27dc7e47e14abaaf7fbb416011d0514b00dddd6334b4a4abdebda13c91cf8aca",
       "bytes": 48814
     },
     "docs/PROJECT-ISLET-1-RING1-DISCOVERY-ATLAS-AND-STRATEGY.md": {
-      "sha256": "c0a92689197cb25a152ae8a465a03661b21acb154ea6121cd77492718f0f98aa",
+      "sha256": "0f58d21980ba2439373e0d1a66617e82d7908563fb9466f0db2e7790acac9f71",
       "bytes": 20970
     },
     "docs/PROJECT-DECISIONS-LOG.md": {
@@ -317,7 +317,7 @@
       "bytes": 32751
     },
     "docs/STAGE-0-EXECUTION-PLAYBOOK.md": {
-      "sha256": "fd908fdd602256bab386770072d77b28b8df038bb3c2608a94ad299dd5e95d0d",
+      "sha256": "41bc699b6d6381db8fa0098bc2d5fdb838f3a4fecb69c501da01df8bd0f27207",
       "bytes": 279146
     },
     "docs/SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md": {
@@ -337,31 +337,31 @@
       "bytes": 14396
     },
     "docs/GATE-28-ABX-CD64T-IL1RN-AND-H1-PROTOCOL.md": {
-      "sha256": "8cf3bc11f67a56238a193869f8700311e954d53df50dcfcfc2a7fc6811bb99b8",
+      "sha256": "2c6b5bad2eac7f27cf99b22c4c2195dffba85660fb5effee6e84e4dcb182107f",
       "bytes": 69620
     },
     "docs/GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md": {
-      "sha256": "02aecd887b4ea7bb7487db149d9ce8c1fa588aad63c6ead5bc8193180adba6c0",
+      "sha256": "21d9b49f3bc0cf73dc10276fb9bcad8f97482e6872d5c765969d1013de182a9a",
       "bytes": 93234
     },
     "docs/GATE-0V-WHOLEGRAFT-PROTOCOL.md": {
-      "sha256": "7513a3cc4e79d545e49d2631ad81de716580c8dcdb5a092bf4fb03c8368bfdc2",
+      "sha256": "aaa4f036748daf93bbf6f4d11807b199bc99c84d88c43ebb8350c4d9c3b6a6af",
       "bytes": 85000
     },
     "docs/FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md": {
-      "sha256": "849288f4c24068b9e94ba201b6ee3845e55c4bb4fdc0cd60855c6a2a44841cf7",
+      "sha256": "54b92a1a397bc4302809fb22ed1fad82fddd645fd7e0aa634d7d5ed3f9bd3695",
       "bytes": 62451
     },
     "docs/GATE-31-CAO2-BEAD-HALFLIFE-BARRIER-COUPLED-PROTOCOL.md": {
-      "sha256": "6f2f59854633461bce8735ed862d6dd5a5b071fd99ff39ac682261327f8da37a",
+      "sha256": "0a6a91fa3a347ab09ce3b362f5b7b5178feee9112f17b6bb8d6c37ca402d9096",
       "bytes": 26390
     },
     "docs/GATE-32-ISLET-SHIELD-EPITOPE-COVERAGE-AND-DEBRIS-RECALL-PROTOCOL.md": {
-      "sha256": "275094b77651d20e0288061cc2260489d8fd9d2edf4c7781e11fc8ff8aee7ec5",
+      "sha256": "ddaf38d7c131238874e01e1e3326979d01f76165aed49ae618ce46e9a351e505",
       "bytes": 23870
     },
     "docs/GATE-33-HTMPK-AZT-CLINICAL-PK-AND-CLONOGENIC-PROTOCOL.md": {
-      "sha256": "27ef52d5aa4ab80b7370fb0a87dc775a881c5d9ee270d35bc407cbefa53dae87",
+      "sha256": "0992cc654f7e75f60d4bca9f52fa3af78f82efedfd2f1127cb15aa0bb74b021e",
       "bytes": 19749
     },
     "data/raw/corpus_manifest_all_sources.jsonl": {
@@ -470,12 +470,12 @@
       "local_audit_tree_sha256": "ae174d779d20d9c634b6425333f5d170690a759af908e5a6355920c30c5692f1"
     },
     "data/extracted/context_evidence_graph_v1.json": {
-      "sha256": "3a94dfe0fa3a69556628800001adf6868f2a10172076a1413549b69aa95db697",
-      "bytes": 24673021
+      "sha256": "c16cf40c04e1c0d39fbe02aaca76fd98ebfda7a6f56ecfe9a7e187d596e1e4a3",
+      "bytes": 24864126
     },
     "data/extracted/layer1_context_evidence_graph_atlas.json": {
-      "sha256": "db81753788d67914fca216bcfbf2b35e6186ad21867d66e252b07f90a7c1eb30",
-      "bytes": 822954
+      "sha256": "42b65de6f712601b1058d05cf6aadee44dd58fa810d48fc90dabef2ff2fde6fc",
+      "bytes": 845154
     },
     "data/extracted/islet1_candidate_stack_rankings.json": {
       "sha256": "c3e902390087c1796241224669e3ac5edd5ac48ee7489351e3e5911078907129",
@@ -689,8 +689,8 @@
       "bytes": 935385
     },
     "scripts/render_documentation.py": {
-      "sha256": "a87a39eb1dd74540a8a0952e89526723435b5f2ff01d5faf0b946af3090e8192",
-      "bytes": 75632
+      "sha256": "fac9ecb9f8be9923471b8da926733a10b16bfa9c4cdd8304e539ea84cd2b4e3f",
+      "bytes": 75623
     },
     "data/protocols/islet1_product_definitions_v0.8.0.json": {
       "sha256": "e792e69451d5b7854666f7eec21f1117ed52f1898d74ecae690c4ea30dc0e58b",
@@ -729,7 +729,7 @@
       "bytes": 8966
     },
     "data/extracted/documentation_facts_v0.8.0.json": {
-      "sha256": "fb392e30d68ba865498987857e0f8793c34728c2cc99dcad0a6236027587f89d",
+      "sha256": "1f8c280179e36a20c327caa1d3f5a14517c265f2eb968e433c87a93958631bbc",
       "bytes": 1674519
     },
     "data/extracted/iip0033_bilayer_and_respirometry_verification_v0.8.0.json": {
@@ -837,8 +837,8 @@
       "bytes": 18165
     },
     "scripts/build_context_evidence_graph.py": {
-      "sha256": "de7d25ceb8d3dcdefb2b4b0b6438b6dc39abaac1255a064234080af5f2583c64",
-      "bytes": 239610
+      "sha256": "b3885c5bb4945c23abe4c878a76c99113098ba5b17c874ecf46a13d1017216aa",
+      "bytes": 244813
     },
     "scripts/build_cross_study_graph.py": {
       "sha256": "25c41191718fa1a3b0415f7ec066bc678cf7fc36e5da2e38785579a281d36ef3",
@@ -945,8 +945,8 @@
       "bytes": 12771
     },
     "tests/test_context_evidence_graph.py": {
-      "sha256": "29635a7615a69ad051cc3f19eb9abab385ffe30fd2b5f2f587466749ade2bde1",
-      "bytes": 51436
+      "sha256": "c4aa2803ae3bc88479e2730dede06582bee230e77c53efa316453a6df5c7c14e",
+      "bytes": 53067
     },
     "tests/test_design_algebra_exact.py": {
       "sha256": "e41f7581722142beea8cc1771434b931d2c17ea9472ac296102a5909c64bdbf3",
@@ -961,15 +961,15 @@
       "bytes": 32749
     },
     "tests/test_iip0033_bilayer_respirometry.py": {
-      "sha256": "8fea9144f2d815348fca50f7bc5d323fd44459bc96b39a657c20974402a3ce29",
+      "sha256": "aab9b679e815981cb11fba9d8f59056f9ecaaa130ece57756bda9282a838688e",
       "bytes": 14470
     },
     "tests/test_iip0034_design_y_and_route3p.py": {
-      "sha256": "0574c94c5b7eb22e0bd0a8ed07d313f6ae5161923f34ac40b2cfc3c2e5015421",
+      "sha256": "d32dfa1136ec9d6b4a6f25ad582100becb0e05ce001f0464aa6c3aa321012b88",
       "bytes": 69521
     },
     "tests/test_iip0035_d1b_auto_and_portfolio.py": {
-      "sha256": "633329e0932cef0eb26e1b5f23e6e06eda0723663361fda5aa18023267ca3009",
+      "sha256": "a2272459a87be2c3c727131d12e8981dd8479cc1292c80d78fa935e627a1da96",
       "bytes": 195354
     },
     "tests/test_iip0041_iip0042_iip0043_wave5_suite.py": {
@@ -985,7 +985,7 @@
       "bytes": 20933
     },
     "tests/test_iip0046_fcmr_proliferation_and_ceg_fixes.py": {
-      "sha256": "f329a464d2aef4e385d2f63427030beb9c56a20c4d8924ca0e44fc99e8d9edb5",
+      "sha256": "effb140be36c7e4eecc14743ee7a17c61c9b5297bf37acaea93051aa07b3100f",
       "bytes": 7961
     },
     "tests/test_iip0047_cd47_qualification_note.py": {
@@ -1453,7 +1453,7 @@
       "bytes": 6194
     },
     "data/protocols/blueprint_spec_registry.json": {
-      "sha256": "2ef08257efff6a6a9af9243cf647ee96d80984432de60bb86d1c794a0878fc79",
+      "sha256": "ff42c4d3f68cf72b9fb611d8f1de92f2354d10869c041c49857abfd6717b3567",
       "bytes": 60759
     },
     "scripts/build_blueprint_spec_registry.py": {
@@ -1505,7 +1505,7 @@
       "bytes": 17328
     },
     "docs/GATE-52-ONULL-INNATE-NK-MACROPHAGE-PROTOCOL.md": {
-      "sha256": "f572e50e581ed5039e5f269e5161b75bff18a4fe9aadeef73237f2dc0557aa88",
+      "sha256": "96ce53b60f7f96c67b0cab8fdb3c50534a571b3c2bfcad9e341fc2d691b20d33",
       "bytes": 24619
     },
     "data/extracted/iip0081_onull_innate_gate_and_h2_sensitivity_v0.9.1.json": {
@@ -1521,15 +1521,15 @@
       "bytes": 18533
     },
     "docs/IIP-0082-POSTTRANSLATIONAL-SWITCH-ESCAPE-AND-PHOSPHO-PANEL.md": {
-      "sha256": "b5df53a3adc7fcc45fdb2771e429b72337ebbb2676aa7515a7fb5c3a4b2ca9b9",
+      "sha256": "a516d30b469a0505707964ce6f29523c4f3338f3484fab9089d46e15598ed6a5",
       "bytes": 39635
     },
     "docs/IIP-0082-THERAPEUTICS-AND-JUST-DIAGNOSED-KINASE-UPDATE.md": {
-      "sha256": "05381c39f61e76b009dc914ff01532325bff24a1dc0ef62613fca349ca505710",
+      "sha256": "14b973d202db5eed94aedd48a5519b01d1b0e1a08214d458eb4d0bfe5ddb18e3",
       "bytes": 16429
     },
     "data/extracted/iip0082_posttranslational_switch_escape_and_phospho_panel_v0.9.1.json": {
-      "sha256": "3d88d9ccea6cc3ab35b7e19866195f1c4fcfb81cf321f43f2ff43f33ad325869",
+      "sha256": "79b32dccc09184858229c28f7661a268ba3ed2a7f8de0b0f3fb510f500b9cf13",
       "bytes": 54648
     },
     "scripts/verify_iip0082_posttranslational_switch_escape_and_phospho_panel.py": {
@@ -1541,7 +1541,7 @@
       "bytes": 12391
     },
     "docs/IIP-0083-CROSS-SPECIES-TRANSLATION-TRAPS-AND-EFFECTOR-PRIMING.md": {
-      "sha256": "e9813ab852786c932ccdf01ad99509feec0e0e4a5ee5e67901ef689c050a70fd",
+      "sha256": "0a66e495c4b8c573d7e3cc4e02b9a568633a1a8f7d18de61b5f288f1a1939fff",
       "bytes": 47185
     },
     "data/extracted/iip0083_uniprot_ortholog_sequences_v0.9.1.json": {
@@ -1573,8 +1573,8 @@
       "bytes": 303989
     },
     "scripts/reconcile_stage1_post_audit.py": {
-      "sha256": "8632031db9e66cebfb40a0d07c49ea43a7143018dd482fd9ad4454633083588f",
-      "bytes": 173460
+      "sha256": "9c606121f0a59abe1dc83f0408cbeb626bb19f4a0db4a70c3d46da1abb945d9a",
+      "bytes": 173414
     },
     "scripts/build_stage4_evidence_ledger.py": {
       "sha256": "e6c880ac6efe961f5e3a35e1a1e6f0b088f04e7b17b1d0398b4d28f99be97d33",
@@ -1589,20 +1589,20 @@
       "bytes": 251125
     },
     "scripts/build_stage7_public_snapshot.py": {
-      "sha256": "36fd9ecd8f735d5d3fb462a1fa7b4da9ea4d7d4e1dec16821cd1aa4d2abb59bf",
-      "bytes": 168686
+      "sha256": "d0b167d808f7ecd6f129d91fdb7579504463cedf7147f4773bd52c4058e5c09e",
+      "bytes": 168705
     },
     "scripts/verify_iip0084_checks_v1.py": {
       "sha256": "76a6db8709344c1d33e72ef1162eee4d099dac1aaea835fce3d0d02e615964c9",
       "bytes": 9236
     },
     "data/extracted/iip0084_stage5_transport_verification.json": {
-      "sha256": "bb76b404e6b93e8121ac536d3577eefa583a9bf95d8a9c930e4725bfc7ba07cc",
+      "sha256": "3dbeb114ffca3ff14f7ff7f5d789b1bc41cfdfe867bfe91b2d873f81bd49655b",
       "bytes": 50550
     },
     "tests/test_iip0084_checks_v1_refusals.py": {
-      "sha256": "9829e0f071f12de1f5e34bb213151a1d36d6efba0dd165267caf572f46e829c7",
-      "bytes": 208278
+      "sha256": "888e71d69f80fd35c10a5b551fa9a1601e7b32d0ec0c6a37a04d3894f76b7945",
+      "bytes": 209530
     },
     "tests/test_iip0084_stage5_transport_and_checks.py": {
       "sha256": "c88041bfcd2d8287a41887774564476af579bf9d7d46ab3287f5fa0e4c641ee1",

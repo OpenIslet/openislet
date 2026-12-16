@@ -1114,6 +1114,25 @@ class TestFourP0ZeroGpuConsistencyChecks(unittest.TestCase):
         self.assertEqual(genuinely_disjoint["finding"], "matches_spec")
 
 
+class TestCurrentGraphDenominators(unittest.TestCase):
+    def test_ring1_and_ceg_counts_in_private_and_public_trees(self) -> None:
+        repo = SCRIPTS_DIR.parent
+        facts = r1.read_json_strict(repo / "data/extracted/documentation_facts_v0.8.0.json")
+        graph = r1.read_json_strict(repo / "data/extracted/context_evidence_graph_v1.json")
+        split = r1.extract_ring1_multitier_denominators(facts, graph, openislet_root=repo)
+        self.assertEqual(split["ring1_tiers"]["raw_extracted_studies"], 642)
+        self.assertEqual(split["edit_and_corpus_counts"]["atomic_effects"], 3220)
+        counts = split["ceg_separate_denominators"]
+        self.assertEqual(counts["ceg_total_records"], 1289)
+        self.assertEqual(counts["ceg_json_studies_count_verified"], 1289)
+        self.assertEqual(counts["ceg_empirical_primary_studies"], 1260)
+        self.assertEqual(counts["ceg_non_empirical_or_duplicate_records"], 29)
+        self.assertTrue(counts["ceg_registry_matches_ceg_json"])
+        self.assertTrue(counts["ring1_strictly_separate_from_ceg"])
+        self.assertEqual(graph["screening_funnel"]["wave1_ceg_records_extracted_total"], 1259)
+        self.assertEqual(graph["screening_funnel"]["screened_records_total"], 4015)
+
+
 class TestSchemaHardeningAndStage1Integration(unittest.TestCase):
     """Verifies schema guardrails, zero AST asserts, and live Stage 1 reconciliation snapshot."""
 
@@ -1932,7 +1951,7 @@ class TestStage1PostAuditCompletenessAndHygiene(unittest.TestCase):
         self.assertTrue(mi["all_untracked_files_pinned_in_manifest"])
 
     def test_ring1_multitier_denominators_separate_from_ceg(self) -> None:
-        """Verify all Ring-1 tiers (642->628->627->618->600), 244/245 edits, and strict separation from CEG 1,259."""
+        """Verify all Ring-1 tiers (642->628->627->618->600), 244/245 edits, and strict separation from CEG 1,289."""
         r1d = self.snap["ring1_multitier_denominators"]
         self.assertEqual(
             r1d["ring1_tiers"],
@@ -1960,8 +1979,8 @@ class TestStage1PostAuditCompletenessAndHygiene(unittest.TestCase):
         self.assertTrue(r1d["edit_and_corpus_counts"]["corpus_vs_layer1_audit_ledger_parity"])
 
         ceg = r1d["ceg_separate_denominators"]
-        self.assertEqual(ceg["ceg_total_records"], 1259)
-        self.assertEqual(ceg["ceg_json_studies_count_verified"], 1259)
+        self.assertEqual(ceg["ceg_total_records"], 1289)
+        self.assertEqual(ceg["ceg_json_studies_count_verified"], 1289)
         self.assertTrue(ceg["ceg_registry_matches_ceg_json"])
         self.assertTrue(ceg["ring1_strictly_separate_from_ceg"])
 

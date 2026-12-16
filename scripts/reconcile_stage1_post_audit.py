@@ -2404,8 +2404,8 @@ def inspect_export_and_website_contract(
         if smoke_path.is_file():
             smoke_text = smoke_path.read_text(encoding="utf-8")
             web_info["smoke_http_sha256"] = sha256_file(smoke_path)
-            web_info["smoke_http_checks_studies_642_and_ceg_1259"] = (
-                "counts?.studies === 642" in smoke_text and "counts?.ceg_studies === 1259" in smoke_text
+            web_info["smoke_http_checks_studies_642_and_ceg_1289"] = (
+                "counts?.studies === 642" in smoke_text and "counts?.ceg_studies === 1289" in smoke_text
             )
 
         overview_bundle_path = website_repo / "connector/bundle/islet-1-draft/blueprint/overview.json"
@@ -3398,14 +3398,14 @@ def compute_delta_since_baseline(
     # Keep website observation separated honestly from git-tracked OpenIslet baseline diff
     smoke_fixed = (
         live_export_audit.get("website_cross_surface_audit", {}).get(
-            "smoke_http_checks_studies_642_and_ceg_1259"
+            "smoke_http_checks_studies_642_and_ceg_1289"
         )
     )
     website_note = (
         "Local OpenIslet-Website (not a git repo) connector/scripts/smoke-http.mjs now checks "
-        "counts?.studies === 642 && counts?.ceg_studies === 1259 (previously reported as 1259 in Astra review)."
+        "counts?.studies === 642 && counts?.ceg_studies === 1289."
         if smoke_fixed is True
-        else "Local OpenIslet-Website smoke-http.mjs check did not confirm 642/1259 split."
+        else "Local OpenIslet-Website smoke-http.mjs check did not confirm 642/1289 split."
     )
 
     return {

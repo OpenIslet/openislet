@@ -182,10 +182,10 @@ def test_06_live_oq016_and_2160_stack_invariance() -> None:
 
 def test_07_ceg_expansion_and_ineligible_edges() -> None:
     ceg = json.loads((ROOT / "data" / "extracted" / "context_evidence_graph_v1.json").read_text(encoding="utf-8"))
-    assert len(ceg["studies"]) == 1259
-    assert len(ceg["arms"]) == 7975
-    assert len(ceg["outcomes"]) == 14397
-    assert len(ceg["edges"]) == 2602
+    assert len(ceg["studies"]) == 1289
+    assert len(ceg["arms"]) == 8023
+    assert len(ceg["outcomes"]) == 14458
+    assert len(ceg["edges"]) == 2632
     elig = sum(1 for e in ceg["edges"] if e.get("primary_certification_eligible") is True)
     inelig = sum(1 for e in ceg["edges"] if e.get("primary_certification_eligible") is False)
     assert elig >= 2232 and inelig >= 338 and (elig + inelig) == len(ceg["edges"])
