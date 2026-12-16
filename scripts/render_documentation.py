@@ -482,7 +482,7 @@ def _current_summary(line, facts, filename):
                           f"Spec Registry {revision} [`data/protocols/blueprint_spec_registry.json`, {decisions}]", line)
             line = re.sub(r"`\d+` Idea Graveyard rules `GY-001`–`GY-\d+`",
                           f"`{total}` Idea Graveyard rules `GY-001`–`{last}`", line)
-        elif line.startswith("### 9.0 Layer 1") and "current live totals" in line:
+        elif line.startswith("### 9.0 Layer 1") and re.search(r"\bcurrent (?:live )?totals:", line):
             line = re.sub(r"`\d+` Idea Graveyard rules including `GY-037`–`GY-\d+`",
                           f"`{total}` Idea Graveyard rules including `GY-037`–`{last}`", line)
     elif filename == "README.md":

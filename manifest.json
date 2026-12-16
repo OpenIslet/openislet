@@ -377,8 +377,8 @@
       "bytes": 12054
     },
     "data/raw/doc_citation_metadata_cache.json": {
-      "sha256": "59e048bbd381ee5237b7d590d3f2e6cf0b9b1d3e05789910f986e0485d2a4246",
-      "bytes": 223653
+      "sha256": "63020cd309bb98df25129bc4319909a623bb9a4932b165cd93a96874ca02812c",
+      "bytes": 231274
     },
     "data/raw/layer2_genomic_and_jaspar_reference.json": {
       "sha256": "cb256a5002389ee5f3184a728cd55248d751a903a65ab16aa6659601179b2e24",
@@ -689,8 +689,8 @@
       "bytes": 935385
     },
     "scripts/render_documentation.py": {
-      "sha256": "fac9ecb9f8be9923471b8da926733a10b16bfa9c4cdd8304e539ea84cd2b4e3f",
-      "bytes": 75623
+      "sha256": "85898a8085b83a0ae062c7914ef5185700980a7cd29bbcff394615d97d6a06e6",
+      "bytes": 75641
     },
     "data/protocols/islet1_product_definitions_v0.8.0.json": {
       "sha256": "e792e69451d5b7854666f7eec21f1117ed52f1898d74ecae690c4ea30dc0e58b",

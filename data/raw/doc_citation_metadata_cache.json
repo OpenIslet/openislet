@@ -1,7 +1,7 @@
 {
   "_meta": {
     "purpose": "offline snapshot for tests/test_citations_resolve.py; bibliographic facts only (first author, year, journal, title)",
-    "retrieved": "2026-12-14",
+    "retrieved": "2026-12-15",
     "source": "NCBI E-utilities esummary (db=pubmed)"
   },
   "pmids": {
@@ -10,6 +10,12 @@
       "journal": "J Virol",
       "pubdate_year": "1999",
       "title": "Woodchuck hepatitis virus posttranscriptional regulatory element enhances expression of transgenes delivered by retroviral vectors."
+    },
+    "10365884": {
+      "first_author": "Rabkin JM",
+      "journal": "Am J Surg",
+      "pubdate_year": "1999",
+      "title": "Distant processing of pancreas islets for autotransplantation following total pancreatectomy."
     },
     "10390227": {
       "first_author": "Wang LH",
@@ -393,6 +399,12 @@
       "pubdate_year": "2003",
       "title": "Insulin granule dynamics in pancreatic beta cells."
     },
+    "12923442": {
+      "first_author": "Zieliński A",
+      "journal": "Transplantation",
+      "pubdate_year": "2003",
+      "title": "Simultaneous pancreas-kidney transplant from living related donor: a single-center experience."
+    },
     "12951775": {
       "first_author": "Giannakis G",
       "journal": "Biotechniques",
@@ -410,6 +422,12 @@
       "journal": "J Clin Invest",
       "pubdate_year": "1992",
       "title": "Oxidation of a specific methionine in thrombomodulin by activated neutrophil products blocks cofactor activity. A potential rapid mechanism for modulation of coagulation."
+    },
+    "14510705": {
+      "first_author": "Oberholzer J",
+      "journal": "Am J Transplant",
+      "pubdate_year": "2003",
+      "title": "Islet autotransplantation after left pancreatectomy for non-enucleable insulinoma."
     },
     "14555991": {
       "first_author": "Luciano F",
@@ -657,6 +675,12 @@
       "pubdate_year": "2006",
       "title": "Contribution of calcium influx in mediating glucose-stimulated oxygen consumption in pancreatic islets."
     },
+    "17175364": {
+      "first_author": "Cashion AK",
+      "journal": "Transplant Proc",
+      "pubdate_year": "2006",
+      "title": "Serial peripheral blood cytotoxic lymphocyte gene expression measurements for prediction of pancreas transplant rejection."
+    },
     "17299038": {
       "first_author": "Schumann DM",
       "journal": "Proc Natl Acad Sci U S A",
@@ -903,6 +927,12 @@
       "pubdate_year": "2009",
       "title": "Expanding or restricting the target site repertoire of zinc-finger nucleases: the inter-domain linker as a major determinant of target site selectivity."
     },
+    "19005394": {
+      "first_author": "Tharavanij T",
+      "journal": "Transplantation",
+      "pubdate_year": "2008",
+      "title": "Improved long-term health-related quality of life after islet transplantation."
+    },
     "19009237": {
       "first_author": "Chauhan SS",
       "journal": "Mol Cell Biochem",
@@ -969,6 +999,12 @@
       "pubdate_year": "2009",
       "title": "Combining radiotherapy with APO010 in cancer treatment."
     },
+    "19295312": {
+      "first_author": "Leitão CB",
+      "journal": "Transplantation",
+      "pubdate_year": "2009",
+      "title": "Stable renal function after islet transplantation: importance of patient selection and aggressive clinical management."
+    },
     "19336676": {
       "first_author": "Moore F",
       "journal": "Diabetes",
@@ -1011,6 +1047,12 @@
       "pubdate_year": "2009",
       "title": "Signaling by IL-1beta+IFN-gamma and ER stress converge on DP5/Hrk activation: a novel mechanism for pancreatic beta-cell apoptosis."
     },
+    "19638525": {
+      "first_author": "Vantyghem MC",
+      "journal": "Diabetes Care",
+      "pubdate_year": "2009",
+      "title": "Primary graft function, metabolic control, and graft survival after islet transplantation."
+    },
     "19641142": {
       "first_author": "Tanaka S",
       "journal": "Diabetes",
@@ -1041,17 +1083,35 @@
       "pubdate_year": "1991",
       "title": "Reassociation with beta 2-microglobulin is necessary for Db class I major histocompatibility complex binding of an exogenous influenza peptide."
     },
+    "19885346": {
+      "first_author": "Gorn L",
+      "journal": "J Diabetes Sci Technol",
+      "pubdate_year": "2008",
+      "title": "Impact of islet transplantation on glycemic control as evidenced by a continuous glucose monitoring system."
+    },
     "19904234": {
       "first_author": "Wu Z",
       "journal": "Mol Ther",
       "pubdate_year": "2010",
       "title": "Effect of genome size on AAV vector packaging."
     },
+    "19920782": {
+      "first_author": "Deng S",
+      "journal": "Transplantation",
+      "pubdate_year": "2009",
+      "title": "Islet alone versus islet after kidney transplantation: metabolic outcomes and islet graft survival."
+    },
     "19959756": {
       "first_author": "McKenzie MD",
       "journal": "Diabetes",
       "pubdate_year": "2010",
       "title": "Glucose induces pancreatic islet cell apoptosis that requires the BH3-only proteins Bim and Puma and multi-BH domain protein Bax."
+    },
+    "20009097": {
+      "first_author": "Leitão CB",
+      "journal": "Diabetes Care",
+      "pubdate_year": "2010",
+      "title": "Lipotoxicity and decreased islet graft survival."
     },
     "20042454": {
       "first_author": "Shima H",
@@ -1124,6 +1184,12 @@
       "journal": "PLoS Genet",
       "pubdate_year": "2010",
       "title": "The IG-DMR and the MEG3-DMR at human chromosome 14q32.2: hierarchical interaction and distinct functional properties as imprinting control centers."
+    },
+    "20692408": {
+      "first_author": "Matsumoto S",
+      "journal": "Transplant Proc",
+      "pubdate_year": "2010",
+      "title": "Excellence of suito index for assessing clinical outcome of islet transplantation."
     },
     "20699420": {
       "first_author": "Keenan HA",
@@ -1262,6 +1328,12 @@
       "journal": "Blood",
       "pubdate_year": "2011",
       "title": "A transgene-encoded cell surface polypeptide for selection, in vivo tracking, and ablation of engineered cells."
+    },
+    "21669043": {
+      "first_author": "Takita M",
+      "journal": "Cell Transplant",
+      "pubdate_year": "2012",
+      "title": "Secretory unit of islet transplant objects (SUITO) index can predict severity of hypoglycemic episodes in clinical islet cell transplantation."
     },
     "21693022": {
       "first_author": "Buchwald P",
@@ -1659,6 +1731,12 @@
       "pubdate_year": "2013",
       "title": "GLIS3, a susceptibility gene for type 1 and type 2 diabetes, modulates pancreatic beta cell apoptosis via regulation of a splice variant of the BH3-only protein Bim."
     },
+    "23763601": {
+      "first_author": "Benedict KA",
+      "journal": "Am J Transplant",
+      "pubdate_year": "2013",
+      "title": "Combined pancreatic islet and kidney transplantation in a child with unstable type 1 diabetes and end-stage renal disease."
+    },
     "23873081": {
       "first_author": "Hsu PD",
       "journal": "Nat Biotechnol",
@@ -1694,6 +1772,12 @@
       "journal": "Mol Metab",
       "pubdate_year": "2012",
       "title": "TOSO promotes β-cell proliferation and protects from apoptosis"
+    },
+    "24041683": {
+      "first_author": "Gillard P",
+      "journal": "Diabetes Care",
+      "pubdate_year": "2013",
+      "title": "Minimal functional β-cell mass in intraportal implants that reduces glycemic variability in type 1 diabetic recipients."
     },
     "24056576": {
       "first_author": "Silva PN",
@@ -1875,6 +1959,12 @@
       "pubdate_year": "2014",
       "title": "CTSH regulates β-cell function and disease progression in newly diagnosed type 1 diabetes patients."
     },
+    "25034311": {
+      "first_author": "Qi M",
+      "journal": "Acta Diabetol",
+      "pubdate_year": "2014",
+      "title": "Five-year follow-up of patients with type 1 diabetes transplanted with allogeneic islets: the UIC experience."
+    },
     "25087510": {
       "first_author": "Liu W",
       "journal": "Structure",
@@ -1898,6 +1988,12 @@
       "journal": "PLoS One",
       "pubdate_year": "2014",
       "title": "Lack of evidence for a role of islet autoimmunity in the aetiology of canine diabetes mellitus."
+    },
+    "25187365": {
+      "first_author": "Robertson RP",
+      "journal": "Diabetes",
+      "pubdate_year": "2015",
+      "title": "Assessment of β-cell mass and α- and β-cell survival and function by arginine stimulation in human autologous islet recipients."
     },
     "25194818": {
       "first_author": "Lyon RP",
@@ -2006,6 +2102,12 @@
       "journal": "J Cell Mol Med",
       "pubdate_year": "2015",
       "title": "Controlled aggregation of primary human pancreatic islet cells leads to glucose-responsive pseudoislets comparable to native islets."
+    },
+    "25853639": {
+      "first_author": "Orr C",
+      "journal": "Cell Transplant",
+      "pubdate_year": "2016",
+      "title": "Quantifying Insulin Therapy Requirements to Preserve Islet Graft Function Following Islet Transplantation."
     },
     "25865493": {
       "first_author": "Niceta M",
@@ -3009,6 +3111,12 @@
       "pubdate_year": "2019",
       "title": "Type I Diabetes Delays Perfusion and Engraftment of 3D Constructs by Impinging on Angiogenesis; Which can be Rescued by Hepatocyte Growth Factor Supplementation."
     },
+    "31727387": {
+      "first_author": "Berger M",
+      "journal": "J Pediatr Surg",
+      "pubdate_year": "2020",
+      "title": "Laparoscopic-assisted versus open total pancreatectomy and islet autotransplantation: A case-matched study of pediatric patients."
+    },
     "31748525": {
       "first_author": "Liu Q",
       "journal": "Nat Commun",
@@ -3225,6 +3333,12 @@
       "pubdate_year": "2020",
       "title": "Immunotherapy via PD-L1-presenting biomaterials leads to long-term islet graft survival."
     },
+    "33023311": {
+      "first_author": "Mohammadi MR",
+      "journal": "Cell Transplant",
+      "pubdate_year": "2020",
+      "title": "Preferences of Type 1 Diabetic Patients on Devices for Islet Transplantation."
+    },
     "33042009": {
       "first_author": "Nigi L",
       "journal": "Front Endocrinol (Lausanne)",
@@ -3291,6 +3405,12 @@
       "pubdate_year": "2021",
       "title": "A novel soluble complement receptor 1 fragment with enhanced therapeutic potential."
     },
+    "33350048": {
+      "first_author": "Pham PH",
+      "journal": "Am J Transplant",
+      "pubdate_year": "2021",
+      "title": "Single center results of simultaneous pancreas-kidney transplantation in patients with type 2 diabetes."
+    },
     "33416832": {
       "first_author": "Deuse T",
       "journal": "J Exp Med",
@@ -3302,6 +3422,12 @@
       "journal": "Diabetes",
       "pubdate_year": "2021",
       "title": "Loss of MANF Causes Childhood-Onset Syndromic Diabetes Due to Increased Endoplasmic Reticulum Stress."
+    },
+    "33541688": {
+      "first_author": "Kassam AF",
+      "journal": "Am J Surg",
+      "pubdate_year": "2021",
+      "title": "Total pancreatectomy with islet autotransplantation reduces resource utilization in pediatric patients."
     },
     "33599743": {
       "first_author": "Davis Z",
@@ -3452,6 +3578,12 @@
       "journal": "STAR Protoc",
       "pubdate_year": "2021",
       "title": "Retrieval and purification of human β cells from stem cell-derived islet engrafted mice."
+    },
+    "34355503": {
+      "first_author": "Forbes S",
+      "journal": "Am J Transplant",
+      "pubdate_year": "2022",
+      "title": "The impact of islet mass, number of transplants, and time between transplants on graft function in a national islet transplant program."
     },
     "34359073": {
       "first_author": "Alves da Silva PH",
@@ -3609,6 +3741,12 @@
       "pubdate_year": "2022",
       "title": "Functional, metabolic and transcriptional maturation of human pancreatic islets derived from stem cells."
     },
+    "35289777": {
+      "first_author": "Ventura-Aguiar P",
+      "journal": "Transplantation",
+      "pubdate_year": "2022",
+      "title": "Donor-derived Cell-free DNA Shows High Sensitivity for the Diagnosis of Pancreas Graft Rejection in Simultaneous Pancreas-kidney Transplantation."
+    },
     "35297680": {
       "first_author": "Chai S",
       "journal": "Hum Gene Ther",
@@ -3650,6 +3788,12 @@
       "journal": "Cancer Res",
       "pubdate_year": "2022",
       "title": "Phosphorylation and Stabilization of PD-L1 by CK2 Suppresses Dendritic Cell Function."
+    },
+    "35415216": {
+      "first_author": "Navas CM",
+      "journal": "Transplant Direct",
+      "pubdate_year": "2022",
+      "title": "Effectiveness of Intraoperative Versus Dedicated Islet Cell Laboratory Isolation for Total Pancreatectomy With Islet Autotransplant."
     },
     "35470158": {
       "first_author": "Saevarsdottir S",
@@ -3806,6 +3950,12 @@
       "journal": "Front Immunol",
       "pubdate_year": "2022",
       "title": "Combinatorial suicide gene strategies for the safety of cell therapies."
+    },
+    "36204182": {
+      "first_author": "Beamish CA",
+      "journal": "Transplant Direct",
+      "pubdate_year": "2022",
+      "title": "Pretransplant HOMA-β Is Predictive of Insulin Independence in 7 Patients With Chronic Pancreatitis Undergoing Islet Autotransplantation."
     },
     "36289205": {
       "first_author": "Chandra V",
@@ -3968,6 +4118,12 @@
       "journal": "Sci Transl Med",
       "pubdate_year": "2023",
       "title": "Human hypoimmune primary pancreatic islets avoid rejection and autoimmunity and alleviate diabetes in allogeneic humanized mice."
+    },
+    "37087752": {
+      "first_author": "Takaki T",
+      "journal": "Islets",
+      "pubdate_year": "2023",
+      "title": "Quality of life after total pancreatectomy with islet autotransplantation for chronic pancreatitis in Japan."
     },
     "37105208": {
       "first_author": "Chetboun M",
@@ -4167,6 +4323,12 @@
       "pubdate_year": "2023",
       "title": "Characterizations of a neutralizing antibody broadly reactive to multiple gluten peptide:HLA-DQ2.5 complexes in the context of celiac disease."
     },
+    "38178958": {
+      "first_author": "Rafi E",
+      "journal": "JCEM Case Rep",
+      "pubdate_year": "2024",
+      "title": "Novel Application of Microdosing Glucagon for Hypoglycemia After Total Pancreatectomy and Autologous Islet Transplant."
+    },
     "38246194": {
       "first_author": "Weber JS",
       "journal": "Lancet",
@@ -4262,6 +4424,12 @@
       "journal": "Cells",
       "pubdate_year": "2024",
       "title": "Prime Editing and DNA Repair System: Balancing Efficiency with Safety."
+    },
+    "38820448": {
+      "first_author": "Lewellen KA",
+      "journal": "Pancreas",
+      "pubdate_year": "2024",
+      "title": "Total Pancreatectomy With Percutaneous Islet Autotransplant After Remote Islet Processing: A Viable Paradigm?"
     },
     "38832304": {
       "first_author": "Zhu X",
@@ -4437,6 +4605,12 @@
       "pubdate_year": "2024",
       "title": "Transplantation of chemically induced pluripotent stem-cell-derived islets under abdominal anterior rectus sheath in a type 1 diabetes patient."
     },
+    "39349170": {
+      "first_author": "Brown AE",
+      "journal": "Am J Transplant",
+      "pubdate_year": "2025",
+      "title": "Gene expression-based molecular scoring of pancreas transplant rejection for a quantitative assessment of rejection severity and resistance to treatment."
+    },
     "39368806": {
       "first_author": "Zhang SQ",
       "journal": "Blood Adv",
@@ -4552,6 +4726,12 @@
       "journal": "Nat Commun",
       "pubdate_year": "2025",
       "title": "Interferon-α promotes HLA-B-restricted presentation of conventional and alternative antigens in human pancreatic β-cells."
+    },
+    "39898493": {
+      "first_author": "Sabo AN",
+      "journal": "Ther Drug Monit",
+      "pubdate_year": "2025",
+      "title": "Delayed Drug-Drug Interaction Between Antiviral Drugs and Tacrolimus in a Pancreatic Islet Transplant Recipient With SARS-CoV-2 Pneumonia."
     },
     "39915484": {
       "first_author": "Craig-Schapiro R",
