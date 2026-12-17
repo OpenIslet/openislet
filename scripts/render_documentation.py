@@ -283,7 +283,7 @@ def facts_block(facts):
             f"+ {reg_counts.get('track2_v2_staged_followon_count',2)} Track 2 v2 conditional staged follow-ons `O-miR-Open`, `Arm-Z-Open-EP`; "
             f"{reg_counts.get('reference_designs_count',6)} Reference Track: Core `A`/`B`/`X` + Staged `Y`/`D`/`Z`), "
             f"{gy_tot} Idea Graveyard rules (`GY-001`–`GY-{gy_tot:03d}`: {reg_counts.get('graveyard_grid',10)} grid + {reg_counts.get('graveyard_offgrid',34)} off-grid), "
-            f"{reg_counts['ceg_studies']:,} CEG records, and {reg_counts.get('pdb_structures_verified',15)} experimental PDB + {reg_counts.get('alphafold_structures_verified',2)} AlphaFold structures."
+            f"{reg_counts['ceg_studies']:,} records in the computational CEG input, and {reg_counts.get('pdb_structures_verified',15)} experimental PDB + {reg_counts.get('alphafold_structures_verified',2)} AlphaFold structures."
         )
     lines += ['',f"Native EEF1A1 core: {promoter.get('length_bp')} bp, {promoter.get('cpg_dinucleotides')} CpG dinucleotides, {promoter.get('total_exact_or_rc_occurrences')} exact/RC donor occurrences; these are native CpG-containing promoter sequences.",'',f"Release manifest: `{facts['manifest_pin_count']:,}` pinned files. Machine facts: `data/extracted/documentation_facts_v0.8.0.json`.{reg_clause} These facts supersede stale numeric summaries in explicitly historical rationale sections. Outward rankings remain unfrozen (`outward_rankings_frozen: false`); no exact product has passed physical qualification.",'',END]
     return '\n'.join(lines)
@@ -482,7 +482,8 @@ def _current_summary(line, facts, filename):
                           f"Spec Registry {revision} [`data/protocols/blueprint_spec_registry.json`, {decisions}]", line)
             line = re.sub(r"`\d+` Idea Graveyard rules `GY-001`–`GY-\d+`",
                           f"`{total}` Idea Graveyard rules `GY-001`–`{last}`", line)
-        elif line.startswith("### 9.0 Layer 1") and re.search(r"\bcurrent (?:live )?totals:", line):
+        elif ((line.startswith("### 9.0 Layer 1") and re.search(r"\bcurrent (?:live )?totals:", line))
+              or line.startswith("The 642-study Ring-1 scoring corpus contains ")):
             line = re.sub(r"`\d+` Idea Graveyard rules including `GY-037`–`GY-\d+`",
                           f"`{total}` Idea Graveyard rules including `GY-037`–`{last}`", line)
     elif filename == "README.md":

@@ -727,3 +727,129 @@ def test_descriptive_supplement_rejects_changes() -> None:
             raise AssertionError(f"Accepted changed descriptive field {field}")
         finally:
             record[field] = old
+
+
+def test_public_literature_scope_and_joins() -> None:
+    """Reconcile the complete public graph with its computational input and bibliography."""
+    from collections import Counter
+    from hashlib import sha256
+    from urllib.parse import urlsplit
+
+    release = _load_module("scripts/generate_release_manifest.py", "openislet_public_graph")
+    raw = (REPO_ROOT / "data/extracted/context_evidence_graph_v1.json").read_bytes()
+    core = json.loads(raw)
+    graph = json.loads((REPO_ROOT / release.EXPANDED_CEG_PATH).read_bytes())
+    manifest = json.loads((REPO_ROOT / "manifest.json").read_text())
+    release._verify_expanded_ceg(REPO_ROOT, manifest)
+    assert graph["core_scope"]["sha256"] == sha256(raw).hexdigest()
+    assert graph["core_scope"]["counts"] == core["counts"]
+    for field in ("studies", "arms", "outcomes"):
+        assert {key: graph[field][key] for key in core[field]} == core[field]
+    assert graph["edges"][:len(core["edges"])] == core["edges"]
+    for field in ("screening_funnel", "effectors", "graveyard_index",
+                  "wave6_certification_approval_receipt", "descriptive_supplement"):
+        assert graph[field] == core[field]
+    assert not release.public_token_errors(graph)
+    data = graph["literature"]
+    entries = data["records"]
+    assert len(entries) == len({r["key"] for r in entries}) == 10671
+    assert {r["paper_reference"] for r in entries if r["paper_reference"]} == {str(i) for i in range(1, 55)}
+    assert Counter(r["graph_key"] for r in entries if r["graph_key"]) == Counter(graph["studies"].keys())
+    assert sum(r["status"] == "bibliography" for r in entries) == 7793
+    assert sum(r["status"] == "core" for r in entries) == 1289
+    assert Counter(s["record_class"] for s in graph["studies"].values()) == graph["counts"]["record_class_counts"]
+    for key in ("studies", "arms", "outcomes", "edges"):
+        assert len(graph[key]) == graph["counts"][key] == manifest["expanded_ceg"][key]
+
+    edges = {row["edge_id"]: row for row in graph["edges"]}
+    assert len(edges) == len(graph["edges"])
+    access = ("cert_eligible", "primary_certification_eligible", "pooling_eligible", "ranking_eligible", "odds_eligible")
+
+    def descriptive(row):
+        assert row["evidence_use"] == "descriptive_only"
+        assert all(row[key] is False for key in access)
+        assert "audit_extraction" not in row and "verbatim_quote" not in row
+
+    descriptive(data)
+    ids, contexts, links, reports = set(), set(), set(), set()
+    held = Counter()
+    readable = 0
+    for r in entries:
+        for fld in ("url", "pmc_url", "additional_url", "doi_url"):
+            if r[fld]:
+                link = urlsplit(r[fld])
+                assert link.scheme == "https" and link.hostname and not link.username and not link.password
+        key = r["graph_key"]
+        if not key or key in core["studies"]:
+            assert r["status"] == ("core" if key else "bibliography") and not r["outcomes"]
+            continue
+        assert r["key"] == key == "PMID:" + r["pmid"]
+        assert r["outcomes"] and r["url"] == "https://pubmed.ncbi.nlm.nih.gov/" + r["pmid"] + "/"
+        study = graph["studies"][key]
+        assert study["record_class"] == "literature_report"
+        assert study["review_status"] == r["status"]
+        assert study["family_pmid"] == r["family_pmid"]
+        assert study["outcomes_count"] == len(r["outcomes"])
+        context, = study["variable_arm_ids"]
+        assert context not in contexts
+        contexts.add(context)
+        arm = graph["arms"][context]
+        assert arm["variable_id"] == context and arm["role"] == "report_context"
+        assert arm["arm_attribution_verified"] is False
+        eid = key + ":REVIEW"
+        edge = edges[eid]
+        links.add(eid)
+        assert edge["relation"] == "report_describes"
+        assert edge["cited_outcome_tuples"] == [v["id"] for v in r["outcomes"]]
+        for node in (arm, study, edge):
+            descriptive(node)
+            assert node["queue_id"] == key
+        for v in r["outcomes"]:
+            oid = v["id"]
+            assert oid not in ids and oid.startswith(key + ":E")
+            ids.add(oid)
+            x = graph["outcomes"][oid]
+            descriptive(x)
+            assert x["queue_id"] == key and x["report_context_id"] == context
+            assert x["outcome_node_id"] == oid and x["cited_by_edge_ids"] == [eid]
+            assert x["comparison_role"] == "report_context_only"
+            assert x["source_arm_ids"] == x["comparator_arm_ids"] == []
+            assert x["focal_arm_id"] is x["quantitative_summary"] is x["formal_effect"] is None
+            assert x["review_status"] == v["status"]
+            assert x["limits"] == v["limit"] and bool(v["limit"])
+            assert x["source_pin"]["pmid"] == v["source_pmid"]
+            assert x["source_pin"]["url"] == "https://pubmed.ncbi.nlm.nih.gov/" + v["source_pmid"] + "/"
+            if v["status"] in ("hold_notice", "hold_edition", "linked_report", "scope_only"):
+                held[v["status"]] += 1
+                assert not v["text"] and x["description"] is None
+                assert x["stat_type"] == "restricted" and not v["hurdles"]
+            else:
+                assert v["text"] and x["description"] == v["text"]
+                assert x["stat_type"] == "descriptive"
+                reports.add(key)
+                readable += 1
+    assert held == {"hold_notice": 55, "hold_edition": 2, "linked_report": 7, "scope_only": 5}
+    assert (len(ids), len(contexts), len(reports), readable) == (4318, 1589, 1567, 4249)
+    assert ids == set(graph["outcomes"]) - set(core["outcomes"])
+    assert contexts == set(graph["arms"]) - set(core["arms"])
+    assert links == set(edges) - {e["edge_id"] for e in core["edges"]}
+
+
+def test_expanded_ceg_rejects_unreviewed_substitution(tmp_path) -> None:
+    """A fresh public manifest hash alone cannot approve a different graph."""
+    from hashlib import sha256
+    import pytest
+    release = _load_module("scripts/generate_release_manifest.py", "openislet_public_guard")
+    graph_path = release.EXPANDED_CEG_PATH
+    graph = tmp_path / graph_path
+    graph.parent.mkdir(parents=True)
+    graph.write_bytes(b'{"literature":{"records":[]}}')
+    manifest = json.loads((REPO_ROOT / "manifest.json").read_text())
+    manifest["artifacts"][graph_path] = {
+        "bytes": graph.stat().st_size, "sha256": sha256(graph.read_bytes()).hexdigest()
+    }
+    with pytest.raises(ValueError, match="reviewed public projection"):
+        release._verify_expanded_ceg(tmp_path, manifest)
+    manifest["expanded_ceg"]["findings"] += 1
+    with pytest.raises(ValueError, match="inconsistent expanded CEG"):
+        release._verify_expanded_ceg(tmp_path, manifest)

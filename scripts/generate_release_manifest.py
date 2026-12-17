@@ -489,6 +489,44 @@ def _build_public_combinatorial_pareto_and_ladder(ranking_payload: dict) -> dict
     }
 
 
+# Only the reviewed public projection may travel through the public bundle.
+# Keep the computational input and its registry counts independently pinned.
+EXPANDED_CEG_PATH = "data/extracted/context_evidence_graph.json"
+EXPANDED_CEG_SHA256 = "027e4b70e069919e5ca5c8676e1a5be5282aef93849722c0ebab4cdd0893183a"
+EXPANDED_CEG = {
+    "path": EXPANDED_CEG_PATH,
+    "studies": 2878, "arms": 9612, "outcomes": 18776, "edges": 4221,
+    "publications": 10671, "reports": 1589, "findings": 4249, "restricted": 69,
+}
+
+
+def _verify_expanded_ceg(root: Path, manifest: dict) -> None:
+    """Bind this reviewed projection to its exact computational input and inventory."""
+    if manifest.get("expanded_ceg") != EXPANDED_CEG:
+        raise ValueError("Missing or inconsistent expanded CEG inventory")
+    if ("public_export_file_inventory" in manifest
+            and EXPANDED_CEG_PATH not in manifest["public_export_file_inventory"]):
+        raise ValueError("Expanded CEG absent from public inventory")
+    _verify_pinned_source(root, EXPANDED_CEG_PATH, manifest)
+    graph_bytes = _regular_file_bytes(root, EXPANDED_CEG_PATH)
+    if hashlib.sha256(graph_bytes).hexdigest() != EXPANDED_CEG_SHA256:
+        raise ValueError("Expanded CEG differs from the reviewed public projection")
+    graph = json.loads(graph_bytes)
+    core_path = "data/extracted/context_evidence_graph_v1.json"
+    _verify_pinned_source(root, core_path, manifest)
+    if graph["core_scope"]["sha256"] != manifest["artifacts"][core_path]["sha256"]:
+        raise ValueError("Expanded CEG and computational input differ")
+    if any(len(graph[field]) != EXPANDED_CEG[field] for field in ("studies", "arms", "outcomes", "edges")):
+        raise ValueError("Expanded CEG record count mismatch")
+    publications = graph["literature"]["records"]
+    counts = graph["counts"]
+    if (len(publications) != EXPANDED_CEG["publications"]
+            or counts["report_contexts"] != EXPANDED_CEG["reports"]
+            or counts["described_endpoints"] != EXPANDED_CEG["findings"]
+            or counts["restricted_endpoints"] != EXPANDED_CEG["restricted"]):
+        raise ValueError("Expanded CEG literature count mismatch")
+
+
 def _generate_release_manifest() -> None:
     from wetlab_contract import derive_contract, CONTRACT_RELATIVE_PATH
     from render_documentation import write_documentation
@@ -613,6 +651,7 @@ def _generate_release_manifest() -> None:
         "data/omics/t1d_associated_targets_top100.json",
         "data/omics/t1d_disease_search.json",
         "data/extracted/cross_study_discovery_graph.json",
+        EXPANDED_CEG_PATH,
         "data/extracted/context_evidence_graph_v1.json",
         "data/extracted/layer1_context_evidence_graph_atlas.json",
         "data/extracted/islet1_candidate_stack_rankings.json",
@@ -1146,6 +1185,7 @@ def _generate_release_manifest() -> None:
             "layer5_crispr_guides_compiled": layer5_atlas["summary"]["total_guides_compiled"],
             "layer5_virtual_patients_simulated": layer5_atlas["summary"]["total_virtual_patients_simulated"],
         },
+        "expanded_ceg": EXPANDED_CEG,
         "artifacts": artifact_entries,
     }
 
@@ -1155,6 +1195,7 @@ def _generate_release_manifest() -> None:
         p = ROOT / rel
         artifact_entries[rel] = {"sha256": sha256_file(p), "bytes": p.stat().st_size}
 
+    _verify_expanded_ceg(ROOT, manifest)
     manifest_path = ROOT / "manifest.json"
     _require_generation_lease()
     _publish_generation_artifacts({manifest_path:(json.dumps(manifest,indent=2,ensure_ascii=False,allow_nan=False)+'\n').encode('utf-8')},ROOT/'.manifest-file-publication.lock')
@@ -1875,6 +1916,7 @@ def _export_public_bundle_locked(dest_dir: Path, publication_lease=None) -> list
             ceg_re = staging_dir / "data/extracted/context_evidence_graph_v1.json"
             if ceg_re.exists() and public_token_errors(json.loads(ceg_re.read_text(encoding="utf-8"))):
                 raise ValueError("Public Context-Evidence Graph contains an invalid opaque reference")
+            _verify_expanded_ceg(staging_dir, manifest)
             verify_public_bundle_privacy_guard(staging_dir, source_root=ROOT, require_private_pattern_file=False)
             if _regular_file_bytes(ROOT, "manifest.json") != manifest_bytes:
                 raise ValueError("Canonical manifest changed during export")
@@ -2571,6 +2613,7 @@ def _export_public_bundle_locked(dest_dir: Path, publication_lease=None) -> list
         ceg_export_path = work_dir / 'data/extracted/context_evidence_graph_v1.json'
         if ceg_export_path.exists() and public_token_errors(json.loads(ceg_export_path.read_text(encoding='utf-8'))):
             raise ValueError('Public Context-Evidence Graph contains an invalid opaque reference')
+        _verify_expanded_ceg(work_dir, pub_manifest)
         verify_public_bundle_privacy_guard(
             work_dir,
             source_root=ROOT,
@@ -2647,6 +2690,7 @@ def verify_public_bundle_snapshot(bundle_root: Path | None = None) -> dict[str, 
     errs = manifest_integrity_errors(root, mf, public=is_pub)
     if errs:
         raise ValueError(f"Manifest snapshot integrity failed ({len(errs)} error(s)): {errs[:5]}")
+    _verify_expanded_ceg(root, mf)
     n_verified = len(mf.get("public_export_file_inventory") or mf.get("artifacts") or {})
     return {"passed": True, "verified_files": n_verified, "public_bundle_mode": is_pub}
 
