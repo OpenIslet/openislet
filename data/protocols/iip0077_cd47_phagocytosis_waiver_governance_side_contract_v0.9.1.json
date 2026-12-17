@@ -67,7 +67,7 @@
     "c3b_max_explicit_se_pct": 2.5,
     "ci_z_one_sided_95": 1.644854,
     "student_t_when_replicates_n_ge_6": true,
-    "rationale": "Macrophage phagocytosis > 5.0% (or upper95 > 5.0%) is a direct functional Test-3 immune-clearance failure with zero unwaivable downstream backstop in frozen wetlab_contract.py. Making phagocytosis strictly non-waivable closes both the 10.0% bare-boolean release bypass and the perverse reporting asymmetry at line 4107 (where 4.8% +/- 0.5% was held while 10.0% +/- 0.05% was waivable)."
+    "rationale": "Aggregate limits include equality at 5.0%. They cannot certify the stricter Readout 3A per-stratum claim (< 5.0%), which remains held pending contract-owner review. Macrophage phagocytosis > 5.0% (or upper95 > 5.0%) is a direct functional Test-3 immune-clearance failure with zero unwaivable downstream backstop in frozen wetlab_contract.py. Making phagocytosis strictly non-waivable closes both the 10.0% bare-boolean release bypass and the perverse reporting asymmetry at line 4107 (where 4.8% +/- 0.5% was held while 10.0% +/- 0.05% was waivable)."
   },
   "resting_cd47_soft_cliff_waiver_governance": {
     "legacy_boolean_key": "cd47_playbook_200k_and_5pct_phago_waiver_approved",

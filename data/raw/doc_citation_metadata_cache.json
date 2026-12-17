@@ -2,7 +2,14 @@
   "_meta": {
     "purpose": "offline snapshot for tests/test_citations_resolve.py; bibliographic facts only (first author, year, journal, title)",
     "retrieved": "2026-12-15",
-    "source": "NCBI E-utilities esummary (db=pubmed)"
+    "source": "NCBI E-utilities esummary (db=pubmed)",
+    "supplemental_sources": {
+      "7517575": {
+        "doi": "10.1126/science.7517575",
+        "retrieved": "2026-12-16",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/7517575/"
+      }
+    }
   },
   "pmids": {
     "10074136": {
@@ -5422,6 +5429,12 @@
       "journal": "Proc Natl Acad Sci U S A",
       "pubdate_year": "1994",
       "title": "Decay-accelerating factor (CD55), a glycosylphosphatidylinositol-anchored complement regulatory protein, is a receptor for several echoviruses."
+    },
+    "7517575": {
+      "first_author": "Balk SP",
+      "journal": "Science",
+      "pubdate_year": "1994",
+      "title": "Beta 2-microglobulin-independent MHC class Ib molecule expressed by human intestinal epithelium."
     },
     "7531780": {
       "first_author": "Bergelson JM",

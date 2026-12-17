@@ -706,6 +706,7 @@ def _generate_release_manifest() -> None:
         "scripts/product_contract.py",
         "scripts/public_excerpt_policy.py",
         "scripts/wetlab_contract.py",
+        "scripts/bank_count_review_v1.py",
         "scripts/render_documentation.py",
         "data/protocols/islet1_product_definitions_v0.8.0.json",
         "data/protocols/wetlab_endpoint_contract_v0.8.0.json",
@@ -941,6 +942,18 @@ def _generate_release_manifest() -> None:
         "data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json",
         "scripts/verify_iip0085_open80_class0_six_arm_research_frontier.py",
         "tests/test_iip0085_open80_class0_frontier.py",
+        "tests/test_blueprint_reference_disclosures.py",
+        "tests/test_clinical_evidence_scope.py",
+        "tests/test_conditional_model_disclosures.py",
+        "tests/test_identity_evidence_boundaries.py",
+        "tests/test_iip0084_retrospective_disclosures.py",
+        "tests/test_patient_decision_integrity.py",
+        "tests/test_physical_documentation.py",
+        "tests/test_physical_input_integrity.py",
+        "tests/test_rare_count_review.py",
+        "tests/test_schedule_and_claim_scope.py",
+        "tests/test_shadow_identity_and_gate_limits.py",
+        "tests/test_statistical_disclosures_review.py",
     ]
     artifact_entries = {}
     for rel in tracked_artifacts:
@@ -1057,13 +1070,13 @@ def _generate_release_manifest() -> None:
                 "Separates the local research audit repository tree (which caches data/dossiers/*.json and frozen scenario-ranking JSONs locally for SHA-256 and character-offset verification) "
                 "from the rights-aware public distribution package allowlist. Availability in PMC does not by itself grant bulk full-text redistribution rights "
                 "for non-CC-BY articles; public export bundles exclude data/dossiers/*.json and frozen outward ranking files while retaining their SHA-256 verification digests in manifest.json, "
-                "enforce a strict per-article aggregate verbatim quote ceiling (<=240 chars and <25% of abstract length) across all string fields for all studies lacking an explicit machine-verified CC-BY/CC0 license tag, "
+                "apply the measured excerpt limits described below, "
                 "and include all third-party database license notices (.licenses/*.txt), Layers 2-5 constructs/structures/atlases, and required raw queue/manifest inputs."
             ),
             "cc_by_4_0_license_scope": (
                 "Applies strictly to OpenIslet-authored structured annotations, coded arms, polarity registries, effect sizes, character-span offsets, "
-                "SHA-256 digests, and cross-study graphs; third-party verbatim quotes are carved out in LICENSE and redacted above the 240-char / <25% per-article cap "
-                "for all studies without an explicit CC-BY/CC0 license tag in --export-public-bundle."
+                "SHA-256 digests and project-authored graph structure. Third-party excerpts retain separate terms."
+
             ),
             "excerpt_ceiling_characters": 350,
             "non_oa_per_article_aggregate_verbatim_ceiling_characters": 240,
@@ -1074,7 +1087,7 @@ def _generate_release_manifest() -> None:
                 "pmc_xml_parsed_dossiers_local_cache_only": n_ft_dossiers,
                 "pubmed_abstract_and_metadata_only_dossiers": len(dossier_files) - n_ft_dossiers,
                 "full_dossier_cache_redistribution_status": "LOCAL_AUDIT_CACHE_ONLY_EXCLUDED_FROM_PUBLIC_BUNDLE",
-                "extracted_study_json_excerpt_policy": "Local audit tree: factual metadata + short verbatim evidence quotes (<=350 chars) + SHA-256 pointer to source dossier. Exported public bundle: all studies lacking a machine-verified CC-BY/CC0 license field are capped at <=240 aggregate verbatim chars (<25% of abstract) across all string fields with excess quotes replaced by [REDACTED_NON_OA_EXCERPT: see PMID + source_span + quote_sha256].",
+                "extracted_study_json_excerpt_policy": "The default aggregate excerpt budget is min(240, floor(0.24 * abstract_length)) characters per article, zero without a dossier. Exemption requires both a verified open licence label and inclusion in VERIFIED_OPEN_LICENSE_PMIDS (currently empty). Neither a PMCID nor the publisher licence registry grants an exemption. Redaction markers use REDACTED_NON_OA_EXCERPT or REDACTED_CONSERVATIVE_EXCERPT with PMID, field and quote_sha256. Metadata mod, genes and pert are optional. Some short quotes remain within budget.",
             },
             "public_package_included_paths": [
                 "LICENSE",
@@ -1204,8 +1217,71 @@ def _generate_release_manifest() -> None:
     )
 
 
-# Explicit machine-verified open-license PMID allowlist; empty by default so all 563 studies enforce the <=240-char cap.
+# An explicit allowlist entry and a matching record licence are both required.
 VERIFIED_OPEN_LICENSE_PMIDS: set[str] = set()
+
+def excerpt_exempt(pmid, label):
+    return pmid in VERIFIED_OPEN_LICENSE_PMIDS and label in ("CC-BY", "CC-BY-4.0", "CC0", "Public_Domain")
+
+
+_REGISTRY_NOTICE = ".licenses/clinical_trials_database_LICENSE.txt"
+_REGISTRY_GRAPH = "data/extracted/context_evidence_graph_v1.json"
+_REGISTRY_EXAMPLES = {
+    _REGISTRY_GRAPH: "NCT05210530",
+    "data/extracted/ring1_study_dossiers_v0.5.jsonl": "NCT04786262",
+    "data/extracted/ring1_atomic_effects_v0.5.jsonl": None,
+}
+
+
+def _public_registry_notice_bytes(root, manifest, included):
+    """Determine scope from the declaration, never from missing files on disk."""
+    patterns = manifest["public_redistribution_allowlist_spec"]["public_package_included_paths"]
+    pins = {path.casefold() for path in manifest["artifacts"]}
+    full = (
+        str(manifest.get("schema_version", "")).startswith("openislet_release_manifest_")
+        or "release_stage" in manifest
+        or any(path.casefold() in pins or any(fnmatch.fnmatchcase(path.casefold(), pat.casefold())
+                                              for pat in patterns)
+               for path in (_REGISTRY_NOTICE, _REGISTRY_GRAPH))
+    )
+    if full:
+        missing = ({_REGISTRY_NOTICE} | set(_REGISTRY_EXAMPLES)) - included
+        if missing:
+            raise ValueError("Incomplete public registry inventory: " + ", ".join(sorted(missing)))
+
+    rows = [
+        "Resource: ClinicalTrials.gov, U.S. National Library of Medicine",
+        "Terms: https://clinicaltrials.gov/about-site/terms-conditions",
+        "Attribution: OpenIslet extracted and normalised identifiers. Counts below are distinct NCT IDs in selected public files.",
+        "Identifier presence alone does not establish ClinicalTrials.gov provenance, trial status or results.",
+    ]
+    for path, example in _REGISTRY_EXAMPLES.items():
+        if path not in included:
+            continue
+        text = _regular_file_bytes(root, path).decode("utf-8")
+        ids = set(_re.findall(r"(?<![A-Z0-9])NCT[0-9]{8}(?![0-9])", text))
+        if not full:
+            # Reduced exports may still carry Ring-1 aliases. They can omit
+            # the notice only if those final public bytes contain no IDs.
+            if ids:
+                raise ValueError("Public registry identifiers require a notice: " + path)
+            continue
+        if not ids or (example and example not in ids):
+            raise ValueError("Missing public registry identifier in " + path)
+        records = text.removesuffix("\n").split("\n") if path.endswith(".jsonl") else (text,)
+        if any(not isinstance(json.loads(record), dict) for record in records):
+            raise ValueError("Invalid public registry record in " + path)
+        rows.append(f"  - {path}: {len(ids)} distinct IDs, including {example or min(ids)}")
+    return ("\n".join(rows) + "\n").encode("utf-8") if full else None
+
+
+def write_public_registry_notice(root, manifest, included):
+    """Describe literal IDs in final bytes. Presence alone cannot establish origin or trial status."""
+    notice = _public_registry_notice_bytes(root, manifest, included)
+    if notice is not None:
+        _verify_pinned_source(root, _REGISTRY_NOTICE, manifest)
+        (root / _REGISTRY_NOTICE).write_bytes(notice)
+
 
 import re as _re
 
@@ -1898,6 +1974,9 @@ def _export_public_bundle_locked(dest_dir: Path, publication_lease=None) -> list
             policy_token = _PUBLIC_POLICY_SNAPSHOT.set({"helper": public_helper, "schema": schema_bytes})
             if manifest_integrity_errors(staging_dir, manifest, public=True):
                 raise ValueError("Sealed public bundle re-export failed exact inventory and digest post-condition")
+            notice = _public_registry_notice_bytes(staging_dir, manifest, included)
+            if notice is not None and _regular_file_bytes(staging_dir, _REGISTRY_NOTICE) != notice:
+                raise ValueError("Sealed public registry notice differs from final public identifiers")
             disc_re = staging_dir / "data/raw/corpus_manifest_all_sources.jsonl"
             if disc_re.exists():
                 disc_rows_re = [json.loads(ln) for ln in disc_re.read_text(encoding="utf-8").splitlines() if ln.strip()]
@@ -2073,10 +2152,10 @@ def _export_public_bundle_locked(dest_dir: Path, publication_lease=None) -> list
             source_path = (ROOT / "data" / "dossiers") / f"{pmid}.json"
             imported_source = read_dossier(source_path) if source_path.exists() else None
             _validate_imported_redaction_tokens(doc, pmid, imported_source)
-            has_verified_open_license = (
-                pmid in VERIFIED_OPEN_LICENSE_PMIDS
-                and meta.get("license") in ("CC-BY", "CC-BY-4.0", "CC0", "Public_Domain")
-            )
+            has_verified_open_license = excerpt_exempt(pmid, meta.get("license"))
+
+
+
             if not has_verified_open_license:
                 non_oa_pmids.add(pmid)
                 dos_path = (ROOT / "data" / "dossiers") / f"{pmid}.json"
@@ -2581,7 +2660,8 @@ def _export_public_bundle_locked(dest_dir: Path, publication_lease=None) -> list
             })
             public_l2_path.write_text(json.dumps(public_l2, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-        # Update artifact digests in work_dir/manifest.json for the exported public bundle files
+        write_public_registry_notice(work_dir, manifest, included)
+
         pub_manifest = json.loads((work_dir / "manifest.json").read_text(encoding="utf-8"))
         pub_manifest["public_export_file_inventory"] = sorted(included - {"manifest.json"})
         pub_manifest["public_export_inventory_scope"] = "Exact shipped relative file paths; manifest.json and .openislet_public_bundle marker are the only omitted self/marker files"

@@ -76,9 +76,16 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 DEFAULT_RECEIPT_REL = "data/extracted/iip0080_shared_switch_promoter_phi_sensitivity_v0.9.1.json"
 
+# The archived v0.9.1 receipt stays byte-for-byte intact. The current
+# replay may differ only in its ranker provenance and derived digest.
+ARCHIVED_RANKER_SHA256 = "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85"
+CURRENT_RANKER_SHA256 = "33da037ac21e7bc9db8755fa3a0e245878eba5974eb76477ab952b72aaa96124"
+ARCHIVED_RECEIPT_SHA256 = "c3cfe14c997b54921544807fd134080871920cbadb7d8b5f025ebf93b029ff13"
+CURRENT_RECEIPT_SHA256 = "c220f720b4f5abca0bd244e01642ab16a0c6c08420ed685dab023c3713397026"
+
 FROZEN_SHA256_PINS: Dict[str, str] = {
     "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
-    "scripts/rank_islet1_stacks.py": "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85",
+    "scripts/rank_islet1_stacks.py": CURRENT_RANKER_SHA256,
     "scripts/verify_track2_v2_open80.py": "8490c7b2ffe1fa9c96b684bb88dedb03fa1dd351fb6faae88f61d737dbe5d61b",
     "data/extracted/ws7_open80_receipt.json": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
     "data/extracted/ws3_public_section9p1_metadata.json": "24582cbe37dd243bc879eb844d41382951940962b8c2ecdd1e9f31abd0af7d7f",
@@ -1005,7 +1012,7 @@ def evaluate_g48_02_paired_clone_reporting_record(record: Any) -> Dict[str, Any]
             "gy042_auto_revoked": False,
             "gy042_revocation_candidate": gy042_revocation_candidate,
             "verdict": verdict,
-            "pass": verdict == "PASS_G48_02_PAIRED_DISAGGREGATED_INDEPENDENT_SCREEN",
+            "pass": verdict == "PASS_G48_02_MARGINAL_THRESHOLDS_MET",
             "recommended_contingency_promoter": contingency_promoter,
             "proposed_contingency_promoter_validated": proposed_contingency_promoter_validated,
             "violations": violations,
@@ -1362,7 +1369,30 @@ def evaluate_g48_02_paired_clone_reporting_record(record: Any) -> Dict[str, Any]
     if subthreshold_watch:
         warnings.append(f"SUBTHRESHOLD_CORRELATED_DRIFT_WATCH:{','.join(subthreshold_watch_axes)}")
 
+    # A marginal pass supplies no evidence of independence. Keep the
+    # magnitude-based watch distinct from an uninformative correlation.
+    correlations = [r_beta_m, r_beta_r, r_hpsc_m, r_hpsc_r]
+    if mycmine_paired:
+        correlations.append(r_mycmine_m)
+    correlation_hold = any(r is None or r >= SUBTHRESHOLD_PEARSON_WATCH_R for r in correlations)
+
+    def matched_breach(c: Mapping[str, Any]) -> bool:
+        for axis in ("hpsc_m", "beta_m", "hpsc_r", "beta_r", "mycmine_m"):
+            x, y = c["l1_" + axis], c["l2_" + axis]
+            if x is None or y is None:
+                continue
+            if axis.endswith("_m") and min(x, y) >= G48_02_MAX_METHYLATION_PCT:
+                return True
+            if axis.endswith("_r") and max(x, y) < G48_02_MIN_RETENTION_PCT:
+                return True
+        return False
+
+    matched = sum(matched_breach(c) for c in parsed_clones)
+    unmatched = both_fail - matched
     summary_metrics = {
+        "correlation_review_required": correlation_hold,
+        "matched_dual_layer_failures": matched,
+        "unmatched_dual_layer_failures": unmatched,
         "bank_id": bank_id_clean,
         "arm_code": str(arm_code),
         "arm_tier": arm_tier,
@@ -1399,13 +1429,16 @@ def evaluate_g48_02_paired_clone_reporting_record(record: Any) -> Dict[str, Any]
 
     # 7. Adjudicate biological pass/fail outcomes FIRST (biological FAIL never downgraded to procedural HOLD)
     if both_fail >= 1:
-        violations.append(f"CORRELATED_CO_SILENCING_OBSERVED:both_fail_clones={both_fail}")
+        if matched:
+            violations.append(f"MATCHED_DUAL_LAYER_BREACH:clones={matched}")
+        if unmatched:
+            violations.append(f"UNMATCHED_DUAL_LAYER_BREACH:clones={unmatched}")
         if unregistered_prom_violation and unregistered_prom_token is not None:
             violations.append(f"UNREGISTERED_CONTINGENCY_PROMOTER:{unregistered_prom_token}")
         if control_assessment is not None and not control_assessment["control_silenced"]:
-            warnings.append("NON_CASPASE_CONTROL_STABLE_DESPITE_SWITCH_CO_SILENCING:check_caspase_cargo_or_bcl2_axis")
+            warnings.append("NON_CASPASE_CONTROL_STABLE_DESPITE_DUAL_LAYER_BREACH")
         return _base_response(
-            "FAIL_G48_02_CORRELATED_CO_SILENCING_TRIGGER_CONTINGENCY_EEF1A1",
+            "FAIL_G48_02_MATCHED_DUAL_LAYER_BREACH" if matched else "FAIL_G48_02_UNMATCHED_DUAL_LAYER_BREACH",
             arm_tier=arm_tier,
             contingency_promoter="EEF1A1_230_HARD_V2",
             proposed_contingency_promoter_validated=(proposed_prom_clean == "EEF1A1_230_HARD_V2"),
@@ -1486,10 +1519,11 @@ def evaluate_g48_02_paired_clone_reporting_record(record: Any) -> Dict[str, Any]
     rev_candidate = (
         arm_tier == "TIER1_LOCKED_7_DONOR_CORE"
         and not subthreshold_watch
+        and not correlation_hold
         and not ctrl_silenced_flag
     )
     return _base_response(
-        "PASS_G48_02_PAIRED_DISAGGREGATED_INDEPENDENT_SCREEN",
+        "PASS_G48_02_MARGINAL_THRESHOLDS_MET",
         arm_tier=arm_tier,
         contingency_promoter=None,
         gy042_revocation_candidate=rev_candidate,
@@ -1599,7 +1633,7 @@ def run_internal_self_tests() -> Dict[str, Any]:
     _add(
         "T01_clean_uniform_switch2_c_pass_shadow_only",
         r1["pass"] is True
-        and r1["verdict"] == "PASS_G48_02_PAIRED_DISAGGREGATED_INDEPENDENT_SCREEN"
+        and r1["verdict"] == "PASS_G48_02_MARGINAL_THRESHOLDS_MET"
         and r1["arm_tier"] == "TIER1_LOCKED_7_DONOR_CORE"
         and r1["release_authorizing"] is False
         and r1["authority_scope"] == "SHADOW_DIAGNOSTIC_ONLY"
@@ -1625,7 +1659,7 @@ def run_internal_self_tests() -> Dict[str, Any]:
         and any("MIXED_MUTUALLY_EXCLUSIVE_OSH2A_CO_LEADS_IN_SAME_BANK" in v for v in r2b["violations"]),
     )
 
-    # T03: Anakok 2026 trap — low methylation (<20%) BUT low retention (35% < 80%) on BOTH layers MUST FAIL co-silencing
+    # T03: Anakok 2026 trap — low methylation (<20%) BUT low retention (35% < 80%) on BOTH layers MUST FAIL the matched endpoint
     rec3 = _deep_copy_json(_mk_ref_passing_record())
     rec3["paired_clones"][0]["osh1a_switch1"]["scbeta_day60_methylation_pct"] = 10.4
     rec3["paired_clones"][0]["osh1a_switch1"]["scbeta_day60_retention_pct"] = 35.0
@@ -1635,7 +1669,7 @@ def run_internal_self_tests() -> Dict[str, Any]:
     _add(
         "T03_anakok_low_methylation_low_retention_cosilencing_triggers_eef1a1",
         r3["pass"] is False
-        and r3["verdict"] == "FAIL_G48_02_CORRELATED_CO_SILENCING_TRIGGER_CONTINGENCY_EEF1A1"
+        and r3["verdict"] == "FAIL_G48_02_MATCHED_DUAL_LAYER_BREACH"
         and r3["recommended_contingency_promoter"] == "EEF1A1_230_HARD_V2"
         and r3["gy042_revocation_candidate"] is False,
     )
@@ -1686,7 +1720,7 @@ def run_internal_self_tests() -> Dict[str, Any]:
         all_gy002_rejected and r7_insul["verdict"] == "HOLD_UNREGISTERED_CONTINGENCY_PROMOTER",
     )
 
-    # T08: EEF1A1_230_HARD_V2 rejected as spurious on clean passing bank, validated only on co-silencing record
+    # T08: EEF1A1_230_HARD_V2 rejected as spurious on clean passing bank, validated only on a dual-layer breach
     rec8a = _deep_copy_json(_mk_ref_passing_record())
     rec8a["proposed_contingency_promoter"] = "EEF1A1_230_HARD_V2"
     r8a = evaluate_g48_02_paired_clone_reporting_record(rec8a)
@@ -1697,7 +1731,7 @@ def run_internal_self_tests() -> Dict[str, Any]:
         "T08_spurious_contingency_on_pass_held_and_validated_on_cosilencing",
         r8a["pass"] is False
         and r8a["verdict"] == "HOLD_SPURIOUS_CONTINGENCY_PROMOTER_WITHOUT_CO_SILENCING"
-        and r8b["verdict"] == "FAIL_G48_02_CORRELATED_CO_SILENCING_TRIGGER_CONTINGENCY_EEF1A1"
+        and r8b["verdict"] == "FAIL_G48_02_MATCHED_DUAL_LAYER_BREACH"
         and r8b["proposed_contingency_promoter_validated"] is True,
     )
 
@@ -1984,7 +2018,7 @@ def run_internal_self_tests() -> Dict[str, Any]:
     r30b = evaluate_g48_02_paired_clone_reporting_record(rec30b)
     _add(
         "T30_mycmine_exposed_in_summary_and_subthreshold_watch",
-        r30a["verdict"] == "FAIL_G48_02_CORRELATED_CO_SILENCING_TRIGGER_CONTINGENCY_EEF1A1"
+        r30a["verdict"] == "FAIL_G48_02_MATCHED_DUAL_LAYER_BREACH"
         and r30a["paired_summary"]["max_mycmine_outer39bp_methylation_pct"] == 20.0
         and r30a["paired_summary"]["max_observed_methylation_pct"] == 20.0
         and r30b["paired_summary"]["subthreshold_positive_correlation_watch"] is True
@@ -2066,7 +2100,7 @@ def run_internal_self_tests() -> Dict[str, Any]:
         and any("UNPAIRED_OR_INCOMPLETE_OPTIONAL_MYCMINE_METRICS" in v for v in evaluate_g48_02_paired_clone_reporting_record(rec35b)["violations"]),
     )
 
-    # T36 (Stage-3 LOW-01): Biological co-silencing & single-layer FAIL take precedence over HOLD_UNREGISTERED_CONTINGENCY_PROMOTER
+    # T36 (Stage-3 LOW-01): Dual-layer and single-layer FAIL take precedence over HOLD_UNREGISTERED_CONTINGENCY_PROMOTER
     rec36a = _deep_copy_json(rec3)
     rec36a["proposed_contingency_promoter"] = "INSULATED_ACTB_300"
     r36a = evaluate_g48_02_paired_clone_reporting_record(rec36a)
@@ -2076,7 +2110,7 @@ def run_internal_self_tests() -> Dict[str, Any]:
     r36b = evaluate_g48_02_paired_clone_reporting_record(rec36b)
     _add(
         "T36_biological_fail_precedence_over_unregistered_contingency_hold",
-        r36a["verdict"] == "FAIL_G48_02_CORRELATED_CO_SILENCING_TRIGGER_CONTINGENCY_EEF1A1"
+        r36a["verdict"] == "FAIL_G48_02_MATCHED_DUAL_LAYER_BREACH"
         and r36a["recommended_contingency_promoter"] == "EEF1A1_230_HARD_V2"
         and r36a["proposed_contingency_promoter_validated"] is False
         and any("UNREGISTERED_CONTINGENCY_PROMOTER:INSULATED_ACTB_300" in v for v in r36a["violations"])
@@ -2192,13 +2226,31 @@ def serialize_receipt(payload: Mapping[str, Any]) -> str:
     return text
 
 
+def _ranker_successor(archive: bytes) -> bytes:
+    """Derive the only admissible current receipt from fixed historical evidence."""
+    if _sha256_bytes(archive) != ARCHIVED_RECEIPT_SHA256:
+        raise ValueError("Historical receipt byte mismatch")
+    receipt = json.loads(archive)
+    row = receipt["frozen_pins_verification"]["pins"]["scripts/rank_islet1_stacks.py"]
+    for field in ("expected_sha256", "actual_sha256"):
+        if row[field] != ARCHIVED_RANKER_SHA256:
+            raise ValueError("Unexpected archived ranker")
+        row[field] = CURRENT_RANKER_SHA256
+    del receipt["portable_payload_sha256"]
+    receipt["portable_payload_sha256"] = _sha256_bytes(_canonical_json(receipt).encode("utf-8"))
+    data = (json.dumps(receipt, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+    if _sha256_bytes(data) != CURRENT_RECEIPT_SHA256:
+        raise ValueError("Successor receipt byte mismatch")
+    return data
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         description="IIP-0080 / DEC-162 / GY-042 Track 2 v2 Shared Switch-Promoter & phi Sensitivity Verifier."
     )
     parser.add_argument("--repo-root", type=Path, default=REPO_ROOT, help="OpenIslet repository root")
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--write-receipt", action="store_true", help="Compute and write deterministic verification receipt")
+    mode.add_argument("--write-receipt", action="store_true", help="Write a separate .successor.json, preserving v0.9.1")
     mode.add_argument("--check", action="store_true", help="Recompute in memory and verify byte-exact receipt parity (zero disk writes)")
     mode.add_argument(
         "--evaluate-g48-02-record",
@@ -2223,12 +2275,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print(serialized, file=sys.stderr)
         return 1
 
+    expected = _ranker_successor(_read_bytes_lf(receipt_path))
+    require(expected == serialized.encode("utf-8"), "RECEIPT_DRIFT: current ranker replay mismatch")
     if args.write_receipt:
-        receipt_path.parent.mkdir(parents=True, exist_ok=True)
+        target = receipt_path.with_suffix(".successor.json")
+        require(not target.exists() or not target.samefile(receipt_path), "Historical receipt is immutable")
+        receipt_path = target
         receipt_path.write_text(serialized, encoding="utf-8")
         digest = _sha256_bytes(serialized.encode("utf-8"))
         print(
-            f"[WROTE] {DEFAULT_RECEIPT_REL} | sha256={digest} | "
+            f"[WROTE] {receipt_path.relative_to(repo_root)} | sha256={digest} | "
             f"portable_sha256={receipt['portable_payload_sha256']} | "
             f"scenarios={receipt['track2_v2_phi_sensitivity_replay']['scenario_count']} | "
             f"self_tests={receipt['g48_02_paired_reporting_self_tests']['passed']}/"
@@ -2237,14 +2293,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         )
         return 0
 
-    existing_text = _read_bytes_lf(receipt_path).decode("utf-8")
-    require(
-        existing_text == serialized,
-        f"RECEIPT_DRIFT: on-disk {DEFAULT_RECEIPT_REL} differs from recomputed output",
-    )
-    digest = _sha256_bytes(existing_text.encode("utf-8"))
+    digest = _sha256_bytes(expected)
     print(
-        f"[CHECK PASS] {DEFAULT_RECEIPT_REL} | Zero disk writes | sha256={digest} | "
+        f"[CHECK PASS] {DEFAULT_RECEIPT_REL} | Zero disk writes | successor_sha256={digest} | "
         f"portable_sha256={receipt['portable_payload_sha256']} | "
         f"scenarios={receipt['track2_v2_phi_sensitivity_replay']['scenario_count']} | "
         f"self_tests={receipt['g48_02_paired_reporting_self_tests']['passed']}/"

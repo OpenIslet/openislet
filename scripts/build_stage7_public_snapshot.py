@@ -1560,6 +1560,13 @@ def _build_claim_display_card(
     st = rec["state"]
     subj = rec["subject"]
     ctx = rec["context"]
+    horizon = ctx.get("horizon") or ctx.get("in_situ_window") or ""
+    if rec["claim_id"] in RETROSPECTIVE_CLAIM_IDS:
+        # Do not silently drop a malformed explicit endpoint window.
+        horizon = ctx.get("horizon", ctx.get("in_situ_window", rec["evidence_payload"].get("time_window")))
+        if not isinstance(horizon, str) or not horizon.strip():
+            raise ValueError(f"Missing retrospective endpoint window for {rec['claim_id']}")
+        horizon = horizon.strip()
     raw_digs = rec.get("inputs", {}).get("raw_source_digests") or {}
     open_adv = [
         item for item in (rec.get("open_adverse_findings") or []) if item.get("status") == "OPEN"
@@ -1584,7 +1591,7 @@ def _build_claim_display_card(
             or ctx.get("cell_source")
             or subj["subject_id"]
         ),
-        "context_horizon": str(ctx.get("horizon") or ctx.get("in_situ_window") or ""),
+        "context_horizon": str(horizon),
         "as_of_date": as_of_date,
         "public_source_locators": sorted(str(k) for k in raw_digs.keys()),
         "state": {
@@ -1736,6 +1743,18 @@ def _extract_design_catalog_summary(stage1: Mapping[str, Any]) -> Dict[str, Any]
         "reference_family": reference_arms,
         "non_interchangeable_identity_boundaries": list(dt["non_interchangeable_identity_boundaries"]),
     }
+
+
+def _cellgemma_exclusion(record: Mapping[str, Any]) -> str:
+    tracks = [record.get(key) for key in ("track1_status", "track2_status")]
+    if any(value not in ("PASSED", "FAILED") for value in tracks):
+        raise ValueError("CellGemma requires two explicit Step-0 track results")
+    return (
+        "CellGemma remains withheld from /checks v1 (GY-037 WARN). "
+        f"Pre-registered Step-0 tracks: passing {tracks.count('PASSED')}/2 "
+        f"(failing {tracks.count('FAILED')}/2). "
+        "The run used 3 generations per condition per regime instead of the planned 15."
+    )
 
 
 def _extract_missing_and_withheld(
@@ -2698,7 +2717,7 @@ def build_stage7_public_snapshot(
     canonical_exclusions: List[str] = [
         "No candidate design has been tested in a wet lab or clinical trial yet.",
         "Every check on /checks v1 carries +0.00 pp live computational odds impact and grants zero biological or clinical release authorization.",
-        "CellGemma column is withheld from /checks v1 after failing 0/2 pre-registered Step-0 tracks (GY-037 WARN retained).",
+        _cellgemma_exclusion(mw["withheld_cellgemma_column"]),
         "Rule C3 quarantined non-commercial resources receive zero public claim rows, zero counts, zero private hashes, and zero derived statuses.",
         (
             f"{mw['forbidden_arm_gate_pairs']['count']}/{mw['arm_gate_matrix_total_pairs']} forbidden and "

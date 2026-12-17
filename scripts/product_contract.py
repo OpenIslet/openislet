@@ -10,6 +10,51 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
+# Reserved for documentary references only. Governance has not registered this candidate.
+RESERVED_A_CANDIDATE = "ISLET1_DESIGN_A_V090_TBP_CANDIDATE"
+
+# Verbatim, version-bound locus labels from wave6_canonical_arm_manifest.json.
+# These are declarations, including knockout-only loci, not evidence of materialisation.
+_WAVE6_DECLARATIONS = {
+    "ISLET1_DESIGN_A_V080_REF": ("A", {
+        "B2M": "chr15:B2M_KO_KI",
+        "CIITA": "chr16:CIITA_KO",
+        "CXCL10": "chr4:CXCL10_KI(v0.8.0_ARM1B_ref)",
+        "AAVS1": "chr19:AAVS1_iCasp9(v0.8.0_ref)",
+    }),
+    "ISLET1_DESIGN_B_V090": ("B", {
+        "B2M": "chr15:B2M_KO_KI",
+        "CIITA": "chr16:CIITA_KO",
+        "CLYBL": "chr13:CLYBL_ModeB",
+        "TBP": "chr6:TBP_iCasp9",
+    }),
+    "ISLET1_DESIGN_X_V090": ("X", {
+        "B2M": "chr15:B2M_partial_HLA-C_retained",
+        "CIITA": "chr16:CIITA_KO",
+        "CLYBL": "chr13:CLYBL_ModeB",
+        "CXCL10": "chr4:CXCL10_KI",
+        "TBP": "chr6:TBP_iCasp9",
+    }),
+    "ISLET1_DESIGN_Y_V3": ("Y", {
+        "B2M": "chr15:B2M_KO_KI(HLA-E+CD47)",
+        "CIITA": "chr16:CIITA_RNP_KO",
+        "CLYBL": "chr13:CLYBL_KI(TM-mini-FH-mono-v2+CD59+CXCL10::SERPINB9+PD-L1)",
+        "TBP": "chr6:TBP_iCasp9",
+        "CDK1": "chr10:CDK1_HSV-TK",
+    }),
+    "ISLET1_DESIGN_D1B_LEAN_K2": ("D", {
+        "ACTB": "chr7:ACTB_iCasp8",
+        "CXCL10": "chr4:CXCL10_KI(SERPINB9+PD-L1[SYN6+])",
+    }),
+    "ISLET1_ARM_Z_ENSC_V090": ("Z", {
+        "B2M": "chr15:B2M_KO_KI(HLA-E+CD47)",
+        "CIITA": "chr16:CIITA_RNP_KO",
+        "CLYBL": "chr13:CLYBL_KI(TM-mini-FH-mono-v2+CD59+CXCL10::SERPINB9+PD-L1)",
+        "TBP": "chr6:TBP_iCasp9",
+        "CDK1": "chr10:CDK1_HSV-TK",
+    }),
+}
+
 CONTRACT_PATH = Path("data/protocols/islet1_product_definitions_v0.8.0.json")
 DESIGN_B_FASTA_PATH = Path("data/constructs/islet1_design_b_complete_constructs_v0.8.0.fasta")
 DESIGN_B_FASTA_SHA256 = "4bb20389773c76b2705031ba675487825dfbd94d920a692cde75b7d56af22aa4"
@@ -641,6 +686,8 @@ def validate_product_definition(product: dict) -> dict:
     aliases = product.get("aliases", [])
     if any(not isinstance(a, str) or not a or a != a.strip() or not re.fullmatch(r"[A-Z0-9_]+", a) for a in aliases):
         raise ValueError("Aliases must be bounded identifiers")
+    if RESERVED_A_CANDIDATE in aliases:
+        raise ValueError("Reserved Design A candidate cannot be a product alias")
     if len(set(aliases)) != len(aliases) or pvid in aliases:
         raise ValueError("Product aliases must be unique and distinct from the canonical identifier")
     for key in ("alleles", "cassette_topology"):
@@ -672,6 +719,19 @@ def validate_product_definition(product: dict) -> dict:
             raise ValueError(f"{count_key} does not match the explicit locus list")
     if not (set(product["dsb_or_indel_loci"]) | set(product["base_or_prime_edit_loci"])) <= product["alleles"].keys():
         raise ValueError("Every edited locus needs an explicit allele definition")
+
+    if pvid in _WAVE6_DECLARATIONS:
+        arm, declared = _WAVE6_DECLARATIONS[pvid]
+        # DSB/indel entries include declared KO/no-insert states. The six
+        # frozen records have no base or prime edits. Never infer an insert.
+        edited = set(product["dsb_or_indel_loci"])
+        if (product.get("wave6_arm_id") != arm or product["base_or_prime_edit_loci"]
+                or edited != declared.keys() or product["cassette_topology"] != declared):
+            raise ValueError(f"Wave-6 cassette_topology must match declared loci for {pvid}")
+        if arm == "A" and any(re.search(r"\bGate[ -]*34\b", g, re.I) for g in gates):
+            raise ValueError("Gate 34 does not apply to frozen Design A")
+    elif "wave6_arm_id" in product:
+        raise ValueError("Unexpected Wave-6 product identifier")
 
     # Enforce 4-state Design B lifecycle while preserving Family A reference-compiler semantics (IIP-0026; DEC-105)
     # and binding all 8 unscored Locus-2 CIITA Mode-B v3 research comparators (IIP-0031; DEC-110):

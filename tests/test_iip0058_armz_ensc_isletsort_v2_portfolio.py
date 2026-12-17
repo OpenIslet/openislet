@@ -564,6 +564,8 @@ def test_02_cli_standalone_and_integrated_modes_under_B_and_OB(tmp_path: Path) -
             )
             assert res.returncode == 0, f"CLI failed ({py_flags} {cli_flags}): {res.stderr}\n{res.stdout}"
             assert expected_sha in res.stdout
+            assert "checked_file=HISTORICAL" in res.stdout
+            assert "disclosure_v2_portable=2e5c9039b4838e3f50bd112ce5d5c4f918a33f8c5677ce980eba46a8c8fc0227" in res.stdout
 
     # Verify zero-write --integrated --check / --check-portable / in-memory --integrated under -B and -O -B!
     for py_flags in (["-B"], ["-O", "-B"]):
@@ -614,13 +616,31 @@ def test_02_cli_standalone_and_integrated_modes_under_B_and_OB(tmp_path: Path) -
 
 
 def test_03_fail_closed_check_rejects_crlf_and_tampered_receipt(tmp_path: Path) -> None:
-    raw = RECEIPT_PATH.read_bytes()
+    # Require each original adverse case on both versions. A copy of the old
+    # record must be identified explicitly. It cannot pass as a current record.
+    _check_receipt_mutations(tmp_path, RECEIPT_PATH.read_bytes(), ["--historical-copy"])
+    current = tmp_path / "current_standalone.json"
+    generated = subprocess.run(
+        [sys.executable, "-B", str(VERIFIER_PATH), "--standalone", "--out", str(current)],
+        capture_output=True, text=True, env=_clean_env(),
+    )
+    assert generated.returncode == 0, generated.stderr
+    for flags in (["-B"], ["-O", "-B"]):
+        exact = subprocess.run(
+            [sys.executable, *flags, str(VERIFIER_PATH), "--standalone", "--check", "--check-portable", "--out", str(current)],
+            capture_output=True, text=True, env=_clean_env(),
+        )
+        assert exact.returncode == 0 and "checked_file=CURRENT" in exact.stdout, exact.stderr
+    _check_receipt_mutations(tmp_path, current.read_bytes(), [])
+
+
+def _check_receipt_mutations(tmp_path: Path, raw: bytes, version_flags: list[str]) -> None:
 
     # 1. LF -> CRLF must FAIL raw-byte --check
     crlf_copy = tmp_path / "crlf_receipt.json"
     crlf_copy.write_bytes(raw.replace(b"\n", b"\r\n"))
     r_crlf = subprocess.run(
-        [sys.executable, "-B", str(VERIFIER_PATH), "--standalone", "--check", "--out", str(crlf_copy)],
+        [sys.executable, "-B", str(VERIFIER_PATH), "--standalone", *version_flags, "--check", "--out", str(crlf_copy)],
         capture_output=True, text=True, env=_clean_env(),
     )
     assert r_crlf.returncode != 0
@@ -631,12 +651,12 @@ def test_03_fail_closed_check_rejects_crlf_and_tampered_receipt(tmp_path: Path) 
     alt_py_path = tmp_path / "alt_py_receipt.json"
     alt_py_path.write_text(json.dumps(alt_py, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     r_port_ok = subprocess.run(
-        [sys.executable, "-B", str(VERIFIER_PATH), "--standalone", "--check-portable", "--out", str(alt_py_path)],
+        [sys.executable, "-B", str(VERIFIER_PATH), "--standalone", *version_flags, "--check-portable", "--out", str(alt_py_path)],
         capture_output=True, text=True, env=_clean_env(),
     )
     assert r_port_ok.returncode == 0, r_port_ok.stderr
     r_byte_fail = subprocess.run(
-        [sys.executable, "-B", str(VERIFIER_PATH), "--standalone", "--check", "--out", str(alt_py_path)],
+        [sys.executable, "-B", str(VERIFIER_PATH), "--standalone", *version_flags, "--check", "--out", str(alt_py_path)],
         capture_output=True, text=True, env=_clean_env(),
     )
     assert r_byte_fail.returncode != 0
@@ -647,7 +667,7 @@ def test_03_fail_closed_check_rejects_crlf_and_tampered_receipt(tmp_path: Path) 
     bad_hash_path = tmp_path / "bad_hash.json"
     bad_hash_path.write_text(json.dumps(bad_hash, indent=2) + "\n", encoding="utf-8")
     assert subprocess.run(
-        [sys.executable, "-B", str(VERIFIER_PATH), "--standalone", "--check-portable", "--out", str(bad_hash_path)],
+        [sys.executable, "-B", str(VERIFIER_PATH), "--standalone", *version_flags, "--check-portable", "--out", str(bad_hash_path)],
         capture_output=True, text=True, env=_clean_env(),
     ).returncode != 0
 
@@ -656,7 +676,7 @@ def test_03_fail_closed_check_rejects_crlf_and_tampered_receipt(tmp_path: Path) 
     bad_num_path = tmp_path / "bad_num.json"
     bad_num_path.write_text(json.dumps(bad_num, indent=2) + "\n", encoding="utf-8")
     assert subprocess.run(
-        [sys.executable, "-B", str(VERIFIER_PATH), "--standalone", "--check-portable", "--out", str(bad_num_path)],
+        [sys.executable, "-B", str(VERIFIER_PATH), "--standalone", *version_flags, "--check-portable", "--out", str(bad_num_path)],
         capture_output=True, text=True, env=_clean_env(),
     ).returncode != 0
 
@@ -4836,3 +4856,74 @@ def test_31_r2_late_04_arm_z_open_ep_gate48_bound_and_r2_ref_01_c1_gated_c3() ->
     assert cf["c3_strictly_c1_gated_central_modular_pct"] == 62.6234
     assert cf["delta_c1_gated_vs_transfer_pp"] == -0.8496
     assert cf["all_pass_modular_pct_invariant"] == 71.7864
+
+def test_disclosure_projection_preserves_all_other_fields(tmp_path: Path) -> None:
+    v = _load_verifier()
+    old_raw = RECEIPT_PATH.read_bytes()
+    assert hashlib.sha256(old_raw).hexdigest() == "bc01f8dc3bbd845805eefece75275b03ff11851d41ea50d095f934277b4cec79"
+    old = json.loads(old_raw)
+    assert old["portable_payload_sha256"] == "8022b1fa9fbb2b464292e6663779bf9b9a5e5c0b5c464f34cee5dfe72d660c9d"
+    assert old["pinned_companion_artifact_sha256s"]["protocol_doc_sha256"] == (
+        "629406040dd2cb3686f294722c66f0034baa8af3fd5284d8550244d7bc36afcd"
+    )
+    current = v.run_all_verifications(standalone=True)
+    expected = copy.deepcopy(old)
+    classification = expected["arm_z_ensc_and_gate28a_audit"]["arm_z_ensc_honest_classification"]
+    assert classification["nct07126873_qualifies_edited_bank"] is False
+    fields = classification["shi2026_clinical_disclosures"]
+    assert fields["pmid"] == "41765034"
+    fields["fulminant_t1d_confounder"] = "Individual subtype and serology unverified. Do not infer from separate cohorts."
+    fields["autologous_is_withdrawal_loss"] = (
+        "Secondary reporting on Shi 2026 (three recipients) describes loss of C-peptide after stopping "
+        "immunosuppression. Case details await full-text review. No demonstrated intrinsic autoimmune "
+        "protection. Zero model credit is a precaution."
+    )
+    intermediate = copy.deepcopy(expected)
+    intermediate["portable_payload_sha256"] = v.compute_portable_payload_sha256(intermediate)
+    assert intermediate["portable_payload_sha256"] == "8f7358ce3ec93b746500377f62c7c27bd3b53cda8c8f10359971124e26cb1043"
+    expected["pinned_companion_artifact_sha256s"]["protocol_doc_sha256"] = (
+        "dc7bdd2b3c41409b25749088e73d26bfb91e1f7ceae2eb2d50ba74f1b71a14b3"
+    )
+    expected["portable_payload_sha256"] = "2e5c9039b4838e3f50bd112ce5d5c4f918a33f8c5677ce980eba46a8c8fc0227"
+    data = (json.dumps(expected, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode()
+    assert hashlib.sha256(data).hexdigest() == "d262383df68ce31b682c136880b246cc4e3febcbfcd64338b4ca489615a8e7d0"
+    assert v.build_portable_receipt_payload(expected) == v.build_portable_receipt_payload(current)
+    assert current["portable_payload_sha256"] == expected["portable_payload_sha256"]
+    assert v._verify_disclosure_versions(current, RECEIPT_PATH) == (old, current)
+
+    # A rehashed mutation, the pre-companion intermediate and an old receipt
+    # cannot substitute for the successor. Runtime fields are tested separately.
+    modified = copy.deepcopy(current)
+    modified["master_wave6_2p20_2p24_portfolio_crosswalk"]["max_abs_display_parity_err_vs_external_master_contract"] = 0.05
+    modified["portable_payload_sha256"] = v.compute_portable_payload_sha256(modified)
+    for record in (old, intermediate, modified):
+        with pytest.raises(RuntimeError, match="Current IIP-0058 portable mismatch"):
+            v._verify_disclosure_versions(record, RECEIPT_PATH)
+    changed = tmp_path / "archive.json"
+    changed.write_bytes(old_raw + b" ")
+    with pytest.raises(RuntimeError, match="Historical IIP-0058 raw receipt mismatch"):
+        v._verify_disclosure_versions(current, changed)
+    changed.write_bytes(old_raw)
+    wrong_role = subprocess.run(
+        [sys.executable, "-B", str(VERIFIER_PATH), "--standalone", "--out", str(changed), "--check-portable"],
+        capture_output=True, text=True, env=_clean_env(),
+    )
+    assert wrong_role.returncode != 0 and "semantic mismatch" in wrong_role.stderr
+
+
+def test_gate37_disclosure_only_drift_requires_separate_document_review(tmp_path: Path) -> None:
+    v = _load_verifier()
+    cw = json.loads(RECEIPT_PATH.read_bytes())["master_wave6_2p20_2p24_portfolio_crosswalk"]
+    original = PROTOCOL_DOC_PATH.read_bytes()
+    assert hashlib.sha256(original).hexdigest() == "dc7bdd2b3c41409b25749088e73d26bfb91e1f7ceae2eb2d50ba74f1b71a14b3"
+    assert b"Individual subtype, serology and case details await primary full-text review." in original
+    assert b"Intrinsic autoimmune protection has not been demonstrated" in original
+    altered = tmp_path / "companion.md"
+    altered.write_bytes(original.replace(b"Secondary reporting", b"Primary reporting", 1))
+    assert altered.read_bytes() != original
+    with pytest.raises(RuntimeError, match="COMPANION_BYTE_PIN_MISMATCH: protocol doc"):
+        v.run_integrated_artifact_cross_check(cw, protocol_doc_path=altered)
+    unpinned = v.run_integrated_artifact_cross_check(cw, protocol_doc_path=altered, enforce_companion_byte_pins=False)
+    assert unpinned["companion_verification_scope"] == "PARTIAL_STRUCTURED_ONLY_PROSE_UNVERIFIED"
+    assert unpinned["unpinned_prose_verified"] is False
+    assert unpinned["companion_byte_pins_verified"] is False

@@ -4808,7 +4808,10 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     args = parse_args(argv)
-    _refuse_repo_write(args.output, args.openislet_root, args.website_root)
+    # A default read may point inside a protected checkout. Every write
+    # still goes through the same protection before building any report.
+    if not args.check:
+        _refuse_repo_write(args.output, args.openislet_root, args.website_root)
 
     report = build_stage5_transport_verification(openislet_root=args.openislet_root)
     rendered = canonical_json_bytes(report)

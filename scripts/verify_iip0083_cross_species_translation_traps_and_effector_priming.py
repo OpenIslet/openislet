@@ -117,9 +117,16 @@ SCHEMA_VERSION = "iip0083_cross_species_translation_traps_and_effector_priming_v
 DECISION_ID = "DEC-165"
 CONTRIBUTION_ID = "IIP-0083"
 
+# The archived v0.9.1 receipt stays byte-for-byte intact. The current
+# replay may differ only in its ranker provenance and derived digest.
+ARCHIVED_RANKER_SHA256 = "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85"
+CURRENT_RANKER_SHA256 = "33da037ac21e7bc9db8755fa3a0e245878eba5974eb76477ab952b72aaa96124"
+ARCHIVED_RECEIPT_SHA256 = "bbe97bace258744d8d43e062f8b7846c377727dcf948b03cd76b467a1faa2222"
+CURRENT_RECEIPT_SHA256 = "742ec34f9a7f5292ddc819358000fa733ccd7a1eaaa6551cd5db9b90f640b266"
+
 FROZEN_SHA256_PINS: Dict[str, str] = {
     "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
-    "scripts/rank_islet1_stacks.py": "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85",
+    "scripts/rank_islet1_stacks.py": CURRENT_RANKER_SHA256,
     "scripts/verify_track2_v2_open80.py": "8490c7b2ffe1fa9c96b684bb88dedb03fa1dd351fb6faae88f61d737dbe5d61b",
     "data/extracted/ws3_public_section9p1_metadata.json": "24582cbe37dd243bc879eb844d41382951940962b8c2ecdd1e9f31abd0af7d7f",
     "data/extracted/ws7_open80_receipt.json": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
@@ -2820,20 +2827,48 @@ def run_internal_self_tests(
     return {"self_tests_passed": passed, "status": "PASS"}
 
 
+def _ranker_successor(archive: bytes) -> bytes:
+    """Derive the only admissible current receipt from fixed historical evidence."""
+    if _sha256_bytes(archive) != ARCHIVED_RECEIPT_SHA256:
+        raise ValueError("Historical receipt byte mismatch")
+    receipt = json.loads(archive)
+    row = receipt["frozen_pins"]["pins"]["scripts/rank_islet1_stacks.py"]
+    for field in ("expected_sha256", "actual_sha256"):
+        if row[field] != ARCHIVED_RANKER_SHA256:
+            raise ValueError("Unexpected archived ranker")
+        row[field] = CURRENT_RANKER_SHA256
+    del receipt["receipt_sha256"]
+    receipt["receipt_sha256"] = _sha256_bytes(_canonical_json(receipt).encode("utf-8"))
+    data = (json.dumps(receipt, indent=2, sort_keys=True, ensure_ascii=True, allow_nan=False) + "\n").encode("utf-8")
+    if _sha256_bytes(data) != CURRENT_RECEIPT_SHA256:
+        raise ValueError("Successor receipt byte mismatch")
+    return data
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    ap = argparse.ArgumentParser(description="IIP-0083 / DEC-165 offline cross-species phosphosite & priming verifier")
-    ap.add_argument("--repo-root", default=None, help="Path to OpenIslet repository")
-    ap.add_argument("--snapshot", default=None, help="Path to pinned UniProt ortholog JSON snapshot")
-    ap.add_argument("--write-receipt", default=None, help="Write canonical JSON receipt to path")
-    ap.add_argument("--check", default=None, help="Verify an existing JSON receipt byte-for-byte with zero disk writes")
-    ap.add_argument("--evaluate-preclinical-record", default=None, help="Evaluate a shadow Stage-3/priming JSON record")
-    ap.add_argument("--self-test", action="store_true", help="Run all internal self-tests")
+    class SinglePath(argparse.Action):
+        """Reject ambiguous path selections before any computation or output."""
+        def __call__(self, parser, namespace, values, option_string=None):
+            if not values.strip() or "\x00" in values:
+                parser.error(f"{option_string} requires a non-blank path")
+            if getattr(namespace, self.dest, None) is not None:
+                parser.error(f"{option_string} may only be supplied once")
+            setattr(namespace, self.dest, values)
+
+    ap = argparse.ArgumentParser(allow_abbrev=False, description="IIP-0083 / DEC-165 offline cross-species phosphosite & priming verifier")
+    ap.add_argument("--repo-root", action=SinglePath, default=None, help="Path to OpenIslet repository")
+    ap.add_argument("--snapshot", action=SinglePath, default=None, help="Path to pinned UniProt ortholog JSON snapshot")
+    action = ap.add_mutually_exclusive_group()
+    action.add_argument("--write-receipt", action=SinglePath, default=None, help="Write canonical JSON receipt to path")
+    action.add_argument("--check", action=SinglePath, default=None, help="Check the installed archive, or a current successor at another path, without writing")
+    action.add_argument("--evaluate-preclinical-record", action=SinglePath, default=None, help="Evaluate a shadow Stage-3/priming JSON record")
+    action.add_argument("--self-test", action="store_true", help="Run all internal self-tests")
     args = ap.parse_args(argv)
 
     repo_root = _resolve_repo_root(args.repo_root)
     snapshot_path = _resolve_snapshot_path(args.snapshot, repo_root)
 
-    if args.evaluate_preclinical_record:
+    if args.evaluate_preclinical_record is not None:
         rec = _load_json_strict(Path(args.evaluate_preclinical_record))
         out = evaluate_preclinical_and_effector_record(rec, verify_pins_repo_root=repo_root)
         print(json.dumps(out, indent=2, sort_keys=True))
@@ -2844,23 +2879,47 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print(json.dumps(st, indent=2, sort_keys=True))
         return 0
 
+    archive_path = repo_root / "data" / "extracted" / "iip0083_cross_species_translation_traps_and_effector_priming_v0.9.1.json"
+    if args.check is not None:
+        # The installed name in its resolved parent selects the archive. Other names select successors.
+        supplied = Path(args.check).expanduser()
+        is_archive = supplied.name == archive_path.name and supplied.parent.resolve() == archive_path.parent.resolve()
+        archive_bytes = _read_bytes_lf(archive_path)
+        expected = _ranker_successor(archive_bytes)
+        checked_bytes = _read_bytes_lf(supplied)
+        require(checked_bytes == (archive_bytes if is_archive else expected), "Checked receipt byte mismatch")
+        checked = json.loads(checked_bytes, object_pairs_hook=_strict_pairs_hook, parse_constant=_reject_nonfinite_constant)
+        pinned = json.loads(expected) if is_archive else checked
+
     receipt = build_receipt(repo_root, snapshot_path)
-    if args.write_receipt:
+    if args.write_receipt is not None:
         out_path = Path(args.write_receipt).expanduser().resolve()
+        require(out_path != archive_path.resolve() and
+                (not out_path.exists() or _sha256_file(out_path) != ARCHIVED_RECEIPT_SHA256),
+                "Historical receipt is immutable")
+        expected = _ranker_successor(archive_path.read_bytes())
+        require((json.dumps(receipt, indent=2, sort_keys=True) + "\n").encode("utf-8") == expected,
+                "Current ranker replay mismatch")
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         print(json.dumps({"status": "WROTE_RECEIPT", "path": str(out_path), "receipt_sha256": receipt["receipt_sha256"]}, indent=2))
         return 0
 
-    if args.check:
-        pinned = _load_json_strict(Path(args.check).expanduser().resolve())
+    if args.check is not None:
         require(
             pinned.get("receipt_sha256") == receipt["receipt_sha256"],
             f"Receipt SHA-256 mismatch: pinned={pinned.get('receipt_sha256')} vs recomputed={receipt['receipt_sha256']}",
         )
         require(_canonical_json(pinned) == _canonical_json(receipt), "Canonical JSON body mismatch on --check")
         st = run_internal_self_tests(repo_root, snapshot_path, prebuilt_receipt=receipt)
-        print(json.dumps({"status": "PASS", "receipt_sha256": receipt["receipt_sha256"], "self_tests_passed": st["self_tests_passed"]}, indent=2))
+        print(json.dumps({
+            "status": "PASS",
+            "checked_role": "archive" if is_archive else "successor",
+            "checked_file_sha256": _sha256_bytes(checked_bytes),
+            "receipt_sha256": checked["receipt_sha256"],
+            "successor_receipt_sha256": receipt["receipt_sha256"],
+            "self_tests_passed": st["self_tests_passed"],
+        }, indent=2))
         return 0
 
     print(json.dumps(receipt, indent=2, sort_keys=True))

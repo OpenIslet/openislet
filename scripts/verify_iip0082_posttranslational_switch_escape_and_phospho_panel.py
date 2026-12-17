@@ -75,9 +75,17 @@ CONTRIBUTION_ID = "IIP-0082"
 GRAVEYARD_CARD_ID = "GY-044"
 GUARDRAIL_ID = "OFFGRID_GUARD_033_POST_TRANSLATIONAL_DUAL_SWITCH_KINASE_CORRELATION_UNMEASURED"
 
+# The archived v0.9.1 receipt stays byte-for-byte intact. The current
+# replay also records the reviewed registry digest and three switch descriptions.
+CURRENT_REGISTRY_SHA256 = "8c5cd23657c8d47db2910571afba3bb19c58db0fc045728f9ea7c32a325982b4"
+ARCHIVED_RANKER_SHA256 = "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85"
+CURRENT_RANKER_SHA256 = "33da037ac21e7bc9db8755fa3a0e245878eba5974eb76477ab952b72aaa96124"
+ARCHIVED_RECEIPT_SHA256 = "79b32dccc09184858229c28f7661a268ba3ed2a7f8de0b0f3fb510f500b9cf13"
+CURRENT_RECEIPT_SHA256 = "5cb133658df09af61fa086682a2d54185ab84922209004111a68719436c9d1f4"
+
 FROZEN_SHA256_PINS: Dict[str, str] = {
     "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
-    "scripts/rank_islet1_stacks.py": "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85",
+    "scripts/rank_islet1_stacks.py": CURRENT_RANKER_SHA256,
     "scripts/verify_track2_v2_open80.py": "8490c7b2ffe1fa9c96b684bb88dedb03fa1dd351fb6faae88f61d737dbe5d61b",
     "data/extracted/ws3_public_section9p1_metadata.json": "24582cbe37dd243bc879eb844d41382951940962b8c2ecdd1e9f31abd0af7d7f",
     "data/extracted/ws7_open80_receipt.json": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
@@ -2759,16 +2767,55 @@ def run_internal_self_tests(
     return {"self_tests_passed": passed, "status": "PASS"}
 
 
+def _ranker_successor(archive: bytes, repo_root: Path) -> bytes:
+    """Derive the only admissible current receipt from fixed historical evidence."""
+    if _sha256_bytes(archive) != ARCHIVED_RECEIPT_SHA256:
+        raise ValueError("Historical receipt byte mismatch")
+    receipt = json.loads(archive)
+    row = receipt["frozen_pins"]["pins"]["scripts/rank_islet1_stacks.py"]
+    for field in ("expected_sha256", "actual_sha256"):
+        if row[field] != ARCHIVED_RANKER_SHA256:
+            raise ValueError("Unexpected archived ranker")
+        row[field] = CURRENT_RANKER_SHA256
+    registry = (repo_root / "data" / "protocols" / "blueprint_spec_registry.json").read_bytes()
+    require(_sha256_bytes(registry) == CURRENT_REGISTRY_SHA256, "Unexpected registry revision")
+    catalog = json.loads(registry)["design_catalog"]["open_track"]
+    matrix = receipt["design_12_kinase_orthogonality_matrix"]
+    archived_registry = "ff42c4d3f68cf72b9fb611d8f1de92f2354d10869c041c49857abfd6717b3567"
+    for section in (receipt, matrix):
+        require(section["blueprint_spec_registry_sha256"] == archived_registry, "Unexpected archived registry")
+        section["blueprint_spec_registry_sha256"] = CURRENT_REGISTRY_SHA256
+    for record, arm in zip(matrix["matrix"][6:9], catalog["core_public_families"][:3], strict=True):
+        require(record["arm"] == arm["canonical_id"], "Unexpected registry arm order")
+        record["registry_safety_switch_raw"] = arm["safety_switch"]
+    del receipt["receipt_sha256"]
+    receipt["receipt_sha256"] = _sha256_bytes(_canonical_json(receipt).encode("utf-8"))
+    data = (json.dumps(receipt, indent=2, sort_keys=True, ensure_ascii=True, allow_nan=False) + "\n").encode("utf-8")
+    if _sha256_bytes(data) != CURRENT_RECEIPT_SHA256:
+        raise ValueError("Successor receipt byte mismatch")
+    return data
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    ap = argparse.ArgumentParser(description="IIP-0082 / GY-044 fail-closed deterministic verifier")
-    ap.add_argument("--repo-root", default=None, help="Path to OpenIslet repository")
-    ap.add_argument("--pdb-dir", default=None, help="Optional directory containing the 6 public RCSB PDB files (defaults to data/structures when present)")
-    ap.add_argument("--cleanroom-dir", default=None, help="Optional directory to recursively Rule-C3 lint (runs live without mutating receipt_sha256)")
-    ap.add_argument("--manifest", default=None, help="Optional round manifest JSON binding clean-room lint to all declared public_exportable files")
-    ap.add_argument("--write-receipt", default=None, help="Write canonical offline JSON receipt to path")
-    ap.add_argument("--check", default=None, help="Verify an existing JSON receipt byte-for-byte with zero disk writes")
-    ap.add_argument("--evaluate-stressed-switch-record", default=None, help="Evaluate a shadow Stage-0 stressed switch JSON record")
-    ap.add_argument("--self-test", action="store_true", help="Run all internal self-tests")
+    class SinglePath(argparse.Action):
+        """Reject ambiguous path selections before any computation or output."""
+        def __call__(self, parser, namespace, values, option_string=None):
+            if not values.strip() or "\x00" in values:
+                parser.error(f"{option_string} requires a non-blank path")
+            if getattr(namespace, self.dest, None) is not None:
+                parser.error(f"{option_string} may only be supplied once")
+            setattr(namespace, self.dest, values)
+
+    ap = argparse.ArgumentParser(allow_abbrev=False, description="IIP-0082 / GY-044 fail-closed deterministic verifier")
+    ap.add_argument("--repo-root", action=SinglePath, default=None, help="Path to OpenIslet repository")
+    ap.add_argument("--pdb-dir", action=SinglePath, default=None, help="Optional directory containing the 6 public RCSB PDB files (defaults to data/structures when present)")
+    ap.add_argument("--cleanroom-dir", action=SinglePath, default=None, help="Optional directory to recursively Rule-C3 lint (runs live without mutating receipt_sha256)")
+    ap.add_argument("--manifest", action=SinglePath, default=None, help="Optional round manifest JSON binding clean-room lint to all declared public_exportable files")
+    action = ap.add_mutually_exclusive_group()
+    action.add_argument("--write-receipt", action=SinglePath, default=None, help="Write canonical offline JSON receipt to path")
+    action.add_argument("--check", action=SinglePath, default=None, help="Check the installed archive, or a current successor at another path, without writing")
+    action.add_argument("--evaluate-stressed-switch-record", action=SinglePath, default=None, help="Evaluate a shadow Stage-0 stressed switch JSON record")
+    action.add_argument("--self-test", action="store_true", help="Run all internal self-tests")
     args = ap.parse_args(argv)
 
     repo_root = _resolve_repo_root(args.repo_root)
@@ -2781,7 +2828,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     cleanroom_dir = Path(args.cleanroom_dir).expanduser().resolve() if args.cleanroom_dir else None
     manifest_path = Path(args.manifest).expanduser().resolve() if args.manifest else None
 
-    if args.evaluate_stressed_switch_record:
+    if args.evaluate_stressed_switch_record is not None:
         rec = _load_json_strict(Path(args.evaluate_stressed_switch_record))
         out = evaluate_stressed_switch_record(rec)
         print(json.dumps(out, indent=2, sort_keys=True))
@@ -2791,6 +2838,18 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         st = run_internal_self_tests(repo_root, pdb_dir=pdb_dir, cleanroom_dir=cleanroom_dir, manifest_path=manifest_path)
         print(json.dumps(st, indent=2, sort_keys=True))
         return 0
+
+    archive_path = repo_root / "data" / "extracted" / "iip0082_posttranslational_switch_escape_and_phospho_panel_v0.9.1.json"
+    if args.check is not None:
+        # The installed name in its resolved parent selects the archive. Other names select successors.
+        supplied = Path(args.check).expanduser()
+        is_archive = supplied.name == archive_path.name and supplied.parent.resolve() == archive_path.parent.resolve()
+        archive_bytes = _read_bytes_lf(archive_path)
+        expected = _ranker_successor(archive_bytes, repo_root)
+        checked_bytes = _read_bytes_lf(supplied)
+        require(checked_bytes == (archive_bytes if is_archive else expected), "Checked receipt byte mismatch")
+        checked = json.loads(checked_bytes, object_pairs_hook=_strict_pairs_hook, parse_constant=_reject_nonfinite_constant)
+        pinned = json.loads(expected) if is_archive else checked
 
     receipt = build_receipt(repo_root)
     live_pdb = verify_pdb_geometry_on_disk(pdb_dir) if pdb_dir is not None else None
@@ -2802,15 +2861,20 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if live_lint is not None:
         require(live_lint["cleanroom_lint_verified"], f"Cleanroom lint failed: {live_lint}")
 
-    if args.write_receipt:
+    if args.write_receipt is not None:
         out_path = Path(args.write_receipt).expanduser().resolve()
+        require(out_path != archive_path.resolve() and
+                (not out_path.exists() or _sha256_file(out_path) != ARCHIVED_RECEIPT_SHA256),
+                "Historical receipt is immutable")
+        expected = _ranker_successor(archive_path.read_bytes(), repo_root)
+        require((json.dumps(receipt, indent=2, sort_keys=True) + "\n").encode("utf-8") == expected,
+                "Current ranker replay mismatch")
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         print(json.dumps({"status": "WROTE_RECEIPT", "path": str(out_path), "receipt_sha256": receipt["receipt_sha256"]}, indent=2))
         return 0
 
-    if args.check:
-        pinned = _load_json_strict(Path(args.check).expanduser().resolve())
+    if args.check is not None:
         require(
             pinned.get("receipt_sha256") == receipt["receipt_sha256"],
             f"Receipt SHA-256 mismatch: pinned={pinned.get('receipt_sha256')} vs recomputed={receipt['receipt_sha256']}",
@@ -2821,7 +2885,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             json.dumps(
                 {
                     "status": "PASS",
-                    "receipt_sha256": receipt["receipt_sha256"],
+                    "checked_role": "archive" if is_archive else "successor",
+                    "checked_file_sha256": _sha256_bytes(checked_bytes),
+                    "receipt_sha256": checked["receipt_sha256"],
+                    "successor_receipt_sha256": receipt["receipt_sha256"],
                     "self_tests_passed": st["self_tests_passed"],
                     "live_pdb_checks_passed": live_pdb["live_pdb_checks_passed"] if live_pdb else None,
                     "cleanroom_lint_verified": live_lint["cleanroom_lint_verified"] if live_lint else None,

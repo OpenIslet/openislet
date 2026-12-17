@@ -25522,11 +25522,13 @@
         "track3_autologous_vs_allogeneic_scope_note_v80_088": "In Track 3 (autologous patient iPSC), host-vs-graft alloreactive MHC mismatch is absent, but autoreactive T1D memory CD8+ (PPI/IGRP/ZnT8/GAD65) and CD4+ T-cell protection still requires MHC-I/II + CXCL10::SERPINB9-P2A-PD-L1 or selective autoimmune shielding (AUDIT-REF).",
         "sequence_compiler_execution_supported": true,
         "physical_product_qualification_status": "PREREGISTERED_PENDING",
-        "product_qualification_status": "SEQUENCE_COMPLETE_IN_SILICO_CANDIDATE_REQUIRING_WETLAB_RELEASE_QC",
-        "selected_product_qualification_status": "SEQUENCE_COMPLETE_IN_SILICO_CANDIDATE_REQUIRING_WETLAB_RELEASE_QC",
-        "all_active_qualification_holds": [],
-        "routing_holds_cleared": true,
-        "in_silico_candidate_routing_cleared": true,
+        "product_qualification_status": "HOLD_UNMEASURED_STEALTH_AXIS:HLAE_SCT_CROSSMATCH",
+        "selected_product_qualification_status": "HOLD_UNMEASURED_STEALTH_AXIS:HLAE_SCT_CROSSMATCH",
+        "all_active_qualification_holds": [
+          "HOLD_UNMEASURED_STEALTH_AXIS:HLAE_SCT_CROSSMATCH"
+        ],
+        "routing_holds_cleared": false,
+        "in_silico_candidate_routing_cleared": false,
         "recipient_immune_hazard_panel_explicitly_measured": false,
         "wetlab_stage0_complete_lot_release_verified": false,
         "lot_release_cleared": false,
@@ -25652,7 +25654,7 @@
           "recipient_kir_genotype": null,
           "recipient_anti_hla_c_dsa": false,
           "hlac_4digit_relation": "SELF_4DIGIT_MATCH",
-          "track2_hlac_4digit_match_status": "SEQUENCE_COMPLETE_IN_SILICO_CANDIDATE_REQUIRING_WETLAB_RELEASE_QC",
+          "track2_hlac_4digit_match_status": "HOLD_UNMEASURED_STEALTH_AXIS:HLAE_SCT_CROSSMATCH",
           "canonical_track2_kir_subbank_product_variant_id": "ISLET1_B_SCT_C1C2_CIITA",
           "endogenous_hlac_retention_status": "EXPLORATORY_REQUIRES_4DIGIT_BANK",
           "b_prime_sct_status": "CANONICAL_TRACK2_KIR_ENGAGING_SUBBANK_K4_B0_2PASS",
@@ -25992,7 +25994,8 @@
         "product_qualification_status": "HOLD_TYK2_INDEPENDENT_IFNG_TNFA_AND_INDIRECT_DR3_DQ8_CLEARANCE_REQUIRED",
         "selected_product_qualification_status": "HOLD_TYK2_INDEPENDENT_IFNG_TNFA_AND_INDIRECT_DR3_DQ8_CLEARANCE_REQUIRED",
         "all_active_qualification_holds": [
-          "HOLD_TYK2_INDEPENDENT_IFNG_TNFA_AND_INDIRECT_DR3_DQ8_CLEARANCE_REQUIRED"
+          "HOLD_TYK2_INDEPENDENT_IFNG_TNFA_AND_INDIRECT_DR3_DQ8_CLEARANCE_REQUIRED",
+          "HOLD_UNMEASURED_STEALTH_AXIS:HLAE_SCT_CROSSMATCH"
         ],
         "routing_holds_cleared": false,
         "in_silico_candidate_routing_cleared": false,
@@ -26226,11 +26229,13 @@
         "track3_autologous_vs_allogeneic_scope_note_v80_088": "In Track 3 (autologous patient iPSC), host-vs-graft alloreactive MHC mismatch is absent, but autoreactive T1D memory CD8+ (PPI/IGRP/ZnT8/GAD65) and CD4+ T-cell protection still requires MHC-I/II + CXCL10::SERPINB9-P2A-PD-L1 or selective autoimmune shielding (AUDIT-REF).",
         "sequence_compiler_execution_supported": true,
         "physical_product_qualification_status": "PREREGISTERED_PENDING",
-        "product_qualification_status": "SEQUENCE_COMPLETE_IN_SILICO_CANDIDATE_REQUIRING_WETLAB_RELEASE_QC",
-        "selected_product_qualification_status": "SEQUENCE_COMPLETE_IN_SILICO_CANDIDATE_REQUIRING_WETLAB_RELEASE_QC",
-        "all_active_qualification_holds": [],
-        "routing_holds_cleared": true,
-        "in_silico_candidate_routing_cleared": true,
+        "product_qualification_status": "HOLD_UNMEASURED_STEALTH_AXIS:HLAE_SCT_CROSSMATCH",
+        "selected_product_qualification_status": "HOLD_UNMEASURED_STEALTH_AXIS:HLAE_SCT_CROSSMATCH",
+        "all_active_qualification_holds": [
+          "HOLD_UNMEASURED_STEALTH_AXIS:HLAE_SCT_CROSSMATCH"
+        ],
+        "routing_holds_cleared": false,
+        "in_silico_candidate_routing_cleared": false,
         "recipient_immune_hazard_panel_explicitly_measured": false,
         "wetlab_stage0_complete_lot_release_verified": false,
         "lot_release_cleared": false,
@@ -26357,7 +26362,7 @@
           "recipient_kir_genotype": null,
           "recipient_anti_hla_c_dsa": false,
           "hlac_4digit_relation": "SELF_4DIGIT_MATCH",
-          "track2_hlac_4digit_match_status": "SEQUENCE_COMPLETE_IN_SILICO_CANDIDATE_REQUIRING_WETLAB_RELEASE_QC",
+          "track2_hlac_4digit_match_status": "HOLD_UNMEASURED_STEALTH_AXIS:HLAE_SCT_CROSSMATCH",
           "canonical_track2_kir_subbank_product_variant_id": "ISLET1_B_SCT_C1C2_CIITA",
           "endogenous_hlac_retention_status": "EXPLORATORY_REQUIRES_4DIGIT_BANK",
           "b_prime_sct_status": "CANONICAL_TRACK2_KIR_ENGAGING_SUBBANK_K4_B0_2PASS",
@@ -26394,7 +26399,8 @@
       "design_a_eligible_when_bsct_mlc_fails": true,
       "bsct_blocked_when_explicit_cd8_mlc_false_despite_composite_true": true,
       "bsct_active_holds": [
-        "HOLD_TARGET_BSCT_CD8_MLC_FAILED_OVERRIDES_COMPOSITE"
+        "HOLD_TARGET_BSCT_CD8_MLC_FAILED_OVERRIDES_COMPOSITE",
+        "HOLD_NON_EXECUTABLE_RESEARCH_OR_COMPARATOR_PRODUCT"
       ],
       "design_z_wildcard_clinical_release_eligible": false
     }

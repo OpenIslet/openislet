@@ -110,15 +110,16 @@ def test_04_pinned_3d_fvm_burst_cliff_and_third_coupling_o2_lag() -> None:
 
 def test_05_gate31_lot_evaluator_pass_hold_fail_matrix() -> None:
     res_pass = v45.evaluate_gate31_coupled_cao2_lot(_base_lot())
-    assert res_pass["verdict"] == "PASS_GATE_31_COUPLED_CAO2_LOT"
-    assert res_pass["exit_code"] == 0
-    assert res_pass["component_qualification_passed"] is True
+    assert res_pass["holds"] == [v45.GEOMETRY_HOLD]
+    assert res_pass["exit_code"] == 2
+    assert res_pass["component_qualification_passed"] is False
     assert res_pass["release_authorizing"] is False
     assert res_pass["authority_scope"] == "COMPONENT_QUALIFICATION_ONLY"
 
-    # Design A passes too
+    # Design A shares the geometry hold
     res_a = v45.evaluate_gate31_coupled_cao2_lot({**_base_lot(), "design_family": "A"})
-    assert res_a["exit_code"] == 0 and res_a["component_qualification_passed"] is True
+    assert res_a["exit_code"] == 2 and res_a["component_qualification_passed"] is False
+    assert res_a["holds"] == [v45.GEOMETRY_HOLD]
     assert res_a["release_authorizing"] is False
 
     # Design B carries no CaO2 -> out-of-scope HOLD
@@ -160,7 +161,7 @@ def test_05_gate31_lot_evaluator_pass_hold_fail_matrix() -> None:
     res_slow_36 = v45.evaluate_gate31_coupled_cao2_lot(
         {**_base_lot(), "vascular_midpoint_horizon_h": 36.0, "obs_cao2_release_half_life_h": 76.0, "obs_open_sink_cao2_half_life_h": 65.0}
     )
-    assert res_slow_36["exit_code"] == 0
+    assert res_slow_36["exit_code"] == 2 and res_slow_36["holds"] == [v45.GEOMETRY_HOLD]
     res_slow_60 = v45.evaluate_gate31_coupled_cao2_lot(
         {**_base_lot(), "vascular_midpoint_horizon_h": 60.0, "obs_cao2_release_half_life_h": 76.0, "obs_open_sink_cao2_half_life_h": 65.0}
     )
@@ -202,8 +203,9 @@ def test_06_strict_json_and_cli_evaluate_lot(tmp_path: Path) -> None:
         text=True,
         check=False,
     )
-    assert proc_ok.returncode == 0
-    assert json.loads(proc_ok.stdout)["component_qualification_passed"] is True
+    assert proc_ok.returncode == 2
+    assert json.loads(proc_ok.stdout)["holds"] == [v45.GEOMETRY_HOLD]
+    assert json.loads(proc_ok.stdout)["component_qualification_passed"] is False
     assert json.loads(proc_ok.stdout)["release_authorizing"] is False
 
     # Duplicate keys rejected fail-closed with exit 2 (zero traceback)

@@ -6,7 +6,7 @@
   "gate_id": "GATE-51",
   "iip_id": "IIP-0077",
   "live_odds_delta_pp": 0.0,
-  "receipt_sha256": "0c7b93581e0923744f8359d4ef04856914ba9b2ab735e01aa320ff51f0e9b93b",
+  "receipt_sha256": "06f5ac569d03d20997a98298a50a3cc2df3e1fea0a1fdca68fc233a494b67b46",
   "release_authorizing": false,
   "schema_version": "iip0077_cd47_phagocytosis_waiver_governance_verification_v0.9.1",
   "self_tests": [
@@ -26,12 +26,12 @@
       "test_id": "T03_reproduce_legacy_10pct_phagocytosis_bare_boolean_bypass"
     },
     {
-      "detail": "HOLD_DEC159_PHAGOCYTOSIS_NONWAIVABLE_ABOVE_5PCT:mean=10.0000,u95=10.0822",
+      "detail": "HOLD_DEC159_PHAGOCYTOSIS_NONWAIVABLE_ABOVE_5PCT:mean=10.0,u95=10.0822427",
       "passed": true,
       "test_id": "T04_gate51_blocks_10pct_phagocytosis_nonwaivable"
     },
     {
-      "detail": "5.01%=HOLD_DEC159_PHAGOCYTOSIS_NONWAIVABLE_ABOVE_5PCT:mean=5.0100,u95=5.0264 | 4.8+/-0.5%=HOLD_DEC159_FROZEN_CONTRACT_NOT_READY:HOLD_FAILED_OR_INCOMPLETE_GATE",
+      "detail": "5.01%=HOLD_DEC159_PHAGOCYTOSIS_NONWAIVABLE_ABOVE_5PCT:mean=5.01,u95=5.02644854 | 4.8+/-0.5%=HOLD_DEC159_FROZEN_CONTRACT_NOT_READY:HOLD_FAILED_OR_INCOMPLETE_GATE",
       "passed": true,
       "test_id": "T05_gate51_eliminates_perverse_phagocytosis_asymmetry"
     },
@@ -154,5 +154,5 @@
   "self_tests_passed": 28,
   "self_tests_total": 28,
   "side_contract_path": "data/protocols/iip0077_cd47_phagocytosis_waiver_governance_side_contract_v0.9.1.json",
-  "side_contract_sha256": "a27f2a415bdc91b9372c6c50919e5ef37ee260e6ba5eb88535ed535b54b2a014"
+  "side_contract_sha256": "1a43d8ec3d53990f290bf2faa4b418775ce2b113440c17b69790ccbf08e8fe03"
 }

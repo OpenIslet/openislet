@@ -73,7 +73,9 @@ from types import ModuleType
 from typing import Any, FrozenSet, Iterable, Optional, Sequence
 
 OPENISLET_ROOT = Path(os.environ.get("OPENISLET_ROOT", Path(__file__).resolve().parent.parent))
-WAVE7_SHA256 = "045ee338590a31dcde1bd7a06c47c4b6d65091c59d2d34c3a40c44ea41ff0d71"
+# Earlier Wave 7 binding retained for audit only. Only the current pin can execute.
+HISTORICAL_WAVE7_SHA256 = "045ee338590a31dcde1bd7a06c47c4b6d65091c59d2d34c3a40c44ea41ff0d71"
+WAVE7_SHA256 = "f86b70dcdf319e6d1cf8bb64c5ad5c1c99562719f9b11447f27fe8834cd6a1e8"
 
 
 def _receipt_sum(values: Iterable[float], start: float = 0) -> float:

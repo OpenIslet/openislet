@@ -733,6 +733,8 @@ def _early_hold_response(
         "gate_id": "GATE-51",
         "decision_id": "DEC-159",
         "iip_id": "IIP-0077",
+        "phagocytosis_scope": "AGGREGATE_ONLY",
+        "readout3a_full_claim": review_readout3a_claim(),
         "lot_id": lot_id,
         "product_id": product_id,
         "observation_sha256": observation_sha256,
@@ -752,6 +754,28 @@ def _early_hold_response(
         "hold_reasons": hold_reasons,
         "exit_code": 2,
     }
+
+
+def _above_aggregate_limit(point: float, upper95: float) -> bool:
+    """The existing aggregate point and U95 limits both include equality."""
+    return point > 5.0 or upper95 > 5.0
+
+
+def review_readout3a_claim(strata: Any = None) -> Dict[str, Any]:
+    """Diagnostic only. Never certify the stronger claim from aggregate evidence.
+
+    No new required input to the frozen contract. Even complete illustrative
+    values cannot substitute for an owner-approved schema or verified evidence.
+    """
+    keys = {"V1/V1", "V1/V2", "V2/V2"}
+    reason = "HOLD_CONTRACT_OWNER_REVIEW"
+    if not isinstance(strata, dict) or set(strata) != keys:
+        reason = "HOLD_MISSING_OR_UNKNOWN_STRATA"
+    elif any(type(v) not in (int, float) or not 0 <= v <= 100 for v in strata.values()):
+        reason = "HOLD_INVALID_STRATUM"
+    elif any(v >= 5.0 for v in strata.values()):
+        reason = "HOLD_STRICT_PER_STRATUM_CRITERION_NOT_MET"
+    return {"claim_verified": False, "reason": reason}
 
 
 def evaluate_gate51_cd47_phagocytosis_waiver(
@@ -925,9 +949,9 @@ def evaluate_gate51_cd47_phagocytosis_waiver(
     phago_u95: Optional[float] = None
     if phago_mean is not None and phago_se is not None:
         phago_u95 = phago_mean + crit_95_mult * phago_se
-        if phago_mean > 5.0 or phago_u95 > 5.0:
+        if _above_aggregate_limit(phago_mean, phago_u95):
             hold_reasons.append(
-                f"HOLD_DEC159_PHAGOCYTOSIS_NONWAIVABLE_ABOVE_5PCT:mean={phago_mean:.4f},u95={phago_u95:.4f}"
+                f"HOLD_DEC159_PHAGOCYTOSIS_NONWAIVABLE_ABOVE_5PCT:mean={phago_mean!r},u95={phago_u95!r}"
             )
 
     c3b_mean, c3b_se, c3b_errs = _extract_finite_with_optional_se(
@@ -943,9 +967,9 @@ def evaluate_gate51_cd47_phagocytosis_waiver(
     c3b_u95: Optional[float] = None
     if c3b_mean is not None and c3b_se is not None:
         c3b_u95 = c3b_mean + crit_95_mult * c3b_se
-        if c3b_mean > 5.0 or c3b_u95 > 5.0:
+        if _above_aggregate_limit(c3b_mean, c3b_u95):
             hold_reasons.append(
-                f"HOLD_DEC159_C3B_PHAGOCYTOSIS_NONWAIVABLE_ABOVE_5PCT:mean={c3b_mean:.4f},u95={c3b_u95:.4f}"
+                f"HOLD_DEC159_C3B_PHAGOCYTOSIS_NONWAIVABLE_ABOVE_5PCT:mean={c3b_mean!r},u95={c3b_u95!r}"
             )
 
     # 5. Resting Hour-0 CD47 density classification (exact match to wetlab_contract.py L4417 & L4424)
@@ -1097,6 +1121,8 @@ def evaluate_gate51_cd47_phagocytosis_waiver(
         "gate_id": "GATE-51",
         "decision_id": "DEC-159",
         "iip_id": "IIP-0077",
+        "phagocytosis_scope": "AGGREGATE_ONLY",
+        "readout3a_full_claim": review_readout3a_claim(),
         "lot_id": lot_id,
         "product_id": emitted_product_id,
         "frozen_contract_product_variant_id": resolved_pvid,

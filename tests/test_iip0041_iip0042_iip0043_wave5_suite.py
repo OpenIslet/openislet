@@ -63,7 +63,10 @@ EXPECTED_CANONICAL_STACK_DIGEST = "6da26865e3de441bef80fb1a3b3ebeff5763d012f2ead
 EXPECTED_DEC113_DT_SHA256 = "46609af00da04f998d26b8ffe47f43350587989ef40e9be843ba6849198c5952"
 EXPECTED_DEC114_DT_SHA256 = "1699fa9bd04dedebd4e4846c75a4b72db10d18ec9f06d80e6004fbf37177299f"
 EXPECTED_PLAYBOOK_SEC4120_SHA256 = "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8"
-EXPECTED_PLAYBOOK_FOOTER_SHA256 = "a7c7a27c7d6e28f22d0c131d61debcc627387c0720d0e75aa7d13a352041324c"
+# The earlier generated footer remains evidence for the archived side contracts.
+HISTORICAL_EXPECTED_PLAYBOOK_FOOTER_SHA256 = "a7c7a27c7d6e28f22d0c131d61debcc627387c0720d0e75aa7d13a352041324c"
+# Only the Layer 2 status and Layer 5 scope disclosures changed. §4.1.20 stays pinned separately.
+EXPECTED_PLAYBOOK_FOOTER_SHA256 = "087422b5615ce7c767bbf9de69de3871eaa9a699619f78c33645d6bab53c708a"
 
 PROTECTED_PUBLIC_AND_REPO_SHA256 = {
     "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
@@ -172,7 +175,11 @@ def test_01_protected_zero_lims_touch_invariance_and_2160_stack_digest() -> None
     digest_post = hashlib.sha256(
         json.dumps(c_post, sort_keys=True, separators=(",", ":")).encode("utf-8")
     ).hexdigest()
-    assert digest_post == EXPECTED_CANONICAL_STACK_DIGEST
+    # Require both the current grid and the historical digest after only the three text reversals.
+    provenance = _load_mod("tests/test_iip0048_gy009_promoter_scope.py", "grid_provenance_wave5")
+    assert digest_post == provenance.CURRENT_GRID_SHA256
+    assert provenance._grid_digest(c_pre) == provenance.CURRENT_GRID_SHA256
+    assert provenance._grid_digest(provenance.historical_grid(c_post)) == EXPECTED_CANONICAL_STACK_DIGEST
 
 
 def test_02_unified_ring1_642_corpus_hip_ledger_and_cand032_exclusion() -> None:
@@ -474,6 +481,18 @@ def test_iip0043_portable_renderer_diagnostics() -> None:
     key = "r4_playbook_sec4120_dec114_and_renderer_compatibility"
     block = "render_documentation_protocol_doc_replay"
     rebuilt[part][key] = owner.verify_r4_playbook_decision_tree_and_renderer_compatibility(ROOT)
+    # The archived receipt has no observed digest in its legacy actual_sha256 field.
+    # Check the canonical bytes directly, without changing or normalising the receipt.
+    v35 = _load_mod("scripts/verify_iip0035_d1b_auto_and_portfolio.py", "iip0043_footer_guard")
+    current = v35._verify_playbook_sec4120(ROOT, require_canonical_sha=True)
+    assert current["pb_sha"] == EXPECTED_PLAYBOOK_SEC4120_SHA256 == rebuilt[part][key]["playbook_sec4120_expected_sha256"]
+    assert current["footer_verified"] is True and current["canonical_sha_verified"] is True
+    assert rebuilt[part][key]["verify_iip0035_playbook_sec4120_canonical_sha_verified"] is True
+    assert v35.EXPECTED_PLAYBOOK_LAYER_SCOPE_BODY_SHA256 == EXPECTED_PLAYBOOK_FOOTER_SHA256
+    tree = json.loads((ROOT / "data/protocols/stage0_decision_tree_v1.json").read_text(encoding="utf-8"))
+    archived = tree["wholegraft_gate0v_composite_and_nw08_calibration_iip_0043"]["playbook_sec4120_body_vs_refreshed_footer_distinction"]
+    assert archived["playbook_sec4120_canonical_body_sha256_untouched"] == current["pb_sha"]
+    assert archived["playbook_rendered_layer_scope_footer_sha256_refreshed"] == HISTORICAL_EXPECTED_PLAYBOOK_FOOTER_SHA256
     live = rebuilt[part][key][block]
     assert live["passed"] is True
     assert live["manifest_pin_count"] > 0 and live["post_render_bytes"] > live["authored_bytes"] > 0
@@ -1789,6 +1808,13 @@ def test_24_iip0041_r04_b1_cmc_attempted_lot_readiness_infusion_split_and_multil
     assert abs(resc_res["measured_weighted_cmc_readiness"] - 0.0) < 1e-9
 
 
+# Synthetic positive control only. No clinical default.
+_SYNTHETIC_H1 = {
+    "hba1c_pct": 6.4, "tir_70_180_pct": 80.0, "adjudicated_level3_she_count": 0,
+    "followup_days": 365, "stimulated_c_peptide_ng_ml": 1.0, "stimulated_c_peptide_cutoff_ng_ml": 0.1,
+}
+
+
 def test_25_iip0041_r04_b2_gate28a_bank_lot_clustering_and_unified_intercurrent_adjudication(tmp_path: Path) -> None:
     """B2: Skewed 20+1 or single-bank 21/21 cohorts FAIL closed; prohibited glucocorticoids = 0 in primary estimand;
     well-replicated multi-bank multi-lot 30/30 cohort promotes cleanly."""
@@ -1801,7 +1827,7 @@ def test_25_iip0041_r04_b2_gate28a_bank_lot_clustering_and_unified_intercurrent_
     #    With verified external store, nested-cluster DEFF drops n_eff < 15.0; without store, n_eff is None (R07-B1).
     skewed_21 = [
         {"recipient_id": f"S-{i:02d}", "lot_id": "LOT-1" if i <= 20 else "LOT-2", "mcb_id": "MCB-1",
-         "followup_months": 12.0, "met_c2b_criteria": True, "intercurrent_event": "NONE"}
+         "followup_months": 12.0, "met_c2b_criteria": True, **_SYNTHETIC_H1, "intercurrent_event": "NONE"}
         for i in range(1, 22)
     ]
     skew_store = tmp_path / "test25_skew_store.json"
@@ -1816,7 +1842,7 @@ def test_25_iip0041_r04_b2_gate28a_bank_lot_clustering_and_unified_intercurrent_
     # 2. Single-bank 21/21 even across 3 balanced lots MUST fail to promote!
     sb_21 = [
         {"recipient_id": f"B-{i:02d}", "lot_id": f"LOT-{(i - 1) // 7 + 1}", "mcb_id": "MCB-SINGLE",
-         "followup_months": 12.0, "met_c2b_criteria": True, "intercurrent_event": "NONE"}
+         "followup_months": 12.0, "met_c2b_criteria": True, **_SYNTHETIC_H1, "intercurrent_event": "NONE"}
         for i in range(1, 22)
     ]
     sb_store = tmp_path / "test25_sb_store.json"
@@ -1828,12 +1854,12 @@ def test_25_iip0041_r04_b2_gate28a_bank_lot_clustering_and_unified_intercurrent_
     # 3. Well-replicated 45/45 across 15 lots (3 each) and 5 MCBs (9 each) clears moderate ICC & promotes with trusted_clinical_store!
     robust_45 = [
         {"recipient_id": f"G-{i:02d}", "lot_id": f"LOT-{(i - 1) // 3 + 1}", "mcb_id": f"MCB-{(i - 1) // 9 + 1}",
-         "followup_months": 12.0, "met_c2b_criteria": True, "intercurrent_event": "NONE"}
+         "followup_months": 12.0, "met_c2b_criteria": True, **_SYNTHETIC_H1, "intercurrent_event": "NONE"}
         for i in range(1, 46)
     ]
     good_30 = [
         {"recipient_id": f"G-{i:02d}", "lot_id": f"LOT-{(i - 1) // 5 + 1}", "mcb_id": f"MCB-{(i - 1) // 10 + 1}",
-         "followup_months": 12.0, "met_c2b_criteria": True, "intercurrent_event": "NONE"}
+         "followup_months": 12.0, "met_c2b_criteria": True, **_SYNTHETIC_H1, "intercurrent_event": "NONE"}
         for i in range(1, 31)
     ]
     store_p = tmp_path / "test25_gate28a_trusted_store.json"
@@ -2720,7 +2746,7 @@ def test_35_iip0041_r05_b1_b2_cmc_reconciliation_order_invariance_and_gate28a_lo
 
     conflicting_30 = [
         {"recipient_id": f"CM-{i:02d}", "lot_id": f"LOT-{(i - 1) // 5 + 1}", "mcb_id": f"MCB-{(i - 1) % 3 + 1}",
-         "followup_months": 12.0, "met_c2b_criteria": True, "intercurrent_event": "NONE"}
+         "followup_months": 12.0, "met_c2b_criteria": True, **_SYNTHETIC_H1, "intercurrent_event": "NONE"}
         for i in range(1, 31)
     ]
     r_conf = v36.evaluate_gate28a_h1_promotion(
@@ -2735,7 +2761,7 @@ def test_35_iip0041_r05_b1_b2_cmc_reconciliation_order_invariance_and_gate28a_lo
 
     good_30 = [
         {"recipient_id": f"G-{i:02d}", "lot_id": f"LOT-{(i - 1) // 5 + 1}", "mcb_id": f"MCB-{(i - 1) // 10 + 1}",
-         "followup_months": 12.0, "met_c2b_criteria": True, "intercurrent_event": "NONE"}
+         "followup_months": 12.0, "met_c2b_criteria": True, **_SYNTHETIC_H1, "intercurrent_event": "NONE"}
         for i in range(1, 31)
     ]
     bare = {
@@ -3133,7 +3159,7 @@ def test_40_iip0041_r06_final_closure_cmc_collision_trusted_clinical_store_ances
 
     robust_45 = [
         {"recipient_id": f"G-{i:02d}", "lot_id": f"LOT-{(i - 1) // 3 + 1}", "mcb_id": f"MCB-{(i - 1) // 9 + 1}",
-         "followup_months": 12.0, "met_c2b_criteria": True, "intercurrent_event": "NONE"}
+         "followup_months": 12.0, "met_c2b_criteria": True, **_SYNTHETIC_H1, "intercurrent_event": "NONE"}
         for i in range(1, 46)
     ]
     cstore_json = tmp_path / "gate28a_store.json"
@@ -3545,7 +3571,7 @@ def test_44_r07_iip0041_closure(tmp_path: Path) -> None:
             "lot_id": f"LOT60-{(i - 1) // 4 + 1:02d}",
             "mcb_id": f"MCB60-{(i - 1) // 20 + 1}",
             "followup_months": 12.0,
-            "met_c2b_criteria": True,
+            "met_c2b_criteria": True, **_SYNTHETIC_H1,
             "intercurrent_event": "NONE",
         }
         for i in range(1, 61)
@@ -3656,7 +3682,7 @@ def test_44_r07_iip0041_closure(tmp_path: Path) -> None:
             "mcb_id": f"MCB-{(i - 1) // 10 + 1}",
             "wcb_id": f"WCB-FOR-LOT-{(i - 1) // 5 + 1}",
             "followup_months": 12.0,
-            "met_c2b_criteria": True,
+            "met_c2b_criteria": True, **_SYNTHETIC_H1,
             "intercurrent_event": "NONE",
         }
         for i in range(1, 31)
@@ -4332,7 +4358,7 @@ def test_47_r08_iip0041_closure(tmp_path: Path) -> None:
                 "lot_id": lid,
                 "mcb_id": mid,
                 "followup_months": 12.0,
-                "met_c2b_criteria": True,
+                "met_c2b_criteria": True, **_SYNTHETIC_H1,
                 "intercurrent_event": "NONE",
             }
             if g == 0:
@@ -5007,7 +5033,7 @@ def test_50_r09_iip0041_closure(tmp_path: Path) -> None:
             "lot_id": f"L{lot:02d}",
             "mcb_id": f"M{lot // 5}",
             "followup_months": 12,
-            "met_c2b_criteria": True,
+            "met_c2b_criteria": True, **_SYNTHETIC_H1,
             "intercurrent_event": "NONE",
             **({"wcb_id": "W0"} if lot == 0 else {}),
         }
@@ -5081,7 +5107,7 @@ def test_50_r09_iip0041_closure(tmp_path: Path) -> None:
     # 4. Ordinary 54/60 clinical HOLD preserves valid hierarchy & cluster outputs
     hold_recs = _copy.deepcopy(recipients)
     for idx in range(6):
-        hold_recs[idx * 10]["met_c2b_criteria"] = False
+        hold_recs[idx * 10].update(met_c2b_criteria=False, hba1c_pct=8.0)
     hold_rows = v36._derive_reconciling_cmc_lot_ledger_from_recipients(hold_recs, mcb)
     for row in hold_rows:
         if row["lot_id"] == "L00":
@@ -5277,7 +5303,7 @@ def test_53_r10_iip0041_closure(tmp_path: Path) -> None:
             "lot_id": f"L{lot:02d}",
             "mcb_id": f"M{lot // 5}",
             "followup_months": 12,
-            "met_c2b_criteria": True,
+            "met_c2b_criteria": True, **_SYNTHETIC_H1,
             "intercurrent_event": "NONE",
             **({"wcb_id": "W0"} if lot == 0 else {}),
         }
@@ -5292,7 +5318,7 @@ def test_53_r10_iip0041_closure(tmp_path: Path) -> None:
     rec_1r = _copy.deepcopy(recipients)
     rec_1r[0]["intercurrent_event"] = "RESCUE_REPEAT_INFUSION"
     rec_1r[0]["rescue_lot_id"] = "RA"
-    rec_1r[0]["met_c2b_criteria"] = False
+    rec_1r[0].update(met_c2b_criteria=False, hba1c_pct=8.0)
     base_1r = [r for r in v36._derive_reconciling_cmc_lot_ledger_from_recipients(rec_1r, mcb, lot_to_wcb_manifest=wcb) if r.get("lot_type") != "RESCUE_REPEAT_LOT"]
     rows_extra = _copy.deepcopy(base_1r) + [
         {"lot_id": "RA", "mcb_id": "M0", "lot_type": "RESCUE_REPEAT_LOT", "disposition": "RELEASED_INFUSED",
@@ -5319,7 +5345,7 @@ def test_53_r10_iip0041_closure(tmp_path: Path) -> None:
     ]
     rec_2r[0]["intercurrent_event"] = "RESCUE_REPEAT_INFUSION"
     rec_2r[0]["rescue_lot_ids"] = ["RA", "RB"]
-    rec_2r[0]["met_c2b_criteria"] = False
+    rec_2r[0].update(met_c2b_criteria=False, hba1c_pct=8.0)
     mcb_5 = {f"L{lot:02d}": f"M{lot // 3}" for lot in range(15)}
     base_2r_5 = [
         r for r in v36._derive_reconciling_cmc_lot_ledger_from_recipients(rec_2r, mcb_5, lot_to_wcb_manifest=wcb)
@@ -5730,7 +5756,7 @@ def test_56_r11_iip0041_closure(tmp_path: Path) -> None:
 
     plain60 = [
         {"recipient_id": f"R{lot:02d}-{rep}", "lot_id": f"L{lot:02d}", "mcb_id": f"M{lot // 5}",
-         "followup_months": 12, "met_c2b_criteria": True, "intercurrent_event": "NONE"}
+         "followup_months": 12, "met_c2b_criteria": True, **_SYNTHETIC_H1, "intercurrent_event": "NONE"}
         for lot in range(15) for rep in range(4)
     ]
     bmap = {r["lot_id"]: r["mcb_id"] for r in plain60}
@@ -5776,13 +5802,13 @@ def test_56_r11_iip0041_closure(tmp_path: Path) -> None:
     r_bal = v36.evaluate_gate28a_h1_promotion(p_bal, trusted_clinical_store=store)
     assert r_bal["icc_sensitivity_report_attached"] is True and r_bal["boundary_sensitive_under_high_icc"] is True
     assert r_bal["icc_sensitivity_review_status"] == "BOUNDARY_SENSITIVE_DISCLOSED_CLEARS_PRIMARY_AND_MODERATE"
-    g30 = [{"recipient_id": f"G-{i:02d}", "lot_id": f"LOT-{(i - 1) // 5 + 1}", "mcb_id": f"MCB-{(i - 1) // 10 + 1}", "followup_months": 12, "met_c2b_criteria": True, "intercurrent_event": "NONE"} for i in range(1, 31)]
+    g30 = [{"recipient_id": f"G-{i:02d}", "lot_id": f"LOT-{(i - 1) // 5 + 1}", "mcb_id": f"MCB-{(i - 1) // 10 + 1}", "followup_months": 12, "met_c2b_criteria": True, **_SYNTHETIC_H1, "intercurrent_event": "NONE"} for i in range(1, 31)]
     p_g30, _ = v36.build_valid_gate28a_reference_bundle(store, g30, cohort_id="T56-B3-MODHOLD")
     r_g30 = v36.evaluate_gate28a_h1_promotion(p_g30, trusted_clinical_store=store)
     assert r_g30["promotion_authorized"] is False and r_g30["icc_sensitivity_review_status"] == "HOLD_FAILS_MODERATE_ICC_SENSITIVITY"
 
     # M2: Early n==0 rejection explicit False flags
-    r_m2 = v36.evaluate_gate28a_h1_promotion({"cohort_id": "T56-M2", **v36.GATE_28A_COMPATIBILITY_TARGET, "includes_reichman": False, "recipients": [{"recipient_id": "X1", "lot_id": "L00", "followup_months": 12, "met_c2b_criteria": True, "intercurrent_event": "NONE"}]}, trusted_clinical_store=store)
+    r_m2 = v36.evaluate_gate28a_h1_promotion({"cohort_id": "T56-M2", **v36.GATE_28A_COMPATIBILITY_TARGET, "includes_reichman": False, "recipients": [{"recipient_id": "X1", "lot_id": "L00", "followup_months": 12, "met_c2b_criteria": True, **_SYNTHETIC_H1, "intercurrent_event": "NONE"}]}, trusted_clinical_store=store)
     assert r_m2["lot_bank_hierarchy_valid"] is False and r_m2["lot_to_mcb_manifest_verified"] is False
     assert r_m2["lot_to_wcb_manifest_verified"] is False and r_m2["parallel_cmc_ledger_verified"] is False
     assert r_m2["icc_sensitivity_report_attached"] is False
@@ -5982,7 +6008,31 @@ def test_58_r11_iip0043_closure(tmp_path: Path) -> None:
         gate0v_evaluator=v38.evaluate_wholegraft_gate0v_and_stress_ap1903,
         trusted_qualification_store=store_with_ocr, openislet_root=ROOT, nw08_ocr_record=ocr_r2_pass,
     )
-    assert s4_api["composite_verdict"] == "PASS_COMPOSITE_CLINICAL_RELEASE" and s4_api["release_authorizing"] is True
+    assert s4_api["composite_verdict"] == "PASS_COMPOSITE_CLINICAL_RELEASE" and s4_api["release_authorizing"] is False and s4_api["simulated_clinical_pass"] is True
+
+
+    # Exercise the native producer's actual PASS and HOLD shapes, with no adapter
+    # fixture translating lot_binding first. Both remain physically incomplete.
+    master = _load_mod(ROOT / "scripts/verify_stage0_master_gate_topology.py", "r11_shadow_master")
+    topology = json.loads((ROOT / master.TOPOLOGY_REL).read_text())
+    for native in (s1_api, s4_api):
+        adapted = master.adapt_gate_envelope(native, topology)
+        assert adapted["product_id"] == native["lot_binding"]["canonical_product_variant_id"] == pvid
+        assert adapted["bank_id"] == native["lot_binding"]["mcb_id"] == mcb_id
+        assert native["physical_qualification_complete"] is False
+        assert native["release_authorizing"] is False
+        assert any("PHYSICAL_QUALIFICATION_INCOMPLETE_BLOCKED" in v for v in adapted["scope_violations"])
+        for field, conflicting in (("product_id", "CONFLICT-PROD"),
+                                   ("supplied_product_variant_id", "WAVE6_ARM_A"),
+                                   ("product_variant_id", "UNKNOWN-ALIAS")):
+            bad = master.adapt_gate_envelope({**native, field: conflicting}, topology)
+            assert any("PRODUCT_" in reason for reason in bad["scope_violations"])
+        # ARM_1B and Wave 6 arm A identify distinct canonical products.
+        with pytest.raises(ValueError, match="Native product"):
+            comp.emit_gate0v_modeled_receipt_v2_round5(
+                native, arm_id="A", lot_id=lot_id, bank_id=mcb_id,
+                construct_manifest_sha256=comp.hashlib.sha256(b"synthetic").hexdigest(), openislet_root=ROOT,
+            )
 
     g0v_bf = copy.deepcopy(g0v_l)
     g0v_bf["cxadr_ko_present"] = True
@@ -6012,7 +6062,7 @@ def test_58_r11_iip0043_closure(tmp_path: Path) -> None:
         rc3, o3, _ = _run_cli(comp_path, flags, "--repo-root", ROOT, "--lot-json", f_r1_req, "--trusted-qualification-store", store_with_ocr, "--nw08-ocr-json", f_ocr_r1)
         assert rc3 == 3 and o3["composite_verdict"] == "FAIL_HARD_STOP_COMPOSITE_RELEASE" and o3["release_authorizing"] is False
         rc4, o4, _ = _run_cli(comp_path, flags, "--repo-root", ROOT, "--lot-json", f_r2_req, "--trusted-qualification-store", store_with_ocr, "--nw08-ocr-json", f_ocr_r2)
-        assert rc4 == 0 and o4["composite_verdict"] == "PASS_COMPOSITE_CLINICAL_RELEASE" and o4["release_authorizing"] is True
+        assert rc4 == 0 and o4["composite_verdict"] == "PASS_COMPOSITE_CLINICAL_RELEASE" and o4["release_authorizing"] is False and o4["simulated_clinical_pass"] is True
         rcbf, obf, _ = _run_cli(comp_path, flags, "--repo-root", ROOT, "--lot-json", f_bf_req, "--trusted-qualification-store", store_with_ocr)
         assert rcbf == 3 and obf["composite_verdict"] == "FAIL_HARD_STOP_COMPOSITE_RELEASE" and obf["release_authorizing"] is False and "HOLD_NW08_REQUIRED_OCR_RECORD_MISSING" in obf["holds"]
         rcnb, onb, _ = _run_cli(comp_path, flags, "--repo-root", ROOT, "--lot-json", f_bad_rt, "--trusted-qualification-store", store_with_ocr)
@@ -6091,7 +6141,7 @@ def test_59_r12_iip0041_closure(tmp_path: Path) -> None:
             "lot_id": f"L{lot:02d}",
             "mcb_id": f"M{lot // 3}",
             "followup_months": 12,
-            "met_c2b_criteria": True,
+            "met_c2b_criteria": True, **_SYNTHETIC_H1,
             "intercurrent_event": "NONE",
         }
         for lot in range(30)
@@ -6474,7 +6524,7 @@ def test_62_r13_iip0041_closure(tmp_path: Path) -> None:
             "lot_id": f"L{lot:02d}",
             "mcb_id": f"M{lot // 3}",
             "followup_months": 12,
-            "met_c2b_criteria": True,
+            "met_c2b_criteria": True, **_SYNTHETIC_H1,
             "intercurrent_event": "NONE",
         }
         for lot in range(30)
@@ -6905,7 +6955,7 @@ def test_64_r13_iip0043_closure(tmp_path: Path) -> None:
 
         for st_clean, st_b3 in ((store_reg, store_b3_reg), (store_dir, store_b3_dir)):
             rc_cl, o_cl = _cli(comp_path, flags, "--repo-root", ROOT, "--lot-json", f_lot_clin, "--trusted-qualification-store", st_clean, "--nw08-ocr-json", f_ocr_clin)
-            assert rc_cl == 0 and o_cl["composite_verdict"] == "PASS_COMPOSITE_CLINICAL_RELEASE" and o_cl["release_authorizing"] is True
+            assert rc_cl == 0 and o_cl["composite_verdict"] == "PASS_COMPOSITE_CLINICAL_RELEASE" and o_cl["release_authorizing"] is False and o_cl["simulated_clinical_pass"] is True
             assert o_cl["qualification_scope"] == expected_scope and o_cl["physical_qualification_complete"] is False
             assert (o_cl.get("gate0v_result_summary") or {}).get("qualification_scope") == expected_scope
             assert (o_cl.get("gate0v_result_summary") or {}).get("physical_qualification_complete") is False
@@ -7021,7 +7071,7 @@ def _r14_36_build_120_rescue_fixture(
             "lot_id": f"L{lot:02d}",
             "mcb_id": f"M{lot // 3}",
             "followup_months": 12,
-            "met_c2b_criteria": True,
+            "met_c2b_criteria": True, **_SYNTHETIC_H1,
             "intercurrent_event": "NONE",
         }
         for lot in range(30)
@@ -7222,7 +7272,7 @@ def test_69_r14_36_non_infused_rescue_lot_validation_positive_and_negative(tmp_p
             "lot_id": f"L{lot:02d}",
             "mcb_id": f"M{lot // 3}",
             "followup_months": 12,
-            "met_c2b_criteria": True,
+            "met_c2b_criteria": True, **_SYNTHETIC_H1,
             "intercurrent_event": "NONE",
         }
         for lot in range(30)
@@ -7278,10 +7328,11 @@ sys.path.insert(0, str(root))
 from scripts import verify_iip0041_clinical_h1_cd64t_siglec as verifier
 
 verifier.configure_runtime_paths(repo_root=root, inv_root=work)
+_SYNTHETIC_H1 = verifier._SYNTHETIC_H1
 recipients = [
     {"recipient_id": f"R{lot:02d}-{index}", "lot_id": f"L{lot:02d}",
      "mcb_id": f"M{lot // 3}", "followup_months": 12,
-     "met_c2b_criteria": True, "intercurrent_event": "NONE"}
+     "met_c2b_criteria": True, **_SYNTHETIC_H1, "intercurrent_event": "NONE"}
     for lot in range(30) for index in range(4)
 ]
 recipients[0].update(intercurrent_event="RESCUE_REPEAT_INFUSION", rescue_lot_id="RA")
@@ -8040,6 +8091,7 @@ sys.path.insert(0, str(root))
 from scripts import verify_iip0041_clinical_h1_cd64t_siglec as audit
 
 audit.configure_runtime_paths(repo_root=root, inv_root=work)
+_SYNTHETIC_H1 = audit._SYNTHETIC_H1
 recipients = [
     {
         "recipient_id": f"P{index:02d}",
@@ -8047,7 +8099,7 @@ recipients = [
         "mcb_id": f"M{index // 3:02d}",
         "wcb_id": f"W{index:02d}",
         "followup_months": 12,
-        "met_c2b_criteria": True,
+        "met_c2b_criteria": True, **_SYNTHETIC_H1,
         "intercurrent_event": "NONE",
     }
     for index in range(30)
@@ -8124,7 +8176,7 @@ for variant in (
             "mcb_id": mcb["L01"],
             "wcb_id": wcb["L01"],
             "followup_months": 12,
-            "met_c2b_criteria": True,
+            "met_c2b_criteria": True, **_SYNTHETIC_H1,
             "intercurrent_event": "NONE",
         })
         if variant == "dup_missing_fu_l00_failed_with_shape":

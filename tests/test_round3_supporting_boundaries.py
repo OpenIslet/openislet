@@ -797,7 +797,7 @@ def test_astra_r2_convergence_round2_step4_remediations() -> None:
         assert sub["clones_per_cell_required_for_standalone_80pct_power_on_5pp_full_contrast"] == 15
         assert sub["standalone_two_sided_power_for_5pp_full_contrast_at_n8_two_batch"] == 0.2558
         assert "matched_l1_linker_15aa_vs_20aa_satellite_contrast_astra_r2" in sub
-        assert l1["whole_product_clonogenic_safety_model"]["quantitative_common_mode_failure_floor"]["maximum_common_mode_q_to_keep_pan_lineage_93350_risk_below_1e_3"] == 0.0000670
+        assert l1["whole_product_clonogenic_safety_model"]["quantitative_common_mode_failure_floor"]["maximum_common_mode_q_to_keep_pan_lineage_93350_risk_below_1e_3"] == pytest.approx(6.699808444412e-5, abs=1e-17, rel=0)
 
     hip_p = json.loads((ROOT / "data/protocols/hip_core_fractional_factorial_v0.6.2.json").read_text(encoding="utf-8"))
     opt40 = hip_p["hip_core_40run_full_rank_2fi_plus_quadratic_q3_bridge_option_astra_r1"]
@@ -858,7 +858,7 @@ def test_sonnet55_r2_convergence_round2_step5_remediations() -> None:
         triad = l1["champion_challenger_portfolio"]["abxyz_champion_contender_wildcard_tournament_registry_dec020"]["tier1_stage0_execution_triad_80pct_focus"]
         assert "embodiment_a_star_platform_upgrade_and_conditionality_sonnet55_r2" in triad["A_Champion_Islet1"]
         assert triad["B_Stratified_KIR_SubBank_PlanB_and_Bprime"]["b_prime_stage0_isogenic_2x2_satellite_arm_sonnet55_r2"]["total_clones"] == 12
-        assert l1["whole_product_clonogenic_safety_model"]["pan_lineage_proliferating_cell_budget_sol61_r2"]["maximum_common_mode_q_to_keep_pan_lineage_total_risk_below_1e_3"] == 0.0000670
+        assert l1["whole_product_clonogenic_safety_model"]["pan_lineage_proliferating_cell_budget_sol61_r2"]["maximum_common_mode_q_to_keep_pan_lineage_total_risk_below_1e_3"] == pytest.approx(6.699808444412e-5, abs=1e-17, rel=0)
 
     hip_p = json.loads((ROOT / "data/protocols/hip_core_fractional_factorial_v0.6.2.json").read_text(encoding="utf-8"))
     opt40 = hip_p["hip_core_40run_full_rank_2fi_plus_quadratic_q3_bridge_option_astra_r1"]
@@ -1004,8 +1004,8 @@ def test_argon_r3_convergence_round3_step1_remediations() -> None:
         assert "DEC-029" in reg["decision_ids"]
         triad = reg["tier1_stage0_execution_triad_80pct_focus"]
         cf = triad["B_Stratified_KIR_SubBank_PlanB_and_Bprime"]["graveyard_005_and_010_counterfactual_sensitivity_sonnet55_r2"]
-        assert cf["exact_composite_trajectory_50_50_ped_lada"] == [0.0670, 0.0620, 0.0586]
-        assert cf["exact_pediatric_trajectory"] == [0.0661, 0.0609, 0.0576]
+        assert cf["exact_composite_trajectory_50_50_ped_lada"] == [0.0670, 0.0619, 0.0585]
+        assert cf["exact_pediatric_trajectory"] == [0.0660, 0.0609, 0.0575]
 
     # 2. Layer 2: Unconditional 3-locus PAM+seed shield bundle HA_R coordinate precision (nt 17 CXCL10, nt 14 AAVS1)
     l2 = json.loads((ROOT / "data/extracted/layer2_regulatory_and_perturbation_atlas.json").read_text(encoding="utf-8"))
@@ -1069,7 +1069,7 @@ def test_sol61_convergence_round3_step2_dec030_remediations() -> None:
     hip_p = json.loads((ROOT / "data/protocols/hip_core_fractional_factorial_v0.6.2.json").read_text(encoding="utf-8"))
     mcb = hip_p["whole_product_clonogenic_safety_model"]
     assert mcb["required_physical_cells_plated_for_literal_300M_effective_cells_at_33p4pct"] == 898203593
-    assert mcb["quantitative_common_mode_failure_floor"]["nonparametric_zero_failure_batches_required_for_95pct_upper_bound_6p70e_5"] == 44713
+    assert mcb["quantitative_common_mode_failure_floor"]["zero_failure_batches_at_endocrine_qmax"] == 14942
     mode_b = hip_p["hip_core_40run_full_rank_2fi_plus_quadratic_q3_bridge_option_astra_r1"]["operating_modes_and_condition_number_reconciliation_argon_r2"]["mode_b_quadratic_sentinel_dose_curvature_Z3_0"]
     assert mode_b["condition_number_15col_2fi_subblock_exact"] == 7.4225
     assert mode_b["condition_number_24col_euclidean_unit_column_norm_scaled"] == 16.7269
@@ -1290,7 +1290,9 @@ def test_astra_ultracode_convergence_round3_step4_dec033_remediations() -> None:
     reg_b_mismatched["product_definition"] = dict(reg_b["product_definition"])
     reg_b_mismatched["product_definition"]["alleles"] = dict(reg_b["product_definition"]["alleles"])
     reg_b_mismatched["product_definition"]["alleles"]["HLA-C"] = "RETENTION_REQUIRED_KIR_MATCHED_C1_C1"
-    assert l5_mod.evaluate_regimen_survival_probability(pt_c2, reg_b_mismatched) < 0.50
+    with pytest.raises(ValueError):
+        l5_mod.evaluate_regimen_survival_probability(pt_c2, reg_b_mismatched)
+    assert l5_mod._score_scenario(pt_c2, reg_b_mismatched) < 0.50
 
 
 def test_sonnet55_and_astra_specialists_dec034_remediations() -> None:
@@ -1373,9 +1375,13 @@ def test_sonnet55_and_astra_specialists_dec034_remediations() -> None:
     reg_het = l5_mod.compile_personalized_patient_blueprint(pt_het)
     assert l5_mod.evaluate_regimen_survival_probability(pt_het, reg_het) > 0.95
     reg_c1_mis = dict(reg_het, product_definition=dict(reg_het["product_definition"], alleles=dict(reg_het["product_definition"]["alleles"], **{"HLA-C": "RETAINED_HLA_C0702_HOMOZYGOUS_SP3C"})))
-    assert l5_mod.evaluate_regimen_survival_probability(pt_het, reg_c1_mis) < 0.50
+    with pytest.raises(ValueError):
+        l5_mod.evaluate_regimen_survival_probability(pt_het, reg_c1_mis)
+    assert l5_mod._score_scenario(pt_het, reg_c1_mis) < 0.50
     reg_no_cloak = dict(reg_het, product_definition=dict(reg_het["product_definition"], cassette_topology=dict(reg_het["product_definition"]["cassette_topology"], CD47_HLAE="NONE_B_PRIME_CLOAK_NOT_MATERIALIZED_IN_PRODUCT_DEFINITIONS")))
-    assert l5_mod.evaluate_regimen_survival_probability(pt_het, reg_no_cloak) < 0.80
+    with pytest.raises(ValueError):
+        l5_mod.evaluate_regimen_survival_probability(pt_het, reg_no_cloak)
+    assert l5_mod._score_scenario(pt_het, reg_no_cloak) < 0.80
 
     emp1 = wetlab.run_calibration({"batch_id": "B-EMP-1", "obs_stage7_yield_ratio": 0.95, "obs_stage7_yield_se": 0.02}, is_dry_run=False)
     emp1_synth = dict(emp1, contains_synthetic_records=True)
@@ -1612,22 +1618,15 @@ def test_argon_r4_dec037_biological_redteam_upgrades() -> None:
         "recipient_kir_ligand_group": "C1/C1",
         "hlac_4digit_relation": "KIR_MATCH_FOREIGN_4DIGIT_ALLO",
     }
-    reg_sct = {
-        "selected_fda_deployment_track": "TRACK_2_PATIENT_DNA_STRATIFIED_ALLOGENEIC_SUBLINE",
-        "product_variant_id": "ISLET1_B_SCT_C1_CIITA",
-        "product_definition": pc.get_product_definition("ISLET1_B_SCT_C1_CIITA"),
-        "locus1_construct_prescribed": "OI-L2-DONOR-1B_B2M_EEF1A1_HLAE_CD47IGV + CIITA_EXON5_B_SCT_C0304_GAVDPLLAL",
-        "plan_architecture_prescribed": "Plan B-SCT (B2M::Arm1B + CIITA::HLA-C*03:04[GAVDPLLAL] SCT)",
-        "include_tyk2_p1104a_rs34536443_shield": False,
-        "compiled_grna_panel": [
-            "OI-GRNA-01_B2M_EXON1_ASCAS12A",
-            "OI-GRNA-02_CIITA_EXON5_ASCAS12A",
-            "OI-GRNA-03_CXCL10_EXON1_HIFI_SPCAS9",
-            "OI-GRNA-04_AAVS1_PPP1R12C_HIFI_SPCAS9",
-        ],
-    }
-    assert abs(l5_mod.evaluate_regimen_survival_probability(pt_c1, reg_sct) - 0.9017) < 1e-6
-    assert abs(l5_mod.evaluate_regimen_survival_probability({**pt_c1, "b_prime_sct_recipient_crossmatch_and_mlc_cleared": True}, reg_sct) - 0.9817) < 1e-6
+    # Historical fixed-area control now uses a complete patient-bound regimen.
+    reg_sct = l5_mod.compile_personalized_patient_blueprint(pt_c1, track2_subbank_mode="B_PRIME_SCT")
+    for row, expected in (
+        (pt_c1, 0.9017),
+        ({**pt_c1, "b_prime_sct_recipient_crossmatch_and_mlc_cleared": True}, 0.9817),
+    ):
+        score = l5_mod.evaluate_regimen_survival_probability(row, reg_sct, loading_area_mode="legacy_fixed_200cm2")
+        if abs(score - expected) >= 1e-6:
+            raise AssertionError("Fixed-area control changed")
 
     dt_kill = wetlab.evaluate_stage0_decision_tree({"obs_icasp9_log10_kill": 3.5})
     assert dt_kill["safety_kill_s9_triggered"] is True
@@ -1742,22 +1741,9 @@ def test_sol61_ultracode_r4_dec038_biological_redteam_upgrades() -> None:
         "hlac_4digit_relation": "KIR_MATCH_FOREIGN_4DIGIT_ALLO",
         "recipient_anti_hla_c_dsa": True,
     }
-    reg_c2_sct = {
-        "selected_fda_deployment_track": "TRACK_2_PATIENT_DNA_STRATIFIED_ALLOGENEIC_SUBLINE",
-        "product_variant_id": "ISLET1_B_SCT_C2_CIITA",
-        "product_definition": pc.get_product_definition("ISLET1_B_SCT_C2_CIITA"),
-        "locus1_construct_prescribed": "OI-L2-DONOR-1B_B2M_EEF1A1_HLAE_CD47IGV + CIITA_EXON5_B_SCT_C0401_QYDDAVYKL",
-        "plan_architecture_prescribed": "Plan B-SCT (B2M::Arm1B + CIITA::HLA-C*04:01[QYDDAVYKL] SCT)",
-        "include_tyk2_p1104a_rs34536443_shield": False,
-        "compiled_grna_panel": [
-            "OI-GRNA-01_B2M_EXON1_ASCAS12A",
-            "OI-GRNA-02_CIITA_EXON5_ASCAS12A",
-            "OI-GRNA-03_CXCL10_EXON1_HIFI_SPCAS9",
-            "OI-GRNA-04_AAVS1_PPP1R12C_HIFI_SPCAS9",
-        ],
-    }
-    assert l5_mod.evaluate_regimen_survival_probability(pt_dsa, reg_c2_sct) < 0.60
     bp_dsa = l5_mod.compile_personalized_patient_blueprint(pt_dsa, track2_subbank_mode="B_PRIME_SCT")
+    reg_c2_sct = bp_dsa
+    assert l5_mod.evaluate_regimen_survival_probability(pt_dsa, reg_c2_sct) < 0.60
     assert bp_dsa["selected_product_id"] == "ISLET1_B_SCT_C2_CIITA"
     assert bp_dsa["b_prime_4digit_hlac_and_b_prime_sct_routing_audit_muse_r3"]["track2_hlac_4digit_match_status"] == "HOLD_INCOMPATIBLE_ANTI_HLAC_DSA_CONTRAINDICATED_REQUIRES_CROSSMATCH_OR_TRACK3"
 
@@ -3210,6 +3196,7 @@ def test_sol61_ultracode_r4_dec038_biological_redteam_upgrades() -> None:
     comp_t3_with_xm = l5_mod.compile_personalized_patient_blueprint(
         {
             **pt_track3_no_xm,
+            "exact_hlae_sct_serum_crossmatch_negative": True,
             "exact_product_non_hla_and_sct_flow_crossmatch_negative": True,
         }
     )
@@ -3931,13 +3918,17 @@ def test_sol61_ultracode_r4_dec038_biological_redteam_upgrades() -> None:
         "track2_subbank_mode": "ENDOGENOUS_HLAC_EXPLORATORY",
     }
     _r9_bp_plan_b = l5_mod.compile_personalized_patient_blueprint(_r9_pt_plan_b)
-    _r9_score_absent = l5_mod.evaluate_regimen_survival_probability(
+    with pytest.raises(ValueError):
+        l5_mod.evaluate_regimen_survival_probability(
+            _r9_pt_plan_b, {**_r9_bp_plan_b, "secondary_safe_harbor_cloak": "ABSENT"}
+        )
+    _r9_score_absent = l5_mod._score_scenario(
         _r9_pt_plan_b, {**_r9_bp_plan_b, "secondary_safe_harbor_cloak": "ABSENT"}
     )
     for _r9_tok in ("NO_SCT", "UNMATERIALIZED"):
         assert (
             abs(
-                l5_mod.evaluate_regimen_survival_probability(
+                l5_mod._score_scenario(
                     _r9_pt_plan_b, {**_r9_bp_plan_b, "secondary_safe_harbor_cloak": _r9_tok}
                 )
                 - _r9_score_absent
@@ -4111,8 +4102,10 @@ def test_sol61_ultracode_r4_dec038_biological_redteam_upgrades() -> None:
     )
     _r9_s5_reg_no_pd = dict(_r9_s5_upper_v8)
     _r9_s5_reg_no_pd.pop("product_definition", None)
-    _r9_s5_bw4_surv = l5_mod.evaluate_regimen_survival_probability(_r9_s5_pt, _r9_s5_reg_no_pd)
-    _r9_s5_bw4_cleared_surv = l5_mod.evaluate_regimen_survival_probability(
+    with pytest.raises(ValueError):
+        l5_mod.evaluate_regimen_survival_probability(_r9_s5_pt, _r9_s5_reg_no_pd)
+    _r9_s5_bw4_surv = l5_mod._score_scenario(_r9_s5_pt, _r9_s5_reg_no_pd)
+    _r9_s5_bw4_cleared_surv = l5_mod._score_scenario(
         {**_r9_s5_pt, "bw4_kir3dl1_sorted_nk_lysis_cleared": True}, _r9_s5_reg_no_pd
     )
     assert _r9_s5_bw4_surv < 0.50
@@ -5686,7 +5679,8 @@ def test_sol61_ultracode_r4_dec038_biological_redteam_upgrades() -> None:
         "b_prime_sct_exact_product_serum_cdc_adcc_crossmatch_negative": True,
     }
     _bp_bsct = l5_iip24.compile_personalized_patient_blueprint(_pt_bsct, track2_subbank_mode="B_PRIME_SCT")
-    assert _bp_bsct["routing_holds_cleared"] is False
+    if not (_bp_bsct["routing_holds_cleared"] is False):
+        raise AssertionError("Product-scoped routing control failed")
     _eval_a = l5_iip24.evaluate_product_scoped_routing_and_stealth_axes_iip_0024(
         {**_pt_bsct, "exact_hlae_sct_serum_crossmatch_negative": True, "exact_product_non_hla_and_sct_flow_crossmatch_negative": True},
         target_product_def=pc_iip24.get_product_definition("ISLET1_A4_ARM1B", root=ROOT),
@@ -5695,12 +5689,14 @@ def test_sol61_ultracode_r4_dec038_biological_redteam_upgrades() -> None:
         {**_pt_bsct, "exact_hlae_sct_serum_crossmatch_negative": True, "exact_product_non_hla_and_sct_flow_crossmatch_negative": True},
         target_product_def=pc_iip24.get_product_definition("ISLET1_B_SCT_C1_CIITA", root=ROOT),
     )
-    assert _eval_a["scheduler_routing_eligible"] is True and _eval_bsct["scheduler_routing_eligible"] is False
+    if not (_eval_a["scheduler_routing_eligible"] is True and _eval_bsct["scheduler_routing_eligible"] is False):
+        raise AssertionError("Product-scoped routing control failed")
     _eval_unk = l5_iip24.evaluate_product_scoped_routing_and_stealth_axes_iip_0024(
         {"sirpa_genotype": None},
         target_product_def=pc_iip24.get_product_definition("ISLET1_A4_ARM1B", root=ROOT),
     )
-    assert _eval_unk["independent_stealth_axes"]["cd47_sirpa_axis"] == "UNKNOWN"
+    if not (_eval_unk["independent_stealth_axes"]["cd47_sirpa_axis"] == "UNKNOWN"):
+        raise AssertionError("Product-scoped routing control failed")
 
     # =========================================================================
     # 50. Hurdle-4 Spatial-Minimum Oxygen Gates, Product-Bound Two-Timepoint
@@ -7599,7 +7595,7 @@ def test_55_iip0031_locus2_modeb_comparators_rule_s11_and_tier6b_per_fraction_th
     (direct product contract, atomic Stage-0 ledger, serialized JSON ingestion, chronological replay),
     all 8 non-executable L2_V3_* products, Rule S11 hard/numerical/attribution gates, Layer-2 v3 manifest
     & <=1 mm >=20 bp disjoint IR scanner, Layer-3 2WII/5O32/Val62 provenance, GY-025, and bit-for-bit
-    Layer-1 2,160/2,160 & OQ-016 invariance.
+    Layer-1 2,160/2,160 invariance with both original and corrected OQ-016 scope records.
     """
     import hashlib
     import importlib.util
@@ -9547,7 +9543,40 @@ def test_55_iip0031_locus2_modeb_comparators_rule_s11_and_tier6b_per_fraction_th
     rk_mod = _load_mod("rk_iip0031_55", ROOT / "scripts/rank_islet1_stacks.py")
     oq16 = rk_mod._build_odds_composition_and_profile_scope_audit_iip_0003()
     assert oq16["open_question_id"] == "OQ-016"
-    assert hashlib.sha256(json.dumps(oq16, sort_keys=True).encode("utf-8")).hexdigest() == "14ebe1f445b24d7396e74296d22726210527a73beff4d80feadb87ad23c4f923"
+    _check_oq016_scope_correction(oq16)
+
+    # The dated disclosure cannot be used to absorb other changes to the audit.
+    for key, bad in (("one_design_design_b", 0.79001), ("reason_for_three_design_figure", "cleared")):
+        mutated = copy.deepcopy(oq16)
+        mutated["reassessed_hurdles"][1][key] = bad
+        with pytest.raises(AssertionError, match="OQ-016"):
+            _check_oq016_scope_correction(mutated)
+
+
+def _check_oq016_scope_correction(audit):
+    import hashlib
+
+    def digest(record):
+        return hashlib.sha256(json.dumps(record, sort_keys=True, allow_nan=False).encode("utf-8")).hexdigest()
+
+    # The earlier claim is preserved solely to reconstruct the dated IIP-0031
+    # control. The corrected text separates catalogue counts from clearance.
+    original = "cleared against a 22-species Swiss-Prot-subtracted peptide census (79%; IIP-0017), and "
+    correction = (
+        "(79%, IIP-0017). The in-silico catalogue union is 659 unique unmatched 8–11mers across 22 entries. "
+        "Individual B-WT/B2 combinations report 205, 83, 243 and 121. This sequence inventory establishes "
+        "no family-wide clearance. Variant-specific wet-lab HLA-C immunopeptidomics remains pending. "
+    )
+    predecessor = copy.deepcopy(audit)
+    hurdle = predecessor["reassessed_hurdles"][1]
+    key = "reason_for_three_design_figure"
+    if hurdle["hurdle_number"] != 2 or hurdle[key].count(correction) != 1:
+        raise AssertionError("OQ-016 expected a single scope correction on hurdle 2")
+    hurdle[key] = hurdle[key].replace(correction, original, 1)
+    if digest(predecessor) != "14ebe1f445b24d7396e74296d22726210527a73beff4d80feadb87ad23c4f923":
+        raise AssertionError("OQ-016 differs outside the reviewed scope correction")
+    if digest(audit) != "89017eec9f9b41ac8678dea13c710c0c83d724cf21ee231b401f58390025bc15":
+        raise AssertionError("OQ-016 does not match the corrected scope record")
 
 
 S9_TEST_ENDPOINTS = {

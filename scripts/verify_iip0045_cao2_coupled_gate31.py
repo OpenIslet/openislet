@@ -35,7 +35,6 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Tuple
 
-import numpy as np
 
 
 def _betacf_exact(a: float, b: float, x: float) -> float:
@@ -159,6 +158,105 @@ CONSERVED_CAO2_MG_TARGET = 791.49
 CONSERVED_CAO2_MG_MIN = 751.9
 CONSERVED_CAO2_MG_MAX = 831.1
 Z_95_TWO_SIDED = 1.959963984540054
+
+
+# The drawing dimensions are nominal. Neither mode has a ratified measured
+# closure rule compatible with positive SE and the fixed interface site.
+GEOMETRY_HOLD = "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
+ROUTE_BY_MODE = {
+    "EXPANDED_390UM_2X125UM_BANDS": "ROUTE_1_CAO2_390UM_EXPANDED_PLANAR_BARRIER",
+    "FIXED_350UM_2X105UM_BANDS": "ROUTE_1_CAO2_350UM_COMPRESSED_PLANAR_BARRIER",
+}
+O2_TARGET_VERSION = "NOMINAL_791P49MG_68H_V1"
+NOMINAL_24H_MMOL = CONSERVED_CAO2_MG_TARGET / 72.078 / 2.0 * (1.0 - 2.0 ** (-24.0 / 68.0))
+GROSS_72H_MMOL = 8.954764283865808  # declared 500k IEQ reference including 1.15x demand
+EARLY_RATIO = "obs_hour0_to_24h_o2_delivery_ratio"
+LATE_FRACTION = "obs_cumulative_0_to_72h_o2_demand_fraction"
+
+
+def geometry_holds(route: Any, mode: Any) -> List[str]:
+    reasons = [GEOMETRY_HOLD]
+    if route == "SUPRAFASCIAL_350UM_CAO2_CATALASE_POUCH":
+        reasons.append("HOLD_GATE31_LEGACY_ROUTE_UNRESOLVED")
+    elif not isinstance(mode, str) or mode not in ROUTE_BY_MODE or ROUTE_BY_MODE[mode] != route:
+        reasons.append("HOLD_GATE31_ROUTE_MODE_MISMATCH")
+    return reasons
+
+
+def check_cumulative_delivery(payload: Mapping[str, Any], mass: Any,
+                              hard_stops: List[str], holds: List[str]) -> Dict[str, Any]:
+    """Consistency checks only. A lower limit cannot substitute for a mean.
+    The basis describes two summaries of one cumulative delivery trace.
+    It is distinct from the tissue pO2 trace and from observed release kinetics.
+    """
+    if not _is_finite_real(mass) or mass <= 0:
+        holds.append("HOLD_GATE31_INVALID_STOCK_BASIS")
+        return {}
+    if CONSERVED_CAO2_MG_MIN <= mass <= CONSERVED_CAO2_MG_MAX and not 751.9155 <= mass <= 831.0645:
+        # Exact 95% and 105% of 791.49 vs rounded endpoints in the contract.
+        holds.append("HOLD_GATE31_INVENTORY_ROUNDING_CONVENTION_UNRESOLVED")
+    stock = mass / 72.078 / 2.0
+    basis = payload.get("o2_delivery_basis")
+    if not isinstance(basis, Mapping):
+        basis = {}
+    lot = payload.get("lot_id")
+    demand = basis.get("gross_demand_72h_mmol")
+    basis_ok = (
+        isinstance(lot, str) and bool(lot.strip()) and basis.get("lot_id") == lot
+        and basis.get("target_version") == O2_TARGET_VERSION
+        and basis.get("units") == "mmol" and basis.get("hours") == [0, 24, 72]
+        and all(_is_finite_real(hour) for hour in basis["hours"])
+        and _is_finite_real(demand) and demand == GROSS_72H_MMOL
+    )
+    if not basis_ok:
+        holds.append("HOLD_GATE31_O2_SOURCE_TARGET_OR_DEMAND_UNVERIFIED")
+    # Retain reason-specific diagnostic checks for legacy summaries even when
+    # their denominator is missing. Never grant a pass from an assumed basis.
+    denom = demand if _is_finite_real(demand) and demand > 0 and math.isfinite(stock / demand) else GROSS_72H_MMOL
+    caps = (stock / NOMINAL_24H_MMOL, stock / denom)
+    result = {"stock_mmol": stock, "target_24h_mmol": NOMINAL_24H_MMOL,
+              "gross_demand_72h_mmol": denom, "basis_verified": basis_ok,
+              "ratio_24h_cap": caps[0], "fraction_72h_cap": caps[1]}
+    summaries = []
+    for name, floor, cap, low_code, high_code in (
+        (EARLY_RATIO, 0.70, caps[0], "BARRIER_INDUCED_EARLY_O2_LAG_BELOW_0P70_FLOOR",
+         "UNPHYSICAL_EARLY_O2_DELIVERY_RATIO_EXCEEDS_CEILING"),
+        (LATE_FRACTION, 0.25, caps[1], "CUMULATIVE_72H_O2_DELIVERY_BELOW_0P25_FLOOR",
+         "UNPHYSICAL_CUMULATIVE_72H_O2_DEMAND_FRACTION_EXCEEDS_CEILING"),
+    ):
+        mean, low, high, error = _extract_ci(payload, name, name + "_se")
+        if error:
+            result["basis_verified"] = False
+            holds.append(error)
+        elif not math.isfinite(low) or not math.isfinite(high):
+            result["basis_verified"] = False
+            holds.append(f"HOLD_GATE31_NONFINITE_O2_INTERVAL:{name}")
+        else:
+            if mean > cap:
+                hard_stops.append(f"{high_code}:mean={mean!r}>cap={cap!r}")
+            if low < floor:
+                hard_stops.append(f"{low_code}:l95={low!r}")
+            result[name + "_l95"] = low
+            summaries.append((mean, low, high))
+    if len(summaries) != 2:
+        return result
+    (early, early_low, _), (late, _, late_high) = summaries
+    totals = basis.get("cumulative_mmol")
+    expected = [0.0, early * NOMINAL_24H_MMOL, late * denom]
+    if not all(math.isfinite(v) for v in (*expected, early_low * NOMINAL_24H_MMOL, late_high * denom)):
+        result["basis_verified"] = False
+        holds.append("HOLD_GATE31_NONFINITE_O2_AMOUNT")
+        return result
+    if not (isinstance(totals, list) and len(totals) == 3 and all(
+        _is_finite_real(v) and v == exp for v, exp in zip(totals, expected)
+    )):
+        result["basis_verified"] = False
+        holds.append("HOLD_GATE31_O2_TRACE_SUMMARIES_UNBOUND")
+    if early_low * NOMINAL_24H_MMOL > late_high * denom:
+        holds.append("HOLD_GATE31_O2_24H_LOWER_EXCEEDS_72H_UPPER")
+    elif expected[1] > expected[2]:
+        holds.append("HOLD_GATE31_O2_CUMULATIVE_TRACE_DECREASES")
+    return result
 
 
 class StrictJsonError(ValueError):
@@ -313,6 +411,7 @@ def reconstruct_interface_plane_h2o2_bpr16(
     observation sites are transparently reported. Exact for constant and linear fields on
     any aligned mesh.
     """
+    import numpy as np
     zs_arr = np.asarray(zs, dtype=float)
     h_arr = np.asarray(h3, dtype=float)
     if zs_arr.ndim != 1 or h_arr.ndim != 3 or h_arr.shape[2] != zs_arr.shape[0]:
@@ -365,6 +464,7 @@ def reconstruct_interface_plane_h2o2_bpr16(
 
 def run_live_3d_fvm_conserved_inventory_coupled_sweeps() -> Dict[str, Any]:
     """Execute live 3D FVM replays conserving 791.5 mg CaO2 across t_1/2 and barrier O2-attenuation."""
+    import numpy as np
     l4 = _import_layer4()
     p_krogh_acute = l4.D_O2_HYDROGEL_CM2_S * l4.ALPHA_BUNSEN_MOL_CM3_MMHG
     p_krogh_islet = l4.D_O2_ISLET_TISSUE_CM2_S * l4.ALPHA_BUNSEN_MOL_CM3_MMHG
@@ -753,6 +853,7 @@ def evaluate_gate31c_paired_ratio_contrast_bpr17(
                 return {"mode": "PAIRED_BLOCKS_INVALID", "clears_95pct_two_sided": False, "holds": holds_out}
             lim_vals.append(float(lv))
             op_vals.append(float(ov))
+        import numpy as np
         arr_l = np.asarray(lim_vals, dtype=float)
         arr_o = np.asarray(op_vals, dtype=float)
         # REM-17: Coupled block-to-summary parity — reject uncoupled obs_paired_blocks divorced from lot half-life means
@@ -1010,7 +1111,7 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
     # --- 1. Gate 31-Scope (Strictly CaO2-bearing Route 1 in Designs A & X; exclude Design B / Z / Y / D1) ---
     design = payload.get("design_family")
     route = payload.get("product_route_id")
-    if design in EXCLUDED_NON_CAO2_DESIGNS or (isinstance(route, str) and "ZERO_CAO2" in route.upper()):
+    if (isinstance(design, str) and design in EXCLUDED_NON_CAO2_DESIGNS) or (isinstance(route, str) and "ZERO_CAO2" in route.upper()):
         return {
             "gate_id": GATE_ID,
             "contribution_id": CONTRIBUTION_ID,
@@ -1022,7 +1123,7 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
             "holds": [f"OUT_OF_SCOPE_NON_CAO2_ROUTE:design={design!r},route={route!r}"],
             "diagnostics": {"design_family": design, "product_route_id": route},
         }
-    if design not in ALLOWED_CAO2_DESIGNS or route not in ALLOWED_CAO2_ROUTES:
+    if not isinstance(design, str) or not isinstance(route, str) or design not in ALLOWED_CAO2_DESIGNS or route not in ALLOWED_CAO2_ROUTES:
         holds.append(f"MISSING_OR_UNRECOGNIZED_CAO2_ROUTE_SCOPE:design={design!r},route={route!r}")
 
     # --- 2. Same-Lot Identity Binding across Bead PSD, Planar Barrier, Kinetics, and Open-Sink ---
@@ -1046,13 +1147,14 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
 
     # --- 3. Gate 31-A: Bead/Crystal PSD & Planar Barrier Film Geometry ---
     barrier_mode = payload.get("barrier_geometry_mode")
-    if barrier_mode in FORBIDDEN_BARRIER_MODES:
+    if isinstance(barrier_mode, str) and barrier_mode in FORBIDDEN_BARRIER_MODES:
         hard_stops.append(f"FORBIDDEN_BARRIER_GEOMETRY_MODE:{barrier_mode}")
-    elif barrier_mode not in ALLOWED_BARRIER_MODES:
+    elif not isinstance(barrier_mode, str) or barrier_mode not in ALLOWED_BARRIER_MODES:
         holds.append(f"MISSING_OR_UNRECOGNIZED_BARRIER_GEOMETRY_MODE:{barrier_mode!r}")
 
     slab_mode = payload.get("reconciled_slab_geometry_mode")
-    if slab_mode not in ALLOWED_SLAB_MODES:
+    holds.extend(geometry_holds(route, slab_mode))
+    if not isinstance(slab_mode, str) or slab_mode not in ALLOWED_SLAB_MODES:
         holds.append(f"INVALID_OR_MISSING_RECONCILED_SLAB_MODE:{slab_mode!r}")
 
     cat_acc = payload.get("catalase_uniprot_accession")
@@ -1113,6 +1215,10 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
     if err:
         holds.append(err)
     elif film_m is not None and film_l95 is not None:
+        if slab_mode in ("EXPANDED_390UM_2X125UM_BANDS", "FIXED_350UM_2X105UM_BANDS"):
+            slab = 390.0 if slab_mode.startswith("EXPANDED") else 350.0
+            if 2.0 * film_m > slab:
+                holds.append("HOLD_GATE31_FILMS_ALONE_EXCEED_NOMINAL_SLAB")
         if film_m <= 0.0 or film_l95 < 20.0:
             hard_stops.append(f"PLANAR_BARRIER_FILM_LT_20UM:mean={film_m:.4f},l95={film_l95:.4f}")
 
@@ -1168,26 +1274,9 @@ def evaluate_gate31_coupled_cao2_lot(payload: Any) -> Dict[str, Any]:
     elif kl_code == 2:
         holds.append("GINSTLING_BROUNSHTEIN_REQUIRES_S9_ESCALATION_AND_60H_RESCUE")
 
-    # Third coupling: anti-lag Hour 0-24 O2 delivery & 0-72 h cumulative O2 yield (LOW-05 upper physical ceilings)
-    o2_24_m, o2_24_l95, _, err = _extract_ci(
-        payload, "obs_hour0_to_24h_o2_delivery_ratio", "obs_hour0_to_24h_o2_delivery_ratio_se"
-    )
-    if err:
-        holds.append(err)
-    elif o2_24_m is not None and o2_24_m > 10.0:
-        hard_stops.append(f"UNPHYSICAL_EARLY_O2_DELIVERY_RATIO_EXCEEDS_CEILING:mean={o2_24_m:.4f}>10.0")
-    elif o2_24_l95 is not None and o2_24_l95 < 0.70:
-        hard_stops.append(f"BARRIER_INDUCED_EARLY_O2_LAG_BELOW_0P70_FLOOR:l95={o2_24_l95:.4f}")
-
-    o2_72_m, o2_72_l95, _, err = _extract_ci(
-        payload, "obs_cumulative_0_to_72h_o2_demand_fraction", "obs_cumulative_0_to_72h_o2_demand_fraction_se"
-    )
-    if err:
-        holds.append(err)
-    elif o2_72_m is not None and o2_72_m > 20.0:
-        hard_stops.append(f"UNPHYSICAL_CUMULATIVE_72H_O2_DEMAND_FRACTION_EXCEEDS_CEILING:mean={o2_72_m:.4f}>20.0")
-    elif o2_72_l95 is not None and o2_72_l95 < 0.25:
-        hard_stops.append(f"CUMULATIVE_72H_O2_DELIVERY_BELOW_0P25_FLOOR:l95={o2_72_l95:.4f}")
+    diagnostics["cumulative_o2"] = check_cumulative_delivery(payload, inv_mg, hard_stops, holds)
+    o2_24_l95 = diagnostics["cumulative_o2"].get(EARLY_RATIO + "_l95")
+    o2_72_l95 = diagnostics["cumulative_o2"].get(LATE_FRACTION + "_l95")
 
     h2o2_m, _, h2o2_u95, err = _extract_ci(payload, "obs_islet_plane_h2o2_max_uM", "obs_islet_plane_h2o2_max_se_uM")
     if err:
@@ -1356,6 +1445,12 @@ def _reference_passing_lot_fixture() -> Dict[str, Any]:
         "obs_planar_barrier_film_um_per_face": 22.4,
         "obs_planar_barrier_film_se_um": 0.5,
         "conserved_patient_cao2_inventory_mg": 791.5,
+        "o2_delivery_basis": {
+            "lot_id": "LOT-GATE31-REF-001", "target_version": O2_TARGET_VERSION,
+            "gross_demand_72h_mmol": GROSS_72H_MMOL,
+            "units": "mmol", "hours": [0, 24, 72],
+            "cumulative_mmol": [0.0, 0.94 * NOMINAL_24H_MMOL, 0.31 * GROSS_72H_MMOL],
+        },
         "vascular_midpoint_horizon_h": 36.0,
         "obs_cao2_release_half_life_h": 58.0,
         "obs_cao2_release_half_life_se_h": 2.5,
@@ -1579,7 +1674,7 @@ def build_verification_artifact(repo_root: Path) -> Dict[str, Any]:
     fvm_sweeps = run_live_3d_fvm_conserved_inventory_coupled_sweeps()
 
     ref_pass = evaluate_gate31_coupled_cao2_lot(_reference_passing_lot_fixture())
-    if ref_pass["exit_code"] != 0 or ref_pass["component_qualification_passed"] is not True or ref_pass["release_authorizing"] is not False:
+    if ref_pass["exit_code"] != 2 or ref_pass["holds"] != [GEOMETRY_HOLD] or ref_pass["component_qualification_passed"] is not False or ref_pass["release_authorizing"] is not False:
         raise RuntimeError(f"Reference Gate 31 fixture unexpectedly failed: {ref_pass}")
 
     # Deterministic negative controls verifying fail-closed coupling
@@ -1597,7 +1692,7 @@ def build_verification_artifact(repo_root: Path) -> Dict[str, Any]:
     }
     for name, fx in neg_specs.items():
         res = evaluate_gate31_coupled_cao2_lot(fx)
-        if res["component_qualification_passed"] is not False or res["release_authorizing"] is not False or res["exit_code"] == 0:
+        if res["component_qualification_passed"] is not False or res["release_authorizing"] is not False or res["exit_code"] == 0 or res["holds"] == [GEOMETRY_HOLD] and not res["hard_stops"]:
             raise RuntimeError(f"Negative control {name} unexpectedly authorized release!")
         neg_cases[name] = {
             "verdict": res["verdict"],
@@ -1609,7 +1704,7 @@ def build_verification_artifact(repo_root: Path) -> Dict[str, Any]:
         }
 
     dec134_ref_pass = evaluate_gate31_stage0_release_dec134(_reference_dec134_stage0_release_lot_fixture())
-    if dec134_ref_pass["exit_code"] != 0 or dec134_ref_pass["component_qualification_passed"] is not True or dec134_ref_pass["release_authorizing"] is not False:
+    if dec134_ref_pass["exit_code"] != 2 or dec134_ref_pass["holds"] != [GEOMETRY_HOLD] or dec134_ref_pass["component_qualification_passed"] is not False or dec134_ref_pass["release_authorizing"] is not False:
         raise RuntimeError(f"DEC-134 reference Stage-0 release fixture failed: {dec134_ref_pass}")
     dec134_base = _reference_dec134_stage0_release_lot_fixture()
     dec134_neg_specs = {
@@ -1632,7 +1727,7 @@ def build_verification_artifact(repo_root: Path) -> Dict[str, Any]:
     dec134_neg_cases: Dict[str, Dict[str, Any]] = {}
     for name, fx in dec134_neg_specs.items():
         r_d = evaluate_gate31_stage0_release_dec134(fx)
-        if r_d["component_qualification_passed"] is not False or r_d["release_authorizing"] is not False or r_d["exit_code"] == 0:
+        if r_d["component_qualification_passed"] is not False or r_d["release_authorizing"] is not False or r_d["exit_code"] == 0 or r_d["holds"] == [GEOMETRY_HOLD] and not r_d["hard_stops"]:
             raise RuntimeError(f"DEC-134 negative control {name} unexpectedly authorized release!")
         dec134_neg_cases[name] = {
             "verdict": r_d["verdict"],

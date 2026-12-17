@@ -8627,6 +8627,27 @@ def recompute_gate_counts(rows: list[dict[str, Any]], label: str) -> dict[str, i
     return counts
 
 
+def verify_wt15_historical_scope(gate: dict[str, Any], ptx: dict[str, Any]) -> None:
+    """Keep the historical grade distinct from the separately declared clash check."""
+    require_cond(
+        gate.get("threshold") == "Historical score only: 12/12 b_pep >= 0.60. Unscored criterion: max_clashes_lt_2A=0.",
+        "WT15 historical threshold must disclose the unscored zero-clash criterion",
+    )
+    clash_rows = ptx["samples_with_clashes_lt2A"]
+    unique = {(entry["seed"], entry["sample"]) for entry in clash_rows}
+    require_cond(
+        len(unique) == len(clash_rows)
+        and all(type(row["clashes_lt_2A"]) is int and row["clashes_lt_2A"] > 0 for row in clash_rows)
+        and ptx["n_samples"] - len(clash_rows) == ptx["n_clash_free_of_12"],
+        "WT15 clash rows do not reconcile to the all-sample count",
+    )
+    expected = (
+        "max_clashes_lt_2A=0 unscored, 1/1 selected best pose clash-free, "
+        f"{ptx['n_clash_free_of_12']}/{ptx['n_samples']} clash-free"
+    )
+    require_cond(expected in gate.get("observed", ""), "WT15 selected vs all-sample disclosure missing")
+
+
 def verify_stage0_tier1_audit_parity(
     summary: dict[str, Any],
     side_contract: dict[str, Any],
@@ -9103,6 +9124,7 @@ def verify_stage0_tier1_audit_parity(
     require_cond("2.28 A" not in ce_obs and "20.5 A" not in ce_obs, "Comp2 Cross-Engine row retains stale 2.28 A / 20.5 A rounding")
 
     ptx = c2["protenix_4seed_WT15"]
+    verify_wt15_historical_scope(c2_by_gate["Protenix-v1 4-Seed Native WT15 (>=0.60)"], ptx)
     # Derive Comp2 gates 1-6 directly from structured ptx measurements (B5!)
     require_cond(
         c2_by_gate["Protenix-v1 4-Seed Native WT15 (>=0.60)"]["result"]
@@ -9410,12 +9432,12 @@ def verify_stage0_tier1_audit_parity(
         "comp1_verdict_verification_basis_counts": c1_basis_counts,
         "comp2_gates_recomputed": c2_recomp,
         "comp2_verdict_verification_basis_counts": c2["verdict_verification_summary"],
-        "comp2_protenix_4seed_pass": "12/12 (9/12 clash-free)",
+        "comp2_protenix_4seed_pass": "12/12 b_pep >= 0.60 only. Unscored max_clashes_lt_2A=0. 9/12 clash-free vs 1/1 selected best pose",
         "comp2_dq8_offtarget_sweep": "13/14 unique peptides PASS (DQ8_glia_gamma1a FAIL modeled Protenix-v1 b_pep score 0.5289)",
         "comp2_openfold3_wt15_shift_range_derived_A": [derived_min_shift, derived_max_shift],
         "comp2_cross_engine_consensus": "FAIL (Boltz-2 MIT 23.4 A flip; OpenFold3 WT15 ejection 10.87-20.43 A; CLIP1 higher chain-pair (C,D) 0.4112-0.4227 vs WT15 0.0395-0.1486; glia-g1a sample 3 pose match 2.32 A)",
         "comp2_heterodimer_thresholds_verified": {"openfold3_iptm_le": 0.25, "boltz2_mit_iptm_le": 0.20},
-        "comp2_openmm_10ns_md": "FAIL (WT15 2.748 A / 67.2% vs 70%; CLIP1 NEG 2.527 A / 72.6% pass_md_gate=true)",
+        "comp2_openmm_10ns_md": "FAIL (WT15 2.748 A / last 25 frames 67.2% vs 70.0%, 2.8 percentage points or 4.0% relative below cutoff. Final frame 70.0%. CLIP1 NEG 2.527 A / 72.56% pass_md_gate=true)",
         "comp2_protenix_homodimer_flag_iptm": 0.6691,
         "comp2_comparators_verified": sorted(comps.keys()),
         "islet_sort_itga2_inversion_open": True,

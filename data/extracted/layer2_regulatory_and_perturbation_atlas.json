@@ -9436,7 +9436,7 @@
           -1,
           -1
         ],
-        "description": "Provisional P2A experimental comparator; no exact Scenario-B product prediction. The named family contract proposes a 2A-free cassette whose donor ledger is not materialized. Scenario B2 (5-locus Plan B): HLA-A-/- HLA-B-/- HLA-C(retained KIR-matched) + CIITA-/- + TYK2(P1104A rs34536443 catalytic hypomorph, preserving Stage 5/6 scaffolding) + CXCL10::SERPINB9-P2A-PD-L1 + AAVS1-iCasp9",
+        "description": "Provisional P2A experimental comparator; no exact Scenario-B product prediction. The B2 base and PE c1+c5 donors are materialized for staged comparison only. Execution remains disabled. Scenario B2 (5-locus Plan B): HLA-A-/- HLA-B-/- HLA-C(retained KIR-matched) + CIITA-/- + TYK2(P1104A rs34536443 catalytic hypomorph, preserving Stage 5/6 scaffolding) + CXCL10::SERPINB9-P2A-PD-L1 + AAVS1-iCasp9",
         "is_hpsc_stage0_to_stage7_product": true,
         "stage4_pp2_nkx61_fraction": 0.832,
         "stage4_pp2_nkx61_prior_scenario_interval_p10_p90": {
@@ -9706,7 +9706,7 @@
           -1,
           -1
         ],
-        "description": "Provisional P2A experimental comparator; no exact Scenario-B product prediction. The named family contract proposes a 2A-free cassette whose donor ledger is not materialized. Scenario B1 (6-locus comparator): HLA-A-/- HLA-B-/- HLA-C(retained) + CIITA-/- + complete TYK2-/- knockout + INS-epitope edit + CXCL10::SERPINB9-P2A-PD-L1 + AAVS1-iCasp9 (incurs Chandra 2022 -46.3% Stage 6 EP and -32.0% Stage 7 yield penalty plus extra editing step)",
+        "description": "Provisional P2A experimental comparator; no exact Scenario-B product prediction. The B1 donor set is not materialized. Execution remains disabled. Scenario B1 (6-locus comparator): HLA-A-/- HLA-B-/- HLA-C(retained) + CIITA-/- + complete TYK2-/- knockout + INS-epitope edit + CXCL10::SERPINB9-P2A-PD-L1 + AAVS1-iCasp9 (incurs Chandra 2022 -46.3% Stage 6 EP and -32.0% Stage 7 yield penalty plus extra editing step)",
         "is_hpsc_stage0_to_stage7_product": true,
         "stage4_pp2_nkx61_fraction": 0.816,
         "stage4_pp2_nkx61_prior_scenario_interval_p10_p90": {
@@ -17198,7 +17198,7 @@
         }
       ],
       "locus4_aavs1_pam_shielded_and_unconfounded_2x2_orientation_matrix": {
-        "factorial_design_rule": "Isolates orientation (CO_DIRECTIONAL_MINUS vs CONVERGENT_PLUS) from Window A A72T/C73A mutation via a full 2x2 factorial matrix (5-nt Window A vs 7-nt Window A in both orientations, plus WT-cargo convergent control and retained IIP-0011 Window B [chr7:26191826-26192280] and No-UCOE arms). Every convergent arm pins BOTH the GRCh38 chr19:+ representation (55115168..55116367) and its exact reverse-complement canonical chr19:- representation (l4_can[:600] + revcomp(cargo_601_2857) + l4_can[2857:]).",
+        "factorial_design_rule": "Isolates orientation (CO_DIRECTIONAL_MINUS vs CONVERGENT_PLUS) from Window A A72T/C73A mutation via a full 2x2 factorial matrix (5-nt Window A vs 7-nt Window A in both orientations, plus WT-cargo convergent control and retained IIP-0011 Window B [chr7:26191826-26192280] (historical conflict, identity HOLD pending authoritative FASTA) and No-UCOE arms). Every convergent arm pins BOTH the GRCh38 chr19:+ representation (55115168..55116367) and its exact reverse-complement canonical chr19:- representation (l4_can[:600] + revcomp(cargo_601_2857) + l4_can[2857:]).",
         "arms": [
           {
             "arm_id": "L4_CODIR_WT_PARENTAL_3457",
@@ -33423,8 +33423,16 @@
       "PMID:30010673"
     ]
   },
+  "window_b_identity": {
+    "status": "HOLD",
+    "identity_verified": false,
+    "reasons": [
+      "MISSING_AUTHORITATIVE_FASTA_AND_DIGEST",
+      "CONFLICTING_OR_MISSING_GRCH38_COORDINATES"
+    ]
+  },
   "public_effects_provenance_rebinding": {
-    "canonical_original_effects_sha256": "a699b3f0349a85d2c4759f16fe9ab0d20a6817eb4b8eb3f007b926e7b69d939f",
+    "canonical_original_effects_sha256": "d77a22793b6526f1cae172453f3aaa4ec6fbe426b3bc55d59ae47b7c16c48d6a",
     "status": "REPLAYED_PUBLIC_BYTES_NUMERICAL_AND_SEMANTIC_OUTPUTS_IDENTICAL",
     "qualification": "Source redaction changes byte identity; only input fingerprints are rebound. No new prediction or assay is claimed."
   }

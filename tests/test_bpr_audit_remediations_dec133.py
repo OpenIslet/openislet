@@ -119,7 +119,11 @@ def test_bpr18_gate31_explicit_vascular_horizon_and_fail_first_precedence() -> N
     lot36 = copy.deepcopy(lot)
     lot36["vascular_midpoint_horizon_h"] = 36.0
     r36 = v45.evaluate_gate31_coupled_cao2_lot(lot36)
-    assert r36["verdict"] == "PASS_GATE_31_COUPLED_CAO2_LOT" and r36["exit_code"] == 0
+    # The sensitivity branch clears its window. Unratified geometry still blocks qualification.
+    assert r36["verdict"] == "HOLD_GATE_31_INCOMPLETE_OR_TIER1_MARGIN" and r36["exit_code"] == 2
+    assert r36["holds"] == ["HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"]
+    assert r36["hard_stops"] == []
+    assert r36["component_qualification_passed"] is False and r36["release_authorizing"] is False
 
     lot60 = copy.deepcopy(lot)
     lot60["vascular_midpoint_horizon_h"] = 60.0
@@ -351,24 +355,28 @@ def test_bpr19_h1_glycemic_safety_companion_and_bpr06_baseline_attribution() -> 
             "recipient_id": "A_SAFE",
             "cgm_readings_mg_dL_weights": [(130.0, 0.76), (190.0, 0.24)],
             "hba1c_pct": 6.8, "stimulated_c_peptide_positive": True,
+            "stimulated_c_peptide_ng_ml": 1.0, "stimulated_c_peptide_cutoff_ng_ml": 0.1,
             "adjudicated_level3_she_count": 0, "cgm_coverage_pct": 100.0, "followup_days": 180,
         },
         {
             "recipient_id": "B_HYPO8PCT",
             "cgm_readings_mg_dL_weights": [(130.0, 0.76), (50.0, 0.08), (260.0, 0.16)],
             "hba1c_pct": 6.8, "stimulated_c_peptide_positive": True,
+            "stimulated_c_peptide_ng_ml": 1.0, "stimulated_c_peptide_cutoff_ng_ml": 0.1,
             "adjudicated_level3_she_count": 0, "cgm_coverage_pct": 100.0, "followup_days": 180,
         },
         {
             "recipient_id": "A_WITH_SHE",
             "cgm_readings_mg_dL_weights": [(130.0, 0.76), (190.0, 0.24)],
             "hba1c_pct": 6.8, "stimulated_c_peptide_positive": True,
+            "stimulated_c_peptide_ng_ml": 1.0, "stimulated_c_peptide_cutoff_ng_ml": 0.1,
             "adjudicated_level3_she_count": 1, "cgm_coverage_pct": 100.0, "followup_days": 180,
         },
         {
             "recipient_id": "A_LOW_COV",
             "cgm_readings_mg_dL_weights": [(130.0, 0.76), (190.0, 0.24)],
             "hba1c_pct": 6.8, "stimulated_c_peptide_positive": True,
+            "stimulated_c_peptide_ng_ml": 1.0, "stimulated_c_peptide_cutoff_ng_ml": 0.1,
             "adjudicated_level3_she_count": 0, "cgm_coverage_pct": 55.0, "followup_days": 180,
         },
     ])
@@ -435,10 +443,12 @@ def test_bpr01_02_03_07_08_10_12_13_documentation_remediations() -> None:
 
 def test_dec134_locked_stage0_bench_specs_gate31_and_washout() -> None:
     """DEC-134: verify all 5 locked Stage-0 bench specs (BPR-14..18) and side-contract metadata."""
-    # 1. Passing DEC-134 Stage-0 release fixture (60 h branch, <=4 h sub-15, >=10 mmHg, z=70 um, n>=6 paired blocks)
+    # 1. DEC-134 control pending geometry ratification (60 h branch, <=4 h sub-15, >=10 mmHg, z=70 um, n>=6 paired blocks)
     base = v45._reference_dec134_stage0_release_lot_fixture()
     ok = v45.evaluate_gate31_stage0_release_dec134(base)
-    assert ok["exit_code"] == 0 and ok["component_qualification_passed"] is True
+    assert ok["verdict"] == "HOLD_GATE_31_INCOMPLETE_OR_TIER1_MARGIN" and ok["exit_code"] == 2
+    assert ok["holds"] == ["HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"]
+    assert ok["hard_stops"] == [] and ok["component_qualification_passed"] is False
     assert ok["release_authorizing"] is False and ok["authority_scope"] == "COMPONENT_QUALIFICATION_ONLY"
     assert ok["policy_decision_id"] == "DEC-134"
     assert ok["diagnostics"]["dec134_stage0_bench_policy"]["dec134_legacy_36h_default_physical_lots_count"] == 0
@@ -446,7 +456,9 @@ def test_dec134_locked_stage0_bench_specs_gate31_and_washout() -> None:
     # BPR-14: 36 h branch is sensitivity-only -> HOLD (never authorizes release)
     r36 = v45.evaluate_gate31_stage0_release_dec134({**base, "vascular_midpoint_horizon_h": 36.0})
     assert r36["exit_code"] == 2 and r36["release_authorizing"] is False
-    assert any("DEC134_36H_IS_SENSITIVITY_ONLY_60H_PRIMARY_REQUIRED" in h for h in r36["holds"])
+    assert set(r36["holds"]) == {
+        "DEC134_36H_IS_SENSITIVITY_ONLY_60H_PRIMARY_REQUIRED", "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
+    }
 
     # BPR-14: sub-15 mmHg excursion > 4.0 h or min pO2 < 10.0 mmHg -> FAIL_HARD_STOP (exit 3)
     r_exc = v45.evaluate_gate31_stage0_release_dec134({**base, "obs_po2_below_15mmhg_cumulative_h": 4.25})

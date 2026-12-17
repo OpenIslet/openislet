@@ -13,6 +13,31 @@
     "causal_mechanism_edges",
     "cross_study_discovery_bridges"
   ],
+  "if": {
+    "properties": {
+      "study_metadata": {
+        "required": ["source_text_type"],
+        "properties": {"source_text_type": {"const": "Citation_Only_No_Abstract_Indexed"}}
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "arms": {
+        "items": {
+          "properties": {"quantitative_readouts": {"additionalProperties": {"type": "null"}}}
+        }
+      },
+      "atomic_effects": {
+        "items": {
+          "properties": {
+            "treatment_mean": {"type": "null"},
+            "control_mean": {"type": "null"}
+          }
+        }
+      }
+    }
+  },
   "properties": {
     "schema_version": {
       "type": "string",

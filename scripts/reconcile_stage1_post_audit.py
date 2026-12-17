@@ -2628,8 +2628,8 @@ def detect_post_audit_contradictions_and_allowlist_audit(
 
     reg_core3 = {e["canonical_id"]: e for e in registry["design_catalog"]["reference_track"]["core_3"]}
     reg_a = float(reg_core3["A"]["layer1_composite_score"])
-    reg_x = float(reg_core3["X"]["layer1_composite_score"])
-    reg_b = float(reg_core3["B"]["layer1_composite_score"])
+    reg_x = float(reg_core3["X"]["historical_layer1_comparator"]["layer1_composite_score"])
+    reg_b = float(reg_core3["B"]["historical_layer1_comparator"]["layer1_composite_score"])
 
     top15 = rankings.get("top_15_combinatorial_search_results", []) if isinstance(rankings, Mapping) else []
     rank1_a_score: Optional[float] = None
@@ -3388,11 +3388,14 @@ def compute_delta_since_baseline(
     base_core3 = {e["canonical_id"]: e for e in base_reg["design_catalog"]["reference_track"]["core_3"]}
     live_core3 = {e["canonical_id"]: e for e in live_registry["design_catalog"]["reference_track"]["core_3"]}
     for cid in ("A", "B", "X"):
+        # Pre-migration snapshots kept historical scores on the parent row.
+        base_scores = base_core3[cid].get("historical_layer1_comparator", base_core3[cid])
+        live_scores = live_core3[cid] if cid == "A" else live_core3[cid]["historical_layer1_comparator"]
         for score_field in ("layer1_composite_score", "layer1_child_score", "layer1_adult_score"):
             _cmp(
                 f"registry.reference_track.core_3.{cid}.{score_field}",
-                base_core3[cid].get(score_field),
-                live_core3[cid].get(score_field),
+                base_scores.get(score_field),
+                live_scores.get(score_field),
             )
 
     # Keep website observation separated honestly from git-tracked OpenIslet baseline diff

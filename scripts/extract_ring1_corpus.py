@@ -4004,6 +4004,14 @@ def validate_study_semantics(doc: dict[str, Any], dossier: dict[str, Any] | None
         meta_for_dos.get("source_text_type") == "Citation_Only_No_Abstract_Indexed"
         or meta_for_dos.get("abstract_indexed") is False
     )
+    if meta_for_dos.get("source_text_type") == "Citation_Only_No_Abstract_Indexed":
+        # Follow-up duration in prose is not a measured assay or an exact day count.
+        for arm in doc.get("arms", []):
+            if any(value is not None for value in (arm.get("quantitative_readouts") or {}).values()):
+                raise ValueError(f"{pmid}: citation-only quantitative readouts must be null")
+        for effect in doc.get("atomic_effects", []):
+            if effect.get("control_mean") is not None or effect.get("treatment_mean") is not None:
+                raise ValueError(f"{pmid}: citation-only assay means must be null")
     if dossier is None:
         dp = DOSSIER_DIR / f"{pmid}.json"
         if dp.exists():

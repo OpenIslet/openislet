@@ -45,7 +45,13 @@ sys.dont_write_bytecode = True
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 RANK_SCRIPT_REL = "scripts/rank_islet1_stacks.py"
-RANK_SCRIPT_SHA256_PIN = "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85"
+# The archived v0.9.1 receipt stays byte-for-byte intact. The current
+# replay may differ only in its ranker provenance and derived digest.
+ARCHIVED_RANKER_SHA256 = "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85"
+CURRENT_RANKER_SHA256 = "33da037ac21e7bc9db8755fa3a0e245878eba5974eb76477ab952b72aaa96124"
+ARCHIVED_RECEIPT_SHA256 = "f0540c6bc0dd7290d5d2ee023828faffa1399dd7424bf7abf837560d6f31d590"
+CURRENT_RECEIPT_SHA256 = "71549211e9b2044278086e8a8d101409c6b01cd6c4c13848c73dd8985117337f"
+RANK_SCRIPT_SHA256_PIN = CURRENT_RANKER_SHA256
 DEFAULT_RECEIPT_PATH = REPO_ROOT / "data" / "extracted" / "iip0078_pw_base_scale_rank_invariance_v0.9.1.json"
 
 GATES = (
@@ -521,17 +527,40 @@ def run_verification(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     return payload
 
 
+def _ranker_successor(archive: bytes) -> bytes:
+    """Derive the only admissible current receipt from fixed historical evidence."""
+    if _sha256_bytes(archive) != ARCHIVED_RECEIPT_SHA256:
+        raise ValueError("Historical receipt byte mismatch")
+    receipt = json.loads(archive)
+    row = receipt
+    for field in ("rank_islet1_stacks_sha256",):
+        if row[field] != ARCHIVED_RANKER_SHA256:
+            raise ValueError("Unexpected archived ranker")
+        row[field] = CURRENT_RANKER_SHA256
+    del receipt["receipt_sha256"]
+    receipt["receipt_sha256"] = _sha256_bytes(_canonical_json(receipt).encode("utf-8"))
+    data = (json.dumps(receipt, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+    if _sha256_bytes(data) != CURRENT_RECEIPT_SHA256:
+        raise ValueError("Successor receipt byte mismatch")
+    return data
+
+
 def main(argv: Optional[List[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="IIP-0078 / DEC-160 pw_base_scale interior grid & continuous-interval verifier")
-    parser.add_argument("--check", action="store_true", help="Run full verification and compare against pinned receipt")
-    parser.add_argument("--write-receipt", action="store_true", help="Write pinned verification receipt JSON")
+    parser = argparse.ArgumentParser(allow_abbrev=False, description="IIP-0078 / DEC-160 pw_base_scale interior grid & continuous-interval verifier")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--check", action="store_true", help="Run full verification and compare against pinned receipt")
+    action.add_argument("--write-receipt", action="store_true", help="Write a separate .successor.json, preserving v0.9.1")
     args = parser.parse_args(argv)
 
     receipt = run_verification()
     serialized = json.dumps(receipt, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n"
     if args.write_receipt:
-        DEFAULT_RECEIPT_PATH.parent.mkdir(parents=True, exist_ok=True)
-        DEFAULT_RECEIPT_PATH.write_text(serialized, encoding="utf-8")
+        if _ranker_successor(DEFAULT_RECEIPT_PATH.read_bytes()) != serialized.encode("utf-8"):
+            raise ValueError("Unverified ranker replay")
+        target = DEFAULT_RECEIPT_PATH.with_suffix(".successor.json")
+        if target.exists() and target.samefile(DEFAULT_RECEIPT_PATH):
+            raise ValueError("Historical receipt is immutable")
+        target.write_text(serialized, encoding="utf-8")
     ok = bool(receipt.get("all_checks_passed"))
     if args.check:
         if not DEFAULT_RECEIPT_PATH.is_file():
@@ -545,7 +574,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 if body_sha != pinned.get("receipt_sha256"):
                     ok = False
                     print("ERROR: Pinned receipt body hash does not match receipt_sha256!", file=sys.stderr)
-                elif _canonical_json(pinned) != _canonical_json(receipt) or DEFAULT_RECEIPT_PATH.read_text(encoding="utf-8") != serialized:
+                elif _ranker_successor(DEFAULT_RECEIPT_PATH.read_bytes()) != serialized.encode("utf-8"):
                     ok = False
                     print("ERROR: Live receipt diverges from pinned receipt on disk!", file=sys.stderr)
             except Exception as exc:

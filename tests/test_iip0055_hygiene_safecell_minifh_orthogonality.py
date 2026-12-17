@@ -1542,7 +1542,7 @@ def test_09g_round5_functional_assays_archive_prereq_digests_aliases_and_compara
     g5_alt["clonogenic_fraction_f"] = 0.50
     g5_alt["spike_in_detection_efficiency_eta"] = 0.80
     g5_alt["effective_clonogenic_trials_n_eff"] = 480_000_000
-    g5_alt["u95_exact"] = mod.clopper_pearson_u95(0, 480_000_000, alpha=0.05)
+    g5_alt["u95_exact"] = mod.math.nextafter(mod.clopper_pearson_u95(0, 1_200_000_000) / 0.4, mod.math.inf)
     g5_alt_s = mod.seal_upstream_evidence_record_v1(g5_alt)
     pl_y2["gate5_panlineage_clonogenic_record"] = g5_alt_s
     st_y2[g5_alt_s["archive_sha256"]] = g5_alt_s

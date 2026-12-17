@@ -43,7 +43,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 from scripts.engineering_priors import engineering_complexity_discount
-from scripts.product_contract import get_product_definition
+from scripts.product_contract import _strict_json_equal, get_product_definition
 
 
 @lru_cache(maxsize=16)
@@ -1302,6 +1302,87 @@ def _get_opt(patient: Dict[str, Any], key: str, default: Any) -> Any:
     return default if val is None else val
 
 
+def _product_axes(product):
+    """Only derive applicability from the catalogue identity."""
+    pvid = product["product_variant_id"]
+    b_sct = pvid.startswith("ISLET1_B_SCT_")
+    endo_b = pvid.startswith(("ISLET1_B1_", "ISLET1_B2_"))
+    return b_sct, endo_b, b_sct or pvid.startswith(("ISLET1_A", "ISLET1_Z_"))
+
+
+def _recipient_evidence(patient, product, *, autologous=False):
+    """Share assay precedence while retaining separate compiler and lot requirements."""
+    for key in (
+        "b_prime_sct_recipient_cd8_mlc_negative",
+        "b_prime_sct_exact_product_serum_cdc_adcc_crossmatch_negative",
+        "b_prime_sct_kir2ds1_non_activation_cleared",
+        "exact_hlae_sct_serum_crossmatch_negative",
+        "gate0a_nkg2c_adaptive_nk_cleared",
+        "exact_product_non_hla_and_sct_flow_crossmatch_negative",
+        "cd47_sirpa_binding_compromised",
+        "endogenous_sp1c_hlae_stabilization_verified",
+        "recipient_anti_hla_e_dsa",
+        "recipient_bw4_kir3dl1_educated",
+        "bw4_kir3dl1_sorted_nk_lysis_cleared",
+    ):
+        if patient.get(key) is not None:
+            _validate_strict_bool(patient[key], key)
+    sirpa = patient.get("sirpa_genotype")
+    if sirpa is not None and (not isinstance(sirpa, str) or sirpa.strip().lower() not in VALID_SIRPA_GENOTYPES):
+        raise ValueError("Invalid sirpa_genotype")
+    cmv = "cmv_nkg2c_adaptive_nk_fraction"
+    cpra = "recipient_cpra_pct"
+    high_cmv = _validate_finite_float(_get_opt(patient, cmv, 0.0), cmv, 0.0, 1.0) >= 0.25
+    high_cpra = _validate_finite_float(_get_opt(patient, cpra, 0.0), cpra, 0.0, 100.0) >= 80.0
+
+    pvid = product["product_variant_id"]
+    is_b_sct, is_endo_b, carries_exogenous_hlae_sct = _product_axes(product)
+    required = set()
+    holds: List[str] = []
+    if is_b_sct:
+        if patient.get("b_prime_sct_recipient_cd8_mlc_negative") is False:
+            holds.append("HOLD_TARGET_BSCT_CD8_MLC_FAILED_OVERRIDES_COMPOSITE")
+        if patient.get("b_prime_sct_exact_product_serum_cdc_adcc_crossmatch_negative") is False:
+            holds.append("HOLD_TARGET_BSCT_SERUM_CROSSMATCH_FAILED")
+        if ("C2" in pvid or "C1C2" in pvid) and patient.get("b_prime_sct_kir2ds1_non_activation_cleared") is False:
+            holds.append("HOLD_TARGET_BSCT_KIR2DS1_NON_ACTIVATION_FAILED")
+    if carries_exogenous_hlae_sct:
+        if patient.get("exact_hlae_sct_serum_crossmatch_negative") is False:
+            holds.append("HOLD_TARGET_EXACT_HLAE_SCT_SERUM_CROSSMATCH_FAILED")
+        if patient.get("gate0a_nkg2c_adaptive_nk_cleared") is False:
+            holds.append("HOLD_TARGET_GATE0A_NKG2C_ADAPTIVE_NK_FAILED")
+    if patient.get("exact_product_non_hla_and_sct_flow_crossmatch_negative") is False:
+        holds.append("HOLD_TARGET_NON_HLA_FLOW_CROSSMATCH_FAILED")
+
+    if carries_exogenous_hlae_sct:
+        xm = "exact_hlae_sct_serum_crossmatch_negative"
+        nk = "gate0a_nkg2c_adaptive_nk_cleared"
+        required.add(xm)
+        if patient.get(xm) is None:
+            holds.append("HOLD_UNMEASURED_STEALTH_AXIS:HLAE_SCT_CROSSMATCH")
+        if high_cmv:
+            required.add(nk)
+            if patient.get(nk) is None:
+                holds.append("HOLD_CMV_HIGH_NKG2C_ADAPTIVE_NK_REQUIRES_GATE_0A_DONOR_PANEL_CLEARANCE")
+    if is_endo_b and patient.get("endogenous_sp1c_hlae_stabilization_verified") is False:
+        holds.append("HOLD_ENDOGENOUS_SP1C_HLAE_STABILIZATION_FAILED")
+    if patient.get("recipient_bw4_kir3dl1_educated") and not patient.get("bw4_kir3dl1_sorted_nk_lysis_cleared"):
+        holds.append("HOLD_RECIPIENT_BW4_KIR3DL1_EDUCATED_NK_REQUIRES_SORTED_KIR3DL1_NK_CLEARANCE")
+    if not autologous and high_cpra and not patient.get("exact_product_non_hla_and_sct_flow_crossmatch_negative"):
+        holds.append("HOLD_HIGH_CPRA_SENSITIZED_EXACT_PRODUCT_CROSSMATCH_REQUIRED")
+    if patient.get("cd47_sirpa_binding_compromised") is True:
+        holds.append("HOLD_CD47_SIRPA_BINDING_COMPROMISED_REQUIRES_ALTERNATIVE_STEALTH_QUALIFICATION")
+    return holds, required
+
+
+def _validate_genotype_labels(patient):
+    # These provenance labels have no closed allele vocabulary in this schema.
+    for key in ("recipient_hla_c_genotype_4digit", "recipient_kir_genotype"):
+        value = patient.get(key)
+        if value is not None and (not isinstance(value, str) or not value or value != value.strip()):
+            raise ValueError(f"{key} must be a non-empty unpadded string")
+
+
 def compile_personalized_patient_blueprint(
     patient: Dict[str, Any],
     *,
@@ -1321,6 +1402,7 @@ def compile_personalized_patient_blueprint(
     if not isinstance(patient, dict):
         raise ValueError("patient input must be a dictionary")
 
+    _validate_genotype_labels(patient)
     required_keys = (
         "patient_id",
         "ancestry",
@@ -1537,7 +1619,10 @@ def compile_personalized_patient_blueprint(
     recipient_bmi = _validate_finite_float(_get_opt(patient, "recipient_bmi_kg_m2", 24.0), "recipient_bmi_kg_m2", 10.0, 70.0)
     raw_dose_override = _get_opt(patient, "prescribed_dose_ieq", None)
     if raw_dose_override is not None:
-        prescribed_dose_ieq = int(round(_validate_finite_float(raw_dose_override, "prescribed_dose_ieq", 50000.0, 2000000.0)))
+        dose = _validate_finite_float(raw_dose_override, "prescribed_dose_ieq", 50000.0, 2000000.0)
+        if not dose.is_integer():
+            raise ValueError("prescribed_dose_ieq must be a whole number of IEQ")
+        prescribed_dose_ieq = int(dose)
         dose_source_mode = "EXPLICIT_PATIENT_PRESCRIBED_DOSE_IEQ_OVERRIDE"
     else:
         prescribed_dose_ieq = int(round(500000.0 * (recipient_bmi / 24.0)))
@@ -1545,7 +1630,7 @@ def compile_personalized_patient_blueprint(
     areal_loading_at_fixed_200cm2 = round(prescribed_dose_ieq / 200.0, 1)
     required_pouch_area_cm2_at_2500_ieq_cm2 = round(prescribed_dose_ieq / 2500.0, 2)
     required_pouch_area_cm2_at_1500_ieq_cm2 = round(prescribed_dose_ieq / 1500.0, 2)
-    modular_100cm2_omental_cassette_count_at_1500_ieq_cm2 = max(1, int(math.ceil(required_pouch_area_cm2_at_1500_ieq_cm2 / 100.0)))
+    modular_100cm2_omental_cassette_count_at_1500_ieq_cm2 = (prescribed_dose_ieq + 149999) // 150000
     actual_areal_loading_ieq_per_cm2_across_modular_cassettes = round(
         prescribed_dose_ieq / (100.0 * modular_100cm2_omental_cassette_count_at_1500_ieq_cm2), 1
     )
@@ -2030,7 +2115,7 @@ def compile_personalized_patient_blueprint(
         active_qualification_holds.append(
             "HOLD_MODERATE_KIR_NK_REQUIRES_SORTED_KIR_NKG2A_NEG_NK_OR_TRACK2_B_SCT"
         )
-    if single_200cm2_pouch_forced_without_modular_scaling and areal_loading_at_fixed_200cm2 > 1500.0:
+    if single_200cm2_pouch_forced_without_modular_scaling and prescribed_dose_ieq > 300000:
         active_qualification_holds.append(
             "HOLD_SINGLE_POUCH_AREAL_OVERLOAD_EXCEEDS_1500_IEQ_CM2_CHRONIC_CAP"
         )
@@ -2049,6 +2134,10 @@ def compile_personalized_patient_blueprint(
             "recipient APC-mediated indirect CD4+ presentation (AUDIT-REF & AUDIT-REF [DEC-050])."
         )
 
+    shared_holds, required_assays = _recipient_evidence(
+        patient, product, autologous=selected_track == "TRACK_3_PERSONALIZED_AUTOLOGOUS_PATIENT_IPSC"
+    )
+    active_qualification_holds = list(dict.fromkeys([*active_qualification_holds, *shared_holds]))
     if active_qualification_holds:
         prod_qual_status = active_qualification_holds[0]
     elif use_b_prime_sct_k4:
@@ -2065,6 +2154,7 @@ def compile_personalized_patient_blueprint(
     )
     in_silico_candidate_routing_cleared = bool(routing_holds_cleared and product_exec_ok)
     required_recipient_hazard_keys = {
+        *required_assays,
         "recipient_anti_hla_e_dsa",
         "cmv_nkg2c_adaptive_nk_fraction",
         "recipient_bw4_kir3dl1_educated",
@@ -2082,6 +2172,7 @@ def compile_personalized_patient_blueprint(
             required_recipient_hazard_keys.add("c1c2_heteroallelic_phased_longread_ddpcr_verified")
     recipient_immune_hazard_panel_explicitly_measured = (
         all(k in patient and patient.get(k) is not None for k in required_recipient_hazard_keys)
+        and not shared_holds
         and not exact_product_crossmatch_explicit_false
         and patient.get("exact_product_non_hla_and_sct_flow_crossmatch_negative") is True
         and (
@@ -2351,6 +2442,52 @@ VALID_COMPILED_TRACKS = {
 
 
 def evaluate_regimen_survival_probability(
+    patient: Dict[str, Any],
+    compiled_regimen: Dict[str, Any],
+    *,
+    loading_area_mode: str = "selected_physical_route",
+    total_burden_penalty_per_extra_100k_ieq: float = 0.0,
+) -> float:
+    """Score only a patient-bound compiler result. Scores never confer routing eligibility."""
+    if not isinstance(patient, dict) or not isinstance(compiled_regimen, dict):
+        raise ValueError("patient and compiled_regimen must be dictionaries")
+    _validate_genotype_labels(patient)
+    pvid = compiled_regimen.get("product_variant_id")
+    if not isinstance(pvid, str) or compiled_regimen.get("selected_product_id") != pvid:
+        raise ValueError("Missing or inconsistent product_variant_id and selected_product_id")
+    # Preserve the compiler's explicit Track 2 option. Only a complete, matching
+    # regimen can be scored here, even in legacy area mode.
+    mode = None
+    if pvid.startswith("ISLET1_B_SCT_"):
+        mode = "B_PRIME_SCT"
+    elif pvid.startswith("ISLET1_B2_"):
+        mode = "ENDOGENOUS_HLAC_EXPLORATORY"
+    expected = compile_personalized_patient_blueprint(patient, track2_subbank_mode=mode)
+    if compiled_regimen.keys() != expected.keys():
+        raise ValueError("Missing or unknown compiled_regimen keys")
+    block = "host_modifier_genotypes_and_dosing"
+    dosing = compiled_regimen[block]
+    if not isinstance(dosing, dict) or dosing.keys() != expected[block].keys():
+        raise ValueError("Invalid dosing block")
+    for key in ("prescribed_curative_dose_ieq", "modular_100cm2_omental_cassette_count_at_1500_ieq_cm2"):
+        if not _strict_json_equal(dosing[key], expected[block][key]):
+            raise ValueError(f"Inconsistent dosing field {key}")
+    score = _score_scenario(
+        patient, compiled_regimen, loading_area_mode=loading_area_mode,
+        total_burden_penalty_per_extra_100k_ieq=total_burden_penalty_per_extra_100k_ieq,
+    )
+    for key in (
+        "patient_id", "product_variant_id", "product_definition", "selected_fda_deployment_track",
+        "plan_architecture_prescribed", "locus1_construct_prescribed", "compiled_grna_panel",
+        "include_tyk2_p1104a_rs34536443_shield",
+    ):
+        if not _strict_json_equal(compiled_regimen[key], expected[key]):
+            raise ValueError(f"Inconsistent compiled_regimen field {key}")
+    return score
+
+
+# Private calculation for the validated API and deliberate simulation controls only.
+def _score_scenario(
     patient: Dict[str, Any],
     compiled_regimen: Dict[str, Any],
     *,
@@ -2984,13 +3121,9 @@ def evaluate_regimen_survival_probability(
     if single_200cm2_pouch_forced_eval:
         effective_areal_loading = areal_loading_single_pouch
     elif loading_area_mode == "selected_physical_route":
-        raw_mod_load = dosing_block.get("actual_areal_loading_ieq_per_cm2_across_modular_cassettes")
+        # Display fields are rounded. Only the prescribed dose and count determine loading.
         raw_mod_cassettes = dosing_block.get("modular_100cm2_omental_cassette_count_at_1500_ieq_cm2")
-        if raw_mod_load is not None:
-            effective_areal_loading = _validate_finite_float(
-                raw_mod_load, "actual_areal_loading_ieq_per_cm2_across_modular_cassettes", 50.0, 20000.0
-            )
-        elif raw_mod_cassettes is not None and not isinstance(raw_mod_cassettes, bool) and int(raw_mod_cassettes) >= 1:
+        if raw_mod_cassettes is not None and not isinstance(raw_mod_cassettes, bool) and int(raw_mod_cassettes) >= 1:
             effective_areal_loading = dose_ieq / (float(int(raw_mod_cassettes)) * 100.0)
         else:
             effective_areal_loading = areal_loading_single_pouch
@@ -3212,20 +3345,20 @@ def simulate_10000_patient_global_population_trial(
             b_cnt = 1 if has_t2 else 0
             kb_counts[f"K{k_cnt}_B{b_cnt}"] += 1
 
-            p_standard_plan_a[i] = evaluate_regimen_survival_probability(pt_rec, fixed_plan_a_regimen, loading_area_mode="legacy_fixed_200cm2")
+            p_standard_plan_a[i] = _score_scenario(pt_rec, fixed_plan_a_regimen, loading_area_mode="legacy_fixed_200cm2")
             p_personalized[i] = evaluate_regimen_survival_probability(pt_rec, compiled_reg, loading_area_mode="legacy_fixed_200cm2")
             all_pers_selected_route_bpr09.append(float(evaluate_regimen_survival_probability(pt_rec, compiled_reg, loading_area_mode="selected_physical_route")))
             # R2-DATA-14: Compute actual per-record forced 200 cm^2 single-pouch survival directly across all 10k records.
             all_pers_forced_single_200cm2_pouch.append(
                 float(
-                    evaluate_regimen_survival_probability(
+                    _score_scenario(
                         dict(pt_rec, single_200cm2_pouch_forced_without_modular_scaling=True),
                         compiled_reg,
                         loading_area_mode="selected_physical_route",
                     )
                 )
             )
-            p_ablated_control[i] = evaluate_regimen_survival_probability(pt_rec, ablated_regimen, loading_area_mode="legacy_fixed_200cm2")
+            p_ablated_control[i] = _score_scenario(pt_rec, ablated_regimen, loading_area_mode="legacy_fixed_200cm2")
             disc_factor = engineering_complexity_discount(k_cnt, b_cnt, lambda_K=engineering_parameters["lambda_K"], gamma_B=engineering_parameters["gamma_B"])
             all_pers_ranker_discounted.append(float(p_personalized[i]) * disc_factor)
             if is_pb:
@@ -3233,7 +3366,7 @@ def simulate_10000_patient_global_population_trial(
             if is_pb and isinstance(compiled_reg.get("product_definition"), dict):
                 reg_unmat = copy.deepcopy(compiled_reg)
                 reg_unmat["product_definition"]["cassette_topology"]["CD47_HLAE"] = "ABSENT"
-                p_unmat_i = float(evaluate_regimen_survival_probability(pt_rec, reg_unmat, loading_area_mode="legacy_fixed_200cm2"))
+                p_unmat_i = float(_score_scenario(pt_rec, reg_unmat, loading_area_mode="legacy_fixed_200cm2"))
             else:
                 p_unmat_i = float(p_personalized[i])
             all_unmat_b_analytic.append(p_unmat_i)
@@ -3246,12 +3379,12 @@ def simulate_10000_patient_global_population_trial(
             if _is_default_compiler and 0.48 <= k_nk_val < 0.52:
                 pt_low_kir = dict(pt_rec, nkg2a_neg_kir_educated_nk_fraction=0.35)
                 reg_a_if_unrouted = compiler_fn(pt_low_kir)
-                p_if_plan_a = float(evaluate_regimen_survival_probability(pt_rec, reg_a_if_unrouted, loading_area_mode="legacy_fixed_200cm2"))
+                p_if_plan_a = float(_score_scenario(pt_rec, reg_a_if_unrouted, loading_area_mode="legacy_fixed_200cm2"))
                 p_if_plan_b = float(p_personalized[i])
             elif _is_default_compiler and 0.42 <= k_nk_val < 0.48:
                 pt_high_kir = dict(pt_rec, nkg2a_neg_kir_educated_nk_fraction=0.50)
                 reg_b_if_routed = compiler_fn(pt_high_kir)
-                p_if_plan_b = float(evaluate_regimen_survival_probability(pt_rec, reg_b_if_routed, loading_area_mode="legacy_fixed_200cm2"))
+                p_if_plan_b = float(_score_scenario(pt_rec, reg_b_if_routed, loading_area_mode="legacy_fixed_200cm2"))
                 p_if_plan_a = float(p_personalized[i])
             else:
                 p_if_plan_b = float(p_personalized[i])
@@ -3485,7 +3618,7 @@ def simulate_10000_patient_global_population_trial(
                 if "Plan B" in c_reg["plan_architecture_prescribed"] and c_reg["include_tyk2_p1104a_rs34536443_shield"]:
                     dual_indication_count += 1
                 # R2-DATA-13: Match loading_area_mode across BOTH copula arms (eliminating +0.0504 pp area-mode asymmetry).
-                std_probs_all.append(evaluate_regimen_survival_probability(pt_c, fixed_plan_a_ref, loading_area_mode="legacy_fixed_200cm2"))
+                std_probs_all.append(_score_scenario(pt_c, fixed_plan_a_ref, loading_area_mode="legacy_fixed_200cm2"))
                 pers_probs_all.append(evaluate_regimen_survival_probability(pt_c, c_reg, loading_area_mode="legacy_fixed_200cm2"))
         std_arr_np = 100.0 * np.array(std_probs_all, dtype=np.float64)
         pers_arr_np = 100.0 * np.array(pers_probs_all, dtype=np.float64)
@@ -5404,40 +5537,30 @@ def evaluate_product_scoped_routing_and_stealth_axes_iip_0024(
     HLA-C-KIR) without allowing composite B'-SCT flags to override explicit
     component failures or cross-contaminate inapplicable products (IIP-0024; DEC-103).
     """
-    from scripts.product_contract import get_product_definition
+    if not isinstance(patient, dict):
+        raise ValueError("patient must be a dictionary")
+    if target_product_def is not None and not isinstance(target_product_def, dict):
+        raise ValueError("target_product_def must be a canonical product dictionary")
+    pvid = (target_product_def if target_product_def is not None else patient).get("product_variant_id")
+    if not isinstance(pvid, str) or any(
+        patient.get(key, pvid) != pvid for key in ("product_variant_id", "selected_product_id")
+    ):
+        raise ValueError("Missing or inconsistent product_variant_id")
+    prod = _product_contract_snapshot(str(REPO_ROOT), pvid)
+    if pvid != prod["product_variant_id"] or (
+        target_product_def is not None and not _strict_json_equal(target_product_def, prod)
+    ):
+        raise ValueError("Target must match the canonical product definition")
 
-    if target_product_def is not None:
-        prod = dict(target_product_def)
-    else:
-        raw_pvid = patient.get("product_variant_id")
-        if isinstance(raw_pvid, str) and raw_pvid.strip():
-            prod = get_product_definition(raw_pvid, root=REPO_ROOT)
-        else:
-            prod = get_product_definition("ISLET1_A4_ARM1B", root=REPO_ROOT)
-
-    pvid = str(prod["product_variant_id"])
-    is_b_sct = pvid.startswith("ISLET1_B_SCT_")
-    is_endo_b = pvid.startswith(("ISLET1_B1_", "ISLET1_B2_"))
+    holds, _ = _recipient_evidence(patient, prod)
+    is_b_sct, is_endo_b, carries_exogenous_hlae_sct = _product_axes(prod)
     is_plan_b = is_b_sct or is_endo_b
-    carries_exogenous_hlae_sct = pvid.startswith("ISLET1_A") or is_b_sct or pvid.startswith("ISLET1_Z_")
-
-    holds: List[str] = []
-    if is_b_sct:
-        if patient.get("b_prime_sct_recipient_cd8_mlc_negative") is False:
-            holds.append("HOLD_TARGET_BSCT_CD8_MLC_FAILED_OVERRIDES_COMPOSITE")
-        if patient.get("b_prime_sct_exact_product_serum_cdc_adcc_crossmatch_negative") is False:
-            holds.append("HOLD_TARGET_BSCT_SERUM_CROSSMATCH_FAILED")
-        if ("C2" in pvid or "C1C2" in pvid) and patient.get("b_prime_sct_kir2ds1_non_activation_cleared") is False:
-            holds.append("HOLD_TARGET_BSCT_KIR2DS1_NON_ACTIVATION_FAILED")
-    if carries_exogenous_hlae_sct:
-        if patient.get("exact_hlae_sct_serum_crossmatch_negative") is False:
-            holds.append("HOLD_TARGET_EXACT_HLAE_SCT_SERUM_CROSSMATCH_FAILED")
-        if patient.get("gate0a_nkg2c_adaptive_nk_cleared") is False:
-            holds.append("HOLD_TARGET_GATE0A_NKG2C_ADAPTIVE_NK_FAILED")
-    if patient.get("exact_product_non_hla_and_sct_flow_crossmatch_negative") is False:
-        holds.append("HOLD_TARGET_NON_HLA_FLOW_CROSSMATCH_FAILED")
-
+    rkir = patient.get("recipient_kir_ligand_group")
+    if rkir is not None and (not isinstance(rkir, str) or rkir.upper() not in VALID_KIR_LIGAND_GROUPS):
+        raise ValueError("Invalid recipient_kir_ligand_group")
     raw_rel = patient.get("hlac_4digit_relation")
+    if raw_rel is not None and (not isinstance(raw_rel, str) or raw_rel.strip().upper() not in _VALID_HLAC_4DIGIT_RELATIONS):
+        raise ValueError("Invalid hlac_4digit_relation")
     eff_rel = raw_rel.strip().upper() if isinstance(raw_rel, str) and raw_rel.strip() else ("UNSPECIFIED" if is_endo_b else "NOT_APPLICABLE")
     if is_endo_b and eff_rel == "UNSPECIFIED":
         holds.append("HOLD_ENDOGENOUS_HLAC_UNSPECIFIED_4DIGIT_ALLOTYPE_REQUIRES_TYPING_AND_MLC")
@@ -5466,7 +5589,6 @@ def evaluate_product_scoped_routing_and_stealth_axes_iip_0024(
             hlae_axis = False
         elif xm_val is None:
             hlae_axis = "UNKNOWN"
-            holds.append("HOLD_UNMEASURED_STEALTH_AXIS:HLAE_SCT_CROSSMATCH")
         else:
             hlae_axis = True
 
@@ -5494,6 +5616,10 @@ def evaluate_product_scoped_routing_and_stealth_axes_iip_0024(
         prod.get("execution_supported") is True
         and not str(prod.get("physical_qualification_status", "")).upper().startswith("RESEARCH")
     )
+    if is_plan_b and hlac_axis is False:
+        holds.append("HOLD_HLAC_KIR_MISMATCH")
+    if not exec_ok:
+        holds.append("HOLD_NON_EXECUTABLE_RESEARCH_OR_COMPARATOR_PRODUCT")
     return {
         "target_product_variant_id": pvid,
         "execution_supported": exec_ok,
@@ -5504,7 +5630,7 @@ def evaluate_product_scoped_routing_and_stealth_axes_iip_0024(
         },
         "active_holds": holds,
         "scheduler_routing_eligible": len(holds) == 0,
-        "clinical_release_eligible": bool(len(holds) == 0 and exec_ok and prod.get("physical_qualification_status") == "QUALIFIED"),
+        "clinical_release_eligible": False,  # Scheduler has no lot-release authority.
     }
 
 

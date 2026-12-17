@@ -33,6 +33,8 @@ REGISTRY_RELPATH = "data/protocols/blueprint_spec_registry.json"
 AUTHORITATIVE_PUBLIC_SOURCES: tuple[str, ...] = (
     "data/extracted/context_evidence_graph_v1.json",
     "data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json",
+    "data/extracted/iip0081_onull_innate_gate_and_h2_sensitivity_v0.9.1.json",
+    "data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json",
     "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json",
     "data/extracted/layer3_structural_verification_atlas.json",
     "data/extracted/phase1_megawave_receipt.json",
@@ -248,6 +250,67 @@ def _extract_ws7_43_keys(ws7: Mapping[str, Any]) -> tuple[dict[str, float], dict
     return rounded_2dp, raw_map
 
 
+# The historical model has no product-ID join to the Wave-6 B and X records.
+# Pin the complete model key. Edit counts alone do not identify a grid row.
+_HISTORICAL_LAYER1 = {
+    "B": (
+        "DESIGN_B1_HLAC_COMPARATOR", 6, 1,
+        "ALLO_HLA_C_RETAINED_SUPERDONOR_PLUS_TYK2_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+    ),
+    "X": (
+        "DESIGN_X_GRID_CHALLENGER", 4, 1,
+        "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+    ),
+}
+
+
+def _historical_layer1_comparator(key: str, ladder: Mapping[str, Any]) -> dict[str, Any]:
+    step, k, b, combination = _HISTORICAL_LAYER1[key]
+    row = ladder.get(step)
+    require(isinstance(row, Mapping) and row.get("step_id") == step
+            and row.get("combination_id") == combination
+            and type(row.get("K")) is int and row["K"] == k
+            and type(row.get("B")) is int and row["B"] == b,
+            f"Wrong historical Layer-1 identity for {key}")
+    return {
+        "model": "islet1_combinatorial_pareto_and_ladder_v0.8.0",
+        "step_id": step,
+        "combination_id": combination,
+        "K": k,
+        "B": b,
+        "layer1_grid_rank": int(row["rank"]),
+        "layer1_composite_score": _check_finite_number(row["composite_score"], f"{key}.composite"),
+        "layer1_child_score": _check_finite_number(row["child_score"], f"{key}.child"),
+        "layer1_adult_score": _check_finite_number(row["adult_score"], f"{key}.adult"),
+    }
+
+
+# WS7 has frozen ordered token lists. Inherited edits are separate metadata.
+# The later Class-0 family is a comparison only, never an alias or a re-score.
+_WS7_MODEL_BINDINGS = {
+    "D-Open-v2": ("MHC1_INTACT_AUTOLOGOUS", "ded16fdf3381cb8e0336f444512efb749e23e87c52914e4f93547d8fcda57f2b"),
+    "O-Null-v2": ("B2M_NULL_CIITA_NULL", "d9a06454dae31c2a9d662eb90c9b6823747b5b3910344b455e14eeddbaf3e8af"),
+    "X-Open-v2": ("MHC1_INTACT_HLA_C_RETAINED", "101c88593413da9d6e683f84cffd2c530ac626ee0ccd3be8f0ca2daeedcbe849"),
+    "O-miR-Open": ("MHC1_ATTENUATED_HLAG1", "b6dd6cd888e7ebf19721184655a352627aad0e953c651e47924c48c0353ed8a2"),
+    "Arm-Z-Open-EP": ("MHC1_INTACT_ALLO_EP", "8e8c154dcee2b23d24673e83bbdcf3e4af5d4b07447f23de32608465d2fc164f"),
+}
+
+
+def _ws7_inherited_identity(pid: str, tokens: list[str]) -> dict[str, Any]:
+    state, expected = _WS7_MODEL_BINDINGS[pid]
+    fingerprint = hashlib.sha256(json.dumps(tokens, separators=(",", ":")).encode()).hexdigest()
+    require(fingerprint == expected, f"WS7 construct declaration changed for {pid}")
+    return {
+        "model": "WS7_TRACK2_V2",
+        "product_id": pid,
+        "immune_state": state,
+        "declared_constructs_sha256": fingerprint,
+        "inherited_edits": ["HLA_A_KO", "HLA_B_KO", "CIITA_KO"] if pid == "X-Open-v2" else [],
+        "loci": ["OSH-1", "OSH-2"],
+        "companion_regimen": "OPEN_WEIGHTS_RELEASE_V1_3",
+    }
+
+
 def compile_registry(root: Path) -> dict[str, Any]:
     loaded: dict[str, Any] = {}
     source_sha256: dict[str, str] = {}
@@ -256,6 +319,9 @@ def compile_registry(root: Path) -> dict[str, Any]:
         loaded[rel] = obj
         source_sha256[rel] = digest
 
+    draft = loaded["data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json"]
+    require((draft["contribution_id"], draft["decision_id"], draft["date_utc"]) ==
+            ("IIP-0085", "DEC-169", "2026-12-14"), "Unexpected draft revision")
     ceg = loaded["data/extracted/context_evidence_graph_v1.json"]
     iip58 = loaded["data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json"]
     pareto = loaded["data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json"]
@@ -278,6 +344,7 @@ def compile_registry(root: Path) -> dict[str, Any]:
     require(designs_grid_total == 2160 and designs_feasible == 480 and designs_blocked == 1680, "Layer-1 grid counts diverged")
 
     ladder_by_step = {row["step_id"]: row for row in pareto["controlled_stepping_stone_ladder"]}
+    require(len(ladder_by_step) == len(pareto["controlled_stepping_stone_ladder"]), "Duplicate Layer-1 step")
     priv_rank_path = root / OPTIONAL_PRIVATE_CROSSCHECK_SOURCE
     if priv_rank_path.is_file():
         priv_rank, _ = _load_json_strict(priv_rank_path)
@@ -315,6 +382,18 @@ def compile_registry(root: Path) -> dict[str, Any]:
     ws7_3arm_marginals = ws7_earned["frozen_deliverable_earned_core_3arm"]["scenarios"]["E3_Earned_3Arm_Locked_ZD"]["arm_marginals"]
     for core_arm in ("D-Open-v2", "O-Null-v2", "X-Open-v2"):
         require(ws7_3arm_marginals[core_arm] == ws7_5arm_marginals[core_arm], f"WS7 3-arm vs 5-arm marginal mismatch on {core_arm}")
+
+    for group, baseline in (("conditional_staged_follow_on_5arm", ws7_5arm_marginals),
+                            ("frozen_deliverable_earned_core_3arm", ws7_3arm_marginals)):
+        scenarios = ws7_earned[group]["scenarios"]
+        require(len(scenarios) == 4 and {key.split("_")[0] for key in scenarios} == {"E3", "E4", "E5", "E6"},
+                f"Missing or duplicate WS7 scenario in {group}")
+        for scenario, record in scenarios.items():
+            marginals = record["arm_marginals"]
+            require(marginals.keys() == baseline.keys(), f"WS7 arm set drift in {scenario}")
+            for pid, current in marginals.items():
+                _ws7_inherited_identity(pid, current["declared_constructs"])
+                require(current["routes"] == baseline[pid]["routes"], f"WS7 route drift in {scenario}/{pid}")
 
     def _open_arm_hurdles(arm_name: str) -> tuple[list[float], float]:
         arm = ws7_5arm_marginals[arm_name]
@@ -356,7 +435,7 @@ def compile_registry(root: Path) -> dict[str, Any]:
             "declared_constructs": list(ws7_5arm_marginals["D-Open-v2"]["declared_constructs"]),
             "safe_harbors": ["OSH-1", "OSH-2"],
             "editor_chassis": "OpenFokI-Het-v1 (provisional US+global primary; 0.00 pp pre-GATE-49 lift) + Modular_6F_C2H2_ZFP_PreSelection",
-            "safety_switch": "OpenSwitch-2 (OSH1_Switch1 + OSH2_Switch2_C_Cterm; 100% human, PD4 insulated)",
+            "safety_switch": "Primary OSH1_Switch1 and secondary human-domain OpenSwitch-2 (OSH2_Switch2_C_Cterm), PD4 insulated",
             "licence_status": "Open-access provisional design-around (no Kyoto/CiRA licence required; subject to GATE-46/47/48/49 legal & Stage-0 qualification)",
             "governing_iips": ["IIP-0069", "IIP-0073", "IIP-0074", "IIP-0075", "IIP-0076"],
         },
@@ -367,7 +446,7 @@ def compile_registry(root: Path) -> dict[str, Any]:
             "track": "open",
             "tier": "tier1_locked_core",
             "anchor": "#spec-open-n",
-            "distinct_from_reference_design": "Design A / Design Y (uses fusion-free B2M/CIITA KO with zero CD47/scB2M-HLA)",
+            "distinct_from_reference_design": "Design A / Design Y (B2M/CIITA KO, no immune-cloaking fusion transgenes, retains engineered safety-switch fusions and separate listed edits)",
             "cell_origin": "allogeneic_hiPSC",
             "home_route": str(ws7_5arm_marginals["O-Null-v2"]["home"]),
             "backup_routes": [r for r in ws7_5arm_marginals["O-Null-v2"]["routes"] if r != ws7_5arm_marginals["O-Null-v2"]["home"]],
@@ -379,8 +458,8 @@ def compile_registry(root: Path) -> dict[str, Any]:
             "declared_constructs": list(ws7_5arm_marginals["O-Null-v2"]["declared_constructs"]),
             "safe_harbors": ["OSH-1", "OSH-2"],
             "editor_chassis": "OpenFokI-Het-v1 (provisional US+global primary; 0.00 pp pre-GATE-49 lift) + Modular_6F_C2H2_ZFP_PreSelection",
-            "safety_switch": "OpenSwitch-2 (OSH1_Switch1 + OSH2_Switch2_C_Cterm + OSH2_DivGuard_ONullOnly; 4-site diploid release pathway required)",
-            "licence_status": "Open-access fusion-free provisional design-around (no Kyoto/CiRA licence required; pre-G48-08 allogeneic R4-Open held)",
+            "safety_switch": "Primary OSH1_Switch1 and secondary human-domain OpenSwitch-2 (OSH2_Switch2_C_Cterm). Separate yeast FCY1-FUR1 DivGuard (OSH2_DivGuard_ONullOnly). 4-site diploid release pathway required",
+            "licence_status": "Open-access provisional design-around (no Kyoto/CiRA licence expected, Gate 46 legal review pending, pre-G48-08 allogeneic R4-Open held)",
             "governing_iips": ["IIP-0069", "IIP-0073", "IIP-0074", "IIP-0075", "IIP-0076"],
         },
         {
@@ -402,7 +481,7 @@ def compile_registry(root: Path) -> dict[str, Any]:
             "declared_constructs": list(ws7_5arm_marginals["X-Open-v2"]["declared_constructs"]),
             "safe_harbors": ["OSH-1", "OSH-2"],
             "editor_chassis": "OpenFokI-Het-v1 (provisional US+global primary; 0.00 pp pre-GATE-49 lift) + Modular_6F_C2H2_ZFP_PreSelection",
-            "safety_switch": "OpenSwitch-2 (OSH1_Switch1 + OSH2_Switch2_C_Cterm; 100% human, PD4 insulated)",
+            "safety_switch": "Primary OSH1_Switch1 and secondary human-domain OpenSwitch-2 (OSH2_Switch2_C_Cterm), PD4 insulated",
             "licence_status": "REQUIRES EXECUTED KYOTO/CiRA LICENCE AGREEMENT UNDER GATE-46 (2-arm fallback excluding X-Open-v2 is tracked separately)",
             "governing_iips": ["IIP-0069", "IIP-0073", "IIP-0074", "IIP-0075", "IIP-0076"],
         },
@@ -484,6 +563,25 @@ def compile_registry(root: Path) -> dict[str, Any]:
         },
     ]
 
+    for item in open_core_families + open_staged_followons:
+        pid = item["track2_v2_arm_id"]
+        if pid is None:  # Open-M retains its v1 identity.
+            continue
+        topology = gate_topo["arm_applicability_matrix"][item["canonical_id"]]
+        require(topology["product_id"] == topology["track2_v2_arm_id"] == pid
+                and set(item["allowed_routes"]) == set(topology["allowed_routes"]),
+                f"Topology identity/route mismatch for {pid}")
+        item["inherited_identity"] = _ws7_inherited_identity(pid, item["declared_constructs"])
+        if pid in ("O-miR-Open", "Arm-Z-Open-EP"):
+            item["identity_review"] = {
+                "status": "HOLD_UNRESOLVED_INHERITANCE" if pid == "Arm-Z-Open-EP" else "HOLD_DEFERRED_DONOR",
+                "additional_credit_pp": 0.0,
+                "comparison_model": "IIP_0085_CLASS_0",
+                "comparison_arm_id": "Arm-Z-Open" if pid == "Arm-Z-Open-EP" else "O-miR-Open",
+                "comparison_immune_branch": "B2M_NULL" if pid == "Arm-Z-Open-EP" else "MHC1_POS",
+                "comparison_regimen": "CLASS_0_BIOLOGIC_FREE",
+            }
+
     # Reference Track (6 designs: Core 3 A/B/X + Staged 3 Y/D/Z) from wave6_canonical_arm_manifest.json + Pareto + Mega-Wave.
     w6_arms = w6_manifest["arms"]
     r72_ba = r72["booking_a_portfolio_verification"]
@@ -535,10 +633,7 @@ def compile_registry(root: Path) -> dict[str, Any]:
             "allowed_routes": list(w6_arms["B"]["allowed_routes"]),
             "active_anti_fbr_coating": "Passive drug-free <= 3.5 um linear zwitterionic polymer brush (IIP-0072; GATE-40 pirfenidone retired; GATE-41 deucravacitinib Track-1 cold-storage contingency only)",
             "ins_l82i_retired_by_iip0072": True,
-            "layer1_grid_rank": int(ladder_by_step["DESIGN_B1_HLAC_COMPARATOR"]["rank"]),
-            "layer1_composite_score": _check_finite_number(ladder_by_step["DESIGN_B1_HLAC_COMPARATOR"]["composite_score"], "B.composite"),
-            "layer1_child_score": _check_finite_number(ladder_by_step["DESIGN_B1_HLAC_COMPARATOR"]["child_score"], "B.child"),
-            "layer1_adult_score": _check_finite_number(ladder_by_step["DESIGN_B1_HLAC_COMPARATOR"]["adult_score"], "B.adult"),
+            "historical_layer1_comparator": _historical_layer1_comparator("B", ladder_by_step),
         },
         {
             "canonical_id": "X",
@@ -558,10 +653,7 @@ def compile_registry(root: Path) -> dict[str, Any]:
             "allowed_routes": list(w6_arms["X"]["allowed_routes"]),
             "distinct_from_open_design": "Open-C / X-Open-v2 (Track 2 open-access arm)",
             "ins_l82i_retired_by_iip0072": True,
-            "layer1_grid_rank": int(ladder_by_step["DESIGN_X_GRID_CHALLENGER"]["rank"]),
-            "layer1_composite_score": _check_finite_number(ladder_by_step["DESIGN_X_GRID_CHALLENGER"]["composite_score"], "X.composite"),
-            "layer1_child_score": _check_finite_number(ladder_by_step["DESIGN_X_GRID_CHALLENGER"]["child_score"], "X.child"),
-            "layer1_adult_score": _check_finite_number(ladder_by_step["DESIGN_X_GRID_CHALLENGER"]["adult_score"], "X.adult"),
+            "historical_layer1_comparator": _historical_layer1_comparator("X", ladder_by_step),
         },
     ]
 
@@ -588,7 +680,7 @@ def compile_registry(root: Path) -> dict[str, Any]:
             "active_anti_fbr_coating": "Drug-free <= 3.5 um non-crosslinked linear zwitterionic polymer brush (h_weq <= 4.67 um, IIP-0072; GATE-40 pirfenidone retired; GATE-41 deucravacitinib strictly Track-1 cold-storage contingency)",
             "ins_l82i_retired_by_iip0072": True,
             "retired_legacy_comparators": [
-                "v0.8.0 hTMPK-F105Y/AZT (GATE-33 LEGACY_V080_COMPARATOR_ONLY; retired on Wave-6+ arms by IIP-0055 / GY-033)",
+                "v0.8.0 hTMPK-F105Y/AZT (GATE-33 LEGACY_V080_COMPARATOR_ONLY; historical reference only, retired by IIP-0055 / GY-033)",
                 "INS-L82I base edit (retired by IIP-0072 / DEC-154)",
                 "GATE-40 pirfenidone coating (retired by IIP-0072 / GY-040)",
             ],
@@ -617,7 +709,7 @@ def compile_registry(root: Path) -> dict[str, Any]:
             "h2_uncalibrated_conditional_sensitivity": _check_finite_number(r72_ba["design_d_h2_native_cap"], "D.h2_cap"),
             "ins_l82i_retired_by_iip0072": True,
             "retired_legacy_comparators": [
-                "v0.8.0 hTMPK-F105Y/AZT (retired by IIP-0055 / GY-033)",
+                "v0.8.0 hTMPK-F105Y/AZT (historical comparator only, IIP-0055 / GY-033)",
                 "ACTB::huEGFRt (retired by IIP-0055 / GY-033)",
                 "INS-L82I base edit (retired by IIP-0072 / DEC-154)",
             ],
@@ -655,7 +747,7 @@ def compile_registry(root: Path) -> dict[str, Any]:
             "retired_by_iip": "IIP-0055",
             "decision_id": "DEC-136",
             "graveyard_id": "GY-033",
-            "allowed_context": "Historical v0.8.0 comparator reference only (GATE-33 LEGACY_V080_COMPARATOR_ONLY); replaced by SafeCell-2.0 (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) on Wave-6+ arms and OpenSwitch-2 on Track 2 v2.",
+            "allowed_context": "Historical v0.8.0 comparator reference only (GATE-33 LEGACY_V080_COMPARATOR_ONLY). Current Reference arms A, B, X and D use a single switch, Y and Z use dual switches. The Track 2 v2 three-arm core uses OpenSwitch-2. The current assignments do not establish prior use of hTMPK on any given arm.",
         },
         {
             "component_id": "INS-L82I",
@@ -749,7 +841,7 @@ def compile_registry(root: Path) -> dict[str, Any]:
         },
         {
             "component_id": "OpenFokI-Het-v2 [US-held]",
-            "label": "OpenFokI-Het-v2 (Q531R) and Het-v3 (S446D) heterodimer FokI variants",
+            "label": "OpenFokI-Het-v2 (Q531R) and OpenFokI-Het-v3 (S446D) heterodimer FokI variants",
             "status": "US_HELD_US10975393B2_US11827900B2",
             "retired_by_iip": "IIP-0075",
             "decision_id": "DEC-157",
@@ -785,6 +877,8 @@ def compile_registry(root: Path) -> dict[str, Any]:
             "gate28a_h1_allo_locked_pct": 88.0,
         },
         "core_3design_baseline": {
+            "residual_phi": 0.0,
+            "residual_phi_scope": "H2/H3_within_shared_ceilings_fixed_AX_route",
             "modular_pct": _round2(_check_finite_number(l0_core["modular_exact"], "l0.mod")),
             "modular_exact_pct": _check_finite_number(l0_core["modular_pct"], "l0.mod4"),
             "modular_full_pct": _check_finite_number(l0_core["modular_exact"], "l0.mod_ex"),
@@ -872,10 +966,10 @@ def compile_registry(root: Path) -> dict[str, Any]:
         "versioning": {
             "baseline_schema_version": "v0.8.0",
             "baseline_release_date": "2026-11-01",
-            "latest_iip": "IIP-0083",
-            "latest_decision": "DEC-166",
-            "draft_revision": "v0.8.0-iip0083",
-            "last_updated": "2026-12-12",
+            "latest_iip": draft["contribution_id"],
+            "latest_decision": draft["decision_id"],
+            "draft_revision": "v0.8.0-" + draft["contribution_id"].replace("-", "").lower(),
+            "last_updated": draft["date_utc"],
         },
         "counts": counts,
         "design_catalog": {

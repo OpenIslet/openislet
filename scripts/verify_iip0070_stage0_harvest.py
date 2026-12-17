@@ -113,13 +113,13 @@ VALID_DEC134_VERDICTS = frozenset(
 )
 PINNED_LIVE_OPENISLET_SCRIPT_SHA256: Dict[str, str] = {
     "scripts/verify_wave7_cellgemma_2p24_rebase.py": (
-        "045ee338590a31dcde1bd7a06c47c4b6d65091c59d2d34c3a40c44ea41ff0d71"
+        "f86b70dcdf319e6d1cf8bb64c5ad5c1c99562719f9b11447f27fe8834cd6a1e8"
     ),
     "scripts/run_layer4_tissue_and_metabolic_twin.py": (
-        "67fa13aabc0c5af03b16bd52bc47306a0522cae7b21c13162f8d167a0a60c7f5"
+        "f8608c384bfddddd27c6dd3077899058eb80e889e6b79ac52ae69e8aa1b657d6"
     ),
     "scripts/evaluate_gate0v_composite_release.py": (
-        "fd0b99c4c2c3c9008bcbaf051634fda204b409b9e53944cabed1b1f1b8742397"
+        "fef787bdc3e52510d16eaedc6485f9d40dd8405909fbec842053c7061a8163d0"
     ),
 }
 PINNED_EXTRA_PUBMED_RECORDS: Dict[str, Dict[str, Any]] = {

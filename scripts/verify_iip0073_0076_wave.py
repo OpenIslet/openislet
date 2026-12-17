@@ -170,7 +170,7 @@ verification (`--mode installed --check`, zero private R&D files AND zero exclud
         (BOTH zero-drug-only `Odds.astro` paragraph #4 `364/459/11` chars with Kyoto/CiRA licence
         disclosure & Open Track pointer while banning unpaired ATG ranges, AND `OpenTrack.astro`
         primary hero `64%` / `63.71%` Tier-1 locked core with Kyoto/CiRA licence disclosure &
-        `Excludes Kyoto/CiRA (2-Arm No-X)` `61.88%` vs `67%` / `66.87%` Tier-2 follow-on,
+        `No Open-C HLA-C licence assumption (FTO-14). Kyoto/CiRA reprogramming and source-line review (FTO-07) stays open under Gate 46 (2-Arm No-X)` `61.88%` vs `67%` / `66.87%` Tier-2 follow-on,
         progress-bar binding, & Tiles 3 & 4 `phi=0.25 core` + `Gate 28-A` (`t2v2G28a3ArmAtgPhi025Exact`
         / `t2v2G28a5ArmAtgPhi025Exact`) bindings), clean two-sentence separation of unvalidated graft-model
         scenarios vs `MELD-ATG` clinical trial native beta-cell endpoint (`PMID 40976248`) in BOTH changelog
@@ -322,6 +322,16 @@ EXPECTED_STAGED_WAVE_SHA256: dict[str, str] = {
 }
 
 ARCHIVED_PORTABLE_SHA256 = "042602af9654c2dc3af08d2fe8ebc7ea09a40b3662caf5782cf540889b46e5f5"
+# Immutable DEC-167 record and separate installed publication revision.
+# The original decision did not approve the later wording. The revision adds
+# no experimental evidence, operating permission or rights clearance.
+DEC167_RECEIPT_SHA256 = "399e3bc787468cbdac078a880134aacb777fc1038fccdcd0ab22cea300b673cd"
+INSTALLED_PUBLICATION_REVISION = "publication-bindings-v2"
+PUBLICATION_DOC_PINS = {
+    "docs/IIP_0074_TRACK2_V2_OSH12_PD4_AAV6_AND_OPENSWITCH2.md": "9b617e5312983b0cfae5f089e784cc81e46ed4576b19a727ffed356e1cf8176b",
+    "docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md": "e5b0ad0cb4a72c55a4a900d07f31f0a2db30a2470c0aa626174aea4efbfc44f0",
+    "docs/WEBSITE_TRACK2_V2_DELTA_SPEC.md": "5c616efbb81c11821c8035a337b3cb07d70e207ff4025850b8cc5c365e7cb504"
+}
 DEC167_INSTALLED_PINS = {
     "docs/DEC_155_156_ENTRIES.md": "bff339efd1168697ec87178ac5fe1518c9295cff7e2d1af5d37a12b71dfa6af2",
     "docs/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md": "87ecd4ba872f07b6a39ef23c0a4df790a4cb6984e2054c6a7966e92561ad96bb",
@@ -7951,7 +7961,7 @@ def audit_opentrack_primary_hero_semantic_binding(
         "Kyoto/CiRA" in hero_ln
         and "licence" in hero_ln.lower()
         and "X-Open-v2" in hero_ln
-        and "Excludes Kyoto/CiRA (2-Arm No-X)" in hero_ln
+        and "No Open-C HLA-C licence assumption (FTO-14). Kyoto/CiRA reprogramming and source-line review (FTO-07) stays open under Gate 46 (2-Arm No-X)" in hero_ln
         and "`{t2v2NoX2ArmZdExact}%`" in hero_ln,
         f"OPENTRACK_HERO_MISSING_KYOTO_CIRA_DISCLOSURE:{hero_ln!r}",
     )
@@ -8030,6 +8040,106 @@ def audit_website_spec_five_distinct_arms(
         f"WEBSITE_SPEC_DISTINCT_FIVE_ARM_SET_MISMATCH: observed={sorted(arms_verified.keys())} != expected={sorted(EXPECTED_FIVE_ARM_NAMES)}",
     )
     return arms_verified
+
+
+def _prior_display_pairs(w7_doc: Mapping[str, Any]) -> tuple[tuple[str, float], ...]:
+    epf = w7_doc["earned_track2_v2_iip0073_0076"]
+    c3 = epf["frozen_deliverable_earned_core_3arm"]["scenarios"]
+    s5 = epf["conditional_staged_follow_on_5arm"]["scenarios"]
+    s5_sens = epf["conditional_staged_follow_on_5arm"]["sensitivities"]
+    expected_sp_pairs = (
+        ("wave7SixArmCentralModularPct", 73.5239),
+        ("track2V2Staged5ArmZeroDrugPhi025ModularPct", float(s5["E3_Staged_5Arm_FollowOn_ZD"]["phi_0p25"]["modular_pct"])),
+        ("track2V2Staged5ArmZeroDrugModularPct", float(s5["E3_Staged_5Arm_FollowOn_ZD"]["phi_0p50"]["modular_pct"])),
+        ("track2V2Staged5ArmZeroDrugLockedPct", float(s5["E3_Staged_5Arm_FollowOn_ZD"]["phi_0p50"]["locked_pct"])),
+        ("track2V2EarnedCore3ArmZeroDrugPhi025ModularPct", float(c3["E3_Earned_3Arm_Locked_ZD"]["phi_0p25"]["modular_pct"])),
+        ("track2V2EarnedCore3ArmZeroDrugModularPct", float(c3["E3_Earned_3Arm_Locked_ZD"]["phi_0p50"]["modular_pct"])),
+        ("track2V2StagedGate28A5ArmZeroDrugPhi025ModularPct", float(s5["E5_Staged_G28A_EligOnly_5Arm_ZD"]["phi_0p25"]["modular_pct"])),
+        ("track2V2Staged5ArmMeldAtgPhi025ModularPct", float(s5["E4_Staged_5Arm_FollowOn_ATG"]["phi_0p25"]["modular_pct"])),
+        ("track2V2Staged5ArmMeldAtgAeDownsidePhi025Pct", float(s5_sens["E4_AE_Downside_5Arm_ATG"]["phi_0p25"]["modular_pct"])),
+    )
+    return expected_sp_pairs
+
+
+def _verify_installed_publication_site(website_root: Path, openislet_root: Path,
+                                       w7_doc: Mapping[str, Any]) -> str:
+    """Optional check of the IIP-0085 presentation. Never select it by matching a clause.
+
+    The archived W9 fixture describes the older five-design layout. The installed
+    revision separates the Reference headline from the Open comparison. Require
+    the reviewed display sources as well as numeric parity with both receipts.
+    Pins here apply only when --check-live-website was explicitly requested.
+    """
+    def read_at(root: Path, rel: str) -> bytes:
+        path = root / rel
+        require(path.is_file() and path.resolve() == root.resolve() / rel,
+                f"INSTALLED_SITE_MISSING_OR_INDIRECT:{rel}")
+        return path.read_bytes()
+
+    ref_rel = "data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json"
+    frontier_raw = read_at(openislet_root, ref_rel)
+    require(sha256_bytes(frontier_raw) == "d0c234f1e2a12f4e931c15e02e94063fa29bb80e2ea2cf7dc893b68f1af99843",
+            "INSTALLED_SITE_FRONTIER_PIN")
+    frontier = strict_json_loads(frontier_raw)
+    locks = frontier["epistemic_locks"]
+    require(locks["live_wetlab_credit_pp"] == 0 and locks["release_authorized"] is False
+            and locks["fto_clearance_inferred"] is False, "INSTALLED_SITE_SCOPE")
+    source_pins = {
+        "src/components/Odds.astro": "4b1c0795b3bb6ec7e658a1ff9851e5d3ddf21f1f32633686bc5343278326a224",
+        "src/components/OpenTrack.astro": "9d4f744643b3757aed7fbe9f1415a197837a73a21f2c1db1fb4feb21ae830f6d",
+        "src/data/successProbability.ts": "7cb388ef10465d150160cf6b8c7e45089c11b9d466e33ede05e9aeda1c10c585",
+    }
+    sources = {}
+    for rel, pin in source_pins.items():
+        raw = read_at(website_root, rel)
+        require(sha256_bytes(raw) == pin, f"INSTALLED_SITE_DISPLAY_REVISION:{rel}")
+        sources[rel] = raw.decode("utf-8")
+    odds = sources["src/components/Odds.astro"]
+    view = sources["src/components/OpenTrack.astro"]
+    require("about</span> {wave7SixArmCentralModularVal}%" in odds
+            and "about</span> {open80ModCentralWhole}%" in view
+            and "six staged open designs reach {open80ModCentralExact}%" in view
+            and "{openStagedPhi025Exact}% on the prior five-design baseline" in view
+            and "six reference designs reach {mainHeadlineExact}%" in view,
+            "INSTALLED_SITE_LABELS")
+    sp_raw = read_at(website_root, "src/data/success-probability.json")
+    ps = strict_json_loads(sp_raw)["portfolioScenarios"]
+    lead = "V4_Lead_A20_CLU"
+    scenarios = frontier["final_three_designs"][lead]
+    central, strict = scenarios["phi_0p25"], scenarios["phi_0p50"]
+    held = frontier["eligibility_aware_five_regime_comparison"][lead]["regime_1_gins_withheld_gy036_active"]
+    ref = frontier["round4_audit_refinements"]
+    transfer = ref["h3_exponent_vs_literal_90pct_uplift"][lead]
+    stress = frontier["combined_stresses_39"]
+    no_aid = [float(x["exact_metrics"]["product_lock50_pct"]) for x in stress if x["case_id"].startswith("C05")]
+    require(len(no_aid) == 12 and len(stress) == 39, "INSTALLED_SITE_DOWNSIDES")
+    values = {
+        "SixArmStrictModularPct": strict["modular_pct"],
+        "SixArmCentralModularPct": central["modular_pct"],
+        "SixArmCentralLockedPct": central["six_home_lock_pct"],
+        "SixArmCentralFlexWmPwPct": central["wm_pw_lower_pct"],
+        "SixArmIndepSixHomeLockPct": strict["six_home_lock_pct"],
+        "SixArmFlexWmPwPct": strict["wm_pw_lower_pct"],
+        "SixArmSixHomePwCounterexamplePct": ref["pairwise_constrained_six_home_counterexamples"][lead]["six_home_pw_feasible_pct"],
+        "FiveArmGinsWithheldCentralModularPct": held["phi_0p25_central"]["modular_pct"],
+        "FiveArmGinsWithheldModularPct": held["modular_pct"],
+        "FiveArmGinsWithheldLockedPct": held["five_home_lock_pct"],
+        "NoAidLockLowPct": min(no_aid),
+        "NoAidLockHighPct": max(no_aid),
+        "StressLockFloorPct": min(float(x["exact_metrics"]["product_lock50_pct"]) for x in stress),
+        "UpliftTransferSharePct": transfer["exponent_0p90_share_of_absolute_uplift_pct"],
+        "Literal90UpliftLockPct": transfer["literal_90pct_uplift_six_home_lock_pct"],
+        "Gy043Live80LockPct": ref["gy043_live_80pct_onull_armz_h2_sensitivity"][lead]["six_home_lock_pct"],
+    }
+    expected = {"open80Class0" + key: val for key, val in values.items()}
+    expected.update(_prior_display_pairs(w7_doc))
+    require(len(expected) == 25, "INSTALLED_SITE_SCENARIO_COUNT")
+    for key, raw_pct in expected.items():
+        require(type(ps.get(key)) in (int, float) and ps[key] == round(float(raw_pct), 2),
+                f"INSTALLED_SITE_SCENARIO_MISMATCH:{key}")
+    require(sha256_bytes(sp_raw) == "8894d0bc12fd8f7ca6e4057efe880b76c4a277a7f78c3162a8967fb90a4d2399",
+            "INSTALLED_SITE_DATA_REVISION")
+    return "installed_iip0085_sources_verified (display=3/3, prior=9/9, frontier=16/16)"
 
 
 def _verify_live_website_components_v2(
@@ -8147,21 +8257,7 @@ def _verify_live_website_components_v2(
     if sp_doc is not None and w7_doc is not None:
         ps = sp_doc.get("portfolioScenarios")
         require(isinstance(ps, Mapping), "LIVE_WEBSITE_SUCCESS_PROBABILITY_MISSING_SCENARIOS")
-        epf = w7_doc["earned_track2_v2_iip0073_0076"]
-        c3 = epf["frozen_deliverable_earned_core_3arm"]["scenarios"]
-        s5 = epf["conditional_staged_follow_on_5arm"]["scenarios"]
-        s5_sens = epf["conditional_staged_follow_on_5arm"]["sensitivities"]
-        expected_sp_pairs = (
-            ("wave7SixArmCentralModularPct", 73.5239),
-            ("track2V2Staged5ArmZeroDrugPhi025ModularPct", float(s5["E3_Staged_5Arm_FollowOn_ZD"]["phi_0p25"]["modular_pct"])),
-            ("track2V2Staged5ArmZeroDrugModularPct", float(s5["E3_Staged_5Arm_FollowOn_ZD"]["phi_0p50"]["modular_pct"])),
-            ("track2V2Staged5ArmZeroDrugLockedPct", float(s5["E3_Staged_5Arm_FollowOn_ZD"]["phi_0p50"]["locked_pct"])),
-            ("track2V2EarnedCore3ArmZeroDrugPhi025ModularPct", float(c3["E3_Earned_3Arm_Locked_ZD"]["phi_0p25"]["modular_pct"])),
-            ("track2V2EarnedCore3ArmZeroDrugModularPct", float(c3["E3_Earned_3Arm_Locked_ZD"]["phi_0p50"]["modular_pct"])),
-            ("track2V2StagedGate28A5ArmZeroDrugPhi025ModularPct", float(s5["E5_Staged_G28A_EligOnly_5Arm_ZD"]["phi_0p25"]["modular_pct"])),
-            ("track2V2Staged5ArmMeldAtgPhi025ModularPct", float(s5["E4_Staged_5Arm_FollowOn_ATG"]["phi_0p25"]["modular_pct"])),
-            ("track2V2Staged5ArmMeldAtgAeDownsidePhi025Pct", float(s5_sens["E4_AE_Downside_5Arm_ATG"]["phi_0p25"]["modular_pct"])),
-        )
+        expected_sp_pairs = _prior_display_pairs(w7_doc)
         for sp_key, ws7_val in expected_sp_pairs:
             require(sp_key in ps, f"LIVE_WEBSITE_MISSING_SCENARIO_KEY:{sp_key}")
             sp_val = float(ps[sp_key])
@@ -9083,7 +9179,7 @@ def verify_morning_executive_brief(
         "OpenFokI-Het-v1",
         "US_HELD_US10975393B2_US11827900B2",
         "Kyoto/CiRA",
-        "Excludes Kyoto/CiRA (2-Arm No-X)",
+        "No Open-C HLA-C licence assumption (FTO-14). Kyoto/CiRA reprogramming and source-line review (FTO-07) stays open under Gate 46 (2-Arm No-X)",
         "13.58",
         "64.0\u201365.0",
         "<= 800 m",
@@ -9625,7 +9721,7 @@ def run_gate_w10_self_tests(
             "| Tier / Scenario | Description | Modular `P(any)` (`phi=0.50`) | `phi = 0.25` | Key Sensitivity / Downside |",
             "| :--- | :--- | :---: | :---: | :--- |",
             "| **`E0` / `E0_NoPDL1_PreG48_2R`** | Legacy -> PD-L1-free | **61.80% -> 55.72%** | **64.44% -> 58.43%** | `+R2`: **59.37%**; `+4A`: **61.72%** |",
-            "| **Tier-1 `E3_Earned_3Arm_Locked_ZD`** | Primary Zero-Drug | **63.71%** (`59.28%` lock) | **66.89%** (`61.88%` lock) | `Excludes Kyoto/CiRA (2-Arm No-X)`: **61.88%** (`64.02%`); `R4`: **63.86%** |",
+            "| **Tier-1 `E3_Earned_3Arm_Locked_ZD`** | Primary Zero-Drug | **63.71%** (`59.28%` lock) | **66.89%** (`61.88%` lock) | `No Open-C HLA-C licence assumption (FTO-14). Kyoto/CiRA reprogramming and source-line review (FTO-07) stays open under Gate 46 (2-Arm No-X)`: **61.88%** (`64.02%`); `R4`: **63.86%** |",
             "| **Tier-1 `E5_Earned_G28A_3Arm_ZD`** | Tier-1 G28A Zero-Drug | **65.00%** (`60.43%` lock) | **68.25%** (`63.07%` lock) | Fixed |",
             "| **Tier-1 `E4` / `E6` (`MELD-ATG`)** | Tier-1 MELD-ATG | **66.76% / 68.11%** | **69.53% / 70.95%** | AE: **64.18% / 65.48%** / **67.12% / 68.48%** (`+2.5`, `0.952`, `c4_u_nonO2` `0.945`, `c4_u_base` `0.935`) |",
             "| **Tier-2 `E3_Staged_5Arm_FollowOn_ZD`** | Staged Zero-Drug | **66.87%** (`64.33%` lock) | **69.94%** (`67.20%` lock) | `4A`: **66.49%** |",
@@ -10359,7 +10455,7 @@ def run_gate_w10_self_tests(
 
     # WAVE-T20: Kyoto/CiRA licence disclosure on OpenTrack.astro hero & Odds.astro p4, unqualified licence-free phrase ban across governance/spec/brief, & unpaired 66.76%-69.72% ATG rejection in Odds.astro p4
     inj_zl = "-".join(("Zero", "licence"))
-    mut_zl_spec = website_spec_text.replace("Excludes Kyoto/CiRA (2-Arm No-X)", f"{inj_zl} 2-Arm No-X", 1)
+    mut_zl_spec = website_spec_text.replace("No Open-C HLA-C licence assumption (FTO-14). Kyoto/CiRA reprogramming and source-line review (FTO-07) stays open under Gate 46 (2-Arm No-X)", f"{inj_zl} 2-Arm No-X", 1)
     require(mut_zl_spec != website_spec_text, "WAVE-T20 failed to construct unqualified licence-free website spec fixture")
     _expect_raises(
         lambda: run_gate_w9(mut_zl_spec, ws6_doc, w7_doc),
@@ -13114,16 +13210,30 @@ def execute_installed_public_verification(
     )
     receipt_file_sha = deployed_sha256["data/extracted/receipt_iip0073_0076_wave.json"]
 
-    # Cross-check deployed script, all 7 deployed wave docs, all 6 pinned upstream public artifacts, and spliced GY-041 canonical digest!
-    # Keep the original private-stage evidence byte-reconstructible. Only the
-    # installed verifier, named publication corrections, and DEC-167 upstream WS7 verifier amendment are amended.
+    # The original amendment stays in the authenticated parent, verbatim.
+    # Do not treat an old receipt as evidence for a newer publication.
+    revision = rec_body.pop("installed_revision", None)
+    deployed_verifier = deployed_sha256["scripts/verify_iip0073_0076_wave.py"]
+    require(deployed_verifier == sha256_bytes(Path(__file__).read_bytes()),
+            "INSTALLED_VERIFIER_RUNTIME_MISMATCH")
+    expected_revision = {
+        "version": INSTALLED_PUBLICATION_REVISION,
+        "parent_receipt_sha256": DEC167_RECEIPT_SHA256,
+        "installed_verifier_sha256": deployed_verifier,
+        "installed_documents": PUBLICATION_DOC_PINS,
+        "release_authorizing": False,
+    }
+    require(canonical_json_bytes(revision) == canonical_json_bytes(expected_revision),
+            "INSTALLED_REVISION_PIN_MISMATCH")
+    parent = dict(rec_body, portable_payload_sha256=sha256_bytes(canonical_json_bytes(rec_body)))
+    require(sha256_bytes(render_canonical_receipt_bytes(parent)) == DEC167_RECEIPT_SHA256,
+            "DEC167_PARENT_RECEIPT_CHANGED")
     amendment = rec_body.pop("installed_amendment", None)
-    require(isinstance(amendment, dict) and amendment == {
-        "decision": "DEC-167",
-        "installed_verifier_sha256": deployed_sha256["scripts/verify_iip0073_0076_wave.py"],
-        "installed_documents": DEC167_INSTALLED_PINS,
-        "installed_upstream_artifacts": DEC167_INSTALLED_UPSTREAM_PINS,
-    }, "INSTALLED_AMENDMENT_PIN_MISMATCH")
+    require(isinstance(amendment, dict) and amendment["decision"] == "DEC-167"
+            and amendment["installed_documents"] == DEC167_INSTALLED_PINS
+            and amendment["installed_upstream_artifacts"] == DEC167_INSTALLED_UPSTREAM_PINS,
+            "INSTALLED_AMENDMENT_PIN_MISMATCH")
+    effective_document_pins = {**DEC167_INSTALLED_PINS, **PUBLICATION_DOC_PINS}
     require(sha256_bytes(canonical_json_bytes(rec_body)) == ARCHIVED_PORTABLE_SHA256,
             "ARCHIVED_STAGE_RECEIPT_CHANGED")
     staged_hashes_in_rec = deployed_receipt["staged_wave_files_sha256"]
@@ -13132,7 +13242,7 @@ def execute_installed_public_verification(
         stg_rel = f"iip_wave_drafts/{fname}"
         staged = EXPECTED_STAGED_WAVE_SHA256[stg_rel]
         require(staged == staged_hashes_in_rec[stg_rel] and
-                deployed_sha256[inst_rel] == DEC167_INSTALLED_PINS.get(inst_rel, staged),
+                deployed_sha256[inst_rel] == effective_document_pins.get(inst_rel, staged),
                 f"INSTALLED_DOC_SHA256_MISMATCH_VS_RECEIPT_OR_PIN:{inst_rel}")
     rec_primary = deployed_receipt["gates"]["W4_cross_workstream_and_embedded_sha256_audit"]["primary_workstream_artifacts"]
     for inst_rel, stg_rel in INSTALLED_TO_STAGING_PIN_MAP.items():
@@ -13200,6 +13310,9 @@ def execute_installed_public_verification(
         "deployed_tracked_artifacts_verified_count": len(deployed_sha256),
         "deployed_receipt_portable_payload_sha256": rec_recomputed_portable,
         "deployed_receipt_file_sha256": receipt_file_sha,
+        "publication_revision": INSTALLED_PUBLICATION_REVISION,
+        "parent_receipt_sha256": DEC167_RECEIPT_SHA256,
+        "release_authorizing": False,
         "gy041_canonical_sha256_matched_receipt": True,
         "embedded_sha256_audit": embedded_audit,
     }
@@ -13232,11 +13345,8 @@ def execute_installed_public_verification(
     live_website_status = "skipped_portable_default"
     if check_live_website:
         require(website_root is not None, "--check-live-website requires a valid website checkout")
-        live_website_status = check_live_website_astro_optional(
-            website_root if website_root is not None else Path("."),
-            w9_cur_clause,
-            w9_upd_clause,
-            w7_doc=ws7_doc,
+        live_website_status = _verify_installed_publication_site(
+            website_root if website_root is not None else Path("."), openislet_root, ws7_doc,
         )
 
     # Gate W10: 27 in-memory fail-closed self-tests (zero disk writes; using parsed IIP-0075 FokI seqs)
@@ -13355,9 +13465,9 @@ def _render_summary_lines(
         ("W3", "Public Export LEAKS, LF & AST", w3_detail),
         ("W4", "Cross-Workstream & Embedded SHA-256", w4_detail),
         ("W5", "WS4 OpenFokI-Het-v1 Primary & Fusions", w5_detail),
-        ("W6", "WS3 UCSC/Het-v1/Diploid & OpenSwitch-2", f"UCSC 1b->0b 501bp pinned; OpenFokI-Het-v1; 0 inv-rep>=10bp; 4-site diploid (3-site HELD); AP1903-only + iCasp8 hold; 7+1 donors; {t2_summary_tag}; 2/2 Sw2"),
+        ("W6", "WS3 UCSC/Het-v1/Diploid & OpenSwitch-2", f"UCSC 1b->0b 501bp pinned; OpenFokI-Het-v1; 0 inv-rep>=10bp; 4-site diploid (3-site HELD); AP1903-only + iCasp8 hold; 7+1 donors; {t2_summary_tag}; 2/2 Sw2 translation identities. Public replay excludes private WS5A per-sample predictions, MD trajectories and reported crystal centre distances."),
         ("W7", "WS6 v1.7.8 & WS7 v2.14.0 Two-Tier", f"80um+80.05um slab scope/tau_n2=30m/4-phase post-cruise/ref-origin (0,0) B0 13.58um/off-center HELD; 27/27 WS7 (WS7-T27, single-round 0.9801/[65.40,71.82], 6-cell G28A dep, 32 keys, 91/85 GY-041); T1 {t1_pct:.2f}%/T2 {t2_pct:.2f}%; v1.14.0 cross-IIP; 43/43 spec"),
-        ("W8", "Option-C Negative Data & Billing", w8_detail),
+        ("W8", "Option-C Negative Data & Billing", w8_detail + ". DONTEAT 0/4 reported upstream. Public W8 checks billing arithmetic only."),
         ("W9", "Website Fixture-Pinned Spec Audit", f"43/43 §2.1 JSON; 31/31 OpenTrack vars; Odds p4={w9['odds_p4_updated_stripped_chars']}/470 (+{w9['odds_p4_headroom_chars']}, ZD+Kyoto/CiRA); hero 64%+Tiles 3/4 phi0.25 G28A; --verify-public-bundle; {w9['section_2p6_render_exempt_docs_count']} RENDER_EXEMPT_DOCS; {w9['section_2p6_tracked_artifacts_count']} files; 5/5 arms"),
         ("W10", "Fail-Closed In-Memory Self-Tests", f"{w10['passed_tests']}/{w10['total_tests']} PASS (0 disk writes)"),
     )

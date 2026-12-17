@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+from functools import lru_cache
 import importlib.util
 import json
 import math
@@ -110,6 +111,7 @@ def _sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+@lru_cache(maxsize=1)
 def _load_gate31_module():
     spec = importlib.util.spec_from_file_location(
         "openislet_gate31_co_check",
@@ -129,6 +131,7 @@ def compute_po2_trace_excursion_metrics(
     threshold_mmhg: float = 15.0,
     sensor_po2_u95_mmhg: Any = None,
     po2_se_mmhg: Any = None,
+    source_trace: Any = None,
 ) -> Dict[str, Any]:
     """
     Compute crossing durations and sampled nominal and L95 minima. The interval
@@ -137,6 +140,8 @@ def compute_po2_trace_excursion_metrics(
 
     Returns dict with `valid: bool`, `error: Optional[str]`, and metrics when valid.
     """
+    if not _is_finite_real(threshold_mmhg):
+        return {"valid": False, "error": "Invalid threshold"}
     if not isinstance(times_h, list) or not isinstance(po2_mmhg, list):
         return {"valid": False, "error": "times_h and po2_mmhg must both be lists"}
     if len(times_h) < 2 or len(times_h) != len(po2_mmhg):
@@ -227,10 +232,17 @@ def compute_po2_trace_excursion_metrics(
     lin_l95 = _piecewise_linear_sub(ts, p_low, threshold_mmhg)
     cons_upper_raw = _conservative_interval_union_sub(ts, p_low, threshold_mmhg)
 
-    canonical_bytes = json.dumps(
-        {"times_h": ts, "po2_mmhg": ps, "u95_per_pt": [round(u, 6) for u in u95_per_pt]},
-        separators=(",", ":"),
-    ).encode("utf-8")
+    # V1 bound only rounded derived uncertainties. V2 binds the original
+    # components, sensor traces, selected vector and the decision threshold.
+    if not all(math.isfinite(u) for u in u95_per_pt):
+        return {"valid": False, "error": "Non-finite derived uncertainty"}
+    version = "GATE44_TRACE_V2"
+    canonical_bytes = json.dumps({
+        "version": version, "threshold_mmhg": threshold_mmhg,
+        "times_h": times_h, "po2_mmhg": po2_mmhg,
+        "uncertainty_mode": uncertainty_mode, "sensor_po2_u95_mmhg": sensor_po2_u95_mmhg,
+        "po2_se_mmhg": po2_se_mmhg, "u95_per_pt": u95_per_pt, "source_trace": source_trace,
+    }, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
 
     return {
         "valid": True,
@@ -253,6 +265,7 @@ def compute_po2_trace_excursion_metrics(
         "max_u95_mmhg": round(max(u95_per_pt), 6),
         "samples_below_15_nominal_count": sum(1 for p in ps if p < threshold_mmhg),
         "samples_below_15_l95_count": sum(1 for p in p_low if p < threshold_mmhg),
+        "trace_digest_version": version,
         "trace_sha256": hashlib.sha256(canonical_bytes).hexdigest(),
     }
 
@@ -489,7 +502,8 @@ def evaluate_gate44_po2_excursion_cadence(
     else:
         resolved_product_id = default_pid_by_design.get(str(design), "")
 
-    p05_lot_bound = parent_lot_norm
+    p05_lot_bound = None
+    p05_provenance = "INVALID"
     if "p05_lot_id" in payload:
         raw_p05_lot = payload["p05_lot_id"]
         if not isinstance(raw_p05_lot, str) or not raw_p05_lot.strip():
@@ -500,6 +514,13 @@ def evaluate_gate44_po2_excursion_cadence(
             hard_stops.append(f"FAIL_DEC148_P05_LOT_ID_MISMATCH:p05={raw_p05_lot!r},parent={parent_lot_norm!r}")
         else:
             p05_lot_bound = raw_p05_lot
+            p05_provenance = "EXPLICIT"
+    elif run_gate31_co_check:
+        holds.insert(0, "HOLD_MISSING_P05_LOT_ID")
+        p05_provenance = "MISSING"
+    else:
+        p05_lot_bound = parent_lot_norm
+        p05_provenance = "INFERRED_DIAGNOSTIC_ONLY"
     if "obs_p05_microbead_volume_d99_um" in payload:
         p05_d99 = payload["obs_p05_microbead_volume_d99_um"]
         g31_d99 = payload.get("obs_microbead_volume_d99_um")
@@ -536,17 +557,17 @@ def evaluate_gate44_po2_excursion_cadence(
 
         # 4. Integration method & conservative rounding direction
         integ_method = trace.get("integration_method")
-        if integ_method not in set(req["allowed_integration_methods"]):
+        if not isinstance(integ_method, str) or integ_method not in set(req["allowed_integration_methods"]):
             holds.append(f"HOLD_DEC148_INTEGRATION_OR_ROUNDING_POLICY_INVALID:integration_method={integ_method!r}")
         round_dir = trace.get("rounding_direction")
-        if round_dir not in set(req["allowed_rounding_directions"]):
+        if not isinstance(round_dir, str) or round_dir not in set(req["allowed_rounding_directions"]):
             holds.append(f"HOLD_DEC148_INTEGRATION_OR_ROUNDING_POLICY_INVALID:rounding_direction={round_dir!r}")
 
         # 5. Trace source declaration (measured required for release; model-derived allowed non-releasing with branch parity)
         src_cls = trace.get("trace_source_class")
-        if src_cls not in set(req["allowed_trace_source_classes"]):
+        if not isinstance(src_cls, str) or src_cls not in set(req["allowed_trace_source_classes"]):
             holds.append(f"HOLD_DEC148_TRACE_SOURCE_UNDECLARED_OR_INVALID:trace_source_class={src_cls!r}")
-        elif src_cls not in set(req["release_authorizing_trace_source_classes"]):
+        elif not isinstance(src_cls, str) or src_cls not in set(req["release_authorizing_trace_source_classes"]):
             holds.append(
                 f"HOLD_DEC148_MODEL_DERIVED_TRACE_NON_RELEASING:trace_source_class={src_cls!r} "
                 "(measured whole-assembly optode trace required for Stage-0 lot release)"
@@ -582,7 +603,7 @@ def evaluate_gate44_po2_excursion_cadence(
         )
         adjudication_po2_vec = trace.get("po2_mmhg")
         diag["multisite_recomputed_min_used"] = False
-        if site_cls not in set(coord_pol["allowed_site_classes"]):
+        if not isinstance(site_cls, str) or site_cls not in set(coord_pol["allowed_site_classes"]):
             holds.append(f"HOLD_DEC148_PO2_MEASUREMENT_SITE_NON_WORST_FACE:site={site_cls!r}")
         else:
             if site_cls == "MULTI_SITE_TISSUE_BAND_WORST_FACE_MIN_TRACE":
@@ -685,8 +706,19 @@ def evaluate_gate44_po2_excursion_cadence(
             threshold_mmhg=float(req["sub_15mmhg_threshold_mmhg"]),
             sensor_po2_u95_mmhg=trace.get("sensor_po2_u95_mmhg"),
             po2_se_mmhg=trace.get("po2_se_mmhg"),
+            source_trace=trace,
         )
         diag["trace_metrics"] = metrics
+        # Preserve the exact inputs required for the consumer's independent
+        # diagnostic replay. Snapshot them so later edits cannot mutate a receipt.
+        diag["trace_replay"] = json.loads(json.dumps({
+            key: payload[key] for key in (
+                "lot_id", "design_family", "product_route_id", "reconciled_slab_geometry_mode",
+                "obs_po2_below_15mmhg_cumulative_h", "obs_po2_min_mmhg", "po2_trace",
+                "obs_cao2_release_half_life_h", "obs_hour0_to_24h_o2_delivery_ratio",
+                "p05_lot_id",
+            ) if key in payload
+        }, allow_nan=False))
         if not metrics.get("valid"):
             holds.append(f"HOLD_DEC148_PO2_TRACE_MISSING_OR_MALFORMED:{metrics.get('error')}")
         else:
@@ -794,7 +826,9 @@ def evaluate_gate44_po2_excursion_cadence(
     hard_stops = list(dict.fromkeys(hard_stops))
     holds = list(dict.fromkeys(holds))
 
-    common_meta: Dict[str, Any] = {}
+    common_meta: Dict[str, Any] = {
+        "p05_lot_id": p05_lot_bound, "p05_lot_id_provenance": p05_provenance,
+    }
     if parent_lot_norm:
         common_meta["lot_id"] = parent_lot_norm
     if resolved_product_id:
@@ -863,7 +897,6 @@ def evaluate_gate44_po2_excursion_cadence(
         "gate31_co_check_executed": True,
         "gate31_co_check_passed": gate31_co_check_passed,
         "release_authorizing": bool(gate31_co_check_passed),
-        "p05_lot_id": p05_lot_bound,
         "gate31_lot_id": parent_lot_norm,
         "hard_stops": [],
         "holds": [],
@@ -872,7 +905,7 @@ def evaluate_gate44_po2_excursion_cadence(
 
 
 def build_reference_passing_gate44_lot() -> Dict[str, Any]:
-    """Reference Route 1 Design X lot clearing both GATE-31 (DEC-134) and GATE-44 (DEC-148)."""
+    """Historical synthetic control. Trace passes in isolation, measured geometry remains held."""
     g31 = _load_gate31_module()
     base = dict(g31._reference_dec134_stage0_release_lot_fixture())
     # Hourly measured worst-face trace modeled on the passing 68 h / 1.00x 60 h control
@@ -885,6 +918,7 @@ def build_reference_passing_gate44_lot() -> Dict[str, Any]:
     # Shift exact minimum to 16.65 so with u95=0.50, min_po2_l95 == 16.15 matches DEC-134 fixture
     min_raw = min(ps)
     ps = [round(p - min_raw + 16.65, 4) for p in ps]
+    base["p05_lot_id"] = base["lot_id"]
     base["obs_po2_below_15mmhg_cumulative_h"] = 0.0
     base["obs_po2_min_mmhg"] = 16.15
     base["po2_trace"] = {
@@ -916,13 +950,17 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
 
     base = build_reference_passing_gate44_lot()
 
-    # T01: Reference Route 1 Design X lot passes both GATE-31 and GATE-44
-    r1 = evaluate_gate44_po2_excursion_cadence(base, side_contract)
-    _rec("T01_reference_route1_design_x_passes", r1["exit_code"] == 0 and r1["release_authorizing"] is True, r1["verdict"])
+    def geometry_only(result: Dict[str, Any]) -> bool:
+        return (result["exit_code"] == 2 and result["holds"] == [g31.GEOMETRY_HOLD]
+                and result["release_authorizing"] is False and result["hard_stops"] == [])
 
-    # T02: Reference Route 1 Design A lot passes
+    # The trace control clears cadence independently of the standing geometry hold.
+    r1 = evaluate_gate44_po2_excursion_cadence(base, side_contract)
+    _rec("T01_reference_route1_design_x_passes", geometry_only(r1), r1["verdict"])
+
+    # T02: Reference Route 1 Design A trace clears cadence only
     r2 = evaluate_gate44_po2_excursion_cadence({**base, "design_family": "A"}, side_contract)
-    _rec("T02_reference_route1_design_a_passes", r2["exit_code"] == 0 and r2["release_authorizing"] is True, r2["verdict"])
+    _rec("T02_reference_route1_design_a_passes", geometry_only(r2), r2["verdict"])
 
     # T03: Non-CaO2 Design B/Z and Design X Route 2 cleanly return NOT_APPLICABLE_NON_CAO2_ROUTE
     r3b = evaluate_gate44_po2_excursion_cadence({"design_family": "B", "product_route_id": "ROUTE2_ZERO_CAO2_DESIGN_B"}, side_contract)
@@ -943,11 +981,11 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
     r4 = evaluate_gate44_po2_excursion_cadence(legacy_bare, side_contract)
     _rec(
         "T04_legacy_bare_scalar_blocked_by_gate44",
-        legacy_g31["component_qualification_passed"] is True
+        legacy_g31["component_qualification_passed"] is False and geometry_only(legacy_g31)
         and legacy_g31["release_authorizing"] is False
         and r4["exit_code"] == 2
         and r4["release_authorizing"] is False
-        and r4["verdict"] == "HOLD_DEC148_PO2_TRACE_MISSING_OR_MALFORMED",
+        and any("HOLD_DEC148_PO2_TRACE_MISSING_OR_MALFORMED" in h for h in r4["holds"]),
         f"legacy_g31={legacy_g31['verdict']} -> gate44={r4['verdict']}",
     )
 
@@ -957,6 +995,10 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
     daily_64_80 = dict(base)
     daily_64_80["obs_cao2_release_half_life_h"] = 64.0
     daily_64_80["obs_hour0_to_24h_o2_delivery_ratio"] = 0.80
+    daily_64_80["o2_delivery_basis"] = {
+        **base["o2_delivery_basis"],
+        "cumulative_mmol": [0.0, 0.80 * g31.NOMINAL_24H_MMOL, 0.31 * g31.GROSS_72H_MMOL],
+    }
     daily_64_80["obs_paired_blocks"] = [
         {"limited_h": 62.0, "open_sink_h": 44.5},
         {"limited_h": 63.2, "open_sink_h": 45.8},
@@ -979,7 +1021,7 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
     r5 = evaluate_gate44_po2_excursion_cadence(daily_64_80, side_contract)
     _rec(
         "T05_fvm_interior_64h_0p80_daily_decimation_blocked",
-        legacy_daily["component_qualification_passed"] is True
+        legacy_daily["component_qualification_passed"] is False and geometry_only(legacy_daily)
         and legacy_daily["release_authorizing"] is False
         and r5["exit_code"] == 2
         and r5["release_authorizing"] is False
@@ -1156,7 +1198,7 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
     r15f = evaluate_gate44_po2_excursion_cadence(ms_mean_lot, side_contract)
     _rec(
         "T15_multisite_pointwise_min_passes_spatial_mean_blocked",
-        r15p["exit_code"] == 0 and r15f["exit_code"] == 2,
+        geometry_only(r15p) and r15f["exit_code"] == 2 and len(r15f["holds"]) > 1,
         f"min={r15p['verdict']}, mean={r15f['verdict']}",
     )
 
@@ -1224,11 +1266,13 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
     # T22: Canonical FIXED_350UM_2X105UM_BANDS mode accepts |z|=85 um and rejects |z|=105 um; missing slab mode fails closed
     lot_350_ok = dict(
         base,
+        product_route_id="ROUTE_1_CAO2_350UM_COMPRESSED_PLANAR_BARRIER",
         reconciled_slab_geometry_mode="FIXED_350UM_2X105UM_BANDS",
         po2_trace={**base["po2_trace"], "measurement_coordinate_z_um": -85.0},
     )
     lot_350_bad_z = dict(
         base,
+        product_route_id="ROUTE_1_CAO2_350UM_COMPRESSED_PLANAR_BARRIER",
         reconciled_slab_geometry_mode="FIXED_350UM_2X105UM_BANDS",
         po2_trace={**base["po2_trace"], "measurement_coordinate_z_um": 105.0},
     )
@@ -1239,7 +1283,7 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
     r22_miss = evaluate_gate44_po2_excursion_cadence(lot_no_slab, side_contract, run_gate31_co_check=False)
     _rec(
         "T22_fixed_350um_slab_mode_and_no_silent_default",
-        r22_ok["exit_code"] == 0 and r22_bad["exit_code"] == 2 and r22_miss["exit_code"] == 2,
+        geometry_only(r22_ok) and r22_bad["exit_code"] == 2 and any("NON_WORST_FACE" in h for h in r22_bad["holds"]) and r22_miss["exit_code"] == 2,
         f"350_ok={r22_ok['exit_code']}, 350_bad_z={r22_bad['exit_code']}, missing={r22_miss['exit_code']}",
     )
 
@@ -1296,7 +1340,7 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
     r24_fail = evaluate_gate44_po2_excursion_cadence(lot_over_4h, side_contract)
     _rec(
         "T24_exact_4p0h_cap_boundary_pass_vs_5p0h_hard_stop",
-        r24_pass["exit_code"] == 0
+        geometry_only(r24_pass)
         and r24_pass["diagnostics"]["trace_metrics"]["conservative_upper_bound_h"] == 4.0
         and r24_fail["exit_code"] == 3
         and r24_fail["diagnostics"]["trace_metrics"]["conservative_upper_bound_h"] == 5.0,
@@ -1464,10 +1508,8 @@ def run_self_tests(side_contract: Dict[str, Any]) -> List[Dict[str, Any]]:
         and r31_10_up["exit_code"] == 3
         and r31_10_up["release_authorizing"] is False
         and any("BREACHES_10MMHG_HARD_FLOOR" in h for h in r31_10_up["hard_stops"])
-        and r31_15_dn["exit_code"] == 0
-        and r31_15_dn["release_authorizing"] is True
-        and r31_10_dn["exit_code"] == 0
-        and r31_10_dn["release_authorizing"] is True,
+        and geometry_only(r31_15_dn)
+        and geometry_only(r31_10_dn),
         f"15_up={r31_15_up['exit_code']}, 10_up={r31_10_up['exit_code']}, 15_dn={r31_15_dn['exit_code']}, 10_dn={r31_10_dn['exit_code']}",
     )
 

@@ -2594,7 +2594,10 @@ def _extract_dec_from_cell_threshold(threshold_str: str, pattern: str, label: st
 
 # Updated from da7f53e8... (114/148) -> 2377b9ca... (121/148) after community #36-#40 + Wave-5 Ring-1 expansion (604->642) refreshed Layer-2 atlas;
 # Playbook §4.1.20 canonical body SHA (e3fb5ec7...) & frozen IIP-0035 JSON (9361b7ba...) remain 0-byte unchanged.
-EXPECTED_PLAYBOOK_LAYER_SCOPE_BODY_SHA256 = "a7c7a27c7d6e28f22d0c131d61debcc627387c0720d0e75aa7d13a352041324c"
+# The earlier generated footer remains evidence for the archived side contracts.
+HISTORICAL_EXPECTED_PLAYBOOK_LAYER_SCOPE_BODY_SHA256 = "a7c7a27c7d6e28f22d0c131d61debcc627387c0720d0e75aa7d13a352041324c"
+# Only the Layer 2 status and Layer 5 scope disclosures changed. §4.1.20 stays pinned separately.
+EXPECTED_PLAYBOOK_LAYER_SCOPE_BODY_SHA256 = "087422b5615ce7c767bbf9de69de3871eaa9a699619f78c33645d6bab53c708a"
 
 
 def _strict_typed_equal(a: Any, b: Any) -> bool:
@@ -2678,6 +2681,11 @@ def _verify_playbook_sec4120(
     if len(_ls_matches_eof) > 1:
         raise ValueError(f"Duplicate OPENISLET_CURRENT_LAYER_SCOPE footers ({len(_ls_matches_eof)}) after Playbook §4.1.20")
     if len(_ls_matches_eof) == 1:
+        # Counting complete pairs alone misses orphan markers and duplicate blocks before §4.1.20.
+        if any(pb_norm.count(marker) != 1 for marker in (
+            "<!-- OPENISLET_CURRENT_LAYER_SCOPE -->", "<!-- OPENISLET_CURRENT_LAYER_SCOPE_END -->"
+        )):
+            raise ValueError("Duplicate or unpaired OPENISLET_CURRENT_LAYER_SCOPE marker in Playbook")
         _ls_m = _ls_matches_eof[0]
         _ls_body = _ls_m.group(1)
         if re.search(r"(?m)^[ ]{0,3}#{1,6}\s", _ls_body):

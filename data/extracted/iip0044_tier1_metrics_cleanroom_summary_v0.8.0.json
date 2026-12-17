@@ -1418,8 +1418,8 @@
         "registered_gates": [
           {
             "gate": "Protenix-v1 4-Seed Native WT15 (>=0.60)",
-            "threshold": "12/12 b_pep >= 0.60 on HLA-DQ8 + native InsB:9-23 (0-clash guardrail tracked)",
-            "observed": "12/12 (0.8713-0.8865, mean 0.8792; all-atom pLDDT 90.9-91.9 / CA 93.4-94.3; WT12 0.8615; clash caveat: 9/12 clash-free, 3/12 carry 1-4 clashes <2.0 A [s202_s0=1, s202_s1=4, s404_s0=1])",
+            "threshold": "Historical score only: 12/12 b_pep >= 0.60. Unscored criterion: max_clashes_lt_2A=0.",
+            "observed": "12/12 (0.8713-0.8865, mean 0.8792; all-atom pLDDT 90.9-91.9 / CA 93.4-94.3; WT12 0.8615; max_clashes_lt_2A=0 unscored, 1/1 selected best pose clash-free, 9/12 clash-free, 3/12 carry 1-4 clashes <2.0 A [s202_s0=1, s202_s1=4, s404_s0=1])",
             "result": "PASS",
             "verdict_verification_basis": "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS"
           },
@@ -1489,7 +1489,7 @@
           {
             "gate": "Explicit-Solvent 10 ns OpenMM 8.6.1 MD (n=1)",
             "threshold": "WT15 RMSD <= 3.5 A & pep ret >= 70%; matched CLIP1 destabilized",
-            "observed": "WT15 FAIL (pass_md_gate: false): vs_input 2.59 A / post-eq 2.75 A, 122 live pep contacts at 10 ns, last-quarter retention 67.2% (-2.8% hairline miss). Matched CLIP1 NEG actually scores pass_md_gate: true (post-eq 2.53 A, internal 1.71 A, retention 72.6%, 131 live contacts — outperforming WT15 post-eq; start graft carried 30 clashes <2 A driving 3.42 A vs-input bounce, then kinetically trapped over 10 ns)",
+            "observed": "WT15 FAIL (pass_md_gate: false): vs_input 2.59 A / post-eq 2.75 A, 122 live pep contacts at 10 ns, last 25 frames averaged 67.2%, 2.8 percentage points (4.0% relative) below the 70.0% cutoff. The final frame alone was 70.0%. Matched CLIP1 NEG scores pass_md_gate: true (post-eq 2.53 A, internal 1.71 A, last 25 frames averaged 72.56%, 131 live contacts — outperforming WT15 post-eq; start graft carried 30 clashes <2 A driving 3.42 A vs-input bounce, then kinetically trapped over 10 ns)",
             "result": "FAIL",
             "verdict_verification_basis": "LOCALLY_RECOMPUTED_FROM_STRUCTURED_METRICS"
           }

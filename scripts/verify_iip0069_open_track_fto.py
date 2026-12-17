@@ -153,6 +153,34 @@ PRODUCT_ALLOWED_TARGET_ARMS: Mapping[str, FrozenSet[str]] = {
     "Arm-Z-Open-EP": frozenset({"Arm-Z-Open-EP"}),
 }
 
+# A WS7 model key binds an existing frozen declaration, never a donor sequence.
+# Hash the ordered token list separately from inherited identity metadata.
+WS7_V2_IDENTITY = {
+    "D-Open-v2": ("MHC1_INTACT_AUTOLOGOUS", "ded16fdf3381cb8e0336f444512efb749e23e87c52914e4f93547d8fcda57f2b"),
+    "O-Null-v2": ("B2M_NULL_CIITA_NULL", "d9a06454dae31c2a9d662eb90c9b6823747b5b3910344b455e14eeddbaf3e8af"),
+    "X-Open-v2": ("MHC1_INTACT_HLA_C_RETAINED", "101c88593413da9d6e683f84cffd2c530ac626ee0ccd3be8f0ca2daeedcbe849"),
+    "O-miR-Open": ("MHC1_ATTENUATED_HLAG1", "b6dd6cd888e7ebf19721184655a352627aad0e953c651e47924c48c0353ed8a2"),
+    "Arm-Z-Open-EP": ("MHC1_INTACT_ALLO_EP", "8e8c154dcee2b23d24673e83bbdcf3e4af5d4b07447f23de32608465d2fc164f"),
+}
+DEFERRED_V2_PRODUCTS = frozenset({"O-miR-Open", "Arm-Z-Open-EP"})
+OPEN_WEIGHTS_V13 = "OPEN_WEIGHTS_RELEASE_V1_3"
+FORBIDDEN_SHIELD = "SHIELD_V3_WAVE2"
+CLASS0 = "CLASS_0_BIOLOGIC_FREE"
+
+
+def _inherited_identity(product_id: str) -> dict[str, Any]:
+    state, fingerprint = WS7_V2_IDENTITY[product_id]
+    return {
+        "model": "WS7_TRACK2_V2",
+        "product_id": product_id,
+        "immune_state": state,
+        "declared_constructs_sha256": fingerprint,
+        "inherited_edits": ["HLA_A_KO", "HLA_B_KO", "CIITA_KO"] if product_id == "X-Open-v2" else [],
+        "loci": ["OSH-1", "OSH-2"],
+        "companion_regimen": OPEN_WEIGHTS_V13,
+    }
+
+
 PRODUCT_ALLOWED_CONSTRUCT_IDS: Mapping[str, FrozenSet[str]] = {
     "ISLET1_OPEN_DOPEN_V1": frozenset({
         "DOPEN_ACTB_ICASP8_CXCL10_SERPINB9_V1",
@@ -167,21 +195,7 @@ PRODUCT_ALLOWED_CONSTRUCT_IDS: Mapping[str, FrozenSet[str]] = {
     "ISLET1_OPEN_ONULL_V1": frozenset({
         "ONULL_ACTB_ICASP9_B2M_CIITA_KO_CXCL10_SERPINB9_V1",
     }),
-    "D-Open-v2": frozenset({
-        "DOPEN_V2_OPENSWITCH2_CXCL10_SERPINB9_V2",
-    }),
-    "O-Null-v2": frozenset({
-        "ONULL_V2_OPENSWITCH2_B2M_CIITA_KO_CXCL10_SERPINB9_V2",
-    }),
-    "X-Open-v2": frozenset({
-        "XOPEN_V2_OPENSWITCH2_HLAA_HLAB_SEQKO_SP1C_CXCL10_SERPINB9_V2",
-    }),
-    "O-miR-Open": frozenset({
-        "OMIR_OPEN_V2_OPENSWITCH2_B2M_CIITA_KO_MIR_V2",
-    }),
-    "Arm-Z-Open-EP": frozenset({
-        "ARMZ_OPEN_EP_V2_OPENSWITCH2_B2M_CIITA_KO_ENSC_V2",
-    }),
+    **{pid: frozenset({f"WS7_V2:{pid}"}) for pid in WS7_V2_IDENTITY},
 }
 
 # Variant-specific 1:1 construct -> canonical edited loci binding (separates D-Open lead ACTB::iCasp8 vs TBP::iCasp9 comparator!)
@@ -209,33 +223,7 @@ CONSTRUCT_CANONICAL_EDITED_LOCI: Mapping[str, tuple[str, ...]] = {
         "chr16:CIITA_KO",
         "chr4:CXCL10_KI(SERPINB9)",
     ),
-    "DOPEN_V2_OPENSWITCH2_CXCL10_SERPINB9_V2": (
-        "chr7:ACTB_3UTR_OpenSwitch2",
-        "chr4:CXCL10_KI(SERPINB9)",
-    ),
-    "ONULL_V2_OPENSWITCH2_B2M_CIITA_KO_CXCL10_SERPINB9_V2": (
-        "chr7:ACTB_3UTR_OpenSwitch2",
-        "chr15:B2M_KO",
-        "chr16:CIITA_KO",
-        "chr4:CXCL10_KI(SERPINB9)",
-    ),
-    "XOPEN_V2_OPENSWITCH2_HLAA_HLAB_SEQKO_SP1C_CXCL10_SERPINB9_V2": (
-        "chr7:ACTB_3UTR_OpenSwitch2",
-        "chr6:HLA-A_HLA-B_SEQ_KO_SP1C",
-        "chr4:CXCL10_KI(SERPINB9)",
-    ),
-    "OMIR_OPEN_V2_OPENSWITCH2_B2M_CIITA_KO_MIR_V2": (
-        "chr7:ACTB_3UTR_OpenSwitch2",
-        "chr15:B2M_KO",
-        "chr16:CIITA_KO",
-        "chr4:CXCL10_KI(SERPINB9_miR)",
-    ),
-    "ARMZ_OPEN_EP_V2_OPENSWITCH2_B2M_CIITA_KO_ENSC_V2": (
-        "chr7:ACTB_3UTR_OpenSwitch2",
-        "chr15:B2M_KO",
-        "chr16:CIITA_KO",
-        "chr4:CXCL10_KI(SERPINB9)",
-    ),
+    **{f"WS7_V2:{pid}": ("OSH-1", "OSH-2") for pid in WS7_V2_IDENTITY},
 }
 
 PRODUCT_DEFAULT_CONSTRUCT_ID: Mapping[str, str] = {
@@ -243,11 +231,7 @@ PRODUCT_DEFAULT_CONSTRUCT_ID: Mapping[str, str] = {
     "ISLET1_OPEN_OHAPLO_V1": "OHAPLO_TBP_ICASP9_CXCL10_SERPINB9_V1",
     "ISLET1_OPEN_XOPEN_V1": "XOPEN_ACTB_ICASP9_HLAA_HLAB_SEQKO_SP1C_CXCL10_SERPINB9_V1",
     "ISLET1_OPEN_ONULL_V1": "ONULL_ACTB_ICASP9_B2M_CIITA_KO_CXCL10_SERPINB9_V1",
-    "D-Open-v2": "DOPEN_V2_OPENSWITCH2_CXCL10_SERPINB9_V2",
-    "O-Null-v2": "ONULL_V2_OPENSWITCH2_B2M_CIITA_KO_CXCL10_SERPINB9_V2",
-    "X-Open-v2": "XOPEN_V2_OPENSWITCH2_HLAA_HLAB_SEQKO_SP1C_CXCL10_SERPINB9_V2",
-    "O-miR-Open": "OMIR_OPEN_V2_OPENSWITCH2_B2M_CIITA_KO_MIR_V2",
-    "Arm-Z-Open-EP": "ARMZ_OPEN_EP_V2_OPENSWITCH2_B2M_CIITA_KO_ENSC_V2",
+    **{pid: f"WS7_V2:{pid}" for pid in WS7_V2_IDENTITY},
 }
 
 PRODUCT_EXPECTED_HLA_POLICY: Mapping[str, str] = {
@@ -258,8 +242,8 @@ PRODUCT_EXPECTED_HLA_POLICY: Mapping[str, str] = {
     "D-Open-v2": "AUTOLOGOUS_SELF_HLA",
     "O-Null-v2": "UNIVERSAL_HLA_NULL_B2M_CIITA_KO",
     "X-Open-v2": "SP1C_HLA_C_RETAINED_HLA_AB_SEQ_KO",
-    "O-miR-Open": "UNIVERSAL_HLA_NULL_B2M_CIITA_KO",
-    "Arm-Z-Open-EP": "UNIVERSAL_HLA_NULL_B2M_CIITA_KO",
+    "O-miR-Open": "MHC1_ATTENUATED_HLAG1",
+    "Arm-Z-Open-EP": "MHC1_INTACT_ALLO_EP",
 }
 
 ALLOWED_TRACK2_ROUTES: FrozenSet[str] = frozenset({"R3P-Open", "R4", "R2-Open", "R4-Open", "4A-OpenV3"})
@@ -400,7 +384,8 @@ ALLOWED_POLICY_SCREEN_KEYS: FrozenSet[str] = frozenset({
     "stacks_iip0064_on_coated_or_shield",
     "claims_ohaplo_global_equity_without_dopen_or_kir",
     "ohaplo_claimed_zero_is_h2",
-    "uses_islet_shield",
+    "companion_regimen",
+    "inherited_identity",
     "dual_switch_qualified",
 })
 
@@ -2125,7 +2110,10 @@ def _validate_product_hla_context(prod_id: str, hla_c_allele: Any, hla_context: 
             or hla_context.get("kir_c1_c2_group") != GOVERNED_HLAC_ALLELE_KIR_MAP[hla_c_allele]
         ):
             return _fail_result("FAIL_GATE46_HLA_CONTEXT_MISMATCH", product_id=prod_id)
-    elif prod_id in ("ISLET1_OPEN_ONULL_V1", "O-Null-v2", "O-miR-Open", "Arm-Z-Open-EP"):
+    elif prod_id in DEFERRED_V2_PRODUCTS:
+        if set(hla_context) != {"policy", "hla_c_allele"} or hla_c_allele != "UNRESOLVED_DEFERRED":
+            return _fail_result("FAIL_GATE46_HLA_CONTEXT_MISMATCH", product_id=prod_id)
+    elif prod_id in ("ISLET1_OPEN_ONULL_V1", "O-Null-v2"):
         if set(hla_context.keys()) != {"policy", "hla_c_allele"} or hla_c_allele != "HLA_CLASS_I_II_NULL":
             return _fail_result("FAIL_GATE46_HLA_CONTEXT_MISMATCH", product_id=prod_id)
     else:
@@ -2232,7 +2220,6 @@ def evaluate_track2_policy_and_hla_screen(
         "uses_sec287c_for_product_exemption",
         "stacks_iip0064_on_coated_or_shield",
         "claims_ohaplo_global_equity_without_dopen_or_kir",
-        "uses_islet_shield",
         "dual_switch_qualified",
     )
     for bf in bool_flags:
@@ -2272,13 +2259,32 @@ def evaluate_track2_policy_and_hla_screen(
             counsel_clearance_provenance_verified=False,
             reason="active_ccl22_declaration_requires_authenticated_post_counsel_gate46_fto_legal_evidence",
         )
-    if not spec["uses_islet_shield"]:
-        return _fail_result("FAIL_GATE46_REQUIRED_SHIELD_COMPANION_OMITTED")
+    # The Class-0 frontier is separately versioned. Neither it nor a bare
+    # boolean can attest the WS7 companion declaration.
+    regimen = spec.get("companion_regimen")
+    if regimen == FORBIDDEN_SHIELD:
+        return _fail_result("FAIL_GATE46_SHIELD_V3_WAVE2_FORBIDDEN")
+    if regimen == CLASS0:
+        return _fail_result("FAIL_GATE46_CLASS0_MODEL_MISMATCH")
+    if regimen != OPEN_WEIGHTS_V13:
+        return _fail_result("FAIL_GATE46_MISSING_OR_INVALID_COMPANION_REGIMEN")
+    if raw_prod in WS7_V2_IDENTITY:
+        if spec.get("inherited_identity") != _inherited_identity(raw_prod):
+            return _fail_result("FAIL_GATE46_V2_INHERITED_IDENTITY_MISMATCH")
+    elif "inherited_identity" in spec:
+        return _fail_result("FAIL_GATE46_V2_INHERITED_IDENTITY_MISMATCH")
 
     # 5. Governed HLA-C -> KIR C1/C2 check
     hla_err = _validate_product_hla_context(raw_prod, spec.get("hla_c_allele"), spec.get("hla_context"))
     if hla_err is not None:
         return hla_err
+
+    if raw_prod in DEFERRED_V2_PRODUCTS:
+        return _fail_result(
+            "HOLD_GATE46_DEFERRED_V2_IDENTITY",
+            product_id=raw_prod, route=route, additional_credit_pp=0.0,
+            unresolved_inheritance=raw_prod == "Arm-Z-Open-EP",
+        )
 
     # 6. Allogeneic Route 4 hard-hold (Stage-0 dual-switch prerequisite; never cleared offline)
     if route in ("R4", "R4-Open") and bank_origin in ("allogeneic_hiPSC", "allogeneic_EnSC"):
@@ -2847,6 +2853,9 @@ def _make_policy_spec(
         al = hla_c_allele if hla_c_allele is not None else "HLA-C*01:02"
         kir = kir_override if kir_override is not None else GOVERNED_HLAC_ALLELE_KIR_MAP.get(al, "C1")
         hla_ctx = {"policy": "SP1C_HLA_C_RETAINED_HLA_AB_SEQ_KO", "hla_c_allele": al, "kir_c1_c2_group": kir}
+    elif product_id in DEFERRED_V2_PRODUCTS:
+        al = hla_c_allele if hla_c_allele is not None else "UNRESOLVED_DEFERRED"
+        hla_ctx = {"policy": PRODUCT_EXPECTED_HLA_POLICY[product_id], "hla_c_allele": al}
     else:
         al = hla_c_allele if hla_c_allele is not None else "HLA_CLASS_I_II_NULL"
         hla_ctx = {"policy": "UNIVERSAL_HLA_NULL_B2M_CIITA_KO", "hla_c_allele": al}
@@ -2877,7 +2886,8 @@ def _make_policy_spec(
         "stacks_iip0064_on_coated_or_shield": False,
         "claims_ohaplo_global_equity_without_dopen_or_kir": False,
         "ohaplo_claimed_zero_is_h2": 0.45,
-        "uses_islet_shield": True,
+        "companion_regimen": OPEN_WEIGHTS_V13,
+        **({"inherited_identity": _inherited_identity(product_id)} if product_id in WS7_V2_IDENTITY else {}),
         "dual_switch_qualified": False,
     }
 
@@ -3682,9 +3692,9 @@ def run_fail_closed_self_tests(
     )
     r_v2_armz = evaluate_track2_policy_and_hla_screen(v2_armz)
     require(
-        r_v2_armz["verdict"] == "STAGE0_POLICY_AND_HLA_PRECHECK_NON_AUTHORIZING"
+        r_v2_armz["verdict"] == "HOLD_GATE46_DEFERRED_V2_IDENTITY"
         and r_v2_armz["release_authorizing"] is False,
-        f"T55 Arm-Z-Open-EP/4A-OpenV3 must pass non-authorizing: {r_v2_armz}",
+        f"T55 Arm-Z-Open-EP/4A-OpenV3 must remain held: {r_v2_armz}",
     )
     v1_openm_r2 = _make_policy_spec(
         product_id="ISLET1_OPEN_OHAPLO_V1",

@@ -94,11 +94,11 @@ else:
 PINNED_PHASE1_SCHEMA_VERSION = "openislet_phase1_megawave_w8_w9_receipt_v1.5.0"
 PINNED_PHASE1_PORTABLE_SHA256 = "b50d6c6ff524ce9c271307979a0ffac3801aad0ba5938c9c3cfb562fe9b0e454"
 PINNED_PHASE1_FILE_SHA256 = "00632b86f0f4b183f52a657668358cce3310889ff92084cf38a6a05806b6af3c"
-PINNED_PHASE1_SCRIPT_SHA256 = "3c47a6a5dc98fd21b6ed91d24f1c6ea559d3fa892b4fb0813212c7acd7ce7dbf"
+PINNED_PHASE1_SCRIPT_SHA256 = "6af87f7cef532a1925607955950b534a43c2c5d3251c5918bf6d23de67a0fd1d"
 HISTORICAL_V150_PHASE1_SCRIPT_SHA256 = "cfe51cc25e9b10b645fdd2beb4d5ea4a95bbfdaa53f56ce6d1793dfeb30e7075"
 
-# Cryptographic SHA-256 pin of the owning canonical live GATE-41 verifier (OpenIslet HEAD e20ac58)
-PINNED_LIVE_GATE41_SCRIPT_SHA256 = "045ee338590a31dcde1bd7a06c47c4b6d65091c59d2d34c3a40c44ea41ff0d71"
+# Cryptographic SHA-256 pin of the owning canonical GATE-41 verifier
+PINNED_LIVE_GATE41_SCRIPT_SHA256 = "f86b70dcdf319e6d1cf8bb64c5ad5c1c99562719f9b11447f27fe8834cd6a1e8"
 
 CONTRIBUTION_ID = "IIP-0072"
 DECISION_ID = "DEC-154"
@@ -246,9 +246,7 @@ UNAUTHORIZED_GATE_PATTERN = re.compile(r"\bGATE-4[7-9]\b|\bGATE-[5-9]\d\b")
 
 # Caches for cryptographically pinned canonical live Wave-7 / GATE-41 & Phase-1 v1.5.0 evaluators
 _LIVE_WAVE7_MODULE_CACHE: dict[Path, types.ModuleType] = {}
-_LIVE_GATE41_CACHE: dict[Path, Callable[[Mapping[str, Any]], Mapping[str, Any]]] = {}
-_PHASE1_MODULE_CACHE: dict[Path, types.ModuleType] = {}
-_PHASE1_EVAL_CACHE: dict[Path, Callable[..., dict[str, Any]]] = {}
+_PHASE1_MODULE_CACHE: dict[tuple[Path, Path], types.ModuleType] = {}
 
 PARTIAL_SCREEN_SCOPE_MANIFEST: dict[str, Any] = {
     "screen_kind": "PARTIAL_STAGE0_BIOPHYSICS_AND_FIXED_LOT_PILOT_PRECHECK_NON_AUTHORIZING",
@@ -537,6 +535,27 @@ def verify_raw_receipt_bytes(target_path: Path, expected_bytes: bytes, expected_
     )
 
 
+ARCHIVED_RECEIPT_SHA256 = "75a2e042ec94ab2ea2d0e1a6a317e7feb8b8eaa47b56d835e0930182a02427f1"
+SUCCESSOR_RECEIPT_SHA256 = "9cdbf37c014fad8175e953052d06c26be99b5918a1e3cee489b75d144d47d165"
+SCOPE_DOCUMENT_SHA256 = "acbe9a8c6ed9f7313952691a6ccf169351224caf45a946f47d551451cdfb2b7b"
+
+
+def _check_installed_successor(archived: bytes, current: bytes) -> None:
+    """Retain the registry-bound receipt. Only two source pins and the scope disclosure differ."""
+    require(hashlib.sha256(archived).hexdigest() == ARCHIVED_RECEIPT_SHA256, "IIP-0072 archived receipt SHA-256 mismatch")
+    expected = strict_parse_json(archived.decode("utf-8"), parse_decimals=False)
+    old_digest = expected.pop("portable_payload_sha256")
+    require(hashlib.sha256(canonical_json_bytes(expected)).hexdigest() == old_digest, "IIP-0072 archived payload mismatch")
+    expected["pinned_live_gate41_script_sha256"] = PINNED_LIVE_GATE41_SCRIPT_SHA256
+    expected["upstream_phase1_receipt_pins"]["pinned_phase1_script_sha256"] = PINNED_PHASE1_SCRIPT_SHA256
+    documents = expected["hygiene_and_code_integrity"]["submission_markdown_sha256s"]
+    documents["IIP_0072_SIMPLIFICATION_LINEAR_ZWIT_BRUSH_AND_DESIGN_D_IBMIR.md"] = SCOPE_DOCUMENT_SHA256
+    expected["portable_payload_sha256"] = hashlib.sha256(canonical_json_bytes(expected)).hexdigest()
+    translated = (json.dumps(expected, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
+    digest = verify_raw_receipt_bytes_content(current, translated, expected["portable_payload_sha256"], label="IIP-0072 successor")
+    require(digest == SUCCESSOR_RECEIPT_SHA256, "IIP-0072 successor SHA-256 mismatch")
+
+
 def _resolve_contained_child(root_path: Path, *rel_parts: str) -> tuple[Path, Path]:
     """
     Verifies lexical root_path itself is NOT a symlink, resolves root_real strictly,
@@ -586,14 +605,15 @@ def _load_live_wave7_module(openislet_root: Path) -> types.ModuleType:
       3. Compiles and executes ONLY those verified in-memory bytes (zero TOCTOU re-open).
     """
     _, child_real = _resolve_contained_child(openislet_root, "scripts", "verify_wave7_cellgemma_2p24_rebase.py")
-    if child_real in _LIVE_WAVE7_MODULE_CACHE:
-        return _LIVE_WAVE7_MODULE_CACHE[child_real]
     raw_bytes = child_real.read_bytes()
     actual_sha = hashlib.sha256(raw_bytes).hexdigest()
     require(
         actual_sha == PINNED_LIVE_GATE41_SCRIPT_SHA256,
         f"UNVERIFIED_LIVE_GATE41_SCRIPT_SHA256: actual={actual_sha} != pinned={PINNED_LIVE_GATE41_SCRIPT_SHA256}",
     )
+    # Recheck bytes before every cache hit. A path alone cannot authenticate a file.
+    if child_real in _LIVE_WAVE7_MODULE_CACHE:
+        return _LIVE_WAVE7_MODULE_CACHE[child_real]
     mod_name = f"openislet_canonical_live_gate41_{actual_sha[:12]}"
     mod = types.ModuleType(mod_name)
     mod.__file__ = str(child_real)
@@ -610,13 +630,9 @@ def load_live_gate41_evaluator(openislet_root: Path) -> Callable[[Mapping[str, A
     read-only from <openislet_root>/scripts/verify_wave7_cellgemma_2p24_rebase.py via read-once
     SHA-256-pinned in-memory execution.
     """
-    _, child_real = _resolve_contained_child(openislet_root, "scripts", "verify_wave7_cellgemma_2p24_rebase.py")
-    if child_real in _LIVE_GATE41_CACHE:
-        return _LIVE_GATE41_CACHE[child_real]
     mod = _load_live_wave7_module(openislet_root)
     fn = getattr(mod, "evaluate_gate41_deucravacitinib_tyk2", None)
     require(callable(fn), "evaluate_gate41_deucravacitinib_tyk2 missing from live verifier module")
-    _LIVE_GATE41_CACHE[child_real] = fn
     return fn
 
 
@@ -637,8 +653,6 @@ def load_pinned_phase1_module(
     strictly for the duration of module exec and restores sys.modules/sys.path afterward.
     """
     _, script_real = _resolve_contained_child(phase1_script_path.parent, phase1_script_path.name)
-    if script_real in _PHASE1_MODULE_CACHE:
-        return _PHASE1_MODULE_CACHE[script_real]
     raw_bytes = script_real.read_bytes()
     require(b"\r" not in raw_bytes, "CR/CRLF line endings rejected in verify_phase1_megawave_2p24.py")
     actual_sha = hashlib.sha256(raw_bytes).hexdigest()
@@ -672,6 +686,9 @@ def load_pinned_phase1_module(
     )
     verified_oi_root: Path = resolved_oi_root
     w7_mod = _load_live_wave7_module(verified_oi_root)
+    cache_key = (script_real, verified_oi_root.resolve(strict=True))
+    if cache_key in _PHASE1_MODULE_CACHE:
+        return _PHASE1_MODULE_CACHE[cache_key]
 
     mod_name = f"openislet_pinned_phase1_v150_{actual_sha[:12]}"
     p1_mod = types.ModuleType(mod_name)
@@ -697,8 +714,7 @@ def load_pinned_phase1_module(
 
     eval_fn = getattr(p1_mod, "eval_megawave_state", None)
     require(callable(eval_fn), "eval_megawave_state missing from pinned Phase-1 v1.5.0 verifier module")
-    _PHASE1_MODULE_CACHE[script_real] = p1_mod
-    _PHASE1_EVAL_CACHE[script_real] = eval_fn
+    _PHASE1_MODULE_CACHE[cache_key] = p1_mod
     return p1_mod
 
 
@@ -7863,9 +7879,17 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     )
 
     rendered_sha = hashlib.sha256(rendered_bytes).hexdigest()
+    if eff_mode == "installed":
+        _check_installed_successor(default_receipt_path.read_bytes(), rendered_bytes)
+        if not read_only_check:
+            require(args.out is not None and (not args.out.exists() or not args.out.samefile(default_receipt_path)),
+                    "Preserve the archived IIP-0072 receipt. Use --out with a separate path.")
     if read_only_check:
-        target = args.check_receipt if args.check_receipt is not None else default_receipt_path
-        verify_raw_receipt_bytes(target, rendered_bytes, receipt["portable_payload_sha256"])
+        if eff_mode != "installed" or args.check_receipt is not None:
+            target = args.check_receipt if args.check_receipt is not None else default_receipt_path
+            verify_raw_receipt_bytes(target, rendered_bytes, receipt["portable_payload_sha256"])
+        if eff_mode == "installed":
+            print(f"  Archived IIP-0072 receipt verified: {ARCHIVED_RECEIPT_SHA256}. Reporting successor digests.")
         print(
             f"IIP-0072 READ-ONLY ZERO-DISK-IO RAW-BYTE CHECK PASS (0 disk writes, CRLF rejected, mode={eff_mode}, "
             f"{passed_policy_tests}/{total_policy_tests} policy tests, "

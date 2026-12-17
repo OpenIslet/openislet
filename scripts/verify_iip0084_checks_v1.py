@@ -18,6 +18,8 @@ from __future__ import annotations
 
 import argparse
 import ast
+import hashlib
+import math
 import json
 import re
 import sys
@@ -133,6 +135,33 @@ def _compare_stage5_cross_platform(
     return errs
 
 
+# Pin the registered *file*, not the local solver's floating-point rendering.
+# An alternative platform may still reproduce it within the semantic limits.
+_REGISTERED_STAGE5 = "1c300cf41921921f45ec5c34ce37f3c1789574a50ef873ff54411aaca3dc45de"
+
+
+def _checked_receipt(raw: bytes) -> Dict[str, Any]:
+    def unique(pairs):
+        out = {}
+        for key, value in pairs:
+            if key in out:
+                raise ValueError(f"Duplicate receipt key: {key}")
+            out[key] = value
+        return out
+
+    def finite(token):
+        number = float(token)
+        if not math.isfinite(number):
+            raise ValueError("Non-finite receipt number")
+        return number
+
+    obj = json.loads(raw.decode("utf-8"), object_pairs_hook=unique,
+                     parse_constant=finite, parse_float=finite)
+    if not isinstance(obj, dict):
+        raise ValueError("Expected a receipt object")
+    return obj
+
+
 def verify_iip0084(
     *,
     repo_root: Path = REPO_ROOT,
@@ -140,10 +169,18 @@ def verify_iip0084(
     check_bytes: bool = True,
     strict_bytes: bool = False,
 ) -> Dict[str, Any]:
+    if type(check_bytes) is not bool or type(strict_bytes) is not bool:
+        raise TypeError("Verification switches must be boolean")
+    if strict_bytes and not check_bytes:
+        raise ValueError("Strict comparison cannot write a receipt")
     jsonschema.Draft202012Validator.check_schema(cs.CLAIM_RECORD_JSON_SCHEMA_V1)
     jsonschema.Draft202012Validator.check_schema(cs.CLAIM_RECORD_JSON_SCHEMA_V1_STRICT)
 
-    receipt_path = stage5_receipt or (repo_root / "data" / "extracted" / "iip0084_stage5_transport_verification.json")
+    default_path = repo_root / DEFAULT_STAGE5_RECEIPT.relative_to(REPO_ROOT)
+    receipt_path = default_path if stage5_receipt is None else stage5_receipt
+    registered = receipt_path.resolve() == default_path.resolve()
+    if registered and (default_path.is_symlink() or not default_path.resolve().is_relative_to(repo_root.resolve())):
+        raise ValueError("Invalid registered Stage-5 path")
     report = s5.build_stage5_transport_verification(openislet_root=repo_root)
     s5.validate_stage5_transport_receipt(report)
     rendered = s5.canonical_json_bytes(report)
@@ -155,8 +192,10 @@ def verify_iip0084(
         if not receipt_path.is_file():
             raise FileNotFoundError(f"Missing IIP-0084 Stage-5 receipt: {receipt_path}")
         disk_bytes = receipt_path.read_bytes()
-        disk_report = json.loads(disk_bytes.decode("utf-8"))
-        fresh_report = json.loads(rendered.decode("utf-8"))
+        disk_report = _checked_receipt(disk_bytes)
+        fresh_report = _checked_receipt(rendered)
+        if registered and hashlib.sha256(disk_bytes).hexdigest() != _REGISTERED_STAGE5:
+            raise ValueError("Unregistered Stage-5 receipt digest")
         s5.validate_stage5_transport_receipt(disk_report)
         receipt_matches = disk_bytes == rendered
         parity_mismatches = _compare_stage5_cross_platform(disk_report, fresh_report)
@@ -168,6 +207,10 @@ def verify_iip0084(
         if strict_bytes and not receipt_matches:
             raise ValueError(f"Strict byte drift detected in {receipt_path}")
     else:
+        if registered and hashlib.sha256(rendered).hexdigest() != _REGISTERED_STAGE5:
+            raise ValueError("Refusing to replace the registered Stage-5 receipt with a different version")
+        if receipt_path.is_symlink() or (receipt_path.exists() and receipt_path.stat().st_nlink != 1):
+            raise ValueError("Refusing to overwrite a linked receipt")
         receipt_path.parent.mkdir(parents=True, exist_ok=True)
         receipt_path.write_bytes(rendered)
         receipt_matches = True
@@ -204,6 +247,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--write", action="store_true", help="Regenerate on-disk Stage-5 receipt.")
     parser.add_argument("--json", action="store_true", help="Emit JSON summary.")
     args = parser.parse_args(argv)
+    if args.write and (args.check or args.strict_bytes):
+        parser.error("--write cannot be combined with a verification mode")
 
     result = verify_iip0084(
         repo_root=args.repo_root,
@@ -214,7 +259,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print(json.dumps(result, indent=2, sort_keys=True))
     else:
         print(
-            f"PASS ({CONTRIBUTION_ID}/{DECISION_ID}): Stage-5 18/18 checks passed "
+            f"{'PASS' if result['passed'] else 'FAIL'} ({CONTRIBUTION_ID}/{DECISION_ID}): Stage-5 verification "
             f"(portable={result['stage5_portable_payload_sha256'][:16]}, "
             f"hygiene={result['hygiene']['files_checked']} files clean, +0.00 pp, 0.0 USD GPU)"
         )

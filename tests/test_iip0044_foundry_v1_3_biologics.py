@@ -32,7 +32,10 @@ EXPECTED_COMP2_COMPS_FASTA_SHA256 = "99375dcd8fd4033b1db59c9d6c28579169c041401a5
 # The IIP-0048 regression independently pins both versions of the GY-009 reason on these inputs.
 EXPECTED_CANONICAL_STACK_DIGEST = "6da26865e3de441bef80fb1a3b3ebeff5763d012f2ead3f47813a16b200d6082"
 EXPECTED_PLAYBOOK_SEC4120_SHA256 = "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8"
-EXPECTED_PLAYBOOK_FOOTER_SHA256 = "a7c7a27c7d6e28f22d0c131d61debcc627387c0720d0e75aa7d13a352041324c"
+# The earlier generated footer remains evidence for the archived side contracts.
+HISTORICAL_EXPECTED_PLAYBOOK_FOOTER_SHA256 = "a7c7a27c7d6e28f22d0c131d61debcc627387c0720d0e75aa7d13a352041324c"
+# Only the Layer 2 status and Layer 5 scope disclosures changed. §4.1.20 stays pinned separately.
+EXPECTED_PLAYBOOK_FOOTER_SHA256 = "087422b5615ce7c767bbf9de69de3871eaa9a699619f78c33645d6bab53c708a"
 _MISATTRIBUTED_UPSTREAM_PMID = "".join(("2222", "9122"))
 
 PROTECTED_ZERO_LIMS_SHA256 = {
@@ -309,7 +312,10 @@ def test_04_zero_lims_touch_invariance_and_0pp_live_odds_lock() -> None:
     stacks = rank_mod.run_combinatorial_multi_gate_search(rank_mod.build_target_evidence_profiles(studies_all, omics))
     assert len(stacks) == 2160
     digest = hashlib.sha256(json.dumps(stacks, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
-    assert digest == EXPECTED_CANONICAL_STACK_DIGEST
+    # Require both the current grid and the historical digest after only the three text reversals.
+    provenance = _load_mod("tests/test_iip0048_gy009_promoter_scope.py", "grid_provenance_iip0044")
+    assert digest == provenance.CURRENT_GRID_SHA256
+    assert provenance._grid_digest(provenance.historical_grid(stacks)) == EXPECTED_CANONICAL_STACK_DIGEST
 
 
 def test_05_gate_30_tos_quarantine_hygiene_and_exclusion_manifest_guards() -> None:
@@ -3638,9 +3644,8 @@ def test_22_r17_final_pre_ship_closure(tmp_path: Path) -> None:
          positive control) + intact-IgG discordance RETAINS qualified primary C3d FAIL (0 conflicts quarantined),
          while valid Fab vehicle (including when only an unrelated endpoint Fab vehicle like lysis fails) still
          quarantines disputed C3d to HOLD_INVALID_OR_INCOMPLETE_ASSAY (6 conflicts quarantined, 0 [FAIL]).
-      2. IIP-0042 Blocker #2: Contract-to-Playbook rendered Layer-scope footer SHA-256 exact equality check
-         (ac333076... matching live docs/STAGE-0-EXECUTION-PLAYBOOK.md footer; 0 stale c5351de7 in iip0042
-         side contract, iip0044 side contract, DEC-121, and DEC-123).
+      2. IIP-0042 Blocker #2. Pin the historical contracts to their generated footer and the live
+         Playbook to its exact successor. Both versions have the same authored §4.1.20 body.
       3. IIP-0044 Blocker #1 (co-aligned in v37 & v39): register_qc_records NEVER credits Comp1 or Comp2 SPR
          assay batch counts — 1-batch and 2-batch Comp1 SPR hold (counts 1 & 2) and 1-batch Comp2 SPR holds
          (count 1) even when 3 passing batches appear in register_qc_records, while preserving independent
@@ -3737,7 +3742,8 @@ def test_22_r17_final_pre_ship_closure(tmp_path: Path) -> None:
     assert not any(rs.startswith("[FAIL]") for rs in r_inv_lysis_only["reasons"])
     assert r_inv_lysis_only["per_lot_verdicts"]["LOT-B"]["linked_endpoint_conflicts_quarantined"] == 6
 
-    # 2. IIP-0042 Blocker #2: Contract-to-Playbook rendered Layer-scope footer SHA equality (iip0042, iip0044, DEC-121, DEC-123)
+    # 2. IIP-0042 Blocker #2. Match the archived contracts to their own generated footer,
+    # then check the single permitted successor. The authored §4.1.20 remains unchanged.
     pb_text = (ROOT / "docs" / "STAGE-0-EXECUTION-PLAYBOOK.md").read_text(encoding="utf-8").replace("\r\n", "\n")
     m_ft = re.search(
         r"(?m)^<!-- OPENISLET_CURRENT_LAYER_SCOPE -->\n(.*?)\n<!-- OPENISLET_CURRENT_LAYER_SCOPE_END -->[ \t]*$",
@@ -3758,13 +3764,20 @@ def test_22_r17_final_pre_ship_closure(tmp_path: Path) -> None:
     sc42 = json.loads(sc42_txt)
     sc44 = json.loads(sc44_txt)
     dt = json.loads(dt_path.read_text(encoding="utf-8"))
-    assert sc42["zero_lims_touch_implementation_compliance"]["stage0_execution_playbook_rendered_footer_sha256"] == live_footer_sha
-    assert live_footer_sha[:8] in sc42["zero_lims_touch_implementation_compliance"]["stage0_execution_playbook_lock_scope_note"]
-    assert sc44["zero_lims_touch_implementation_compliance"]["playbook_rendered_footer_sha256"] == live_footer_sha
+    historical_sha = HISTORICAL_EXPECTED_PLAYBOOK_FOOTER_SHA256
+    assert (historical_sha, live_footer_sha) == (
+        "a7c7a27c7d6e28f22d0c131d61debcc627387c0720d0e75aa7d13a352041324c",
+        "087422b5615ce7c767bbf9de69de3871eaa9a699619f78c33645d6bab53c708a",
+    )
+    assert sc42["zero_lims_touch_implementation_compliance"]["stage0_execution_playbook_sec4120_sha256"] == EXPECTED_PLAYBOOK_SEC4120_SHA256
+    assert sc44["zero_lims_touch_implementation_compliance"]["playbook_sec4120_sha256"] == EXPECTED_PLAYBOOK_SEC4120_SHA256
+    assert sc42["zero_lims_touch_implementation_compliance"]["stage0_execution_playbook_rendered_footer_sha256"] == historical_sha
+    assert historical_sha[:8] in sc42["zero_lims_touch_implementation_compliance"]["stage0_execution_playbook_lock_scope_note"]
+    assert sc44["zero_lims_touch_implementation_compliance"]["playbook_rendered_footer_sha256"] == historical_sha
     dec121_dt = dt["master_2pow20_portfolio_and_option1_trackb_contingency_iip_0042"]
     dec121_sc = sc42["stage0_decision_tree_v1_append_only_block"]["master_2pow20_portfolio_and_option1_trackb_contingency_iip_0042"]
     assert "c5351de7" not in json.dumps(dec121_dt)
-    assert live_footer_sha[:8] in dec121_dt["implementation_scope"]
+    assert historical_sha[:8] in dec121_dt["implementation_scope"]
     assert dec121_dt == dec121_sc
 
     # 3, 4, 5. Shared SHIELD Blockers #1, #2, #3 across BOTH v37 & v39

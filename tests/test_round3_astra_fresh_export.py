@@ -43,6 +43,10 @@ def source(tmp_path, monkeypatch):
         'scripts/public_excerpt_policy.py', 'schemas/extraction_schema_v0.2.json',
         'data/omics/target_prior_table.json',
         'data/extracted/context_evidence_graph_v1.json', export.EXPANDED_CEG_PATH,
+        # Full graph exports include registry attribution. Use real public
+        # companion data for the identifiers, separate from the synthetic case.
+        '.licenses/clinical_trials_database_LICENSE.txt',
+        'data/extracted/40544428.json',
     ]
     for relative in files:
         target = root / relative
@@ -55,6 +59,14 @@ def source(tmp_path, monkeypatch):
         'first_author': 'Synthetic Tester', 'senior_author': 'Synthetic Tester',
         'journal': 'Synthetic fixture',
     }
+    # A checkout without dossiers redacts free-text metadata. Use the
+    # companion's own registry ID as a bounded locator in this fixture only.
+    companion_path = root / 'data/extracted/40544428.json'
+    companion = json.loads(companion_path.read_text())
+    trial = json.loads((ROOT / 'data/extracted/40544428.json').read_text())['study_metadata']['nct_id']
+    require(trial == 'NCT04786262', 'registry companion mismatch')
+    companion['atomic_effects'][0]['source_figure_or_table'] = f'Abstract ({trial})'
+    companion_path.write_text(json.dumps(companion))
     study = extraction.extract_one_dossier(dossier)
     payloads = {
         'LICENSE': 'Synthetic license',
@@ -360,8 +372,14 @@ def test_source_free_reexport_preserves_canonical_supersession_metadata(source, 
     output = json.loads((again / relative).read_text())['study_metadata']
     require(output['superseded_by_pmid'] == '8' * 8, 'canonical supersession PMID was redacted on source-free re-export')
     require(output['reconciled_from_superseded_preprint_pmid'] == '7' * 8, 'reconciliation PMID was redacted on source-free re-export')
-    for line in (again / 'data/extracted/ring1_atomic_effects_v0.5.jsonl').read_text().splitlines():
-        require(json.loads(line)['superseded_by_pmid'] == '8' * 8, 'public JSONL lost typed supersession identity')
+    effects = [json.loads(line) for line in
+               (again / 'data/extracted/ring1_atomic_effects_v0.5.jsonl').read_text().splitlines()]
+    observed = [row for row in effects if row['pmid'] == '99999999']
+    require(len(observed) == len(study['atomic_effects']) > 0, 'synthetic effect alias missing')
+    for row in effects:
+        metadata = json.loads((again / 'data/extracted' / (row['pmid'] + '.json')).read_text())['study_metadata']
+        expected = '8' * 8 if row['pmid'] == '99999999' else metadata.get('superseded_by_pmid')
+        require(row['superseded_by_pmid'] == expected, 'public JSONL lost typed supersession identity')
 
 
 @pytest.mark.parametrize('unknown', [None, 'UNAVAILABLE'])

@@ -644,15 +644,15 @@ def analyze_clinical_h1_reanchor() -> dict[str, Any]:
             "product_class": "ALLOGENEIC_HESC_SC_ISLET_ZIMISLECEL_VX880",
             "transplant_site": "INTRAPORTAL_HEPATIC",
             "immunosuppression_regimen": "DE_NOVO_GLUCOCORTICOID_FREE_CHRONIC_SYSTEMIC_IS",
-            "observation_window": "12 months (Day 365 efficacy follow-up; primary SHE window Days 90-365; HbA1c window Days 180-365)",
+            "observation_window": "12 months (Day 365 efficacy follow-up; primary SHE window Days 90-365; HbA1c at one or more visits on Days 180-365)",
             "analyzed_population_definition": (
                 "14 dosed participants in Parts A-C who had completed >= 12 months of follow-up at data cutoff "
                 "(2 half-dose participants in Part A + 12 full-dose participants in Parts B/C); excludes any "
                 "additional dosed participants with < 12 months of follow-up."
             ),
             "original_published_primary_endpoint": (
-                "Elimination of severe hypoglycemic events (Days 90-365) with HbA1c < 7.0% or >= 1 percentage-point reduction "
-                "from baseline (distinct from the stricter proposed common C2b sustained composite requiring simultaneous "
+                "No severe hypoglycemic events (Days 90-365) and either HbA1c < 7.0% or >= 1.0 percentage-point reduction "
+                "from baseline at >=1 visit on Days 180-365 (distinct from the stricter proposed common C2b sustained composite requiring simultaneous "
                 "HbA1c < 7.0%, CGM TIR > 70%, 0 SHEs, and quantitative stimulated C-peptide)."
             ),
             "published_counts": {
@@ -661,6 +661,7 @@ def analyze_clinical_h1_reanchor() -> dict[str, Any]:
                 "analyzed_ge12mo_followup_c_peptide_engraftment_parts_abc": "14/14",
                 "full_dose_12mo_analysis_n": 12,
                 "full_dose_original_glycemic_target_met": "12/12",
+                "interim_full_dose_result": "12/12 had no SHEs on Days 90-365 and reached HbA1c < 7.0% at >=1 visit on Days 180-365. At Day 365, 10/12 were insulin-independent on systemic immunosuppression.",
                 "day365_cgm_records_in_figure_3_n": 11,
                 "day365_cgm_missing_count_of_12": 1,
                 "day365_insulin_independence": "10/12",
@@ -732,7 +733,7 @@ def analyze_clinical_h1_reanchor() -> dict[str, Any]:
             "product_class": "MIXED_UNVERIFIED_PAYWALLED_LETTER_REPORT",
             "transplant_site": "UNVERIFIED_FROM_PRIMARY_PDF",
             "immunosuppression_regimen": "CHRONIC_IS_AND_REPORTED_AUTOLOGOUS_IS_WITHDRAWAL_LOSS_PER_SECONDARY_REPORT",
-            "observation_window": "Unverified from paywalled primary full text; repeat infusion reported in first recipient",
+            "observation_window": "Unverified in primary full text. Individual case details, including repeat infusion, are secondary reports.",
             "original_published_primary_endpoint": "Unverified from paywalled primary Letter full text",
             "published_counts": {"reported_recipients_n": 3, "primary_verified_counts": None},
             "attempted_gmp_lots_cmc_denominator_disclosed": False,
@@ -1146,7 +1147,7 @@ def analyze_clinical_h1_reanchor() -> dict[str, Any]:
             "Reichman et al. 2025 (NEJM; PMID:40544428): n = 14 analyzed population comprises 14 dosed participants in Parts A-C with >= 12 months follow-up (2 half-dose Part A + 12 full-dose Parts B/C; excludes any dosed participants with < 12 months follow-up), with 14/14 C-peptide+ engraftment; in the 12 full-dose Parts B/C 12-month analysis, 12/12 met the original NEJM glycemic endpoint, 11/12 had Day-365 CGM records in Figure 3, 10/12 (83.33%) were insulin-independent at Day 365, and 2/12 received protocol-prohibited peri-infusion glucocorticoids (both remained on insulin); 2 deaths occurred in the 14-participant analyzed population: 1 fatal cryptococcal meningitis (~19.5 months post-infusion) following surgery complicated by skull-base injury, prolonged protocol-prohibited systemic glucocorticoids, and concurrent chronic immunosuppression (assessed by investigators as unrelated to zimislecel [cell product] BUT related to the chronic immunosuppressive medication regimen), and 1 progression of pre-existing neurocognitive disease (~30 months post-infusion, unrelated to zimislecel or immunosuppression).",
             "Vertex 2026 CMC & strategic update (ClinicalTrials.gov NCT04786262 [2026-09-01]; Vertex Q1 2026 [May 2026] & Q3 2026 [Nov 2, 2026] earnings releases): tracked in the separate CMC Readiness Ledger (P_release_CMC and H1_CMC_ATTEMPTED_LOT_READINESS = P_release_CMC * P_infuse_given_released * H1_Blueprint) without overloading Blueprint H1's post-release clinical estimand.",
             "Wang et al. 2024 (Cell; PMID:39326417): 1/1 sustained insulin independence from Day 75 through 1 year in the abdominal anterior rectus sheath (ChiCTR2300072200), BUT recipient continued a 3-drug IS regimen from prior liver transplantation plus peri-infusion induction -> distinct product, site, and IS regimen from Reichman; mixed 13/13 intervals/posteriors are descriptive sensitivities only (primary_verified=False); autologous D1b-Auto-C v2 p1 stays held at 0.62.",
-            "Shi et al. Lancet Diabetes Endocrinol Apr 2026;14(4):285-288 (PMID:41765034, DOI:10.1016/S2213-8587(25)00423-1): Live PubMed efetch confirms PublicationType=Letter with 0 abstract chars (paywalled). Investigators describe a repeat infusion in the first recipient; secondary claim of '3/3 insulin-independent' is unauthenticated and conflicts with the 2026-02-26 CAS institutional report logged in OpenIslet CEG M0144 (1/3 insulin-independent; autologous recipient lost detectable C-peptide upon stopping IS). Even under hypothetical assumed counts, all four n=3 scenarios hold live H1 at 88%.",
+            "Shi et al. Lancet Diabetes Endocrinol Apr 2026;14(4):285-288 (PMID:41765034, DOI:10.1016/S2213-8587(25)00423-1): Live PubMed efetch confirms PublicationType=Letter with 0 abstract chars (paywalled). Secondary reporting describes a repeat infusion in the first recipient. Individual details await primary review. The secondary claim of '3/3 insulin-independent' is unauthenticated and conflicts with the 2026-02-26 CAS institutional report logged in OpenIslet CEG M0144 (1/3 insulin-independent; autologous recipient lost detectable C-peptide upon stopping IS). Even under hypothetical assumed counts, all four n=3 scenarios hold live H1 at 88%.",
             "Strict H1 vs H2/H3 separation: Every human SC-islet insulin-independence durability outcome to date (Reichman, Wang, Wu, Shi) occurred under systemic immunosuppression. Live Blueprint H1 stays locked at 0.88 (+0.00 pp today); H1 = 0.90 remains strictly a conditional sensitivity with ZERO spillover onto IS-free H2/H3.",
         ],
         "cohorts": results,
@@ -3950,6 +3951,29 @@ def _resolve_payload_cmc_ledger_sha256(cohort_payload: dict[str, Any]) -> tuple[
     return str(first_val), []
 
 
+def _gate28a_primary_outcome(rec: dict[str, Any]) -> tuple[int, list[str]]:
+    """Single primary adjudication for the cohort hash, CMC control and decision."""
+    event = _strict_literal_id(rec.get("intercurrent_event"))
+    if event not in GATE_28A_INTERCURRENT_EVENT_ADJUDICATION:
+        return 0, ["Invalid intercurrent_event"]
+    if (GATE_28A_INTERCURRENT_EVENT_ADJUDICATION[event] == 0
+            or _parse_raw_clinical_rescue_declaration(rec, "recipient")["rescue_declared"]):
+        return 0, []
+    try:
+        report = evaluate_h1_glycemic_safety_companion_bpr19([rec])["records"][0]
+    except (ValueError, OverflowError, TypeError) as exc:
+        return 0, [str(exc)]
+    errors = list(report["efficacy_input_errors"])
+    months = _strict_decimal_in_range(rec.get("followup_months"), min_val=Decimal("0"))
+    if months is None:
+        errors.append("Invalid followup_months")
+    response = report["meets_h1_efficacy_benchmark"] and months is not None and months >= 6
+    if rec.get("met_c2b_criteria") is not response:
+        reasons = ", ".join(report["failed_efficacy_components"]) or "reported status"
+        errors.append(f"met_c2b_criteria disagrees with adjudicated H1 components ({reasons})")
+    return int(response), errors
+
+
 def compute_gate28a_cohort_canonical_sha256(cohort_payload: dict[str, Any]) -> str:
     """
     Order-independent full canonical SHA-256 digest binding EVERY decision-relevant Gate 28-A declaration:
@@ -3965,6 +3989,7 @@ def compute_gate28a_cohort_canonical_sha256(cohort_payload: dict[str, Any]) -> s
         optional lot_to_bank_manifest) AND any extra manifest alias keys
       - parallel_cmc_readiness_ledger_sha256 (preserving any alias conflict in the digest)
       - full canonical recipient ledger (preserving non-dict/non-list malformations, sorted by recipient_id)
+      - versioned primary outcome and consistency marker alongside the raw measurements and cutoff
     Semantic canonicalization: adding a matching top-level lot_to_wcb_manifest alongside identical nested WCB
     declarations inside lot_to_mcb_manifest AND replacing/adding a matching recipient `working_cell_bank_id`
     <-> `wcb_id` preserve semantic WCB ancestry identity and leave this digest invariant, whereas ANY semantic
@@ -3980,7 +4005,8 @@ def compute_gate28a_cohort_canonical_sha256(cohort_payload: dict[str, Any]) -> s
                 crec = _canonicalize_gate28a_recipient(r)
                 cjson = json.dumps(crec, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
                 rid_key = str(r.get("recipient_id", ""))
-                rec_items.append((0, rid_key, cjson, ["rec", crec]))
+                outcome, errors = _gate28a_primary_outcome(r)
+                rec_items.append((0, rid_key, cjson, ["rec", crec, ["H1_COMPONENTS_V1", outcome, not errors]]))
             else:
                 cval = _canonicalize_gate28a_value(r)
                 cjson = json.dumps(cval, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
@@ -4496,9 +4522,6 @@ def _derive_reconciling_cmc_lot_ledger_from_recipients(
         for rec in sorted(lot_recs, key=lambda x: str(x["recipient_id"])):
             rid = str(rec["recipient_id"])
             ie = str(rec.get("intercurrent_event", "NONE"))
-            met_c2b = bool(rec.get("met_c2b_criteria", False))
-            fu_d = _strict_decimal_in_range(rec.get("followup_months", 0), min_val=Decimal("0"))
-            fu_ge_6 = (fu_d is not None) and (Fraction(fu_d) >= Fraction(6, 1))
             raw_rlids = rec.get("rescue_lot_ids")
             has_rlid_list = isinstance(raw_rlids, list) and len(raw_rlids) > 0
             resc_flag = (
@@ -4507,7 +4530,7 @@ def _derive_reconciling_cmc_lot_ledger_from_recipients(
                 or rec.get("rescue_lot_id") is not None
                 or has_rlid_list
             )
-            outc = 1 if (ie == "NONE" and not resc_flag and met_c2b and fu_ge_6) else 0
+            outc, _ = _gate28a_primary_outcome(rec)
             outcomes[rid] = outc
             rids.append(rid)
             if resc_flag:
@@ -4933,6 +4956,7 @@ def evaluate_gate28a_h1_promotion(
     clinical_adjudicated_by_rid: dict[str, int] = {}
     any_recipient_wcb_declared = False
     primary_responders = 0
+    declared_cutoffs: set[float] = set()
     secondary_steroid_exposed_c2b = 0
     ie_counts: dict[str, int] = {k: 0 for k in GATE_28A_INTERCURRENT_EVENT_ADJUDICATION}
 
@@ -5178,6 +5202,8 @@ def evaluate_gate28a_h1_promotion(
         fu_raw = rec.get("followup_months")
 
         if is_deterministic_nonresponse:
+            if "meets_h1_efficacy_override" in rec:
+                failure_reasons.append(f"Recipient {rid!r}: unverified meets_h1_efficacy_override.")
             met_c2b_val: bool | None = None
             if met_c2b_raw is not None:
                 if type(met_c2b_raw) is not bool:
@@ -5207,11 +5233,15 @@ def evaluate_gate28a_h1_promotion(
             if fu_mo is None:
                 failure_reasons.append(f"Recipient {rid!r} followup_months invalid.")
                 continue
-            fu_ge_6 = Fraction(fu_mo) >= Fraction(6, 1)
-            adjudicated = 1 if (fu_ge_6 and met_c2b_raw) else 0
+            adjudicated, errors = _gate28a_primary_outcome(rec)
+            failure_reasons.extend(f"Recipient {rid!r}: {error}." for error in errors)
+            if not errors:
+                declared_cutoffs.add(rec["stimulated_c_peptide_cutoff_ng_ml"])
             primary_responders += adjudicated
             clinical_adjudicated_by_rid[rid] = adjudicated
 
+    if len(declared_cutoffs) > 1:
+        failure_reasons.append("Inconsistent stimulated_c_peptide_cutoff_ng_ml across recipients.")
     combined_payload_wcb_to_mcbs: dict[str, set[str]] = {wid: set(mcbs) for wid, mcbs in observed_wcb_to_mcbs.items()}
     if manifest_mcb_norm is not None:
         for lid_w, wid_w in sorted(effective_wcb_manifest.items()):
@@ -5962,6 +5992,11 @@ def evaluate_gate28a_h1_promotion(
         "ROBUST_ACROSS_ALL_THREE_PRESPECIFIED_ICC_SCENARIOS",
         "BOUNDARY_SENSITIVE_DISCLOSED_CLEARS_PRIMARY_AND_MODERATE",
     )
+    try:
+        companion = evaluate_h1_glycemic_safety_companion_bpr19(recipients)
+    except (ValueError, OverflowError, TypeError) as exc:
+        failure_reasons.append(f"Invalid H1 record: {exc}")
+        companion = {"companion_metrics_provided": False, "status": "INVALID_H1_RECORD"}
     promoted = (
         (len(failure_reasons) == 0)
         and external_clinical_store_verified
@@ -6017,33 +6052,7 @@ def evaluate_gate28a_h1_promotion(
         ),
         "intercurrent_event_counts": ie_counts,
         "secondary_steroid_exposed_c2b_count_excluded_from_primary": secondary_steroid_exposed_c2b,
-        "glycemic_safety_companion_bpr19": (
-            evaluate_h1_glycemic_safety_companion_bpr19(recipients)
-            if any(
-                any(
-                    k_cgm in r
-                    for k_cgm in (
-                        "cgm_readings_mg_dL_weights",
-                        "tbr_lt70_pct",
-                        "tbr_lt54_pct",
-                        "tar_gt250_pct",
-                        "cgm_coverage_pct",
-                        "adjudicated_level3_she_count",
-                    )
-                )
-                for r in recipients
-                if isinstance(r, dict)
-            )
-            else {
-                "companion_metrics_provided": False,
-                "status": "NOT_PROVIDED_IN_LEGACY_COHORT_PAYLOAD",
-                "note": (
-                    "Prespecified H1 efficacy decision is preserved unchanged; attach per-window CGM safety "
-                    "fields (tbr_lt70_pct, tbr_lt54_pct, tar_gt250_pct, cgm_coverage_pct, "
-                    "adjudicated_level3_she_count) when interpreting net glycemic safety (BPR-19)."
-                ),
-            }
-        ),
+        "glycemic_safety_companion_bpr19": companion,
         "failure_reasons": failure_reasons,
     }
 
@@ -6060,7 +6069,7 @@ def evaluate_h1_glycemic_safety_companion_bpr19(
     Design invariants:
       - Preserves the prespecified H1 efficacy benchmark (HbA1c < 7.0%, TIR 70-180 mg/dL > 70%,
         0 clinician-adjudicated Level-3 assisted SHEs, quantitative positive stimulated C-peptide,
-        >= 180 d follow-up) and its historical numerator unchanged.
+        >= 180 d follow-up) using explicit values in the same record.
       - Separately reports time below 70 mg/dL (< 4.0% target), Level-2 biochemical hypoglycemia
         below 54 mg/dL (< 1.0% target), time above 250 mg/dL (< 5.0% target), CGM sensor coverage
         (explicit incomplete sensor follow-up flag when missing or < 70.0%), and clinician-adjudicated
@@ -6209,26 +6218,48 @@ def evaluate_h1_glycemic_safety_companion_bpr19(
         cpep_pos = raw.get("stimulated_c_peptide_positive")
         if cpep_pos is not None and not isinstance(cpep_pos, bool):
             raise ValueError(f"{rid}.stimulated_c_peptide_positive must be strict bool or None, got {cpep_pos!r}")
-        followup_days = _bpr_opt_float(raw.get("followup_days", 180.0), f"{rid}.followup_days", 0.0, 36500.0)
-        if followup_days is None:
-            raise ValueError(f"{rid}.followup_days cannot be None")
+        followup_days = _bpr_opt_float(raw.get("followup_days"), f"{rid}.followup_days", 0.0, 36500.0)
         she_count = _bpr_opt_nonneg_int(raw.get("adjudicated_level3_she_count"), f"{rid}.adjudicated_level3_she_count")
         cov_pct = _bpr_opt_float(raw.get("cgm_coverage_pct"), f"{rid}.cgm_coverage_pct", 0.0, 100.0)
 
-        # Prespecified H1 efficacy composite (preserved untouched)
+        # A quantitative result and its prespecified cutoff travel with the
+        # attested record. A flag alone cannot establish positivity.
+        result_key = "stimulated_c_peptide_ng_ml"
+        cutoff_key = "stimulated_c_peptide_cutoff_ng_ml"
+        cpep = _bpr_opt_float(raw.get(result_key), f"{rid}.{result_key}", 0.0, math.inf)
+        cutoff = _bpr_opt_float(raw.get(cutoff_key), f"{rid}.{cutoff_key}", 0.0, math.inf)
+        missing = [key for key, value in (
+            ("hba1c_pct", hba1c_pct), ("tir_70_180_pct", tir_pct),
+            ("adjudicated_level3_she_count", she_count), ("followup_days", followup_days),
+            (result_key, cpep), (cutoff_key, cutoff),
+        ) if value is None]
+        errors = [f"Missing {key}" for key in missing]
         if "meets_h1_efficacy_override" in raw:
-            ov_raw = raw["meets_h1_efficacy_override"]
-            if not isinstance(ov_raw, bool):
-                raise ValueError(f"{rid}.meets_h1_efficacy_override must be strict bool, got {ov_raw!r}")
-            meets_h1_eff = ov_raw and (she_count == 0)
-        else:
-            meets_h1_eff = (
-                (hba1c_pct is not None and hba1c_pct < 7.0)
-                and (tir_pct is not None and tir_pct > 70.0)
-                and (she_count is not None and she_count == 0)
-                and (cpep_pos is True)
-                and (followup_days >= 180.0)
-            )
+            errors.append("Unverified meets_h1_efficacy_override")
+        if cutoff == 0:
+            errors.append("Expected a positive prespecified stimulated C-peptide cutoff")
+        if cpep is not None and cutoff is not None and cpep_pos is not None and cpep_pos != (cpep > cutoff):
+            errors.append("stimulated_c_peptide_positive conflicts with quantitative result")
+        if "followup_months" in raw and followup_days is not None:
+            months = _strict_decimal_in_range(raw["followup_months"], min_val=Decimal("0"))
+            # Calendar months can span 28 to 31 days. Both landmark checks must agree.
+            if months is None or not (
+                28 * Fraction(months) <= followup_days <= 31 * Fraction(months)
+                and (months >= 6) == (followup_days >= 180)
+            ):
+                errors.append("Inconsistent followup_days and followup_months")
+        if followup_days is not None and followup_days < 180:
+            errors.append("followup_days below 180")
+        failed_components = [key for key, passed in (
+            ("hba1c_pct", hba1c_pct is not None and hba1c_pct < 7.0),
+            ("tir_70_180_pct", tir_pct is not None and tir_pct > 70.0),
+            ("adjudicated_level3_she_count", she_count == 0),
+            (result_key, cpep is not None and cutoff is not None and cpep > cutoff),
+            ("followup_days", followup_days is not None and followup_days >= 180),
+        ) if not passed]
+        if raw.get("intercurrent_event", "NONE") != "NONE" or _parse_raw_clinical_rescue_declaration(raw, rid)["rescue_declared"]:
+            failed_components.append("intercurrent_event")
+        meets_h1_eff = not errors and not failed_components
 
         incomplete_sensor_followup = (
             cov_pct is None
@@ -6278,6 +6309,11 @@ def evaluate_h1_glycemic_safety_companion_bpr19(
         per_record.append({
             "recipient_id": rid,
             "meets_h1_efficacy_benchmark": meets_h1_eff,
+            "efficacy_input_errors": errors,
+            "failed_efficacy_components": failed_components,
+            "followup_days": followup_days,
+            "stimulated_c_peptide_ng_ml": cpep,
+            "stimulated_c_peptide_cutoff_ng_ml": cutoff,
             "passes_net_glycemic_safety_companion": passes_net_safety,
             "net_glycemic_safety_status": safety_status,
             "incomplete_sensor_followup": incomplete_sensor_followup,
@@ -6325,6 +6361,9 @@ def evaluate_bpr06_baseline_attribution(record: dict[str, Any]) -> dict[str, Any
     """
     BPR-06 clinical baseline and graft-benefit attribution evaluator (Igls consensus & Stage 5
     indication separation between early-onset insulin-deficient T1D and early/longstanding LADA).
+    post_implant_exogenous_insulin_u_per_day is the observed daily dose.
+    days_off_exogenous_insulin records consecutive whole days reported without insulin.
+    Neither measure substitutes for the explicit continued-use flag.
     """
     if not isinstance(record, dict):
         raise ValueError("record must be a dict")
@@ -6376,10 +6415,22 @@ def evaluate_bpr06_baseline_attribution(record: dict[str, Any]) -> dict[str, Any
     graft_spec_ver = record.get("graft_specific_attribution_verified")
     if graft_spec_ver is not None and not isinstance(graft_spec_ver, bool):
         raise ValueError(f"graft_specific_attribution_verified must be strict bool or None, got {graft_spec_ver!r}")
-    cont_raw = record.get("post_implant_continued_exogenous_insulin", False)
-    if not isinstance(cont_raw, bool):
+    cont_raw = record.get("post_implant_continued_exogenous_insulin")
+    if cont_raw is not None and not isinstance(cont_raw, bool):
         raise ValueError(f"post_implant_continued_exogenous_insulin must be strict bool, got {cont_raw!r}")
     continued_insulin = cont_raw
+    post_dose = _bpr06_opt_finite(
+        record.get("post_implant_exogenous_insulin_u_per_day"), "post_implant_exogenous_insulin_u_per_day", 0.0, 1000.0
+    )
+    days_off = record.get("days_off_exogenous_insulin")
+    if days_off is not None and (type(days_off) is not int or days_off < 0):
+        raise ValueError("days_off_exogenous_insulin must be a non-negative integer")
+    if continued_insulin is not None and post_dose is not None and continued_insulin != (post_dose > 0):
+        raise ValueError("Continued insulin use contradicts post_implant_exogenous_insulin_u_per_day")
+    if days_off and (continued_insulin is True or (post_dose is not None and post_dose > 0)):
+        raise ValueError("days_off_exogenous_insulin contradicts continued insulin use")
+    baseline_dose = record.get("baseline_exogenous_insulin_u_per_day")
+    reduction = None if baseline_dose is None or post_dose is None else post_dose < baseline_dose
 
     delta_cpep = _bpr06_opt_finite(record.get("delta_stimulated_c_peptide_ng_ml"), "delta_stimulated_c_peptide_ng_ml", -100.0, 100.0)
     delta_tir = _bpr06_opt_finite(record.get("delta_tir_pct"), "delta_tir_pct", -100.0, 100.0)
@@ -6389,6 +6440,10 @@ def evaluate_bpr06_baseline_attribution(record: dict[str, Any]) -> dict[str, Any
         status = "ATTRIBUTION_UNRESOLVED"
         label = "attribution unresolved"
         reason = f"Missing required baseline stratification fields: {', '.join(missing_fields)}."
+    elif continued_insulin is None:
+        status = "ATTRIBUTION_UNRESOLVED"
+        label = "attribution unresolved"
+        reason = "Post-implant insulin use is unknown."
     elif base_cpep_meas is True:
         # Measurable pre-implant C-peptide (e.g., early LADA): post-implant positivity alone proves nothing
         has_verified_change = (
@@ -6421,12 +6476,12 @@ def evaluate_bpr06_baseline_attribution(record: dict[str, Any]) -> dict[str, Any
             label = "partial clinical benefit with continued insulin"
             reason = (
                 "Insulin-deficient recipient achieved graft-derived C-peptide and improved glycemic control "
-                "while continuing reduced exogenous insulin (recognized as genuine clinical benefit per BPR-06/Igls)."
+                "while continuing exogenous insulin."
             )
-        elif post_cpep_pos is True and improved_glycemic and not continued_insulin:
-            status = "INSULIN_INDEPENDENT_CLINICAL_BENEFIT_FROM_DEFICIENT_BASELINE"
-            label = "insulin-independent clinical benefit from insulin-deficient baseline"
-            reason = "Insulin-deficient recipient achieved graft-derived C-peptide and improved glycemia without exogenous insulin."
+        elif post_cpep_pos is True and improved_glycemic and continued_insulin is False and post_dose == 0:
+            status = "GLYCEMIC_IMPROVEMENT_WITH_ZERO_INSULIN_DOSE_RECORDED"
+            label = "improved glycaemia with zero insulin dose recorded"
+            reason = "The dose is a point observation. Sustained independence requires separate assessment."
         else:
             status = "ATTRIBUTION_UNRESOLVED"
             label = "attribution unresolved"
@@ -6444,8 +6499,19 @@ def evaluate_bpr06_baseline_attribution(record: dict[str, Any]) -> dict[str, Any
         "baseline_endogenous_c_peptide_measurable": base_cpep_meas,
         "post_implant_c_peptide_positive": post_cpep_pos,
         "continued_exogenous_insulin": continued_insulin,
+        "post_implant_exogenous_insulin_u_per_day": post_dose,
+        "days_off_exogenous_insulin": days_off,
+        "insulin_dose_reduction_documented": reduction,
+        "sustained_insulin_independence": None,
         "reason": reason,
     }
+
+
+# Synthetic positive control only. No clinical default.
+_SYNTHETIC_H1 = {
+    "hba1c_pct": 6.4, "tir_70_180_pct": 80.0, "adjudicated_level3_she_count": 0,
+    "followup_days": 365, "stimulated_c_peptide_ng_ml": 1.0, "stimulated_c_peptide_cutoff_ng_ml": 0.1,
+}
 
 
 def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
@@ -6747,7 +6813,7 @@ def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
                 "lot_id": "LOT-01" if i <= 20 else "LOT-02",
                 "mcb_id": "MCB-A",
                 "followup_months": 12.0,
-                "met_c2b_criteria": True,
+                "met_c2b_criteria": True, **_SYNTHETIC_H1,
                 "intercurrent_event": "NONE",
             }
             for i in range(1, 22)
@@ -6765,7 +6831,7 @@ def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
                 "lot_id": f"LOT-{(i - 1) // 7 + 1}",
                 "mcb_id": "MCB-ONLY",
                 "followup_months": 12.0,
-                "met_c2b_criteria": True,
+                "met_c2b_criteria": True, **_SYNTHETIC_H1,
                 "intercurrent_event": "NONE",
             }
             for i in range(1, 22)
@@ -6783,7 +6849,7 @@ def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
                 "lot_id": f"LOT-{(i - 1) // 5 + 1}",
                 "mcb_id": "MCB-SINGLE",
                 "followup_months": 12.0,
-                "met_c2b_criteria": True,
+                "met_c2b_criteria": True, **_SYNTHETIC_H1,
                 "intercurrent_event": "NONE",
             }
             for i in range(1, 31)
@@ -6802,7 +6868,7 @@ def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
                 "lot_id": f"LOT-{(i - 1) // 5 + 1}",
                 "mcb_id": f"MCB-{(i - 1) // 10 + 1}",
                 "followup_months": 12.0,
-                "met_c2b_criteria": True,
+                "met_c2b_criteria": True, **_SYNTHETIC_H1,
                 "intercurrent_event": "NONE",
             }
             for i in range(1, 31)
@@ -6813,7 +6879,7 @@ def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
                 "lot_id": f"LOT-{(i - 1) // 3 + 1}",
                 "mcb_id": f"MCB-{(i - 1) // 9 + 1}",
                 "followup_months": 12.0,
-                "met_c2b_criteria": True,
+                "met_c2b_criteria": True, **_SYNTHETIC_H1,
                 "intercurrent_event": "NONE",
             }
             for i in range(1, 46)
@@ -6906,7 +6972,7 @@ def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
                 "lot_id": f"LOT-{(i - 1) // 5 + 1}",
                 "mcb_id": f"MCB-{(i - 1) % 3 + 1}",
                 "followup_months": 12.0,
-                "met_c2b_criteria": True,
+                "met_c2b_criteria": True, **_SYNTHETIC_H1,
                 "intercurrent_event": "NONE",
             }
             for i in range(1, 31)
@@ -7059,7 +7125,7 @@ def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
                 "lot_id": "LOT-BIG" if i <= 13 else f"LOT-{(i - 14) // 5 + 2}",
                 "mcb_id": "MCB-1" if i <= 13 else f"MCB-{(i - 14) // 10 + 2}",
                 "followup_months": 12.0,
-                "met_c2b_criteria": True,
+                "met_c2b_criteria": True, **_SYNTHETIC_H1,
                 "intercurrent_event": "NONE",
             }
             for i in range(1, 33)
@@ -7124,7 +7190,7 @@ def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
                 "lot_id": f"LOT60-{(i - 1) // 4 + 1:02d}",
                 "mcb_id": f"MCB60-{(i - 1) // 20 + 1}",
                 "followup_months": 12.0,
-                "met_c2b_criteria": True,
+                "met_c2b_criteria": True, **_SYNTHETIC_H1,
                 "intercurrent_event": "NONE",
             }
             for i in range(1, 61)
@@ -7158,7 +7224,7 @@ def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
                 "lot_id": f"LOT60-{(i - 1) // 4 + 1:02d}",
                 "mcb_id": f"MCB60-{(i - 1) // 12 + 1}",
                 "followup_months": 12.0,
-                "met_c2b_criteria": True,
+                "met_c2b_criteria": True, **_SYNTHETIC_H1,
                 "intercurrent_event": "NONE",
             }
             for i in range(1, 61)
@@ -7368,7 +7434,7 @@ def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
                     "lot_id": lid_g,
                     "mcb_id": mid_g,
                     "followup_months": 12.0,
-                    "met_c2b_criteria": True,
+                    "met_c2b_criteria": True, **_SYNTHETIC_H1,
                     "intercurrent_event": "NONE",
                 }
                 if g_idx == 0:
@@ -7485,7 +7551,7 @@ def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
                     "lot_id": lid_g,
                     "mcb_id": mid_g,
                     "followup_months": 12.0,
-                    "met_c2b_criteria": True,
+                    "met_c2b_criteria": True, **_SYNTHETIC_H1,
                     "intercurrent_event": "NONE",
                 }
                 if g_idx == 0:
@@ -7893,7 +7959,7 @@ def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
         #     holds promotion WHILE preserving valid hierarchy flags and exact cluster outputs!
         r09_hold_60 = copy.deepcopy(r08_bal60)
         for i_fail in range(6):
-            r09_hold_60[i_fail * 10]["met_c2b_criteria"] = False
+            r09_hold_60[i_fail * 10].update(met_c2b_criteria=False, hba1c_pct=8.0)
         cmc_r09_hold = _derive_reconciling_cmc_lot_ledger_from_recipients(r09_hold_60, r08_mcb_map)
         for row_h in cmc_r09_hold:
             if row_h["lot_id"] == "L00":
@@ -7992,7 +8058,7 @@ def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
                 "lot_id": f"L{lot:02d}",
                 "mcb_id": f"M{lot // 5}",
                 "followup_months": 12,
-                "met_c2b_criteria": True,
+                "met_c2b_criteria": True, **_SYNTHETIC_H1,
                 "intercurrent_event": "NONE",
             }
             for lot in range(15)
@@ -8014,7 +8080,7 @@ def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
                 "lot_id": f"L{lot:02d}",
                 "mcb_id": f"M{lot // 3}",
                 "followup_months": 12,
-                "met_c2b_criteria": True,
+                "met_c2b_criteria": True, **_SYNTHETIC_H1,
                 "intercurrent_event": "NONE",
             }
             for lot in range(15)
@@ -8426,7 +8492,7 @@ def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
         r_good30_hold = evaluate_gate28a_h1_promotion(p_good30_hold, trusted_clinical_store=r11_store)
 
         r11_59of60_3mcb = copy.deepcopy(r10_plain60)
-        r11_59of60_3mcb[0]["met_c2b_criteria"] = False
+        r11_59of60_3mcb[0].update(met_c2b_criteria=False, hba1c_pct=8.0)
         p_59_3mcb, _ = build_valid_gate28a_reference_bundle(
             r11_store, r11_59of60_3mcb, cohort_id="COHORT-R11-B3-59OF60-3MCB-MODHOLD",
             lot_to_mcb_manifest=r10_bank_map,
@@ -8577,7 +8643,7 @@ def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
         # 60. R11 M2: Early rejections (n == 0 all-missing-mcb_id, empty recipients=[], non-dict payload) MUST return
         #     explicit False (never None or omitted!) for ALL 4 ancestry/ledger verification flags AND icc_sensitivity_report_attached=False!
         r11_no_mcb = [
-            {"recipient_id": f"NM-{i:02d}", "lot_id": "L00", "followup_months": 12, "met_c2b_criteria": True, "intercurrent_event": "NONE"}
+            {"recipient_id": f"NM-{i:02d}", "lot_id": "L00", "followup_months": 12, "met_c2b_criteria": True, **_SYNTHETIC_H1, "intercurrent_event": "NONE"}
             for i in range(5)
         ]
         p_early_nomcb = {
@@ -8668,7 +8734,7 @@ def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
                 "lot_id": f"L12-{lot:02d}",
                 "mcb_id": f"M12-{lot // 3}",
                 "followup_months": 12,
-                "met_c2b_criteria": True,
+                "met_c2b_criteria": True, **_SYNTHETIC_H1,
                 "intercurrent_event": "NONE",
             }
             for lot in range(30)
@@ -9195,7 +9261,7 @@ def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
                 "mcb_id": f"M{idx_p // 3:02d}",
                 "wcb_id": f"W{idx_p // 2:02d}-{idx_p // 3:02d}",
                 "followup_months": 12,
-                "met_c2b_criteria": True,
+                "met_c2b_criteria": True, **_SYNTHETIC_H1,
                 "intercurrent_event": "NONE",
             }
             for idx_p in range(30)
@@ -9288,7 +9354,7 @@ def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
             "mcb_id": r15_mcb_30["L01"],
             "wcb_id": r15_wcb_30["L01"],
             "followup_months": 12,
-            "met_c2b_criteria": True,
+            "met_c2b_criteria": True, **_SYNTHETIC_H1,
             "intercurrent_event": "NONE",
         })
         for r16_lbl, l00_disp, l01_disp in (
@@ -9481,7 +9547,7 @@ def _run_gate28a_and_cmc_unit_tests() -> dict[str, Any]:
                 "mcb_id": f"M{lot_i // 3:02d}",
                 "wcb_id": f"W{lot_i // 2:02d}-M{lot_i // 3:02d}",
                 "followup_months": 12,
-                "met_c2b_criteria": True,
+                "met_c2b_criteria": True, **_SYNTHETIC_H1,
                 "intercurrent_event": "NONE",
             }
             for lot_i in range(30)

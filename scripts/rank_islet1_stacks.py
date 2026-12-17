@@ -187,7 +187,7 @@ COMPLETE_GATE_COEFFICIENT_REGISTRY = {
         "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO": {"logit_value": 0.55, "expression": "0.08 * 6.875", "rationale": "Complete classical HLA-A/B/C and HLA-II deletion + single-chain HLA-E/CD47 (PMID:37156915, PMID:28504668)"},
         "ALLO_HLA_C_RETAINED_SUPERDONOR_PLUS_TYK2_KO": {"logit_value": 0.40, "expression": "0.08 * 5.0", "rationale": "HLA-A/B/CIITA KO retaining 1 recipient-matched HLA-C allele + TYK2-/- (PMID:30853558)"},
         "ALLO_B2M_CIITA_KO_CD47_LENTI": {"logit_value": 0.38, "expression": "0.08 * 4.75", "rationale": "B2M-/- + CIITA-/- + lentiviral CD47 OE (UP421 / HIP benchmark, PMID:37156915, PMID:40757665)"},
-        "ALLO_B2M_KO_PDL1_A20_KI": {"logit_value": -0.10, "expression": "0.08 * -1.25", "rationale": "B2M-/- + PD-L1/A20 KI leaving CIITA (HLA-II) intact (VCTX210 benchmark)"},
+        "ALLO_B2M_KO_PDL1_A20_KI": {"logit_value": -0.10, "expression": "0.08 * -1.25", "rationale": "B2M-/- + PD-L1/A20 KI leaving CIITA (HLA-II) intact (synthetic benchmark 2)"},
         "ALLO_NONE_MACRODEVICE": {"logit_value": -0.60, "expression": "0.08 * -7.5", "rationale": "Unedited allogeneic HLA inside cell-impermeable macrodevice (shed alloantigen DSA priming)"},
         "ALLO_NONE_NAKED": {"logit_value": -1.80, "expression": "0.08 * -22.5", "rationale": "Unedited allogeneic HLA without encapsulation or immunosuppression"},
     },
@@ -216,7 +216,7 @@ COMPLETE_GATE_COEFFICIENT_REGISTRY = {
         "CYTO_CXCL10_SWAP_PDL1_SERPINB9": {"logit_value": 0.45, "expression": "0.08 * 5.625", "rationale": "CXCL10 KO + SERPINB9 Granzyme-B inhibition + PD-L1 (PMID:19641142, PMID:32814902)"},
         "CYTO_CONSTITUTIVE_IL10_VIRAL_OE": {"logit_value": -1.00, "expression": "-0.08 * 12.5", "rationale": "Viral IL-10 overexpression failure mode (Graveyard 008)"},
         "CYTO_STAT1_OR_TYK2_CLONAL_KO_WITH_GAS_IND_PDL1": {"logit_value": -1.35, "expression": "-0.08 * 16.875", "rationale": "Epistatic promoter-pathway failure (Graveyard 001)"},
-        "CYTO_NONE_WITH_VCTX210_A20": {"logit_value": 0.15, "expression": "0.08 * 1.875", "rationale": "TNFAIP3 (A20) NF-kB brake in VCTX210"},
+        "CYTO_NONE_WITH_VCTX210_A20": {"logit_value": 0.15, "expression": "0.08 * 1.875", "rationale": "TNFAIP3 (A20) NF-kB brake in synthetic benchmark 2"},
         "CYTO_NONE_DEFAULT": {"logit_value": -0.65, "expression": "-0.08 * 8.125", "rationale": "Unprotected against IFN-g/IL-1b/TNF-a + Granzyme B"},
         "ER_RNLS_KO": {"logit_value": 0.18, "expression": "0.08 * 2.25", "rationale": "RNLS-/- ER stress / thapsigargin protection (PMID:32719542)"},
         "ER_RNLS_KO_PLUS_IAPP_PRAMLINTIDE": {"logit_value": 0.25, "expression": "0.08 * 3.125", "rationale": "RNLS-/- + non-amyloidogenic IAPP proline edit (PMID:25140605, PMID:18753660)"},
@@ -227,8 +227,8 @@ COMPLETE_GATE_COEFFICIENT_REGISTRY = {
         "NICHE_TRIHORMONAL_120UM_MVF_CAO2": {"logit_value": 0.45, "expression": "0.08 * 5.625 + _pdelta('stage7_trihormonal_120um_mvf_cao2_niche_prior', 0.45)", "rationale": "<=120 um clusters (<149 um Krogh anoxic limit) + iEC microvessels + 72h CaO2 bridge (PMID:34480863)"},
         "NICHE_NAKED_AVASCULAR_TRANSPLANT": {"logit_value": -0.55, "expression": "-0.08 * 6.875", "rationale": "50-70% 72h avascular ischemic core necrosis"},
         "NICHE_UNEDITED_MACRODEVICE_ENCAPSULATION": {"logit_value": -0.95, "expression": "-0.08 * 11.875", "rationale": "Severe avascular diffusion barrier + fibrotic foreign-body capsule"},
-        "SAF_AAVS1_CAG_ICASP9_BIALLELIC": {"logit_value": 0.38, "expression": "0.08 * 4.75", "rationale": "Biallelic safe-harbor pan-lineage iCasp9 switch (PMID:35795779)"},
-        "SAF_G6PC2_ENDOGENOUS_ICASP9": {"logit_value": -0.45, "expression": "0.08 * -5.625", "rationale": "Lineage-restricted G6PC2::iCasp9 fails to ablate teratoma/SLC18A1+ cells (Graveyard 002)"},
+        "SAF_AAVS1_CAG_ICASP9_BIALLELIC": {"logit_value": 0.38, "expression": "0.08 * 4.75", "rationale": "Biallelic safe-harbor pan-lineage iCasp9 switch (PMID:35795779)"},  # Historical rationale. Pan-lineage coverage is assumed, not observed.
+        "SAF_G6PC2_ENDOGENOUS_ICASP9": {"logit_value": -0.45, "expression": "0.08 * -5.625", "rationale": "Complete coverage across relevant cell states has not been demonstrated for G6PC2::iCasp9. The block is precautionary. (Graveyard 002)"},
         "SAF_NONE_PEDIATRIC": {"logit_value": -0.45, "expression": "-0.08 * 5.625", "rationale": "No prodrug erasability over 70-80 year pediatric horizon"},
         "SAF_NONE_LADA": {"logit_value": -0.25, "expression": "-0.08 * 3.125", "rationale": "No prodrug erasability over adult LADA horizon"},
     },
@@ -376,18 +376,18 @@ ALLO_CLOAK_MODULES = {
         "description": "2 CRISPR nuclease DSB knockouts (B2M-/-, CIITA-/-) + 1 semi-random lentiviral CD47 integration (counted as K_total_genomic_modifications = 3 in the uniform locus budget, with K_crispr_dsb = 2 and K_lentiviral_integration = 1; Finding 025). Validated in NHP and n=1 human forearm intramuscular sentinel implant (PMID:37156915, PMID:40757665; 14-month follow-up correspondence in Carlsson et al. 2026 PMID:42430558, which carries zero quantitative weight in target_profiles because PubMed indexes NEJM correspondence without an abstract).",
     },
     "ALLO_B2M_KO_PDL1_A20_KI": {
-        "label": "B2M-/- + PD-L1 KI + TNFAIP3 (A20) KI (CRISPR/ViaCyte VCTX210 benchmark, CIITA WT)",
+        "label": "B2M-/- + PD-L1 KI + TNFAIP3 (A20) KI (synthetic benchmark 2, CIITA WT)",
         "cuts": 3,
         "base_edits": 0,
         "genes": ["B2M", "CD274", "TNFAIP3"],
-        "description": "3 genomic edits (B2M KO + PD-L1 KI + TNFAIP3/A20 KI) without CIITA KO or CD47/HLA-E NK shield (VCTX210 clinical trial NCT05210530).",
+        "description": "3 genomic edits (B2M KO + PD-L1 KI + TNFAIP3/A20 KI) without CIITA KO or CD47/HLA-E NK shield in a synthetic proxy. No clinical product is scored by this row.",
     },
     "ALLO_NONE_UNEDITED_OR_SYSTEMIC_IMMUNOSUPPRESSION": {
         "label": "Unedited Wild-Type Allogeneic HLA (Vertex VX-264 macrodevice or zimislecel / VX-880 with chronic systemic immunosuppression)",
         "cuts": 0,
         "base_edits": 0,
         "genes": [],
-        "description": "0 genetic edits (K=0). Inside the immunosuppression-free evaluator, this module scores strictly the unedited macro-encapsulated device proxy (Vertex VX-264, NCT05791201: clinical advancement stopped March 2025 after missing its Day-90 stimulated C-peptide endpoint; active registry follow-up with no posted results and no single established mechanism — BPR-12). By contrast, naked intraportal zimislecel (VX-880, NCT04786262, PMID:40544428: 10/12 insulin-independent at Day 365 under chronic systemic calcineurin/mTOR/anti-thymocyte IS) is an unscored comparator outside the IS-free target product profile, and NCT06832410 is a separate recruiting kidney-transplant-recipient registration (n=10 est., no posted results) rather than an efficacy readout (Finding 025 / BPR-12).",
+        "description": "0 genetic edits (K=0). Inside the immunosuppression-free evaluator, this module scores strictly the unedited macro-encapsulated device proxy (Vertex VX-264, NCT05791201: On 28 March 2025 Vertex decided against advancing VX-264 after Part B missed its Day-90 stimulated C-peptide endpoint. No single cause was established. NCT05791201 on 9 October 2026 listed 7 participants, active, not recruiting, with no posted results — BPR-12). By contrast, naked intraportal zimislecel (VX-880, NCT04786262, PMID:40544428: 10/12 insulin-independent at Day 365 under chronic systemic calcineurin/mTOR/anti-thymocyte IS) is an unscored comparator outside the IS-free target product profile, and NCT06832410 is a separate recruiting kidney-transplant-recipient registration (n=10 est., no posted results) rather than an efficacy readout (Finding 025 / BPR-12).",
     },
 }
 
@@ -517,14 +517,14 @@ SAFETY_SWITCH_MODULES = {
         "cuts": 1,
         "base_edits": 0,
         "genes": ["CASP9"],
-        "description": "1 safe-harbor locus knocked in biallelically (3,457 bp donor / 3,747 bp with ITRs <= 4,700 bp single-AAV6 limit; insulated with 455 bp HNRNPA2B1-proximal candidate (legacy CBX3-A2UCOE alias; insulation function pending) + cHS4 boundaries driving EEF1A1-core-iCasp9; Muller-Kuller et al. 2015 PMID:25605798; Zhang et al. 2017 PMID:28860464; Pfaff et al. 2013 PMID:23307570; Ordovas et al. 2015 PMID:26455413) so undifferentiated iPSCs, endocrine cells, and off-target SLC18A1+ cells are erasable by AP1903/rimiducid (<10^-8 target escape bound per colony-forming proliferating cell; Wunderlich et al. 2022 PMID:35795779).",
+        "description": "1 safe-harbor locus knocked in biallelically (3,457 bp donor / 3,747 bp with ITRs <= 4,700 bp single-AAV6 limit; insulated with 455 bp HNRNPA2B1-proximal candidate (legacy CBX3-A2UCOE alias; insulation function pending) + cHS4 boundaries driving EEF1A1-core-iCasp9; Muller-Kuller et al. 2015 PMID:25605798; Zhang et al. 2017 PMID:28860464; Pfaff et al. 2013 PMID:23307570; Ordovas et al. 2015 PMID:26455413, hESC hepatic differentiation with stable CAGGS) with the unverified aim that undifferentiated iPSCs, endocrine cells, and off-target SLC18A1+ cells are erasable by AP1903/rimiducid (<10^-8 target escape bound per colony-forming proliferating cell; Wunderlich et al. 2022 PMID:35795779 studied undifferentiated hiPSCs only).",
     },
     "SAF_G6PC2_ENDOGENOUS_ICASP9": {
-        "label": "G6PC2::iCasp9 Mature-Beta-Restricted Switch (1 locus — Graveyard 002 Escape Risk)",
+        "label": "G6PC2::iCasp9 Switch (1 locus — Graveyard 002 Escape Risk)",
         "cuts": 1,
         "base_edits": 0,
         "genes": ["CASP9", "G6PC2"],
-        "description": "1 locus (G6PC2 KO + iCasp9 KI). Fails to ablate dedifferentiated, teratoma, or SLC18A1+ off-target cells (Yagyu 2016 PMID:27626039).",
+        "description": "1 locus (G6PC2 KO + iCasp9 KI). Complete coverage across relevant cell states has not been demonstrated for G6PC2::iCasp9. The block is precautionary. Yagyu 2016 PMID:27626039 reported heterogeneous resistance in human iPSCs.",
     },
     "SAF_NONE": {
         "label": "No Suicide Switch",
@@ -1512,7 +1512,7 @@ def evaluate_graveyard_rules_for_stack(
         triggered.append({
             "graveyard_id": "GRAVEYARD_002_LINEAGE_RESTRICTED_G6PC2_OR_INS_ICASP9_SUICIDE_SWITCH",
             "severity_level": _sev("GRAVEYARD_002_LINEAGE_RESTRICTED_G6PC2_OR_INS_ICASP9_SUICIDE_SWITCH", "BLOCK"),
-            "reason": "Lineage-restricted (G6PC2::iCasp9) suicide switch fails to ablate dedifferentiated, teratoma, or SLC18A1+ off-target cells (PMID:27626039, PMID:35795779).",
+            "reason": "Complete coverage across relevant cell states has not been demonstrated for G6PC2::iCasp9. The block is precautionary.",  # Frozen precautionary label, extrapolated from human iPSC work.
         })
     if _matches_gy("GRAVEYARD_003_G6PC2_NULL_FASTING_HYPOGLYCEMIA_RISK", {"AUTO_FULL_KO_G6PC2_SLC30A8_PLUS_BASE_INS_GAD2_IAPP_CXADR", "SAF_G6PC2_ENDOGENOUS_ICASP9"}):
         triggered.append({
@@ -1956,7 +1956,7 @@ def compute_series_system_utility(
             + signed_gene_signal(target_profiles, ["CIITA", "CD47"], scale=0.22, branch_key="Gate2B_ALLO_B2M_NULL")
         )
     elif allo_k == "ALLO_B2M_KO_PDL1_A20_KI":
-        # R2-SCORE-06: Benchmark 2 (VCTX210: B2M-/- + PD-L1 KI + TNFAIP3/A20 KI) lacks CIITA-/- and CD47,
+        # R2-SCORE-06: Synthetic benchmark 2 (B2M-/- + PD-L1 KI + TNFAIP3/A20 KI) lacks CIITA-/- and CD47,
         # so Gate 2B must NOT add signed_gene_signal(['CIITA', 'CD47']).
         logit_g2b += (
             pw * 6.875
@@ -3286,8 +3286,9 @@ def _build_odds_composition_and_profile_scope_audit_iip_0003(all_combos: list[di
                 "three_designs_parallel": h2_3,
                 "decision": "reassessed_2026_11_16_after_iip_0016_iip_0017_and_iip_0020",
                 "reason_for_three_design_figure": (
-                    "Design A retains the canonical B2M/CIITA + HLA-E(VMAPRTLVL) + CD47 cloak (78%), Design B keeps one matched HLA-C gene "
-                    "cleared against a 22-species Swiss-Prot-subtracted peptide census (79%; IIP-0017), and Design X pairs the 20-construct S10 "
+                    "Design A retains the canonical B2M/CIITA + HLA-E(VMAPRTLVL) + CD47 cloak (78%), Design B keeps one matched HLA-C gene (79%, IIP-0017). "
+                    "The in-silico catalogue union is 659 unique unmatched 8–11mers across 22 entries. Individual B-WT/B2 combinations report 205, 83, 243 and 121. This sequence inventory establishes no family-wide clearance. Variant-specific wet-lab HLA-C immunopeptidomics remains pending. "
+                    "Design X pairs the 20-construct S10 "
                     "HLA-E selectivity panel (IIP-0016) with anti-PEG / streptavidin-free human CFH+THBD+Hexa-FasL microgel cuff challengers and "
                     "PEG-free carrier fallback (82%; IIP-0020), yielding an 87% surviving-portfolio conditional pass rate (exact 2^12 conditional 86.95%)."
                 ),
@@ -3993,6 +3994,23 @@ def _compute_direct_output_logit_sensitivity_analysis(
     }
 
 
+# The legacy benchmark-2 machine key is retained for rank-series continuity.
+# These clinical descriptions have no grid IDs, scores, or ranks.
+UNSCORED_CLINICAL_REFERENCES = [
+    {
+        "product": "VCTX210",
+        "trial": "NCT05210530",
+        "edits": ["B2M KO", "TXNIP KO", "CD274/PD-L1 KI", "HLA-E KI"],
+        "source": "https://www.sec.gov/Archives/edgar/data/1674416/000095017023003441/crsp-20221231.htm",
+    },
+    {
+        "product": "VCTX211",
+        "trial": "NCT05565248",
+        "edits": ["B2M KO", "TXNIP KO", "CD274/PD-L1 KI", "HLA-E KI", "MANF KI", "TNFAIP3/A20 KI"],
+        "source": "https://www.sec.gov/Archives/edgar/data/1674416/000095017024017571/crsp-20231231.htm",
+    },
+]
+
 CANDIDATE_ARCHITECTURES = [
     {
         "architecture_id": "ISLET1_CHASSIS_A_UNIVERSAL_LEAN_4LOCUS",
@@ -4035,7 +4053,7 @@ CANDIDATE_ARCHITECTURES = [
             "sa_fasl_sa_thbd_immunosuppression_and_fratricide_note": (
                 "Published murine and NHP SA-FasL PEG-microgel studies (Headen et al. 2018 PMID:29867165; Lei et al. 2022 PMID:35559682) included transient short-course "
                 "rapamycin, whereas Turan et al. 2024 (PMID:38709159) evaluated direct islet surface biotinylation co-displaying SA-THBD (SA-TM) and SA-CD47 in a murine syngeneic intraportal IBMIR/engraftment model without rapamycin and Kazmi et al. 2026 (PMID:41842939) demonstrated immunosuppression-free murine BALB/c->C57BL/6 intraportal allograft survival with "
-                "direct surface SA-THBD + SA-CD47 (without SA-FasL, PEG microgels, or rapamycin); because IL-1beta sensitizes human beta-cells to Fas (CD95) apoptosis (Loweth et al. 1998 PMID:9588443), "
+                "direct surface SA-THBD + SA-CD47 (without SA-FasL, PEG microgels, or rapamycin); because IL-1beta sensitisation was reported with anti-Fas antibody ligation only (Loweth et al. 1998 PMID:9588443), "
                 "Decision Experiment #2 enforces an incremental fratricide kill gate of Delta_TUNEL+ <= +5.0 pp above cytokine-matched SA-THBD-only control AND anti-Fas ZB4 mAb rescue <= 5.0 pp (Finding 080; L3B-01/02/03 [DEC-077])."
             ),
             "locus4_a2ucoe_xiap_and_smac_salvage_note": (
@@ -4063,7 +4081,7 @@ CANDIDATE_ARCHITECTURES = [
             {
                 "locus": 2,
                 "edit": "CIITA-/- (Biallelic Knockout)",
-                "role": "Eliminates donor HLA-DR/DP/DQ Class II direct CD4+ presentation (gnomAD pLI = 2.0e-14). Paired in Gate 5 with transient biodegradable SA-FasL + SA-THBD microgels (Headen et al. 2018 PMID:29867165; Lei et al. 2022 PMID:35559682; Turan et al. 2024 PMID:38709159; Kazmi et al. 2026 PMID:41842939 — noting that murine and NHP SA-FasL PEG microgels [Headen et al. 2018 PMID:29867165; Lei et al. 2022 PMID:35559682] used transient short-course rapamycin, whereas Turan et al. 2024 [PMID:38709159] tested direct surface SA-THBD + SA-CD47 in a murine syngeneic intraportal IBMIR/engraftment model without rapamycin and Kazmi et al. 2026 [PMID:41842939] tested direct surface SA-THBD + SA-CD47 in mouse BALB/c->C57BL/6 intraportal allografts without SA-FasL, PEG microgels, or systemic immunosuppression, and IL-1beta sensitizes human islet beta-cells to Fas [CD95] apoptosis [Loweth et al. 1998 PMID:9588443], which is gated in Decision Experiment #2 as incremental apoptosis Delta_TUNEL+ <= +5.0 percentage points above cytokine-matched SA-THBD-only control AND anti-Fas ZB4 mAb rescue <= 5.0 pp; L3B-01/02/03 [DEC-077]).",
+                "role": "Eliminates donor HLA-DR/DP/DQ Class II direct CD4+ presentation (gnomAD pLI = 2.0e-14). Paired in Gate 5 with transient biodegradable SA-FasL + SA-THBD microgels (Headen et al. 2018 PMID:29867165; Lei et al. 2022 PMID:35559682; Turan et al. 2024 PMID:38709159; Kazmi et al. 2026 PMID:41842939 — noting that murine and NHP SA-FasL PEG microgels [Headen et al. 2018 PMID:29867165; Lei et al. 2022 PMID:35559682] used transient short-course rapamycin, whereas Turan et al. 2024 [PMID:38709159] tested direct surface SA-THBD + SA-CD47 in a murine syngeneic intraportal IBMIR/engraftment model without rapamycin and Kazmi et al. 2026 [PMID:41842939] tested direct surface SA-THBD + SA-CD47 in mouse BALB/c->C57BL/6 intraportal allografts without SA-FasL, PEG microgels, or systemic immunosuppression, and IL-1beta sensitisation was reported with anti-Fas antibody ligation only [Loweth et al. 1998 PMID:9588443]. The separate risk is gated in Decision Experiment #2 as incremental apoptosis Delta_TUNEL+ <= +5.0 percentage points above cytokine-matched SA-THBD-only control AND anti-Fas ZB4 mAb rescue <= 5.0 pp; L3B-01/02/03 [DEC-077]).",
                 "supporting_pmids": ["37156915", "30853558", "29867165", "35559682", "38709159", "41842939"],
             },
             {
@@ -4075,13 +4093,13 @@ CANDIDATE_ARCHITECTURES = [
             {
                 "locus": 4,
                 "edit": "AAVS1-[455bp HNRNPA2B1-proximal candidate (legacy CBX3-A2UCOE)]-EEF1A1-core-iCasp9 Biallelic Safe-Harbor Suicide Switch (3,457 bp donor / 3,747 bp with ITRs <= 4,700 bp single-AAV6 limit)",
-                "role": "Pan-lineage inducible Caspase-9 safety switch insulated with the 455 bp HNRNPA2B1-proximal candidate (legacy CBX3-A2UCOE alias; insulation function pending) + 250 bp cHS4 chromatin boundary (Muller-Kuller et al. 2015 PMID:25605798; Zhang et al. 2017 PMID:28860464; Pfaff et al. 2013 PMID:23307570) driving the 230 bp human EEF1A1 core promoter with the unvalidated aim of reducing Stage 0->7 epigenetic silencing without bidirectional perturbation of PPP1R12C (Ordovas et al. 2015 PMID:26455413; Wunderlich et al. 2022 PMID:35795779; Yagyu et al. 2016 PMID:27626039). Exact AAV6 packaging ledger (Audit R17 / v0.8.0): 2x145 bp ITRs (290 bp) + 2x600 bp AAVS1 HAs (1,200 bp) + 250 bp cHS4 core insulator + 455 bp HNRNPA2B1-proximal candidate (legacy CBX3-A2UCOE alias; insulation function pending) + 230 bp EEF1A1 core promoter + 9 bp Kozak + 1,191 bp FKBP12(F36V)-DeltaCasp9 + 122 bp SV40 late polyA = 3,457 bp donor / 3,747 bp total with ITRs (+953 bp headroom below the 4,700 bp single-AAV6 packaging limit). Evaluates an unvalidated preclinical salvage hypothesis of co-dosing AP1903 (0.4 mg/kg) with a SMAC mimetic / IAP antagonist (IV birinapant [PMC4742409] or oral xevinapant [noting Phase III TrilynX termination, doi:10.1200/JCO-25-00272]) to displace XIAP (BIRC4) BIR3-domain inhibition of dimerized Caspase-9 in hypoxic/cytokine-stressed grafts (Srinivasula et al. 2001 PMID:11242052; Decision Experiment #4).",
+                "role": "Pan-lineage inducible Caspase-9 safety switch insulated with the 455 bp HNRNPA2B1-proximal candidate (legacy CBX3-A2UCOE alias; insulation function pending) + 250 bp cHS4 chromatin boundary (Muller-Kuller et al. 2015 PMID:25605798; Zhang et al. 2017 PMID:28860464; Pfaff et al. 2013 PMID:23307570) driving the 230 bp human EEF1A1 core promoter with the unvalidated aim of reducing Stage 0->7 epigenetic silencing without bidirectional perturbation of PPP1R12C (Ordovas et al. 2015 PMID:26455413, hESC hepatic differentiation with stable CAGGS; Wunderlich et al. 2022 PMID:35795779, undifferentiated hiPSCs; Yagyu et al. 2016 PMID:27626039, heterogeneous resistance in human iPSCs). Exact AAV6 packaging ledger (Audit R17 / v0.8.0): 2x145 bp ITRs (290 bp) + 2x600 bp AAVS1 HAs (1,200 bp) + 250 bp cHS4 core insulator + 455 bp HNRNPA2B1-proximal candidate (legacy CBX3-A2UCOE alias; insulation function pending) + 230 bp EEF1A1 core promoter + 9 bp Kozak + 1,191 bp FKBP12(F36V)-DeltaCasp9 + 122 bp SV40 late polyA = 3,457 bp donor / 3,747 bp total with ITRs (+953 bp headroom below the 4,700 bp single-AAV6 packaging limit). Evaluates an unvalidated preclinical salvage hypothesis of co-dosing AP1903 (0.4 mg/kg) with a SMAC mimetic / IAP antagonist (IV birinapant [PMC4742409] or oral xevinapant [noting Phase III TrilynX termination, doi:10.1200/JCO-25-00272]) to displace XIAP (BIRC4) BIR3-domain inhibition of dimerized Caspase-9 in hypoxic/cytokine-stressed grafts (Srinivasula et al. 2001 PMID:11242052; Decision Experiment #4).",
                 "supporting_pmids": ["35795779", "27626039", "36599351", "25605798", "23307570", "28860464", "26455413", "11242052"],
             },
         ],
         "counter_evidence_and_residual_risks": [
             "Hour-0 Basal B2M Promoter Density & NKG2A- KIR+ NK Subset Gap (Audit §3.1; Red-Team RT1-01/RT2-02): Resting Stage 7 beta-cells have low basal B2M transcription and ~35-45% of human CD56dim NK cells are NKG2A- KIR2DL1/2/3+; addressed by comparing Arm 1A bicistronic B2M-ISRE::[EEF1A1-core+intron]-HLA-E*01:03(VMAPRTLVL)-GSG-P2A-CD47-IgV-GPI-WPREmut6 and Arm 1B scarless 2A-free bidirectional cassette against 5'-CD47(dCT vs WT)-tPT2A-HLA-E and verifying >200,000 CD47 molecules/cell by QuantiBRITE flow on FACS-gated NKG2A- KIR+ NK subsets and HCMV+ NKG2C+ adaptive NK subsets (Decision Experiment #1).",
-            "Indirect Allo/Auto-Antigen Presentation, FasL Extrinsic Death & CaO2/Packing Physics (Audit §3.4; Red-Team RT1-02/RT4-01/RT4-02; AUDIT-REF; Findings 051, 056; L3B-01/02/03 [DEC-077/DEC-078]): Addressed without extra genomic cuts by testing transient biodegradable SA-FasL + SA-THBD microgels (SA-FasL PEG microgels [Headen et al. 2018 PMID:29867165; Lei et al. 2022 PMID:35559682, both with transient short-course rapamycin] + SA-THBD [direct islet-surface SA-THBD + SA-CD47 without rapamycin in Turan et al. 2024 PMID:38709159 (syngeneic) and Kazmi et al. 2026 PMID:41842939 (allogeneic)]; gated on cytokine-induced beta-cell Fas fratricide PMID:9588443), hydrophobic PDMS-CaO2 (OxySite) + covalently immobilized Catalase (100-200 U/mg CaO2 = 79,150-158,300 U/pouch input activity, [H2O2] < 5 uM, plus 72-h 5.710 mmol Ca2+ / 11.420 mmol OH- export and CaCO3/Ca(OH)2 pore-patency release gates; Pedraza et al. 2012 PMID:22371586, Montazeri et al. 2016 PMID:26970510, Lenzen et al. 1996 PMID:8720919; R3-SCI-08, R3-SCI-09), isogenic 3:1 iEC:iPericyte iMVFs (de-novo hPSC iMVFs [Wimmer et al. 2019 PMID:30651639] benchmarked against primary adipose MVFs [Aghazadeh et al. 2021 PMID:34480863]; R3-SCI-10), and macro-scale oxygen packing (single-cluster Stage 7 human SC-islet Krogh radius at Delta_pO2 = 15 mmHg and V_max = 0.034 mol/m^3/s is R_crit = 74.6 um [149.2 um diameter] in free saline [alpha*D_free = 2.1e-14 mol/cm/s/mmHg; vs R_crit = 57.8 um / 115.6 um diameter in bulk hydrogel at alpha*D_gel = 1.26e-14 mol/cm/s/mmHg] and R_crit = 67.9 um [135.8 um diameter] under conservative intra-islet diffusivity [alpha*D_islet = 1.742e-14 mol/cm/s/mmHg in Layer 4, where zero-order drop at R = 60 um is 11.71 mmHg], or 92.6 um [185.2 um diameter] at Delta_pO2 = 23 mmHg in free saline vs rat islet 74.6 um at V_max = 0.0524 mol/m^3/s; passive slab <=1,198 IEQ/cm^2 at 2L_slab = 350 um, or H_crit_fixed_sigma <= 139.8 um at fixed 3,000 IEQ/cm^2 [2L_crit_fixed_phi <= 221.2 um at fixed volume fraction phi = 0.1515], or active 72h PDMS-CaO2 inventory of 0.7915 g [791.5 mg / 10.981 mmol] total loaded pure CaO2 [0.4116 g / 52.0% hydrolyzed over 72 h at t_1/2 = 68 h; embedded in 3.166 g / 2.533 g / 1.706 g total PDMS-CaO2 composite mass for Layouts A / B / Design X; delivering 0.4116 g reacted CaO2 at f_72h = 0.45 requires 0.915 g pure CaO2 / 2.033 g composite at 45 wt%, vs 4.635 g pure CaO2 at uncalibrated bulk disk f_72h = 0.0888 or 8.91 g if scaling the full 0.7915 g inventory by 1/0.0888] across 7.00 cm^3 / 200 cm^2).",
+            "Indirect Allo/Auto-Antigen Presentation, FasL Extrinsic Death & CaO2/Packing Physics (Audit §3.4; Red-Team RT1-02/RT4-01/RT4-02; AUDIT-REF; Findings 051, 056; L3B-01/02/03 [DEC-077/DEC-078]): Addressed without extra genomic cuts by testing transient biodegradable SA-FasL + SA-THBD microgels (SA-FasL PEG microgels [Headen et al. 2018 PMID:29867165; Lei et al. 2022 PMID:35559682, both with transient short-course rapamycin] + SA-THBD [direct islet-surface SA-THBD + SA-CD47 without rapamycin in Turan et al. 2024 PMID:38709159 (syngeneic) and Kazmi et al. 2026 PMID:41842939 (allogeneic)]; gated on cytokine-induced beta-cell Fas fratricide, extrapolating from IL-1beta with anti-Fas antibody ligation in PMID:9588443), hydrophobic PDMS-CaO2 (OxySite) + covalently immobilized Catalase (100-200 U/mg CaO2 = 79,150-158,300 U/pouch input activity, [H2O2] < 5 uM, plus 72-h 5.710 mmol Ca2+ / 11.420 mmol OH- export and CaCO3/Ca(OH)2 pore-patency release gates; Pedraza et al. 2012 PMID:22371586, Montazeri et al. 2016 PMID:26970510, Lenzen et al. 1996 PMID:8720919; R3-SCI-08, R3-SCI-09), isogenic 3:1 iEC:iPericyte iMVFs (de-novo hPSC iMVFs [Wimmer et al. 2019 PMID:30651639] benchmarked against primary adipose MVFs [Aghazadeh et al. 2021 PMID:34480863]; R3-SCI-10), and macro-scale oxygen packing (single-cluster Stage 7 human SC-islet Krogh radius at Delta_pO2 = 15 mmHg and V_max = 0.034 mol/m^3/s is R_crit = 74.6 um [149.2 um diameter] in free saline [alpha*D_free = 2.1e-14 mol/cm/s/mmHg; vs R_crit = 57.8 um / 115.6 um diameter in bulk hydrogel at alpha*D_gel = 1.26e-14 mol/cm/s/mmHg] and R_crit = 67.9 um [135.8 um diameter] under conservative intra-islet diffusivity [alpha*D_islet = 1.742e-14 mol/cm/s/mmHg in Layer 4, where zero-order drop at R = 60 um is 11.71 mmHg], or 92.6 um [185.2 um diameter] at Delta_pO2 = 23 mmHg in free saline vs rat islet 74.6 um at V_max = 0.0524 mol/m^3/s; passive slab <=1,198 IEQ/cm^2 at 2L_slab = 350 um, or H_crit_fixed_sigma <= 139.8 um at fixed 3,000 IEQ/cm^2 [2L_crit_fixed_phi <= 221.2 um at fixed volume fraction phi = 0.1515], or active 72h PDMS-CaO2 inventory of 0.7915 g [791.5 mg / 10.981 mmol] total loaded pure CaO2 [0.4116 g / 52.0% hydrolyzed over 72 h at t_1/2 = 68 h; embedded in 3.166 g / 2.533 g / 1.706 g total PDMS-CaO2 composite mass for Layouts A / B / Design X; delivering 0.4116 g reacted CaO2 at f_72h = 0.45 requires 0.915 g pure CaO2 / 2.033 g composite at 45 wt%, vs 4.635 g pure CaO2 at uncalibrated bulk disk f_72h = 0.0888 or 8.91 g if scaling the full 0.7915 g inventory by 1/0.0888] across 7.00 cm^3 / 200 cm^2).",
             "Why G6PC2-/- and RNLS-/- are excluded from Chassis A Core: G6PC2-/- lowers fasting glucose and risks fasting/exercise hypoglycemia (Bosma 2020 PMID:32569842), while human RNLS-/- iPSC-beta cells exhibited persistent poor dynamic GSIS and higher OCR in MacDonald et al. 2025 Fig. 6 (PMID:39988068).",
         ],
     },
@@ -4111,7 +4129,7 @@ CANDIDATE_ARCHITECTURES = [
             {
                 "locus": 6,
                 "edit": "Biallelic AAVS1-[455bp HNRNPA2B1-proximal candidate (legacy CBX3-A2UCOE)]-EEF1A1-core-iCasp9 Safe-Harbor Switch (+ 1 INS Leader/DRiP Base Edit, B=1)",
-                "role": "Pan-lineage A2UCOE-insulated EEF1A1-core-iCasp9 suicide switch (synchronized with Locus 4 of Chassis A, 3,457 bp donor / 3,747 bp with ITRs; PMID:35795779, PMID:25605798, PMID:23307570, PMID:26455413) + INS leader/DRiP base edit to reduce direct presentation of insulin epitopes on the retained HLA-C allele (PMID:42690930, PMID:28263308).",
+                "role": "Pan-lineage A2UCOE-insulated EEF1A1-core-iCasp9 suicide switch (synchronized with Locus 4 of Chassis A, 3,457 bp donor / 3,747 bp with ITRs; PMID:35795779 in undifferentiated hiPSCs, PMID:25605798, PMID:23307570, PMID:26455413 in hESC hepatic differentiation with stable CAGGS) + INS leader/DRiP base edit to reduce direct presentation of insulin epitopes on the retained HLA-C allele (PMID:42690930, PMID:28263308).",
                 "supporting_pmids": ["35795779", "25605798", "23307570", "26455413", "42690930", "28263308"],
             },
         ],
@@ -4148,7 +4166,7 @@ CANDIDATE_ARCHITECTURES = [
     },
     {
         "architecture_id": "BENCHMARK_2_CRISPR_VIACYTE_VCTX210",
-        "name": "Clinical Benchmark 2: CRISPR/ViaCyte VCTX210 (B2M-/- + PD-L1 KI + TNFAIP3/A20 KI, K=3)",
+        "name": "Synthetic benchmark 2: three-edit proxy (B2M-/- + PD-L1 KI + TNFAIP3/A20 KI, K=3)",
         "matched_combinatorial_search_id": (
             "ALLO_B2M_KO_PDL1_A20_KI__AUTO_NONE__CYTO_NONE__"
             "ER_NONE__NICHE_UNEDITED_MACRODEVICE_ENCAPSULATION__SAF_NONE"
@@ -4169,18 +4187,22 @@ CANDIDATE_ARCHITECTURES = [
         ),
         "genomic_locus_edit_count_K": 0,
         "base_edit_count_B": 0,
+        # Historical correction, 16 December 2026 (MISS-S6-VX264-02).
+        # Former prose said "rank #460/2,160, composite 0.0023" while the
+        # contemporaneous grid gave #459 and 0.0024. Neither is a trial result.
+        # Only the live grid supplies this comparator's displayed position.
         "clinical_modality_separation_note": (
             "BPR-12 / Finding 025 strict separation of three distinct clinical records — this scored IS-free grid row "
-            "(rank #460/2,160, composite 0.0023) represents ONLY the unedited macrodevice proxy (1): "
+            "{live_position} represents ONLY the unedited macrodevice proxy (1): "
             "(1) Vertex VX-264 (NCT05791201): unedited SC-islets inside a channel-array macro-encapsulation device without systemic immunosuppression "
-            "(modeled directly by this search-grid combination; sponsor reported missing the Day-90 stimulated C-peptide endpoint and stopped clinical advancement in March 2025, proposing explant analysis without establishing a single mechanism; registry lists active follow-up with no posted results); "
+            "(modeled directly by this search-grid combination. On 28 March 2025 Vertex decided against advancing VX-264 after Part B missed its Day-90 stimulated C-peptide endpoint. No single cause was established. NCT05791201 on 9 October 2026 listed 7 participants, active, not recruiting, with no posted results). "
             "(2) Vertex zimislecel / VX-880 (NCT04786262; Reichman et al. 2025 NEJM, PMID:40544428 — UNSCORED in this IS-free grid): naked intraportal infusion of unedited SC-islets "
-            "achieving Day-365 insulin independence in 10/12 adult T1D full-dose completers (12/12 HbA1c < 7% and 0 SHEs Days 90-365), but requiring lifelong systemic calcineurin/mTOR/anti-thymocyte immunosuppression outside the IS-free Target Product Profile; "
+            "under chronic systemic immunosuppression outside the IS-free Target Product Profile. The endpoint required no severe hypoglycaemic events (Days 90–365) and either HbA1c <7.0% or a fall of at least 1.0 percentage point at one or more visits (Days 180–365). In the interim analysis, 12/12 full-dose recipients had no such events and reached HbA1c <7.0%. At Day 365, 10/12 were insulin-independent. "
             "(3) NCT06832410 (UNSCORED registration only): recruiting trial in kidney-transplant recipients already taking systemic IS (estimated n=10, no posted results — registration establishes a planned endpoint only, not clinical efficacy)."
         ),
         "edit_stack_specification": [],
         "counter_evidence_and_residual_risks": [
-            "0 genetic edits (K=0); scored strictly as the IS-free unedited macro-encapsulation device proxy (VX-264, NCT05791201, clinical advancement stopped March 2025 after missing Day-90 stimulated C-peptide; active follow-up with no posted results and no single established failure mechanism). Naked intraportal zimislecel / VX-880 under chronic systemic IS (NCT04786262, PMID:40544428) and recruiting kidney-recipient trial NCT06832410 (no posted results) are separate unscored comparators.",
+            "0 genetic edits (K=0); scored strictly as the IS-free unedited macro-encapsulation device proxy (VX-264, NCT05791201). On 28 March 2025 Vertex decided against advancing VX-264 after Part B missed its Day-90 stimulated C-peptide endpoint. No single cause was established. NCT05791201 on 9 October 2026 listed 7 participants, active, not recruiting, with no posted results. Naked intraportal zimislecel / VX-880 under chronic systemic IS (NCT04786262, PMID:40544428) and recruiting kidney-recipient trial NCT06832410 (no posted results) are separate unscored comparators.",
         ],
     },
     {
@@ -4196,7 +4218,7 @@ CANDIDATE_ARCHITECTURES = [
         "edit_stack_specification": [],
         "counter_evidence_and_residual_risks": [
             "Triggers Graveyard 001 (BLOCK): Clonal STAT1 knockout abolishes IFN-gamma/STAT1-mediated induction of GAS/ISRE promoters.",
-            "Triggers Graveyard 002 (BLOCK): Lineage-restricted G6PC2::iCasp9 fails to ablate dedifferentiated, teratoma, or SLC18A1+ off-target cells.",
+            "Triggers Graveyard 002 (BLOCK): Complete coverage across relevant cell states has not been demonstrated for G6PC2::iCasp9. The block is precautionary.",
         ],
     },
 ]
@@ -4722,13 +4744,15 @@ def _hip_protocol_algebra_fields(runs: list[dict]) -> dict:
     # - Normal two-sided alpha=0.05: z_0.975 + z_0.80 = 1.959964 + 0.841621 = 2.801585
     # - Clone-level df=52 two-sided alpha=0.05: central-t sum = 2.855256; exact noncentral-t ncp = 2.854667
     # - Conservative run-table df=13 two-sided alpha=0.05: central-t sum = 3.030521; exact noncentral-t ncp = 3.031292
-    # - BH-FDR q=0.10 across 21 genetic terms (rank-1 top discovery alpha = 0.10/21 = 0.004762, two-sided): z_{1 - 0.05/21} + z_0.80 = 3.664382
+    # Fixed first-rank test only. Solve P(|T_df(delta)| > t_{1-.05/21}) = .8.
     mult_norm_a05 = 2.801585
     mult_t52_a05 = 2.855256
     mult_nct52_exact_a05 = 2.854667
     mult_t13_a05 = 3.030521
     mult_nct13_exact_a05 = 3.031292
-    mult_bh21_q10 = 3.664382
+    # Recomputed from the noncentral t distribution in the independent tests.
+    rank1_ncp = {13: 4.33954758392411, 14: 4.282824547102611,
+                 52: 3.811132576522436, 53: 3.8082399507267817}
 
     min_main_22, max_main_22 = min(s["diag22"][1:7]), max(s["diag22"][1:7])
     min_main_23, max_main_23 = min(s["diag23"][1:7]), max(s["diag23"][1:7])
@@ -4757,7 +4781,11 @@ def _hip_protocol_algebra_fields(runs: list[dict]) -> dict:
             "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": round(mult_t13_a05 * se_full_2b, 2),
             "mde_80pct_power_2beta_t13_alpha_0_05_pp": round(mult_t13_a05 * se_full_2b, 2),
             "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": round(mult_nct13_exact_a05 * se_full_2b, 2),
-            "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": round(mult_bh21_q10 * se_full_2b, 2),
+            "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+                str(df): {"mde_80pct_2beta_pp": round(ncp * se_full_2b, 2),
+                          "mde_80pct_4beta_pp": round(ncp * se_dod_4b, 2)}
+                for df, ncp in rank1_ncp.items()
+            },
             "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": round(mult_norm_a05 * se_dod_4b, 2),
             "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": round(mult_t52_a05 * se_dod_4b, 2),
             "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": round(mult_nct52_exact_a05 * se_dod_4b, 2),
@@ -4778,6 +4806,16 @@ def _hip_protocol_algebra_fields(runs: list[dict]) -> dict:
     # Batch S1-B = Runs 27-34, 26, 36 (0-based indices 26..33, 25, 35) (AUDIT-REF):
     s1_batch_a_indices = {16, 17, 18, 19, 20, 21, 22, 23, 24, 34}
     s1_batch_b_indices = {25, 26, 27, 28, 29, 30, 31, 32, 33, 35}
+    # Complete crossing adds tau^2/b to each of the two independent
+    # stage means. Estimate the r=4 residual-only baseline separately.
+    shared_r4 = [[sigma_shared[i][j] - (v_eps_run / 2 if i == j else 0)
+                  for j in range(n)] for i in range(n)]
+    inv_r4 = _hip_inverse(shared_r4)
+    xt_r4 = [[sum(x23_rows[i][a] * inv_r4[i][j] for i in range(n))
+              for j in range(n)] for a in range(23)]
+    crossed_r4_base = _hip_inverse([
+        [sum(xt_r4[a][j] * x23_rows[j][b] for j in range(n)) for b in range(23)]
+        for a in range(23)])[22][22]
     batch_sensitivity_sweep = {}
     for b_sd_label, b_var_frac in [
         ("batch_sd_0p0_pp", Fraction(0, 1)),
@@ -4923,6 +4961,12 @@ def _hip_protocol_algebra_fields(runs: list[dict]) -> dict:
                 round(math.sqrt(float(max(gls_b_diag[7:22]))), 4),
             ],
             "stage_block_B_gls_se_pp": round(math.sqrt(float(gls_b_diag[22])), 4),
+            "crossed_stage_block_gls": {
+                "variance": "Shared genotype 64/3, independent residual 49/(3r), shared stage tau^2/b. Split allocations are separate.",
+                "b2_r2_pp": round(math.sqrt(float(gls_b_diag[22])), 4),
+                "b4_r2_pp": round(math.sqrt(float(gls23_shared_var[22] + tau_sq_frac / 2)), 4),
+                "b4_r4_pp": round(math.sqrt(float(crossed_r4_base + tau_sq_frac / 2)), 4),
+            },
             "stage1_split_batch_s1a_vs_s1b_incidence_2batch_residual_gls_se_sol61_r3": {
                 "covariance_mode": "MODE2_75_SHARED_GENOTYPE_CLONES_ACROSS_25_GENOTYPES",
                 "main_effect_half_effect_beta_gls_se_range_pp": [
@@ -5282,6 +5326,46 @@ def compute_dose_level_tumor_harm_scenarios_bpr04(
     }
 
 
+def build_bpr04_hip_disclosure(
+    *, reference: float, mosaic_high: float, mosaic_low: float, p_meta: float, f_retrieval: float,
+) -> Dict[str, Any]:
+    """Report the existing conditional scenarios. No population bound is supplied."""
+    tiers = (
+        ("baseline_8psc", 8.0, reference),
+        ("mosaic_1pct_8psc", 8.0, mosaic_high),
+        ("mosaic_1pct_9p335psc", 9.335, mosaic_high),
+        ("mosaic_1pct_93p35psc_10000x", 93.35, mosaic_high),
+        ("mosaic_1pct_93p35psc_10x", 93.35, mosaic_low),
+    )
+    pre = {}
+    post = {}
+    for s in (0.0, 0.5, 1.0):
+        row = {"s_already_offsite": s}
+        for name, burden, probability in tiers:
+            result = compute_dose_level_tumor_harm_scenarios_bpr04(
+                p_esc_per_psc=probability, n_psc=burden, p_meta=p_meta,
+                f_retrieval=f_retrieval, s_already_offsite=s,
+            )
+            pre[name] = round(result["true_pre_retrieval_conditional_harm"], 12)
+            row[f"{name}_post_{100 * f_retrieval:g}pct_retrieval"] = round(result["post_retrieval_conditional_harm"], 12)
+        post[f"already_offsite_{int(s * 100)}pct"] = row
+    return {
+        "bpr04_conditional_pre_retrieval": pre,
+        "bpr04_post_retrieval_already_offsite_share_sensitivity": post,
+        "bpr04_scenario_scope": {
+            "assumed_retrieval_fraction": f_retrieval,
+            "conditional_component_u": 0.0,
+            "omitted_branch_upper_bound": None,
+            "population_wide_patient_harm_upper_bound": None,
+            "interpretation": (
+                "s = 0 assumes none already offsite. It says nothing about u, the omitted branch. "
+                "Setting u = 0 isolates the conditional component. No population upper bound is available. "
+                "Mean recovery gives no per-person procedure guarantee."
+            ),
+        },
+    }
+
+
 def build_champion_challenger_portfolio(ranked_architectures: list[dict], all_combos: list[dict], wetlab_status: dict) -> dict:
     """Keep scored grid candidates separate from unmaterialized product hypotheses."""
     if not isinstance(ranked_architectures, list) or not isinstance(all_combos, list) or not all_combos:
@@ -5505,16 +5589,34 @@ def build_champion_challenger_portfolio(ranked_architectures: list[dict], all_co
                 },
                 "orthogonal_variance_multiplier_in_plus_minus_1_coding": 0.125,
                 "full_contrast_2beta_variance_multiplier": 0.500,
+                "contrast_reporting": {
+                    "units": "percentage points",
+                    "scope": "Two-sided orthogonal factorial screening only. No D2 confirmatory power established.",
+                    "alpha": 0.05, "target_power": 0.8, "clones_per_cell": 3,
+                    "se_rounding_decimal_places": 4,
+                    "clone_only_no_residual": {"half_effect_se_pp": 1.6330, "full_contrast_se_pp": 3.2660},
+                    "one_batch_with_residual": {"half_effect_se_pp": 2.1699, "full_contrast_se_pp": 4.3397},
+                    "two_batches_with_residual": {
+                        "half_effect_se_pp": 1.9203, "full_contrast_se_pp": 3.8406,
+                        "exact_noncentral_t_df16": {"half_effect_mde_pp": 5.7312, "full_contrast_mde_pp": 11.4624},
+                        "legacy_approximate_df13_multiplier": {"half_effect_mde_pp": 5.82, "full_contrast_mde_pp": 11.64},
+                        "power_at_5pp_full_contrast": {
+                            "orthogonal_r3_exact_df16": 0.2318, "orthogonal_r15_exact_df112": 0.8228,
+                            "external_pair_r3_exact_df4": 0.0804, "external_pair_r15_exact_df28": 0.2901,
+                            "orthogonal_r3_normal_approximation": 0.2558,
+                        },
+                    },
+                },
                 "main_effect_and_interaction_se_pp_at_sigma_run_4p6188": 1.6330,
                 "main_effect_and_interaction_mde_80pct_power_two_sided_alpha05_df13_pp": 4.95,
                 "full_biological_contrast_2beta_se_pp_at_sigma_run_4p6188": 3.2660,
                 "full_biological_contrast_2beta_mde_80pct_power_two_sided_alpha05_df13_pp": 9.90,
                 "two_batch_hip_core_matched_sigma_run_pp": 5.4314,
                 "main_effect_and_interaction_se_pp_at_two_batch_sigma_run_5p4314": 1.9203,
-                "main_effect_and_interaction_mde_80pct_power_two_sided_alpha05_df16_at_5p4314_pp": 5.82,
+                "main_effect_and_interaction_mde_80pct_power_two_sided_alpha05_df16_at_5p4314_pp": 5.7312,
                 "main_effect_mde_exact_df16_noncentral_t_at_5p4314_pp": 5.7312,
                 "full_biological_contrast_2beta_se_pp_at_two_batch_sigma_run_5p4314": 3.8406,
-                "full_biological_contrast_2beta_mde_80pct_power_two_sided_alpha05_df16_at_5p4314_pp": 11.64,
+                "full_biological_contrast_2beta_mde_80pct_power_two_sided_alpha05_df16_at_5p4314_pp": 11.4624,
                 "full_biological_contrast_2beta_mde_exact_df16_noncentral_t_at_5p4314_pp": 11.4624,
                 "standalone_two_sided_power_for_5pp_full_contrast_at_n8_two_batch": 0.2558,
                 "standalone_two_sided_power_exact_df16_noncentral_t_for_5pp_full_contrast": 0.2318,
@@ -5547,8 +5649,8 @@ def build_champion_challenger_portfolio(ranked_architectures: list[dict], all_co
                         "W_D: recombinant CD8alpha/beta SPR K_D > 1,000 uM; W_C: DTNB/maleimide-PEG2-biotin free-thiol elimination & SIRPa avidity)."
                     ),
                     "tier2_r15_functional_lysis_confirmation": (
-                        "r = 15 clones/cell (df = 112, 82.28% exact noncentral-t power at two-batch sigma_run = 5.4314 pp) is required only for "
-                        "standalone 5.0-pp functional immune-evasion / lysis contrast confirmation on surviving parsimonious sub-combinations (AUDIT-REF)."
+                        "r = 15 clones/cell (df = 112, 82.28% exact noncentral-t power at two-batch sigma_run = 5.4314 pp) refers only to "
+                        "a standalone 5.0-pp orthogonal factorial contrast. It cannot establish power for a selected pair or D2."
                     ),
                     "external_control_pairwise_two_sample_se_note_kimi31_r3": (
                         "Note on contrast topology (AUDIT-REF & AUDIT-REF): because sigma_run(r)^2 = (64 + 49/2)/r = 88.5 / r already divides by the within-cell clone count r, "
@@ -5569,9 +5671,9 @@ def build_champion_challenger_portfolio(ranked_architectures: list[dict], all_co
                 "mandatory_satellite_status": "MANDATORY_STAGE0_LINKER_DECONFOUNDING_CONTROL",
                 "estimand_scale_reconciliation_note_sol61_r2": (
                     "In {-1, +1} coding, beta_j = (mu_{+1} - mu_{-1}) / 2 is the regression half-effect (Var(beta_j) = sigma_run^2 / 8 = 0.125 * sigma_run^2, "
-                    "SE = 1.6330 pp single-batch / 1.9203 pp two-batch, MDE_80%(beta_j) = 4.95 pp [df=13] / 5.7312 pp exact df=16 noncentral-t [5.82 pp conservative df=13 multiplier]), "
+                    "SE = 1.6330 pp clone-only / 2.1699 pp single-batch / 1.9203 pp two-batch, MDE_80%(beta_j) = 4.95 pp [df=13] / 5.7312 pp exact df=16 noncentral-t [5.82 pp conservative df=13 multiplier]), "
                     "whereas the full biological level difference Delta_j = mu_{+1} - mu_{-1} = 2 * beta_j has Var(2*beta_j) = sigma_run^2 / 2 = 0.500 * sigma_run^2, "
-                    "SE(2*beta_j) = 3.2660 pp single-batch / 3.8406 pp two-batch, and MDE_80%(2*beta_j) = 9.90 pp (df=13) / 11.4624 pp exact df=16 noncentral-t (11.64 pp conservative df=13 multiplier). "
+                    "SE(2*beta_j) = 3.2660 pp clone-only / 4.3397 pp single-batch / 3.8406 pp two-batch, and MDE_80%(2*beta_j) = 9.90 pp (df=13) / 11.4624 pp exact df=16 noncentral-t (11.64 pp conservative df=13 multiplier). "
                     "A +5.0 pp full contrast corresponds to beta_j = +2.50 pp (23.18% exact df=16 noncentral-t / 25.58% normal-approx standalone two-sided power at r=3 clones/cell [N=8 runs, delta = 5.0 / 3.840573 = 1.301889]; "
                     "under sigma_run^2(r) = 64/r + 49/(2r) with df = 8(r-1), r = 9 clones/cell yields SE(2*beta_j) = 2.2174 pp and 60.30% power, while r = 15 clones/cell "
                     "[SE(2*beta_j) = 1.7176 pp, df = 112] achieves 82.28% >= 80% standalone power; AUDIT-REF, AUDIT-REF, & AUDIT-REF)."
@@ -5896,13 +5998,15 @@ def build_champion_challenger_portfolio(ranked_architectures: list[dict], all_co
                     "Stage-0 / Stage-1 HIP-Core (Runs 01-36 / 01-40) is strictly a Discovery Screen (Dataset D1) used to select a single locked "
                     "winner genotype G*; promotion to IND-enabling GLP studies requires an independent Confirmatory Cohort (Dataset D2: n >= 6 new "
                     "independent differentiation batches x n >= 6 unseen HLA/KIR/SIRPA-typed human immune donors, exact one-sided binomial/t gate "
-                    "with zero post-hoc tuning; AUDIT-REF)."
+                    "with zero post-hoc tuning; AUDIT-REF). D1 is a large-effect discovery screen. Neither factorial nor pairwise "
+                    "power transfers to D2. The one-sided and posterior criteria require separate review of their joint use and endpoint units."
                 ),
                 "quantitative_tournament_promotion_and_budget_firewall_rules_muse_r1": {
                     "promotion_posterior_superiority_rule": (
                         "A contender (X displacing A/B, or Y/Z displacing X) must demonstrate a pre-registered Bayesian posterior superiority probability "
                         "P(Delta_primary >= +5.0 pp | D2) > 0.95 on its target bottleneck gate on the unseen Confirmatory Cohort D2 while satisfying "
-                        "a strict -3.0 pp non-inferiority margin across all other co-primary gates (GSIS SI, core pO2, HDR yield, genomic safety, and iCasp9 >=99.9% lethality)."
+                        "the separate non-inferiority criteria. The proposed -3.0 pp margin only has meaning for percentage endpoints. "
+                        "Application to stimulation indices, pressure or other units is held pending endpoint-specific review."
                     ),
                     "quarterly_slot_freeze_cadence": "Wildcard slots Y and Z are frozen on a quarterly review cadence; literature-only proposals cannot overwrite X without wet-lab Stage-0 kill-coupon clearance.",
                     "wildcard_budget_and_fte_cap": "Strict <=20% bench-capacity and experimental-run firewall on Tier-2 wildcards (Y/Z) so >=80% of Stage-0 bench capacity remains locked on the A/B/X execution triad.",
@@ -7591,6 +7695,12 @@ def compute_5arm_autologous_portfolio_iip0035(repo_root: Path | None = None) -> 
         _ACTIVE_LAW_COLLECTOR_IIP0035.reset(_law_token)
 
 
+def _common_mode_budget(n):
+    r = -math.expm1(n * math.log1p(-1e-8))
+    q = (0.001 - r) / (1 - r)
+    return q, math.ceil(math.log(.05) / math.log1p(-q))
+
+
 def main() -> None:
     graph, studies, omics = load_inputs()
     target_profiles = build_target_evidence_profiles(studies, omics)
@@ -7658,10 +7768,9 @@ def main() -> None:
         arch_out["triggered_graveyard_rules"] = c["triggered_graveyard_rules"]
         # R2-BIO-05: Interpolate live rank and 4-decimal composite into clinical_modality_separation_note
         if "clinical_modality_separation_note" in arch_out and isinstance(arch_out["clinical_modality_separation_note"], str):
-            arch_out["clinical_modality_separation_note"] = re.sub(
-                r"\(rank #\d+/2,160, composite \d+\.\d+\)",
-                f"(rank #{c['global_rank_among_all_combinations']}/2,160, composite {c['composite_series_system_utility']:.4f})",
-                arch_out["clinical_modality_separation_note"],
+            arch_out["clinical_modality_separation_note"] = arch_out["clinical_modality_separation_note"].replace(
+                "{live_position}",
+                f"(rank #{c['global_rank_among_all_combinations']}/{len(all_combos):,}, composite {c['composite_series_system_utility']:.4f})",
             )
         ranked_architectures.append(arch_out)
 
@@ -7844,6 +7953,8 @@ def main() -> None:
         "total_living_cells_per_curative_dose": 9.335e8,
         "post_mitotic_endocrine_fraction": 0.9999,
         "lot_release_max_residual_proliferating_fraction_f_prolif": 1.0e-4,
+        "burden_provenance": {"combined_verified": False, "reason": "Conditional illustration only. The assumed clonogenic fraction is 0.0001 (0.01%). The assembled 0.5% Ki-67 marker ceiling (0.005) is 50 times larger and measures a different endpoint. Neither that marker nor a Gate 34 scalar verifies the sum. The 80,000 endocrine and 13,350 vascular contributions need separate evidence, matched denominators and units, and conservative joint coverage."},
+        "qualification_scope": "The 0.334 nominal, 50/150 point estimate and 0.269610 lower-bound examples are illustrative and all remain held. For pure-bank Tier 6B, recovery and recovery times clonogenic fraction must each reach 0.50. Any observed survivor vetoes qualification. Compare unrounded effective exposure to the existing 299,573,228 minimum. Never round up. The zero-count binomial minimum of 299,573,226 and continuous Poisson reference of 299,573,227.36 do not replace that policy.",
         "max_clonogenic_proliferating_cells_per_dose_N_prolif": 8.0e4,
         "target_per_clonogenic_cell_escape_bound_p_escape": 1.0e-8,
         "lot_release_clonogenic_assay_cells_screened_for_95pct_confidence": 3.0e8,
@@ -7852,6 +7963,7 @@ def main() -> None:
         "required_physical_cells_plated_for_literal_300M_effective_cells_at_33p4pct": 898203593,
         "master_cell_bank_pooled_validation_cells_plated": 3.0e8,
         "lot_release_feasible_sub_lot_aliasing_cells_plated": 1.0e7,
+        "legacy_single_pool_lot_clearance_authorized": False,
         "expected_surviving_clonogenic_cells_per_dose_lambda": 8.0e-4,
         "per_dose_probability_of_any_clonogenic_escape": 0.0007997,
         "whole_product_proliferating_cells_total_N_prolif": 93350,
@@ -7863,24 +7975,20 @@ def main() -> None:
             "total_pan_lineage_proliferating_cells_N_prolif_total": 93350,
             "expected_surviving_clonogenic_cells_pan_lineage_lambda": 0.0009335,
             "per_dose_probability_of_any_clonogenic_escape_pan_lineage": 0.0009331,
-            "maximum_common_mode_q_to_keep_pan_lineage_total_risk_below_1e_3": 0.0000670,
-            "maximum_common_mode_q_to_keep_pan_lineage_total_risk_below_1e_3_unrounded": 0.0000669981,
+            "maximum_common_mode_q_to_keep_pan_lineage_total_risk_below_1e_3": _common_mode_budget(93350)[0],
+            "maximum_common_mode_q_to_keep_pan_lineage_total_risk_below_1e_3_unrounded": _common_mode_budget(93350)[0],
             "note": (
                 "Explicitly accounts for both the 8.0e8 endocrine cell stream (80,000 residual proliferating cells at f_prolif <= 10^-4) "
                 "and the 1.335e8 vascular iEC/iPericyte stream (13,350 residual proliferating cells if f_prolif <= 10^-4, or 93,350 total "
-                "pan-lineage clonogenic opportunities per 9.335e8-cell graft): at p_escape <= 1.0e-8, pan-lineage Poisson hazard is "
-                "lambda_total = 93,350 * 1.0e-8 = 9.335e-4 < 1.0e-3 (P(>=1 escape) = 0.0009331), keeping P_escape_total = q + (1 - q)*r_iid <= 1.0e-3 "
-                "requires q <= (10^-3 - r_iid)/(1 - r_iid) = 0.0000669981 (~6.70e-5, vs 6.696e-5 under linear union-bound subtraction), and the policy floor is N_eff >= 299,573,228 "
-                "effective clonogenic opportunities. At nominal eta_detection = 0.334 the corresponding count is "
-                "N_input = ceil(299,573,228 / 0.334) = 896,925,833 (~8.97e8) physical clonogenic cells across cumulative MCB qualification lots "
-                "(AUDIT-REF & S55R2-D1-05)."
+                "pan-lineage opportunities by assumption). Use the exact iid binomial risk and unrounded q_max. "
+                "The common-mode allowance is not an observed rate. All nominal-recovery examples are held."
             ),
         },
         "clonogenic_validation_tier_distinction": {
             "routine_per_lot_sub_lot_screen": {
                 "cells_plated_n": 1.0e7,
                 "cells_plated_n_is_effective_clonogenic_opportunities_legacy_alias": True,
-                "cells_plated_n_unit_semantics_note": "Deprecated effective-opportunity alias (N_eff = 1.0e7); use required_physical_cells_plated_at_33p4pct_detection_efficiency (29,940,120) for physical cell plating.",
+                "cells_plated_n_unit_semantics_note": "Legacy effective count only. Cannot clear per-fraction release.",
                 "effective_clonogenic_opportunities_n": 1.0e7,
                 "physical_cells_plated_n": 29940120,
                 "required_physical_cells_plated_at_33p4pct_detection_efficiency": 29940120,
@@ -7899,7 +8007,7 @@ def main() -> None:
                         "(or 23,227 colony-forming units pooled across 6 replicate wells)."
                     ),
                 },
-                "role": "Routine per-lot quality-control release screen across N_eff = 1.0x10^7 effective clonogenic opportunities (29,940,120 physical clonogenic cells plated at eta_detection = 0.334) catching gross batch silencing or contamination (cannot by itself prove p_escape <= 10^-8; AUDIT-REF).",
+                "role": "IIP-0031 requires a separate bound for each sorted fraction. A 10M single pool cannot clear the 3e-7 lot criterion. The 30.1M example illustrates scale only.",
             },
             "master_cell_bank_pooled_validation": {
                 "cells_plated_n": 3.0e8,
@@ -7923,19 +8031,26 @@ def main() -> None:
                 "wunderlich_2022_reference_benchmark_cells_tested": 8.0e8,
                 "wunderlich_2022_zero_event_upper_95pct_bound": 3.7447e-9,
                 "joint_confidence_and_pan_lineage_scope_qualification_astra_r3": (
-                    "Reconciles exact vs rounded denominators and qualification scope (AUDIT-REF & S2-L1-06): "
+                    "Wunderlich 2022 (PMID:35795779, Table 2) reported zero observed survivors after 24 h exposure and 3-week follow-up in 5.2e8 + 3.14e8 = 8.34e8 physically plated undifferentiated biallelic hiPSCs (rounded to 0.8 billion in the narrative). These counts are unadjusted for PE × eta_det and distinct from the OpenIslet 72 h N_eff requirement. The 8.0e8 and 3.7447e-9 benchmark fields use that rounded reference. Reconciles exact vs rounded denominators and qualification scope (AUDIT-REF & S2-L1-06): "
                     "(1) The zero-event 95% Poisson bound -ln(0.05)/n gives a continuous reference of 299,573,227.36 at 10^-8. The exact binomial Clopper-Pearson bound 1 - 0.05^(1/n) reaches 10^-8 at 299,573,226 trials. The integer Poisson floor gives ceil(299,573,228 / 0.334) = 896,925,833 physical cells at nominal eta = 0.334 "
                     "(whereas literal rounded N_eff = 300,000,000 yields p_95 = 9.9858e-9 and requires ceil(300,000,000 / 0.334) = 898,203,593 physical cells); "
-                    "(2) in the 50/150 = 0.333333 empirical spike-in calibration, the one-sided 95% Clopper-Pearson lower bound is eta_L95 = Beta_inv(0.05; 50, 101) = 0.269610 (requiring ceil(299,573,228 / 0.269610) = 1,111,135,448 physical cells if propagating eta_L95, with Bonferroni/union-bound simultaneous confidence >= 90% across two independent 95% bounds or >= 85% across three); "
+                    "(2) The synthetic benchmark 50/150 has point estimate 1/3 (not the nominal 0.334) and marginal one-sided 95% lower limit 0.2696103143. It does not establish recovery. Joint bounds must allocate alpha across the observation and every finite calibration. "
                     "(3) because StemFlex + AP+ colony counting specifically assays residual hPSCs, pan-lineage N_prolif = 93,350 qualification additionally requires parallel post-AP1903 proliferative recovery screening of the 13,350 vascular iEC/iPericyte stream in EGM-2/pericyte medium with CD31+/CD144+/PDGFRB+/EdU+ readout; "
-                    "(4) N_prolif = 93,350 represents the implant-time residual Ki67+ clonogenic pool (requiring pre-implant biallelic iCasp9 verification so post-engraftment vascular/stromal turnover cannot expand an unswitched clone)."
+                    "(4) 93,350 is a conditional scenario, with separate component evidence still required."
                 ),
                 "lot_release_vs_mcb_qualification_distinction_sonnet55_r2": (
-                    "The 8.97x10^8 physical clonogenic cell screen (N_eff = 2.9957x10^8 [~3.0x10^8] at eta_detection = 0.334; 898,203,593 physical cells for literal 3.0000x10^8) is a one-time pre-clinical Master Cell Bank (MCB) "
-                    "qualification pooled across 3-5 qualification differentiation campaigns (~1 clinical-dose equivalent total), whereas routine clinical lot release "
-                    "uses the N_eff = 1.0x10^7 sub-lot clonogenic assay (29,940,120 physical cells plated at eta = 0.334) paired with targeted duplex sequencing of iCasp9 and promoter CpG methylation bisulfite sequencing (S55R2-D1-09 & AUDIT-REF)."
+                    "Bank qualification is separate from lot screening. "
+                    "IIP-0031 requires a separate bound for each sorted fraction. A 10M single pool cannot clear the 3e-7 lot criterion. The 30.1M example illustrates scale only."
+
                 ),
-                "role": "Cumulative pre-clinical Master Cell Bank (MCB) qualification required to demonstrate p_escape <= 10^-8 across >=299,573,228 (~3.0x10^8) effective clonogenic opportunities (896,925,833 physical clonogenic cells plated at eta_detection = 0.334 for the integer Poisson floor, or 898,203,593 physical cells for literal 300M effective opportunities; <=0.08% endocrine-only / <=0.0933% pan-lineage i.i.d. per-dose risk; Wunderlich et al. 2022 PMID:35795779).",
+                "role": "Cumulative pre-clinical Master Cell Bank (MCB) qualification required to demonstrate p_escape <= 10^-8 across >=299,573,228 (~3.0x10^8) effective clonogenic opportunities (896,925,833 physical clonogenic cells plated at eta_detection = 0.334 for the integer Poisson floor, or 898,203,593 physical cells for literal 300M effective opportunities; <=0.08% endocrine-only / <=0.0933% pan-lineage i.i.d. per-dose risk under OpenIslet assumptions).",
+            },
+            "zero_event_poisson_examples": {
+                "one_sided_95": "-ln(0.05) / effective exposures",
+                "routine_10_million": 2.99573e-7,
+                "mcb_300_million": 9.98577e-9,
+                "ten_lots_pooled_3_billion": 9.98577e-10,
+                "scope": "Independent events and common rate. Different fixed rates bound only the exposure-weighted average, never the worst lot. Batch failures are separate.",
             },
             "one_time_mcb_qualification": {
                 "cells_plated_n": 3.0e8,
@@ -7955,25 +8070,25 @@ def main() -> None:
         },
         "quantitative_common_mode_failure_floor": {
             "exact_conditional_mixture_formula": "P_escape_total = q_common_mode + (1 - q_common_mode) * (1 - (1 - p_iid) ** N_prolif)",
-            "conservative_union_bound_approximation": "P_escape_total <= min(1.0, (1 - exp(-N_prolif * p_iid)) + q_common_mode)",
+            "iid_union_upper_bound": "P_escape_total <= min(1, 1 - (1 - p_iid)**N_prolif + q_common_mode)",
             "formula": "P_escape_total = q_common_mode + (1 - q_common_mode) * r_iid (bounded above by min(1, r_iid + q_common_mode))",
             "single_locus_aa_vs1_only_common_mode_floor_estimate": 1.0e-5,
             "dual_unlinked_loci_aavs1_plus_gapdh_common_mode_floor_target": 1.0e-7,
-            "maximum_common_mode_q_to_keep_total_risk_below_1e_3": 0.0002005,
-            "maximum_common_mode_q_to_keep_pan_lineage_93350_risk_below_1e_3": 0.0000670,
-            "exact_unrounded_common_mode_q_max_for_pan_lineage_1e_3": 0.000066998080,
-            "total_pan_lineage_escape_risk_at_rounded_q_6p70e_5": 0.0010000019,
-            "nonparametric_zero_failure_batches_required_for_95pct_upper_bound_6p70e_5": 44713,
-            "nonparametric_zero_failure_batches_required_for_95pct_upper_bound_exact_qmax": 44713,
+            "maximum_common_mode_q_to_keep_total_risk_below_1e_3": _common_mode_budget(80000)[0],
+            "maximum_common_mode_q_to_keep_pan_lineage_93350_risk_below_1e_3": _common_mode_budget(93350)[0],
+            "exact_unrounded_common_mode_q_max_for_pan_lineage_1e_3": _common_mode_budget(93350)[0],
+            "total_pan_lineage_escape_risk_at_rounded_q_6p70e_5": 0.000067 + 0.999933 * -math.expm1(93350 * math.log1p(-1e-8)),
+            "zero_failure_batches_at_endocrine_qmax": _common_mode_budget(80000)[1],
+            "nonparametric_zero_failure_batches_required_for_95pct_upper_bound_exact_qmax": _common_mode_budget(93350)[1],
             "nonparametric_zero_failure_batches_required_for_95pct_upper_bound_literal_6p70e_5": 44711,
             "scenario_assumption_status": (
                 "Illustrative conditional engineering scenario assumptions (NOT empirically measured clinical failure frequencies). "
-                "When endocrine-only r_iid = 1 - (1 - 10^-8)^(8e4) = 7.9968e-4, keeping P_escape_total = q + (1 - q)*r_iid <= 1.0e-3 requires q <= 2.005e-4; "
-                "when pan-lineage r_iid = 1 - (1 - 10^-8)^(93,350) = 9.33064516e-4 (including 13,350 vascular iEC/iPericyte proliferating cells), keeping P_escape_total <= 1.0e-3 "
-                "requires exact q <= (10^-3 - r_iid)/(1 - r_iid) = 0.000066998080 (~6.70e-5, where rounded-up 6.70e-5 gives P_escape_total = 0.0010000019 and linear union-bound subtraction gives 6.6935e-5; "
-                "the integer Poisson floor N_eff >= 299,573,228 at nominal eta = 0.334 corresponds to 896,925,833 physical cells [or ceil(299,573,228 / eta_95_lower) when propagating the Clopper-Pearson lower 95% confidence bound on the 50/150 spike-in recovery], whereas literal N_eff = 300,000,000 requires 898,203,593 physical cells, and if non-proliferating Stage-7 cells do not form colonies in the clonogenic assay then N_eff denominators count MACS-enriched proliferating/Ki67+ cells plated rather than bulk post-mitotic beta cells). "
-                "Crucially, q_max = 6.70e-5 is a conditional preclinical risk-budget parameter (proving q_common <= q_max via non-parametric zero-failure batch testing 1 - 0.05^(1/n_batches) <= q_max would require "
-                "ceil(ln(0.05)/ln(1 - 0.000066998080)) = 44,713 independent differentiation batches at exact unrounded q_max, or ceil(ln(0.05)/ln(1 - 6.70e-5)) = 44,711 batches at literal rounded 6.70e-5), and the Stage-0 5-aza-dC / BCL2L1 spike-in assay is a mechanistic positive-control challenge rather than an empirical prevalence bound on q_common (AUDIT-REF, AUDIT-REF & AUDIT-REF)."
+                "At p=1e-8 the exact iid binomial model gives q_max = (0.001-r)/(1-r) for r=1-(1-p)^N. Endocrine N=80,000 gives 0.000200480230736 and 14,942 zero-failure units. "
+                "Whole N=93,350 gives 6.699808444412e-5 and 44,713 units. These are assumptions, not evidence of independence. "
+                "Counts use ceil(log(0.05)/log1p(-q_max)) before rounding. The display values 2.005e-4 and 6.70e-5 alone give 14,940 and 44,711 units. "
+                "The larger rounded value 6.70e-5 exceeds the whole-dose budget. "
+                "A positive control is not a prevalence estimate."
+
             ),
             "note": (
                 "Even when i.i.d. per-cell escape is <=10^-8, shared batch-level promoter methylation, pre-differentiation clonal mutation, "
@@ -7986,7 +8101,7 @@ def main() -> None:
                 "single_cell_correlated_escape_formula": "P_escape_cell = p_common_cell + (1 - p_common_cell) * (p_ind ** 2)",
                 "per_graft_vs_per_cell_common_mode_distinction_astra6_r5": (
                     "Layer-1 q_common_mode <= 6.6998e-5 is the per-graft/per-batch catastrophic failure probability in P_escape_total = q_common_mode + (1 - q_common_mode)*(1 - (1 - p_cell)^93350), "
-                    "which at q_common_mode = 6.6998e-5 matches the 10^-3 total dose-level ceiling when per-cell escape is at the two-independent-allele floor p_cell = p_ind^2 = 10^-8 (leaving remaining cell-level headroom p_cell <= 1.00000094e-8, i.e. p_common_cell <= 9.4e-16 when q_common_mode = 6.6998e-5 is simultaneously active, whereas under a pure cell-level budget q_common_mode = 0 the 10^-3 dose-level ceiling allows p_cell <= 1.0718e-8, i.e. per-cell p_common_cell <= 7.18e-10; DEC-078); "
+                    "at q=6.6998e-5, p_cell may reach 1.000000090466e-8, leaving about 9.05e-16 of additional common-cell probability. "
                     "if per-cell trans-epigenetic/XIAP resistance is p_common_cell in [10^-6, 10^-5] (Layer 2), expected surviving proliferating cells per 93,350-cell dose are E = [0.0943, 0.9344] and Poisson dose-level escape probability is P(>=1 survivor) = 1 - exp(-E) = [8.9975%, 60.7192%] (90x-607x above 10^-3; AUDIT-REF [DEC-046/DEC-078])."
                 ),
                 "mcb_effective_clonogenic_trial_floor_n_eff": 299573228,
@@ -8013,7 +8128,7 @@ def main() -> None:
             },
             {
                 "mode": "Shared_Promoter_Epigenetic_CpG_Methylation",
-                "description": "Correlated de novo DNMT3A/3B methylation during 35-day Stage 0->7 differentiation can silence both copies of a viral CAG promoter at AAVS1 (Ordovas et al. 2015 PMID:26455413).",
+                "description": "Ordovas et al. 2015 PMID:26455413 studied undifferentiated human embryonic stem cells (hESCs) and hepatic differentiation. CAGGS remained stable despite silencing with other promoters. Correlated silencing during islet differentiation remains unverified.",
                 "mitigation": "Replace viral CAG with a 455 bp HNRNPA2B1-proximal candidate (function pending; published 0.7 kb CBX3-A2UCOE is a different element) + native human EEF1A1-core promoter (230 bp, 19 CpGs, 60.0% GC) flanked by cHS4 insulators (Muller-Kuller et al. 2015 PMID:25605798; Pfaff et al. 2013 PMID:23307570; Zhang et al. 2017 PMID:28860464) and require 60-day post-differentiation + inflammatory cytokine (IFN-g/TNF-a/IL-1b) challenge before AP1903 clonogenic escape testing (adjusting the zero-event upper 95% bound by empirical colony-forming plating efficiency).",
             },
             {
@@ -8274,12 +8389,13 @@ def main() -> None:
             "total_clones_mode2_shared_genotype": 75,
             "total_clones_mode2_shared_genotype_mode_b_continuous_z3_0": 87,
             "mode_b_genotype_and_clone_sharing_note_astra_s1": (
-                "In binary Mode A (Z3 = +1 on Runs 37-40), Runs 37-40 replicate Tier-1 Runs 06, 07, and 14 across stages, yielding 25 distinct genotypes, "
-                "75 shared-genotype founder clones (at 3 clones/genotype), and 6 cross-stage bridge pairs (Runs 25-26 + 37-40). In monoallelic midpoint Mode B "
-                "(where Runs 37-40 carry physical monoallelic Z3 = 0 knock-ins rather than Z3 = +1), Runs 37-40 constitute 4 distinct midpoint genotypes (3 of which "
-                "are distinct from each other, plus Run 38/40 sharing a midpoint genotype if coded identically, or 4 new midpoint genotypes distinct from the 25 binary genotypes = 28-29 total genotypes and 84-87 founder clones), "
-                "leaving Runs 25-26 as the 2 binary cross-stage bridges unless the 44-run extension (Runs 01-40 binary + Runs 41-44 midpoint, 29 genotypes / 87 shared clones) is executed (AUDIT-REF)."
+                "Choose one 40-run mode. Binary Mode A repeats the lead and runs 06, 07 and 14 "
+                "(25 genotypes, 6 bridges, 75 shared clones). Midpoint Mode B adds four distinct "
+                "genotypes (29 genotypes, 2 bridges, 87 shared clones). The 44-run satellite is separate. "
+                "Run 37 belongs to Stage 0. Runs 38-40 belong to Stage 1."
             ),
+            "added_bridge_runs_37_to_40": added_bridge_runs_37_to_40,
+            "legacy_collection_aliases": {"added_stage1_bridge_runs_37_to_40": "added_bridge_runs_37_to_40"},
             "native_hip_model_rows_contract_verified": True,
             "added_stage1_bridge_runs_37_to_40": added_bridge_runs_37_to_40,
             "operating_modes_and_condition_number_reconciliation_argon_r2": {
@@ -8438,8 +8554,8 @@ def main() -> None:
             "note": (
                 "Adding 4 explicit Stage-0/Stage-1 bridge runs (Runs 37-40 with full 6-factor coded_levels X1..X6: Run 37 = Lead Genotype "
                 "[+1,+1,+1,-1,-1,-1] in Stage 0 bridging Runs 35-36, and Runs 38-40 in Stage 1 repeating Tier-1 Runs 06, 07, and 14; "
-                "zero new founder genotypes required in Mode 2 [75 clones total]) expands matched Stage-0/Stage-1 bridge pairs from 2 to 6, "
-                "cuts the 23-column stage-block variance multiplier Var(beta_B)/sigma^2 by 56.1% from 55/80 = 0.6875 [139/202 = 0.688119 with Q3] "
+                "zero new founder genotypes required in binary Mode A with shared allocation [75 clones total]) expands matched Stage-0/Stage-1 bridge pairs from 2 to 6, "
+                "cuts the 23-column stage-block variance multiplier Var(beta_B)/sigma^2 by 56.05043% from 139/202 = 0.688119 without Q3 "
                 "(SE = 4.5055 pp, exact df=13 MDE_80% = 13.66 pp [14.01 pp conservative]) to 2893/9566 = 0.302425 in 23-col Mode A (6393/19049 = 0.335608 "
                 "in 24-col Mode B indicator / 1233461/3661912 = 0.336835 in 24-col continuous Z3; SE = 2.9870 pp, exact df=17 "
                 "Student-t MDE_80% = 8.88 pp [8.95 pp conservative df=15 multiplier]), achieves rank 24/24 (cond = 7.4225 on the 15-col binary 2FI subblock / "
@@ -8540,7 +8656,7 @@ def main() -> None:
             },
             "multiplicity_and_gate_decision_rule": (
                 "Co-primary gate endpoints (Gate 1 dynamic GSIS SI >= 3.0 & shut-off <= 3.0 min; Gate 3 NK/macrophage specific lysis <= 10%; Gate 2A/2B autoreactive/allo CTL lysis <= 10%) "
-                "are evaluated via hierarchical gatekeeping (Gate 1 viability/maturation gate first, followed by Benjamini-Hochberg FDR control at q = 0.10 across the 6 main effects and 15 two-factor interactions)."
+                "are evaluated via hierarchical gatekeeping (Gate 1 viability/maturation gate first, followed by Benjamini-Hochberg FDR control at q = 0.10 across the 6 main effects and 15 two-factor interactions). A fixed two-sided 0.10/21 cutoff at 13 residual degrees of freedom gives 61.1143% power at 9.05 pp for the lowest-variance X5 contrast and an 80% MDE of 10.71539 pp (10.72 pp). Full BH step-up power depends on the joint alternative and correlation structure."
             ),
         },
         "lean_chassis_a_exact_run_id": "HIP_FACTORIAL_RUN_35",
@@ -8863,24 +8979,6 @@ def main() -> None:
     p_esc_only_8psc_if_1pct_mosaic_20q11_with_99pct_retrieval = p_esc_8psc_if_1pct_mosaic_20q11 * (1.0 - f_ret_ref)
     p_harm_8psc_if_1pct_mosaic_20q11_with_99pct_retrieval = 1.0 - (1.0 - p_esc_8psc_if_1pct_mosaic_20q11 * (1.0 - f_ret_ref)) * (1.0 - p_meta_ref * (1.0 - f_ret_ref))
     p_harm_8psc_simple_1pct_residual_of_8p0892e_6 = p_harm_8psc_if_1pct_mosaic_20q11_and_1e4_ap1903_resist * (1.0 - f_ret_ref)
-    bpr04_post_retrieval_offsite_share_sensitivity = {
-        f"already_offsite_{int(s * 100)}pct": {
-            "s_already_offsite": s,
-            "baseline_8psc_post_99pct_retrieval": round(
-                compute_dose_level_tumor_harm_scenarios_bpr04(
-                    p_esc_per_psc=p_esc_ref, n_psc=8.0, p_20q=p_20q_ref, p_meta=p_meta_ref, f_retrieval=f_ret_ref, s_already_offsite=s
-                )["post_retrieval_conditional_harm"],
-                12,
-            ),
-            "mosaic_1pct_8psc_post_99pct_retrieval": round(
-                compute_dose_level_tumor_harm_scenarios_bpr04(
-                    p_esc_per_psc=q_esc_1pct_mosaic_20q11, n_psc=8.0, p_20q=0.0, p_meta=p_meta_ref, f_retrieval=f_ret_ref, s_already_offsite=s
-                )["post_retrieval_conditional_harm"],
-                12,
-            ),
-        }
-        for s in (0.0, 0.5, 1.0)
-    }
     # Whole-product post-purge burden (9.335 PSCs across 9.335e8 total cells at f_PSC,eff = 1e-8) and pre-Tier-A intermediate whole-product burden (93.35 PSCs across 9.335e8 total cells at f_PSC = 1e-7; R9-S1-L1B-01 & AUDIT-REF [DEC-074/075]):
     p_esc_9p335psc_if_1pct_mosaic_20q11 = 1.0 - math.exp(-9.335 * q_esc_1pct_mosaic_20q11)
     p_harm_9p335psc_if_1pct_mosaic_20q11_true_pre_retrieval = 1.0 - (1.0 - p_esc_9p335psc_if_1pct_mosaic_20q11) * (1.0 - p_meta_ref)
@@ -8927,7 +9025,10 @@ def main() -> None:
         "computed_dose_level_8psc_intragraft_pre_retrieval_with_100pct_preventable_post_retrieval_meta_legacy_9e8": round(p_harm_8psc_legacy_pre_intragraft_post_preventable_meta, 12),
         "computed_dose_level_8psc_patient_harm_with_99pct_en_bloc_retrieval": round(p_harm_8psc_with_99pct_retrieval_assuming_100pct_preventable_meta, 12),
         "computed_dose_level_8psc_patient_harm_with_99pct_en_bloc_retrieval_if_meta_already_offsite": round(p_harm_8psc_with_99pct_retrieval_if_already_offsite, 12),
-        "bpr04_post_retrieval_already_offsite_share_sensitivity": bpr04_post_retrieval_offsite_share_sensitivity,
+        **build_bpr04_hip_disclosure(
+            reference=p_esc_ref, mosaic_high=q_esc_1pct_mosaic_20q11,
+            mosaic_low=q_esc_1pct_mosaic_10x_resist, p_meta=p_meta_ref, f_retrieval=f_ret_ref,
+        ),
         "computed_dose_level_8psc_escape_if_1pct_mosaic_20q11_pre_retrieval": round(p_esc_8psc_if_1pct_mosaic_20q11, 10),
         "computed_dose_level_8psc_harm_if_1pct_mosaic_20q11_true_pre_retrieval_no_explant_discount": round(p_harm_8psc_if_1pct_mosaic_20q11_true_pre_retrieval_no_explant_discount, 10),
         "computed_dose_level_8psc_harm_with_1pct_mosaic_20q11_pre_retrieval_bound": round(p_harm_8psc_if_1pct_mosaic_20q11_true_pre_retrieval_no_explant_discount, 10),
@@ -8944,6 +9045,8 @@ def main() -> None:
         "computed_intermediate_93p35psc_10x_mosaic_harm_pre_retrieval": round(p_harm_93p35psc_10x_mosaic_pre_retrieval, 10),
         "computed_intermediate_93p35psc_10x_mosaic_harm_with_99pct_retrieval": round(p_harm_93p35psc_10x_mosaic_with_99pct_retrieval, 12),
         "pre_vs_post_retrieval_metastasis_term_reconciliation_muse_r6": (
+            "The post-retrieval examples in this note assume s = 0 and the conditional component u = 0. "
+            "See bpr04_post_retrieval_already_offsite_share_sensitivity for s = 0, 0.5 and 1 at each tier. "
             "True pre-retrieval dose-level harm without any retrieval discount on extragraft dissemination (under E[N_PSC,endo] = 8.0 and 1% 20q11.21 mosaic at 10,000x AP1903 resistance, q_esc = 0.01 * 1e-4 + 0.99 * 1e-8 = 1.0099e-6) is "
             "1 - (1 - 8.0792e-6) * (1 - 1e-6) = 9.0792e-6; when the 99% en-bloc retrieval factor (1 - f_ret = 0.01) is applied to the "
             "1e-6 extragraft dissemination term (1e-8 residual dissemination), pre-explant intragraft escape + residual dissemination is "
@@ -9065,6 +9168,7 @@ def main() -> None:
         },
     }
     hip_core_protocol["layer1_ultracode_audit_reconciliation_ledger"] = layer1_audit_ledger
+    hip_core_protocol["factor_identity_scope"] = "Each (X1, X2) cell has one registered physical identity. The 13 X2=+1 rows comprise 6 and 7 distinct runs at X1=-1 and +1 respectively. Their contrast includes the mono/bicistronic difference and cannot identify a promoter effect alone. The repeated promoted identifier is reference metadata for the (+1,+1) cell only. No substitution for the registered tPT2A baseline is inferred. The X4=+1 knockout and the P1104A satellite are distinct."
     with open(protocols_dir / "hip_core_fractional_factorial_v0.6.2.json", "w", encoding="utf-8") as f:
         json.dump(hip_core_protocol, f, indent=2, ensure_ascii=False)
         f.write("\n")
@@ -9188,6 +9292,7 @@ def main() -> None:
         "all_evaluated_combinatorial_stacks": all_combos,
         "top_15_combinatorial_search_results": all_combos[:15],
         "bottom_5_combinatorial_traps": all_combos[-5:],
+        "unscored_clinical_references": UNSCORED_CLINICAL_REFERENCES,
         "ranked_candidate_architectures": ranked_architectures,
         "target_gene_evidence_and_constraint_profiles": target_profiles,
         "hip_core_fractional_factorial_protocol": hip_core_protocol,
@@ -9202,7 +9307,7 @@ def main() -> None:
             {
                 "voi_id": "DECISION_EXP_2_INDIRECT_APC_PRESENTATION_AND_BYSTANDER_KILLING",
                 "title": "Host HLA-DQ2/DQ8/DR4 Dendritic Cell Indirect Presentation, Post-Adjunct Functional-Depletion Three-History Rechallenge & Cytokine-Stimulated Beta-Cell Fas (CD95) Incremental Fratricide Screen Under SA-FasL / SA-THBD Microgels",
-                "why_needed": "Deleting donor MHC-I/II eliminates direct presentation but leaves indirect presentation of shed autoantigens intact (Audit §3.4). Moreover, published murine and NHP SA-FasL PEG-microgel studies (Headen et al. 2018 PMID:29867165, reporting 3.0 +/- 0.8 d fluorescent SA-FasL retention rather than functional bioactivity half-life; Lei et al. 2022 PMID:35559682) used transient short-course rapamycin (whereas Turan et al. 2024 PMID:38709159 evaluated direct islet surface biotinylation co-displaying SA-THBD [SA-TM] and SA-CD47 in a murine syngeneic intraportal IBMIR/engraftment model without rapamycin, and Kazmi et al. 2026 PMID:41842939 evaluated direct surface SA-THBD + SA-CD47 in murine BALB/c->C57BL/6 intraportal allografts without SA-FasL, PEG microgels, or systemic immunosuppression), neither established SA-THBD or VPM-carrier depletion kinetics, and human beta-cells upregulate Fas (CD95) apoptosis sensitivity under IL-1b (Loweth et al. 1998 PMID:9588443), creating both an acute SA-FasL beta-cell fratricide hazard and a distinct post-adjunct-depletion durability question once functional microgel bioactivity has faded (Audit F6; Audit R06; AUDIT-REF, L3B-01/02/03 & IIP-0012 [DEC-076/077/091]).",
+                "why_needed": "Deleting donor MHC-I/II eliminates direct presentation but leaves indirect presentation of shed autoantigens intact (Audit §3.4). Moreover, published murine and NHP SA-FasL PEG-microgel studies (Headen et al. 2018 PMID:29867165, reporting 3.0 +/- 0.8 d fluorescent SA-FasL retention rather than functional bioactivity half-life; Lei et al. 2022 PMID:35559682) used transient short-course rapamycin (whereas Turan et al. 2024 PMID:38709159 evaluated direct islet surface biotinylation co-displaying SA-THBD [SA-TM] and SA-CD47 in a murine syngeneic intraportal IBMIR/engraftment model without rapamycin, and Kazmi et al. 2026 PMID:41842939 evaluated direct surface SA-THBD + SA-CD47 in murine BALB/c->C57BL/6 intraportal allografts without SA-FasL, PEG microgels, or systemic immunosuppression), neither established SA-THBD or VPM-carrier depletion kinetics, and Loweth et al. 1998 PMID:9588443 reported IL-1beta sensitisation with anti-Fas antibody ligation only, raising both a possible acute SA-FasL beta-cell fratricide hazard and a distinct post-adjunct-depletion durability question once functional microgel bioactivity has faded (Audit F6; Audit R06; AUDIT-REF, L3B-01/02/03 & IIP-0012 [DEC-076/077/091]).",
                 "kill_criterion": "Acute fratricide gate (Audit R06): if SA-FasL + SA-THBD microgels increase cleaved-Caspase-8/TUNEL+ beta-cell apoptosis by Delta_TUNEL+ > +5.0 percentage points above the matched cytokine-treated SA-THBD-only vehicle control (or if blocking anti-Fas ZB4 antibody rescues >5.0 pp of apoptosis in the SA-FasL arm), drop SA-FasL from the hydrogel and retain only SA-THBD. Post-depletion rechallenge gate (IIP-0012 / DEC-091): across sibling aliquots comparing never-conditioned (Arm 1), conditioned-then-functionally-depleted (Arm 2, verified bound+supernatant SA-FasL/SA-THBD bioactivity depletion, declared SA-FHL-1 status, non-pooled natural-decay vs washout modes, matched sham/age controls, and separated retained vs fresh responder compartments), and continuously active (Arm 3, verified ongoing bioactivity) histories, hold any Arm-2 lot breaching SI <= 1.5, IFNg SI <= 2.0, Annexin-V <= 15.0%, 20% NHS C5b-9 <= 5.0%, viable beta recovery >= 85.0%, or perifusion GSIS SI >= 2.5.",
             },
             {
@@ -9214,7 +9319,7 @@ def main() -> None:
             {
                 "voi_id": "DECISION_EXP_4_BIALLELIC_AAVS1_ICASP9_ESCAPE_FREQUENCY_BOUND",
                 "title": "Whole-Product Clonogenic Escape Target (<10^-8 per Residual Proliferating Cell) Under Hypoxia/Cytokine XIAP Stress & >=63,000x Target-Enriched Duplex Sequencing Gate (>=62,958 Duplex Molecules for >=3 Mutant Molecules at 10^-4 VAF)",
-                "why_needed": "Under N_prolif <= 8x10^4 effective clonogenic opportunities per 8x10^8-cell dose, pooled MCB validation (>=3.0x10^8 cells; PMID:35795779) must prove p_escape <= 10^-8 under 1% O2 + IFN-g/TNF-a/IL-1b (evaluating whether XIAP BIR3 binding to cleaved Caspase-9 [PMID:11242052] causes resistance and testing the preclinical AP1903 + SMAC mimetic salvage hypothesis [Audit F8]), while longitudinal TP53/PPM1D/BCOR duplex sequencing must sample >=62,958 independent duplex molecules (~63,000x target-enriched duplex depth) to achieve >=95% Poisson power to observe >=3 mutant duplex molecules at VAF = 10^-4 (vs >=29,956 molecules [~30,000x] for >=1 mutant molecule and 87.5% power for >=3 molecules at 50,000x; Finding 077).",
+                "why_needed": "Under N_prolif <= 8x10^4 effective clonogenic opportunities per 8x10^8-cell dose, pooled MCB validation (>=3.0x10^8 effective opportunities, an OpenIslet target distinct from PMID:35795779 in undifferentiated hiPSCs) must prove p_escape <= 10^-8 under 1% O2 + IFN-g/TNF-a/IL-1b (evaluating whether XIAP BIR3 binding to cleaved Caspase-9 [PMID:11242052] causes resistance and testing the preclinical AP1903 + SMAC mimetic salvage hypothesis [Audit F8]), while longitudinal TP53/PPM1D/BCOR duplex sequencing must sample >=62,958 independent duplex molecules (~63,000x target-enriched duplex depth) to achieve >=95% Poisson power to observe >=3 mutant duplex molecules at VAF = 10^-4 (vs >=29,956 molecules [~30,000x] for >=1 mutant molecule and 87.5% power for >=3 molecules at 50,000x; Finding 077).",
                 "kill_criterion": "No in vivo pediatric translation until residual proliferating fraction is <=10^-4, upper 95% confidence bound on per-clonogenic-cell escape is <=10^-8, and >=63,000x target-enriched duplex sequencing (>=62,958 independent duplex molecules) confirms zero TP53/PPM1D/BCOR driver subclones >=10^-4 VAF with >=3 mutant molecules.",
             },
             {

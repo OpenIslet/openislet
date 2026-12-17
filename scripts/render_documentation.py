@@ -225,6 +225,33 @@ def _analytic_means(patient):
             f(patient.get("global_analytic_expected_5yr_survival_standardized_plan_a_pct"), 2))
 
 
+GNOMAD_SCOPE = (
+    "The normalised 69-key gnomAD v4.1 AC/AN reference join is attached. "
+    "49 resolved (23 in both datasets, 22 exome-only, 4 genome-only). "
+    "20 unresolved in both datasets do not establish biological absence. "
+    "The simulator retains its fixed 0.0012 screening prior. Donor-specific Stage-0 WGS calibration remains pending."
+)
+
+
+def _loading_scope(patient):
+    personalized, standard = _analytic_means(patient)
+    audit = patient.get("editing_complexity_and_manufacturing_sensitivity_audit_v80_009", {})
+    selected = audit.get("bpr09_selected_physical_route_loading_audit", {}).get(
+        "selected_physical_route_mean_personalized_survival_pct")
+    forced = (audit.get("b_prime_4digit_hlac_alloreactivity_and_b_prime_sct_pivot_audit_muse_r3", {})
+              .get("hazard_active_cohort_sensitivity_audit_sonnet55_r4", {})
+              .get("population_simulation_with_cmv_nkg2c_and_sensitization_sonnet55_r5", {})
+              .get("single_200cm2_pouch_unscaled_chronic_1500_ieq_cm2_violation_mean_survival_pct"))
+    return (
+        f"Only the historical `legacy_fixed_200cm2` run pairs standard Plan A ({standard}%) "
+        f"with personalised delivery ({personalized}%). Both `post_gate0_and_crossmatch_clearance_modular_*` "
+        "atlas keys are aliases for this fixed-area replay. "
+        f"Separately, `selected_physical_route` uses 3–6 × 100 cm² cassettes ({f(selected,4) + '%' if selected is not None else 'unavailable'}, no matched standard). "
+        f"The `forced_200cm2` single-pouch stress result ({f(forced,4) + '%' if forced is not None else 'unavailable'}) is frozen pending review of its curve. "
+        "This is a forced-pouch flag, not a third loading_area_mode."
+    )
+
+
 def narratives(facts):
     c=facts['corpus']; l1=facts['layer1']; l2=facts['layer2']; l4=facts['layer4']; l5=facts['layer5']
     a=l1.get('audit_ledger',{}); registry=a.get('registry',{}); search=a.get('search',{})
@@ -257,10 +284,10 @@ def narratives(facts):
       'shrinking_core':shrink_text,
       'corpus':f"Current corpus: {c['studies']:,} studies, {c.get('active_deduplicated_studies_count','unavailable')} active deduplicated, {c.get('active_empirical_studies_count','unavailable')} active empirical, {c.get('ring1_corpus_count_reconciliation',{}).get('strict_active_peer_reviewed_empirical_studies_total','unavailable')} strict peer-reviewed empirical; {c['atomic_effects']:,} effects, {c['arms']} arms, {c['reference_control_arms']} reference controls, {c['raw_edit_entries']} edit entries and {c.get('expanded_gene_occurrences')} expanded gene occurrences under the ranker expander. Direction/penalty labels are rule-based heuristics; {c['heuristic_penalty_effects']} flagged penalties are not an independently adjudicated accuracy dataset.",
       'layer1':f"Layer 1 evaluates {f(search.get('all_stacks'),0)} prior-anchored stacks ({f(search.get('feasible_stacks'),0)} feasible, {f(search.get('top_tier_stacks'),0)} code-defined top tier). Registry: {f(registry.get('source_literal_offset_terms'),0)} source terms / {f(registry.get('net_gate_offset_entries'),0)} net offsets / {f(registry.get('auxiliary_scalar_leaves'),0)} auxiliary scalar leaves / {f(registry.get('engineering_priors'),0)} engineering priors{pw_clause}. Structural share of component variance is {f(structural_percent,4)}% from unrounded latent logits. Current auxiliary non-stack utility-target profiles with typed numeric LRR evidence: {f(a.get('profile_counts',{}).get('candidate_target_profiles_with_typed_numeric_lrr'),0)} (0 evaluated Islet-1 stack targets with new typed numeric LRR changes; the shrinkage branch is checked separately against an actual HNF1A-KO source contrast when zero). Seeded direct and shared-parameter Monte Carlo are exploratory sensitivity simulations with finite-draw Wilson intervals and rank quantiles, not clinical probabilities or fitted posterior intervals. CHK-12 recomputes and compares the complete current replay.",
-      'layer2':f"Layer 2 uses the pinned release pairing {l2.get('release_pairing')} and contains {l2['profile_count']} literature-anchored stage-specific prior profiles with 1,000 independent prior-scenario draws per endpoint; it is not a fitted dynamic GRN/ODE or held-out validated differentiation predictor. Arm 1B constitutive EEF1A1 drives antisense CD47 and inducible sense 5xISRE drives HLA-E. Computed Arm 1A/1B Hour-0 CD47 is {f(arm1a.get('hour0_basal_cd47_molecules_per_cell'),0)}/{f(cd47,0)} molecules/cell; Arm 1B/WT is {f(ratio,8)}x. Resting Arm 1B HLA-E is {f(arm1b.get('hour0_resting_unstimulated_hlae_molecules_per_cell'),0)} and IFNg24h HLA-E {f(arm1b.get('ifng_24h_induced_hlae_molecules_per_cell'),0)}; the resting endpoint is {resting_relation} the assumed 15,000 threshold. Exact edited beta/alpha/delta/iEC density is unmeasured, with a preregistered Stage-0 acceptance target for Hour-0 density. TYK2-KO Stage-6 prior is {f(stage6,3)} versus {f(wt6,3)} WT ({f(change,1)}%); this is distinct from the transcript-level endpoint. {CANDIDATE}; anti-silencing function requires head-to-head lineage qualification against the published CBX3-side fragment. The local 3,118-row AVI table is quarantined in the private cache: end-to-end batch generation provenance for the full 3,118-row table is incomplete (as a whole it is not a certified model scan), a limited 28 Oct 2026 live re-run against alphagenome v0.10.0 verified 59/59 sampled rows (9 candidate edits plus 50 random rows), AlphaGenome non-commercial output terms conflict with CC-BY-4.0 public redistribution, and zero AlphaGenome outputs are shipped publicly or used as active ranking weights or insertion-safety certifications. Scenario-B P2A profiles are unsupported provisional comparators; the exact 2A-free Scenario-B donor/prediction remains unavailable.",
+      'layer2':f"Layer 2 uses the pinned release pairing {l2.get('release_pairing')} and contains {l2['profile_count']} literature-anchored stage-specific prior profiles with 1,000 independent prior-scenario draws per endpoint; it is not a fitted dynamic GRN/ODE or held-out validated differentiation predictor. Arm 1B constitutive EEF1A1 drives antisense CD47 and inducible sense 5xISRE drives HLA-E. Computed Arm 1A/1B Hour-0 CD47 is {f(arm1a.get('hour0_basal_cd47_molecules_per_cell'),0)}/{f(cd47,0)} molecules/cell; Arm 1B/WT is {f(ratio,8)}x. Resting Arm 1B HLA-E is {f(arm1b.get('hour0_resting_unstimulated_hlae_molecules_per_cell'),0)} and IFNg24h HLA-E {f(arm1b.get('ifng_24h_induced_hlae_molecules_per_cell'),0)}; the resting endpoint is {resting_relation} the assumed 15,000 threshold. Exact edited beta/alpha/delta/iEC density is unmeasured, with a preregistered Stage-0 acceptance target for Hour-0 density. TYK2-KO Stage-6 prior is {f(stage6,3)} versus {f(wt6,3)} WT ({f(change,1)}%); this is distinct from the transcript-level endpoint. {CANDIDATE}; anti-silencing function requires head-to-head lineage qualification against the published CBX3-side fragment. The local 3,118-row AVI table is quarantined in the private cache: end-to-end batch generation provenance for the full 3,118-row table is incomplete (as a whole it is not a certified model scan), a limited 28 Oct 2026 live re-run against alphagenome v0.10.0 verified 59/59 sampled rows (9 candidate edits plus 50 random rows), AlphaGenome non-commercial output terms conflict with CC-BY-4.0 public redistribution, and zero AlphaGenome outputs are shipped publicly or used as active ranking weights or insertion-safety certifications. Scenario-B P2A profiles are unsupported provisional comparators. Of B1 and B2 (base and PE), only B1 lacks a donor set. Both B2 variants have staged c1+c5 donors with execution disabled. The 3,459-bp Arm 1C reference is materialized. Exact-product predictions and qualification remain unresolved.",
       'layer3':STRUCTURE1+' '+STRUCTURE2+' The 21-residue linker-2 path includes unresolved HLA-E Gly1 between the 20-aa (G4S)4 linker and HLA-E Ser2 N; 73.50 A contour, 0.4234 extension, 9.901 pN are coarse WLC quantities. The 3CDG reference-crystal Arg107 C-alpha distance is 17.02 A, nearest-heavy-atom distance 14.82 A; neither is a measured engineered Gly107 geometry. Foldseek is a cached-hit replay with missing historical database/tool/date provenance, not a reproducible original search. 8H4X was superseded by 8ZCR (Yan, Zhou et al., 2024, Acta Crystallogr F 80:286-293; DOI:10.1107/S2053230X24009439; PMID:39382088). Exact-product function remains unresolved.',
       'layer4':f"Layer 4 is a conditional model, not validated graft survival. The physical source lamina half-width fraction is {f(l4['geometry'].get('selected_source_lamina_half_width_fraction'),2)}; its continuous central volume is derived from that same geometry and control-volume overlap at every mesh. Nominal minimum slab oxygen is {f(lead.get('min_slab_po2_across_14_days_mmhg'),2)} mmHg at {f(lead.get('time_of_min_slab_po2_hours'),0)} h. The {f(lead.get('min_120um_cluster_core_po2_mmhg'),2)}-mmHg homogenized fixed-surface Dirichlet core is an upper-bound screen; operative uniform-supply / conservative gel-only two-zone cores are {f(shell.get('two_zone_fv_uniform_supply_120um_core_po2_mmhg'),2)}/{f(shell.get('two_zone_fv_gel_only_supply_120um_core_po2_mmhg'),2)} mmHg. Physical supply topology remains a Stage-2 assay gate; mesh error is evaluated on unrounded values, with NUMERICALLY_UNRESOLVED whenever an uncertainty interval straddles the threshold. Reference fixed-functional-beta-IEQ ODE curves have pde_coupling_applied=false and cannot inherit a PDE-derived full-product verdict; matched PDE/ODE states are identified separately. Reference ODE outputs: {reference_ode_text}. {challenge_text} Nominal modeled peak peroxide is {f(lead.get('max_interstitial_h2o2_uM'),3)} uM and maximum pH {f(lead.get('max_interstitial_ph'),3)}.",
-      'layer5':f"Layer 5 is an illustrative assigned-rule population simulator, not a clinical forecast. Personalized analytic expectation is {personalized}%, standardized Plan A analytic {standard}%; sampled personalized {f(p.get('global_5yr_survival_personalized_dna_compiled_openislet_pct'),2)}%. Analytic ancestry gap is {f(s.get('analytic_max_ancestry_disparity_gap_personalized_pct',p.get('analytic_max_ancestry_disparity_gap_personalized_pct_v80_065')),2)} percentage points; sampled gap {f(s.get('sampled_max_ancestry_disparity_gap_personalized_pct',p.get('max_ancestry_disparity_gap_personalized_pct')),2)} points, with finite sample/seed scope. Genome-wide off-target enumeration is NOT_ENUMERATED and coding-hit count is null; assigned illustrative three-mismatch panel scores are not exhaustive genome/exome scans or empirical HiFi-SpCas9 specificity. Variant identity is source-verified dbSNP interval identity; rare-variant screening frequencies are explicit assumed priors, with gnomAD row-level AC/AN validation pending. Manufacturing yield is null/NOT_MEASURED; exp(-lambda_K*max(0,K-4))*gamma_B**B is a dimensionless engineering utility discount. The executable optional TYK2 design is PEmax+epegRNA. CGBE remains an unimplemented contingency requiring an engineered SpG/SpRY-compatible PAM, editing-window/bystander ledger and separate validation; no CGBE guide is qualified here.",
+      'layer5':f"Layer 5 is an illustrative assigned-rule population simulator, not a clinical forecast. {_loading_scope(p)} Historical personalised sample {f(p.get('global_5yr_survival_personalized_dna_compiled_openislet_pct'),2)}%. Analytic ancestry gap is {f(s.get('analytic_max_ancestry_disparity_gap_personalized_pct',p.get('analytic_max_ancestry_disparity_gap_personalized_pct_v80_065')),2)} percentage points; sampled gap {f(s.get('sampled_max_ancestry_disparity_gap_personalized_pct',p.get('max_ancestry_disparity_gap_personalized_pct')),2)} points, with finite sample/seed scope. Genome-wide off-target enumeration is NOT_ENUMERATED and coding-hit count is null; assigned illustrative three-mismatch panel scores are not exhaustive genome/exome scans or empirical HiFi-SpCas9 specificity. Variant identity is source-verified dbSNP interval identity; rare-variant screening frequencies are assumed priors. {GNOMAD_SCOPE} Manufacturing yield is null/NOT_MEASURED; exp(-lambda_K*max(0,K-4))*gamma_B**B is a dimensionless engineering utility discount. The executable optional TYK2 design is PEmax+epegRNA. CGBE remains an unimplemented contingency requiring an engineered SpG/SpRY-compatible PAM, editing-window/bystander ledger and separate validation; no CGBE guide is qualified here.",
       'design':f"HIP-Core executes all {len(l1['protocol'].get('runs',[]))} coded rows, including all 11 repeat/bridge/lead rows, across 25 distinct genotypes. The quoted covariance/power applies to 108 independent run-nested clones or 75 shared-genotype clones; 61-clone power is UNEVALUATED with null SE/MDE. Current factor sums are {list(l1['protocol'].get('column_sums_across_36_runs_by_factor',{}).values())}; +1 counts are {list(l1['protocol'].get('plus_one_counts_across_36_runs_by_factor',{}).values())}."
     }
 
@@ -512,10 +539,14 @@ def _refresh_exempt_scope(text, facts):
         return text
     head, scope = text.split(start)
     scope, tail = scope.split(end)
-    personalized, standard = _analytic_means(facts["layer5"]["patient"])
-    scope = re.sub(r"Personalized analytic expectation is [\d.,]+%, standardized Plan A analytic [\d.,]+%",
-                   f"Personalized analytic expectation is {personalized}%, standardized Plan A analytic {standard}%",
-                   scope, count=1)
+    # Replace only the generated Layer 5 line. Leave authored protocol text untouched.
+    if "Layer 5 is an illustrative assigned-rule population simulator" in scope:
+        scope = re.sub(r"(?m)^Layer 5 is an illustrative assigned-rule population simulator[^\n]*",
+                       lambda _: narratives(facts)["layer5"], scope, count=1)
+    else:
+        # Older generated footers contain the analytic pair on its own.
+        scope = re.sub(r"Personalized analytic expectation is [\d.,]+%, standardized Plan A analytic [\d.,]+%",
+                       lambda _: _loading_scope(facts["layer5"]["patient"]), scope, count=1)
     return head + start + scope + end + tail
 
 
@@ -605,7 +636,7 @@ def render_text(text, facts, filename):
       '[14, 20, 22, 24, 27, 45, 65, 66, 70, 77, 79, 100]':'[14, 20, 22, 24, 27, 45, 65, 66, 70, 77, 79, 101] (2JJS/V2 numbering)',
       'not CpG-free':'CpG-containing', 'CpG-free':'CpG-containing candidate; anti-silencing pending',
       'To guarantee zero false negatives':'To benchmark retrieval rather than guarantee zero false negatives',
-      'live NCBI `dbSNP`/`ClinVar`/`gnomAD v4.1` polymorphism audit':'source-verified dbSNP/ClinVar interval identities plus explicitly assumed rare-variant screening priors; gnomAD row-level frequency validation pending',
+      'live NCBI `dbSNP`/`ClinVar`/`gnomAD v4.1` polymorphism audit':'source-verified dbSNP/ClinVar interval identities plus explicitly assumed rare-variant screening priors. '+GNOMAD_SCOPE,
       'v113 / GENCODE v46':'112 / GENCODE v46',
       'canonical Ensembl v113':'pinned Ensembl/GENCODE (current versions in documentation_facts_v0.8.0.json)',
       'source-adjudicated':'source-bound heuristic', 'Source-adjudicated':'Source-bound heuristic',
@@ -786,7 +817,9 @@ def render_text(text, facts, filename):
                     columns[index]=columns[index].split(' Scenario-B scope:')[0]+' Scenario-B scope: unmaterialized six-locus research comparator; exact 2A-free donor/function unavailable. '
                 line='|'.join(columns)
             elif ('Scenario Output' in original or 'Reference Profile' in original or 'current global rank #' in original) and original.lstrip().startswith(('1.','2.','-')):
-                line=f"- **`{aid}`**: current global rank #{arch['global_rank_among_all_combinations']}, K={arch['genomic_locus_edit_count_K']}, B={arch['base_edit_count_B']}; composite prior-anchored index {f(arch.get('composite_series_system_utility'),4)}. Physical qualification remains pending."
+                label = (f"Synthetic three-edit proxy (legacy ID `{aid}`)"
+                         if aid == "BENCHMARK_2_CRISPR_VIACYTE_VCTX210" else f"`{aid}`")
+                line=f"- **{label}**: current global rank #{arch['global_rank_among_all_combinations']}, K={arch['genomic_locus_edit_count_K']}, B={arch['base_edit_count_B']}; composite prior-anchored index {f(arch.get('composite_series_system_utility'),4)}. Physical qualification remains pending."
         if original.startswith('|') and (not line.startswith('|') or len(_table_cells(line))!=len(_table_cells(original))):
             raise ValueError('A document substitution would corrupt an authored table row')
         output.append(line)
@@ -870,7 +903,7 @@ def _write_documentation_locked(root,manifest_pin_count,render,lease=None,rollba
         for path in [p for p in doc_candidates if p.exists()]:
             if path.name in RENDER_EXEMPT_DOCS:
                 # Keep authored protocol prose intact. Only refresh the marked
-                # facts header and the analytic pair in a marked scope footer.
+                # facts header and generated Layer 5 line in a marked scope footer.
                 text=_read_regular(path).decode('utf-8')
                 if path.name == 'README.md':
                     text = ''.join(_current_summary(line, facts, path.name) for line in text.splitlines(keepends=True))

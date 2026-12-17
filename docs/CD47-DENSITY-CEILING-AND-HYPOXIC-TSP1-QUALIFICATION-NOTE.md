@@ -17,9 +17,21 @@ We are **not** locking an unmeasured numeric `CD47` ceiling today for three reas
 
 ## 1. Architecture Scope & Verified `CD47-IgV-GPI` Sequence
 
-1. **Product Scope (Separating Core `Design B` from `CD47+` Arms):**
+1. **Product scope for CD47 and TSP-1**
    - **Primary `CD47-IgV-GPI`-overexpressing arms:** **`Design A`** (`ISLET1_A4_ARM1B` / `Embodiment A*`, `ISLET1_A4_ARM1A`, `ISLET1_A4_DXS_ARM1C_L4CD47`), **`Design X`** (`ISLET1_A4_X_MOL_RNLS_WT` / `Arm 1X`), staged **`Design Y-FullStack v2`** (`ISLET1_Y_FULLSTACK_V2_B2M_11TU`), and **`CD47+` Design B research comparators** (`B'-SCT` `ISLET1_B_SCT_*` and State-3 `2A`-free `AAVS1` comparator `c5`).
-   - **Core scored `Design B` (`ISLET1_B1_6LOCUS_TYK2_KO_INS`, `ISLET1_B2_5LOCUS_BASE`, `ISLET1_B2_5LOCUS_TYK2_PE`):** Carries **no** `CD47` transgene (`ALLO_HLAA_HLAB_KO_HLAC_RETAINED_CIITA_KO`), though endogenous chromosome-3 5-TM `CD47` remains wild-type as in all architectures.
+
+   | Product variant | Source of CD47 declaration | Scope |
+   | --- | --- | --- |
+   | `ISLET1_B1_6LOCUS_TYK2_KO_INS` | No CD47 transgene declared in the alleles. The separate donor proposal is unresolved. | Endogenous only |
+   | `ISLET1_B2_5LOCUS_BASE` | AAVS1 allele and staged c5 CD47-IgV-GPI component | Included, research hold |
+   | `ISLET1_B2_5LOCUS_TYK2_PE` | AAVS1 allele and staged c5 CD47-IgV-GPI component | Included, research hold |
+   | `ISLET1_DESIGN_A_V080_REF` | Wave-6 `hla_retention.hla_state` | Included, qualification pending |
+   | `ISLET1_DESIGN_B_V090` | Wave-6 `hla_retention.hla_state` | Included, qualification pending |
+   | `ISLET1_DESIGN_Y_V3` | Wave-6 `hla_retention.hla_state` | Included, qualification pending |
+   | `ISLET1_ARM_Z_ENSC_V090` | Wave-6 `hla_retention.hla_state` | Included, qualification pending |
+
+   A declaration sets the scope of review. It cannot establish an exact sequence, measured expression or readiness for use.
+
 2. **Intact Endogenous Chromosome-3 `CD47` Confound:**
    - Across `Designs A`, `B`, `X`, and `Y`, the native chromosome-3 `CD47` locus is untouched. Hypoxia-driven upregulation of endogenous 5-TM `CD47` (`Kale et al. 2025`) therefore occurs independently of transgene copy caps, and pan-`CD47` flow cytometry (`clone B6H12` and `clone CC2C6` QuantiBRITE) measures **total surface `CD47` (endogenous + transgene combined)** unless deconvolved with an isogenic endogenous-`CD47-/-` comparator.
 3. **Verified Mature `CD47-IgV-GPI` Polypeptide & Retained `Ser64`/`Ser79` Sites (`data/extracted/layer2_regulatory_and_perturbation_atlas.json`):**

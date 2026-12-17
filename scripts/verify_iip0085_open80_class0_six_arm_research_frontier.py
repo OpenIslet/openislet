@@ -9,10 +9,12 @@ Pure Python standard library (Python 3.9+, zero third-party dependencies, zero
 Explicit verification precision scope (per Round-4 blind audit refinement):
   - Exact rational (`fractions.Fraction`) verification:
       * Two-gate H4_0, H4_1, H4_2 state laws and frozen ceilings (0.950 / 0.960)
-      * Central 3-design modular, 6-home, T5b 4-route, Live O-miR R2, and
-        unrestricted zero-gap primal-dual WM-PW (0 pair residue across 24,576 cells/design)
-      * Regime 1 (GINS withheld under GY-036(3)) and Regime 2 (h3_6_red_factor=0)
-        exact zero-gap primal-dual WM-PW
+      * Strict (phi_inc = 0.50) 3-design modular, 6-home, T5b 4-route, Live O-miR R2,
+        and exact WM-PW under full 6x6 routing and whole-mask product pairs
+      * Regime 1 (GINS withheld) independent modular and five-home scores only
+      * Regime 2 (h3_6_red_factor=0) exact WM-PW under full 6x6 routing and whole-mask
+        product pairs, for the supplied laws. Their identity with the independently
+        reconstructed zero-transfer laws is not checked.
       * Feasible pairwise-constrained 6-home counterexamples (79.3129% / 79.2183% / 79.3210%)
         preserving all 6 bivariate hurdle projections with zero pair residue
       * Feasible fixed 5-deletion Arm-6->Home-6 witnesses (79.997910% / 79.925850% / 79.998551%)
@@ -23,9 +25,9 @@ Explicit verification precision scope (per Round-4 blind audit refinement):
       * All 18/18 isolated 5% route outages
   - Floating-point reconstruction (verified within <= 1e-4 pp against receipt):
       * 13-step WS7->T5b->W6 bridge, W1-W6 shared caps, phi=0.25/0.50/0.75,
-        frozen c3=0.942, 0.90 log-risk exponent (93.91% uplift) vs literal 90% uplift,
+        frozen c3=0.942, 0.90 log-risk exponent (93.91% of Lead uplift) vs literal 90% uplift,
         true-zero C05d, GY-043 live-80% Open-N/Arm-Z H2 sensitivity, and all 39 combined
-        stress independent metrics.
+        stress independent metrics. Archived stress and adaptive proofs are not replayed.
 
 Usage:
     PYTHONDONTWRITEBYTECODE=1 python3 -B -O scripts/verify_iip0085_open80_class0_six_arm_research_frontier.py
@@ -980,6 +982,26 @@ def run_verification(
             )
             req(abs(mod_p - float(dobj[pkey]["modular_pct"])) < 1e-4, f"{dname} {pkey} mod mismatch")
             req(abs(lock_p - float(dobj[pkey]["six_home_lock_pct"])) < 1e-4, f"{dname} {pkey} lock mismatch")
+            if dname == "V4_Lead_A20_CLU" and phi_val in (0.25, 0.50):
+                # Regime 1 keeps the six-route law and excludes bit 5. This is
+                # distinct from refitting five arms or repeating the WS7 baseline.
+                regime = receipt["eligibility_aware_five_regime_comparison"][dname]["regime_1_gins_withheld_gy036_active"]
+                reported = (regime["phi_0p25_central"] if phi_val == 0.25 else regime)["modular_pct"]
+                if phi_val == 0.25:
+                    bars = dobj[pkey]["any_arm_by_hurdle_pct"]
+                    req(type(bars) is list and len(bars) == 4 and all(
+                        type(val) is float and abs(val - 100*(1.0 - law[0])) < 1e-10
+                        for val, law in zip(bars, (d1_f, d2_f, d3_f, h4_2_f))
+                    ), "Lead per-hurdle union mismatch")
+                matched = math.fsum(
+                    p1 * p2 * p3 for i, p1 in enumerate(d1_f)
+                    for j, p2 in enumerate(d2_f) for k, p3 in enumerate(d3_f)
+                    if i & j & k & 0b011111
+                )
+                recomputed = 100.0 * (1.0 - h4_2_f[0]) * matched
+                tolerance = 5e-11 if phi_val == 0.25 else 5e-7
+                req(type(reported) in (float, int) and math.isfinite(reported)
+                    and abs(reported - recomputed) <= tolerance, f"Regime 1 {pkey} modular mismatch")
             if phi_val == 0.50:
                 lp = receipt["portfolios"][dname]
                 for arr_f, arr_q_s, lbl in ((d1_f, lp["d1_h1_q"], "d1"), (d2_f, lp["d2_h2_q"], "d2"), (d3_f, lp["d3_h3_q"], "d3")):
@@ -1016,7 +1038,7 @@ def run_verification(
         0.50, True, rnames_6, h4_2_f, [rnames_6] * 6, homes_six,
     )
     req(abs(ceils_fc3["c3_u"] - 0.942) < 1e-9 and abs(fc3_mod - fc3["modular_pct"]) < 1e-4 and abs(fc3_l6 - fc3["six_home_lock_pct"]) < 1e-4, "Frozen c3=0.942 mismatch")
-    log("[PASS 3/12] 13/13 bridge + W1-W6 caps + phi=0.25/0.50/0.75 + frozen c3=0.942 + 0.90-exp (93.91% uplift) vs literal-90% (80.1071% lock) verified.")
+    log("[PASS 3/12] 13/13 bridge + W1-W6 caps + phi=0.25/0.50/0.75 + frozen c3=0.942 + 0.90-exp (93.91% of Lead uplift) vs literal-90% (80.1071% lock) verified.")
 
     # STAGE 4: 5-Regime Replay + Regime-2 Exact WM-PW + True-Zero C05d + 5-Route Non-Necessity
     d4_mod_5_no6 = [Q(0)] * 64; d4_mod_5_no6[0] = h4_2[0]; d4_mod_5_no6[31] = Q(1) - h4_2[0]
@@ -1100,7 +1122,7 @@ def run_verification(
         req(abs(sum(w for m, w in enumerate(d2_g43) if (m >> 2) & 1) - 0.80) < 1e-12, f"{dname} O-Null H2 != 0.80")
         req(abs(sum(w for m, w in enumerate(d2_g43) if (m >> 4) & 1) - 0.80) < 1e-12, f"{dname} Arm-Z H2 != 0.80")
         req(abs(g43_mod - g43_rec["modular_pct"]) < 1e-4 and abs(g43_l6 - g43_rec["six_home_lock_pct"]) < 1e-4 and g43_l6 < 80.0, f"{dname} GY-043 hold mismatch")
-    log("[PASS 5/12] Stage-home conflict guard + literal-4A W6 (79.73%/79.63%/79.73%) + GY-043 live-80% H2 hold (79.95%/79.83%/79.96%) verified.")
+    log("[PASS 5/12] Stage-home conflict guard + literal-4A W6 (79.73%/79.63%/79.73%) + GY-043 live-80% H2 hold (79.95%/79.83%/79.96%, deterministic stress cases at stricter coupling (phi_inc = 0.50)) verified.")
 
     # STAGE 6, 7, 8: Central Exact Primal-Dual WM-PW + Feasible Pairwise 6-Home Counterexamples + Fixed 5-Deletion Witnesses
     for pname in designs:
@@ -1144,7 +1166,7 @@ def run_verification(
         k5_q = base_k5 - delta
         k5_rec = r4_ref["fixed_five_deletion_arm6_home6_witnesses"][pname]
         req(k5_q == parse_reduced_unit_q(k5_rec["exact_num_str"], k5_rec["exact_den_str"], f"k5[{pname}]") and 5 * k5_q.numerator < 4 * k5_q.denominator, f"{pname} k5 witness mismatch")
-    log("[PASS 6/12] Central rational metrics + exact zero-gap primal-dual unrestricted WM-PW (0 residue across 24,576 cells/design) verified.")
+    log("[PASS 6/12] Strict rational metrics + exact WM-PW under full 6x6 routing and whole-mask product pairs (0 residue across 24,576 cells/design) verified.")
     log("[PASS 7/12] Exact feasible pairwise-constrained 6-home counterexamples verified (79.3129% / 79.2183% / 79.3210% < 4/5; 0 pair residue).")
     log("[PASS 8/12] Exact feasible fixed 5-deletion Arm-6->Home-6 witnesses verified (79.997910% / 79.925850% / 79.998551% < 4/5; 0 pair residue).")
 
@@ -1247,7 +1269,7 @@ def run_verification(
         req(str(clears) == r["five_pct_lock_clears_80_exact"], f"Outage {pname}/{rname} clears flag mismatch")
         if rname == "4B-iEOG-Open":
             req(not clears, f"Expected 4B 5% outage < 4/5 on {pname}")
-    log("[PASS 11/12] All 39/39 combined stresses reconstructed (2/39 3-way, 37/39 6-home miss, 12/12 C05 miss) & all 18/18 exact outages verified.")
+    log("[PASS 11/12] Independent scores for 39 deterministic stress cases at stricter coupling (phi_inc = 0.50) reconstructed (2/39 reported 3-way, 37/39 6-home miss, 12/12 C05 miss) & all 18/18 exact outages verified.")
 
     # STAGE 12: Zero-Assert, Zero-Bare-Except & Zero-Host-Path Hygiene Self-Check
     hygiene = verify_source_hygiene(repo_root)

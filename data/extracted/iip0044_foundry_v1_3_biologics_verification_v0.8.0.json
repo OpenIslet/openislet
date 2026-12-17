@@ -24,8 +24,8 @@
   "checked_inputs_sha256": {
     "verifier_script": {
       "filename": "verify_iip0044_foundry_v1_3_biologics.py",
-      "sha256": "5daaa903e16137a730b73b0cdc8682749cba133e5aeb64893c256088fd747cef",
-      "bytes": 634912
+      "sha256": "8096dc15ef897f0acaf04755b63571ed056d60c41b2da6e01ecbf5427ca92e1b",
+      "bytes": 636278
     },
     "side_contract": {
       "filename": "iip0044_foundry_v1_3_biologics_side_contract_v0.8.0.json",
@@ -34,13 +34,13 @@
     },
     "tier1_summary": {
       "filename": "iip0044_tier1_metrics_cleanroom_summary_v0.8.0.json",
-      "sha256": "40033a098a0500083077d13791ba1a838a28ffadf4a65bc7d8c7fd0c9ed6f29f",
-      "bytes": 106414
+      "sha256": "4df269825c3e26e8058c0ec32936084d04d65665e03510eca14e4c2339836cd4",
+      "bytes": 106552
     },
     "protocol_doc": {
       "filename": "FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md",
-      "sha256": "f8fe9979f74efc81d282654c30bc3c6373369ce4003807afd7851751472620aa",
-      "bytes": 62478
+      "sha256": "f8ddde100edadc6f90692009d42de94c97a84e1ebbbf94bb33d15c54ac8a45c5",
+      "bytes": 63141
     },
     "dec123_canonical_json": {
       "key": "foundry_v1_3_cleanroom_biologics_registration_iip_0044",
@@ -49,8 +49,8 @@
     },
     "iip0044_test_suite": {
       "filename": "test_iip0044_foundry_v1_3_biologics.py",
-      "sha256": "2b915ee6b6cd4bfd6078b6dd209b29f298de690d086e616d12e49fdf68885f53",
-      "bytes": 248491
+      "sha256": "3267884fea16ce1954a00e52ea401f59c94ea38f5c4ac4579c3e108ee8eccbb9",
+      "bytes": 249578
     },
     "iip0042_side_contract": {
       "filename": "iip0042_portfolio_and_trackb_side_contract_v0.8.0.json",
@@ -59,8 +59,8 @@
     },
     "iip0042_protocol_doc": {
       "filename": "GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md",
-      "sha256": "f27af65762aba68d4e8ce7dac9bc2f11e701b614497349ca9d0039219e12bdec",
-      "bytes": 93261
+      "sha256": "37b3313ad5ded5acde7485bf43cff0f2a6c35e682bd084573aeadbe15ed78c5f",
+      "bytes": 93924
     }
   },
   "fasta_verification": {
@@ -504,7 +504,7 @@
       "UPSTREAM_REPORTED_PROVENANCE_ONLY": 0,
       "total": 11
     },
-    "comp2_protenix_4seed_pass": "12/12 (9/12 clash-free)",
+    "comp2_protenix_4seed_pass": "12/12 b_pep >= 0.60 only. Unscored max_clashes_lt_2A=0. 9/12 clash-free vs 1/1 selected best pose",
     "comp2_dq8_offtarget_sweep": "13/14 unique peptides PASS (DQ8_glia_gamma1a FAIL modeled Protenix-v1 b_pep score 0.5289)",
     "comp2_openfold3_wt15_shift_range_derived_A": [
       10.87,
@@ -515,7 +515,7 @@
       "openfold3_iptm_le": 0.25,
       "boltz2_mit_iptm_le": 0.2
     },
-    "comp2_openmm_10ns_md": "FAIL (WT15 2.748 A / 67.2% vs 70%; CLIP1 NEG 2.527 A / 72.6% pass_md_gate=true)",
+    "comp2_openmm_10ns_md": "FAIL (WT15 2.748 A / last 25 frames 67.2% vs 70.0%, 2.8 percentage points or 4.0% relative below cutoff. Final frame 70.0%. CLIP1 NEG 2.527 A / 72.56% pass_md_gate=true)",
     "comp2_protenix_homodimer_flag_iptm": 0.6691,
     "comp2_comparators_verified": [
       "R3_shv2_stk1",

@@ -145,6 +145,16 @@ def sha256_str(s: str) -> str:
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
 
+def _check_arm1c_reference(block: Dict[str, Any]) -> None:
+    """Check the staged reference identity without granting product qualification."""
+    stem = "locus1_arm1c_promoter_trapped_wpre3_3459bp_donor"
+    sequence = block.get(stem + "_sequence")
+    pinned = "ebbde6231dd10140dbf82606689f4c7d24429ed97d56956c2ea2884a09cceb99"
+    if (not isinstance(sequence, str) or len(sequence) != 3459
+            or block.get(stem + "_sha256") != pinned or sha256_str(sequence) != pinned):
+        raise ValueError("Arm 1C 3,459-bp reference missing or digest mismatch")
+
+
 def validated_reference_coding_modules(ref: Dict[str, Any]) -> Dict[str, str]:
     """Bind named precursor identities before applying expected processing slices.
 
@@ -1232,6 +1242,7 @@ def _build_two_strand_splice_census_and_challenger_manifest_iip_0015(
     dxs_l4_wt = dxs_arm1c_block["locus4_icasp9_p2a_cd47_donor_sequence"].upper()
     dxs_arm1c_3300 = dxs_arm1c_block["locus1_arm1c_constitutive_eef1a1_intron_donor_sequence"].upper()
     dxs_arm1c_native_3300 = dxs_arm1c_block["locus1_arm1c_constitutive_native_parts_3300bp_donor_sequence"].upper()
+    _check_arm1c_reference(dxs_arm1c_block)
     dxs_arm1c_3459 = dxs_arm1c_block["locus1_arm1c_promoter_trapped_wpre3_3459bp_donor_sequence"].upper()
 
     gencode = ref["gencode_v46_transcript_models_pinned"]
@@ -1499,7 +1510,7 @@ def _build_two_strand_splice_census_and_challenger_manifest_iip_0015(
             "factorial_design_rule": (
                 "Isolates orientation (CO_DIRECTIONAL_MINUS vs CONVERGENT_PLUS) from Window A A72T/C73A mutation "
                 "via a full 2x2 factorial matrix (5-nt Window A vs 7-nt Window A in both orientations, plus WT-cargo "
-                "convergent control and retained IIP-0011 Window B [chr7:26191826-26192280] and No-UCOE arms). "
+                "convergent control and retained IIP-0011 Window B [chr7:26191826-26192280] (historical conflict, identity HOLD pending authoritative FASTA) and No-UCOE arms). "
                 "Every convergent arm pins BOTH the GRCh38 chr19:+ representation (55115168..55116367) and its exact "
                 "reverse-complement canonical chr19:- representation (l4_can[:600] + revcomp(cargo_601_2857) + l4_can[2857:])."
             ),
@@ -5353,13 +5364,20 @@ def simulate_stage0_to_stage7_perturbation_plane(
         prof["uncertainty_semantics"] = "independent prior scenario draws; no posterior fitting or held-out validation"
         if spec["genotype_id"].startswith("SCENARIO_B"):
             product_id = "ISLET1_B1_6LOCUS_TYK2_KO_INS" if spec["genotype_id"].startswith("SCENARIO_B1_") else "ISLET1_B2_5LOCUS_TYK2_PE"
-            contract = get_product_definition(product_id, root=REPO_ROOT, require_staged_fastas=False)
+            # Verify the FASTA digests before stating donor availability.
+            contract = get_product_definition(product_id, root=REPO_ROOT, require_staged_fastas=True)
+            donor_status = {
+                "NOT_MATERIALIZED_SEPARATE_DONOR_LEDGER_REQUIRED":
+                    "The B1 donor set is not materialized. ",
+                "STAGED_RESEARCH_COMPARATOR_DONORS_BOUND_PENDING_ALLELE_QC":
+                    "The B2 base and PE c1+c5 donors are materialized for staged comparison only. ",
+            }[contract["sequence_materialization_status"]]
             prof.update(product_definition_id=product_id, product_definition=contract,
                         exact_product_defined=False, source_construct=None,
                         prediction_status="PROVISIONAL_P2A_COMPARATOR_NOT_EXACT_SCENARIO_B_PRODUCT",
                         no_scenario_b_product_benefit_claim=True)
             prof["description"] = ("Provisional P2A experimental comparator; no exact Scenario-B product prediction. "
-                "The named family contract proposes a 2A-free cassette whose donor ledger is not materialized. " + spec["description"])
+                + donor_status + "Execution remains disabled. " + spec["description"])
         elif spec["genotype_id"] == "SCENARIO_A_ARM_1A_BICISTRONIC_P2A_COMPARATOR":
             prof["product_definition_id"] = "ISLET1_A4_ARM1A"
         else:
@@ -14795,6 +14813,42 @@ def build_locus2_ciita_modeb_comparators_v3_manifest(
     }
 
 
+def window_b_identity_hold(atlas: Dict[str, Any]) -> Dict[str, Any]:
+    """Report conflicting historical coordinates without certifying either candidate."""
+    rule_key = "factorial_design_rule"
+    interval_key = "genomic_interval_grch38_1based_closed"
+    fragment_key = "zhang_2017_cbx3_bgli_bsrbi_fragment_grch38"
+    rules, candidates, fragments = [], [], []
+
+    def collect(record):
+        if isinstance(record, list):
+            for item in record:
+                collect(item)
+        elif isinstance(record, dict):
+            if rule_key in record:
+                rules.extend(re.findall(r"Window B \[(chr7:[0-9]+-[0-9]+)\]", str(record[rule_key])))
+            if str(record.get("arm_id", "")).startswith("Window_B_Genome_Derived_"):
+                candidates.append((record.get(interval_key), record.get("element_length_bp")))
+            if fragment_key in record:
+                fragments.append(str(record[fragment_key]).partition(" ")[0])
+            for value in record.values():
+                if isinstance(value, (list, dict)):
+                    collect(value)
+
+    collect(atlas)
+    target = "chr7:26201456-26201908"
+    consistent = (
+        rules == [target] and candidates == [(target, 453), (target, 453)]
+        and len(fragments) == 2 and all(value == target for value in fragments)
+    )
+    # No authoritative FASTA or digest is deposited for this comparator.
+    # Coordinate agreement alone must never promote an identity.
+    reasons = ["MISSING_AUTHORITATIVE_FASTA_AND_DIGEST"]
+    if not consistent:
+        reasons.append("CONFLICTING_OR_MISSING_GRCH38_COORDINATES")
+    return {"status": "HOLD", "identity_verified": False, "reasons": reasons}
+
+
 def main() -> None:
     with REF_PATH.open("r", encoding="utf-8") as f:
         ref = json.load(f)
@@ -15118,6 +15172,7 @@ def main() -> None:
         except Exception:
             pass
 
+    atlas["window_b_identity"] = window_b_identity_hold(atlas)
     ATLAS_OUT.parent.mkdir(parents=True, exist_ok=True)
     with ATLAS_OUT.open("w", encoding="utf-8") as f:
         json.dump(atlas, f, indent=2, ensure_ascii=not (REPO_ROOT / ".openislet_public_bundle").is_file())

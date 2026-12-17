@@ -21,7 +21,10 @@ PROTECTED_ZERO_LIMS_TOUCH_SHA256 = {
     "data/constructs/islet1_locus3_multimir_modeb_comparators_v0.8.0.fasta": "22df54a27ef3f68b646b63dc036b11f5a66a9fcadb50378dfb8057e108c79ffa",
 }
 EXPECTED_PLAYBOOK_SEC4120_SHA256 = "e3fb5ec701678dfdeb62a77c15866327842b60b6b4c503cb86dfc79885a626a8"
-EXPECTED_PLAYBOOK_FOOTER_SHA256 = "a7c7a27c7d6e28f22d0c131d61debcc627387c0720d0e75aa7d13a352041324c"
+# The earlier generated footer remains evidence for the archived side contracts.
+HISTORICAL_EXPECTED_PLAYBOOK_FOOTER_SHA256 = "a7c7a27c7d6e28f22d0c131d61debcc627387c0720d0e75aa7d13a352041324c"
+# Only the Layer 2 status and Layer 5 scope disclosures changed. §4.1.20 stays pinned separately.
+EXPECTED_PLAYBOOK_FOOTER_SHA256 = "087422b5615ce7c767bbf9de69de3871eaa9a699619f78c33645d6bab53c708a"
 
 
 def test_01_zero_lims_touch_and_playbook_invariance() -> None:
@@ -38,6 +41,7 @@ def test_01_zero_lims_touch_and_playbook_invariance() -> None:
     v35_spec.loader.exec_module(v35)
     pb_info = v35._verify_playbook_sec4120(ROOT, require_canonical_sha=True)
     assert pb_info["pb_sha"] == EXPECTED_PLAYBOOK_SEC4120_SHA256
+    assert v35.HISTORICAL_EXPECTED_PLAYBOOK_LAYER_SCOPE_BODY_SHA256 == HISTORICAL_EXPECTED_PLAYBOOK_FOOTER_SHA256
     assert pb_info["footer_verified"] is True
     assert pb_info["canonical_sha_verified"] is True
 

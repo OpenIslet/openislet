@@ -280,19 +280,53 @@ def test_duplicate_internal_literal_marker_fails_before_restoration(monkeypatch)
         renderer.render_text('# Literal provenance\n\n```text\nretained literal\n```\n',facts(),'README.md')
 
 
+_MASTER_SPEC_ORIGINAL = '4f49fad69454d6e1496622bbbf5dcf332008fb27cc04eb22341cf30e16c05deb'
+_MASTER_SPEC_2026_12_16 = 'f8ef469d54cf82fa5e135da5f6faced5a9ee9502001551d40517569384c19cce'
+
+
+def _master_spec_authored(text):
+    # Use fixed markers independent of the renderer and mask each exactly once.
+    for start, end in (
+        ('<!-- OPENISLET_GENERATED_FACTS_START -->', '<!-- OPENISLET_GENERATED_FACTS_END -->'),
+        ('<!-- OPENISLET_CURRENT_LAYER_SCOPE -->', '<!-- OPENISLET_CURRENT_LAYER_SCOPE_END -->'),
+    ):
+        require(text.count(start) == text.count(end) == 1, 'ambiguous master spec markers')
+        before, _, tail = text.partition(start)
+        _, marker, after = tail.partition(end)
+        require(marker == end, 'reversed master spec markers')
+        text = before + '[GENERATED REGION]' + after
+    return text
+
+
+def _check_master_spec(text):
+    authored = _master_spec_authored(text)
+    require(hashlib.sha256(authored.encode()).hexdigest() == _MASTER_SPEC_2026_12_16,
+            'master spec authored bytes differ from dated correction')
+    # Recover the earlier oracle independently. The retired lines below are
+    # historical test data only. Offsets refer to lines after both masks.
+    lines = authored.splitlines(keepends=True)
+    lines[335] = '   - In `ClinicalTrials.gov` (`data/raw/clinical_trials_sc_islets_specific.json`), `NCT06239636` (`n = 2`, Uppsala/Sana) is currently testing `B2M-/- + CIITA-/- + CD47` in primary islets, while `NCT05210530` (`VCTX210A`, `B2M-/- + PD-L1 + A20`; with follow-on `VCTX211` in `NCT05565248`) was completed/discontinued after Phase 1.\n'
+    lines[46] = '2. **First-generation "universal" HLA-null cells (`B2M-/- + CIITA-/- + CD47`, e.g., Sana `UP421` in `NCT06239636`; or `B2M-/- + PD-L1 + TNFAIP3` in CRISPR/ViaCyte `VCTX210A`, `NCT05210530` [with `VCTX211` in `NCT05565248`]):** Deleting $\\beta_2$-microglobulin (`B2M`) removes all classical (`HLA-A, -B, -C`) and non-classical (`HLA-E, -G`) MHC Class I molecules. While this blinds CD8+ T-cells, it:\n'
+    lines[29] = 'The empirical baselines in this specification were generated on `2026-10-19` using live queries against four biomedical repositories stored in `data/`:\n'
+    del lines[6:8]  # dated archival correction and its trailing blank line
+    require(hashlib.sha256(''.join(lines).encode()).hexdigest() == _MASTER_SPEC_ORIGINAL,
+            'master spec differs outside the four reviewed corrections')
+
+
 def test_real_atlas_authored_body_bytes_survive_rendering():
-    path=ROOT/'docs/ISLET-1-MASTER-SPEC-v0.1.md'
-    def authored_digest(text):
-        regions=[(renderer.START,renderer.END),('<!-- OPENISLET_CURRENT_LAYER_SCOPE -->','<!-- OPENISLET_CURRENT_LAYER_SCOPE_END -->')]
-        for start,end in regions:text=re.sub(re.escape(start)+'.*?'+re.escape(end),'[GENERATED REGION]',text,flags=re.S)
-        return hashlib.sha256(text.encode('utf-8')).hexdigest()
-    # Independent entry-baseline oracle: authored rules, equations, gene values
-    # and the fenced directory tree must not become trusted corrupted input.
-    expected='4f49fad69454d6e1496622bbbf5dcf332008fb27cc04eb22341cf30e16c05deb'
-    source=path.read_text()
-    require(authored_digest(source)==expected,'real atlas input no longer matches its protected authored-byte oracle')
-    rendered=renderer.render_text(source,facts(),path.name)
-    require(authored_digest(rendered)==expected,'rendering changed protected atlas body bytes')
+    path = ROOT / 'docs/ISLET-1-MASTER-SPEC-v0.1.md'
+    source = path.read_bytes().decode('utf-8')
+    _check_master_spec(source)
+    rendered = renderer.render_text(source, facts(), path.name)
+    _check_master_spec(rendered)
+
+
+@pytest.mark.parametrize('token', ['Archival correction', '| **Pillar 1A:**', r'K_{\max}', 'harvest_corpus.py'])
+def test_master_spec_rejects_single_character_changes(token):
+    source = (ROOT / 'docs/ISLET-1-MASTER-SPEC-v0.1.md').read_bytes().decode('utf-8')
+    require(token in _master_spec_authored(source), 'master spec negative control no longer targets authored text')
+    with pytest.raises(AssertionError, match='authored bytes'):
+        _check_master_spec(source.replace(token, token[:-1] + '!', 1))
 
 
 def test_table_pipe_escape_parity_and_corruption_guard():
@@ -406,7 +440,12 @@ def export_source(tmp_path,monkeypatch):
     if not (ROOT/'data/dossiers/41385368.json').exists(): pytest.skip('Private source dossier intentionally excluded from public export')
     root=tmp_path.resolve()/'source';root.mkdir()
     files=['scripts/rank_islet1_stacks.py','scripts/engineering_priors.py','scripts/public_excerpt_policy.py','schemas/extraction_schema_v0.2.json','data/extracted/41385368.json','data/dossiers/41385368.json','data/omics/target_prior_table.json']
-    files.extend(['data/extracted/context_evidence_graph_v1.json', export.EXPANDED_CEG_PATH])
+    # The graph makes this a full registry export. Include real ID-bearing
+    # study and effect records so both regenerated aliases carry their own evidence.
+    files.extend(['data/extracted/context_evidence_graph_v1.json', export.EXPANDED_CEG_PATH,
+                  '.licenses/clinical_trials_database_LICENSE.txt'])
+    for pmid in ('40544428', '23562090'):
+        files.extend([f'data/extracted/{pmid}.json', f'data/dossiers/{pmid}.json'])
     for relative in files:
         target=root/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/relative,target)
     for relative,payload in [('LICENSE','license'),('data/extracted/cross_study_discovery_graph.json','{}'),('data/extracted/ring1_study_dossiers_v0.5.jsonl',''),('data/extracted/ring1_atomic_effects_v0.5.jsonl','')]:
@@ -428,8 +467,29 @@ def test_public_export_nominal_has_exact_inventory_and_aliases(export_source,tmp
     root,_,_,_=export_source;destination=tmp_path.resolve()/'public';export.export_public_bundle(destination)
     manifest=json.loads((destination/'manifest.json').read_text())
     require(not export.manifest_integrity_errors(destination,manifest,True),'export shipped undeclared or changed files')
-    record=json.loads((destination/'data/extracted/41385368.json').read_text())
-    require(json.loads((destination/'data/extracted/ring1_study_dossiers_v0.5.jsonl').read_text())==record,'public study alias diverges')
+    expected=[json.loads((destination/f'data/extracted/{pmid}.json').read_text())
+              for pmid in ('23562090', '40544428', '41385368')]
+    records=[json.loads(line) for line in (destination/'data/extracted/ring1_study_dossiers_v0.5.jsonl').read_text().splitlines()]
+    require(records==expected,'public study aliases diverge')
+    notice=(destination/'.licenses/clinical_trials_database_LICENSE.txt').read_text()
+    effects=[json.loads(line) for line in (destination/'data/extracted/ring1_atomic_effects_v0.5.jsonl').read_text().splitlines()]
+    flattened=[]
+    for study in records:
+        meta=study['study_metadata']
+        for effect in study['atomic_effects']:
+            alias={key:meta.get(key) for key in ('pmid','citation_short','source_text_type','superseded_by_pmid')}
+            alias['citation_short']=meta.get('citation_short','')
+            flattened.append({**alias,**effect})
+    require(effects==flattened,'public effect aliases diverge')
+    rows=[]
+    for name,example in [('context_evidence_graph_v1.json','NCT05210530'),
+                         ('ring1_study_dossiers_v0.5.jsonl','NCT04786262'),
+                         ('ring1_atomic_effects_v0.5.jsonl',None)]:
+        path='data/extracted/'+name
+        ids=set(re.findall(r'(?<![A-Za-z0-9])NCT[0-9]{8}(?![A-Za-z0-9])',(destination/path).read_text()))
+        require(ids and (example is None or example in ids),'registry example absent from '+name)
+        rows.append(f'  - {path}: {len(ids)} distinct IDs, including {example or min(ids)}')
+    require([line for line in notice.splitlines() if line.startswith('  - ')]==rows,'stale registry notice')
     require(not (destination/'data/dossiers').exists(),'private source directory shipped')
 
 
@@ -465,7 +525,22 @@ print(json.dumps({'files':len(files),'identity':json.loads((destination/'data/ex
     result=subprocess.run([sys.executable,'-B',*flags,'-c',code,str(root/'scripts/generate_release_manifest.py'),str(destination),caller_poison],cwd=caller,env=environment,capture_output=True,text=True)
     require(result.returncode==0,'external file-spec export failed: '+result.stderr)
     receipt=json.loads(result.stdout)
-    require(receipt['files']==13 and receipt['identity']=='41385368','external export did not produce the expected minimal valid bundle')
+    require(receipt['files']==16 and receipt['identity']=='41385368','external export did not produce the expected minimal valid bundle')
+
+
+def test_public_export_requires_registry_notice_even_when_removed_from_manifest(export_source,tmp_path):
+    root,manifest,files,seal=export_source
+    notice='.licenses/clinical_trials_database_LICENSE.txt'
+    files.remove(notice)
+    manifest['artifacts'].pop(notice)
+    manifest['public_redistribution_allowlist_spec']['public_package_included_paths'].remove(notice)
+    (root/notice).unlink()
+    seal()
+    destination=tmp_path.resolve()/'public'
+    with pytest.raises(ValueError,match='^Incomplete public registry inventory: '+re.escape(notice)+'$'):
+        export.export_public_bundle(destination)
+    require(not destination.exists(),'export without attribution reached publication')
+    require(not list(destination.parent.glob('.public.*')),'failed export left temporary state')
 
 
 def test_public_export_canonicalizes_approved_system_alias_before_lease(export_source,tmp_path):
@@ -482,7 +557,7 @@ def test_public_export_special_allowlist_match_fails_before_publication(export_s
     root,manifest,_,_=export_source;os.mkfifo(root/'scripts/injected.py')
     manifest['public_redistribution_allowlist_spec']['public_package_included_paths'].append('scripts/*.py');(root/'manifest.json').write_text(json.dumps(manifest))
     destination=tmp_path.resolve()/'public'
-    with pytest.raises(ValueError):export.export_public_bundle(destination)
+    with pytest.raises(ValueError,match='Public include matched a non-regular'):export.export_public_bundle(destination)
     require(not destination.exists(),'special allowlist file reached publication')
 
 
@@ -491,12 +566,12 @@ def test_public_export_policy_cannot_reenable_private_dossiers(export_source,tmp
     manifest['public_redistribution_allowlist_spec']['public_package_included_paths'].append('data/dossiers/*.json')
     manifest['public_redistribution_allowlist_spec']['local_research_cache_excluded_from_public_bundle']=[]
     (root/'manifest.json').write_text(json.dumps(manifest))
-    with pytest.raises(ValueError):export.export_public_bundle(tmp_path.resolve()/'public')
+    with pytest.raises(ValueError,match='Public policy may not include private caches'):export.export_public_bundle(tmp_path.resolve()/'public')
 
 
 def test_public_export_article_identity_must_match_filename(export_source,tmp_path):
     root,_,_,seal=export_source;path=root/'data/extracted/41385368.json';record=json.loads(path.read_text());record['study_metadata']['pmid']='12345678';path.write_text(json.dumps(record));seal()
-    with pytest.raises(ValueError):export.export_public_bundle(tmp_path.resolve()/'public')
+    with pytest.raises(ValueError,match='Study filename, PMID and unique article identity must agree'):export.export_public_bundle(tmp_path.resolve()/'public')
 
 
 def test_public_export_reads_policy_inputs_from_pinned_staging_snapshot(export_source,tmp_path,monkeypatch):

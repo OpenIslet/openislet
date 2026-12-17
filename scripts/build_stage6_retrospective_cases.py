@@ -10,7 +10,7 @@ Implements Stage 6 of the OpenIslet /checks v1 Adversarial Architecture Review
   - Case 1 — Beta-O2 βAir (Carlsson et al. 2018, Am J Transplant, PMID:29288549, NCT02064309):
       Endpoint ambiguity (retaining BOTH narrative 2-4 weeks AND Figure 2A legend up to 8 weeks
       fasting plasma C-peptide detectability), intact-device vs free-slab ex-vivo perifusion
-      separation (12x load attenuation, §3.3 / Fig. 3), explanted slab histology/survival at
+      separation (12-fold device-to-slab islet load, §3.3 / Fig. 3), explanted slab histology/survival at
       3-6 months in situ (4-5 months early explant pts 2-4; 6 months pt 1 — explicitly kept
       distinct from Ludwig et al. 2013 PMID:24167261 single-patient 10-month case report),
       causal underidentification of delayed outlet insulin (linear filters in series commute),
@@ -2233,15 +2233,17 @@ def _build_case1_beta_air(
                 "additional GPAIS response observed from only one device (patient 2)."
             ),
             "dismantled_slab_findings": (
-                "Individual alginate slabs responded to glucose ex vivo in 2/4 patients and to GPAIS in 3/4 patients (Fig 3C-D, CEG R1_0112:O20)."
+                "Carlsson et al. (PMC6055594 §3.3, Fig 3C) found slab responses to glucose in 2/4 participants "
+                "and to glucose plus arginine (GPAIS) in 3/4 participants. The dynamic panel (Fig 3D) "
+                "shows one slab per participant."
             ),
             "participants_slab_glucose_responsive_count": slab_glucose_count,
             "participants_slab_gpais_responsive_count": slab_gpais_count,
             "intact_device_vs_slab_load_ratio": 12,
             "mass_transfer_attenuation_observation": (
-                "Total intact-device insulin release was qualitatively similar to individual dismantled alginate slabs "
-                "(CEG R1_0112:O20), with published PMC6055594 §3.3 reporting each intact device contained 12x more islets (12 slabs; "
-                "corroborated in local excluded dossier)."
+                "The intact device held 12 times as many islets as a single slab, yet total insulin output "
+                "was qualitatively similar (PMC6055594 §3.3, CEG R1_0112:O20). Lower output per loaded "
+                "islet is an inference. No exact normalised release ratio was measured."
             ),
         },
         "explanted_slab_histology_and_survival": {
@@ -2305,13 +2307,15 @@ def _build_case1_beta_air(
                 "stage": "cellular_secretion_and_islet_integrity",
                 "local_evidence": (
                     "Heterogeneous slab pathology: fragmented islets and central necrosis (CEG R1_0112:O17, Fig 3H), "
-                    "de novo amyloid in all 4 patients (CEG R1_0112:O18, Fig 3I-J), and only 2/4 dismantled slabs glucose-responsive ex vivo (CEG R1_0112:O20, Fig 3C)."
+                    "de novo amyloid in all 4 patients (CEG R1_0112:O18, Fig 3I-J), and ex vivo slab responses "
+                    "to glucose in 2/4 participants and to GPAIS in 3/4 participants (Fig 3C, CEG R1_0112:O20)."
                 ),
             },
             {
                 "stage": "intra_device_alginate_and_membrane_transport",
                 "local_evidence": (
-                    "Intact device released insulin qualitatively similar to a single free slab despite multi-slab load (CEG R1_0112:O15, O20; 12x load in published PMC6055594 §3.3), "
+                    "The intact device held 12 times as many islets as one free slab but released a qualitatively similar total "
+                    "amount of insulin (CEG R1_0112:O15, O20 and PMC6055594 §3.3), "
                     "consistent with barrier resistance but confounded with slab heterogeneity and perfusion geometry."
                 ),
             },
@@ -2371,7 +2375,7 @@ def _build_case1_beta_air(
             },
             {
                 "parameter": "explanted_fbr_amyloid_and_exvivo_secretion_attenuation",
-                "observed_value": "FBR in 3/4 patients, amyloid in 4/4 patients, intact-device insulin release qualitatively similar to individual slab (12x load per published PMC6055594 §3.3)",
+                "observed_value": "FBR in 3/4 patients, amyloid in 4/4 patients, similar total insulin output from the intact device and a single slab despite 12 times as many islets in the device (PMC6055594 §3.3)",
                 "known_before_outcome": False,
                 "quarantined_from_oos_scoring": True,
                 "source_locator": f"{ceg_rel}::outcomes[R1_0112:O5,O15,O18,O20]",
@@ -2564,7 +2568,9 @@ def _build_case1_beta_air(
             "devices; public CEG R1_0112 & extracted 29288549.json), clinical plasma C-peptide detectability carries an "
             "unresolved internal duration discrepancy (published Results narrative 2-4 weeks vs public extracted Figure 2A "
             f"legend up to {int(eff3_mean)} {eff3_unit} fasting), intact explanted devices showed low ex-vivo insulin secretion "
-            "qualitatively similar to individual dismantled slabs (12x load in published §3.3), and 3-6 month explanted "
+            "qualitatively similar in total to one slab despite 12 times as many islets per device (§3.3). "
+            "Slabs responded to glucose in 2/4 participants and to GPAIS in 3/4 participants (Fig 3C). "
+            "Fig 3D tracks one slab per participant over time. At 3-6 months, explanted "
             "slabs showed surviving insulin+ islets alongside necrosis, FBR, and de novo amyloid; delayed outlet "
             "insulin is causally underidentified and prior public-bundle exposure restricts this record to in-sample regression only."
         ),
@@ -3001,9 +3007,9 @@ def _build_case2_pec_direct(
                 "all 11 were OUT after 12 months in Table 3."
             ),
         },
-        "lumen_composition_and_safety_denominators": {
-            "graft_derived_cell_share_of_lumen_responders_pct": 40.0,
-            "graft_derived_cell_share_of_lumen_nonresponders_pct": 26.0,
+        "explant_composition_and_safety_denominators": {
+            "mean_graft_derived_pct_of_total_explant_cells_responders": 40.0,
+            "mean_graft_derived_pct_of_total_explant_cells_nonresponders": 26.0,
             "host_myofibroblast_predominance_noted": True,
             "total_aes_first_12m": 297,
             "surgical_aes_count_and_pct": {"count": 83, "pct": 27.9},
@@ -3017,7 +3023,10 @@ def _build_case2_pec_direct(
         "cohort_id_resolution": "clinicaltrials_gov_trial_nct_id",
         "trial_id_overlap_checked": True,
         "participant_level_overlap_verified": False,
-        "public_bundle_cohort_reference": f"{ceg_rel}::edges[R1_0196:L2] & studies[R1_0190, R1_0187]",
+        "public_bundle_cohort_reference": (
+            "Shapiro et al. methods (PMID:35028608) and Ramzy et al. trial registration (PMID:34861146). "
+            "Stage 6 reconciliation of NCT03163511 (MISS-S6-PECDIRECT-02)."
+        ),
         "counted_as_independent_trial_count": 1,
         "double_counting_prohibited": True,
         "patient_level_overlap_reconciled": False,
@@ -3044,8 +3053,8 @@ def _build_case2_pec_direct(
             },
         ],
         "pooling_refusal_note": (
-            "Shapiro et al. 2021 (PMID:35028608) and Ramzy et al. 2021 (PMID:34861146) report overlapping "
-            "participants from NCT03163511. They MUST remain linked under one cohort ID and NEVER be counted "
+            "Shapiro et al. 2021 (PMID:35028608) and Ramzy et al. 2021 (PMID:34861146) report the same trial, "
+            "NCT03163511. Individual participant overlap is unverified. They MUST remain linked under one cohort ID and NEVER be counted "
             "as two independent clinical trial wins or pooled into a naive n=32 denominator without patient-level "
             "overlap reconciliation."
         ),
@@ -3080,10 +3089,10 @@ def _build_case2_pec_direct(
         "published_pre_outcome_inputs": [
             {
                 "parameter": "cell_product_and_differentiation_stage",
-                "value": "CyT49 hESC-derived PEC-01 pancreatic endoderm progenitor cells (28-day differentiation, cryopreserved)",
+                "value": "CyT49 hESC-derived PEC-01 pancreatic endoderm progenitor cells (28-day overall manufacturing process including differentiation, cryopreserved)",
                 "unit": "cell_line_and_stage",
                 "known_before_outcome": True,
-                "source_locator": f"{ceg_rel}::studies[R1_0190].donor_or_cell_source & {ext_shapiro_rel}::arms[0]",
+                "source_locator": "Shapiro et al. (PMID:35028608, PMC8714853), Methods, PEC-01 manufacturing",
                 "conversion_or_digitization_uncertainty": "exact_printed_protocol_spec",
             },
             {
@@ -3100,7 +3109,11 @@ def _build_case2_pec_direct(
                 "parameter": "in_vivo_progenitor_to_beta_maturation_kinetics_and_portal_vascular_density",
                 "is_open_assumption": True,
                 "known_before_outcome": False,
-                "note": "PEC-01 implants are Stage-4 pancreatic endoderm progenitors maturing over >=6 months in vivo rather than pre-matured Stage-6/7 SC-islets; variable host fibroblast infiltration (60-74% of lumen, CEG R1_0190:O16/L2) is not deterministically predicted from pre-implant specs.",
+                "note": (
+                    "Pre-implant specifications do not determine maturation or host fibroblast infiltration. "
+                    "Shapiro et al. (PMC8714853, Results) describe host fibroblast predominance qualitatively. "
+                    "Graft-derived cells averaged 40% of total cells in responder explants and 26% in nonresponder explants."
+                ),
             }
         ],
         "post_outcome_observations_and_fits_quarantined": [
@@ -3173,7 +3186,7 @@ def _build_case2_pec_direct(
                 "public_bundle_included": (ceg_rel in public_allowlist),
                 "ceg_record_ids": ["R1_0187", "R1_0190"],
                 "sha256": ceg_sha,
-                "usage": "Both overlapping NCT03163511 papers ingested into CEG as separate study queue records; M0119 documents VC-01 contrast.",
+                "usage": "Both reports of NCT03163511 ingested into CEG as separate study queue records; M0119 documents VC-01 contrast.",
             },
             {
                 "path": master_spec_rel,
@@ -3300,18 +3313,18 @@ def _build_case2_pec_direct(
     claim_record, claim_receipt = _make_claim_record(
         claim_id="CLM-STAGE6-RETRO-PECDIRECT-NCT03163511",
         claim_statement=(
-            "In ViaCyte PEC-Direct / VC-02 (NCT03163511; Shapiro et al. 2021 PMID:35028608 & Ramzy et al. 2021 "
-            "PMID:34861146 linked under one cohort in public CEG R1_0190/R1_0187 and extracted JSONs), 63% of "
-            f"explanted VC-02 units showed histological engraftment and insulin expression while {pt_c_pep_fraction} participants "
-            f"({pt_c_pep_pct}%) achieved meal-stimulated C-peptide >0.1 ng/mL under systemic immunosuppression ({pt_sentinel_fraction} with "
-            "detectable engraftment in >=1 sentinel); 63% is not a patient response rate, both overlapping papers "
-            "count as one linked cohort, PEC-Encap (VC-01) cannot be substituted, and prior public-bundle exposure blocks "
-            "independent out-of-sample win credit."
+            "Shapiro et al. methods (PMID:35028608) and Ramzy et al. trial registration (PMID:34861146) "
+            "identify the same PEC-Direct trial, NCT03163511. Stage 6 linked the reports "
+            "(MISS-S6-PECDIRECT-02). Individual participant overlap is unverified. We count one trial "
+            "with no duplicated credit. Shapiro found insulin expression and engraftment in 63% of explanted "
+            f"VC-02 units. Under systemic immunosuppression, {pt_c_pep_fraction} participants ({pt_c_pep_pct}%) "
+            f"had meal-stimulated C-peptide >0.1 ng/mL and {pt_sentinel_fraction} had engraftment in at least "
+            "one sentinel. The 63% applies to units. PEC-Encap (VC-01) is a different device. "
+            "Prior exposure rules out independent validation."
         ),
         display_prose=(
-            "Retrospective Case 2 (ViaCyte PEC-Direct / VC-02): enforces unit (63% explants) vs participant "
-            f"({pt_c_pep_fraction} = {pt_c_pep_pct}% C-peptide) denominator discipline, single NCT03163511 cohort linkage across Shapiro & "
-            "Ramzy, and non-substitution of VC-01; in-sample exposed."
+            f"PEC-Direct (VC-02) showed engraftment in 63% of explanted units. Only {pt_c_pep_fraction} "
+            "participants met the C-peptide threshold. We count the two reports as one trial."
         ),
         subject={
             "subject_type": "study_cohort",
@@ -3327,7 +3340,7 @@ def _build_case2_pec_direct(
             "device_architecture": "VC-02 open-portal direct-vascularization macrodevice (non-immunoprotective)",
             "exclusions": [
                 "63% explanted-unit histology rate must NEVER be reported as a participant/patient response rate.",
-                "Shapiro (PMID:35028608) and Ramzy (PMID:34861146) overlap under NCT03163511 and must NEVER be counted as two independent trial wins.",
+                "Shapiro (PMID:35028608) and Ramzy (PMID:34861146) report one trial, NCT03163511. Individual participant overlap is unverified.",
                 "Cell-impermeable IS-free PEC-Encap (VC-01, NCT02239354 in CEG M0119 & NCT04678557 in public master spec) must NEVER be silently substituted for open-portal IS-requiring PEC-Direct (VC-02).",
                 f"Not an independent out-of-sample replay win ({public_hits} prior public-bundle file hits incl. extract_ring1_corpus.py {ring1_lines_label}, Ring-1, and CEG); live odds delta +0.00 pp.",
             ],
@@ -3344,7 +3357,7 @@ def _build_case2_pec_direct(
         ownership={
             "owning_source": "data/extracted/35028608.json + data/extracted/34861146.json + data/extracted/context_evidence_graph_v1.json (R1_0190, R1_0187)",
             "decision_it_may_change": (
-                "Prevents denominator inflation (63% vs 35.3%), double-counting overlapping NCT03163511 reports, "
+                "Prevents denominator inflation (63% vs 35.3%), double-counting reports of NCT03163511, "
                 "and silent VC-01/VC-02 device conflation in any OpenIslet comparative evidence summary."
             ),
             "named_reviewer": "OpenIslet Independent IIP Review Panel (Stage 6 Reality-Check Adjudication)",
@@ -3365,8 +3378,8 @@ def _build_case2_pec_direct(
             "observation_kind": "clinical_cohort_report",
             "population_or_material": "Human adults with T1D implanted with CyT49 hESC-derived PEC-01 cells in open-portal VC-02 (PEC-Direct) macrodevices under systemic immunosuppression (NCT03163511)",
             "unit": f"percent_of_explanted_units (63% histology) strictly separated from human_participants ({pt_c_pep_fraction} = {pt_c_pep_pct}% C-peptide >0.1 ng/mL; {pt_sentinel_fraction} any-sentinel engraftment)",
-            "time_window": "3-12 months sentinel explants; 6-24 months MMTT C-peptide (Shapiro Cohort 2, CEG R1_0190); 1 year single-site follow-up (Ramzy, CEG R1_0187)",
-            "denominator_definition": f"Explanted VC-02 unit denominator (63%; exact integer unit count unstated in CEG R1_0190:O1) strictly separated from Cohort 2 participant denominator (n={pt_total_n} uniform ATG/C-peptide-negative subjects; {pt_c_pep_fraction} responders, 11/17 non-responders); Ramzy n=15 overlaps under canonical cohort NCT03163511",
+            "time_window": "Shapiro Cohort 2, sentinel explants at 3-12 months and meal-test C-peptide at 6-24 months. Ramzy, single-site follow-up at 1 year.",
+            "denominator_definition": f"Explanted VC-02 unit denominator (63%; exact integer unit count unstated in CEG R1_0190:O1) strictly separated from Cohort 2 participant denominator (n={pt_total_n} uniform ATG/C-peptide-negative subjects; {pt_c_pep_fraction} responders, 11/17 non-responders); Ramzy n=15 reports the same trial NCT03163511, with individual participant overlap unverified",
             "observed_metrics": {
                 "case_id": "CASE-02-VIACYTE-PECDIRECT-VC02-NCT03163511",
                 "canonical_cohort_id": "NCT03163511",
@@ -3439,7 +3452,7 @@ def _build_case2_pec_direct(
                     "Local full-text audit corroboration of published Shapiro et al. 2021 (PMID:35028608 / PMCID:PMC8714853): "
                     "methods_paragraphs[2,3,6,9,10,11,13,17] (explicit 'proprietary device' attestation, NCT03163511, nominal "
                     "VC-02-300 / VC-02-20 dimensions, ATG dosing), results_paragraphs[2,3,4,14,28] (63% units, 6/17 C-peptide, "
-                    "15/17 >=30 INS+ cells/section, 40% vs 26% lumen share, 27.9%/33.7% AEs)."
+                    "15/17 >=30 INS+ cells/section, mean graft-derived share of total cells in responder explants 40% and nonresponder explants 26%, 27.9%/33.7% AEs)."
                     if dos_shapiro_verified
                     else "Excluded local dossier not present on disk (standalone public-bundle-only run); public claim reproduced cleanly without it."
                 ),
@@ -3667,30 +3680,11 @@ def _build_case3_vx264(
                         private_rankings_util = float(item.get("unblocked_diagnostic_utility") or 0.0)
                         break
 
-    # Dynamically extract inline rank/composite prose & line number from public scripts/rank_islet1_stacks.py
-    rank_lines_raw = rank_path.read_text(encoding="utf-8").splitlines()
-    rank_text = "\n".join(rank_lines_raw)
+    # Verify the current proxy identifiers without treating comments as
+    # present-day evidence or re-creating history from mutable line numbers.
+    rank_text = rank_path.read_text(encoding="utf-8")
     _require_substring(rank_text, "BENCHMARK_3_UNEDITED_MACROENCAPSULATED_VX264", rank_rel)
     _require_substring(rank_text, "NICHE_UNEDITED_MACRODEVICE_ENCAPSULATION", rank_rel)
-
-    bench_start = bench_lines[0]
-    prose_rank: Optional[int] = None
-    prose_grid_total: str = "2,160"
-    prose_util: Optional[float] = None
-    prose_rank_line: Optional[int] = None
-    for idx in range(bench_start - 1, min(bench_start + 30, len(rank_lines_raw))):
-        m_pr = re.search(r"rank\s*#(\d+)/([\d,]+),\s*composite\s*([0-9.]+)", rank_lines_raw[idx])
-        if m_pr:
-            prose_rank = int(m_pr.group(1))
-            prose_grid_total = m_pr.group(2)
-            prose_util = float(m_pr.group(3))
-            prose_rank_line = idx + 1
-            break
-
-    docfacts_note_lines = _find_line_numbers(
-        docfacts_path, rf"rank\s*#{live_vx_rank}/{re.escape(prose_grid_total)}"
-    )
-    docfacts_note_line = docfacts_note_lines[0] if docfacts_note_lines else docfacts_lines[0]
 
     public_case3_paths: Tuple[str, ...] = (
         ceg_rel,
@@ -3944,7 +3938,7 @@ def _build_case3_vx264(
                 "live_unblocked_diagnostic_utility": live_vx_util,
                 "usage": (
                     f"Publishes BENCHMARK_3_UNEDITED_MACROENCAPSULATED_VX264 generated summary row "
-                    f"(rank #{live_vx_rank}/{prose_grid_total}, composite {live_vx_util})."
+                    f"(rank #{live_vx_rank}, composite {live_vx_util})."
                 ),
             },
         ],
@@ -3957,39 +3951,36 @@ def _build_case3_vx264(
         ),
     }
 
+    # Original findings from the 2026-12-12 public snapshot. Its locators refer
+    # to that source revision. Keep both entries even when the rank text is
+    # corrected or removed. Current locators and grid values live separately
+    # in prior_repo_exposure above. The regression suite pins all six records.
     original_misses: List[Dict[str, Any]] = [
         {
             "miss_id": "MISS-S6-VX264-01",
             "miss_category": "assumed_proxy_geometry_mapped_to_undisclosed_device",
-            "source_locator": f"{rank_rel}::{niche_line_label} & {bench_line_label}",
+            "source_locator": "scripts/rank_islet1_stacks.py::L505 & L4164",
             "description": (
-                f"{rank_rel} maps BENCHMARK_3_UNEDITED_MACROENCAPSULATED_VX264 onto the generic "
-                f"NICHE_UNEDITED_MACRODEVICE_ENCAPSULATION archetype (>150-200 um diffusion distance, central hypoxia, FBR) "
-                f"even though VX-264's {undisclosed_count} core physical geometry, permeability, packing density, and "
-                f"explant parameters were never publicly disclosed; the proxy row cannot be treated as a mechanistic replay or independent win."
+                "scripts/rank_islet1_stacks.py maps BENCHMARK_3_UNEDITED_MACROENCAPSULATED_VX264 onto the "
+                "generic NICHE_UNEDITED_MACRODEVICE_ENCAPSULATION archetype (>150-200 um diffusion distance, "
+                "central hypoxia, FBR) even though VX-264's 6 core physical geometry, permeability, packing "
+                "density, and explant parameters were never publicly disclosed; the proxy row cannot be treated "
+                "as a mechanistic replay or independent win."
             ),
             "retained_permanently": True,
-        }
+        },
+        {
+            "miss_id": "MISS-S6-VX264-02",
+            "miss_category": "stale_inline_rank_prose_drift",
+            "source_locator": "scripts/rank_islet1_stacks.py::L4174 vs data/extracted/documentation_facts_v0.8.0.json::L1724",
+            "description": (
+                "Inline prose in scripts/rank_islet1_stacks.py L4174 cites 'rank #460/2,160, composite 0.0023' "
+                "whereas live public data/extracted/documentation_facts_v0.8.0.json L1724 reports rank "
+                "#459/2,160, composite 0.0024."
+            ),
+            "retained_permanently": True,
+        },
     ]
-    if (
-        prose_rank is not None
-        and prose_util is not None
-        and prose_rank_line is not None
-        and (prose_rank != live_vx_rank or abs(prose_util - live_vx_util) > 1e-9)
-    ):
-        original_misses.append(
-            {
-                "miss_id": "MISS-S6-VX264-02",
-                "miss_category": "stale_inline_rank_prose_drift",
-                "source_locator": f"{rank_rel}::L{prose_rank_line} vs {docfacts_rel}::L{docfacts_note_line}",
-                "description": (
-                    f"Inline prose in {rank_rel} L{prose_rank_line} cites 'rank #{prose_rank}/{prose_grid_total}, "
-                    f"composite {prose_util}' whereas live public {docfacts_rel} L{docfacts_note_line} reports "
-                    f"rank #{live_vx_rank}/{prose_grid_total}, composite {live_vx_util}."
-                ),
-                "retained_permanently": True,
-            }
-        )
 
     undisclosed_fraction = f"{undisclosed_count}/{undisclosed_count}"
 
@@ -4148,8 +4139,8 @@ def _build_case3_vx264(
             ),
             "unit": "qualitative_sponsor_endpoint_disclosure_only (no published numerical C-peptide table)",
             "time_window": (
-                f"Day-90 primary stimulated C-peptide efficacy readout disclosed {sponsor_date_long} "
-                f"(CEG O1 registry {vx_status} snapshot {ceg_snapshot_date})"
+                f"Day 90 stimulated C-peptide endpoint. Sponsor disclosure on {sponsor_date_long}. "
+                f"Registry snapshot on {ceg_snapshot_date} ({vx_status})."
             ),
             "denominator_definition": (
                 f"Public CEG NCT:NCT05791201:O1 ({ceg_snapshot_date}) reports actual enrollment n={vx_enrollment} with "

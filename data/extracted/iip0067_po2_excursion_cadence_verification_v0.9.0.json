@@ -49,12 +49,12 @@
     {
       "test": "T01_reference_route1_design_x_passes",
       "passed": true,
-      "detail": "PASS_GATE_44_PO2_EXCURSION_CADENCE"
+      "detail": "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
     },
     {
       "test": "T02_reference_route1_design_a_passes",
       "passed": true,
-      "detail": "PASS_GATE_44_PO2_EXCURSION_CADENCE"
+      "detail": "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
     },
     {
       "test": "T03_non_cao2_designs_not_applicable",
@@ -64,12 +64,12 @@
     {
       "test": "T04_legacy_bare_scalar_blocked_by_gate44",
       "passed": true,
-      "detail": "legacy_g31=PASS_GATE_31_COUPLED_CAO2_LOT -> gate44=HOLD_DEC148_PO2_TRACE_MISSING_OR_MALFORMED"
+      "detail": "legacy_g31=HOLD_GATE_31_INCOMPLETE_OR_TIER1_MARGIN -> gate44=HOLD_MISSING_P05_LOT_ID"
     },
     {
       "test": "T05_fvm_interior_64h_0p80_daily_decimation_blocked",
       "passed": true,
-      "detail": "legacy_g31=PASS_GATE_31_COUPLED_CAO2_LOT -> gate44=HOLD_DEC134_EXCURSION_CADENCE_UNSPECIFIED_OR_TOO_COARSE"
+      "detail": "legacy_g31=HOLD_GATE_31_INCOMPLETE_OR_TIER1_MARGIN -> gate44=HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
     },
     {
       "test": "T06_fvm_interior_64h_0p80_hourly_hard_stop",
@@ -79,12 +79,12 @@
     {
       "test": "T07_cadence_boundary_1p001h_blocked",
       "passed": true,
-      "detail": "HOLD_DEC134_EXCURSION_CADENCE_UNSPECIFIED_OR_TOO_COARSE"
+      "detail": "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
     },
     {
       "test": "T08_under_span_71h_blocked",
       "passed": true,
-      "detail": "HOLD_DEC148_PO2_TRACE_SPAN_LT_72H"
+      "detail": "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
     },
     {
       "test": "T09_extended_96h_post72h_dip_caught_hard_stop",
@@ -104,27 +104,27 @@
     {
       "test": "T12_model_derived_non_releasing_and_branch_parity",
       "passed": true,
-      "detail": "holds=3"
+      "detail": "holds=4"
     },
     {
       "test": "T13_benign_outer_wall_site_blocked",
       "passed": true,
-      "detail": "HOLD_DEC148_PO2_MEASUREMENT_SITE_NON_WORST_FACE"
+      "detail": "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
     },
     {
       "test": "T14_out_of_envelope_z_coord_blocked",
       "passed": true,
-      "detail": "HOLD_DEC148_PO2_MEASUREMENT_SITE_NON_WORST_FACE"
+      "detail": "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
     },
     {
       "test": "T15_multisite_pointwise_min_passes_spatial_mean_blocked",
       "passed": true,
-      "detail": "min=PASS_GATE_44_PO2_EXCURSION_CADENCE, mean=HOLD_DEC148_PO2_MEASUREMENT_SITE_NON_WORST_FACE"
+      "detail": "min=HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED, mean=HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
     },
     {
       "test": "T16_scalar_vs_trace_mismatch_blocked",
       "passed": true,
-      "detail": "HOLD_DEC148_TRACE_SCALAR_MISMATCH"
+      "detail": "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
     },
     {
       "test": "T17_duplicate_ts_bool_and_missing_uncertainty_rejected",
@@ -139,12 +139,12 @@
     {
       "test": "T19_missing_provenance_metadata_blocked",
       "passed": true,
-      "detail": "HOLD_DEC148_TRACE_PROVENANCE_METADATA_MISSING"
+      "detail": "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
     },
     {
       "test": "T20_zero_uncertainty_on_measured_release_blocked",
       "passed": true,
-      "detail": "HOLD_DEC148_MEASURED_TRACE_ZERO_UNCERTAINTY"
+      "detail": "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
     },
     {
       "test": "T21_negative_preimplant_timestamp_rejected",
@@ -154,7 +154,7 @@
     {
       "test": "T22_fixed_350um_slab_mode_and_no_silent_default",
       "passed": true,
-      "detail": "350_ok=0, 350_bad_z=2, missing=2"
+      "detail": "350_ok=2, 350_bad_z=2, missing=2"
     },
     {
       "test": "T23_model_hard_stop_precedence_and_rss_uncertainty",
@@ -164,7 +164,7 @@
     {
       "test": "T24_exact_4p0h_cap_boundary_pass_vs_5p0h_hard_stop",
       "passed": true,
-      "detail": "4h=PASS_GATE_44_PO2_EXCURSION_CADENCE, 5h=FAIL_HARD_STOP_GATE_44_PO2_EXCURSION_OR_FLOOR"
+      "detail": "4h=HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED, 5h=FAIL_HARD_STOP_GATE_44_PO2_EXCURSION_OR_FLOOR"
     },
     {
       "test": "T25_contradictory_route_and_spoof_scope_blocked",
@@ -184,12 +184,12 @@
     {
       "test": "T28_unphysical_po2_5000_and_u95_1e_5_blocked",
       "passed": true,
-      "detail": "po2=HOLD_DEC148_PO2_TRACE_MISSING_OR_MALFORMED, u95=HOLD_DEC148_MEASURED_TRACE_UNREALISTIC_UNCERTAINTY"
+      "detail": "po2=HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED, u95=HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
     },
     {
       "test": "T29_preaggregated_multisite_trace_blocked",
       "passed": true,
-      "detail": "HOLD_DEC148_MULTISITE_RAW_SENSOR_TRACES_MISSING"
+      "detail": "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
     },
     {
       "test": "T30_p05_g31_g44_binding_mismatch_hard_stop",
@@ -199,7 +199,7 @@
     {
       "test": "T31_multisite_raw_min_used_for_15mmhg_and_10mmhg_both_directions",
       "passed": true,
-      "detail": "15_up=3, 10_up=3, 15_dn=0, 10_dn=0"
+      "detail": "15_up=3, 10_up=3, 15_dn=2, 10_dn=2"
     }
   ]
 }

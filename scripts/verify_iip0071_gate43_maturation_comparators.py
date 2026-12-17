@@ -65,7 +65,7 @@ SCHEMA_VERSION = "openislet_iip0071_gate43_maturation_comparators_v14.0.0"
 
 # Pinned live OpenIslet GATE-43 script SHA-256 (lexical root + relative child non-symlink check + read-once + exec(compile(raw_bytes)))
 PINNED_LIVE_GATE43_SCRIPT_SHA256 = (
-    "045ee338590a31dcde1bd7a06c47c4b6d65091c59d2d34c3a40c44ea41ff0d71"
+    "f86b70dcdf319e6d1cf8bb64c5ad5c1c99562719f9b11447f27fe8834cd6a1e8"
 )
 
 # Pinned intact baseline + exact verbatim enacted GATE-43 amendment digests
@@ -88,7 +88,7 @@ EXPECTED_PHASE1_PORTABLE_SHA256 = (
 )
 EXPECTED_PHASE1_SCHEMA_VERSION = "openislet_phase1_megawave_w8_w9_receipt_v1.5.0"
 PINNED_PHASE1_EVALUATOR_SHA256 = (
-    "3c47a6a5dc98fd21b6ed91d24f1c6ea559d3fa892b4fb0813212c7acd7ce7dbf"
+    "6af87f7cef532a1925607955950b534a43c2c5d3251c5918bf6d23de67a0fd1d"
 )
 
 # Closed oxygen stratum & location allowlists for D2_OXYGEN_TRACE archives
@@ -673,6 +673,25 @@ def _check_receipt_raw_bytes_in_memory(
 def _check_receipt_raw_bytes(receipt_path: Path, expected_bytes: bytes) -> None:
     require(receipt_path.is_file(), f"Read-only check requires existing receipt at {receipt_path.name}")
     _check_receipt_raw_bytes_in_memory(receipt_path.read_bytes(), expected_bytes, label=receipt_path.name)
+
+
+ARCHIVED_RECEIPT_SHA256 = "78e3e688d5a942672a674b15ef424736c0351997332c378e40773baa31bb9c04"
+SUCCESSOR_RECEIPT_SHA256 = "c4a99d153283714c1bdc951da5e71af66a3e1bc780f244c68577a198a50a12ac"
+
+
+def _check_installed_successor(archived: bytes, current: bytes) -> None:
+    """Keep the published bytes immutable and permit only the two reviewed source pins to change."""
+    require(sha256_bytes(archived) == ARCHIVED_RECEIPT_SHA256, "IIP-0071 archived receipt SHA-256 mismatch")
+    expected = strict_load_json_bytes(archived)
+    old_digest = expected.pop("portable_payload_sha256")
+    require(sha256_bytes(canonical_json_bytes(expected)) == old_digest, "IIP-0071 archived payload mismatch")
+    expected["pinned_live_gate43_script_sha256"] = PINNED_LIVE_GATE43_SCRIPT_SHA256
+    section = expected["section_d_gate28a_and_portfolio_parity"]
+    section["primary_booking_a_strict_gate42_design_d_h2_0p92_held_fixed"]["phase1_evaluator_sha256"] = PINNED_PHASE1_EVALUATOR_SHA256
+    expected["portable_payload_sha256"] = sha256_bytes(canonical_json_bytes(expected))
+    translated = (json.dumps(expected, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+    _check_receipt_raw_bytes_in_memory(current, translated, label="IIP-0071 successor")
+    require(sha256_bytes(current) == SUCCESSOR_RECEIPT_SHA256, "IIP-0071 successor SHA-256 mismatch")
 
 
 def _student_t_cdf_pos(t_val: float, df: int) -> float:
@@ -8925,7 +8944,10 @@ def _replay_phase1_h2_0p92_held_fixed(
     # Ensure pinned live verify_wave7_cellgemma_2p24_rebase module is loaded in memory once
     fn_w7, err_w7 = _load_live_gate43_evaluator_checked(openislet_root)
     require(fn_w7 is not None and err_w7 is None, f"Pinned Wave-7 module unavailable: {err_w7}")
-    w7_mod = next(iter(_LIVE_W7_MODULE_CACHE.values()))
+    # Select the verified evaluator from this root even after another root was checked.
+    require(openislet_root is not None, "Missing verified Wave-7 root")
+    wave7_script = openislet_root / "scripts" / "verify_wave7_cellgemma_2p24_rebase.py"
+    w7_mod = _LIVE_W7_MODULE_CACHE[(str(wave7_script.resolve(strict=True)), PINNED_LIVE_GATE43_SCRIPT_SHA256)]
 
     prev_mod = sys.modules.get("verify_wave7_cellgemma_2p24_rebase")
     prev_path = list(sys.path)
@@ -9570,8 +9592,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     require(("/" + "Users" + "/") not in out_text and ("/" + "tmp" + "/") not in out_text, "Receipt JSON leaked host path")
 
     should_write = args.write_receipt or (args.out is not None)
+    if mode == "installed":
+        _check_installed_successor(default_receipt.read_bytes(), out_bytes)
+        if should_write:
+            require(not out_path.exists() or not out_path.samefile(default_receipt),
+                    "Preserve the archived IIP-0071 receipt. Use --out with a separate path.")
     if not should_write:
-        _check_receipt_raw_bytes(out_path, out_bytes)
+        if mode != "installed" or args.receipt_path is not None:
+            _check_receipt_raw_bytes(out_path, out_bytes)
+        if mode == "installed":
+            print(f"  Archived IIP-0071 receipt verified: {ARCHIVED_RECEIPT_SHA256}. Reporting successor digests.")
         print(f"[PASS-READONLY-CHECK:{mode.upper()}] {CONTRIBUTION_ID} / {DECISION_ID} (check_mode={mode}; layout_invariant=true; 0 bytes written; 0 tempfiles)")
     else:
         out_path.write_bytes(out_bytes)

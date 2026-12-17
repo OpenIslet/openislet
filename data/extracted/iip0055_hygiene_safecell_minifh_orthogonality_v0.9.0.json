@@ -1199,7 +1199,7 @@
         "exact_binomial_u95_scientific": "3.744665335e-09",
         "poisson_approximation_u95": 3.744665341942489e-09,
         "one_sided_95pct_u95_scientific_3sf": "3.74e-09",
-        "scope_limitation": "Observed in undifferentiated hiPSCs with AAVS1 biallelic iCasp9 (different locus and single-switch configuration); exact Clopper-Pearson zero-event formula 1 - 0.05**(1/0.8e9) = 3.744665335e-9 (Poisson -ln(0.05)/0.8e9 agrees to 3 significant figures). Neither Wunderlich 2022 nor Liang 2018 (PMID:30429614, undifferentiated pluripotent cells) estimates a joint escape bound for differentiated candidate islet grafts."
+        "scope_limitation": "Wunderlich 2022 (PMID:35795779, Table 2) reported zero observed survivors after 24 h exposure and 3-week follow-up in 5.2e8 + 3.14e8 = 8.34e8 physically plated undifferentiated biallelic hiPSCs (rounded to 0.8 billion in the narrative). These counts are unadjusted for PE × eta_det and distinct from the OpenIslet 72 h N_eff requirement. For that different AAVS1 single-switch model, the rounded reference gives exact Clopper-Pearson zero-event formula 1 - 0.05**(1/0.8e9) = 3.744665335e-9 (Poisson -ln(0.05)/0.8e9 agrees to 3 significant figures). Neither Wunderlich 2022 nor Liang 2018 (PMID:30429614, undifferentiated pluripotent cells) estimates a joint escape bound for differentiated candidate islet grafts."
       },
       "clopper_pearson_positive_count_benchmarks": {
         "solver_method": "pure_stdlib_decimal_prec75_stirling_lentz_certified_bracket_upward_float",
@@ -3911,5 +3911,5 @@
     "1317371",
     "22229122"
   ],
-  "portable_payload_sha256": "f7b436875800c307d9d1a4e83364f8ab2bf19ce14f30a188599a4c01d732e984"
+  "portable_payload_sha256": "53662cd8aa2240890b5ddea0d16b4b85c7ba17a4b78ca3db64660e065e4dba2f"
 }

@@ -37,7 +37,8 @@ MANIFEST_PATH = ROOT / "manifest.json"
 DECISIONS_LOG = ROOT / "docs" / "PROJECT-DECISIONS-LOG.md"
 
 EXPECTED_WETLAB_CONTRACT_SHA256 = "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2"
-EXPECTED_RANK_SCRIPT_SHA256 = "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85"
+ARCHIVED_RANK_SCRIPT_SHA256 = "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85"
+EXPECTED_RANK_SCRIPT_SHA256 = "33da037ac21e7bc9db8755fa3a0e245878eba5974eb76477ab952b72aaa96124"
 
 GATE_DOC_RE = re.compile(r"^(GATE-\d+[A-Z]?)-.+\.md$")
 INLINE_IIP_GATE_RE = re.compile(r"^##\s+\d+\.\s+`?(GATE-\d+[A-Z]?)`?(?:\b|:|\s)", re.MULTILINE)
@@ -334,7 +335,7 @@ def test_04_all_6_open_arms_shadow_bundles_and_bidirectional_firewalls() -> None
                     assert "g47_02_empirical_perifusion_passed" not in r
                     assert r["fto_2026_counsel_signed_off"] is True
         ev = topo_mod.evaluate_release_bundle(
-            {"lot_id": lot, "arm_code": arm, "product_id": pid, "route_id": rt, "gate_receipts": g_recs},
+            {"lot_id": lot, "arm_code": arm, "product_id": pid, "route_id": rt, "bank_id": f"BANK-{pid[:12]}", "gate_receipts": g_recs},
             topo,
         )
         assert ev["shadow_bundle_consistent"] is True, f"{arm}/{rt} failed: {ev['hard_violations']} | {ev['hold_reasons']}"
@@ -344,7 +345,7 @@ def test_04_all_6_open_arms_shadow_bundles_and_bidirectional_firewalls() -> None
 
         # Order invariance
         ev_rev = topo_mod.evaluate_release_bundle(
-            {"lot_id": lot, "arm_code": arm, "product_id": pid, "route_id": rt, "gate_receipts": list(reversed(g_recs))},
+            {"lot_id": lot, "arm_code": arm, "product_id": pid, "route_id": rt, "bank_id": f"BANK-{pid[:12]}", "gate_receipts": list(reversed(g_recs))},
             topo,
         )
         assert ev_rev["bundle_evaluation_sha256"] == ev["bundle_evaluation_sha256"]
@@ -356,7 +357,7 @@ def test_04_all_6_open_arms_shadow_bundles_and_bidirectional_firewalls() -> None
     omir_fto_recs = [topo_mod._mk_gate_receipt(g, "LOT-OMIR-FTO", "O-miR-Open", route_id="R2-Open") for g in req_omir_r2 if g != "GATE-47"]
     omir_fto_recs.append(topo_mod._mk_gate_receipt("GATE-47", "LOT-OMIR-FTO", "O-miR-Open", gate_source="GATE-47-FTO-2026"))
     ev_omir_fto = topo_mod.evaluate_release_bundle(
-        {"lot_id": "LOT-OMIR-FTO", "arm_code": "O-miR-Open", "product_id": "O-miR-Open", "route_id": "R2-Open", "gate_receipts": omir_fto_recs},
+        {"lot_id": "LOT-OMIR-FTO", "arm_code": "O-miR-Open", "product_id": "O-miR-Open", "route_id": "R2-Open", "bank_id": "BANK-O-miR-Open", "gate_receipts": omir_fto_recs},
         topo,
     )
     assert ev_omir_fto["shadow_bundle_consistent"] is True, ev_omir_fto["hard_violations"]
@@ -366,7 +367,7 @@ def test_04_all_6_open_arms_shadow_bundles_and_bidirectional_firewalls() -> None
     s_passive_hw = [topo_mod._mk_gate_receipt(g, "LOT-S-PASHW", "D-Open-v2", route_id="R4-Open") for g in req_s_r4 if g != "GATE-47"]
     s_passive_hw.append(topo_mod._mk_gate_receipt("GATE-47", "LOT-S-PASHW", "D-Open-v2", gate_source="GATE-47-4A-OPENV3"))
     ev_passive_hw = topo_mod.evaluate_release_bundle(
-        {"lot_id": "LOT-S-PASHW", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "R4-Open", "gate_receipts": s_passive_hw},
+        {"lot_id": "LOT-S-PASHW", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "R4-Open", "bank_id": "BANK-D-Open-v2", "gate_receipts": s_passive_hw},
         topo,
     )
     assert not ev_passive_hw["shadow_bundle_consistent"]
@@ -377,7 +378,7 @@ def test_04_all_6_open_arms_shadow_bundles_and_bidirectional_firewalls() -> None
     req_s_4a = topo_mod.compute_required_gates(topo, arm_code="Open-S", route_id="4A-OpenV3")["required_gates"]
     s_4a_nohw = [topo_mod._mk_gate_receipt(g, "LOT-4A-NOHW", "D-Open-v2", route_id="R4-Open") for g in req_s_4a]
     ev_4a_nohw = topo_mod.evaluate_release_bundle(
-        {"lot_id": "LOT-4A-NOHW", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "4A-OpenV3", "gate_receipts": s_4a_nohw},
+        {"lot_id": "LOT-4A-NOHW", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "4A-OpenV3", "bank_id": "BANK-D-Open-v2", "gate_receipts": s_4a_nohw},
         topo,
     )
     assert not ev_4a_nohw["shadow_bundle_consistent"]
@@ -390,7 +391,7 @@ def test_04_all_6_open_arms_shadow_bundles_and_bidirectional_firewalls() -> None
             r["aggregate_device_status"] = "PENDING_G47_02_EMPIRICAL_PERIFUSION_NON_AUTHORIZING"
             r["promoted_sole_buildable_lead"] = None
     ev_4a_pend = topo_mod.evaluate_release_bundle(
-        {"lot_id": "LOT-4A-PEND", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "4A-OpenV3", "gate_receipts": s_4a_pend},
+        {"lot_id": "LOT-4A-PEND", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "4A-OpenV3", "bank_id": "BANK-D-Open-v2", "gate_receipts": s_4a_pend},
         topo,
     )
     assert not ev_4a_pend["shadow_bundle_consistent"]
@@ -400,7 +401,7 @@ def test_04_all_6_open_arms_shadow_bundles_and_bidirectional_firewalls() -> None
     s_4a_fto_only = [topo_mod._mk_gate_receipt(g, "LOT-4A-FTOONLY", "D-Open-v2", route_id="4A-OpenV3") for g in req_s_4a if g != "GATE-47"]
     s_4a_fto_only.append(topo_mod._mk_gate_receipt("GATE-47", "LOT-4A-FTOONLY", "D-Open-v2", gate_source="GATE-47-FTO-2026"))
     ev_4a_fto_only = topo_mod.evaluate_release_bundle(
-        {"lot_id": "LOT-4A-FTOONLY", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "4A-OpenV3", "gate_receipts": s_4a_fto_only},
+        {"lot_id": "LOT-4A-FTOONLY", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "4A-OpenV3", "bank_id": "BANK-D-Open-v2", "gate_receipts": s_4a_fto_only},
         topo,
     )
     assert not ev_4a_fto_only["shadow_bundle_consistent"]
@@ -408,11 +409,11 @@ def test_04_all_6_open_arms_shadow_bundles_and_bidirectional_firewalls() -> None
 
     s_4a_dual = list(s_4a_fto_only) + [topo_mod._mk_gate_receipt("GATE-47", "LOT-4A-FTOONLY", "D-Open-v2", gate_source="GATE-47-4A-OPENV3")]
     ev_4a_dual_1 = topo_mod.evaluate_release_bundle(
-        {"lot_id": "LOT-4A-FTOONLY", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "4A-OpenV3", "gate_receipts": s_4a_dual},
+        {"lot_id": "LOT-4A-FTOONLY", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "4A-OpenV3", "bank_id": "BANK-D-Open-v2", "gate_receipts": s_4a_dual},
         topo,
     )
     ev_4a_dual_2 = topo_mod.evaluate_release_bundle(
-        {"lot_id": "LOT-4A-FTOONLY", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "4A-OpenV3", "gate_receipts": list(reversed(s_4a_dual))},
+        {"lot_id": "LOT-4A-FTOONLY", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "4A-OpenV3", "bank_id": "BANK-D-Open-v2", "gate_receipts": list(reversed(s_4a_dual))},
         topo,
     )
     assert ev_4a_dual_1["shadow_bundle_consistent"] is True
@@ -522,7 +523,7 @@ def test_04_all_6_open_arms_shadow_bundles_and_bidirectional_firewalls() -> None
             "arm_code": "open-s",
             "product_id": "D-Open-v2",
             "route_id": "r4-open",
-            "gate_receipts": [topo_mod._mk_gate_receipt(g, "LOT-BADCASE", "D-Open-v2", route_id="R4-Open") for g in req_s_r4],
+            "bank_id": "BANK-D-Open-v2", "gate_receipts": [topo_mod._mk_gate_receipt(g, "LOT-BADCASE", "D-Open-v2", route_id="R4-Open") for g in req_s_r4],
         },
         topo,
     )
@@ -555,7 +556,7 @@ def test_04_all_6_open_arms_shadow_bundles_and_bidirectional_firewalls() -> None
         if r["gate_id"] == "GATE-46":
             r["kyoto_cira_licence_executed"] = False
     ev_c_nolic = topo_mod.evaluate_release_bundle(
-        {"lot_id": "LOT-C-NOLIC", "arm_code": "Open-C", "product_id": "X-Open-v2", "route_id": "R3P-Open", "gate_receipts": recs_c_nolic},
+        {"lot_id": "LOT-C-NOLIC", "arm_code": "Open-C", "product_id": "X-Open-v2", "route_id": "R3P-Open", "bank_id": "BANK-X-Open-v2", "gate_receipts": recs_c_nolic},
         topo,
     )
     assert not ev_c_nolic["shadow_bundle_consistent"]
@@ -568,7 +569,7 @@ def test_04_all_6_open_arms_shadow_bundles_and_bidirectional_firewalls() -> None
         if r["gate_id"] == "GATE-49":
             r["governed_editor_id"] = "OpenFokI-Het-v2"
     ev_hetv2 = topo_mod.evaluate_release_bundle(
-        {"lot_id": "LOT-HETV2", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "R4-Open", "gate_receipts": recs_hetv2},
+        {"lot_id": "LOT-HETV2", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "R4-Open", "bank_id": "BANK-D-Open-v2", "gate_receipts": recs_hetv2},
         topo,
     )
     assert not ev_hetv2["shadow_bundle_consistent"]
@@ -585,7 +586,7 @@ def test_04_all_6_open_arms_shadow_bundles_and_bidirectional_firewalls() -> None
             r["pre_gate49_editor_lift_pp"] = 1.25
             r["claimed_biologics"] = ["SHIELD_v3_Fab"]
     ev_atg_bad = topo_mod.evaluate_release_bundle(
-        {"lot_id": "LOT-ATGBAD", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "R4-Open", "gate_receipts": recs_atg_bad},
+        {"lot_id": "LOT-ATGBAD", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "R4-Open", "bank_id": "BANK-D-Open-v2", "gate_receipts": recs_atg_bad},
         topo,
     )
     assert not ev_atg_bad["shadow_bundle_consistent"]
@@ -613,7 +614,7 @@ def test_04_all_6_open_arms_shadow_bundles_and_bidirectional_firewalls() -> None
         if r["gate_id"] == "GATE-47":
             r.pop("promoted_sole_buildable_lead", None)
     ev_4a_nolead = topo_mod.evaluate_release_bundle(
-        {"lot_id": "LOT-4A-NOLEAD", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "4A-OpenV3", "gate_receipts": s_4a_nolead},
+        {"lot_id": "LOT-4A-NOLEAD", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "4A-OpenV3", "bank_id": "BANK-D-Open-v2", "gate_receipts": s_4a_nolead},
         topo,
     )
     assert not ev_4a_nolead["shadow_bundle_consistent"]
@@ -658,7 +659,7 @@ def test_04_all_6_open_arms_shadow_bundles_and_bidirectional_firewalls() -> None
         )
     )
     ev_pas_v4a = topo_mod.evaluate_release_bundle(
-        {"lot_id": "LOT-PAS-V4A", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "R4-Open", "gate_receipts": s_pas_v4a},
+        {"lot_id": "LOT-PAS-V4A", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "R4-Open", "bank_id": "BANK-D-Open-v2", "gate_receipts": s_pas_v4a},
         topo,
     )
     assert not ev_pas_v4a["shadow_bundle_consistent"]
@@ -736,7 +737,7 @@ def test_04_all_6_open_arms_shadow_bundles_and_bidirectional_firewalls() -> None
         elif r["gate_id"] == "GATE-50":
             r["gate49_empirical_qualified"] = True
     ev_g49_syn = topo_mod.evaluate_release_bundle(
-        {"lot_id": "LOT-G49-SYN", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "R4-Open", "gate_receipts": recs_s_g49_syn},
+        {"lot_id": "LOT-G49-SYN", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "R4-Open", "bank_id": "BANK-D-Open-v2", "gate_receipts": recs_s_g49_syn},
         topo,
     )
     assert not ev_g49_syn["shadow_bundle_consistent"]
@@ -749,7 +750,7 @@ def test_04_all_6_open_arms_shadow_bundles_and_bidirectional_firewalls() -> None
         recs_a = [topo_mod._mk_gate_receipt(g, "LOT-A-T2", "ISLET1_DESIGN_A_V080_REF") for g in req_a]
         recs_a.append(topo_mod._mk_gate_receipt(t2g, "LOT-A-T2", "ISLET1_DESIGN_A_V080_REF"))
         ev_a = topo_mod.evaluate_release_bundle(
-            {"lot_id": "LOT-A-T2", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": recs_a},
+            {"lot_id": "LOT-A-T2", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": recs_a},
             topo,
         )
         assert not ev_a["shadow_bundle_consistent"]
@@ -761,7 +762,7 @@ def test_04_all_6_open_arms_shadow_bundles_and_bidirectional_firewalls() -> None
         recs_n = [topo_mod._mk_gate_receipt(g, "LOT-N-T1", "O-Null-v2", route_id="R2-Open") for g in req_n]
         recs_n.append(topo_mod._mk_gate_receipt(t1g, "LOT-N-T1", "O-Null-v2"))
         ev_n = topo_mod.evaluate_release_bundle(
-            {"lot_id": "LOT-N-T1", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "gate_receipts": recs_n},
+            {"lot_id": "LOT-N-T1", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "bank_id": "BANK-O-Null-v2", "gate_receipts": recs_n},
             topo,
         )
         assert not ev_n["shadow_bundle_consistent"]
@@ -772,7 +773,7 @@ def test_04_all_6_open_arms_shadow_bundles_and_bidirectional_firewalls() -> None
     assert "GATE-37" in req_z
     recs_z_no37 = [topo_mod._mk_gate_receipt(g, "LOT-Z-NO37", "Arm-Z-Open-EP") for g in req_z if g != "GATE-37"]
     ev_z_no37 = topo_mod.evaluate_release_bundle(
-        {"lot_id": "LOT-Z-NO37", "arm_code": "Arm-Z-Open-EP", "product_id": "Arm-Z-Open-EP", "route_id": "4A-OpenV3", "gate_receipts": recs_z_no37},
+        {"lot_id": "LOT-Z-NO37", "arm_code": "Arm-Z-Open-EP", "product_id": "Arm-Z-Open-EP", "route_id": "4A-OpenV3", "bank_id": "BANK-Arm-Z-Open-E", "gate_receipts": recs_z_no37},
         topo,
     )
     assert not ev_z_no37["shadow_bundle_consistent"]
@@ -782,6 +783,10 @@ def test_04_all_6_open_arms_shadow_bundles_and_bidirectional_firewalls() -> None
 def test_05_zero_lims_touch_manifest_pin_and_dec161_provenance() -> None:
     """Confirm Zero-LIMS-Touch SHA pins, registry sync, manifest pin, community provenance, and DEC-161 log."""
     assert _sha256_file(ROOT / "scripts" / "wetlab_contract.py") == EXPECTED_WETLAB_CONTRACT_SHA256
+    # The historical ranker is evidenced by the unchanged contemporary replay.
+    archive = ROOT / "data/extracted/iip0078_pw_base_scale_rank_invariance_v0.9.1.json"
+    assert _sha256_file(archive) == "f0540c6bc0dd7290d5d2ee023828faffa1399dd7424bf7abf837560d6f31d590"
+    assert json.loads(archive.read_bytes())["rank_islet1_stacks_sha256"] == ARCHIVED_RANK_SCRIPT_SHA256
     assert _sha256_file(ROOT / "scripts" / "rank_islet1_stacks.py") == EXPECTED_RANK_SCRIPT_SHA256
 
     topo = json.loads(TOPO_PATH.read_text(encoding="utf-8"))
@@ -835,7 +840,7 @@ def test_gate30_atg_xreact_parent_and_consent_binding() -> None:
             r["gate30_atg_xreact_passed"] = True
     bundle = {
         "lot_id": "LOT-S-ATGOK", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "R4-Open",
-        "optional_modules": ["MELD_ATG_THYMOGLOBULINE"], "gate_receipts": recs_s_atg,
+        "optional_modules": ["MELD_ATG_THYMOGLOBULINE"], "bank_id": "BANK-D-Open-v2", "gate_receipts": recs_s_atg,
     }
     flag_only = topo_mod.evaluate_release_bundle(bundle, topo)
     assert "GATE-30_MISSING_ATG_XREACT_RESULT" in flag_only["hard_violations"]

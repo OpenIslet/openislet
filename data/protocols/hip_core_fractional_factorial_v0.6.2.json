@@ -679,7 +679,193 @@
     "total_clones_mode1_run_nested": 120,
     "total_clones_mode2_shared_genotype": 75,
     "total_clones_mode2_shared_genotype_mode_b_continuous_z3_0": 87,
-    "mode_b_genotype_and_clone_sharing_note_astra_s1": "In binary Mode A (Z3 = +1 on Runs 37-40), Runs 37-40 replicate Tier-1 Runs 06, 07, and 14 across stages, yielding 25 distinct genotypes, 75 shared-genotype founder clones (at 3 clones/genotype), and 6 cross-stage bridge pairs (Runs 25-26 + 37-40). In monoallelic midpoint Mode B (where Runs 37-40 carry physical monoallelic Z3 = 0 knock-ins rather than Z3 = +1), Runs 37-40 constitute 4 distinct midpoint genotypes (3 of which are distinct from each other, plus Run 38/40 sharing a midpoint genotype if coded identically, or 4 new midpoint genotypes distinct from the 25 binary genotypes = 28-29 total genotypes and 84-87 founder clones), leaving Runs 25-26 as the 2 binary cross-stage bridges unless the 44-run extension (Runs 01-40 binary + Runs 41-44 midpoint, 29 genotypes / 87 shared clones) is executed (AUDIT-REF).",
+    "mode_b_genotype_and_clone_sharing_note_astra_s1": "Choose one 40-run mode. Binary Mode A repeats the lead and runs 06, 07 and 14 (25 genotypes, 6 bridges, 75 shared clones). Midpoint Mode B adds four distinct genotypes (29 genotypes, 2 bridges, 87 shared clones). The 44-run satellite is separate. Run 37 belongs to Stage 0. Runs 38-40 belong to Stage 1.",
+    "added_bridge_runs_37_to_40": [
+      {
+        "run_id": "HIP_FACTORIAL_RUN_37",
+        "run_number": 37,
+        "tier": "Tier4_Stage0_Stage1_Bridge_Extension",
+        "block": "Tier4_Stage0_Stage1_Bridge_Extension",
+        "stage_block": 0,
+        "stage_block_B": 0,
+        "X1": 1,
+        "X2": 1,
+        "X3": 1,
+        "X4": -1,
+        "X5": -1,
+        "X6": -1,
+        "continuous_Z3_tier": 1.0,
+        "continuous_Z3_tier_mode_b_quadratic_q3_option": 0.0,
+        "bridged_with_runs": [
+          "HIP_FACTORIAL_RUN_35",
+          "HIP_FACTORIAL_RUN_36"
+        ],
+        "coded_levels": {
+          "X1": 1,
+          "X2": 1,
+          "X3": 1,
+          "X4": -1,
+          "X5": -1,
+          "X6": -1
+        },
+        "named_coded_levels": {
+          "X1_HLAE_SCT": 1,
+          "X2_CD47": 1,
+          "X3_CXCL10_KO_SENTINEL": 1,
+          "X4_TYK2_KO": -1,
+          "X5_TXNIP_KO": -1,
+          "X6_RNLS_KO": -1
+        },
+        "locus1_physical_cassette_id": "LOC1_X1P_X2P_HEF1A_HLAE_TPT2A_CD47GPI_BICISTRONIC",
+        "decoded_genotype": {
+          "X1_MHC_I": "B2M::HLA-E*01:03(VMAPRTLVL)",
+          "X2_CD47": "Constitutive_HighFloor_3prime_CD47_IgV_GPI_Locked",
+          "X3_Locus3": "CXCL10::SERPINB9-GSG-tPT2A-PD-L1",
+          "X4_TYK2": "TYK2+/+",
+          "X5_TXNIP": "TXNIP+/+",
+          "X6_RNLS": "RNLS+/+"
+        },
+        "role": "Stage-0 Lead Genotype bridge anchor pairing with Stage-1 Runs 35-36 (bridge pair 3) & Mode-B quadratic Q3=Z3^2-mean(Z3^2) identification anchor"
+      },
+      {
+        "run_id": "HIP_FACTORIAL_RUN_38",
+        "run_number": 38,
+        "tier": "Tier4_Stage0_Stage1_Bridge_Extension",
+        "block": "Tier4_Stage0_Stage1_Bridge_Extension",
+        "stage_block": 1,
+        "stage_block_B": 1,
+        "X1": 1,
+        "X2": -1,
+        "X3": 1,
+        "X4": -1,
+        "X5": -1,
+        "X6": 1,
+        "continuous_Z3_tier": 1.0,
+        "continuous_Z3_tier_mode_b_quadratic_q3_option": 0.0,
+        "bridged_with_runs": [
+          "HIP_FACTORIAL_RUN_06"
+        ],
+        "coded_levels": {
+          "X1": 1,
+          "X2": -1,
+          "X3": 1,
+          "X4": -1,
+          "X5": -1,
+          "X6": 1
+        },
+        "named_coded_levels": {
+          "X1_HLAE_SCT": 1,
+          "X2_CD47": -1,
+          "X3_CXCL10_KO_SENTINEL": 1,
+          "X4_TYK2_KO": -1,
+          "X5_TXNIP_KO": -1,
+          "X6_RNLS_KO": 1
+        },
+        "locus1_physical_cassette_id": "LOC1_X1P_X2M_B2M_HLAE_TPT2A_CD47WT_BICISTRONIC",
+        "decoded_genotype": {
+          "X1_MHC_I": "B2M::HLA-E*01:03(VMAPRTLVL)",
+          "X2_CD47": "Endogenous_B2M_Promoter_CD47_WT",
+          "X3_Locus3": "CXCL10::SERPINB9-GSG-tPT2A-PD-L1",
+          "X4_TYK2": "TYK2+/+",
+          "X5_TXNIP": "TXNIP+/+",
+          "X6_RNLS": "RNLS-/-"
+        },
+        "role": "Stage-1 bridge repeat of Tier-1 Run 06 (bridge pair 4) & Stage x Main (B*X6, B*X2) de-aliasing anchor"
+      },
+      {
+        "run_id": "HIP_FACTORIAL_RUN_39",
+        "run_number": 39,
+        "tier": "Tier4_Stage0_Stage1_Bridge_Extension",
+        "block": "Tier4_Stage0_Stage1_Bridge_Extension",
+        "stage_block": 1,
+        "stage_block_B": 1,
+        "X1": -1,
+        "X2": 1,
+        "X3": 1,
+        "X4": -1,
+        "X5": -1,
+        "X6": -1,
+        "continuous_Z3_tier": 1.0,
+        "continuous_Z3_tier_mode_b_quadratic_q3_option": 0.0,
+        "bridged_with_runs": [
+          "HIP_FACTORIAL_RUN_07"
+        ],
+        "coded_levels": {
+          "X1": -1,
+          "X2": 1,
+          "X3": 1,
+          "X4": -1,
+          "X5": -1,
+          "X6": -1
+        },
+        "named_coded_levels": {
+          "X1_HLAE_SCT": -1,
+          "X2_CD47": 1,
+          "X3_CXCL10_KO_SENTINEL": 1,
+          "X4_TYK2_KO": -1,
+          "X5_TXNIP_KO": -1,
+          "X6_RNLS_KO": -1
+        },
+        "locus1_physical_cassette_id": "LOC1_X1M_X2P_HEF1A_CD47GPI_MONOCISTRONIC",
+        "decoded_genotype": {
+          "X1_MHC_I": "B2M-/-",
+          "X2_CD47": "Constitutive_HighFloor_3prime_CD47_IgV_GPI_Locked",
+          "X3_Locus3": "CXCL10::SERPINB9-GSG-tPT2A-PD-L1",
+          "X4_TYK2": "TYK2+/+",
+          "X5_TXNIP": "TXNIP+/+",
+          "X6_RNLS": "RNLS+/+"
+        },
+        "role": "Stage-1 bridge repeat of Tier-1 Run 07 (bridge pair 5) & Stage x Main (B*X1, B*X2) de-aliasing anchor"
+      },
+      {
+        "run_id": "HIP_FACTORIAL_RUN_40",
+        "run_number": 40,
+        "tier": "Tier4_Stage0_Stage1_Bridge_Extension",
+        "block": "Tier4_Stage0_Stage1_Bridge_Extension",
+        "stage_block": 1,
+        "stage_block_B": 1,
+        "X1": 1,
+        "X2": -1,
+        "X3": 1,
+        "X4": 1,
+        "X5": -1,
+        "X6": -1,
+        "continuous_Z3_tier": 1.0,
+        "continuous_Z3_tier_mode_b_quadratic_q3_option": 0.0,
+        "bridged_with_runs": [
+          "HIP_FACTORIAL_RUN_14"
+        ],
+        "coded_levels": {
+          "X1": 1,
+          "X2": -1,
+          "X3": 1,
+          "X4": 1,
+          "X5": -1,
+          "X6": -1
+        },
+        "named_coded_levels": {
+          "X1_HLAE_SCT": 1,
+          "X2_CD47": -1,
+          "X3_CXCL10_KO_SENTINEL": 1,
+          "X4_TYK2_KO": 1,
+          "X5_TXNIP_KO": -1,
+          "X6_RNLS_KO": -1
+        },
+        "locus1_physical_cassette_id": "LOC1_X1P_X2M_B2M_HLAE_TPT2A_CD47WT_BICISTRONIC",
+        "decoded_genotype": {
+          "X1_MHC_I": "B2M::HLA-E*01:03(VMAPRTLVL)",
+          "X2_CD47": "Endogenous_B2M_Promoter_CD47_WT",
+          "X3_Locus3": "CXCL10::SERPINB9-GSG-tPT2A-PD-L1",
+          "X4_TYK2": "TYK2-/-",
+          "X5_TXNIP": "TXNIP+/+",
+          "X6_RNLS": "RNLS+/+"
+        },
+        "role": "Stage-1 bridge repeat of Tier-1 Run 14 (bridge pair 6) & Stage x Main (B*X4, B*X5) de-aliasing anchor"
+      }
+    ],
+    "legacy_collection_aliases": {
+      "added_stage1_bridge_runs_37_to_40": "added_bridge_runs_37_to_40"
+    },
     "native_hip_model_rows_contract_verified": true,
     "added_stage1_bridge_runs_37_to_40": [
       {
@@ -1039,7 +1225,7 @@
     "stage_block_mde_80pct_power_two_sided_alpha05_df15_conservative_pp": 8.95,
     "stage_block_36run_baseline_mde_80pct_df13_exact_student_t_pp": 13.66,
     "stage_block_36run_baseline_mde_80pct_conservative_pp": 14.01,
-    "note": "Adding 4 explicit Stage-0/Stage-1 bridge runs (Runs 37-40 with full 6-factor coded_levels X1..X6: Run 37 = Lead Genotype [+1,+1,+1,-1,-1,-1] in Stage 0 bridging Runs 35-36, and Runs 38-40 in Stage 1 repeating Tier-1 Runs 06, 07, and 14; zero new founder genotypes required in Mode 2 [75 clones total]) expands matched Stage-0/Stage-1 bridge pairs from 2 to 6, cuts the 23-column stage-block variance multiplier Var(beta_B)/sigma^2 by 56.1% from 55/80 = 0.6875 [139/202 = 0.688119 with Q3] (SE = 4.5055 pp, exact df=13 MDE_80% = 13.66 pp [14.01 pp conservative]) to 2893/9566 = 0.302425 in 23-col Mode A (6393/19049 = 0.335608 in 24-col Mode B indicator / 1233461/3661912 = 0.336835 in 24-col continuous Z3; SE = 2.9870 pp, exact df=17 Student-t MDE_80% = 8.88 pp [8.95 pp conservative df=15 multiplier]), achieves rank 24/24 (cond = 7.4225 on the 15-col binary 2FI subblock / 16.4523 raw / 16.7269 unit-column-norm on the full 40x24 Mode B Z3=0.0 indicator matrix) for the 23-column + quadratic sentinel curvature Q3 model, and achieves full column rank 29/29 (cond = 32.68, residual df = 11) for the 29-column model (intercept + 6 main effects + 15 2FIs + stage_block_B + 6 stage-by-main B*X_i interactions; closing AUDIT-REF, AUDIT-REF, AUDIT-REF, AUDIT-REF, & AUDIT-REF)."
+    "note": "Adding 4 explicit Stage-0/Stage-1 bridge runs (Runs 37-40 with full 6-factor coded_levels X1..X6: Run 37 = Lead Genotype [+1,+1,+1,-1,-1,-1] in Stage 0 bridging Runs 35-36, and Runs 38-40 in Stage 1 repeating Tier-1 Runs 06, 07, and 14; zero new founder genotypes required in binary Mode A with shared allocation [75 clones total]) expands matched Stage-0/Stage-1 bridge pairs from 2 to 6, cuts the 23-column stage-block variance multiplier Var(beta_B)/sigma^2 by 56.05043% from 139/202 = 0.688119 without Q3 (SE = 4.5055 pp, exact df=13 MDE_80% = 13.66 pp [14.01 pp conservative]) to 2893/9566 = 0.302425 in 23-col Mode A (6393/19049 = 0.335608 in 24-col Mode B indicator / 1233461/3661912 = 0.336835 in 24-col continuous Z3; SE = 2.9870 pp, exact df=17 Student-t MDE_80% = 8.88 pp [8.95 pp conservative df=15 multiplier]), achieves rank 24/24 (cond = 7.4225 on the 15-col binary 2FI subblock / 16.4523 raw / 16.7269 unit-column-norm on the full 40x24 Mode B Z3=0.0 indicator matrix) for the 23-column + quadratic sentinel curvature Q3 model, and achieves full column rank 29/29 (cond = 32.68, residual df = 11) for the 29-column model (intercept + 6 main effects + 15 2FIs + stage_block_B + 6 stage-by-main B*X_i interactions; closing AUDIT-REF, AUDIT-REF, AUDIT-REF, AUDIT-REF, & AUDIT-REF)."
   },
   "biological_replication_and_blocking_plan": {
     "biological_replicate_unit": "Mode 1 (108 Independent Run-Nested Founder Clones): 3 independently derived/edited hPSC founder clones per run across all 36 runs (108 independent founder clone units total, giving diagonal Cov(Y_bar) = sigma_run^2 * I_36). Mode 2 (75 Shared-Genotype Clones Across 25 Distinct Genotypes): n_clones = 3 independently edited, longitudinally QC-verified hPSC clones per distinct genotype (25 distinct genotypes x 3 clones = 75 edited clones), where the 11 bridged/replicated runs re-differentiate the same 3 genotype clones in a second differentiation batch (analyzed by exact GLS/REML under Cov(Y_bar) = (sigma_clone^2 / n_clones) * Z Z^T + (sigma_eps^2 / (n_clones * n_batches)) * I_36) x n_batches = 2 independent Stage 0->7 differentiation batches x n_donors = 3 HLA/KIR/SIRPA-typed primary human immune donors per run",
@@ -1090,6 +1276,12 @@
               4.0857
             ],
             "stage_block_B_gls_se_pp": 2.7464,
+            "crossed_stage_block_gls": {
+              "variance": "Shared genotype 64/3, independent residual 49/(3r), shared stage tau^2/b. Split allocations are separate.",
+              "b2_r2_pp": 2.7464,
+              "b4_r2_pp": 2.7464,
+              "b4_r4_pp": 1.9762
+            },
             "stage1_split_batch_s1a_vs_s1b_incidence_2batch_residual_gls_se_sol61_r3": {
               "covariance_mode": "MODE2_75_SHARED_GENOTYPE_CLONES_ACROSS_25_GENOTYPES",
               "main_effect_half_effect_beta_gls_se_range_pp": [
@@ -1152,6 +1344,12 @@
               4.0857
             ],
             "stage_block_B_gls_se_pp": 3.7138,
+            "crossed_stage_block_gls": {
+              "variance": "Shared genotype 64/3, independent residual 49/(3r), shared stage tau^2/b. Split allocations are separate.",
+              "b2_r2_pp": 3.7138,
+              "b4_r2_pp": 3.2661,
+              "b4_r4_pp": 2.6515
+            },
             "stage1_split_batch_s1a_vs_s1b_incidence_2batch_residual_gls_se_sol61_r3": {
               "covariance_mode": "MODE2_75_SHARED_GENOTYPE_CLONES_ACROSS_25_GENOTYPES",
               "main_effect_half_effect_beta_gls_se_range_pp": [
@@ -1214,6 +1412,12 @@
               4.0857
             ],
             "stage_block_B_gls_se_pp": 5.7046,
+            "crossed_stage_block_gls": {
+              "variance": "Shared genotype 64/3, independent residual 49/(3r), shared stage tau^2/b. Split allocations are separate.",
+              "b2_r2_pp": 5.7046,
+              "b4_r2_pp": 4.4769,
+              "b4_r4_pp": 4.0504
+            },
             "stage1_split_batch_s1a_vs_s1b_incidence_2batch_residual_gls_se_sol61_r3": {
               "covariance_mode": "MODE2_75_SHARED_GENOTYPE_CLONES_ACROSS_25_GENOTYPES",
               "main_effect_half_effect_beta_gls_se_range_pp": [
@@ -1298,7 +1502,24 @@
             "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 7.27,
             "mde_80pct_power_2beta_t13_alpha_0_05_pp": 7.27,
             "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 7.27,
-            "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 8.79,
+            "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+              "13": {
+                "mde_80pct_2beta_pp": 10.41,
+                "mde_80pct_4beta_pp": 20.82
+              },
+              "14": {
+                "mde_80pct_2beta_pp": 10.28,
+                "mde_80pct_4beta_pp": 20.55
+              },
+              "52": {
+                "mde_80pct_2beta_pp": 9.14,
+                "mde_80pct_4beta_pp": 18.29
+              },
+              "53": {
+                "mde_80pct_2beta_pp": 9.14,
+                "mde_80pct_4beta_pp": 18.27
+              }
+            },
             "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 13.44,
             "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 13.7,
             "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 13.7,
@@ -1321,7 +1542,24 @@
             "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 7.27,
             "mde_80pct_power_2beta_t13_alpha_0_05_pp": 7.27,
             "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 7.27,
-            "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 8.79,
+            "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+              "13": {
+                "mde_80pct_2beta_pp": 10.41,
+                "mde_80pct_4beta_pp": 20.82
+              },
+              "14": {
+                "mde_80pct_2beta_pp": 10.28,
+                "mde_80pct_4beta_pp": 20.55
+              },
+              "52": {
+                "mde_80pct_2beta_pp": 9.14,
+                "mde_80pct_4beta_pp": 18.29
+              },
+              "53": {
+                "mde_80pct_2beta_pp": 9.14,
+                "mde_80pct_4beta_pp": 18.27
+              }
+            },
             "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 13.44,
             "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 13.7,
             "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 13.7,
@@ -1343,7 +1581,24 @@
             "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 7.91,
             "mde_80pct_power_2beta_t13_alpha_0_05_pp": 7.91,
             "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 7.92,
-            "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 9.57,
+            "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+              "13": {
+                "mde_80pct_2beta_pp": 11.33,
+                "mde_80pct_4beta_pp": 22.66
+              },
+              "14": {
+                "mde_80pct_2beta_pp": 11.18,
+                "mde_80pct_4beta_pp": 22.37
+              },
+              "52": {
+                "mde_80pct_2beta_pp": 9.95,
+                "mde_80pct_4beta_pp": 19.9
+              },
+              "53": {
+                "mde_80pct_2beta_pp": 9.94,
+                "mde_80pct_4beta_pp": 19.89
+              }
+            },
             "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 14.63,
             "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 14.91,
             "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 14.91,
@@ -1368,7 +1623,24 @@
             "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 7.91,
             "mde_80pct_power_2beta_t13_alpha_0_05_pp": 7.91,
             "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 7.92,
-            "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 9.57,
+            "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+              "13": {
+                "mde_80pct_2beta_pp": 11.33,
+                "mde_80pct_4beta_pp": 22.66
+              },
+              "14": {
+                "mde_80pct_2beta_pp": 11.18,
+                "mde_80pct_4beta_pp": 22.37
+              },
+              "52": {
+                "mde_80pct_2beta_pp": 9.95,
+                "mde_80pct_4beta_pp": 19.9
+              },
+              "53": {
+                "mde_80pct_2beta_pp": 9.94,
+                "mde_80pct_4beta_pp": 19.89
+              }
+            },
             "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 14.63,
             "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 14.91,
             "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 14.91,
@@ -1392,7 +1664,24 @@
             "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 8.75,
             "mde_80pct_power_2beta_t13_alpha_0_05_pp": 8.75,
             "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 8.75,
-            "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 10.58,
+            "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+              "13": {
+                "mde_80pct_2beta_pp": 12.52,
+                "mde_80pct_4beta_pp": 25.05
+              },
+              "14": {
+                "mde_80pct_2beta_pp": 12.36,
+                "mde_80pct_4beta_pp": 24.72
+              },
+              "52": {
+                "mde_80pct_2beta_pp": 11.0,
+                "mde_80pct_4beta_pp": 22.0
+              },
+              "53": {
+                "mde_80pct_2beta_pp": 10.99,
+                "mde_80pct_4beta_pp": 21.98
+              }
+            },
             "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 16.17,
             "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 16.48,
             "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 16.48,
@@ -1415,7 +1704,24 @@
             "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 17.76,
             "mde_80pct_power_2beta_t13_alpha_0_05_pp": 17.76,
             "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 17.77,
-            "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 21.48,
+            "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+              "13": {
+                "mde_80pct_2beta_pp": 25.44,
+                "mde_80pct_4beta_pp": 50.87
+              },
+              "14": {
+                "mde_80pct_2beta_pp": 25.1,
+                "mde_80pct_4beta_pp": 50.21
+              },
+              "52": {
+                "mde_80pct_2beta_pp": 22.34,
+                "mde_80pct_4beta_pp": 44.68
+              },
+              "53": {
+                "mde_80pct_2beta_pp": 22.32,
+                "mde_80pct_4beta_pp": 44.64
+              }
+            },
             "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 32.84,
             "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 33.47,
             "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 33.46,
@@ -1438,7 +1744,24 @@
             "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 17.76,
             "mde_80pct_power_2beta_t13_alpha_0_05_pp": 17.76,
             "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 17.77,
-            "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 21.48,
+            "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+              "13": {
+                "mde_80pct_2beta_pp": 25.44,
+                "mde_80pct_4beta_pp": 50.87
+              },
+              "14": {
+                "mde_80pct_2beta_pp": 25.1,
+                "mde_80pct_4beta_pp": 50.21
+              },
+              "52": {
+                "mde_80pct_2beta_pp": 22.34,
+                "mde_80pct_4beta_pp": 44.68
+              },
+              "53": {
+                "mde_80pct_2beta_pp": 22.32,
+                "mde_80pct_4beta_pp": 44.64
+              }
+            },
             "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 32.84,
             "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 33.47,
             "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 33.46,
@@ -1464,7 +1787,24 @@
             "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 7.48,
             "mde_80pct_power_2beta_t13_alpha_0_05_pp": 7.48,
             "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 7.48,
-            "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 9.05,
+            "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+              "13": {
+                "mde_80pct_2beta_pp": 10.72,
+                "mde_80pct_4beta_pp": 21.43
+              },
+              "14": {
+                "mde_80pct_2beta_pp": 10.58,
+                "mde_80pct_4beta_pp": 21.15
+              },
+              "52": {
+                "mde_80pct_2beta_pp": 9.41,
+                "mde_80pct_4beta_pp": 18.82
+              },
+              "53": {
+                "mde_80pct_2beta_pp": 9.4,
+                "mde_80pct_4beta_pp": 18.81
+              }
+            },
             "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 13.84,
             "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 14.1,
             "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 14.1,
@@ -1487,7 +1827,24 @@
             "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 7.48,
             "mde_80pct_power_2beta_t13_alpha_0_05_pp": 7.48,
             "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 7.48,
-            "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 9.05,
+            "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+              "13": {
+                "mde_80pct_2beta_pp": 10.72,
+                "mde_80pct_4beta_pp": 21.43
+              },
+              "14": {
+                "mde_80pct_2beta_pp": 10.58,
+                "mde_80pct_4beta_pp": 21.15
+              },
+              "52": {
+                "mde_80pct_2beta_pp": 9.41,
+                "mde_80pct_4beta_pp": 18.82
+              },
+              "53": {
+                "mde_80pct_2beta_pp": 9.4,
+                "mde_80pct_4beta_pp": 18.81
+              }
+            },
             "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 13.84,
             "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 14.1,
             "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 14.1,
@@ -1509,7 +1866,24 @@
             "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 7.92,
             "mde_80pct_power_2beta_t13_alpha_0_05_pp": 7.92,
             "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 7.92,
-            "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 9.57,
+            "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+              "13": {
+                "mde_80pct_2beta_pp": 11.34,
+                "mde_80pct_4beta_pp": 22.68
+              },
+              "14": {
+                "mde_80pct_2beta_pp": 11.19,
+                "mde_80pct_4beta_pp": 22.38
+              },
+              "52": {
+                "mde_80pct_2beta_pp": 9.96,
+                "mde_80pct_4beta_pp": 19.92
+              },
+              "53": {
+                "mde_80pct_2beta_pp": 9.95,
+                "mde_80pct_4beta_pp": 19.9
+              }
+            },
             "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 14.64,
             "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 14.92,
             "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 14.92,
@@ -1534,7 +1908,24 @@
             "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 7.92,
             "mde_80pct_power_2beta_t13_alpha_0_05_pp": 7.92,
             "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 7.92,
-            "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 9.57,
+            "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+              "13": {
+                "mde_80pct_2beta_pp": 11.34,
+                "mde_80pct_4beta_pp": 22.68
+              },
+              "14": {
+                "mde_80pct_2beta_pp": 11.19,
+                "mde_80pct_4beta_pp": 22.38
+              },
+              "52": {
+                "mde_80pct_2beta_pp": 9.96,
+                "mde_80pct_4beta_pp": 19.92
+              },
+              "53": {
+                "mde_80pct_2beta_pp": 9.95,
+                "mde_80pct_4beta_pp": 19.9
+              }
+            },
             "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 14.64,
             "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 14.92,
             "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 14.92,
@@ -1558,7 +1949,24 @@
             "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 8.78,
             "mde_80pct_power_2beta_t13_alpha_0_05_pp": 8.78,
             "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 8.78,
-            "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 10.62,
+            "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+              "13": {
+                "mde_80pct_2beta_pp": 12.58,
+                "mde_80pct_4beta_pp": 25.15
+              },
+              "14": {
+                "mde_80pct_2beta_pp": 12.41,
+                "mde_80pct_4beta_pp": 24.82
+              },
+              "52": {
+                "mde_80pct_2beta_pp": 11.04,
+                "mde_80pct_4beta_pp": 22.09
+              },
+              "53": {
+                "mde_80pct_2beta_pp": 11.04,
+                "mde_80pct_4beta_pp": 22.07
+              }
+            },
             "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 16.24,
             "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 16.55,
             "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 16.54,
@@ -1581,7 +1989,24 @@
             "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 28.26,
             "mde_80pct_power_2beta_t13_alpha_0_05_pp": 28.26,
             "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 28.27,
-            "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 34.17,
+            "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+              "13": {
+                "mde_80pct_2beta_pp": 40.47,
+                "mde_80pct_4beta_pp": 80.94
+              },
+              "14": {
+                "mde_80pct_2beta_pp": 39.94,
+                "mde_80pct_4beta_pp": 79.88
+              },
+              "52": {
+                "mde_80pct_2beta_pp": 35.54,
+                "mde_80pct_4beta_pp": 71.08
+              },
+              "53": {
+                "mde_80pct_2beta_pp": 35.51,
+                "mde_80pct_4beta_pp": 71.03
+              }
+            },
             "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 52.25,
             "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 53.25,
             "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 53.24,
@@ -1604,7 +2029,24 @@
               "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 13.12,
               "mde_80pct_power_2beta_t13_alpha_0_05_pp": 13.12,
               "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 13.12,
-              "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 15.86,
+              "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+                "13": {
+                  "mde_80pct_2beta_pp": 18.78,
+                  "mde_80pct_4beta_pp": 37.56
+                },
+                "14": {
+                  "mde_80pct_2beta_pp": 18.54,
+                  "mde_80pct_4beta_pp": 37.07
+                },
+                "52": {
+                  "mde_80pct_2beta_pp": 16.49,
+                  "mde_80pct_4beta_pp": 32.99
+                },
+                "53": {
+                  "mde_80pct_2beta_pp": 16.48,
+                  "mde_80pct_4beta_pp": 32.96
+                }
+              },
               "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 24.25,
               "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 24.71,
               "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 24.71,
@@ -1626,7 +2068,24 @@
               "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 28.26,
               "mde_80pct_power_2beta_t13_alpha_0_05_pp": 28.26,
               "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 28.27,
-              "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 34.17,
+              "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+                "13": {
+                  "mde_80pct_2beta_pp": 40.47,
+                  "mde_80pct_4beta_pp": 80.94
+                },
+                "14": {
+                  "mde_80pct_2beta_pp": 39.94,
+                  "mde_80pct_4beta_pp": 79.88
+                },
+                "52": {
+                  "mde_80pct_2beta_pp": 35.54,
+                  "mde_80pct_4beta_pp": 71.08
+                },
+                "53": {
+                  "mde_80pct_2beta_pp": 35.51,
+                  "mde_80pct_4beta_pp": 71.03
+                }
+              },
               "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 52.25,
               "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 53.25,
               "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 53.24,
@@ -1648,7 +2107,24 @@
               "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 10.79,
               "mde_80pct_power_2beta_t13_alpha_0_05_pp": 10.79,
               "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 10.79,
-              "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 13.04,
+              "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+                "13": {
+                  "mde_80pct_2beta_pp": 15.45,
+                  "mde_80pct_4beta_pp": 30.89
+                },
+                "14": {
+                  "mde_80pct_2beta_pp": 15.24,
+                  "mde_80pct_4beta_pp": 30.49
+                },
+                "52": {
+                  "mde_80pct_2beta_pp": 13.57,
+                  "mde_80pct_4beta_pp": 27.13
+                },
+                "53": {
+                  "mde_80pct_2beta_pp": 13.55,
+                  "mde_80pct_4beta_pp": 27.11
+                }
+              },
               "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 19.94,
               "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 20.33,
               "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 20.32,
@@ -1670,7 +2146,24 @@
               "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 23.58,
               "mde_80pct_power_2beta_t13_alpha_0_05_pp": 23.58,
               "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 23.58,
-              "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 28.51,
+              "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+                "13": {
+                  "mde_80pct_2beta_pp": 33.76,
+                  "mde_80pct_4beta_pp": 67.53
+                },
+                "14": {
+                  "mde_80pct_2beta_pp": 33.32,
+                  "mde_80pct_4beta_pp": 66.64
+                },
+                "52": {
+                  "mde_80pct_2beta_pp": 29.65,
+                  "mde_80pct_4beta_pp": 59.3
+                },
+                "53": {
+                  "mde_80pct_2beta_pp": 29.63,
+                  "mde_80pct_4beta_pp": 59.26
+                }
+              },
               "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 43.59,
               "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 44.43,
               "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 44.42,
@@ -1692,7 +2185,24 @@
               "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 10.79,
               "mde_80pct_power_2beta_t13_alpha_0_05_pp": 10.79,
               "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 10.79,
-              "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 13.04,
+              "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+                "13": {
+                  "mde_80pct_2beta_pp": 15.45,
+                  "mde_80pct_4beta_pp": 30.89
+                },
+                "14": {
+                  "mde_80pct_2beta_pp": 15.24,
+                  "mde_80pct_4beta_pp": 30.49
+                },
+                "52": {
+                  "mde_80pct_2beta_pp": 13.57,
+                  "mde_80pct_4beta_pp": 27.13
+                },
+                "53": {
+                  "mde_80pct_2beta_pp": 13.55,
+                  "mde_80pct_4beta_pp": 27.11
+                }
+              },
               "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 19.94,
               "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 20.33,
               "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 20.32,
@@ -1714,7 +2224,24 @@
               "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 14.91,
               "mde_80pct_power_2beta_t13_alpha_0_05_pp": 14.91,
               "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 14.91,
-              "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 18.03,
+              "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+                "13": {
+                  "mde_80pct_2beta_pp": 21.35,
+                  "mde_80pct_4beta_pp": 42.7
+                },
+                "14": {
+                  "mde_80pct_2beta_pp": 21.07,
+                  "mde_80pct_4beta_pp": 42.14
+                },
+                "52": {
+                  "mde_80pct_2beta_pp": 18.75,
+                  "mde_80pct_4beta_pp": 37.5
+                },
+                "53": {
+                  "mde_80pct_2beta_pp": 18.74,
+                  "mde_80pct_4beta_pp": 37.47
+                }
+              },
               "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 27.57,
               "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 28.1,
               "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 28.09,
@@ -1736,7 +2263,24 @@
               "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 16.05,
               "mde_80pct_power_2beta_t13_alpha_0_05_pp": 16.05,
               "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 16.05,
-              "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 19.4,
+              "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+                "13": {
+                  "mde_80pct_2beta_pp": 22.98,
+                  "mde_80pct_4beta_pp": 45.96
+                },
+                "14": {
+                  "mde_80pct_2beta_pp": 22.68,
+                  "mde_80pct_4beta_pp": 45.36
+                },
+                "52": {
+                  "mde_80pct_2beta_pp": 20.18,
+                  "mde_80pct_4beta_pp": 40.36
+                },
+                "53": {
+                  "mde_80pct_2beta_pp": 20.17,
+                  "mde_80pct_4beta_pp": 40.33
+                }
+              },
               "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 29.67,
               "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 30.24,
               "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 30.23,
@@ -1758,7 +2302,24 @@
               "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 27.04,
               "mde_80pct_power_2beta_t13_alpha_0_05_pp": 27.04,
               "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 27.04,
-              "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 32.69,
+              "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+                "13": {
+                  "mde_80pct_2beta_pp": 38.71,
+                  "mde_80pct_4beta_pp": 77.43
+                },
+                "14": {
+                  "mde_80pct_2beta_pp": 38.21,
+                  "mde_80pct_4beta_pp": 76.42
+                },
+                "52": {
+                  "mde_80pct_2beta_pp": 34.0,
+                  "mde_80pct_4beta_pp": 68.0
+                },
+                "53": {
+                  "mde_80pct_2beta_pp": 33.97,
+                  "mde_80pct_4beta_pp": 67.95
+                }
+              },
               "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 49.99,
               "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 50.95,
               "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 50.94,
@@ -1780,7 +2341,24 @@
               "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 16.05,
               "mde_80pct_power_2beta_t13_alpha_0_05_pp": 16.05,
               "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 16.05,
-              "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 19.4,
+              "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+                "13": {
+                  "mde_80pct_2beta_pp": 22.98,
+                  "mde_80pct_4beta_pp": 45.96
+                },
+                "14": {
+                  "mde_80pct_2beta_pp": 22.68,
+                  "mde_80pct_4beta_pp": 45.36
+                },
+                "52": {
+                  "mde_80pct_2beta_pp": 20.18,
+                  "mde_80pct_4beta_pp": 40.36
+                },
+                "53": {
+                  "mde_80pct_2beta_pp": 20.17,
+                  "mde_80pct_4beta_pp": 40.33
+                }
+              },
               "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 29.67,
               "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 30.24,
               "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 30.23,
@@ -1802,7 +2380,24 @@
               "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 16.01,
               "mde_80pct_power_2beta_t13_alpha_0_05_pp": 16.01,
               "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 16.01,
-              "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 19.35,
+              "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+                "13": {
+                  "mde_80pct_2beta_pp": 22.92,
+                  "mde_80pct_4beta_pp": 45.84
+                },
+                "14": {
+                  "mde_80pct_2beta_pp": 22.62,
+                  "mde_80pct_4beta_pp": 45.24
+                },
+                "52": {
+                  "mde_80pct_2beta_pp": 20.13,
+                  "mde_80pct_4beta_pp": 40.26
+                },
+                "53": {
+                  "mde_80pct_2beta_pp": 20.11,
+                  "mde_80pct_4beta_pp": 40.23
+                }
+              },
               "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 29.59,
               "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 30.16,
               "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 30.15,
@@ -1824,7 +2419,24 @@
               "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 13.12,
               "mde_80pct_power_2beta_t13_alpha_0_05_pp": 13.12,
               "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 13.12,
-              "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 15.86,
+              "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+                "13": {
+                  "mde_80pct_2beta_pp": 18.78,
+                  "mde_80pct_4beta_pp": 37.56
+                },
+                "14": {
+                  "mde_80pct_2beta_pp": 18.54,
+                  "mde_80pct_4beta_pp": 37.07
+                },
+                "52": {
+                  "mde_80pct_2beta_pp": 16.49,
+                  "mde_80pct_4beta_pp": 32.99
+                },
+                "53": {
+                  "mde_80pct_2beta_pp": 16.48,
+                  "mde_80pct_4beta_pp": 32.96
+                }
+              },
               "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 24.25,
               "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 24.71,
               "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 24.71,
@@ -1846,7 +2458,24 @@
               "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 16.01,
               "mde_80pct_power_2beta_t13_alpha_0_05_pp": 16.01,
               "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 16.01,
-              "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 19.35,
+              "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+                "13": {
+                  "mde_80pct_2beta_pp": 22.92,
+                  "mde_80pct_4beta_pp": 45.84
+                },
+                "14": {
+                  "mde_80pct_2beta_pp": 22.62,
+                  "mde_80pct_4beta_pp": 45.24
+                },
+                "52": {
+                  "mde_80pct_2beta_pp": 20.13,
+                  "mde_80pct_4beta_pp": 40.26
+                },
+                "53": {
+                  "mde_80pct_2beta_pp": 20.11,
+                  "mde_80pct_4beta_pp": 40.23
+                }
+              },
               "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 29.59,
               "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 30.16,
               "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 30.15,
@@ -1868,7 +2497,24 @@
               "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 8.78,
               "mde_80pct_power_2beta_t13_alpha_0_05_pp": 8.78,
               "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 8.78,
-              "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 10.62,
+              "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+                "13": {
+                  "mde_80pct_2beta_pp": 12.58,
+                  "mde_80pct_4beta_pp": 25.15
+                },
+                "14": {
+                  "mde_80pct_2beta_pp": 12.41,
+                  "mde_80pct_4beta_pp": 24.82
+                },
+                "52": {
+                  "mde_80pct_2beta_pp": 11.04,
+                  "mde_80pct_4beta_pp": 22.09
+                },
+                "53": {
+                  "mde_80pct_2beta_pp": 11.04,
+                  "mde_80pct_4beta_pp": 22.07
+                }
+              },
               "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 16.24,
               "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 16.55,
               "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 16.54,
@@ -1890,7 +2536,24 @@
               "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 12.35,
               "mde_80pct_power_2beta_t13_alpha_0_05_pp": 12.35,
               "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 12.35,
-              "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 14.94,
+              "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+                "13": {
+                  "mde_80pct_2beta_pp": 17.69,
+                  "mde_80pct_4beta_pp": 35.37
+                },
+                "14": {
+                  "mde_80pct_2beta_pp": 17.46,
+                  "mde_80pct_4beta_pp": 34.91
+                },
+                "52": {
+                  "mde_80pct_2beta_pp": 15.53,
+                  "mde_80pct_4beta_pp": 31.07
+                },
+                "53": {
+                  "mde_80pct_2beta_pp": 15.52,
+                  "mde_80pct_4beta_pp": 31.04
+                }
+              },
               "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 22.84,
               "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 23.27,
               "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 23.27,
@@ -1912,7 +2575,24 @@
               "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 8.78,
               "mde_80pct_power_2beta_t13_alpha_0_05_pp": 8.78,
               "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 8.78,
-              "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 10.62,
+              "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+                "13": {
+                  "mde_80pct_2beta_pp": 12.58,
+                  "mde_80pct_4beta_pp": 25.15
+                },
+                "14": {
+                  "mde_80pct_2beta_pp": 12.41,
+                  "mde_80pct_4beta_pp": 24.82
+                },
+                "52": {
+                  "mde_80pct_2beta_pp": 11.04,
+                  "mde_80pct_4beta_pp": 22.09
+                },
+                "53": {
+                  "mde_80pct_2beta_pp": 11.04,
+                  "mde_80pct_4beta_pp": 22.07
+                }
+              },
               "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 16.24,
               "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 16.55,
               "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 16.54,
@@ -1935,7 +2615,24 @@
             "mde_80pct_power_2beta_t13_central_approx_alpha_0_05_pp": 27.31,
             "mde_80pct_power_2beta_t13_alpha_0_05_pp": 27.31,
             "mde_80pct_power_2beta_nct13_exact_alpha_0_05_pp": 27.31,
-            "mde_80pct_power_2beta_bh_fdr_q_0_10_across_21_terms_pp": 33.02,
+            "fixed_rank_one_two_sided_alpha_0p10_over_21": {
+              "13": {
+                "mde_80pct_2beta_pp": 39.1,
+                "mde_80pct_4beta_pp": 78.21
+              },
+              "14": {
+                "mde_80pct_2beta_pp": 38.59,
+                "mde_80pct_4beta_pp": 77.19
+              },
+              "52": {
+                "mde_80pct_2beta_pp": 34.34,
+                "mde_80pct_4beta_pp": 68.68
+              },
+              "53": {
+                "mde_80pct_2beta_pp": 34.32,
+                "mde_80pct_4beta_pp": 68.63
+              }
+            },
             "mde_80pct_power_4beta_dod_normal_alpha_0_05_pp": 50.49,
             "mde_80pct_power_4beta_dod_t52_alpha_0_05_pp": 51.46,
             "mde_80pct_power_4beta_dod_nct52_exact_alpha_0_05_pp": 51.45,
@@ -2046,7 +2743,7 @@
         "note": "In the Stage-2 microfluidic organ-on-a-chip validation (n = 6 independent microfluidic channels per arm, two-sample t-test df = 10, exact noncentrality parameter delta = 1.67 * sqrt(3) = 2.892525), n = 6 channels per arm achieves 85.18% exact noncentral-t power at a pre-registered one-sided alpha = 0.05 (85.18% at two-sided alpha = 0.10, t_crit = 1.81246), whereas two-sided alpha = 0.05 (t_crit = 2.22814) yields 74.13% exact noncentral-t power (69.9% under conservative normal-quantile approximation) and requires n = 7 channels per arm (df = 12, exact power = 81.78%) or n = 8 channels per arm on symmetric 2x4 chip layouts (df = 14, exact power = 87.36%) to exceed 80% two-sided power (Finding 028, AUDIT-REF, & S55R2-S2-08)."
       }
     },
-    "multiplicity_and_gate_decision_rule": "Co-primary gate endpoints (Gate 1 dynamic GSIS SI >= 3.0 & shut-off <= 3.0 min; Gate 3 NK/macrophage specific lysis <= 10%; Gate 2A/2B autoreactive/allo CTL lysis <= 10%) are evaluated via hierarchical gatekeeping (Gate 1 viability/maturation gate first, followed by Benjamini-Hochberg FDR control at q = 0.10 across the 6 main effects and 15 two-factor interactions)."
+    "multiplicity_and_gate_decision_rule": "Co-primary gate endpoints (Gate 1 dynamic GSIS SI >= 3.0 & shut-off <= 3.0 min; Gate 3 NK/macrophage specific lysis <= 10%; Gate 2A/2B autoreactive/allo CTL lysis <= 10%) are evaluated via hierarchical gatekeeping (Gate 1 viability/maturation gate first, followed by Benjamini-Hochberg FDR control at q = 0.10 across the 6 main effects and 15 two-factor interactions). A fixed two-sided 0.10/21 cutoff at 13 residual degrees of freedom gives 61.1143% power at 9.05 pp for the lowest-variance X5 contrast and an 80% MDE of 10.71539 pp (10.72 pp). Full BH step-up power depends on the joint alternative and correlation structure."
   },
   "lean_chassis_a_exact_run_id": "HIP_FACTORIAL_RUN_35",
   "lean_chassis_a_replicate_run_id": "HIP_FACTORIAL_RUN_36",
@@ -2350,6 +3047,11 @@
     "total_living_cells_per_curative_dose": 933500000.0,
     "post_mitotic_endocrine_fraction": 0.9999,
     "lot_release_max_residual_proliferating_fraction_f_prolif": 0.0001,
+    "burden_provenance": {
+      "combined_verified": false,
+      "reason": "Conditional illustration only. The assumed clonogenic fraction is 0.0001 (0.01%). The assembled 0.5% Ki-67 marker ceiling (0.005) is 50 times larger and measures a different endpoint. Neither that marker nor a Gate 34 scalar verifies the sum. The 80,000 endocrine and 13,350 vascular contributions need separate evidence, matched denominators and units, and conservative joint coverage."
+    },
+    "qualification_scope": "The 0.334 nominal, 50/150 point estimate and 0.269610 lower-bound examples are illustrative and all remain held. For pure-bank Tier 6B, recovery and recovery times clonogenic fraction must each reach 0.50. Any observed survivor vetoes qualification. Compare unrounded effective exposure to the existing 299,573,228 minimum. Never round up. The zero-count binomial minimum of 299,573,226 and continuous Poisson reference of 299,573,227.36 do not replace that policy.",
     "max_clonogenic_proliferating_cells_per_dose_N_prolif": 80000.0,
     "target_per_clonogenic_cell_escape_bound_p_escape": 1e-08,
     "lot_release_clonogenic_assay_cells_screened_for_95pct_confidence": 300000000.0,
@@ -2358,6 +3060,7 @@
     "required_physical_cells_plated_for_literal_300M_effective_cells_at_33p4pct": 898203593,
     "master_cell_bank_pooled_validation_cells_plated": 300000000.0,
     "lot_release_feasible_sub_lot_aliasing_cells_plated": 10000000.0,
+    "legacy_single_pool_lot_clearance_authorized": false,
     "expected_surviving_clonogenic_cells_per_dose_lambda": 0.0008,
     "per_dose_probability_of_any_clonogenic_escape": 0.0007997,
     "whole_product_proliferating_cells_total_N_prolif": 93350,
@@ -2369,15 +3072,15 @@
       "total_pan_lineage_proliferating_cells_N_prolif_total": 93350,
       "expected_surviving_clonogenic_cells_pan_lineage_lambda": 0.0009335,
       "per_dose_probability_of_any_clonogenic_escape_pan_lineage": 0.0009331,
-      "maximum_common_mode_q_to_keep_pan_lineage_total_risk_below_1e_3": 6.7e-05,
-      "maximum_common_mode_q_to_keep_pan_lineage_total_risk_below_1e_3_unrounded": 6.69981e-05,
-      "note": "Explicitly accounts for both the 8.0e8 endocrine cell stream (80,000 residual proliferating cells at f_prolif <= 10^-4) and the 1.335e8 vascular iEC/iPericyte stream (13,350 residual proliferating cells if f_prolif <= 10^-4, or 93,350 total pan-lineage clonogenic opportunities per 9.335e8-cell graft): at p_escape <= 1.0e-8, pan-lineage Poisson hazard is lambda_total = 93,350 * 1.0e-8 = 9.335e-4 < 1.0e-3 (P(>=1 escape) = 0.0009331), keeping P_escape_total = q + (1 - q)*r_iid <= 1.0e-3 requires q <= (10^-3 - r_iid)/(1 - r_iid) = 0.0000669981 (~6.70e-5, vs 6.696e-5 under linear union-bound subtraction), and the policy floor is N_eff >= 299,573,228 effective clonogenic opportunities. At nominal eta_detection = 0.334 the corresponding count is N_input = ceil(299,573,228 / 0.334) = 896,925,833 (~8.97e8) physical clonogenic cells across cumulative MCB qualification lots (AUDIT-REF & S55R2-D1-05)."
+      "maximum_common_mode_q_to_keep_pan_lineage_total_risk_below_1e_3": 6.699808444412307e-05,
+      "maximum_common_mode_q_to_keep_pan_lineage_total_risk_below_1e_3_unrounded": 6.699808444412307e-05,
+      "note": "Explicitly accounts for both the 8.0e8 endocrine cell stream (80,000 residual proliferating cells at f_prolif <= 10^-4) and the 1.335e8 vascular iEC/iPericyte stream (13,350 residual proliferating cells if f_prolif <= 10^-4, or 93,350 total pan-lineage opportunities by assumption). Use the exact iid binomial risk and unrounded q_max. The common-mode allowance is not an observed rate. All nominal-recovery examples are held."
     },
     "clonogenic_validation_tier_distinction": {
       "routine_per_lot_sub_lot_screen": {
         "cells_plated_n": 10000000.0,
         "cells_plated_n_is_effective_clonogenic_opportunities_legacy_alias": true,
-        "cells_plated_n_unit_semantics_note": "Deprecated effective-opportunity alias (N_eff = 1.0e7); use required_physical_cells_plated_at_33p4pct_detection_efficiency (29,940,120) for physical cell plating.",
+        "cells_plated_n_unit_semantics_note": "Legacy effective count only. Cannot clear per-fraction release.",
         "effective_clonogenic_opportunities_n": 10000000.0,
         "physical_cells_plated_n": 29940120,
         "required_physical_cells_plated_at_33p4pct_detection_efficiency": 29940120,
@@ -2391,7 +3094,7 @@
           "zero_colony_upper_95pct_bound_per_colony_forming_unit": 0.0007739,
           "note": "Reconciles the two spiked-iPSC denominators (Finding 055): spiking 0.1% undifferentiated iPSCs into 1.9356x10^7 Stage 7 cells introduces 19,356 total viable iPSCs per well; at 20% single-cell Matrigel/Y-27632 clonogenic plating efficiency, this corresponds to n_eff = 0.20 * 19,356 = 3,871 effective colony-forming iPSC units (or 23,227 colony-forming units pooled across 6 replicate wells)."
         },
-        "role": "Routine per-lot quality-control release screen across N_eff = 1.0x10^7 effective clonogenic opportunities (29,940,120 physical clonogenic cells plated at eta_detection = 0.334) catching gross batch silencing or contamination (cannot by itself prove p_escape <= 10^-8; AUDIT-REF)."
+        "role": "IIP-0031 requires a separate bound for each sorted fraction. A 10M single pool cannot clear the 3e-7 lot criterion. The 30.1M example illustrates scale only."
       },
       "master_cell_bank_pooled_validation": {
         "cells_plated_n": 300000000.0,
@@ -2414,9 +3117,16 @@
         "zero_event_upper_95pct_per_cell_bound_p95": 9.9858e-09,
         "wunderlich_2022_reference_benchmark_cells_tested": 800000000.0,
         "wunderlich_2022_zero_event_upper_95pct_bound": 3.7447e-09,
-        "joint_confidence_and_pan_lineage_scope_qualification_astra_r3": "Reconciles exact vs rounded denominators and qualification scope (AUDIT-REF & S2-L1-06): (1) The zero-event 95% Poisson bound -ln(0.05)/n gives a continuous reference of 299,573,227.36 at 10^-8. The exact binomial Clopper-Pearson bound 1 - 0.05^(1/n) reaches 10^-8 at 299,573,226 trials. The integer Poisson floor gives ceil(299,573,228 / 0.334) = 896,925,833 physical cells at nominal eta = 0.334 (whereas literal rounded N_eff = 300,000,000 yields p_95 = 9.9858e-9 and requires ceil(300,000,000 / 0.334) = 898,203,593 physical cells); (2) in the 50/150 = 0.333333 empirical spike-in calibration, the one-sided 95% Clopper-Pearson lower bound is eta_L95 = Beta_inv(0.05; 50, 101) = 0.269610 (requiring ceil(299,573,228 / 0.269610) = 1,111,135,448 physical cells if propagating eta_L95, with Bonferroni/union-bound simultaneous confidence >= 90% across two independent 95% bounds or >= 85% across three); (3) because StemFlex + AP+ colony counting specifically assays residual hPSCs, pan-lineage N_prolif = 93,350 qualification additionally requires parallel post-AP1903 proliferative recovery screening of the 13,350 vascular iEC/iPericyte stream in EGM-2/pericyte medium with CD31+/CD144+/PDGFRB+/EdU+ readout; (4) N_prolif = 93,350 represents the implant-time residual Ki67+ clonogenic pool (requiring pre-implant biallelic iCasp9 verification so post-engraftment vascular/stromal turnover cannot expand an unswitched clone).",
-        "lot_release_vs_mcb_qualification_distinction_sonnet55_r2": "The 8.97x10^8 physical clonogenic cell screen (N_eff = 2.9957x10^8 [~3.0x10^8] at eta_detection = 0.334; 898,203,593 physical cells for literal 3.0000x10^8) is a one-time pre-clinical Master Cell Bank (MCB) qualification pooled across 3-5 qualification differentiation campaigns (~1 clinical-dose equivalent total), whereas routine clinical lot release uses the N_eff = 1.0x10^7 sub-lot clonogenic assay (29,940,120 physical cells plated at eta = 0.334) paired with targeted duplex sequencing of iCasp9 and promoter CpG methylation bisulfite sequencing (S55R2-D1-09 & AUDIT-REF).",
-        "role": "Cumulative pre-clinical Master Cell Bank (MCB) qualification required to demonstrate p_escape <= 10^-8 across >=299,573,228 (~3.0x10^8) effective clonogenic opportunities (896,925,833 physical clonogenic cells plated at eta_detection = 0.334 for the integer Poisson floor, or 898,203,593 physical cells for literal 300M effective opportunities; <=0.08% endocrine-only / <=0.0933% pan-lineage i.i.d. per-dose risk; Wunderlich et al. 2022 PMID:35795779)."
+        "joint_confidence_and_pan_lineage_scope_qualification_astra_r3": "Wunderlich 2022 (PMID:35795779, Table 2) reported zero observed survivors after 24 h exposure and 3-week follow-up in 5.2e8 + 3.14e8 = 8.34e8 physically plated undifferentiated biallelic hiPSCs (rounded to 0.8 billion in the narrative). These counts are unadjusted for PE × eta_det and distinct from the OpenIslet 72 h N_eff requirement. The 8.0e8 and 3.7447e-9 benchmark fields use that rounded reference. Reconciles exact vs rounded denominators and qualification scope (AUDIT-REF & S2-L1-06): (1) The zero-event 95% Poisson bound -ln(0.05)/n gives a continuous reference of 299,573,227.36 at 10^-8. The exact binomial Clopper-Pearson bound 1 - 0.05^(1/n) reaches 10^-8 at 299,573,226 trials. The integer Poisson floor gives ceil(299,573,228 / 0.334) = 896,925,833 physical cells at nominal eta = 0.334 (whereas literal rounded N_eff = 300,000,000 yields p_95 = 9.9858e-9 and requires ceil(300,000,000 / 0.334) = 898,203,593 physical cells); (2) The synthetic benchmark 50/150 has point estimate 1/3 (not the nominal 0.334) and marginal one-sided 95% lower limit 0.2696103143. It does not establish recovery. Joint bounds must allocate alpha across the observation and every finite calibration. (3) because StemFlex + AP+ colony counting specifically assays residual hPSCs, pan-lineage N_prolif = 93,350 qualification additionally requires parallel post-AP1903 proliferative recovery screening of the 13,350 vascular iEC/iPericyte stream in EGM-2/pericyte medium with CD31+/CD144+/PDGFRB+/EdU+ readout; (4) 93,350 is a conditional scenario, with separate component evidence still required.",
+        "lot_release_vs_mcb_qualification_distinction_sonnet55_r2": "Bank qualification is separate from lot screening. IIP-0031 requires a separate bound for each sorted fraction. A 10M single pool cannot clear the 3e-7 lot criterion. The 30.1M example illustrates scale only.",
+        "role": "Cumulative pre-clinical Master Cell Bank (MCB) qualification required to demonstrate p_escape <= 10^-8 across >=299,573,228 (~3.0x10^8) effective clonogenic opportunities (896,925,833 physical clonogenic cells plated at eta_detection = 0.334 for the integer Poisson floor, or 898,203,593 physical cells for literal 300M effective opportunities; <=0.08% endocrine-only / <=0.0933% pan-lineage i.i.d. per-dose risk under OpenIslet assumptions)."
+      },
+      "zero_event_poisson_examples": {
+        "one_sided_95": "-ln(0.05) / effective exposures",
+        "routine_10_million": 2.99573e-07,
+        "mcb_300_million": 9.98577e-09,
+        "ten_lots_pooled_3_billion": 9.98577e-10,
+        "scope": "Independent events and common rate. Different fixed rates bound only the exposure-weighted average, never the worst lot. Batch failures are separate."
       },
       "one_time_mcb_qualification": {
         "cells_plated_n": 300000000.0,
@@ -2436,18 +3146,18 @@
     },
     "quantitative_common_mode_failure_floor": {
       "exact_conditional_mixture_formula": "P_escape_total = q_common_mode + (1 - q_common_mode) * (1 - (1 - p_iid) ** N_prolif)",
-      "conservative_union_bound_approximation": "P_escape_total <= min(1.0, (1 - exp(-N_prolif * p_iid)) + q_common_mode)",
+      "iid_union_upper_bound": "P_escape_total <= min(1, 1 - (1 - p_iid)**N_prolif + q_common_mode)",
       "formula": "P_escape_total = q_common_mode + (1 - q_common_mode) * r_iid (bounded above by min(1, r_iid + q_common_mode))",
       "single_locus_aa_vs1_only_common_mode_floor_estimate": 1e-05,
       "dual_unlinked_loci_aavs1_plus_gapdh_common_mode_floor_target": 1e-07,
-      "maximum_common_mode_q_to_keep_total_risk_below_1e_3": 0.0002005,
-      "maximum_common_mode_q_to_keep_pan_lineage_93350_risk_below_1e_3": 6.7e-05,
-      "exact_unrounded_common_mode_q_max_for_pan_lineage_1e_3": 6.699808e-05,
-      "total_pan_lineage_escape_risk_at_rounded_q_6p70e_5": 0.0010000019,
-      "nonparametric_zero_failure_batches_required_for_95pct_upper_bound_6p70e_5": 44713,
+      "maximum_common_mode_q_to_keep_total_risk_below_1e_3": 0.00020048023073574947,
+      "maximum_common_mode_q_to_keep_pan_lineage_93350_risk_below_1e_3": 6.699808444412307e-05,
+      "exact_unrounded_common_mode_q_max_for_pan_lineage_1e_3": 6.699808444412307e-05,
+      "total_pan_lineage_escape_risk_at_rounded_q_6p70e_5": 0.00100000191376854,
+      "zero_failure_batches_at_endocrine_qmax": 14942,
       "nonparametric_zero_failure_batches_required_for_95pct_upper_bound_exact_qmax": 44713,
       "nonparametric_zero_failure_batches_required_for_95pct_upper_bound_literal_6p70e_5": 44711,
-      "scenario_assumption_status": "Illustrative conditional engineering scenario assumptions (NOT empirically measured clinical failure frequencies). When endocrine-only r_iid = 1 - (1 - 10^-8)^(8e4) = 7.9968e-4, keeping P_escape_total = q + (1 - q)*r_iid <= 1.0e-3 requires q <= 2.005e-4; when pan-lineage r_iid = 1 - (1 - 10^-8)^(93,350) = 9.33064516e-4 (including 13,350 vascular iEC/iPericyte proliferating cells), keeping P_escape_total <= 1.0e-3 requires exact q <= (10^-3 - r_iid)/(1 - r_iid) = 0.000066998080 (~6.70e-5, where rounded-up 6.70e-5 gives P_escape_total = 0.0010000019 and linear union-bound subtraction gives 6.6935e-5; the integer Poisson floor N_eff >= 299,573,228 at nominal eta = 0.334 corresponds to 896,925,833 physical cells [or ceil(299,573,228 / eta_95_lower) when propagating the Clopper-Pearson lower 95% confidence bound on the 50/150 spike-in recovery], whereas literal N_eff = 300,000,000 requires 898,203,593 physical cells, and if non-proliferating Stage-7 cells do not form colonies in the clonogenic assay then N_eff denominators count MACS-enriched proliferating/Ki67+ cells plated rather than bulk post-mitotic beta cells). Crucially, q_max = 6.70e-5 is a conditional preclinical risk-budget parameter (proving q_common <= q_max via non-parametric zero-failure batch testing 1 - 0.05^(1/n_batches) <= q_max would require ceil(ln(0.05)/ln(1 - 0.000066998080)) = 44,713 independent differentiation batches at exact unrounded q_max, or ceil(ln(0.05)/ln(1 - 6.70e-5)) = 44,711 batches at literal rounded 6.70e-5), and the Stage-0 5-aza-dC / BCL2L1 spike-in assay is a mechanistic positive-control challenge rather than an empirical prevalence bound on q_common (AUDIT-REF, AUDIT-REF & AUDIT-REF).",
+      "scenario_assumption_status": "Illustrative conditional engineering scenario assumptions (NOT empirically measured clinical failure frequencies). At p=1e-8 the exact iid binomial model gives q_max = (0.001-r)/(1-r) for r=1-(1-p)^N. Endocrine N=80,000 gives 0.000200480230736 and 14,942 zero-failure units. Whole N=93,350 gives 6.699808444412e-5 and 44,713 units. These are assumptions, not evidence of independence. Counts use ceil(log(0.05)/log1p(-q_max)) before rounding. The display values 2.005e-4 and 6.70e-5 alone give 14,940 and 44,711 units. The larger rounded value 6.70e-5 exceeds the whole-dose budget. A positive control is not a prevalence estimate.",
       "note": "Even when i.i.d. per-cell escape is <=10^-8, shared batch-level promoter methylation, pre-differentiation clonal mutation, or avascular prodrug under-exposure creates a non-i.i.d. common-mode floor unless mitigated by unlinked dual-locus insertion and post-differentiation QC.",
       "common_mode_silencing_and_en_bloc_surgical_retrieval_gate_sol61_r5": {
         "finding_id": "AUDIT-REF",
@@ -2457,7 +3167,7 @@
           "PMID:26455413"
         ],
         "single_cell_correlated_escape_formula": "P_escape_cell = p_common_cell + (1 - p_common_cell) * (p_ind ** 2)",
-        "per_graft_vs_per_cell_common_mode_distinction_astra6_r5": "Layer-1 q_common_mode <= 6.6998e-5 is the per-graft/per-batch catastrophic failure probability in P_escape_total = q_common_mode + (1 - q_common_mode)*(1 - (1 - p_cell)^93350), which at q_common_mode = 6.6998e-5 matches the 10^-3 total dose-level ceiling when per-cell escape is at the two-independent-allele floor p_cell = p_ind^2 = 10^-8 (leaving remaining cell-level headroom p_cell <= 1.00000094e-8, i.e. p_common_cell <= 9.4e-16 when q_common_mode = 6.6998e-5 is simultaneously active, whereas under a pure cell-level budget q_common_mode = 0 the 10^-3 dose-level ceiling allows p_cell <= 1.0718e-8, i.e. per-cell p_common_cell <= 7.18e-10; DEC-078); if per-cell trans-epigenetic/XIAP resistance is p_common_cell in [10^-6, 10^-5] (Layer 2), expected surviving proliferating cells per 93,350-cell dose are E = [0.0943, 0.9344] and Poisson dose-level escape probability is P(>=1 survivor) = 1 - exp(-E) = [8.9975%, 60.7192%] (90x-607x above 10^-3; AUDIT-REF [DEC-046/DEC-078]).",
+        "per_graft_vs_per_cell_common_mode_distinction_astra6_r5": "Layer-1 q_common_mode <= 6.6998e-5 is the per-graft/per-batch catastrophic failure probability in P_escape_total = q_common_mode + (1 - q_common_mode)*(1 - (1 - p_cell)^93350), at q=6.6998e-5, p_cell may reach 1.000000090466e-8, leaving about 9.05e-16 of additional common-cell probability. if per-cell trans-epigenetic/XIAP resistance is p_common_cell in [10^-6, 10^-5] (Layer 2), expected surviving proliferating cells per 93,350-cell dose are E = [0.0943, 0.9344] and Poisson dose-level escape probability is P(>=1 survivor) = 1 - exp(-E) = [8.9975%, 60.7192%] (90x-607x above 10^-3; AUDIT-REF [DEC-046/DEC-078]).",
         "mcb_effective_clonogenic_trial_floor_n_eff": 299573228,
         "en_bloc_surgical_pouch_retrievability_gate_0s": "Positions iCasp9 + AP1903 as a high-depth pharmacological debulking switch (>= 4-5 log reduction, tested across N_eff >= 299,573,228 effective clonogenic trials with explicit k = 0 surviving colonies in Stage-0 Gate S9) paired with primary mechanical containment and en-bloc surgical retrievability of the dual pre-vascularized omental pouches (Gate 0S-Retrieval), so patient safety does not rely solely on extrapolated 10^-8 two-allele independence in the presence of cell-wide trans-acting epigenetic silencing or XIAP/BCL-xL apoptotic resistance (AUDIT-REF & AUDIT-REF [DEC-044/DEC-046])."
       }
@@ -2470,7 +3180,7 @@
       },
       {
         "mode": "Shared_Promoter_Epigenetic_CpG_Methylation",
-        "description": "Correlated de novo DNMT3A/3B methylation during 35-day Stage 0->7 differentiation can silence both copies of a viral CAG promoter at AAVS1 (Ordovas et al. 2015 PMID:26455413).",
+        "description": "Ordovas et al. 2015 PMID:26455413 studied undifferentiated human embryonic stem cells (hESCs) and hepatic differentiation. CAGGS remained stable despite silencing with other promoters. Correlated silencing during islet differentiation remains unverified.",
         "mitigation": "Replace viral CAG with a 455 bp HNRNPA2B1-proximal candidate (function pending; published 0.7 kb CBX3-A2UCOE is a different element) + native human EEF1A1-core promoter (230 bp, 19 CpGs, 60.0% GC) flanked by cHS4 insulators (Muller-Kuller et al. 2015 PMID:25605798; Pfaff et al. 2013 PMID:23307570; Zhang et al. 2017 PMID:28860464) and require 60-day post-differentiation + inflammatory cytokine (IFN-g/TNF-a/IL-1b) challenge before AP1903 clonogenic escape testing (adjusting the zero-event upper 95% bound by empirical colony-forming plating efficiency)."
       },
       {
@@ -2523,22 +3233,45 @@
       "computed_dose_level_8psc_intragraft_pre_retrieval_with_100pct_preventable_post_retrieval_meta_legacy_9e8": 9e-08,
       "computed_dose_level_8psc_patient_harm_with_99pct_en_bloc_retrieval": 1.08e-08,
       "computed_dose_level_8psc_patient_harm_with_99pct_en_bloc_retrieval_if_meta_already_offsite": 1.0008e-06,
+      "bpr04_conditional_pre_retrieval": {
+        "baseline_8psc": 1.08e-06,
+        "mosaic_1pct_8psc": 9.079159e-06,
+        "mosaic_1pct_9p335psc": 1.0427363e-05,
+        "mosaic_1pct_93p35psc_10000x": 9.5269627e-05,
+        "mosaic_1pct_93p35psc_10x": 2.017513e-06
+      },
       "bpr04_post_retrieval_already_offsite_share_sensitivity": {
         "already_offsite_0pct": {
           "s_already_offsite": 0.0,
           "baseline_8psc_post_99pct_retrieval": 1.08e-08,
-          "mosaic_1pct_8psc_post_99pct_retrieval": 9.0792e-08
+          "mosaic_1pct_8psc_post_99pct_retrieval": 9.0792e-08,
+          "mosaic_1pct_9p335psc_post_99pct_retrieval": 1.04274e-07,
+          "mosaic_1pct_93p35psc_10000x_post_99pct_retrieval": 9.52697e-07,
+          "mosaic_1pct_93p35psc_10x_post_99pct_retrieval": 2.0175e-08
         },
         "already_offsite_50pct": {
           "s_already_offsite": 0.5,
           "baseline_8psc_post_99pct_retrieval": 5.058e-07,
-          "mosaic_1pct_8psc_post_99pct_retrieval": 5.85792e-07
+          "mosaic_1pct_8psc_post_99pct_retrieval": 5.85792e-07,
+          "mosaic_1pct_9p335psc_post_99pct_retrieval": 5.99274e-07,
+          "mosaic_1pct_93p35psc_10000x_post_99pct_retrieval": 1.447697e-06,
+          "mosaic_1pct_93p35psc_10x_post_99pct_retrieval": 5.15175e-07
         },
         "already_offsite_100pct": {
           "s_already_offsite": 1.0,
           "baseline_8psc_post_99pct_retrieval": 1.0008e-06,
-          "mosaic_1pct_8psc_post_99pct_retrieval": 1.080792e-06
+          "mosaic_1pct_8psc_post_99pct_retrieval": 1.080792e-06,
+          "mosaic_1pct_9p335psc_post_99pct_retrieval": 1.094274e-06,
+          "mosaic_1pct_93p35psc_10000x_post_99pct_retrieval": 1.942696e-06,
+          "mosaic_1pct_93p35psc_10x_post_99pct_retrieval": 1.010175e-06
         }
+      },
+      "bpr04_scenario_scope": {
+        "assumed_retrieval_fraction": 0.99,
+        "conditional_component_u": 0.0,
+        "omitted_branch_upper_bound": null,
+        "population_wide_patient_harm_upper_bound": null,
+        "interpretation": "s = 0 assumes none already offsite. It says nothing about u, the omitted branch. Setting u = 0 isolates the conditional component. No population upper bound is available. Mean recovery gives no per-person procedure guarantee."
       },
       "computed_dose_level_8psc_escape_if_1pct_mosaic_20q11_pre_retrieval": 8.0792e-06,
       "computed_dose_level_8psc_harm_if_1pct_mosaic_20q11_true_pre_retrieval_no_explant_discount": 9.0792e-06,
@@ -2555,7 +3288,7 @@
       "computed_intermediate_93p35psc_10000x_mosaic_harm_with_99pct_retrieval": 9.527e-07,
       "computed_intermediate_93p35psc_10x_mosaic_harm_pre_retrieval": 2.0175e-06,
       "computed_intermediate_93p35psc_10x_mosaic_harm_with_99pct_retrieval": 2.0175e-08,
-      "pre_vs_post_retrieval_metastasis_term_reconciliation_muse_r6": "True pre-retrieval dose-level harm without any retrieval discount on extragraft dissemination (under E[N_PSC,endo] = 8.0 and 1% 20q11.21 mosaic at 10,000x AP1903 resistance, q_esc = 0.01 * 1e-4 + 0.99 * 1e-8 = 1.0099e-6) is 1 - (1 - 8.0792e-6) * (1 - 1e-6) = 9.0792e-6; when the 99% en-bloc retrieval factor (1 - f_ret = 0.01) is applied to the 1e-6 extragraft dissemination term (1e-8 residual dissemination), pre-explant intragraft escape + residual dissemination is 1 - (1 - 8.0792e-6) * (1 - 1e-8) = 8.0892e-6, post-99%-explant intragraft escape alone is 8.0792e-6 * 0.01 = 8.0792e-8, and combined post-99%-explant escape plus residual dissemination is 1 - (1 - 8.0792e-8) * (1 - 1e-8) = 9.0792e-8 (whereas 0.01 * 8.0892e-6 = 8.0892e-8 would double-discount the 1e-8 dissemination term by (1 - f_ret)^2; at whole-product E[N_PSC,whole] = 9.335, P_pre = 1.0427e-5 and P_post = 1.0427e-7, and at the illustrative pre-Tier-A intermediate whole-product bound f_PSC = 1e-7 across 9.335e8 total cells [E[N_PSC,whole] = 93.35, whereas the 1e7-cell sub-lot screen sample itself has expectation 1.0 PSC], P_pre = 9.5270e-5 / P_post = 9.5270e-7 under 10,000x mosaic resistance [q_esc = 1.0099e-6] or P_pre = 2.0175e-6 / P_post = 2.0175e-8 under 10x mosaic resistance [q_esc = 0.01 * 1e-7 + 0.99 * 1e-8 = 1.09e-8]; MW-R6-S2-01, R9-S1-L1B-01 & AUDIT-REF [DEC-053/DEC-074/DEC-075]).",
+      "pre_vs_post_retrieval_metastasis_term_reconciliation_muse_r6": "The post-retrieval examples in this note assume s = 0 and the conditional component u = 0. See bpr04_post_retrieval_already_offsite_share_sensitivity for s = 0, 0.5 and 1 at each tier. True pre-retrieval dose-level harm without any retrieval discount on extragraft dissemination (under E[N_PSC,endo] = 8.0 and 1% 20q11.21 mosaic at 10,000x AP1903 resistance, q_esc = 0.01 * 1e-4 + 0.99 * 1e-8 = 1.0099e-6) is 1 - (1 - 8.0792e-6) * (1 - 1e-6) = 9.0792e-6; when the 99% en-bloc retrieval factor (1 - f_ret = 0.01) is applied to the 1e-6 extragraft dissemination term (1e-8 residual dissemination), pre-explant intragraft escape + residual dissemination is 1 - (1 - 8.0792e-6) * (1 - 1e-8) = 8.0892e-6, post-99%-explant intragraft escape alone is 8.0792e-6 * 0.01 = 8.0792e-8, and combined post-99%-explant escape plus residual dissemination is 1 - (1 - 8.0792e-8) * (1 - 1e-8) = 9.0792e-8 (whereas 0.01 * 8.0892e-6 = 8.0892e-8 would double-discount the 1e-8 dissemination term by (1 - f_ret)^2; at whole-product E[N_PSC,whole] = 9.335, P_pre = 1.0427e-5 and P_post = 1.0427e-7, and at the illustrative pre-Tier-A intermediate whole-product bound f_PSC = 1e-7 across 9.335e8 total cells [E[N_PSC,whole] = 93.35, whereas the 1e7-cell sub-lot screen sample itself has expectation 1.0 PSC], P_pre = 9.5270e-5 / P_post = 9.5270e-7 under 10,000x mosaic resistance [q_esc = 1.0099e-6] or P_pre = 2.0175e-6 / P_post = 2.0175e-8 under 10x mosaic resistance [q_esc = 0.01 * 1e-7 + 0.99 * 1e-8 = 1.09e-8]; MW-R6-S2-01, R9-S1-L1B-01 & AUDIT-REF [DEC-053/DEC-074/DEC-075]).",
       "reference_bound_inputs": {
         "P_escape_given_AP1903_per_clonogenic_unit": 1e-08,
         "P_escape_given_AP1903_across_8_residual_pscs": 8e-08,
@@ -4800,5 +5533,6 @@
       "top10_membership_overlap_loaded_vs_zero_gene_signal": "9 / 10",
       "top10_exact_rank_matches_loaded_vs_zero_gene_signal": "8 / 10"
     }
-  }
+  },
+  "factor_identity_scope": "Each (X1, X2) cell has one registered physical identity. The 13 X2=+1 rows comprise 6 and 7 distinct runs at X1=-1 and +1 respectively. Their contrast includes the mono/bicistronic difference and cannot identify a promoter effect alone. The repeated promoted identifier is reference metadata for the (+1,+1) cell only. No substitution for the registered tPT2A baseline is inferred. The X4=+1 knockout and the P1104A satellite are distinct."
 }

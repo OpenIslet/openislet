@@ -3035,6 +3035,17 @@ def _load_canonical_product_registry_cached(openislet_root_str: str) -> Dict[str
                 products_by_id[did] = rec
                 alias_to_canonical[did] = did
 
+    # The v0.9.0 A candidate is a documentary identifier only. Discard
+    # attempted registration and aliases in either source before resolution.
+    reserved = "ISLET1_DESIGN_A_V090_TBP_CANDIDATE"
+    products_by_id.pop(reserved, None)
+    for rec in products_by_id.values():
+        rec["aliases"] = [a for a in rec["aliases"] if a != reserved]
+    alias_to_canonical = {
+        alias: cid for alias, cid in alias_to_canonical.items()
+        if reserved not in (alias, cid)
+    }
+
     return {
         "products_by_id": products_by_id,
         "alias_to_canonical": alias_to_canonical,

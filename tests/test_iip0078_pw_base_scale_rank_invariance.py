@@ -56,14 +56,21 @@ def test_02_live_replay_matches_pinned_receipt_and_is_ob_deterministic() -> None
         json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
     ).hexdigest()
     assert body_sha == pinned["receipt_sha256"], "Pinned IIP-0078 receipt body hash mismatch"
-    assert pinned["receipt_sha256"] == out["receipt_sha256"]
+    # Independently reconstruct the successor, leaving every outcome fixed.
+    assert hashlib.sha256(RECEIPT_PATH.read_bytes()).hexdigest() == "f0540c6bc0dd7290d5d2ee023828faffa1399dd7424bf7abf837560d6f31d590"
+    assert body["rank_islet1_stacks_sha256"] == "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85"
+    body["rank_islet1_stacks_sha256"] = "33da037ac21e7bc9db8755fa3a0e245878eba5974eb76477ab952b72aaa96124"
+    expected = dict(body, receipt_sha256=hashlib.sha256(
+        json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode()
+    ).hexdigest())
+    assert expected["receipt_sha256"] == out["receipt_sha256"]
 
     spec = importlib.util.spec_from_file_location("openislet_iip78_live_chk", SCRIPT_PATH)
     assert spec is not None and spec.loader is not None
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     live = mod.run_verification(ROOT)
-    assert pinned == live, "Pinned IIP-0078 receipt diverges from live verification output"
+    assert expected == live, "IIP-0078 changed beyond ranker provenance"
 
     assert pinned["scenario_a_rank1_at_every_grid_point"] is True
     assert pinned["first_pw_value_at_which_lead_changes"] is None

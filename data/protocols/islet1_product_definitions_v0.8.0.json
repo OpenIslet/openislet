@@ -2748,8 +2748,10 @@
         "AAVS1": "Wave-6 Arm A staged edit at AAVS1"
       },
       "cassette_topology": {
-        "B2M": "CXCL10::SERPINB9 + PD-L1 (governed v0.8.0 ARM1B reference; ARM5_v0.9.0 repair separately versioned under ISLET1_DESIGN_A_V090_TBP_CANDIDATE) / Single-layer AAVS1::iCasp9 (governed v0.8.0 ref; chr6 TBP::iCasp9 separately versioned under ISLET1_DESIGN_A_V090_TBP_CANDIDATE); GY-030 5-lineage whole-graft",
-        "CIITA": "CXCL10::SERPINB9 + PD-L1 (governed v0.8.0 ARM1B reference; ARM5_v0.9.0 repair separately versioned under ISLET1_DESIGN_A_V090_TBP_CANDIDATE) / Single-layer AAVS1::iCasp9 (governed v0.8.0 ref; chr6 TBP::iCasp9 separately versioned under ISLET1_DESIGN_A_V090_TBP_CANDIDATE); GY-030 5-lineage whole-graft"
+        "B2M": "chr15:B2M_KO_KI",
+        "CIITA": "chr16:CIITA_KO",
+        "CXCL10": "chr4:CXCL10_KI(v0.8.0_ARM1B_ref)",
+        "AAVS1": "chr19:AAVS1_iCasp9(v0.8.0_ref)"
       },
       "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
       "product_tier_family": "ALLOGENEIC_MCB_BANKED",
@@ -2773,8 +2775,7 @@
       },
       "pending_assay_gates": [
         "Gate 0V 5-lineage viral & stressed AP1903 qualification",
-        "Gate 5 OQ-012 pan-lineage clonogenic eradication",
-        "Gate 34 hygiene, SafeCell, and orthogonality qualification"
+        "Gate 5 OQ-012 pan-lineage clonogenic eradication"
       ]
     },
     {
@@ -2800,8 +2801,10 @@
         "TBP": "Wave-6 Arm B staged edit at TBP"
       },
       "cassette_topology": {
-        "B2M": "Mode-B CD64t + IL1RN / Single-layer TBP::iCasp9; GY-030 5-lineage whole-graft",
-        "CIITA": "Mode-B CD64t + IL1RN / Single-layer TBP::iCasp9; GY-030 5-lineage whole-graft"
+        "B2M": "chr15:B2M_KO_KI",
+        "CIITA": "chr16:CIITA_KO",
+        "CLYBL": "chr13:CLYBL_ModeB",
+        "TBP": "chr6:TBP_iCasp9"
       },
       "sequence_materialization_status": "NOT_MATERIALIZED_SEPARATE_DONOR_LEDGER_REQUIRED",
       "product_tier_family": "ALLOGENEIC_MCB_BANKED",
@@ -2854,8 +2857,11 @@
         "TBP": "Wave-6 Arm X staged edit at TBP"
       },
       "cassette_topology": {
-        "B2M": "CD64t + IL1RN + CXCL10::SERPINB9 + PD-L1[SYN6+] (ARM5_v0.9.0) / Single-layer TBP::iCasp9; GY-030 5-lineage whole-graft",
-        "CIITA": "CD64t + IL1RN + CXCL10::SERPINB9 + PD-L1[SYN6+] (ARM5_v0.9.0) / Single-layer TBP::iCasp9; GY-030 5-lineage whole-graft"
+        "B2M": "chr15:B2M_partial_HLA-C_retained",
+        "CIITA": "chr16:CIITA_KO",
+        "CLYBL": "chr13:CLYBL_ModeB",
+        "CXCL10": "chr4:CXCL10_KI",
+        "TBP": "chr6:TBP_iCasp9"
       },
       "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
       "product_tier_family": "ALLOGENEIC_MCB_BANKED",
@@ -2908,8 +2914,11 @@
         "CDK1": "Wave-6 Arm Y staged edit at CDK1"
       },
       "cassette_topology": {
-        "B2M": "CXCL10::SERPINB9 + PD-L1[SYN6+] / Dual-FailSafe (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) required; GY-030 5-lineage whole-graft",
-        "CIITA": "CXCL10::SERPINB9 + PD-L1[SYN6+] / Dual-FailSafe (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) required; GY-030 5-lineage whole-graft"
+        "B2M": "chr15:B2M_KO_KI(HLA-E+CD47)",
+        "CIITA": "chr16:CIITA_RNP_KO",
+        "CLYBL": "chr13:CLYBL_KI(TM-mini-FH-mono-v2+CD59+CXCL10::SERPINB9+PD-L1)",
+        "TBP": "chr6:TBP_iCasp9",
+        "CDK1": "chr10:CDK1_HSV-TK"
       },
       "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
       "product_tier_family": "ALLOGENEIC_MCB_BANKED",
@@ -2956,8 +2965,8 @@
         "CXCL10": "Wave-6 Arm D staged edit at CXCL10"
       },
       "cassette_topology": {
-        "ACTB": "CXCL10::SERPINB9 + PD-L1[SYN6+] / Single-layer ACTB::iCasp8 (NOT dual-switch); GY-030 5-lineage whole-graft",
-        "CXCL10": "CXCL10::SERPINB9 + PD-L1[SYN6+] / Single-layer ACTB::iCasp8 (NOT dual-switch); GY-030 5-lineage whole-graft"
+        "ACTB": "chr7:ACTB_iCasp8",
+        "CXCL10": "chr4:CXCL10_KI(SERPINB9+PD-L1[SYN6+])"
       },
       "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
       "product_tier_family": "AUTOLOGOUS_D1B_AUTO_C",
@@ -3010,8 +3019,11 @@
         "CDK1": "Wave-6 Arm Z staged edit at CDK1"
       },
       "cassette_topology": {
-        "B2M": "CXCL10::SERPINB9 + PD-L1[SYN6+] / Dual-FailSafe (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) required; GY-030 5-lineage whole-graft",
-        "CIITA": "CXCL10::SERPINB9 + PD-L1[SYN6+] / Dual-FailSafe (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) required; GY-030 5-lineage whole-graft"
+        "B2M": "chr15:B2M_KO_KI(HLA-E+CD47)",
+        "CIITA": "chr16:CIITA_RNP_KO",
+        "CLYBL": "chr13:CLYBL_KI(TM-mini-FH-mono-v2+CD59+CXCL10::SERPINB9+PD-L1)",
+        "TBP": "chr6:TBP_iCasp9",
+        "CDK1": "chr10:CDK1_HSV-TK"
       },
       "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
       "product_tier_family": "ALLOGENEIC_MCB_BANKED",

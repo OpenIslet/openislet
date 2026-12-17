@@ -242,7 +242,7 @@ def test_03_b_vs_ob_determinism_and_g48_02_cli_adversarial(tmp_path: Path) -> No
     assert rc_cdk.returncode == 2
     assert json.loads(rc_cdk.stdout)["verdict"] == "REJECT_FORBIDDEN_CONTINGENCY_PROMOTER_GY002"
 
-    # 3. Correlated co-silencing triggers EEF1A1_230_HARD_V2 contingency via CLI
+    # 3. Matched breaches retain the existing contingency without attributing cause.
     cosil = mod._mk_ref_passing_record()
     cosil["paired_clones"][0]["osh1a_switch1"]["scbeta_day60_retention_pct"] = 35.0
     cosil["paired_clones"][0]["osh2a_switch2"]["scbeta_day60_retention_pct"] = 38.0
@@ -250,7 +250,7 @@ def test_03_b_vs_ob_determinism_and_g48_02_cli_adversarial(tmp_path: Path) -> No
     rc_co = _run_eval(json.dumps(cosil), "cosil.json")
     assert rc_co.returncode == 2
     out_co = json.loads(rc_co.stdout)
-    assert out_co["verdict"] == "FAIL_G48_02_CORRELATED_CO_SILENCING_TRIGGER_CONTINGENCY_EEF1A1"
+    assert out_co["verdict"] == "FAIL_G48_02_MATCHED_DUAL_LAYER_BREACH"
     assert out_co["recommended_contingency_promoter"] == "EEF1A1_230_HARD_V2"
     assert out_co["proposed_contingency_promoter_validated"] is True
 

@@ -26,6 +26,8 @@ In frozen `scripts/wetlab_contract.py` (`L4422–L4491`, `DEC-061`), lots failin
 No Stage-0 lot evaluated through `scripts/wetlab_contract.py` may be released unless **both** frozen `scripts/wetlab_contract.py` returns a complete-Stage-0 ready tier (`READY_FOR_ENCAPSULATION_COMPLETE_STAGE0_EVIDENCE` or `READY_WITH_RETAINED_PRIOR_S9_INVESTIGATION_HISTORY`, with zero `HOLD_` components) **and** `GATE-51` passes. Whenever `obs_stage0_independent_lot_replicates_n` (`>= 6`, integer) is supplied, `GATE-51` mirrors frozen `wetlab_contract.py:3534–3542` exactly by using the one-sided 95% Student-$t$ multiplier $t_{0.95, n-1}$ instead of the default $z_{0.95} = 1.644854$ across all primary and hypoxic confidence bounds.
 
 ### 2.1 Macrophage Phagocytosis Is Strictly Non-Waivable
+This gate checks aggregate values. Equality at 5.0% is within each aggregate limit. The full Readout 3A claim uses a strict `< 5.0%` criterion in each SIRPA stratum and remains held pending contract-owner approval of a separate evidence schema and verification. An aggregate result cannot certify that claim.
+
 - `obs_phagocytosis_index_pct` MUST be explicitly present with finite non-negative `obs_phagocytosis_index_se <= 2.5%`, point estimate **`<= 5.0%`**, and one-sided 95% upper bound (`mean + crit_95_mult * SE`) **`<= 5.0%`**.
 - `obs_complement_c3b_opsonized_phagocytosis_pct` MUST similarly satisfy `SE <= 2.5%`, point estimate **`<= 5.0%`**, and one-sided 95% upper bound **`<= 5.0%`**.
 - Neither endpoint can be waived under any flag (`HOLD_DEC159_PHAGOCYTOSIS_NONWAIVABLE_ABOVE_5PCT` / `HOLD_DEC159_C3B_PHAGOCYTOSIS_NONWAIVABLE_ABOVE_5PCT`), eliminating both the `10.0%` bypass and the `L4107` perverse reporting asymmetry.

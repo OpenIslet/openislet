@@ -21,6 +21,12 @@ Pure Python standard library ONLY:
     24-state weight-dependence LP, and individual state cell (<1e-12 unrounded exact parity
     AND 0.00e+00 4-decimal display parity).
 
+Evidence versions:
+  The installed v0.9.0 receipt is historical. Its original case attributions
+  are unverified. Check it and the revised disclosure projection together.
+  Use an explicit, separate --out for a current receipt. Neither version
+  changes any credited outcome or authorises a release.
+
 Usage:
   PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/verify_iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio.py --standalone
   PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/verify_iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio.py --standalone --check --check-portable
@@ -81,7 +87,15 @@ EXPECTED_CANONICAL_MANIFEST_CANON_SHA256 = "9e84e0b64925f9fdeb9450b364728a4076fa
 EXPECTED_MASTER_CONTRACT_SHA256 = "53f90447f1f32213adff883f26d30aa1268f4848e6d3d1d946c03d9c7c8a8b42"
 EXPECTED_MASTER_CONTRACT_FILE_SHA256 = "2108aa272bfe657c2767ba0f10961443fa280d5f074a84d5578d42c204fff35a"
 EXPECTED_SIDE_CONTRACT_SHA256 = "7e5f523b145a5611d89b4abcaaad52479d3bf29f7f260b287fb6860e80d448b6"
-EXPECTED_PROTOCOL_DOC_SHA256 = "629406040dd2cb3686f294722c66f0034baa8af3fd5284d8550244d7bc36afcd"
+# Keep the archived companion binding separate from the current Gate 37 check.
+HISTORICAL_PROTOCOL_DOC_SHA256 = "629406040dd2cb3686f294722c66f0034baa8af3fd5284d8550244d7bc36afcd"
+HISTORICAL_RAW_SHA256 = "bc01f8dc3bbd845805eefece75275b03ff11851d41ea50d095f934277b4cec79"
+HISTORICAL_PORTABLE_SHA256 = "8022b1fa9fbb2b464292e6663779bf9b9a5e5c0b5c464f34cee5dfe72d660c9d"
+EXPECTED_PROTOCOL_DOC_SHA256 = "dc7bdd2b3c41409b25749088e73d26bfb91e1f7ceae2eb2d50ba74f1b71a14b3"
+# Derived from the historical standalone receipt by substituting two reviewed
+# limitations and the independent protocol pointer. Raw bytes use Python 3.12.
+DISCLOSURE_V2_RAW_SHA256 = "d262383df68ce31b682c136880b246cc4e3febcbfcd64338b4ca489615a8e7d0"
+DISCLOSURE_V2_PORTABLE_SHA256 = "2e5c9039b4838e3f50bd112ce5d5c4f918a33f8c5677ce980eba46a8c8fc0227"
 EXPECTED_GY036_SHA256 = "eaa35e07c8b70b70d6fe452b26d04c404de99dc0fcfac4bf7171df5530584ba4"
 GP2_ARCHIVE_REQUIRED_RELEASE_FIELDS: tuple[str, ...] = (
     "input_gp2_pos_pct",
@@ -1505,8 +1519,8 @@ def verify_armz_ensc_and_gate28a(manifest_z: Mapping[str, Any], manifest_d: Mapp
             },
             "shi2026_clinical_disclosures": {
                 "pmid": "41765034",
-                "fulminant_t1d_confounder": "45yo M (>2 yr insulin-free under IS) had fulminant T1D (classically autoAb-negative non-autoimmune acute destruction per Imagawa 2000 PMID:10655528)",
-                "autologous_is_withdrawal_loss": "30yo F autologous E-islet recipient lost C-peptide upon IS withdrawal -> proves zero intrinsic H3 autoantigen immunity (zero phantom c3_univ)",
+                "fulminant_t1d_confounder": "Individual subtype and serology unverified. Do not infer from separate cohorts.",
+                "autologous_is_withdrawal_loss": "Secondary reporting on Shi 2026 (three recipients) describes loss of C-peptide after stopping immunosuppression. Case details await full-text review. No demonstrated intrinsic autoimmune protection. Zero model credit is a precaution.",
             },
             "honest_pricing_params": {
                 "c1_univ": 0.925,
@@ -11808,7 +11822,7 @@ def run_integrated_artifact_cross_check(
         )
         _require(
             gy_sha == EXPECTED_GY036_SHA256,
-            f"COMPANION_BYTE_PIN_MISMATCH: GY-035 SHA-256 {gy_sha} != pinned {EXPECTED_GY036_SHA256}",
+            f"COMPANION_BYTE_PIN_MISMATCH: GY-036 SHA-256 {gy_sha} != pinned {EXPECTED_GY036_SHA256}",
         )
 
     return {
@@ -11899,6 +11913,46 @@ def _project_standalone_receipt_from_integrated(integrated_receipt: Mapping[str,
     proj["verification_mode"] = "STANDALONE_PURE_STDLIB"
     proj["portable_payload_sha256"] = compute_portable_payload_sha256(proj)
     return proj
+
+
+def _receipt_bytes(receipt: Mapping[str, Any]) -> bytes:
+    return (json.dumps(receipt, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+
+
+def _verify_disclosure_versions(
+    standalone: dict[str, Any], historical_path: Path,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Check the immutable archive and the separately bound disclosure-only successor."""
+    raw = historical_path.read_bytes()
+    _require(sha256_bytes(raw) == HISTORICAL_RAW_SHA256, "Historical IIP-0058 raw receipt mismatch")
+    history = load_strict_json_text(raw.decode("utf-8"), historical_path.name)
+    _require(history["portable_payload_sha256"] == compute_portable_payload_sha256(history)
+             == HISTORICAL_PORTABLE_SHA256, "Historical IIP-0058 portable mismatch")
+    _require(history["pinned_companion_artifact_sha256s"] == {
+        "protocol_doc_sha256": HISTORICAL_PROTOCOL_DOC_SHA256,
+        "side_contract_sha256": EXPECTED_SIDE_CONTRACT_SHA256,
+        "gy036_sha256": EXPECTED_GY036_SHA256,
+    }, "Historical companion binding mismatch")
+    _require(standalone["portable_payload_sha256"] == compute_portable_payload_sha256(standalone)
+             == DISCLOSURE_V2_PORTABLE_SHA256, "Current IIP-0058 portable mismatch")
+
+    # Reconcile only the three reviewed fields. A change to a number, another
+    # field, a key, its type or its order cannot be absorbed by this migration.
+    expected = load_strict_json_text(raw.decode("utf-8"), historical_path.name)
+    def disclosures(record: dict[str, Any]) -> dict[str, Any]:
+        arm = record["arm_z_ensc_and_gate28a_audit"]["arm_z_ensc_honest_classification"]
+        return arm["shi2026_clinical_disclosures"]
+
+    for name in ("fulminant_t1d_confounder", "autologous_is_withdrawal_loss"):
+        disclosures(expected)[name] = disclosures(standalone)[name]
+    expected["pinned_companion_artifact_sha256s"]["protocol_doc_sha256"] = EXPECTED_PROTOCOL_DOC_SHA256
+    expected["portable_payload_sha256"] = compute_portable_payload_sha256(expected)
+    _require(sha256_bytes(_receipt_bytes(expected)) == DISCLOSURE_V2_RAW_SHA256,
+             "Current IIP-0058 raw disclosure projection mismatch")
+    for key in ("python_version", "python_version_info"):
+        expected["runtime_environment"][key] = standalone["runtime_environment"][key]
+    _require(_receipt_bytes(standalone) == _receipt_bytes(expected), "Unreviewed IIP-0058 receipt drift")
+    return history, expected
 
 
 def run_all_verifications(
@@ -12001,15 +12055,17 @@ def main() -> None:
     mode_grp.add_argument(
         "--integrated",
         action="store_true",
-        help="Run integrated verification including deep companion protocol, GY-035, and side-contract threshold cross-checks + byte pins (zero-write in-memory when --out is omitted).",
+        help="Run integrated verification including deep companion protocol, GY-036, and side-contract threshold cross-checks + byte pins (zero-write in-memory when --out is omitted).",
     )
     parser.add_argument("--check", action="store_true", help="Read-only raw-byte check against existing receipt (fail-closed; zero disk writes).")
     parser.add_argument("--check-portable", action="store_true", help="Read-only cross-build semantic check ignoring python_version (zero disk writes).")
-    parser.add_argument("--out", default=None, help="Optional receipt output/check path.")
+    parser.add_argument("--out", default=None, help="Explicit path for current output or checks. The archive is read-only.")
+    parser.add_argument("--historical-copy", action="store_true",
+                        help="Explicitly check a separate copy of the archived standalone receipt.")
     parser.add_argument("--contract", "--master-contract", dest="contract", default=None, help="Path to wave6_master_contract.json (default: release-relative discovery across ../shared, data/protocols, shared).")
     parser.add_argument("--manifest", default=None, help="Optional explicit override path to wave6_canonical_arm_manifest.json (otherwise resolved strictly relative to --contract).")
     parser.add_argument("--side-contract", default=None, help="Optional override path for companion side contract in integrated mode.")
-    parser.add_argument("--protocol-doc", default=None, help="Optional override path for companion Gate 35 protocol doc in integrated mode.")
+    parser.add_argument("--protocol-doc", default=None, help="Optional override path for companion Gate 37 protocol doc in integrated mode.")
     parser.add_argument("--gy036", default=None, help="Optional override path for gy036_entry.json in integrated mode.")
     args = parser.parse_args()
 
@@ -12030,15 +12086,20 @@ def main() -> None:
     out_str = json.dumps(receipt, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     assert_public_hygiene_clean(out_str, out_path.name)
 
+    installed = out_path == DEFAULT_RECEIPT_PATH.resolve()
+    if args.historical_copy and not (args.out and args.standalone and (args.check or args.check_portable)):
+        parser.error("--historical-copy requires --standalone, --out and a check")
+    current = receipt if args.standalone else _project_standalone_receipt_from_integrated(receipt)
+    history, successor = _verify_disclosure_versions(current, DEFAULT_RECEIPT_PATH)
     if args.check or args.check_portable:
-        # In integrated mode checking the installed release receipt (no explicit --out, or --out == DEFAULT_RECEIPT_PATH),
-        # compare read-only against the standalone receipt projection AND verify companion SHA-256 pins match live files!
-        if not args.standalone and (args.out is None or out_path == DEFAULT_RECEIPT_PATH):
-            target_receipt = _project_standalone_receipt_from_integrated(receipt)
-            target_str = json.dumps(target_receipt, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
-        else:
-            target_receipt = receipt
-            target_str = out_str
+        # Installed bytes are the immutable archive. An explicitly named external
+        # receipt must be current unless its historical role was requested.
+        archive_target = installed or args.historical_copy
+        target_receipt = history if archive_target else receipt
+        target_str = _receipt_bytes(target_receipt).decode("utf-8")
+        if args.check:
+            _require(sha256_bytes(_receipt_bytes(current)) == DISCLOSURE_V2_RAW_SHA256,
+                     "Current IIP-0058 raw check requires the pinned runtime")
         if args.check:
             if not out_path.is_file():
                 raise FileNotFoundError(f"--check failed (fail-closed): expected receipt missing: {out_path.name}")
@@ -12053,7 +12114,11 @@ def main() -> None:
             verify_portable_receipt_file(out_path, target_receipt)
         if not args.standalone:
             ic = receipt["integrated_local_artifact_cross_check"]
-            existing_obj = load_strict_json_text(out_path.read_text(encoding="utf-8"), out_path.name)
+            # Historical document bytes are not interchangeable with revised
+            # Gate 37 prose. Only the authenticated successor binds live files.
+            existing_obj = successor if installed else load_strict_json_text(
+                out_path.read_text(encoding="utf-8"), out_path.name
+            )
             live_pins = {
                 "side_contract_sha256": ic["side_contract_sha256"],
                 "protocol_doc_sha256": ic["protocol_doc_sha256"],
@@ -12067,6 +12132,9 @@ def main() -> None:
         cw = receipt["master_wave6_2p20_2p24_portfolio_crosswalk"]
         print(
             f"PASS ({flags_s}, mode={receipt['verification_mode']}): receipt={out_path.name} "
+            f"checked_file={'HISTORICAL' if archive_target else 'CURRENT'} "
+            f"historical_portable={HISTORICAL_PORTABLE_SHA256} "
+            f"disclosure_v2_portable={successor['portable_payload_sha256']} "
             f"portable_payload_sha256={receipt['portable_payload_sha256']} "
             f"max_unrounded_err={cw['max_abs_unrounded_parity_err_vs_external_master_contract']:.2e} "
             f"max_display_err={cw['max_abs_display_parity_err_vs_external_master_contract']:.2e} "
@@ -12074,7 +12142,7 @@ def main() -> None:
         )
         return
 
-    if not args.standalone and args.out is None:
+    if args.out is None:
         cw = receipt["master_wave6_2p20_2p24_portfolio_crosswalk"]
         print(
             f"PASS (IN_MEMORY, mode={receipt['verification_mode']}): "
@@ -12085,6 +12153,8 @@ def main() -> None:
         )
         return
 
+    _require(not installed and not (out_path.exists() and out_path.samefile(DEFAULT_RECEIPT_PATH)),
+             "Refusing to overwrite the historical IIP-0058 receipt")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(out_str, encoding="utf-8")
     file_sha = sha256_bytes(out_path.read_bytes())

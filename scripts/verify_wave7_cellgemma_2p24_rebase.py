@@ -2315,10 +2315,30 @@ def holm_bonferroni_adjust(p_map: Mapping[str, float]) -> dict[str, float]:
     return adj
 
 
+def _constant_vector(values: Sequence[Any]) -> bool:
+    # Do this before summing. A rounded mean can manufacture positive variance.
+    return bool(len(values)) and all(value == values[0] for value in values)
+
+
+def _paired_differences(left: Sequence[Any], right: Sequence[Any]) -> list[float]:
+    """Subtract in rational arithmetic before any binary floating-point conversion."""
+    if len(left) != len(right):
+        raise ValueError("Mismatched paired observations")
+    differences: list[Fraction] = []
+    for a, b in zip(left, right):
+        x, y = _to_exact_fraction(a), _to_exact_fraction(b)
+        if x is None or y is None:
+            raise ValueError("Invalid paired observation")
+        differences.append(x - y)
+    if _constant_vector(differences):
+        return [float(differences[0])] * len(differences)
+    return [float(d) for d in differences]
+
+
 def paired_t_summary(diffs: Sequence[float]) -> Optional[tuple[float, float, float, float]]:
     """Return (mean, t_stat, two_sided_p, one_sided_l95) for paired differences, or None if degenerate."""
     n = len(diffs)
-    if n < 2:
+    if n < 2 or _constant_vector(diffs):
         return None
     mean_d = sum(diffs) / n
     var_d = sum((d - mean_d) ** 2 for d in diffs) / (n - 1)
@@ -2334,7 +2354,8 @@ def paired_t_summary(diffs: Sequence[float]) -> Optional[tuple[float, float, flo
 def two_sample_welch_summary(x: Sequence[float], y: Sequence[float]) -> Optional[tuple[float, float, float, float]]:
     """Return (mean_x - mean_y, t_stat, two_sided_p, one_sided_l95) via Welch's t-test, or None if degenerate."""
     nx, ny = len(x), len(y)
-    if nx < 2 or ny < 2:
+    # Conservative diagnostic policy. Require variation in each observed arm.
+    if nx < 2 or ny < 2 or _constant_vector(x) or _constant_vector(y):
         return None
     mx = sum(x) / nx
     my = sum(y) / ny
@@ -2365,7 +2386,9 @@ def fieller_ratio_one_sided_lower(
     Returns (point_ratio, fieller_lower) or None if denominator precision fails (g >= 1) or degenerate.
     """
     nx, ny = len(num), len(den)
-    if nx < 2 or ny < 2 or (paired and nx != ny):
+    # As for Welch, either constant arm is unestimable here. Varying paired
+    # proportional observations retain their covariance and can have zero width.
+    if nx < 2 or ny < 2 or (paired and nx != ny) or _constant_vector(num) or _constant_vector(den):
         return None
     mx = sum(num) / nx
     my = sum(den) / ny
@@ -2516,7 +2539,7 @@ def _std_normal_inv_cdf(p: float) -> float:
 def paired_diff_normality_qq_r(diffs: Sequence[float]) -> Optional[float]:
     """Compute Blom normal-quantile correlation r_QQ (Shapiro-Francia/Filliben normality diagnostic) for n >= 3."""
     n = len(diffs)
-    if n < 3:
+    if n < 3 or _constant_vector(diffs):
         return None
     ys = sorted(float(x) for x in diffs)
     qs = [_std_normal_inv_cdf((i + 1.0 - 0.375) / (n + 0.25)) for i in range(n)]
@@ -3020,7 +3043,7 @@ def _validate_matched_control_switch_parity(
         rv = parity_ev.get(rk)
         if not (isinstance(tv, list) and isinstance(cv, list) and len(tv) == n and len(cv) == n and all(is_finite_num(x) and 0.0 <= float(x) <= 100.0 for x in tv + cv)):
             fails.append(f"FAIL_{prefix}_SW_PARITY_{tag_h}_VECTORS_INVALID"); ok = False; continue
-        diffs = [float(tv[i]) - float(cv[i]) for i in range(n)]
+        diffs = _paired_differences(tv, cv)
         st = paired_t_summary(diffs)
         if st is None:
             # All-equal zero-variance diffs: L95 equals exact mean diff if mean >= margin
@@ -4373,6 +4396,10 @@ def _validate_gate31_quantitative(
         elif lot_id and str(sv).strip() != lot_id:
             fails.append(f"FAIL_{prefix}_GATE31_DECOUPLED_LOT_MISMATCH:{sub_k}"); ok = False
 
+    native = _load_gate44_module()._load_gate31_module()
+    for reason in native.geometry_holds(g31.get("product_route_id"), g31.get("reconciled_slab_geometry_mode")):
+        holds.append(reason)
+        ok = False
     if g31.get("reconciled_slab_geometry_mode") not in ("EXPANDED_390UM_2X125UM_BANDS", "FIXED_350UM_2X105UM_BANDS"):
         holds.append(f"HOLD_{prefix}_GATE31_INVALID_OR_MISSING_RECONCILED_SLAB_MODE"); ok = False
 
@@ -4400,6 +4427,25 @@ def _validate_gate31_quantitative(
         fails.append(f"FAIL_{prefix}_GATE31_CONFORMAL_OR_INVALID_BARRIER_GEOMETRY_HARD_STOP"); ok = False
     if not (is_finite_num(bth) and float(bth) >= 20.0):
         fails.append(f"FAIL_{prefix}_GATE31_BARRIER_THICKNESS_LT_20UM"); ok = False
+    film, lower, _, error = native._extract_ci(
+        g31, "obs_planar_barrier_film_um_per_face", "obs_planar_barrier_film_se_um"
+    )
+    if error:
+        holds.append(error)
+        ok = False
+    else:
+        if lower != bth:
+            holds.append("HOLD_GATE31_FILM_LOWER_LIMIT_MISMATCH")
+            ok = False
+        if lower < 20.0:
+            fails.append(f"FAIL_{prefix}_GATE31_BARRIER_THICKNESS_LT_20UM")
+            ok = False
+        mode = g31.get("reconciled_slab_geometry_mode")
+        if isinstance(mode, str) and mode in native.ROUTE_BY_MODE:
+            slab = 390.0 if mode.startswith("EXPANDED") else 350.0
+            if 2.0 * film > slab:
+                holds.append("HOLD_GATE31_FILMS_ALONE_EXCEED_NOMINAL_SLAB")
+                ok = False
     if cat_u != "P04040":
         fails.append(f"FAIL_{prefix}_GATE31_CATALASE_MUST_BE_HUMAN_P04040"); ok = False
     if not (is_finite_num(cao2_mg) and 751.9 <= float(cao2_mg) <= 831.1):
@@ -4417,11 +4463,7 @@ def _validate_gate31_quantitative(
         g44_mod = _load_gate44_module()
         prod_u = str(g31.get("product_id", "")).upper()
         design_fam = "A" if "DESIGN_A" in prod_u or prod_u == "ISLET1_A4_ARM1B" else "X"
-        g44_route = (
-            "ROUTE_1_CAO2_350UM_COMPRESSED_PLANAR_BARRIER"
-            if g31.get("reconciled_slab_geometry_mode") == "FIXED_350UM_2X105UM_BANDS"
-            else "ROUTE_1_CAO2_390UM_EXPANDED_PLANAR_BARRIER"
-        )
+        g44_route = g31.get("product_route_id")
         g44_payload = {
             "design_family": design_fam,
             "product_route_id": g44_route,
@@ -4434,7 +4476,7 @@ def _validate_gate31_quantitative(
                 if is_finite_num(g31.get("halflife_l95_h")) and is_finite_num(g31.get("halflife_u95_h"))
                 else None
             ),
-            "obs_hour0_to_24h_o2_delivery_ratio": g31.get("hour0_24_o2_ratio_l95"),
+            "obs_hour0_to_24h_o2_delivery_ratio": g31.get(native.EARLY_RATIO),
             "po2_trace": dict(po2_trace),
         }
         g44_res = g44_mod.evaluate_gate44_po2_excursion_cadence(g44_payload, run_gate31_co_check=False)
@@ -4478,8 +4520,20 @@ def _validate_gate31_quantitative(
         fails.append(f"FAIL_{prefix}_GATE31_INVALID_KINETIC_LAW_CODE"); ok = False
     if not (is_finite_num(r24) and float(r24) >= 0.70 and is_finite_num(c72) and float(c72) >= 0.25):
         fails.append(f"FAIL_{prefix}_GATE31_O2_RELEASE_RATIO_BELOW_FLOOR"); ok = False
-    elif float(r24) > 10.0 or float(c72) > 20.0:
-        fails.append(f"FAIL_{prefix}_GATE31_O2_RELEASE_RATIO_EXCEEDS_PHYSICAL_CEILING"); ok = False
+    native_stops: list[str] = []
+    native_holds: list[str] = []
+    limits = native.check_cumulative_delivery(g31, cao2_mg, native_stops, native_holds)
+    for key, declared, cap in ((native.EARLY_RATIO, r24, "ratio_24h_cap"),
+                               (native.LATE_FRACTION, c72, "fraction_72h_cap")):
+        _, low, _, error = native._extract_ci(g31, key, key + "_se")
+        if not error and low != declared:
+            native_holds.append(f"HOLD_GATE31_O2_LOWER_LIMIT_MISMATCH:{key}")
+        if is_finite_num(declared) and cap in limits and declared > limits[cap]:
+            native_stops.append(f"FAIL_{prefix}_GATE31_O2_RELEASE_RATIO_EXCEEDS_PHYSICAL_CEILING")
+    fails.extend(native_stops)
+    holds.extend(native_holds)
+    if native_stops or native_holds:
+        ok = False
     if not is_finite_num(h2o2) or float(h2o2) < 0.0 or float(h2o2) > 5.0:
         fails.append(f"FAIL_{prefix}_GATE31_H2O2_Z70_BREACHES_5P0UM_TIER2_HARD_STOP"); ok = False
     elif float(h2o2) > 2.5:
@@ -4532,7 +4586,7 @@ def _validate_gate31_quantitative(
             seen_gb.add(bid)
             open_v.append(float(oh))
             lim_v.append(float(lh))
-            diff_v.append(float(oh) - 0.50 * float(lh))
+            diff_v.append(float(Fraction(str(oh)) - Fraction(str(lh)) / 2))
         if len(diff_v) == len(g31c_blocks):
             ds = paired_t_summary(diff_v)
             ob_two = sample_t_one_sided_bounds(open_v, alpha=0.025)
@@ -4587,6 +4641,10 @@ def _validate_gate31_quantitative(
 
 
 GATE31_QUANT_EXTRAS: FrozenSet[str] = frozenset({
+    "product_route_id", "o2_delivery_basis",
+    "obs_planar_barrier_film_um_per_face", "obs_planar_barrier_film_se_um",
+    "obs_hour0_to_24h_o2_delivery_ratio", "obs_hour0_to_24h_o2_delivery_ratio_se",
+    "obs_cumulative_0_to_72h_o2_demand_fraction", "obs_cumulative_0_to_72h_o2_demand_fraction_se",
     "canonical_gate31_producer_sha256",
     "bead_psd_lot_id", "barrier_film_lot_id", "kinetics_336h_lot_id", "open_sink_lot_id",
     "reconciled_slab_geometry_mode", "kinetics_assay_regime",
@@ -10791,7 +10849,7 @@ def _compute_c1_arm_raw_p(
     vals: Sequence[Any], stat_method: str, *, paired_control: Optional[Sequence[Any]] = None,
 ) -> tuple[Optional[float], Optional[str]]:
     if stat_method == "PAIRED_T_TEST_NORMALITY_VERIFIED":
-        d_f = [float(a) - float(b) for a, b in zip(vals, paired_control)] if paired_control is not None else [float(x) for x in vals]
+        d_f = _paired_differences(vals, paired_control) if paired_control is not None else [float(x) for x in vals]
         st = paired_t_summary(d_f)
         if st is None:
             return None, "DEGENERATE_ZERO_VARIANCE"
@@ -10800,6 +10858,30 @@ def _compute_c1_arm_raw_p(
     if p_sf is None:
         return None, "SIGN_FLIP_N_GT_20"
     return p_sf, None
+
+
+def _check_c1_normality(
+    nd: Mapping[str, Any], diffs: Sequence[float], c9_raw_diffs: Sequence[float],
+    o2_tag: str, fails: list[str], holds: list[str],
+) -> None:
+    """An unavailable Q-Q result fails before the Shapiro-Wilk comparison."""
+    dsha = nd.get("diagnostic_sha256")
+    b_qq = paired_diff_normality_qq_r(diffs)
+    c_qq = paired_diff_normality_qq_r(c9_raw_diffs)
+    b_sw = shapiro_wilk_test(diffs)
+    c_sw = shapiro_wilk_test(c9_raw_diffs)
+    if (
+        not is_valid_sha256_hex(dsha)
+        or sha256_bytes(canonical_json_bytes({k: v for k, v in nd.items() if k != "diagnostic_sha256"})) != dsha
+        or not all(is_finite_num(nd.get(k)) for k in ("beta_qq_r", "casp9_qq_r", "beta_shapiro_wilk_p", "casp9_shapiro_wilk_p"))
+    ):
+        fails.append(f"FAIL_GATE_C1_{o2_tag}_INVALID_NORMALITY_DIAGNOSTIC")
+    elif b_qq is None or c_qq is None or abs(float(nd["beta_qq_r"]) - b_qq) > 1e-3 or abs(float(nd["casp9_qq_r"]) - c_qq) > 1e-3:
+        fails.append(f"FAIL_GATE_C1_{o2_tag}_NORMALITY_QQ_R_MISMATCH_VS_RAW_DIFFS")
+    elif b_sw is None or c_sw is None or abs(float(nd["beta_shapiro_wilk_p"]) - b_sw[1]) > 0.01 or abs(float(nd["casp9_shapiro_wilk_p"]) - c_sw[1]) > 0.01:
+        fails.append(f"FAIL_GATE_C1_{o2_tag}_SHAPIRO_WILK_P_MISMATCH_VS_RAW_DIFFS")
+    elif b_qq < 0.88 or c_qq < 0.88 or b_sw[1] < 0.05 or c_sw[1] < 0.05:
+        holds.append(f"HOLD_GATE_C1_{o2_tag}_PAIRED_T_NORMALITY_NOT_MET_USE_EXACT_SIGN_FLIP")
 
 
 def _validate_c1_oxygen_block(
@@ -11094,7 +11176,7 @@ def _validate_c1_oxygen_block(
                 fails.append(f"FAIL_GATE_C1_{o2_tag}_BETA_EFFECT_THRESHOLD_NOT_MET")
             diffs = [float(d) for d in diff_fracs]
         else:
-            diffs = [eff_tr_f[i] - eff_ctrl_f[i] for i in range(expected_n)]
+            diffs = _paired_differences(eff_tr_f, eff_ctrl_f)
             mean_lift = sum(diffs) / expected_n
             mean_pct_veh = 100.0 * (sum(eff_tr_f) / expected_n) / (sum(eff_veh_f) / expected_n)
             if mean_lift <= 0.0:
@@ -11110,24 +11192,7 @@ def _validate_c1_oxygen_block(
             elif not isinstance(nd, Mapping) or set(nd.keys()) != nd_keys:
                 fails.append(f"FAIL_GATE_C1_{o2_tag}_MALFORMED_NORMALITY_DIAGNOSTIC")
             else:
-                dsha = nd.get("diagnostic_sha256")
-                b_qq = paired_diff_normality_qq_r(diffs)
-                c9_raw_diffs = [c9_ctrl_f[i] - c9_tr_f[i] for i in range(expected_n)]
-                c_qq = paired_diff_normality_qq_r(c9_raw_diffs)
-                b_sw = shapiro_wilk_test(diffs)
-                c_sw = shapiro_wilk_test(c9_raw_diffs)
-                if (
-                    not is_valid_sha256_hex(dsha)
-                    or sha256_bytes(canonical_json_bytes({k: v for k, v in nd.items() if k != "diagnostic_sha256"})) != dsha
-                    or not all(is_finite_num(nd.get(k)) for k in ("beta_qq_r", "casp9_qq_r", "beta_shapiro_wilk_p", "casp9_shapiro_wilk_p"))
-                ):
-                    fails.append(f"FAIL_GATE_C1_{o2_tag}_INVALID_NORMALITY_DIAGNOSTIC")
-                elif b_qq is None or c_qq is None or abs(float(nd["beta_qq_r"]) - b_qq) > 1e-3 or abs(float(nd["casp9_qq_r"]) - c_qq) > 1e-3:
-                    fails.append(f"FAIL_GATE_C1_{o2_tag}_NORMALITY_QQ_R_MISMATCH_VS_RAW_DIFFS")
-                elif b_sw is None or c_sw is None or abs(float(nd["beta_shapiro_wilk_p"]) - b_sw[1]) > 0.01 or abs(float(nd["casp9_shapiro_wilk_p"]) - c_sw[1]) > 0.01:
-                    fails.append(f"FAIL_GATE_C1_{o2_tag}_SHAPIRO_WILK_P_MISMATCH_VS_RAW_DIFFS")
-                elif b_qq < 0.88 or c_qq < 0.88 or b_sw[1] < 0.05 or c_sw[1] < 0.05:
-                    holds.append(f"HOLD_GATE_C1_{o2_tag}_PAIRED_T_NORMALITY_NOT_MET_USE_EXACT_SIGN_FLIP")
+                _check_c1_normality(nd, diffs, _paired_differences(c9_ctrl_f, c9_tr_f), o2_tag, fails, holds)
 
         if stat_method == "EXACT_TWO_SIDED_SIGN_FLIP" and expected_n > EXACT_SIGN_FLIP_MAX_N:
             holds.append(f"HOLD_GATE_C1_{o2_tag}_EXACT_SIGN_FLIP_N_GT_20_REQUIRES_PAIRED_T")
@@ -12087,8 +12152,8 @@ def evaluate_gate42_gy032_channel_c_screen(rec: Mapping[str, Any]) -> dict[str, 
                 c5f = [float(x) for x in c5v]
                 if any(not (0.0 <= x <= 100.0) for x in c1f + c2f + c3f + c4f + c5f):
                     fails.append(f"FAIL_IIP0049_BETA_SURVIVAL_OUT_OF_0_100:{ptag}"); continue
-                tnf_drops = [c1f[i] - c3f[i] for i in range(n_ab)]
-                tnf_over_ifng = [c2f[i] - c3f[i] for i in range(n_ab)]
+                tnf_drops = _paired_differences(c1v, c3v)
+                tnf_over_ifng = _paired_differences(c2v, c3v)
                 il1_drops = [c1f[i] - c4f[i] for i in range(n_ab)]
                 triple_drops = [c1f[i] - c5f[i] for i in range(n_ab)]
                 # Reconcile causal attribution directly from the 5-condition controls:
@@ -14215,6 +14280,7 @@ def _mk_r8_gate31(
     ]
     diffs = [b["open_sink_t_half_h"] - 0.50 * b["limited_exchange_t_half_h"] for b in pblks]
     l95_c = paired_t_summary(diffs)[3]
+    native = _load_gate44_module()._load_gate31_module()
     os_vals = [b["open_sink_t_half_h"] for b in pblks]
     os_b = sample_t_one_sided_bounds(os_vals, alpha=0.025)
     body: dict[str, Any] = {
@@ -14228,8 +14294,17 @@ def _mk_r8_gate31(
         "kinetics_assay_regime": "PAIRED_LIMITED_EXCHANGE_AND_OPEN_SINK",
         "bead_d99_u95_um": 46.0, "bead_d50_um": 32.0, "crystal_d99_um": 12.0,
         "barrier_geometry_mode": "PLANAR_CO_CAST_LAMINA_FACE_HYDROGEL_FILM",
-        "barrier_thickness_l95_um": 22.0, "catalase_uniprot_id": "P04040",
+        "obs_planar_barrier_film_um_per_face": 22.4, "obs_planar_barrier_film_se_um": 0.5,
+        "barrier_thickness_l95_um": 22.4 - native.Z_95_TWO_SIDED * 0.5, "catalase_uniprot_id": "P04040",
         "conserved_cao2_loading_mg": 791.5,
+        "product_route_id": "ROUTE_1_CAO2_390UM_EXPANDED_PLANAR_BARRIER",
+        "o2_delivery_basis": {
+            "lot_id": lot, "target_version": native.O2_TARGET_VERSION,
+            "gross_demand_72h_mmol": native.GROSS_72H_MMOL, "hours": [0, 24, 72], "units": "mmol",
+            "cumulative_mmol": [0.0, 0.94 * native.NOMINAL_24H_MMOL, 0.31 * native.GROSS_72H_MMOL],
+        },
+        native.EARLY_RATIO: 0.94, native.EARLY_RATIO + "_se": 0.03,
+        native.LATE_FRACTION: 0.31, native.LATE_FRACTION + "_se": 0.015,
         "cumulative_sub15_mmhg_duration_h": 1.8,
         "hard_hypoxia_floor_min_po2_mmhg": 13.6,
         "po2_trace": {
@@ -14260,7 +14335,8 @@ def _mk_r8_gate31(
             "t50_min": 3.4, "mean_transit_min": 4.53, "t90_min": 9.0,
         },
         "vascular_midpoint_horizon_h": 60.0, "halflife_l95_h": 52.08, "halflife_u95_h": 59.92,
-        "kinetic_law_code": 0, "hour0_24_o2_ratio_l95": 0.85, "hour0_72_o2_cum_frac_l95": 0.30,
+        "kinetic_law_code": 0, "hour0_24_o2_ratio_l95": 0.94 - native.Z_95_TWO_SIDED * 0.03,
+        "hour0_72_o2_cum_frac_l95": 0.31 - native.Z_95_TWO_SIDED * 0.015,
         "h2o2_z70_u95_uM": 1.4,
         "obs_h2o2_measurement_site": "BARRIER_TISSUE_INTERFACE_Z_70P0_UM", "obs_h2o2_z_um": 70.0,
         "day7_catalase_retention_l95_pct": 82.0, "day14_catalase_retained_l95_iu": 80000.0,
@@ -15383,7 +15459,7 @@ def run_wave7_gate_self_tests() -> dict[str, Any]:
         "a0a_evidence": a0a_ok, "a0b_evidence": a0b_x, "a1_bench_evidence": a1b_x, "a1_evidence": a1_x, "a2_evidence": a2_x, "a3_evidence": a3_x, "a4a_evidence": a4a_x,
         "a4b_preregistration_receipt": a4b_prereg_x, "a4b_evidence": a4b_x,
     }
-    chk(evaluate_gate40_pirfenidone_h4(g40_x)["verdict"] == "DEFERRED_TRACK_QUALIFICATION_NON_PRIMARY", "G40_X_R1_deferred_pass")
+    chk(evaluate_gate40_pirfenidone_h4(g40_x)["holds"] == ["HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"], "G40_X_R1_geometry_held")
     chk("FAIL_DEFERRED_X_R1_GATE31_CONSERVED_CAO2_LOADING_OUT_OF_791P5MG_5PCT" in evaluate_gate40_pirfenidone_h4({**g40_x, "gate31_evidence": _sign_receipt({**g31_x, "conserved_cao2_loading_mg": 600.0})})["failures"], "G40_X_R1_g31_cao2_fail")
     chk("FAIL_DEFERRED_X_R1_GATE31_COATING_STABILITY_UNVERIFIED" in evaluate_gate40_pirfenidone_h4({**g40_x, "gate31_evidence": _sign_receipt({**g31_x, "coating_stability_verified": False})})["failures"], "G40_X_R1_g31_stab")
     chk("FAIL_GATE_A2_READOUT2_O2_40_CHAMBER_TRACER_OR_DISPERSION_FAILED" in evaluate_gate40_pirfenidone_h4({**g40_ok, "a2_evidence": _sign_receipt({**a2_y, "readout2_evidence": {**_mk_r8_readout2(matched_comparator_id=bv_a, block_prefix="A2B"), "o2_40_mmhg": {"blocks": [{**_mk_r8_readout2(matched_comparator_id=bv_a, block_prefix="A2B")["o2_40_mmhg"]["blocks"][0], "chamber_tau_min": 0.8}, *_mk_r8_readout2(matched_comparator_id=bv_a, block_prefix="A2B")["o2_40_mmhg"]["blocks"][1:]]}}})})["failures"], "G40_r2_tau_fail")
@@ -16743,8 +16819,12 @@ def run_wave7_gate_self_tests() -> dict[str, Any]:
         "materialization_evidence": mat_a_42, "native_switch_evidence": sw_a_42,
         "gate0v_evidence": g0v_a_42, "gate31_evidence": g31_a_42, "d3b_pilot_receipt": d3b_rcpt_a,
     }
+    def held_only_for_geometry(result: Mapping[str, Any]) -> bool:
+        return (result["verdict"] == "HOLD" and result["release_authorizing"] is False
+                and result["failures"] == [] and result["holds"] == ["HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"])
+
     r42_full = evaluate_gate43_cellgemma_guardrails_and_pilots(g43_full_a)
-    chk(r42_full["verdict"] == "PASS_DESCRIPTIVE_PILOT_ZERO_ODDS_GY037_WARN_RETAINED" and r42_full["gy037_revocation_eligible"] is False, "G43_pass_full_assembled_A")
+    chk(held_only_for_geometry(r42_full) and r42_full["gy037_revocation_eligible"] is False, "G43_pass_full_assembled_A")
 
     # GATE-43 closures (10 brand-new tests — INCLUDING 's decisive Gate 0V hard-stop precedence!)
     # 1. Observed 1-survivor viral escape with deff = 1.1 MUST return FAIL (NOT HOLD!)
@@ -17124,7 +17204,7 @@ def run_wave7_gate_self_tests() -> dict[str, Any]:
         _b1["matched_control_output_ratio"] = round(_z2 / round(_z2 / 0.97, 4), 6)
         _b1["rule_s8_comparator_z2_increment"] = _s8c
         r2_s8_k1["rule_s8_earlier_window_records"][_bi]["z2_40mmhg"] = _s8c
-    chk(evaluate_gate43_cellgemma_guardrails_and_pilots({**g43_full_a, "check_d2_per_lot_records": [_mk_d2_lot(1, recorded_at_utc="2026-11-08T10:00:00Z", readout2_evidence=r2_s8_k1), _mk_d2_lot(2), _mk_d2_lot(3)]})["verdict"] == "PASS_DESCRIPTIVE_PILOT_ZERO_ODDS_GY037_WARN_RETAINED", "ADV_G43_d2_rules8_k1_passes")
+    chk(held_only_for_geometry(evaluate_gate43_cellgemma_guardrails_and_pilots({**g43_full_a, "check_d2_per_lot_records": [_mk_d2_lot(1, recorded_at_utc="2026-11-08T10:00:00Z", readout2_evidence=r2_s8_k1), _mk_d2_lot(2), _mk_d2_lot(3)]})), "ADV_G43_d2_rules8_k1_passes")
     # 23. D-2 reusing LOT-1's 40mmHg block_id inside LOT-2's 100mmHg FAILS; D-3(a) copy-pasting measurements across lots FAILS!
     r2_l2_xblk = _mk_r8_readout2(matched_comparator_id="CTRL-LOT-2", block_prefix="D2L2", meas_id="MEAS-D2-LOT-2", lot_jitter=2.0)
     r2_l2_xblk["o2_100_mmhg"]["blocks"][0]["block_id"] = "D2L1-0-1"  # exact block_id from LOT-1 O2_40!
@@ -17167,7 +17247,7 @@ def run_wave7_gate_self_tests() -> dict[str, Any]:
     # 5. Live GATE-31 60-h parity PASSES L95(t1/2)=36.0 h & H2O2=2.25 uM, HOLDS H2O2=3.0 uM, FAILS L95=33.0 h & H2O2=5.5 uM!
     g31_a_36_225 = _sign_receipt({**g31_a_42, "halflife_l95_h": 36.0, "h2o2_z70_u95_uM": 2.25, "gate31c_open_sink_h2o2_u95_uM": 2.25})
     d3b_36_225 = _sign_receipt({**d3b_rcpt_a, "prerequisite_receipt_sha256s": {**d3b_rcpt_a["prerequisite_receipt_sha256s"], "GATE-31": g31_a_36_225["receipt_sha256"]}})
-    chk(evaluate_gate43_cellgemma_guardrails_and_pilots({**g43_full_a, "gate31_evidence": g31_a_36_225, "d3b_pilot_receipt": d3b_36_225})["verdict"] == "PASS_DESCRIPTIVE_PILOT_ZERO_ODDS_GY037_WARN_RETAINED", "ADV_shared_g31_live_36h_2p25uM_PASSES")
+    chk(held_only_for_geometry(evaluate_gate43_cellgemma_guardrails_and_pilots({**g43_full_a, "gate31_evidence": g31_a_36_225, "d3b_pilot_receipt": d3b_36_225})), "ADV_shared_g31_live_36h_2p25uM_PASSES")
     chk("HOLD_R1_GATE31_H2O2_Z70_EXCEEDS_2P5UM_TIER1_TARGET" in evaluate_gate43_cellgemma_guardrails_and_pilots({**g43_full_a, "gate31_evidence": _sign_receipt({**g31_a_42, "h2o2_z70_u95_uM": 3.0})})["holds"], "ADV_shared_g31_live_3p0uM_HOLDS")
 
     # --- GATE-40 Regressions (8 tests) ---
@@ -17454,7 +17534,7 @@ def run_wave7_gate_self_tests() -> dict[str, Any]:
     # 18. D-3(a) normalized CXCL10 / CD274 retention = 108.0% (> 100%, <= 200%) PASSES cleanly!
     d3a_108_lots = [_mk_d3a_lot(1, cxcl10_retention_pct=108.0, cd274_retention_pct=106.5), d3a_ok_lots[1], d3a_ok_lots[2]]
     d3b_108 = _sign_receipt({**d3b_rcpt_a, "d3a_lot_receipt_sha256s": [r["receipt_sha256"] for r in d3a_108_lots]})
-    chk(evaluate_gate43_cellgemma_guardrails_and_pilots({**g43_full_a, "check_d3a_per_lot_records": d3a_108_lots, "d3b_pilot_receipt": d3b_108})["verdict"] == "PASS_DESCRIPTIVE_PILOT_ZERO_ODDS_GY037_WARN_RETAINED", "ADV_G43_d3a_normalized_108pct_passes")
+    chk(held_only_for_geometry(evaluate_gate43_cellgemma_guardrails_and_pilots({**g43_full_a, "check_d3a_per_lot_records": d3a_108_lots, "d3b_pilot_receipt": d3b_108})), "ADV_G43_d3a_normalized_108pct_passes")
 
 
     # ========================================================================
@@ -17573,7 +17653,7 @@ def run_wave7_gate_self_tests() -> dict[str, Any]:
         rule_s8=True, gate0m_applicable=True,
     )
     r_d2_ps15_ok = evaluate_gate43_cellgemma_guardrails_and_pilots({**g43_full_a, "check_d2_per_lot_records": [_mk_d2_lot(1, recorded_at_utc="2026-10-28T10:00:00Z", readout2_evidence=r2_ps15_ok), _mk_d2_lot(2), _mk_d2_lot(3)]})
-    chk(r_d2_ps15_ok["verdict"] == "PASS_DESCRIPTIVE_PILOT_ZERO_ODDS_GY037_WARN_RETAINED" and r_d2_ps15_ok["adoption_authority"] is False and r_d2_ps15_ok["gy037_warn_retained"] is True, "ADV_G43_d2_post_sort_15d_full_linked_s8_passes")
+    chk(held_only_for_geometry(r_d2_ps15_ok) and r_d2_ps15_ok["adoption_authority"] is False and r_d2_ps15_ok["gy037_warn_retained"] is True, "ADV_G43_d2_post_sort_15d_full_linked_s8_passes")
     # 24. Cheapest-Way: D-2 non-reference DEC084_M1_70_20_10 (n=8) WITH valid content-hashed DEC-084 receipt PASSES with zero authority!
     d84_ok_d2 = _sign_receipt({
         "stage": "DEC-084-MIXTURE", "verdict": "PASS",
@@ -17588,7 +17668,7 @@ def run_wave7_gate_self_tests() -> dict[str, Any]:
         n_blocks=8, dec084_receipt=d84_ok_d2,
     )
     r_d2_d84_ok = evaluate_gate43_cellgemma_guardrails_and_pilots({**g43_full_a, "check_d2_per_lot_records": [_mk_d2_lot(1, readout2_evidence=r2_d84_ok), _mk_d2_lot(2), _mk_d2_lot(3)]})
-    chk(r_d2_d84_ok["verdict"] == "PASS_DESCRIPTIVE_PILOT_ZERO_ODDS_GY037_WARN_RETAINED" and r_d2_d84_ok["adoption_authority"] is False, "ADV_G43_d2_dec084_nonref_linked_receipt_passes")
+    chk(held_only_for_geometry(r_d2_d84_ok) and r_d2_d84_ok["adoption_authority"] is False, "ADV_G43_d2_dec084_nonref_linked_receipt_passes")
 
 
     # ========================================================================
@@ -17729,7 +17809,7 @@ def run_wave7_gate_self_tests() -> dict[str, Any]:
     chk(r40["gate"] == "GATE-40" and r41["gate"] == "GATE-41" and r42["gate"] == "GATE-42" and r43["gate"] == "GATE-43", "ADV_all_4_gate_ids_rebound_cleanly")
     # 24. Differential regression check: D-2 with valid t90 <= 3.0, tech_var, assay specificity, & distinct blocks still retains GY-037 & zero authority!
     r_d2_clean_ref = evaluate_gate43_cellgemma_guardrails_and_pilots(g43_full_a)
-    chk(r_d2_clean_ref["verdict"] == "PASS_DESCRIPTIVE_PILOT_ZERO_ODDS_GY037_WARN_RETAINED" and r_d2_clean_ref["gy037_warn_retained"] is True and r_d2_clean_ref["gy037_revocation_eligible"] is False and r_d2_clean_ref["adoption_authority"] is False, "ADV_G43_clean_d2_retains_gy037_zero_authority")
+    chk(held_only_for_geometry(r_d2_clean_ref) and r_d2_clean_ref["gy037_warn_retained"] is True and r_d2_clean_ref["gy037_revocation_eligible"] is False and r_d2_clean_ref["adoption_authority"] is False, "ADV_G43_clean_d2_retains_gy037_zero_authority")
 
 
 
@@ -18407,7 +18487,7 @@ def run_wave7_gate_self_tests() -> dict[str, Any]:
     d3a_cens_lots = [_mk_d3a_lot(1, tat_assay_lloq_ng_ml=5.0, tat_f3_below_lloq=True, chandler_tat_f3_sirna_ng_ml=None), d3a_ok_lots[1], d3a_ok_lots[2]]
     d3b_cens_rcpt = _sign_receipt({**d3b_rcpt_a, "d3a_lot_receipt_sha256s": [r["receipt_sha256"] for r in d3a_cens_lots]})
     r_d3a_cens = evaluate_gate43_cellgemma_guardrails_and_pilots({**g43_full_a, "check_d3a_per_lot_records": d3a_cens_lots, "d3b_pilot_receipt": d3b_cens_rcpt})
-    chk(r_d3a_cens["verdict"] == "PASS_DESCRIPTIVE_PILOT_ZERO_ODDS_GY037_WARN_RETAINED", "G43_d3a_valid_censored_blq_tat_passes")
+    chk(held_only_for_geometry(r_d3a_cens), "G43_d3a_valid_censored_blq_tat_passes")
     # 18. D-3(a) overlapping (raw_elisa_record_sha256, raw_elisa_well_or_row_id) across two lots FAILS!
     shared_elisa = sha256_bytes(b"SHARED-PLATE-EXPORT")
     chk("FAIL_CHECK_D3A_OVERLAPPING_ELISA_SOURCE_ROW:IEC-LOT-2" in evaluate_gate43_cellgemma_guardrails_and_pilots({**g43_full_a, "check_d3a_per_lot_records": [_mk_d3a_lot(1, raw_elisa_record_sha256=shared_elisa, raw_elisa_well_or_row_id="WELL-A1"), _mk_d3a_lot(2, raw_elisa_record_sha256=shared_elisa, raw_elisa_well_or_row_id="WELL-A1"), d3a_ok_lots[2]]})["failures"], "G43_d3a_overlapping_elisa_source_row_fails")
@@ -18752,7 +18832,7 @@ def run_wave7_gate_self_tests() -> dict[str, Any]:
     _r_d1_dead = evaluate_gate43_cellgemma_guardrails_and_pilots(_g43_dead)
     chk(_r_d1_dead["verdict"] == "HOLD" and "HOLD_CHECK_D1_UNRESPONSIVE_RETAINED_T3_CONTROL" in _r_d1_dead["holds"] and _r_d1_dead["adoption_authority"] is False, "G43_d1_unresponsive_retained_t3_control_holds")
     # 12. Check D-2 valid measured 0.0x Ki-67/EdU proliferation PASSES cleanly (not rejected as missing)!
-    chk(evaluate_gate43_cellgemma_guardrails_and_pilots({**g43_full_a, "check_d2_per_lot_records": [_mk_d2_lot(1, ki67=0.0, edu=0.0), _mk_d2_lot(2), _mk_d2_lot(3)]})["verdict"] == "PASS_DESCRIPTIVE_PILOT_ZERO_ODDS_GY037_WARN_RETAINED", "G43_d2_measured_zero_prolif_passes")
+    chk(held_only_for_geometry(evaluate_gate43_cellgemma_guardrails_and_pilots({**g43_full_a, "check_d2_per_lot_records": [_mk_d2_lot(1, ki67=0.0, edu=0.0), _mk_d2_lot(2), _mk_d2_lot(3)]})), "G43_d2_measured_zero_prolif_passes")
 
 
     # ========================================================================
@@ -19708,11 +19788,11 @@ def run_wave7_gate_self_tests() -> dict[str, Any]:
     _f_cat: list[str] = []; _h_cat: list[str] = []
     _validate_gate31_quantitative({**g31_x, "day7_catalase_retention_l95_pct": 115.0, "pre_cure_catalase_load_iu_333cm2": 75000.0}, require_coating_stability=True, fails=_f_cat, holds=_h_cat, prefix="REM04")
     _f_fix: list[str] = []; _h_fix: list[str] = []
-    _validate_gate31_quantitative({**g31_x, "reconciled_slab_geometry_mode": "FIXED_350UM_2X105UM_BANDS", "po2_trace": {**g31_x["po2_trace"], "reconciled_slab_geometry_mode": "FIXED_350UM_2X105UM_BANDS", "measurement_coordinate_z_um": -87.5}}, require_coating_stability=True, fails=_f_fix, holds=_h_fix, prefix="REM04")
+    _validate_gate31_quantitative({**g31_x, "product_route_id": "ROUTE_1_CAO2_350UM_COMPRESSED_PLANAR_BARRIER", "reconciled_slab_geometry_mode": "FIXED_350UM_2X105UM_BANDS", "po2_trace": {**g31_x["po2_trace"], "reconciled_slab_geometry_mode": "FIXED_350UM_2X105UM_BANDS", "measurement_coordinate_z_um": -87.5}}, require_coating_stability=True, fails=_f_fix, holds=_h_fix, prefix="REM04")
     chk(
         "FAIL_REM04_GATE31_CATALASE_RETENTION_BELOW_73800IU_OR_70PCT" in _f_cat
         and "FAIL_REM04_GATE31_DAY14_CATALASE_EXCEEDS_PRECURE_LOAD" in _f_cat
-        and _f_fix == [] and _h_fix == [],
+        and _f_fix == [] and _h_fix == ["HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"],
         "REM04_g31_catalase_bounds_and_fixed350_parity",
     )
 

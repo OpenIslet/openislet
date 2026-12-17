@@ -74,7 +74,7 @@ def test_03_cli_evaluate_lot_exit_codes_and_strict_json_rejection(tmp_path: Path
     sc = json.loads(SIDE_CONTRACT_PATH.read_text(encoding="utf-8"))
     passing_lot = mod.build_reference_passing_gate44_lot()
 
-    # Exit 0 on passing Route 1 lot
+    # A valid trace does not clear the geometry hold
     p_pass = tmp_path / "pass.json"
     p_pass.write_text(json.dumps(passing_lot), encoding="utf-8")
     r_pass = subprocess.run(
@@ -83,10 +83,10 @@ def test_03_cli_evaluate_lot_exit_codes_and_strict_json_rejection(tmp_path: Path
         text=True,
         check=False,
     )
-    assert r_pass.returncode == 0
+    assert r_pass.returncode == 2
     out_pass = json.loads(r_pass.stdout)
-    assert out_pass["verdict"] == "PASS_GATE_44_PO2_EXCURSION_CADENCE"
-    assert out_pass["release_authorizing"] is True
+    assert out_pass["holds"] == ["HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"]
+    assert out_pass["release_authorizing"] is False
 
     # Exit 2 on coarse daily sampling (64 h / 0.80x decimation)
     coarse_lot = dict(passing_lot)
@@ -431,7 +431,8 @@ def test_08_r2_oxy_01_multisite_rounding_both_boundaries_and_directions() -> Non
     r_15_dn = mod.evaluate_gate44_po2_excursion_cadence(
         _mk_ms([15.50004] * n_pts, [15.49996] * n_pts, 0.0, 15.0), sc, run_gate31_co_check=True
     )
-    assert r_15_dn["exit_code"] == 0 and r_15_dn["release_authorizing"] is True
+    assert r_15_dn["exit_code"] == 2 and r_15_dn["release_authorizing"] is False
+    assert r_15_dn["holds"] == ["HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"]
 
     raw_10_dn = [17.0] * n_pts
     raw_10_dn[36] = 10.50004
@@ -440,4 +441,5 @@ def test_08_r2_oxy_01_multisite_rounding_both_boundaries_and_directions() -> Non
     r_10_dn = mod.evaluate_gate44_po2_excursion_cadence(
         _mk_ms(raw_10_dn, sub_10_dn, 2.0, 10.0), sc, run_gate31_co_check=True
     )
-    assert r_10_dn["exit_code"] == 0 and r_10_dn["release_authorizing"] is True
+    assert r_10_dn["exit_code"] == 2 and r_10_dn["release_authorizing"] is False
+    assert r_10_dn["holds"] == ["HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"]

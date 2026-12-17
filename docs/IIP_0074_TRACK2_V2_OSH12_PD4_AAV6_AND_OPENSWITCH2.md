@@ -131,6 +131,8 @@ To retire bacterial `GyrB-MLKL(4HB)` / `GSDMD(N)` / `eDHFR(DD)` candidates (whic
 
 ### 3.1 Unanimous 3-Engine Structural Matrix (`Apo`, `+4-OHT`, & Active `(2× + 2× OHT)` Biological Homodimer)
 
+**Scope of verification.** The public WS5A identity checks under W6 verify two translations. The private three-engine predictions (48 pocket observations across 24 homodimer samples) and 5.0 ns GPU simulations are reported only. The per-sample records and trajectories are unavailable for public replay. The reported dimer centre distances below (25.06 and 24.48 Å) also remain unreproduced, with the original atom selection unspecified. Comparing each centre with its transformed copy (`3ERT` BIOMT2, `2J30` BIOMT3, all ATOM chains, blank or A alternate locations) gives 26.58/24.57 Å using only Cα, 26.55/24.81 Å weighting all atoms equally and 26.51/24.75 Å weighting by atom mass.
+
 *(Crystal benchmarks: `3ERT` `ERα LBD + 4-OHT` [`E353 2.42 Å`, `R394 3.03 Å`, `F404 3.75 Å`, `BIOMT2` homodimer COM `25.06 Å`] and `2J30` active `CASP3` [`His121–Cys163 Cα 6.11 Å`, `NE2–SG 7.88 Å`, `BIOMT3` active `(p17/p12)₂` dimer COM `24.48 Å`, trans `Asp180` `23.57 Å`].)*
 
 | Construct & State | Engine (`samples=3`) | `pTM` / `iPTM` (`A–B`) | `ER-T2` Core / **`3ERT BIOMT2` Dimer** | `CASP3` Core / **`2J30 BIOMT3` Dimer** | `His121–Cys163` (`Cα / NE2–SG`) | `OHT` Pocket (`E353/R394/F404`) | Clashes `< 2 Å` (Dom / **A–B**) / Trans `SGVD` (`D180`) |

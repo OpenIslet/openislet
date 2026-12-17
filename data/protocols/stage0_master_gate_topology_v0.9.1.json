@@ -136,6 +136,7 @@
   "gates": [
     {
       "gate_id": "GATE-5",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "FROZEN_CORE",
       "canonical_name": "OQ-012 Rare-Escape Whole-Product Suicide-Switch Gate (k=0, n_eff>=299,573,228, eta>=0.30, U95<=1e-8)",
       "source_iip": "CORE_BLUEPRINT_SEC7",
@@ -157,6 +158,7 @@
     },
     {
       "gate_id": "GENOMIC-QC-GY006",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "FROZEN_CORE",
       "canonical_name": "GY-006 Chromosomal Integrity, Structural Variant & Off-Target Genomic QC",
       "source_iip": "CORE_GY006",
@@ -179,6 +181,7 @@
     },
     {
       "gate_id": "GATE-0V",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "canonical_name": "Whole-Graft Viral Safety, Stress-State AP1903 Erasure (GY-030 5-Lineage), Composite Dual-Evaluator Release & NW-08 Calibration",
       "source_iip": "IIP-0043",
@@ -206,6 +209,7 @@
     },
     {
       "gate_id": "GATE-28",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "canonical_name": "Clinical H1 Safety Companion (BPR-19/BPR-06), Core A/B/X Mode-B CIITA Exon 5 CD64t + IL1RN & Siglec-7/-9 Comparator",
       "source_iip": "IIP-0041",
@@ -225,6 +229,7 @@
     },
     {
       "gate_id": "GATE-30",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "canonical_name": "Master 2^20 Portfolio Crosswalk & Locked Policy Option 1 Contingency Gates (Track-B ATG Cross-Reactivity)",
       "source_iip": "IIP-0042",
@@ -247,6 +252,7 @@
     },
     {
       "gate_id": "GATE-31",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "canonical_name": "Coupled PDMS-CaO2 Bead-Size, Release Half-Life, Planar P04040 Catalase Barrier, Anti-Lag O2 & Open-Sink Qualification",
       "source_iip": "IIP-0045",
@@ -266,6 +272,7 @@
     },
     {
       "gate_id": "GATE-32",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "canonical_name": "Islet-SHIELD Two-Sided Epitope/HLA Coverage Sensitivity & Fail-Closed Whole-Debris Recall Gate (Part A + Part B Deconvolution)",
       "source_iip": "IIP-0050",
@@ -285,6 +292,7 @@
     },
     {
       "gate_id": "GATE-33",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "canonical_name": "Legacy v0.8.0 hTMPK-F105Y / AZT Clinical PK, Intracellular AZT-MP/TP & Clonogenic Dynamic-Range Comparator (FORBIDDEN on Wave-6+ Arms)",
       "source_iip": "IIP-0051",
@@ -302,6 +310,7 @@
     },
     {
       "gate_id": "GATE-34",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "canonical_name": "v0.9.0 Genomic Hygiene, SafeCell-2.0 (TBP::iCasp9 + B2M-/- CDK1::HSV-TK), cHS4/CBX3 Barrier, TM-mini-FH-mono-v2 + CD59 & 6-Arm Orthogonality",
       "source_iip": "IIP-0055",
@@ -325,6 +334,7 @@
     },
     {
       "gate_id": "GATE-35",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "canonical_name": "Visceral Route-4 Omentum Candidate, Demotion of R4-SARS-Free Backup & H4-6 Ex-Vivo Metabolic Preconditioning",
       "source_iip": "IIP-0056",
@@ -344,6 +354,7 @@
     },
     {
       "gate_id": "GATE-36",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "canonical_name": "Foundry v2.0 Islet-SHIELD (GATE-45 Co-Required), Pre-Transplant InvVax, PE2max INS p.Leu82Ile & Pruned Cuff v2.0 (GATE-39 Co-Required + free_thiol_um)",
       "source_iip": "IIP-0057",
@@ -371,6 +382,7 @@
     },
     {
       "gate_id": "GATE-37",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "canonical_name": "Foundry v2.0 Two-Stage Islet-SORT v2.0, 6th Arm Z-EnSC & Master Wave-6 2^20 / 2^24 Portfolio Crosswalk",
       "source_iip": "IIP-0058",
@@ -390,6 +402,7 @@
     },
     {
       "gate_id": "GATE-38",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "canonical_name": "Five-Transgene 72-h Hypoxic ISR Joint Coverage (Exact Clopper-Pearson + Donor Clustering + f_ISR L95 >= 0.50 + iCasp9 / Autologous Design D iCasp8 + Hour-0 CD47 Ceiling)",
       "source_iip": "IIP-0059",
@@ -411,6 +424,7 @@
     },
     {
       "gate_id": "GATE-39",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "canonical_name": "Cuff Humoral Multi-Stratum Coverage, Design-A Zero-Cuff Firewall, Primed-Serum Disambiguation & DAY28 Companion Adjudication",
       "source_iip": "IIP-0060",
@@ -431,6 +445,7 @@
     },
     {
       "gate_id": "GATE-40",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "canonical_name": "Historical counterfactual only, Non-Design-A 14-Day Local Pirfenidone Anti-Fibrotic Coating Feasibility Protocol (H4; Route-1 CaO2 Delegated to GATE-44)",
       "source_iip": "IIP-0062",
@@ -451,6 +466,7 @@
     },
     {
       "gate_id": "GATE-41",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "canonical_name": "Track 1 cold-storage contingency only, Non-Design-A 10-Day Local Deucravacitinib (TYK2) IBMIR & NK Shield Protocol",
       "source_iip": "IIP-0063",
@@ -470,6 +486,7 @@
     },
     {
       "gate_id": "GATE-42",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "canonical_name": "100% Drug-Free Stage-0 Transient Comparator Protocol for GY-032 (IIP-0049 H3 Channel-C Bystander Apoptosis; Consumes GATE-45 + GATE-39)",
       "source_iip": "IIP-0064",
@@ -487,6 +504,7 @@
     },
     {
       "gate_id": "GATE-43",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "canonical_name": "Revocable Precautionary WARN Guardrails (GY-037), Matched 24-Hour T3 Pilot & Exploratory iEC F3 Protocol",
       "source_iip": "IIP-0065",
@@ -504,6 +522,7 @@
     },
     {
       "gate_id": "GATE-44",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "canonical_name": "Time-Resolved Whole-Assembly pO2 Excursion Cadence, Conservative Integration, Trace Source & Worst-Face Coordinate Gate (Wraps GATE-31/P05)",
       "source_iip": "IIP-0067",
@@ -525,6 +544,7 @@
     },
     {
       "gate_id": "GATE-45",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "canonical_name": "Gate 32 Part A Operational Unblocked Definition, Stratified On-Target Clopper-Pearson Adjudication, Enrollment Roster Binding & Source-Bound GATE-36 Bridge",
       "source_iip": "IIP-0068",
@@ -547,6 +567,7 @@
     },
     {
       "gate_id": "GATE-46",
+      "shadow_bank_policy": "OPTIONAL_MUST_AGREE",
       "gate_class": "STAGE0_COMPANION",
       "track_scope": "open_track",
       "canonical_name": "Open-Track Freedom-to-Operate (GATE-46-FTO: FTO-01..15 Legal Docket & POLY-01..06 Linear Zwitterionic Brush) & Track-2 Companion Sub-Gates (DOPEN, OHAPLO, CUFF-OPEN, CRISPR-OPEN)",
@@ -578,6 +599,7 @@
     },
     {
       "gate_id": "GATE-47",
+      "shadow_bank_policy": "OPTIONAL_MUST_AGREE",
       "gate_class": "STAGE0_COMPANION",
       "track_scope": "open_track",
       "canonical_name": "Track 2 v2 4A-OpenV3 Non-Pumped Active-O2 Hardware (WIN_A-PosG Candidate Lead Held Pending G47-02 Perifusion & G47-05 Pressure/Aviation Envelope) & 2026 Scoped FTO Sign-Off (GATE-47-4A-OPENV3, GATE-47-FTO-2026)",
@@ -602,6 +624,7 @@
     },
     {
       "gate_id": "GATE-48",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "track_scope": "open_track",
       "canonical_name": "Track 2 v2 Candidate Safe Harbors OSH-1/OSH-2, Zero-Core-CpG PD4 AAV6 4-Allele Diploid Registry & 100% Human OpenSwitch-2 Wet-Lab Qualification (GATE-48-OSH-AAV6, GATE-48-OPENSWITCH2; Pre-G48-08 Allogeneic R4-Open Held; amended IIP-0080 / DEC-162 / GY-042 additive G48-02 paired-clone reporting)",
@@ -627,6 +650,7 @@
     },
     {
       "gate_id": "GATE-49",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "track_scope": "open_track",
       "canonical_name": "Track 2 v2 CRISPR-Free OpenFokI-Het-v1 + Modular_6F_C2H2_ZFP_PreSelection Editing, Homodimer Safety & Proposed ZFN Off-Target Protocol (GATE-49-OPENFOKI-HET, GATE-49-ZFP-OFFTARGET; Strictly +0.00 pp Pre-Lab Lift; Het-v2/v3 US-Held)",
@@ -652,6 +676,7 @@
     },
     {
       "gate_id": "GATE-50",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "track_scope": "open_track",
       "canonical_name": "Track 2 v2 Earned-Only Portfolio Stratification (WS7 v2.14.0), Wave-3 Biologic Re-Entry Foundry Protocol (GY-041 Zero-Credit Enforcement) & Optional 1-Day Thymoglobuline MELD-ATG Consent Firewall (GATE-50-FOUNDRY-PROTOCOL, GATE-50-MELD-ATG-CONSENT)",
@@ -675,6 +700,7 @@
     },
     {
       "gate_id": "GATE-51",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "canonical_name": "Resting CD47 Soft-Cliff Waiver Governance (GY-018 4-Part Scope, External Trusted QA Ledger, Non-Self QP, >=3-Donor Repeat Phagocytosis & SIRPalpha/TSP-1 Screen) & Strictly Non-Waivable Macrophage Phagocytosis (<=5.0% Point & Upper95)",
       "source_iip": "IIP-0077",
@@ -693,6 +719,7 @@
     },
     {
       "gate_id": "GATE-52",
+      "shadow_bank_policy": "REQUIRED",
       "gate_class": "STAGE0_COMPANION",
       "track_scope": "open_track",
       "canonical_name": "Cloak-Free Class-I-Null Open-Arm (Open-N / O-Null-v2 & Arm-Z-Open-EP) Innate NK Cytotoxicity (Resting + IFN-gamma Primed, n >= 6 CMV-Serotyped Donors) & Strictly Non-Waivable Macrophage Phagocytosis Companion Gate (GATE-46-ONULL; GY-043 / OQ-021; +0.00 pp Live Odds)",

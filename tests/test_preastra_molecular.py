@@ -175,7 +175,22 @@ def test_exact_encoded_signal_and_single_p2a(cv, ref):
 
 
 def make_structural_fixture(tmp_path):
-    for rel in ["scripts/run_layer3_structural_binder_plane.py", "scripts/run_layer2_perturbation_and_regulatory_plane.py", "scripts/product_contract.py", "tests/test_layer2_and_layer3_planes.py", "data/extracted/layer2_regulatory_and_perturbation_atlas.json", "data/extracted/layer3_structural_verification_atlas.json", "data/extracted/ring1_atomic_effects_v0.5.jsonl", "data/constructs/islet1_scenario_a_constructs_v0.7.0.fasta", "data/raw/layer2_genomic_and_jaspar_reference.json", "data/protocols/islet1_product_definitions_v0.8.0.json"]:
+    for rel in [
+        "scripts/run_layer3_structural_binder_plane.py",
+        "scripts/run_layer2_perturbation_and_regulatory_plane.py",
+        "scripts/product_contract.py",
+        "tests/test_layer2_and_layer3_planes.py",
+        "data/extracted/layer2_regulatory_and_perturbation_atlas.json",
+        "data/extracted/layer3_structural_verification_atlas.json",
+        "data/extracted/ring1_atomic_effects_v0.5.jsonl",
+        "data/constructs/islet1_scenario_a_constructs_v0.7.0.fasta",
+        "data/constructs/islet1_design_b_complete_constructs_v0.8.0.fasta",
+        "data/constructs/islet1_locus2_ciita_modeb_comparators_v0.8.0.fasta",
+        "data/constructs/islet1_design_y_fullstack_v2_v0.8.0.fasta",
+        "data/constructs/islet1_d1b_auto_v2_v0.8.0.fasta",
+        "data/raw/layer2_genomic_and_jaspar_reference.json",
+        "data/protocols/islet1_product_definitions_v0.8.0.json",
+    ]:
         p = tmp_path / rel; p.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(ROOT / rel, p)
     shutil.copytree(ROOT / "data/structures", tmp_path / "data/structures")
     return tmp_path

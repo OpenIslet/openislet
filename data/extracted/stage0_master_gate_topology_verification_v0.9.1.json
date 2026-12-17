@@ -59,7 +59,7 @@
   "self_tests_total": 39,
   "stage0_companion_gates_verified": 25,
   "topology_path": "data/protocols/stage0_master_gate_topology_v0.9.1.json",
-  "topology_sha256": "723743cb157bf736e25e8cc85cbd01b266b06cd7e869c64b647b85bf4cb4ffac",
+  "topology_sha256": "85de5c367821ff168f7fc3a3793fc0b4c5899bcd43c00c14f4a23a5414bb3256",
   "total_arms_verified": 12,
   "wetlab_contract_sha256": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2"
 }

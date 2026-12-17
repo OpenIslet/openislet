@@ -32,6 +32,8 @@ from __future__ import annotations
 import argparse
 from collections import deque
 import hashlib
+import importlib.util
+from functools import lru_cache
 import json
 import math
 from pathlib import Path
@@ -1532,6 +1534,37 @@ def _gate31_component_passed(record: dict[str, Any]) -> bool:
     )
 
 
+def _gate0v_registry() -> dict[str, str]:
+    """Read the same two governed identity sources as the native composite."""
+    products = _load_json_strict(ROOT / "data/protocols/islet1_product_definitions_v0.8.0.json")
+    side = _load_json_strict(ROOT / "data/protocols/iip0041_abx_cd64t_il1rn_side_contract_v0.8.0.json")
+    suite = side["modeb_core_abx_ciita_exon5_suite"]
+    ids: dict[str, str] = {}
+    for product in products["products"]:
+        cid = product["product_variant_id"]
+        for name in (cid, *product.get("aliases", [])):
+            if ids.setdefault(name, cid) != cid:
+                raise ValueError("Ambiguous product alias in registry")
+    for group in ("active_wave5_go_scope_donors", "archived_hold_comparator_donors"):
+        for entry in suite[group]:
+            cid = entry["fasta_record_id"]
+            if ids.setdefault(cid, cid) != cid:
+                raise ValueError("Ambiguous product identifier in side contract")
+    return ids
+
+
+def _shadow_bank_policy(topology: dict[str, Any], errors: list[str]) -> dict[str, str]:
+    """Split slots inherit the parent rule. No missing or downgraded rules."""
+    policies = {}
+    for gate in topology["gates"]:
+        gid = gate["gate_id"]
+        expected = "OPTIONAL_MUST_AGREE" if gid in {"GATE-46", "GATE-47"} else "REQUIRED"
+        if gate.get("shadow_bank_policy") != expected or gid in policies:
+            errors.append(f"INVALID_SHADOW_BANK_POLICY_ON_{gid}")
+        policies[gid] = expected
+    return policies
+
+
 def adapt_gate_envelope(raw_receipt: dict[str, Any], topology: dict[str, Any]) -> dict[str, Any]:
     """
     Losslessly normalize any supported OpenIslet gate receipt envelope
@@ -1912,22 +1945,42 @@ def adapt_gate_envelope(raw_receipt: dict[str, Any], topology: dict[str, Any]) -
             identity_containers.append(("derived_summary.assay_identity", derived_summary["assay_identity"]))
     if fv2_ev is not None:
         identity_containers.append(("foundry_v2_gate36_evidence", fv2_ev))
-    # R2-GATES-02: Normalize native GATE-0V lot_binding (lot_id, product_variant_id -> product_id, mcb_id -> bank_id)
-    if gate_id == "GATE-0V" and isinstance(raw_receipt.get("lot_binding"), dict):
-        lb = raw_receipt["lot_binding"]
-        lb_norm: dict[str, Any] = {}
-        if "lot_id" in lb and lb["lot_id"] is not None:
-            lb_norm["lot_id"] = lb["lot_id"]
-        if "product_id" in lb and lb["product_id"] is not None:
-            lb_norm["product_id"] = lb["product_id"]
-        elif "product_variant_id" in lb and lb["product_variant_id"] is not None:
-            lb_norm["product_id"] = lb["product_variant_id"]
-        if "bank_id" in lb and lb["bank_id"] is not None:
-            lb_norm["bank_id"] = lb["bank_id"]
-        elif "mcb_id" in lb and lb["mcb_id"] is not None:
-            lb_norm["bank_id"] = lb["mcb_id"]
-        if lb_norm:
-            identity_containers.append(("lot_binding", lb_norm))
+    # Preserve each declaration independently so a preferred alias cannot
+    # hide a conflicting one. Never infer product equivalence from arm letters.
+    if "lot_binding" in raw_receipt:
+        if isinstance(raw_receipt["lot_binding"], dict):
+            identity_containers.append(("lot_binding", raw_receipt["lot_binding"]))
+        else:
+            scope_violations.append(f"{gate_id}: INVALID_LOT_BINDING")
+    if gate_id == "GATE-0V":
+        registry = _gate0v_registry()
+        open_ids = {spec["product_id"] for code, spec in topology["arm_applicability_matrix"].items()
+                    if code not in {"A", "B", "X", "Y", "D", "Z"}}
+    aliases = ("canonical_product_variant_id", "supplied_product_variant_id", "product_variant_id")
+    normalized = []
+    for name, identity in identity_containers:
+        fields = dict(identity)
+        if "mcb_id" in fields:
+            normalized.append((name + ".mcb_id", {"bank_id": fields["mcb_id"]}))
+        if gate_id == "GATE-0V":
+            for key in (*aliases, "product_id"):
+                if key not in identity:
+                    continue
+                raw = identity[key]
+                canonical = registry.get(raw) if isinstance(raw, str) else None
+                # Topology-only identifiers are allowed on bare Open shadow
+                # receipts. They are never native product variant aliases.
+                if key == "product_id" and "lot_binding" not in raw_receipt and isinstance(raw, str) and raw in open_ids:
+                    canonical = raw
+                if not canonical or (key == "canonical_product_variant_id" and raw != canonical):
+                    scope_violations.append(f"{gate_id}: INVALID_PRODUCT_VARIANT_IN_{name}.{key} ({raw!r})")
+                    fields.pop(key, None)
+                elif key == "product_id":
+                    fields[key] = canonical
+                else:
+                    normalized.append((name + "." + key, {"product_id": canonical}))
+        normalized.append((name, fields))
+    identity_containers = normalized
 
     resolved_identities: dict[str, str] = {}
     for id_field in ("lot_id", "product_id", "bank_id", "evidence_tier"):
@@ -1952,6 +2005,29 @@ def adapt_gate_envelope(raw_receipt: dict[str, Any], topology: dict[str, Any]) -
     lot_id = resolved_identities["lot_id"]
     product_id = resolved_identities["product_id"]
     bank_id = resolved_identities["bank_id"]
+
+    # Handoff evidence may contradict the receipt but cannot fill in a
+    # missing parent identity. Check only fields belonging to this lot.
+    linked = ("live_gate32_debris_recall_record", "gate39_cuff_stratum_coverage_record")
+    if gate_id == "GATE-0V":
+        linked += ("legacy_result_summary", "gate0v_result_summary")
+    for label in linked:
+        linked_record = normalized_payload.get(label)
+        if not isinstance(linked_record, dict):
+            continue
+        pending = [(label, linked_record)]
+        while pending:
+            path, block = pending.pop()
+            for key in ("bank_id", "mcb_id"):
+                if key in block and (not bank_id or block[key] != bank_id):
+                    scope_violations.append(f"{gate_id}: CONFLICTING_BANK_ID_IN_{path}.{key}")
+            if gate_id == "GATE-0V":
+                for key in (*aliases, "resolved_product_variant_id", "product_id"):
+                    if key in block and (not isinstance(block[key], str) or registry.get(block[key]) != product_id):
+                        scope_violations.append(f"{gate_id}: CONFLICTING_PRODUCT_ID_IN_{path}.{key}")
+            for key in ("source_assay_identity", "assay_identity", "derived_summary", "lot_binding"):
+                if isinstance(block.get(key), dict):
+                    pending.append((path + "." + key, block[key]))
 
     if gate_id == "GATE-51" and any_passing_decision:
         scope_violations.extend(
@@ -2037,6 +2113,8 @@ def adapt_gate_envelope(raw_receipt: dict[str, Any], topology: dict[str, Any]) -
     # HIGH-04 + HIGH-12 + S2-HIGH-02: Enforce release_authorizing, promotion_authorized, physical_qualification_complete, modeled_qualification_only
     if gate_id == "GATE-31" and any_passing_decision and not _gate31_component_passed(raw_receipt):
         scope_violations.append("GATE-31: DEC134_COMPONENT_QUALIFICATION_NOT_CONFIRMED")
+    if gate_id == "GATE-44" and any_passing_decision and raw_receipt.get("p05_lot_id_provenance") != "EXPLICIT":
+        scope_violations.append("GATE-44: P05_LOT_BINDING_NOT_EXPLICIT")
     claimed_release = raw_receipt.get("release_authorizing")
     if "release_authorizing" in raw_receipt and not isinstance(claimed_release, bool):
         scope_violations.append(f"{gate_id}: release_authorizing must be strict bool")
@@ -2675,6 +2753,35 @@ def compute_required_gates(
     }
 
 
+@lru_cache(maxsize=1)
+def _trace_verifier() -> Any:
+    path = ROOT / "scripts" / "verify_iip0067_po2_excursion_cadence_gate.py"
+    spec = importlib.util.spec_from_file_location("master_gate44_replay", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("Missing Gate 44 replay verifier")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _gate44_trace_matches(diag: Any, lot: Any, arm: Any) -> bool:
+    """Require a versioned exact replay. Old rounded digests remain diagnostic only."""
+    if not isinstance(diag, dict):
+        return False
+    payload, metrics = diag.get("trace_replay"), diag.get("trace_metrics")
+    if not isinstance(payload, dict) or not isinstance(metrics, dict):
+        return False
+    if (payload.get("lot_id") != lot or payload.get("p05_lot_id") != lot
+            or payload.get("design_family") != arm or metrics.get("trace_digest_version") != "GATE44_TRACE_V2"):
+        return False
+    try:
+        result = _trace_verifier().evaluate_gate44_po2_excursion_cadence(payload, run_gate31_co_check=False)
+        return (result["verdict"] == "PASS_GATE_44_DIAGNOSTIC_TRACE_ONLY"
+                and _canonical_json(result["diagnostics"]["trace_metrics"]) == _canonical_json(metrics))
+    except (ValueError, TypeError, KeyError, OverflowError):
+        return False
+
+
 def evaluate_release_bundle(
     bundle: dict[str, Any], topology: dict[str, Any], *, historical_replay: bool = False,
 ) -> dict[str, Any]:
@@ -2715,6 +2822,15 @@ def evaluate_release_bundle(
 
     hard_violations: list[str] = []
     hold_reasons: list[str] = []
+    bank_policy = _shadow_bank_policy(topology, hard_violations)
+    banks = [bundle[k] for k in ("bank_id", "mcb_id") if k in bundle]
+    bank_id = _clean_str(banks[0]) if banks else ""
+    if not bank_id:
+        hard_violations.append("MISSING_BUNDLE_BANK_ID")
+    if any(not isinstance(b, str) or not b or b.strip() != b for b in banks):
+        hard_violations.append("INVALID_BUNDLE_BANK_ID")
+    if any(b != bank_id for b in banks):
+        hard_violations.append("CONFLICTING_BUNDLE_BANK_ID_ALIASES")
     if historical_replay is True:
         hold_reasons.append("DEC154_HISTORICAL_REPLAY_ONLY")
 
@@ -2868,6 +2984,15 @@ def evaluate_release_bundle(
             adapted_by_gate[gid] = adapted
 
         hard_violations.extend(adapted["scope_violations"])
+
+        if gid not in bank_policy:
+            hard_violations.append(f"MISSING_SHADOW_BANK_POLICY_ON_{slot_key}")
+        if not adapted["bank_id"] and bank_policy.get(gid) != "OPTIONAL_MUST_AGREE":
+            hard_violations.append(f"MISSING_BANK_ID_ON_{slot_key}")
+        elif adapted["bank_id"] and adapted["bank_id"] != bank_id:
+            hard_violations.append(
+                f"CROSS_BANK_MISMATCH_ON_{slot_key}: bundle_bank={bank_id!r} vs receipt_bank={adapted['bank_id']!r}"
+            )
 
         # Lot and product identity binding across every receipt
         if lot_id and adapted["lot_id"] and adapted["lot_id"] != lot_id:
@@ -3032,6 +3157,10 @@ def evaluate_release_bundle(
             hard_violations.append("WRAPPED_GATE_BYPASS: GATE-31 submitted without mandatory GATE-44 wrapper")
         else:
             p44 = adapted_by_gate["GATE-44"]["normalized_payload"]
+            if p44.get("p05_lot_id_provenance") != "EXPLICIT":
+                hard_violations.append("GATE44_P05_LOT_BINDING_NOT_EXPLICIT")
+            if not _gate44_trace_matches(p44.get("diagnostics"), lot_id, arm_code):
+                hard_violations.append("GATE44_TRACE_REPLAY_MISSING_OR_INCONSISTENT")
             exec_ok = (
                 p44.get("gate31_co_check_executed") is True
                 and p44.get("gate31_co_check_passed") is True
@@ -3446,6 +3575,7 @@ def evaluate_release_bundle(
             "observed_scope": disposition_source[dk]["observed_scope"],
             "evidence_tier": disposition_source[dk]["evidence_tier"],
             "primary_digest": disposition_source[dk]["primary_digest"],
+            "bank_id": disposition_source[dk]["bank_id"],
         }
         for dk in sorted(disposition_source)
     }
@@ -3469,6 +3599,7 @@ def evaluate_release_bundle(
         "authority_scope": "SHADOW_DIAGNOSTIC_ONLY",
         "live_odds_delta_pp": 0.0,
         "lot_id": lot_id,
+        "bank_id": bank_id,
         "arm_code": arm_code,
         "product_id": product_id,
         "route_id": route_id,
@@ -3587,6 +3718,14 @@ def _mk_gate_receipt(
         rec["gate31_co_check_passed"] = True
         rec["run_gate31_co_check"] = True
         rec["p05_lot_id"] = lot_id
+        rec["p05_lot_id_provenance"] = "EXPLICIT"
+        # This is a synthetic topology fixture, never a physical qualification.
+        verifier = _trace_verifier()
+        trace_control = verifier.build_reference_passing_gate44_lot()
+        trace_control.update(lot_id=lot_id, p05_lot_id=lot_id, design_family="X" if "DESIGN_X" in product_id else "A")
+        trace_control["po2_trace"]["lot_id"] = lot_id
+        control = verifier.evaluate_gate44_po2_excursion_cadence(trace_control, run_gate31_co_check=False)
+        rec["diagnostics"] = {k: control["diagnostics"][k] for k in ("trace_replay", "trace_metrics")}
         rec["gate31_lot_id"] = lot_id
     elif gate_id in MANDATORY_TRACKB_GATES:
         rec["trackb_atg_triggered"] = False
@@ -3755,7 +3894,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
                     "evidence_tier": "AUTHENTICATED_ARCHIVED_WETLAB",
                 }
         ev = evaluate_release_bundle(
-            {"lot_id": lot, "arm_code": arm, "product_id": pid, "route_id": rt, "optional_modules": mods, "gate_receipts": g_recs},
+            {"lot_id": lot, "arm_code": arm, "product_id": pid, "route_id": rt, "optional_modules": mods, "bank_id": f"BANK-{pid[:12]}", "gate_receipts": g_recs},
             topology,
         )
         ok = (
@@ -3769,7 +3908,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
 
         # Order-invariance test on reversed receipts
         ev_rev = evaluate_release_bundle(
-            {"lot_id": lot, "arm_code": arm, "product_id": pid, "route_id": rt, "optional_modules": list(reversed(mods)), "gate_receipts": list(reversed(g_recs))},
+            {"lot_id": lot, "arm_code": arm, "product_id": pid, "route_id": rt, "optional_modules": list(reversed(mods)), "bank_id": f"BANK-{pid[:12]}", "gate_receipts": list(reversed(g_recs))},
             topology,
         )
         _rec(f"02_arm_{arm}_reordered_invariant", ev_rev["bundle_evaluation_sha256"] == ev["bundle_evaluation_sha256"])
@@ -3782,7 +3921,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
             "product_id": "ISLET1_DESIGN_A_V080_REF ",
             "route_id": "R1",
             "optional_modules": ["CUFF_V2"],
-            "gate_receipts": [_mk_gate_receipt("GATE-39", "LOT-A-BAD", "ISLET1_DESIGN_A_V080_REF")],
+            "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": [_mk_gate_receipt("GATE-39", "LOT-A-BAD", "ISLET1_DESIGN_A_V080_REF")],
         },
         topology,
     )
@@ -3798,7 +3937,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
     dup_recs = [_mk_gate_receipt(g, "LOT-DUP", "ISLET1_DESIGN_A_V080_REF") for g in req_a]
     dup_recs.append(_mk_gate_receipt("GATE-38", "LOT-DUP", "ISLET1_DESIGN_A_V080_REF"))
     ev_dup = evaluate_release_bundle(
-        {"lot_id": "LOT-DUP", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": dup_recs},
+        {"lot_id": "LOT-DUP", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": dup_recs},
         topology,
     )
     _rec("04_duplicate_gate_receipt_rejected", any("DUPLICATE_GATE_RECEIPT_REJECTED" in v for v in ev_dup["hard_violations"]))
@@ -3807,7 +3946,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
     cross_recs = [_mk_gate_receipt(g, "LOT-GOOD", "ISLET1_DESIGN_A_V080_REF") for g in req_a]
     cross_recs[0]["lot_id"] = "LOT-SPOOFED"
     ev_cross = evaluate_release_bundle(
-        {"lot_id": "LOT-GOOD", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": cross_recs},
+        {"lot_id": "LOT-GOOD", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": cross_recs},
         topology,
     )
     _rec("05_cross_lot_laundering_rejected", any("CROSS_LOT_MISMATCH" in v for v in ev_cross["hard_violations"]))
@@ -3815,7 +3954,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
     # 10. Interrupted bundle (missing required gate) yields SHADOW_HOLD
     part_recs = [_mk_gate_receipt(g, "LOT-PART", "ISLET1_DESIGN_A_V080_REF") for g in req_a if g != "GATE-38"]
     ev_part = evaluate_release_bundle(
-        {"lot_id": "LOT-PART", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": part_recs},
+        {"lot_id": "LOT-PART", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": part_recs},
         topology,
     )
     _rec(
@@ -3831,7 +3970,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
             r["run_gate31_co_check"] = False
             r["component_scope"] = "DIAGNOSTIC_TRACE_ONLY"
     ev_diag = evaluate_release_bundle(
-        {"lot_id": "LOT-DIAG", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": diag_recs},
+        {"lot_id": "LOT-DIAG", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": diag_recs},
         topology,
     )
     _rec(
@@ -3845,7 +3984,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
     y_g33 = [_mk_gate_receipt(g, "LOT-Y-G33", "ISLET1_DESIGN_Y_V3") for g in req_y]
     y_g33.append(_mk_gate_receipt("GATE-33", "LOT-Y-G33", "ISLET1_DESIGN_Y_V3", scope="LEGACY_V080_COMPARATOR_ONLY"))
     ev_g33 = evaluate_release_bundle(
-        {"lot_id": "LOT-Y-G33", "arm_code": "Y", "product_id": "ISLET1_DESIGN_Y_V3", "route_id": "R3P", "gate_receipts": y_g33},
+        {"lot_id": "LOT-Y-G33", "arm_code": "Y", "product_id": "ISLET1_DESIGN_Y_V3", "route_id": "R3P", "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": y_g33},
         topology,
     )
     _rec(
@@ -3857,7 +3996,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
     # 13. Synthetic fixture scope laundering blocked (cannot claim release_authorizing=True)
     syn_recs = [_mk_gate_receipt(g, "LOT-SYN", "ISLET1_DESIGN_A_V080_REF", tier="SYNTHETIC_FIXTURE", extra={"release_authorizing": True}) for g in req_a]
     ev_syn = evaluate_release_bundle(
-        {"lot_id": "LOT-SYN", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": syn_recs},
+        {"lot_id": "LOT-SYN", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": syn_recs},
         topology,
     )
     _rec("09_synthetic_scope_promotion_blocked", any("SCOPE_PROMOTION_BLOCKED" in v for v in ev_syn["hard_violations"]))
@@ -3869,7 +4008,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         if r["gate_id"] == "GATE-45":
             r["trackb_atg_triggered"] = True
     ev_tb = evaluate_release_bundle(
-        {"lot_id": "LOT-TB", "arm_code": "B", "product_id": "ISLET1_DESIGN_B_V090", "route_id": "R2", "optional_modules": ["SHIELD"], "gate_receipts": tb_recs},
+        {"lot_id": "LOT-TB", "arm_code": "B", "product_id": "ISLET1_DESIGN_B_V090", "route_id": "R2", "optional_modules": ["SHIELD"], "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": tb_recs},
         topology,
     )
     _rec("10_trackb_atg_firewall_enforced", any("TRACKB_ATG_FIREWALL_VIOLATION_ON_GATE-45" in v for v in ev_tb["hard_violations"]))
@@ -3877,7 +4016,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
     # 15. Legacy GATE-32 submitted without GATE-45 blocked
     no45_recs = [_mk_gate_receipt(g, "LOT-NO45", "ISLET1_DESIGN_B_V090") for g in req_b if g != "GATE-45"]
     ev_no45 = evaluate_release_bundle(
-        {"lot_id": "LOT-NO45", "arm_code": "B", "product_id": "ISLET1_DESIGN_B_V090", "route_id": "R2", "optional_modules": ["SHIELD"], "gate_receipts": no45_recs},
+        {"lot_id": "LOT-NO45", "arm_code": "B", "product_id": "ISLET1_DESIGN_B_V090", "route_id": "R2", "optional_modules": ["SHIELD"], "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": no45_recs},
         topology,
     )
     _rec("11_legacy_gate32_without_gate45_blocked", any("WRAPPED_GATE_BYPASS" in v for v in ev_no45["hard_violations"]))
@@ -3911,7 +4050,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
             "product_id": "ISLET1_DESIGN_A_V080_REF",
             "route_id": "R1",
             "optional_modules": "CUFF_V2",
-            "gate_receipts": [_mk_gate_receipt(g, "LOT-A-STRMOD", "ISLET1_DESIGN_A_V080_REF") for g in req_a],
+            "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": [_mk_gate_receipt(g, "LOT-A-STRMOD", "ISLET1_DESIGN_A_V080_REF") for g in req_a],
         },
         topology,
     )
@@ -3931,7 +4070,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
     evil_recs[0]["verdict"] = "FAIL_HARD_STOP"
     evil_recs[0]["pass"] = False
     ev_evil = evaluate_release_bundle(
-        {"lot_id": "LOT-EVIL", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": evil_recs},
+        {"lot_id": "LOT-EVIL", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": evil_recs},
         topology,
     )
     _rec(
@@ -3951,7 +4090,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         if r["gate_id"] == "GATE-45":
             r["part_a_on_target_unblocked_u95"] = -0.05
     ev_b_bad = evaluate_release_bundle(
-        {"lot_id": "LOT-B-BADHO", "arm_code": "B", "product_id": "ISLET1_DESIGN_B_V090", "route_id": "R2", "optional_modules": ["SHIELD", "CUFF_V2"], "gate_receipts": b_bad_recs},
+        {"lot_id": "LOT-B-BADHO", "arm_code": "B", "product_id": "ISLET1_DESIGN_B_V090", "route_id": "R2", "optional_modules": ["SHIELD", "CUFF_V2"], "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": b_bad_recs},
         topology,
     )
     _rec(
@@ -3981,6 +4120,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         {
             "gate_id": "GATE-44",
             "lot_id": "LOT-G44-REAL",
+            "bank_id": "BANK-ISLET1_DESIG",
             "product_id": "ISLET1_DESIGN_A_V080_REF",
             "verdict": "PASS_GATE_44_PO2_EXCURSION_CADENCE",
             "component_scope": "COUPLED_GATE31_AND_GATE44_RELEASE",
@@ -3988,6 +4128,8 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
             "gate31_co_check_executed": True,
             "gate31_co_check_passed": True,
             "p05_lot_id": "LOT-G44-REAL",
+            "p05_lot_id_provenance": "EXPLICIT",
+            "diagnostics": _mk_gate_receipt("GATE-44", "LOT-G44-REAL", "ISLET1_DESIGN_A_V080_REF")["diagnostics"],
             "gate31_lot_id": "LOT-G44-REAL",
             "exit_code": 0,
             "evidence_tier": "AUTHENTICATED_ARCHIVED_WETLAB",
@@ -3995,7 +4137,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         }
     )
     ev_g44_real = evaluate_release_bundle(
-        {"lot_id": "LOT-G44-REAL", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": g44_real_recs},
+        {"lot_id": "LOT-G44-REAL", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": g44_real_recs},
         topology,
     )
     _rec(
@@ -4012,6 +4154,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
             "decision_id": "DEC-159",
             "iip_id": "IIP-0077",
             "lot_id": "LOT-G51-REAL",
+            "bank_id": "BANK-ISLET1_DESIG",
             "product_id": "ISLET1_DESIGN_A_V080_REF",
             "observation_sha256": _sha256_bytes(b"real-g51-lot"),
             "verdict": "PASS_GATE51_GOVERNED_CD47_SOFT_CLIFF_WAIVER",
@@ -4042,7 +4185,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         }
     )
     ev_g51_real = evaluate_release_bundle(
-        {"lot_id": "LOT-G51-REAL", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": g51_real_recs},
+        {"lot_id": "LOT-G51-REAL", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": g51_real_recs},
         topology,
     )
     _rec(
@@ -4077,7 +4220,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         }
     )
     ev_g51_bad = evaluate_release_bundle(
-        {"lot_id": "LOT-G51-BAD", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": g51_bad_recs},
+        {"lot_id": "LOT-G51-BAD", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": g51_bad_recs},
         topology,
     )
     _rec(
@@ -4107,7 +4250,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         )
     )
     ev_s2a = evaluate_release_bundle(
-        {"lot_id": "LOT-S2A", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": g51_s2a},
+        {"lot_id": "LOT-S2A", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": g51_s2a},
         topology,
     )
 
@@ -4124,7 +4267,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         )
     )
     ev_s2b = evaluate_release_bundle(
-        {"lot_id": "LOT-S2B", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": g51_s2b},
+        {"lot_id": "LOT-S2B", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": g51_s2b},
         topology,
     )
 
@@ -4150,7 +4293,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         )
     )
     ev_s2c = evaluate_release_bundle(
-        {"lot_id": "LOT-S2C", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": g51_s2c},
+        {"lot_id": "LOT-S2C", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": g51_s2c},
         topology,
     )
 
@@ -4180,7 +4323,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         )
     )
     ev_s2d = evaluate_release_bundle(
-        {"lot_id": "LOT-S2D", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": g51_s2d},
+        {"lot_id": "LOT-S2D", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": g51_s2d},
         topology,
     )
     _rec(
@@ -4215,11 +4358,11 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         o_req = compute_required_gates(topology, arm_code=o_arm, route_id=o_rt)["required_gates"]
         o_recs = [_mk_gate_receipt(g, o_lot, o_pid, route_id=o_rt) for g in o_req]
         ev_o = evaluate_release_bundle(
-            {"lot_id": o_lot, "arm_code": o_arm, "product_id": o_pid, "route_id": o_rt, "gate_receipts": o_recs},
+            {"lot_id": o_lot, "arm_code": o_arm, "product_id": o_pid, "route_id": o_rt, "bank_id": f"BANK-{o_pid[:12]}", "gate_receipts": o_recs},
             topology,
         )
         ev_o_rev = evaluate_release_bundle(
-            {"lot_id": o_lot, "arm_code": o_arm, "product_id": o_pid, "route_id": o_rt, "gate_receipts": list(reversed(o_recs))},
+            {"lot_id": o_lot, "arm_code": o_arm, "product_id": o_pid, "route_id": o_rt, "bank_id": f"BANK-{o_pid[:12]}", "gate_receipts": list(reversed(o_recs))},
             topology,
         )
         _rec(
@@ -4257,7 +4400,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
             "product_id": "D-Open-v2",
             "route_id": "4A-OpenV3",
             "optional_modules": ["MELD_ATG_THYMOGLOBULINE"],
-            "gate_receipts": dual_recs,
+            "bank_id": "BANK-D-Open-v2", "gate_receipts": dual_recs,
         },
         topology,
     )
@@ -4268,7 +4411,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
             "product_id": "D-Open-v2",
             "route_id": "4A-OpenV3",
             "optional_modules": ["MELD_ATG_THYMOGLOBULINE"],
-            "gate_receipts": list(reversed(dual_recs)),
+            "bank_id": "BANK-D-Open-v2", "gate_receipts": list(reversed(dual_recs)),
         },
         topology,
     )
@@ -4291,7 +4434,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         if r["gate_id"] == "GATE-46":
             r["kyoto_cira_licence_executed"] = False
     ev_c_nolic = evaluate_release_bundle(
-        {"lot_id": "LOT-C-NOLIC", "arm_code": "Open-C", "product_id": "X-Open-v2", "route_id": "R3P-Open", "gate_receipts": c_nolic_recs},
+        {"lot_id": "LOT-C-NOLIC", "arm_code": "Open-C", "product_id": "X-Open-v2", "route_id": "R3P-Open", "bank_id": "BANK-X-Open-v2", "gate_receipts": c_nolic_recs},
         topology,
     )
     req_s_open = compute_required_gates(topology, arm_code="Open-S", route_id="R4-Open")["required_gates"]
@@ -4305,13 +4448,13 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
             r["pre_gate49_editor_lift_pp"] = 1.5
     s_bad_recs.append(_mk_gate_receipt("GATE-41", "LOT-S-BAD", "D-Open-v2"))
     ev_s_bad = evaluate_release_bundle(
-        {"lot_id": "LOT-S-BAD", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "R4-Open", "gate_receipts": s_bad_recs},
+        {"lot_id": "LOT-S-BAD", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "R4-Open", "bank_id": "BANK-D-Open-v2", "gate_receipts": s_bad_recs},
         topology,
     )
     a_t2_recs = [_mk_gate_receipt(g, "LOT-A-T2", "ISLET1_DESIGN_A_V080_REF") for g in req_a]
     a_t2_recs.append(_mk_gate_receipt("GATE-46", "LOT-A-T2", "ISLET1_DESIGN_A_V080_REF"))
     ev_a_t2 = evaluate_release_bundle(
-        {"lot_id": "LOT-A-T2", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "gate_receipts": a_t2_recs},
+        {"lot_id": "LOT-A-T2", "arm_code": "A", "product_id": "ISLET1_DESIGN_A_V080_REF", "route_id": "R1", "bank_id": "BANK-ISLET1_DESIG", "gate_receipts": a_t2_recs},
         topology,
     )
     _rec(
@@ -4333,7 +4476,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
     req_n_g52 = compute_required_gates(topology, arm_code="Open-N", route_id="R2-Open")["required_gates"]
     n_missing_g52_recs = [_mk_gate_receipt(g, "LOT-N-NO52", "O-Null-v2", route_id="R2-Open") for g in req_n_g52 if g != "GATE-52"]
     ev_n_no52 = evaluate_release_bundle(
-        {"lot_id": "LOT-N-NO52", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "gate_receipts": n_missing_g52_recs},
+        {"lot_id": "LOT-N-NO52", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "bank_id": "BANK-O-Null-v2", "gate_receipts": n_missing_g52_recs},
         topology,
     )
     n_sub_g52_recs = [_mk_gate_receipt(g, "LOT-N-SUB52", "O-Null-v2", route_id="R2-Open") for g in req_n_g52 if g != "GATE-52"]
@@ -4341,7 +4484,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
     g52_sub_rec.pop("gate_id")
     n_sub_g52_recs.append(g52_sub_rec)
     ev_n_sub52 = evaluate_release_bundle(
-        {"lot_id": "LOT-N-SUB52", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "gate_receipts": n_sub_g52_recs},
+        {"lot_id": "LOT-N-SUB52", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "bank_id": "BANK-O-Null-v2", "gate_receipts": n_sub_g52_recs},
         topology,
     )
     n_bad_g52_recs = [_mk_gate_receipt(g, "LOT-N-BAD52", "O-Null-v2", route_id="R2-Open") for g in req_n_g52]
@@ -4360,7 +4503,7 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
             r["live_odds_delta_pp"] = 5.0
             r.pop("gy043_auto_revoked", None)
     ev_n_bad52 = evaluate_release_bundle(
-        {"lot_id": "LOT-N-BAD52", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "gate_receipts": n_bad_g52_recs},
+        {"lot_id": "LOT-N-BAD52", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "bank_id": "BANK-O-Null-v2", "gate_receipts": n_bad_g52_recs},
         topology,
     )
     n_cmv_bad52_recs = [_mk_gate_receipt(g, "LOT-N-CMV52", "O-Null-v2", route_id="R2-Open") for g in req_n_g52]
@@ -4370,13 +4513,13 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
             r["nk_cmv_pos_donors"] = 2
             r["nk_cmv_neg_donors"] = 2
     ev_n_cmv52 = evaluate_release_bundle(
-        {"lot_id": "LOT-N-CMV52", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "gate_receipts": n_cmv_bad52_recs},
+        {"lot_id": "LOT-N-CMV52", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "bank_id": "BANK-O-Null-v2", "gate_receipts": n_cmv_bad52_recs},
         topology,
     )
     s_forb_g52_recs = [_mk_gate_receipt(g, "LOT-S-FORB52", "D-Open-v2", route_id="R4-Open") for g in req_s_open]
     s_forb_g52_recs.append(_mk_gate_receipt("GATE-52", "LOT-S-FORB52", "D-Open-v2"))
     ev_s_forb52 = evaluate_release_bundle(
-        {"lot_id": "LOT-S-FORB52", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "R4-Open", "gate_receipts": s_forb_g52_recs},
+        {"lot_id": "LOT-S-FORB52", "arm_code": "Open-S", "product_id": "D-Open-v2", "route_id": "R4-Open", "bank_id": "BANK-D-Open-v2", "gate_receipts": s_forb_g52_recs},
         topology,
     )
     _rec(
@@ -4417,6 +4560,7 @@ def verify_topology_integrity(repo_root: Path = ROOT) -> dict[str, Any]:
     _validate_strict_finite_json(topology, "topology")
 
     errors: list[str] = []
+    _shadow_bank_policy(topology, errors)
     gov = topology["governance_mode"]
     inv = topology["release_wide_registry_invariants"]
 

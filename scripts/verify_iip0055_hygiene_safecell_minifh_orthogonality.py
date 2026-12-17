@@ -285,7 +285,7 @@ SUPPORTING_VERIFIED_PMIDS: List[str] = [
     "25605798",  # Muller-Kuller U et al. 2015 NAR (Minimal 0.7 kb [674-bp tested fragment] CBX3-proximal A2UCOE anti-silencing)
     "12449965",  # NIH ORI Notice NOT-OD-01-040 linked to PMID:11242052 Fig. 2b
     "12449950",  # NIH ORI Notice NOT-OD-01-046 linked to PMID:11242052 Fig. 2b
-    "35795779",  # Wunderlich S et al. 2022 Mol Ther Methods Clin Dev (0/0.8e9 biallelic AAVS1-iCasp9 hiPSCs -> exact one-sided 95% U95 = 3.74e-9)
+    "35795779",  # Wunderlich S et al. 2022 Mol Ther Methods Clin Dev (rounded reference 0/0.8e9 biallelic AAVS1-iCasp9 hiPSCs -> exact one-sided 95% U95 = 3.74e-9)
     "35953586",  # Rouhani FJ et al. 2022 Nat Genet (26.9% BCOR mutations in blood-derived hiPSCs)
     "40757665",  # Carlsson PO et al. 2025 NEJM (Single-recipient 12-wk donor-islet UP421 case report; cannot estimate phi_inc)
     "17437405",  # Denault JB et al. 2007 Biochem J (Caspase-3 attenuates XIAP inhibition of Caspase-9)
@@ -1066,6 +1066,41 @@ def clopper_pearson_u95_decimal(k: int, n: int, alpha: float = 0.05) -> Decimal:
         return +hi
 
 
+def thinning_u95_decimal(k, n, f, eta, calibration, *, policy_holds=None):
+    """Bound the original event, not a fictional experiment of floor(n*f*eta) trials.
+
+    A fixed factor is conditional on independent qualification. A finite factor
+    has integer (detected, total) counts. Allocate alpha even for just one.
+    """
+    if type(calibration) is not dict or set(calibration) != {"f", "eta"}:
+        raise ValueError("missing factor provenance")
+    with localcontext() as ctx:
+        ctx.prec = 75
+        finite = sum(row != "fixed" for row in calibration.values())
+        alpha = math.nextafter(0.05 / (1 + finite), 0.0) if finite else 0.05
+        scale = Decimal(1)
+        for name, value in (("f", f), ("eta", eta)):
+            d = _to_exact_decimal(value) if not isinstance(value, Decimal) else value
+            if d is None or not d.is_finite() or not 0 < d <= 1:
+                raise ValueError("invalid detection factor")
+            row = calibration[name]
+            if row != "fixed":
+                if type(row) is not dict or set(row) != {"detected", "total"}:
+                    raise ValueError("missing calibration counts")
+                r, m = row["detected"], row["total"]
+                if type(r) is not int or type(m) is not int or not 0 < r <= m <= MAX_CLONOGENIC_CELLS:
+                    raise ValueError("invalid calibration counts")
+                d = min(d, 1 - clopper_pearson_u95_decimal(m-r, m, alpha))
+                if name == "eta" and d < GATE5_OQ012_MIN_DETECTION_EFFICIENCY_ETA and policy_holds is not None:
+                    policy_holds.append("HOLD_GATE5_OQ012_UNQUALIFIED_FINITE_RECOVERY")
+            scale *= d
+        if finite and n * scale < GATE5_OQ012_MIN_EFFECTIVE_TRIALS and policy_holds is not None:
+            policy_holds.append("HOLD_GATE5_OQ012_UNQUALIFIED_FINITE_RECOVERY")
+        if scale <= 0:
+            raise ValueError("unresolved detection factor")
+        return min(Decimal(1), clopper_pearson_u95_decimal(k, n, alpha) / scale)
+
+
 def clopper_pearson_u95(k: int, n: int, alpha: float = 0.05) -> float:
     """Exact pure-stdlib monotone one-sided (1 - alpha) Clopper-Pearson binomial upper confidence bound.
 
@@ -1629,7 +1664,7 @@ def verify_part_b_dual_safecell_escape_and_pk() -> Dict[str, Any]:
     p_surv_ge1_frechet_hi = -math.expm1(-exp_escapes_frechet_hi)
 
     # Exact one-sided 95% Clopper-Pearson binomial upper bound (1 - 0.05**(1/n)) for Wunderlich et al. 2022 (PMID:35795779):
-    # 0 biallelic escapees in 0.8e9 undifferentiated AAVS1-iCasp9 hiPSCs
+    # Rounded 0.8e9 reference only. Table 2 reports 8.34e8 physically plated cells.
     wunderlich_cells = 800_000_000
     wunderlich_u95_binomial = clopper_pearson_u95(0, wunderlich_cells, alpha=0.05)  # 3.744665335e-9 exact
     wunderlich_u95_poisson = -math.log(0.05) / wunderlich_cells                   # 3.744665342e-9 Poisson approx
@@ -1719,7 +1754,7 @@ def verify_part_b_dual_safecell_escape_and_pk() -> Dict[str, Any]:
                 "exact_binomial_u95_scientific": f"{wunderlich_u95_binomial:.9e}",
                 "poisson_approximation_u95": wunderlich_u95_poisson,
                 "one_sided_95pct_u95_scientific_3sf": f"{wunderlich_u95_binomial:.2e}",
-                "scope_limitation": "Observed in undifferentiated hiPSCs with AAVS1 biallelic iCasp9 (different locus and single-switch configuration); exact Clopper-Pearson zero-event formula 1 - 0.05**(1/0.8e9) = 3.744665335e-9 (Poisson -ln(0.05)/0.8e9 agrees to 3 significant figures). Neither Wunderlich 2022 nor Liang 2018 (PMID:30429614, undifferentiated pluripotent cells) estimates a joint escape bound for differentiated candidate islet grafts.",
+                "scope_limitation": "Wunderlich 2022 (PMID:35795779, Table 2) reported zero observed survivors after 24 h exposure and 3-week follow-up in 5.2e8 + 3.14e8 = 8.34e8 physically plated undifferentiated biallelic hiPSCs (rounded to 0.8 billion in the narrative). These counts are unadjusted for PE × eta_det and distinct from the OpenIslet 72 h N_eff requirement. For that different AAVS1 single-switch model, the rounded reference gives exact Clopper-Pearson zero-event formula 1 - 0.05**(1/0.8e9) = 3.744665335e-9 (Poisson -ln(0.05)/0.8e9 agrees to 3 significant figures). Neither Wunderlich 2022 nor Liang 2018 (PMID:30429614, undifferentiated pluripotent cells) estimates a joint escape bound for differentiated candidate islet grafts.",
             },
             "clopper_pearson_positive_count_benchmarks": {
                 "solver_method": "pure_stdlib_decimal_prec75_stirling_lentz_certified_bracket_upward_float",
@@ -4493,7 +4528,7 @@ def evaluate_gate32_hygiene_safecell_minifh_orthogonality(
         #   - omitted recovery/effective-denominator fields -> governed HOLD
         #   - k == 0 and n_eff < 299_573_228 (incl. 299_573_227 or acute 0/100_000 screen) -> governed HOLD
         #   - clinical PASS requires oq012_clonogenic_regrowth_pass is True, k == 0,
-        #     n_eff >= 299_573_228, and exact 75-digit Decimal U95(0, n_eff) <= 1e-8
+        #     n_eff >= 299_573_228, plus the separate Decimal thinned bound <= 1e-8
         if n_g5 is None or k_g5 is None:
             hold_reasons.append("HOLD_MISSING_GATE5_TESTED_CELLS_OR_SURVIVOR_COUNT")
             g5_verified = False
@@ -4570,19 +4605,34 @@ def evaluate_gate32_hygiene_safecell_minifh_orthogonality(
                     _add_fail("FAIL_GATE5_SURVIVOR_COUNT_EXCEEDS_EFFECTIVE_TRIALS")
                     g5_verified = False
                 else:
-                    u95_g5_dec = clopper_pearson_u95_decimal(k_g5, n_eff_valid, alpha=0.05)
-                    u95_g5_exact = clopper_pearson_u95(k_g5, n_eff_valid, alpha=0.05)
-                    computed_u95_exact["gate5"] = u95_g5_exact
-                    if k_g5 == 0 and n_eff_valid < GATE5_OQ012_MIN_EFFECTIVE_TRIALS:
-                        _add_hold("HOLD_GATE5_OQ012_UNDERPOWERED_BELOW_299573228_EFFECTIVE_TRIALS")
+                    try:
+                        policy_holds = []
+                        u95_g5_dec = thinning_u95_decimal(
+                            k_g5, n_g5, f_dec, eta_dec, g5_rec.get("factor_calibration"), policy_holds=policy_holds)
+                        if policy_holds:
+                            _add_hold(policy_holds[0])
+                            g5_verified = False
+                    except (ArithmeticError, ValueError):
+                        _add_hold("HOLD_GATE5_OQ012_MISSING_OR_INVALID_FACTOR_CALIBRATION")
+                        g5_verified = False
+                        # No fallback to the submitted effective denominator.
+                        u95_g5_dec = None
+                    if u95_g5_dec is not None:
+                        u95_g5_exact = float(u95_g5_dec)
+                        if Decimal.from_float(u95_g5_exact) < u95_g5_dec:
+                            u95_g5_exact = math.nextafter(u95_g5_exact, math.inf)
+                        computed_u95_exact["gate5"] = u95_g5_exact
+                    if k_g5 == 0 and (n_eff_valid < GATE5_OQ012_MIN_EFFECTIVE_TRIALS or policy_holds):
+                        if n_eff_valid < GATE5_OQ012_MIN_EFFECTIVE_TRIALS:
+                            _add_hold("HOLD_GATE5_OQ012_UNDERPOWERED_BELOW_299573228_EFFECTIVE_TRIALS")
                         g5_verified = False
                         if u95_g5 is None:
                             _add_hold("HOLD_MISSING_GATE5_SUBMITTED_U95")
                         elif not _is_finite_number(u95_g5) or float(u95_g5) <= 0.0 or float(u95_g5) > 1.0:
                             _add_fail("FAIL_GATE5_CLONOGENIC_ESCAPE_U95_EXCEEDED")
-                        elif Decimal.from_float(float(u95_g5)) < u95_g5_dec - Decimal("1e-18"):
+                        elif u95_g5_dec is not None and Decimal.from_float(float(u95_g5)) < u95_g5_dec - Decimal("1e-18"):
                             _add_fail("FAIL_GATE5_FORGED_OR_UNDERSTATED_CLOPPER_PEARSON_U95")
-                    else:
+                    elif u95_g5_dec is not None:
                         if u95_g5_dec > GATE5_OQ012_MAX_U95_DEC or u95_g5_exact > 1.0e-8:
                             _add_fail("FAIL_GATE5_OQ012_NONZERO_SURVIVOR_OR_U95_GT_1E8")
                             g5_verified = False
@@ -4592,7 +4642,7 @@ def evaluate_gate32_hygiene_safecell_minifh_orthogonality(
                         elif not _is_finite_number(u95_g5) or float(u95_g5) <= 0.0 or float(u95_g5) > 1.0e-8:
                             _add_fail("FAIL_GATE5_CLONOGENIC_ESCAPE_U95_EXCEEDED")
                             g5_verified = False
-                        elif Decimal.from_float(float(u95_g5)) < u95_g5_dec - Decimal("1e-18"):
+                        elif u95_g5_dec is not None and Decimal.from_float(float(u95_g5)) < u95_g5_dec - Decimal("1e-18"):
                             _add_fail("FAIL_GATE5_FORGED_OR_UNDERSTATED_CLOPPER_PEARSON_U95")
                             g5_verified = False
 
@@ -5635,7 +5685,7 @@ def make_valid_gate32_bundle(
         "nhs20_cdc_c5b9_u95_pct": 2.4,
     })
 
-    g5_default_u95 = clopper_pearson_u95(0, 400_000_000, alpha=0.05)
+    g5_default_u95 = math.nextafter(clopper_pearson_u95(0, 1_000_000_000) / 0.4, math.inf)
     g5_rec = seal_upstream_evidence_record_v1({
         "record_id": f"G5:{product_id}:{lot_id}",
         "gate_source": "GATE-5",
@@ -5657,6 +5707,7 @@ def make_valid_gate32_bundle(
         "spike_in_detection_efficiency_eta": 0.80,
         "effective_clonogenic_trials_n_eff": 400_000_000,
         "u95_exact": g5_default_u95,
+        "factor_calibration": {"f": "fixed", "eta": "fixed"},
     })
 
     h2h_run_id = f"RUN_1PCTO2_H2H_{lot_id}"
@@ -6236,7 +6287,7 @@ def run_part_g_gate32_self_tests(arm_manifest: Dict[str, Any]) -> Dict[str, Any]
             "clonogenic_fraction_f": 0.50,
             "spike_in_detection_efficiency_eta": 0.80,
             "effective_clonogenic_trials_n_eff": 480_000_000,
-            "u95_exact": clopper_pearson_u95(0, 480_000_000, alpha=0.05),
+            "u95_exact": math.nextafter(clopper_pearson_u95(0, 1_200_000_000) / 0.4, math.inf),
         },
     )
 

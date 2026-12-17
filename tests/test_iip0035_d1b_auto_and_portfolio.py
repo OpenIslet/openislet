@@ -2555,3 +2555,60 @@ def test_08_schema_2160_stack_invariance_lims_0byte_and_public_reexport(tmp_path
     (reexp_out / ".openislet_public_bundle").write_bytes(b"wrong_marker_v9\n")
     with pytest.raises(ValueError, match="Manifest snapshot integrity failed"):
         grm_re.verify_public_bundle_snapshot(reexp_out)
+
+
+def test_playbook_footer_successor_and_tamper_controls(tmp_path: Path) -> None:
+    """The rendered disclosure may advance only alongside the unchanged authored section."""
+    verifier = _load_mod("scripts/verify_iip0035_d1b_auto_and_portfolio.py", "v35_footer_guard")
+    renderer = _load_mod("scripts/render_documentation.py", "v35_footer_renderer")
+    path = ROOT / verifier.PLAYBOOK_REL_PATH
+    text = path.read_text(encoding="utf-8")
+    start = "<!-- OPENISLET_CURRENT_LAYER_SCOPE -->"
+    end = "<!-- OPENISLET_CURRENT_LAYER_SCOPE_END -->"
+    before, rest = text.split(start)
+    raw, after = rest.split(end)
+    body = raw.strip()
+    prior = "a7c7a27c7d6e28f22d0c131d61debcc627387c0720d0e75aa7d13a352041324c"
+    current = "087422b5615ce7c767bbf9de69de3871eaa9a699619f78c33645d6bab53c708a"
+    assert verifier.HISTORICAL_EXPECTED_PLAYBOOK_LAYER_SCOPE_BODY_SHA256 == prior
+    assert hashlib.sha256(body.encode("utf-8")).hexdigest() == current
+    facts = json.loads((ROOT / "data/extracted/documentation_facts_v0.8.0.json").read_text(encoding="utf-8"))
+    lines = renderer.narratives(facts)
+    assert body == "\n\n".join(lines[f"layer{i}"] for i in range(2, 6))
+    assert "execution disabled" in body and "qualification remain unresolved" in body
+    assert "97.5433%, no matched standard" in body and "56.9830%) is frozen" in body
+    assert "20 unresolved in both datasets do not establish biological absence" in body
+    assert "fixed 0.0012 screening prior" in body
+
+    dst = tmp_path / verifier.PLAYBOOK_REL_PATH
+    dst.parent.mkdir(parents=True)
+    dst.write_bytes(text.replace("\n", "\r\n").encode("utf-8"))
+    result = verifier._verify_playbook_sec4120(tmp_path)
+    assert result["pb_sha"] == EXPECTED_DEC114_PB_SHA256
+    assert result["footer_verified"] is True and result["canonical_sha_verified"] is True
+    for old, new in (
+        ("execution disabled", "execution status unknown"),
+        ("97.5433%", "97.4963%"),
+        ("no matched standard", "matched standard"),
+        ("49 resolved", "50 resolved"),
+        ("0.0012 screening", "0.0013 screening"),
+    ):
+        assert raw.count(old) == 1
+        dst.write_text(before + start + raw.replace(old, new) + end + after, encoding="utf-8")
+        with pytest.raises(ValueError, match="footer .*SHA-256 mismatch"):
+            verifier._verify_playbook_sec4120(tmp_path)
+    for altered in (
+        before + after,
+        text + "\n" + start + raw + end + "\n",
+        start + raw + end + "\n" + text,
+        start + "\n" + text,
+        text + "\n" + end + "\n",
+    ):
+        dst.write_text(altered, encoding="utf-8")
+        with pytest.raises(ValueError, match="OPENISLET_CURRENT_LAYER_SCOPE"):
+            verifier._verify_playbook_sec4120(tmp_path)
+    section = result["pb_sec_full"]
+    assert text.count(section) == 1
+    dst.write_text(text.replace(section, section + "\nChanged."), encoding="utf-8")
+    with pytest.raises(ValueError, match="section 4.1.20 SHA-256 mismatch"):
+        verifier._verify_playbook_sec4120(tmp_path)

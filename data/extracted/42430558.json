@@ -15,7 +15,7 @@
     "abstract_indexed": false,
     "subordinate_followup_to_pmid": "40757665",
     "bibliographic_volume_issue_pages": "395(8):825-827",
-    "evidence_scope_limits": "Published NEJM Letter (395(8):825-827; DOI 10.1056/NEJMc2604408) with no abstract indexed in PubMed; n = 1 single recipient, 14-month single-arm observational follow-up, no randomized control arm, strictly subordinate to primary report PMID:40757665 from the same trial and recipient (counted as one recipient at Hurdle 2; zero quantitative weight in Layer 1/2).",
+    "evidence_scope_limits": "Published NEJM Letter (395(8):825-827; DOI 10.1056/NEJMc2604408) with no abstract indexed in PubMed; n = 1 single recipient, 14-month single-arm observational follow-up, no randomized control arm, strictly subordinate to primary report PMID:40757665 from the same trial and recipient (counted as one recipient at Hurdle 2; zero quantitative weight in Layer 1/2). At 12 weeks, four non-serious adverse events were reported. A study-product link was judged unlikely, but some events may have been procedure-related. Exact attribution grades in Supplementary Table S1 await verification. WT targets elicited adaptive responses and double-knockout (DKO) targets were susceptible to innate killing. Fully HIP targets were spared in these assays. In the same recipient, six events were reported cumulatively, with continued insulin use, graft function through 14 months and immune testing through one year.",
     "pillars_covered": [
       "Pillar2_Immune_Cloaking_Autoantigen_Neoantigen_Stealth",
       "Pillar4_Engraftment_Vascularization_Oxygenation_Devices"
@@ -31,7 +31,7 @@
   "arms": [
     {
       "arm_id": "pmid42430558_arm1",
-      "arm_label": "UP421 (B2M-/- + CIITA-/- + lentiviral CD47) primary human islets at 14-month (420-day) single-arm observational follow-up in the same single human T1D recipient (n = 1, no randomized control arm; NEJM Letter 395(8):825-827, subordinate to primary report PMID:40757665)",
+      "arm_label": "UP421 (B2M-/- + CIITA-/- + lentiviral CD47) primary human islets at 14-month single-arm observational follow-up in the same single human T1D recipient (n = 1, no randomized control arm; NEJM Letter 395(8):825-827, subordinate to primary report PMID:40757665)",
       "is_reference_control": false,
       "sample_size_n": 1,
       "sample_size_unit": "human_participants",
@@ -120,12 +120,12 @@
           "effector_to_target_ratio": null,
           "oxygen_pct": null,
           "glucose_concentration_mM": null,
-          "duration_hours_or_days": 420.0,
+          "duration_hours_or_days": null,
           "specific_autoantigen_or_hla_restriction": "Immunocompetent human T1D recipient without immunosuppression"
         }
       ],
       "quantitative_readouts": {
-        "specific_lysis_or_death_pct_mean": 0.0,
+        "specific_lysis_or_death_pct_mean": null,
         "specific_lysis_or_death_pct_sd": null,
         "cell_viability_pct_mean": null,
         "early_72h_graft_survival_pct": null,
@@ -133,14 +133,14 @@
         "necrotic_core_or_damp_release_pct": null,
         "fibrotic_capsule_thickness_um": null,
         "in_vivo_graft_survival_days_median": null,
-        "pct_graft_surviving_at_end_of_followup": 100.0,
-        "followup_duration_days": 420.0,
+        "pct_graft_surviving_at_end_of_followup": null,
+        "followup_duration_days": null,
         "static_gsis_stimulation_index_mean": null,
         "static_gsis_stimulation_index_sd": null,
         "dynamic_perifusion_first_phase_fold": null,
         "proinsulin_to_insulin_ratio": null,
         "in_vivo_stimulated_c_peptide_ng_ml": null,
-        "de_novo_dsa_or_autoantibody_spreading_observed": false
+        "de_novo_dsa_or_autoantibody_spreading_observed": null
       }
     }
   ],
@@ -218,7 +218,7 @@
     "residual_failure_and_escape_vectors": [
       {
         "arm_or_intervention": "UP421 partial sentinel dose (~7% of replacement dose) in primary cadaveric islets",
-        "residual_loss_or_limitation": "[REDACTED_NON_OA_EXCERPT: see PMID:42430558 field=omitted_text quote_sha256=c134c6335a8ce38e047b7b22510b2a1655bd1f2d37bc8dfed1b9a3775810304e]",
+        "residual_loss_or_limitation": "[REDACTED_NON_OA_EXCERPT: see PMID:42430558 field=omitted_text quote_sha256=81f069a68f79d7910ffa3cdd7031c9ab275b19896ed00c3575809b8ec0fb2443]",
         "escape_mechanism_identified": "[REDACTED_NON_OA_EXCERPT: see PMID:42430558 field=omitted_text quote_sha256=f4ae78e79590731cc9afd4f4cadb64b4978641ff7fabd4cc82f1089ca227bd47]",
         "complementary_lever_needed": "Deterministic safe-harbor/B2M knock-in of CD47 + biallelic housekeeping iCasp9 + Stage 7 SC-islet maturation"
       }

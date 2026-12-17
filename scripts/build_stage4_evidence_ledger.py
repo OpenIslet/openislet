@@ -8,7 +8,7 @@ ZERO bare `except:` blocks, spends `$0.00` GPU, and maintains strict `+0.00 pp` 
 
 Implements Astra 6.3's Stage 4 deliverable:
   1. Valid exact specification assertions (`exact_assertion` -> `matches_spec`):
-       - 13/13 `blueprint_spec_registry.json` `source_sha256` digest pins verified live against
+       - Revision-specific `blueprint_spec_registry.json` `source_sha256` pins verified live against
          on-disk files and `manifest.json`.
        - 324-pair (`12 arms x 27 gates`) `stage0_master_gate_topology_v0.9.1.json` zero
          required/forbidden overlap and exact 7-bucket exclusive partition verified live.
@@ -66,6 +66,47 @@ DEFAULT_WEBSITE_ROOT = r1.DEFAULT_WEBSITE_ROOT
 DEFAULT_STAGE1_SNAPSHOT = STAGING_DIR / "stage1_reconciliation_snapshot.json"
 DEFAULT_LEDGER_OUTPUT = STAGING_DIR / "stage4_evidence_ledger.json"
 DEFAULT_PROJECTION_OUTPUT = STAGING_DIR / "stage4_public_projection.json"
+
+
+# Independent of the registry being checked. These are the exact public source
+# lists of the two registry compiler revisions. No Stage 1/5/7 pins are migrated.
+_IIP0083_PIN_KEYS = frozenset({
+    "data/extracted/context_evidence_graph_v1.json",
+    "data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json",
+    "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json",
+    "data/extracted/layer3_structural_verification_atlas.json",
+    "data/extracted/phase1_megawave_receipt.json",
+    "data/extracted/receipt_iip0069.json",
+    "data/extracted/receipt_iip0072.json",
+    "data/extracted/ws3_public_section9p1_metadata.json",
+    "data/extracted/ws6_4a_openv3_results.json",
+    "data/extracted/ws7_open80_receipt.json",
+    "data/graveyard/idea_graveyard_v0.5.json",
+    "data/protocols/stage0_master_gate_topology_v0.9.1.json",
+    "data/protocols/wave6_canonical_arm_manifest.json",
+})
+_IIP0085_PIN_KEYS = _IIP0083_PIN_KEYS.union({
+    "data/extracted/iip0081_onull_innate_gate_and_h2_sensitivity_v0.9.1.json",
+    "data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json",
+})
+
+
+def _expected_registry_pin_keys(registry: Mapping[str, Any]) -> List[str]:
+    """Refuse unknown or substituted source lists before opening any pinned file."""
+    version = registry.get("versioning")
+    if registry.get("schema_version") != "blueprint_spec_registry_v1.0.0" or not isinstance(version, Mapping):
+        raise ValueError("Unsupported Stage 4 registry schema or missing versioning")
+    identity = (version.get("draft_revision"), version.get("latest_iip"), version.get("latest_decision"))
+    if identity == ("v0.8.0-iip0083", "IIP-0083", "DEC-166"):
+        expected = _IIP0083_PIN_KEYS
+    elif identity == ("v0.8.0-iip0085", "IIP-0085", "DEC-169"):
+        expected = _IIP0085_PIN_KEYS
+    else:
+        raise ValueError("Unsupported Stage 4 registry revision")
+    pins = registry.get("source_sha256")
+    if not isinstance(pins, Mapping) or set(pins) != expected:
+        raise ValueError(f"Stage 4 registry source_sha256 key set mismatch for {identity[0]} (expected {len(expected)} pins)")
+    return sorted(expected)
 
 
 def canonical_json_bytes(obj: Any) -> bytes:
@@ -415,6 +456,7 @@ def build_stage4_artifacts(
     sb_test_path = openislet_root / "tests/test_round3_supporting_boundaries.py"
 
     registry = r1.read_json_strict(reg_path)
+    expected_pin_keys = _expected_registry_pin_keys(registry)
     topology = r1.read_json_strict(topo_path)
     topo_ver = r1.read_json_strict(topo_ver_path)
     doc_facts = r1.read_json_strict(doc_facts_path)
@@ -517,18 +559,16 @@ def build_stage4_artifacts(
     # ARCHETYPE 1: VALID EXACT SPECIFICATION ASSERTIONS (`exact_assertion`)
     # =========================================================================
 
-    # 1(a) blueprint_spec_registry.json 13/13 source SHA-256 digest pins match
+    # 1(a) Count each verified source once. Scope errors are not extra files.
     pin_verifs = reg_audit["source_pin_verifications"]
+    if sorted(p["path"] for p in pin_verifs) != expected_pin_keys:
+        raise ValueError("Stage 4 source pin audit did not cover the exact registry scope")
     pin_total = len(pin_verifs)
     pin_matched = sum(1 for p in pin_verifs if p["disk_matches_registry"] and p["manifest_matches_registry"])
     pin_mismatched = [
         p["path"] for p in pin_verifs if not (p["disk_matches_registry"] and p["manifest_matches_registry"])
     ]
-    pin_count_ok = (pin_total == 13)
-    if not pin_count_ok:
-        pin_mismatched.append(f"EXPECTED_13_SOURCE_PINS_OBSERVED_{pin_total}")
-    pin_checked_count = max(pin_total, pin_matched + len(pin_mismatched))
-    pin_finding = "matches_spec" if (pin_count_ok and pin_matched == pin_total) else "contradicts_spec"
+    pin_finding = "matches_spec" if not pin_mismatched else "contradicts_spec"
     records.append(
         _build_validated_claim(
             claim_id="CLM-S4-EXACT-REG-PINS-001",
@@ -536,7 +576,7 @@ def build_stage4_artifacts(
                 f"All {pin_total}/{pin_total} source_sha256 pins in data/protocols/blueprint_spec_registry.json "
                 f"match live on-disk bytes and manifest.json ({pin_matched}/{pin_total} matched)."
                 if pin_finding == "matches_spec"
-                else f"Registry source_sha256 pin mismatch: {pin_matched}/{pin_total} matched (expected 13/13; mismatches={pin_mismatched})."
+                else f"Registry source_sha256 pin mismatch: {pin_matched}/{pin_total} matched (expected {pin_total}/{pin_total}; mismatches={pin_mismatched})."
             ),
             display_prose=(
                 f"Exact SHA-256 digest check: {pin_matched}/{pin_total} pinned registry source files match live disk "
@@ -547,7 +587,7 @@ def build_stage4_artifacts(
                 "subject_type": "assembly",
                 "subject_id": "OpenIslet:blueprint_spec_registry:source_sha256_pins",
                 "product_id": "blueprint_spec_registry",
-                "product_revision": str(registry.get("versioning", {}).get("blueprint_version") or "v0.8.0-iip0083"),
+                "product_revision": registry["versioning"]["draft_revision"],
             },
             context={
                 "population_or_material": "On-disk JSON/protocol registry files (non-biological)",
@@ -575,7 +615,7 @@ def build_stage4_artifacts(
                     "source_pin_count": pin_total,
                     "matched_disk_and_manifest_count": pin_matched,
                     "registry_disk_matches_manifest": reg_audit["registry_disk_matches_manifest"],
-                    "expected_pin_keys": sorted(p["path"] for p in pin_verifs),
+                    "expected_pin_keys": expected_pin_keys,
                 },
                 "units": {"source_pin_count": "files"},
                 "coordinate_convention": "sha256-hex-lowercase",
@@ -591,8 +631,8 @@ def build_stage4_artifacts(
                 "rule_version": "1.0.0",
                 "threshold_spec": {
                     "required_matched_fraction": 1.0,
-                    "expected_pin_count": 13,
-                    "expected_pin_keys": sorted(p["path"] for p in pin_verifs),
+                    "expected_pin_count": len(expected_pin_keys),
+                    "expected_pin_keys": expected_pin_keys,
                 },
                 "applicability_spec": {"scope": "all_blueprint_registry_source_pins"},
                 "calibration_spec": {"type": "exact_deterministic"},
@@ -614,11 +654,11 @@ def build_stage4_artifacts(
                 "payload_type": "exact_assertion",
                 "assertion_kind": "digest_pin_match",
                 "specification_ref": "data/protocols/blueprint_spec_registry.json#source_sha256",
-                "checked_object_count": pin_checked_count,
+                "checked_object_count": pin_total,
                 "matched_count": pin_matched,
                 "contradiction_count": len(pin_mismatched),
                 "expected_summary": {
-                    "expected_pin_count": 13,
+                    "expected_pin_count": len(expected_pin_keys),
                     "all_disk_and_manifest_match": True,
                 },
                 "observed_summary": {

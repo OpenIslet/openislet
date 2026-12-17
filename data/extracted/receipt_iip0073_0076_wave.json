@@ -1399,9 +1399,20 @@
     },
     "installed_verifier_sha256": "95ad59376a48a8e8d5818fe1bd787c5ec4df3e1b7625c33e1bbde82b37419835"
   },
+  "installed_revision": {
+    "installed_documents": {
+      "docs/IIP_0074_TRACK2_V2_OSH12_PD4_AAV6_AND_OPENSWITCH2.md": "9b617e5312983b0cfae5f089e784cc81e46ed4576b19a727ffed356e1cf8176b",
+      "docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md": "e5b0ad0cb4a72c55a4a900d07f31f0a2db30a2470c0aa626174aea4efbfc44f0",
+      "docs/WEBSITE_TRACK2_V2_DELTA_SPEC.md": "5c616efbb81c11821c8035a337b3cb07d70e207ff4025850b8cc5c365e7cb504"
+    },
+    "installed_verifier_sha256": "1136dc603541e69f58f4ee47135db6fe6480d5cbe0fae87683aab8aca3b7a04f",
+    "parent_receipt_sha256": "399e3bc787468cbdac078a880134aacb777fc1038fccdcd0ab22cea300b673cd",
+    "release_authorizing": false,
+    "version": "publication-bindings-v2"
+  },
   "mode": "staged",
   "openislet_and_website_strictly_read_only": true,
-  "portable_payload_sha256": "352834bbe9b63c4f778dad0de9c07dc92e49625f3efeb9a8fa3ac8ae216c10dc",
+  "portable_payload_sha256": "55134cf91847898c4908e02a7febd3137dac4d1120c682f06e8dc30be17bf479",
   "release_authorizing": false,
   "schema_version": "open80_track2v2_iip0073_0076_wave_receipt_v1.16.0",
   "staged_wave_files_sha256": {

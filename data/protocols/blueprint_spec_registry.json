@@ -5,10 +5,10 @@
   "versioning": {
     "baseline_schema_version": "v0.8.0",
     "baseline_release_date": "2026-11-01",
-    "latest_iip": "IIP-0083",
-    "latest_decision": "DEC-166",
-    "draft_revision": "v0.8.0-iip0083",
-    "last_updated": "2026-12-12"
+    "latest_iip": "IIP-0085",
+    "latest_decision": "DEC-169",
+    "draft_revision": "v0.8.0-iip0085",
+    "last_updated": "2026-12-14"
   },
   "counts": {
     "ceg_studies": 1289,
@@ -90,7 +90,7 @@
             "OSH-2"
           ],
           "editor_chassis": "OpenFokI-Het-v1 (provisional US+global primary; 0.00 pp pre-GATE-49 lift) + Modular_6F_C2H2_ZFP_PreSelection",
-          "safety_switch": "OpenSwitch-2 (OSH1_Switch1 + OSH2_Switch2_C_Cterm; 100% human, PD4 insulated)",
+          "safety_switch": "Primary OSH1_Switch1 and secondary human-domain OpenSwitch-2 (OSH2_Switch2_C_Cterm), PD4 insulated",
           "licence_status": "Open-access provisional design-around (no Kyoto/CiRA licence required; subject to GATE-46/47/48/49 legal & Stage-0 qualification)",
           "governing_iips": [
             "IIP-0069",
@@ -98,7 +98,19 @@
             "IIP-0074",
             "IIP-0075",
             "IIP-0076"
-          ]
+          ],
+          "inherited_identity": {
+            "model": "WS7_TRACK2_V2",
+            "product_id": "D-Open-v2",
+            "immune_state": "MHC1_INTACT_AUTOLOGOUS",
+            "declared_constructs_sha256": "ded16fdf3381cb8e0336f444512efb749e23e87c52914e4f93547d8fcda57f2b",
+            "inherited_edits": [],
+            "loci": [
+              "OSH-1",
+              "OSH-2"
+            ],
+            "companion_regimen": "OPEN_WEIGHTS_RELEASE_V1_3"
+          }
         },
         {
           "canonical_id": "Open-N",
@@ -109,7 +121,7 @@
           "track": "open",
           "tier": "tier1_locked_core",
           "anchor": "#spec-open-n",
-          "distinct_from_reference_design": "Design A / Design Y (uses fusion-free B2M/CIITA KO with zero CD47/scB2M-HLA)",
+          "distinct_from_reference_design": "Design A / Design Y (B2M/CIITA KO, no immune-cloaking fusion transgenes, retains engineered safety-switch fusions and separate listed edits)",
           "cell_origin": "allogeneic_hiPSC",
           "home_route": "R2-Open",
           "backup_routes": [
@@ -150,15 +162,27 @@
             "OSH-2"
           ],
           "editor_chassis": "OpenFokI-Het-v1 (provisional US+global primary; 0.00 pp pre-GATE-49 lift) + Modular_6F_C2H2_ZFP_PreSelection",
-          "safety_switch": "OpenSwitch-2 (OSH1_Switch1 + OSH2_Switch2_C_Cterm + OSH2_DivGuard_ONullOnly; 4-site diploid release pathway required)",
-          "licence_status": "Open-access fusion-free provisional design-around (no Kyoto/CiRA licence required; pre-G48-08 allogeneic R4-Open held)",
+          "safety_switch": "Primary OSH1_Switch1 and secondary human-domain OpenSwitch-2 (OSH2_Switch2_C_Cterm). Separate yeast FCY1-FUR1 DivGuard (OSH2_DivGuard_ONullOnly). 4-site diploid release pathway required",
+          "licence_status": "Open-access provisional design-around (no Kyoto/CiRA licence expected, Gate 46 legal review pending, pre-G48-08 allogeneic R4-Open held)",
           "governing_iips": [
             "IIP-0069",
             "IIP-0073",
             "IIP-0074",
             "IIP-0075",
             "IIP-0076"
-          ]
+          ],
+          "inherited_identity": {
+            "model": "WS7_TRACK2_V2",
+            "product_id": "O-Null-v2",
+            "immune_state": "B2M_NULL_CIITA_NULL",
+            "declared_constructs_sha256": "d9a06454dae31c2a9d662eb90c9b6823747b5b3910344b455e14eeddbaf3e8af",
+            "inherited_edits": [],
+            "loci": [
+              "OSH-1",
+              "OSH-2"
+            ],
+            "companion_regimen": "OPEN_WEIGHTS_RELEASE_V1_3"
+          }
         },
         {
           "canonical_id": "Open-C",
@@ -210,7 +234,7 @@
             "OSH-2"
           ],
           "editor_chassis": "OpenFokI-Het-v1 (provisional US+global primary; 0.00 pp pre-GATE-49 lift) + Modular_6F_C2H2_ZFP_PreSelection",
-          "safety_switch": "OpenSwitch-2 (OSH1_Switch1 + OSH2_Switch2_C_Cterm; 100% human, PD4 insulated)",
+          "safety_switch": "Primary OSH1_Switch1 and secondary human-domain OpenSwitch-2 (OSH2_Switch2_C_Cterm), PD4 insulated",
           "licence_status": "REQUIRES EXECUTED KYOTO/CiRA LICENCE AGREEMENT UNDER GATE-46 (2-arm fallback excluding X-Open-v2 is tracked separately)",
           "governing_iips": [
             "IIP-0069",
@@ -218,7 +242,23 @@
             "IIP-0074",
             "IIP-0075",
             "IIP-0076"
-          ]
+          ],
+          "inherited_identity": {
+            "model": "WS7_TRACK2_V2",
+            "product_id": "X-Open-v2",
+            "immune_state": "MHC1_INTACT_HLA_C_RETAINED",
+            "declared_constructs_sha256": "101c88593413da9d6e683f84cffd2c530ac626ee0ccd3be8f0ca2daeedcbe849",
+            "inherited_edits": [
+              "HLA_A_KO",
+              "HLA_B_KO",
+              "CIITA_KO"
+            ],
+            "loci": [
+              "OSH-1",
+              "OSH-2"
+            ],
+            "companion_regimen": "OPEN_WEIGHTS_RELEASE_V1_3"
+          }
         },
         {
           "canonical_id": "Open-M",
@@ -309,7 +349,27 @@
             "IIP-0074",
             "IIP-0075",
             "IIP-0076"
-          ]
+          ],
+          "inherited_identity": {
+            "model": "WS7_TRACK2_V2",
+            "product_id": "O-miR-Open",
+            "immune_state": "MHC1_ATTENUATED_HLAG1",
+            "declared_constructs_sha256": "b6dd6cd888e7ebf19721184655a352627aad0e953c651e47924c48c0353ed8a2",
+            "inherited_edits": [],
+            "loci": [
+              "OSH-1",
+              "OSH-2"
+            ],
+            "companion_regimen": "OPEN_WEIGHTS_RELEASE_V1_3"
+          },
+          "identity_review": {
+            "status": "HOLD_DEFERRED_DONOR",
+            "additional_credit_pp": 0.0,
+            "comparison_model": "IIP_0085_CLASS_0",
+            "comparison_arm_id": "O-miR-Open",
+            "comparison_immune_branch": "MHC1_POS",
+            "comparison_regimen": "CLASS_0_BIOLOGIC_FREE"
+          }
         },
         {
           "canonical_id": "Arm-Z-Open-EP",
@@ -358,7 +418,27 @@
             "IIP-0074",
             "IIP-0075",
             "IIP-0076"
-          ]
+          ],
+          "inherited_identity": {
+            "model": "WS7_TRACK2_V2",
+            "product_id": "Arm-Z-Open-EP",
+            "immune_state": "MHC1_INTACT_ALLO_EP",
+            "declared_constructs_sha256": "8e8c154dcee2b23d24673e83bbdcf3e4af5d4b07447f23de32608465d2fc164f",
+            "inherited_edits": [],
+            "loci": [
+              "OSH-1",
+              "OSH-2"
+            ],
+            "companion_regimen": "OPEN_WEIGHTS_RELEASE_V1_3"
+          },
+          "identity_review": {
+            "status": "HOLD_UNRESOLVED_INHERITANCE",
+            "additional_credit_pp": 0.0,
+            "comparison_model": "IIP_0085_CLASS_0",
+            "comparison_arm_id": "Arm-Z-Open",
+            "comparison_immune_branch": "B2M_NULL",
+            "comparison_regimen": "CLASS_0_BIOLOGIC_FREE"
+          }
         }
       ],
       "ws3_public_safe_harbor_schema_version": "openislet_track2v2_ws3_public_section9p1_metadata_v1.1.0",
@@ -427,10 +507,17 @@
           ],
           "active_anti_fbr_coating": "Passive drug-free <= 3.5 um linear zwitterionic polymer brush (IIP-0072; GATE-40 pirfenidone retired; GATE-41 deucravacitinib Track-1 cold-storage contingency only)",
           "ins_l82i_retired_by_iip0072": true,
-          "layer1_grid_rank": 25,
-          "layer1_composite_score": 0.067,
-          "layer1_child_score": 0.066,
-          "layer1_adult_score": 0.0679
+          "historical_layer1_comparator": {
+            "model": "islet1_combinatorial_pareto_and_ladder_v0.8.0",
+            "step_id": "DESIGN_B1_HLAC_COMPARATOR",
+            "combination_id": "ALLO_HLA_C_RETAINED_SUPERDONOR_PLUS_TYK2_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+            "K": 6,
+            "B": 1,
+            "layer1_grid_rank": 25,
+            "layer1_composite_score": 0.067,
+            "layer1_child_score": 0.066,
+            "layer1_adult_score": 0.0679
+          }
         },
         {
           "canonical_id": "X",
@@ -459,10 +546,17 @@
           ],
           "distinct_from_open_design": "Open-C / X-Open-v2 (Track 2 open-access arm)",
           "ins_l82i_retired_by_iip0072": true,
-          "layer1_grid_rank": 2,
-          "layer1_composite_score": 0.1053,
-          "layer1_child_score": 0.1038,
-          "layer1_adult_score": 0.1067
+          "historical_layer1_comparator": {
+            "model": "islet1_combinatorial_pareto_and_ladder_v0.8.0",
+            "step_id": "DESIGN_X_GRID_CHALLENGER",
+            "combination_id": "ALLO_B2M_HLAE_CD47_SWAP_CIITA_KO__AUTO_DUAL_INS_LEADER_AND_DRIP_EDIT__CYTO_CXCL10_SWAP_PDL1_SERPINB9__ER_NONE__NICHE_TRIHORMONAL_120UM_MVF_CAO2__SAF_AAVS1_CAG_ICASP9_BIALLELIC",
+            "K": 4,
+            "B": 1,
+            "layer1_grid_rank": 2,
+            "layer1_composite_score": 0.1053,
+            "layer1_child_score": 0.1038,
+            "layer1_adult_score": 0.1067
+          }
         }
       ],
       "staged_3": [
@@ -497,7 +591,7 @@
           "active_anti_fbr_coating": "Drug-free <= 3.5 um non-crosslinked linear zwitterionic polymer brush (h_weq <= 4.67 um, IIP-0072; GATE-40 pirfenidone retired; GATE-41 deucravacitinib strictly Track-1 cold-storage contingency)",
           "ins_l82i_retired_by_iip0072": true,
           "retired_legacy_comparators": [
-            "v0.8.0 hTMPK-F105Y/AZT (GATE-33 LEGACY_V080_COMPARATOR_ONLY; retired on Wave-6+ arms by IIP-0055 / GY-033)",
+            "v0.8.0 hTMPK-F105Y/AZT (GATE-33 LEGACY_V080_COMPARATOR_ONLY; historical reference only, retired by IIP-0055 / GY-033)",
             "INS-L82I base edit (retired by IIP-0072 / DEC-154)",
             "GATE-40 pirfenidone coating (retired by IIP-0072 / GY-040)"
           ]
@@ -532,7 +626,7 @@
           "h2_uncalibrated_conditional_sensitivity": 0.93,
           "ins_l82i_retired_by_iip0072": true,
           "retired_legacy_comparators": [
-            "v0.8.0 hTMPK-F105Y/AZT (retired by IIP-0055 / GY-033)",
+            "v0.8.0 hTMPK-F105Y/AZT (historical comparator only, IIP-0055 / GY-033)",
             "ACTB::huEGFRt (retired by IIP-0055 / GY-033)",
             "INS-L82I base edit (retired by IIP-0072 / DEC-154)"
           ]
@@ -581,7 +675,7 @@
       "retired_by_iip": "IIP-0055",
       "decision_id": "DEC-136",
       "graveyard_id": "GY-033",
-      "allowed_context": "Historical v0.8.0 comparator reference only (GATE-33 LEGACY_V080_COMPARATOR_ONLY); replaced by SafeCell-2.0 (TBP::iCasp9 + B2M-/- CDK1::HSV-TK) on Wave-6+ arms and OpenSwitch-2 on Track 2 v2."
+      "allowed_context": "Historical v0.8.0 comparator reference only (GATE-33 LEGACY_V080_COMPARATOR_ONLY). Current Reference arms A, B, X and D use a single switch, Y and Z use dual switches. The Track 2 v2 three-arm core uses OpenSwitch-2. The current assignments do not establish prior use of hTMPK on any given arm."
     },
     {
       "component_id": "INS-L82I",
@@ -675,7 +769,7 @@
     },
     {
       "component_id": "OpenFokI-Het-v2 [US-held]",
-      "label": "OpenFokI-Het-v2 (Q531R) and Het-v3 (S446D) heterodimer FokI variants",
+      "label": "OpenFokI-Het-v2 (Q531R) and OpenFokI-Het-v3 (S446D) heterodimer FokI variants",
       "status": "US_HELD_US10975393B2_US11827900B2",
       "retired_by_iip": "IIP-0075",
       "decision_id": "DEC-157",
@@ -705,6 +799,8 @@
       "gate28a_h1_allo_locked_pct": 88.0
     },
     "core_3design_baseline": {
+      "residual_phi": 0.0,
+      "residual_phi_scope": "H2/H3_within_shared_ceilings_fixed_AX_route",
       "modular_pct": 54.12,
       "modular_exact_pct": 54.1163,
       "modular_full_pct": 54.116275172928866,
@@ -943,7 +1039,7 @@
       "source_id": "OFFGRID_GUARD_004_SOLUBLE_IL1R2_CIS_IL1RACP_FAILURE_AND_16P13_CLEC16A_CASP8_FADD_TRAPS",
       "severity_level": "BLOCK",
       "grid_rule": false,
-      "title_or_summary": "Secreted soluble endothelial IL1R2 alone cannot outcompete membrane IL1R1 + cis IL1RAcP ternary assembly on adjacent beta cells without co-secreted soluble sIL1RAcP (PMID:22426547, PMID:20802483, PMID:12530978), and knocking out...",
+      "title_or_summary": "The illustrative same-membrane model omits spatial transport and rules out only competition by soluble IL1R2 for membrane IL1RAcP in cis. Interstitial capture and cooperative soluble sIL1R2 + sIL1RAcP neutralisation remain distinct...",
       "contribution_id": "IIP-0018",
       "decision_id": "DEC-096"
     },
@@ -1051,7 +1147,7 @@
       "source_id": "OFFGRID_GUARD_014_ALK5I_TERMINAL_MATURATION_SINGLE_PULSE_S8_UNNORMALIZED_SORT_AND_STANDALONE_RELEASE",
       "severity_level": "BLOCK",
       "grid_rule": false,
-      "title_or_summary": "Extending Stage 6-7 maturation with terminal ALK5i II / TGFb-inhibitor continuation suppresses dynamic GSIS peak ~8-9-fold (Velazco-Cruz et al. 2019 PMID:30661993 Fig. 5F), whereas Balboa et al. 2022 (PMID:35241836) and protocol companion...",
+      "title_or_summary": "Continued ALK5i II reduced the dynamic GSIS peak in HUES8 stage-6 clusters (n=12, Velazco-Cruz et al. 2019 PMID:30661993 Fig. 5F), distinct from the proposed Stage-7 product, whereas Balboa et al. 2022 (PMID:35241836) and protocol...",
       "contribution_id": "IIP-0029",
       "decision_id": "DEC-108"
     },
@@ -1239,16 +1335,18 @@
   "source_sha256": {
     "data/extracted/context_evidence_graph_v1.json": "c16cf40c04e1c0d39fbe02aaca76fd98ebfda7a6f56ecfe9a7e187d596e1e4a3",
     "data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json": "bc01f8dc3bbd845805eefece75275b03ff11851d41ea50d095f934277b4cec79",
+    "data/extracted/iip0081_onull_innate_gate_and_h2_sensitivity_v0.9.1.json": "50e25965998828573a724bff41dbc80956642998fb0f9e4eadc4f13924e0623a",
+    "data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json": "d0c234f1e2a12f4e931c15e02e94063fa29bb80e2ea2cf7dc893b68f1af99843",
     "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json": "75025051bfef79dc3b9930e359b2b76d66da730f2e6b0afab06ca951c2875bea",
-    "data/extracted/layer3_structural_verification_atlas.json": "1c560495fe19a5227b8d352b798543d816914c5c66b95968ec9bda58419c5f2f",
+    "data/extracted/layer3_structural_verification_atlas.json": "5cc81ccb34bf1b2f2facd1c95bc0b9ad806aca34251fb41f419c6e469cf8de76",
     "data/extracted/phase1_megawave_receipt.json": "00632b86f0f4b183f52a657668358cce3310889ff92084cf38a6a05806b6af3c",
     "data/extracted/receipt_iip0069.json": "9e69f889b96e7eeff37fafa3cf7a66b94a4d6794b5cf757fe6404b69574895ad",
     "data/extracted/receipt_iip0072.json": "75a2e042ec94ab2ea2d0e1a6a317e7feb8b8eaa47b56d835e0930182a02427f1",
     "data/extracted/ws3_public_section9p1_metadata.json": "24582cbe37dd243bc879eb844d41382951940962b8c2ecdd1e9f31abd0af7d7f",
     "data/extracted/ws6_4a_openv3_results.json": "613bc7b28f07bbaddc9cb27c03965f514d10e1d9402ccd56ce17e93c613a34c6",
     "data/extracted/ws7_open80_receipt.json": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
-    "data/graveyard/idea_graveyard_v0.5.json": "fd87b654718567fd5e8d25093e748065459bd4115241f14b8af458f2c2d234b1",
-    "data/protocols/stage0_master_gate_topology_v0.9.1.json": "723743cb157bf736e25e8cc85cbd01b266b06cd7e869c64b647b85bf4cb4ffac",
+    "data/graveyard/idea_graveyard_v0.5.json": "a27fb47fe52a49bfbbcac0192e2ee7261e510b62bcac7c3408959e875658f0f6",
+    "data/protocols/stage0_master_gate_topology_v0.9.1.json": "85de5c367821ff168f7fc3a3793fc0b4c5899bcd43c00c14f4a23a5414bb3256",
     "data/protocols/wave6_canonical_arm_manifest.json": "0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235"
   }
 }

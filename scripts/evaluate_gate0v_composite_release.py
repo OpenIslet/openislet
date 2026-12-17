@@ -217,6 +217,7 @@ def evaluate_composite_clinical_release(
             "gate_id": "GATE-0V",
             "producer_gate_id": "GATE-0V",
             "composite_verdict": "HOLD_COMPOSITE_RELEASE",
+            "simulated_clinical_pass": False,
             "release_authorizing": False,
             "bank_qualification_authorized": False,
             "qualification_scope": QUALIFICATION_SCOPE_MODELED_PENDING_PHYSICAL,
@@ -661,14 +662,18 @@ def evaluate_composite_clinical_release(
     else:
         comp_verdict = "HOLD_COMPOSITE_RELEASE"
 
+    # This API only evaluates a model. No caller input supplies physical
+    # qualification or a governed release decision. Exit 0 reports model success.
+    physical_complete = False
     out_doc: Dict[str, Any] = {
         "gate_id": "GATE-0V",
         "producer_gate_id": "GATE-0V",
         "composite_verdict": comp_verdict,
-        "release_authorizing": bool(comp_verdict in CLINICAL_RELEASE_PASS_VERDICTS),
+        "simulated_clinical_pass": comp_verdict in CLINICAL_RELEASE_PASS_VERDICTS,
+        "release_authorizing": False,
         "bank_qualification_authorized": bool(comp_verdict == "PASS_COMPOSITE_BANK_QUALIFICATION"),
         "qualification_scope": QUALIFICATION_SCOPE_MODELED_PENDING_PHYSICAL,
-        "physical_qualification_complete": False,
+        "physical_qualification_complete": physical_complete,
         "operational_tier": qual_tier,
         "lot_binding": lot_binding_dict,
         "tested_vs_inherited_scope": g0v_scope,
@@ -711,6 +716,7 @@ def evaluate_composite_lot_file(
                 "gate_id": "GATE-0V",
                 "producer_gate_id": "GATE-0V",
                 "composite_verdict": "HOLD_COMPOSITE_RELEASE",
+                "simulated_clinical_pass": False,
                 "release_authorizing": False,
                 "bank_qualification_authorized": False,
                 "qualification_scope": QUALIFICATION_SCOPE_MODELED_PENDING_PHYSICAL,
@@ -747,6 +753,7 @@ def evaluate_composite_lot_file(
                 "gate_id": "GATE-0V",
                 "producer_gate_id": "GATE-0V",
                 "composite_verdict": "HOLD_COMPOSITE_RELEASE",
+                "simulated_clinical_pass": False,
                 "release_authorizing": False,
                 "bank_qualification_authorized": False,
                 "qualification_scope": QUALIFICATION_SCOPE_MODELED_PENDING_PHYSICAL,
@@ -772,6 +779,7 @@ def evaluate_composite_lot_file(
                 "gate_id": "GATE-0V",
                 "producer_gate_id": "GATE-0V",
                 "composite_verdict": "HOLD_COMPOSITE_RELEASE",
+                "simulated_clinical_pass": False,
                 "release_authorizing": False,
                 "bank_qualification_authorized": False,
                 "qualification_scope": QUALIFICATION_SCOPE_MODELED_PENDING_PHYSICAL,
@@ -3298,7 +3306,7 @@ def run_differential_self_test(openislet_root: Path) -> Dict[str, Any]:
             openislet_root=openislet_root,
             nw08_ocr_json_path=ocr_r1_req_fail_f,
         )
-        # State 4: Verified bound OCR clearing 15.0 mmHg floor -> PASS (exit 0, release_authorizing=True)
+        # State 4: Verified bound OCR clearing 15.0 mmHg floor -> simulated PASS (exit 0, release_authorizing=False)
         api_s4 = evaluate_composite_clinical_release(
             clin_r2_req_store,
             legacy_evaluator=leg_fn,
@@ -3376,10 +3384,10 @@ def run_differential_self_test(openislet_root: Path) -> Dict[str, Any]:
             and cli_s3["composite_verdict"] == "FAIL_HARD_STOP_COMPOSITE_RELEASE"
             and cli_s3["release_authorizing"] is False
             and api_s4["composite_verdict"] == "PASS_COMPOSITE_CLINICAL_RELEASE"
-            and api_s4["release_authorizing"] is True
+            and api_s4["release_authorizing"] is False and api_s4["simulated_clinical_pass"] is True
             and rc_s4 == 0
             and cli_s4["composite_verdict"] == "PASS_COMPOSITE_CLINICAL_RELEASE"
-            and cli_s4["release_authorizing"] is True
+            and cli_s4["release_authorizing"] is False and cli_s4["simulated_clinical_pass"] is True
             and rc_bf == 3
             and cli_bf["composite_verdict"] == "FAIL_HARD_STOP_COMPOSITE_RELEASE"
             and cli_bf["release_authorizing"] is False
@@ -4126,7 +4134,7 @@ def run_differential_self_test(openislet_root: Path) -> Dict[str, Any]:
             and bank_res.get("physical_qualification_complete") is False
             and rc_80_cr == 0
             and r_80_clin_reg["composite_verdict"] == "PASS_COMPOSITE_CLINICAL_RELEASE"
-            and r_80_clin_reg["release_authorizing"] is True
+            and r_80_clin_reg["release_authorizing"] is False and r_80_clin_reg["simulated_clinical_pass"] is True
             and r_80_clin_reg.get("qualification_scope") == QUALIFICATION_SCOPE_MODELED_PENDING_PHYSICAL
             and r_80_clin_reg.get("physical_qualification_complete") is False
             and (r_80_clin_reg.get("gate0v_result_summary") or {}).get("qualification_scope") == QUALIFICATION_SCOPE_MODELED_PENDING_PHYSICAL
@@ -4136,7 +4144,7 @@ def run_differential_self_test(openislet_root: Path) -> Dict[str, Any]:
             and r_80_clin_dir.get("qualification_scope") == QUALIFICATION_SCOPE_MODELED_PENDING_PHYSICAL
             and r_80_clin_dir.get("physical_qualification_complete") is False
             and r_80_auto["composite_verdict"] == "PASS_COMPOSITE_AUTOLOGOUS_CLINICAL_RELEASE"
-            and r_80_auto["release_authorizing"] is True
+            and r_80_auto["release_authorizing"] is False and r_80_auto["simulated_clinical_pass"] is True
             and r_80_auto.get("qualification_scope") == QUALIFICATION_SCOPE_MODELED_PENDING_PHYSICAL
             and r_80_auto.get("physical_qualification_complete") is False
         )
@@ -4623,7 +4631,7 @@ def run_differential_self_test(openislet_root: Path) -> Dict[str, Any]:
             and (r_85_ks0_api.get("nw08_measured_ocr_dispatch_result") or {}).get("solver_executed") is False
             and rc_85_det0_r2 == 0
             and r_85_det0_r2["composite_verdict"] == "PASS_COMPOSITE_CLINICAL_RELEASE"
-            and r_85_det0_r2["release_authorizing"] is True
+            and r_85_det0_r2["release_authorizing"] is False and r_85_det0_r2["simulated_clinical_pass"] is True
             and (r_85_det0_r2.get("nw08_measured_ocr_dispatch_result") or {}).get("ocr_uncertainty_model")
             == "ZERO_UNCERTAINTY_DETERMINISTIC_POINT"
             and rc_85_bio_hs == 3
@@ -4856,7 +4864,7 @@ def run_differential_self_test(openislet_root: Path) -> Dict[str, Any]:
         ok_87 = bool(
             rc_87_t6 == 0
             and r_87_t6["composite_verdict"] == "PASS_COMPOSITE_CLINICAL_RELEASE"
-            and r_87_t6["release_authorizing"] is True
+            and r_87_t6["release_authorizing"] is False and r_87_t6["simulated_clinical_pass"] is True
             and nw_87_t6.get("solver_executed") is True
             and float(nw_87_t6.get("native_solver_vasc_scale_float64")) > 1.0
             and _Fraction(float(nw_87_t6.get("native_solver_vasc_scale_float64"))) >= _Fraction(u95_87_t6) / _Fraction(_Decimal("1.097"))
@@ -5526,6 +5534,23 @@ def emit_gate0v_modeled_receipt_v2_round5(
         )
     product_id = str(ctx["product_id"])
     bank_origin = str(ctx["bank_origin"])
+    binding = composite_result.get("lot_binding")
+    if not isinstance(binding, dict) or binding.get("lot_id") != lot_id or binding.get("mcb_id") != bank_id:
+        raise ValueError("Missing or mismatched native lot or bank binding")
+    if binding.get("canonical_product_variant_id") != product_id:
+        raise ValueError("Native product does not match the governed arm")
+    if composite_result.get("physical_qualification_complete") is not False or composite_result.get("release_authorizing") is not False:
+        raise ValueError("Modeled receipt requires an explicitly non-authorizing result")
+    for identity in (binding, composite_result):
+        if any(identity.get(k, bank_id) != bank_id for k in ("mcb_id", "bank_id")) or identity.get("lot_id", lot_id) != lot_id:
+            raise ValueError("Conflicting native lot or bank identity")
+        for field in ("canonical_product_variant_id", "supplied_product_variant_id", "product_variant_id", "product_id"):
+            if field in identity:
+                product = _get_v38_module().resolve_canonical_product_variant(
+                    identity[field], openislet_root=openislet_root
+                )
+                if not product or product.get("product_variant_id") != product_id:
+                    raise ValueError("Conflicting or unknown native product identity")
     solver_digest = _canonical_sha256_v2_round5(composite_result)
     return _seal_gate0v_receipt_v2_round5({
         "schema_revision": "v2_round5_unified",

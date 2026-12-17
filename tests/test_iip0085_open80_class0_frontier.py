@@ -25,6 +25,34 @@ class TestIIP0085Open80Class0Frontier(unittest.TestCase):
         cls.receipt_path = v85.DEFAULT_RECEIPT
         cls.receipt = json.loads(cls.receipt_path.read_text(encoding="utf-8"))
 
+    def test_gins_withheld_lead_both_couplings(self) -> None:
+        import math
+
+        r = self.receipt
+        lead = "V4_Lead_A20_CLU"
+        design = r["final_three_designs"][lead]
+        routes = ["R3P-Open", "R2-Open", "R4-Open", "R5-VascBed-Open", "4A-OpenV3", "4B-iEOG-Open"]
+        storage = r["portfolios"][lead]["d_route_q"]
+        h4 = [float(v85.Q(storage.get(str(i), "0"))) for i in range(64)]
+        regime = r["eligibility_aware_five_regime_comparison"][lead]["regime_1_gins_withheld_gy036_active"]
+        for phi, expected in [(0.25, regime["phi_0p25_central"]), (0.50, regime)]:
+            _, a, b, c, full, _ = v85.reconstruct_bridge_step_laws(
+                r["base_channels_full_T0"], r["coupling_hyperparameters"], design["reductions"],
+                True, design["sixth_arm_cfg"], phi, True, routes, h4, [routes]*6,
+                r["authoritative_stage_home_map"]["W6_6route"],
+            )
+            first_two = [0.0]*32
+            for i, p in enumerate(a):
+                for j, q in enumerate(b):
+                    first_two[i & j & 31] += p*q
+            five = 100 * math.fsum(h4[1:]) * math.fsum(
+                p*q for i, p in enumerate(first_two) for j, q in enumerate(c) if i & j)
+            self.assertAlmostEqual(five, expected["modular_pct"], places=6)
+            self.assertLess(five, full)
+            if phi == 0.25:
+                self.assertAlmostEqual(full, 82.914996, places=6)
+                self.assertAlmostEqual(100*math.prod(1.0-h[0] for h in (a,b,c,h4)), 83.369623, places=6)
+
     def test_full_12_stage_verifier_passes(self) -> None:
         res = v85.run_verification(self.receipt_path, ROOT, verbose=False)
         self.assertEqual(res["contribution_id"], "IIP-0085")

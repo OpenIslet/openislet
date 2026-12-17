@@ -42,7 +42,7 @@ immutable Track 2 v2 wave preservation:
      and positive-control / B2M-null surface-flow controls from mandatory reportable
      stratifications (`NKG2A+/NKG2C-`, `NKG2C+/NKG2A-`, `CD16+`/`CD16-dim`,
      `CMV+`/`CMV-`, and activating-ligand flow `PVR`/`NECTIN2`/`MICA`/`B7-H3`),
-     plus 52 executable internal self-tests.
+     plus 88 executable internal self-tests. Arm-Z remains on identity hold.
 
 Usage:
   PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/verify_iip0081_onull_innate_gate_and_h2_sensitivity.py --write-receipt
@@ -75,9 +75,17 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 DEFAULT_RECEIPT_REL = "data/extracted/iip0081_onull_innate_gate_and_h2_sensitivity_v0.9.1.json"
 
+# The archived v0.9.1 receipt stays byte-for-byte intact. The current
+# replay also records held identity, interpretation limits and extra checks.
+CURRENT_REGISTRY_SHA256 = "8c5cd23657c8d47db2910571afba3bb19c58db0fc045728f9ea7c32a325982b4"
+ARCHIVED_RANKER_SHA256 = "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85"
+CURRENT_RANKER_SHA256 = "33da037ac21e7bc9db8755fa3a0e245878eba5974eb76477ab952b72aaa96124"
+ARCHIVED_RECEIPT_SHA256 = "50e25965998828573a724bff41dbc80956642998fb0f9e4eadc4f13924e0623a"
+CURRENT_RECEIPT_SHA256 = "b42933fb296220801b17b0172a10f0f126e354e1fec54501a827c64f7b8af7df"
+
 FROZEN_SHA256_PINS: Dict[str, str] = {
     "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
-    "scripts/rank_islet1_stacks.py": "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85",
+    "scripts/rank_islet1_stacks.py": CURRENT_RANKER_SHA256,
     "scripts/verify_track2_v2_open80.py": "8490c7b2ffe1fa9c96b684bb88dedb03fa1dd351fb6faae88f61d737dbe5d61b",
     "data/extracted/ws7_open80_receipt.json": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
     "data/extracted/ws3_public_section9p1_metadata.json": "24582cbe37dd243bc879eb844d41382951940962b8c2ecdd1e9f31abd0af7d7f",
@@ -121,7 +129,28 @@ MAX_PHAGO_POINT_PCT = 10.0
 MAX_PHAGO_U95_PCT = 15.0
 MIN_PHAGO_DONORS = 3
 MIN_POS_CTRL_LYSIS_PCT = 30.0
+# Existing local OpenIslet engineering flow QC for both fields.
 MAX_SURFACE_RESIDUAL_HLA_PCT = 2.0
+
+
+def _interpretation_limits() -> Dict[str, Any]:
+    """Disclose assumptions separately from numerical decisions."""
+    return {
+        "mean_u95": {
+            "method": "One-sided Student-t bound for the mean",
+            "assumptions": "Independent, exchangeable observations and approximate normality",
+            "limitation": "Small bounded skewed samples can under-cover. Zero spread does not establish certainty.",
+            "synthetic_coverage_pct_at_p100_0p1_else_zero": {"n3": 27.1, "n6": 46.8559},
+            "individual_ceiling_implied": False,
+        },
+        "surface_qc": {
+            "basis": "Local OpenIslet engineering flow-cytometry QC",
+            "fields": ["surface_hla_abc_pct", "surface_hla_e_pct"],
+            "strict_upper_pct": MAX_SURFACE_RESIDUAL_HLA_PCT,
+            "gating_isotype_bridge": "Unverified link between positivity definition, reference controls and denominator",
+            "external_validation_claimed": False,
+        },
+    }
 
 _STUDENT_T_95_ONE_SIDED_TABLE: Dict[int, float] = {
     1: 6.313752, 2: 2.919986, 3: 2.353363, 4: 2.131847, 5: 2.015048,
@@ -150,6 +179,8 @@ def _student_t_95_one_sided(df: int) -> float:
 
 def _empirical_mean_and_u95(vals: Sequence[float]) -> Tuple[float, float]:
     n = len(vals)
+    if n and all(v == vals[0] for v in vals):
+        return vals[0], vals[0]
     mean_v = sum(vals) / n
     if n < 2:
         return mean_v, mean_v
@@ -279,6 +310,46 @@ def audit_blueprint_and_topology_alignment(repo_root: Path) -> Dict[str, Any]:
     g52_subgates = list(gates_by_id[GATE_ID].get("sub_gates", [])) if g52_registered else []
     arm_mat = topo["arm_applicability_matrix"]
 
+    # Required gates express scope, not an assertion of common phenotype.
+    # Audit every applicable product against the existing WS7 declaration.
+    required = {key for key, row in arm_mat.items() if GATE_ID in row.get("required_base_gates", [])}
+    expected = {
+        "Open-N": ("O-Null-v2", "B2M_NULL_CIITA_NULL"),
+        "Arm-Z-Open-EP": ("Arm-Z-Open-EP", "MHC1_INTACT_ALLO_EP"),
+    }
+    require(required == expected.keys(), "Unreviewed or missing GATE-52 applicability")
+    require(len(open_by_id) == len(open_arms_list), "Duplicate open arm")
+    source = _load_json_strict(repo_root / "data" / "extracted" / "ws7_open80_receipt.json")
+    staged = source["earned_track2_v2_iip0073_0076"]["conditional_staged_follow_on_5arm"]["scenarios"]
+    audited = {}
+    for key in sorted(required):
+        pid, state = expected[key]
+        item = open_by_id[key]
+        ancestry = item.get("inherited_identity")
+        tokens = item["declared_constructs"]
+        fingerprint = hashlib.sha256(json.dumps(tokens, separators=(",", ":")).encode()).hexdigest()
+        require(arm_mat[key]["product_id"] == arm_mat[key]["track2_v2_arm_id"] == item["track2_v2_arm_id"] == pid
+                and isinstance(ancestry, Mapping)
+                and ancestry.get("model") == "WS7_TRACK2_V2"
+                and ancestry.get("product_id") == pid and ancestry.get("immune_state") == state
+                and ancestry.get("loci") == ["OSH-1", "OSH-2"]
+                and ancestry.get("inherited_edits") == []
+                and ancestry.get("companion_regimen") == "OPEN_WEIGHTS_RELEASE_V1_3"
+                and ancestry.get("declared_constructs_sha256") == fingerprint
+                and len(staged) == 4
+                and all(r["arm_marginals"][pid]["declared_constructs"] == tokens for r in staged.values()),
+                f"GATE-52 identity mismatch on {key}")
+        audited[key] = {"product_id": pid, "ws7_immune_state": state}
+    review = arm_z.get("identity_review")
+    require(isinstance(review, Mapping) and review.get("status") == "HOLD_UNRESOLVED_INHERITANCE"
+            and review.get("comparison_model") == "IIP_0085_CLASS_0"
+            and review.get("comparison_arm_id") == "Arm-Z-Open"
+            and review.get("comparison_immune_branch") == "B2M_NULL"
+            and review.get("comparison_regimen") == "CLASS_0_BIOLOGIC_FREE"
+            and type(review.get("additional_credit_pp")) in (int, float) and review["additional_credit_pp"] == 0,
+            "GATE-52 unresolved Z inheritance must remain held")
+    audited["Arm-Z-Open-EP"]["identity_review"] = dict(review)
+
     req_on_open_n = GATE_ID in set(arm_mat["Open-N"].get("required_base_gates", []))
     req_on_arm_z = GATE_ID in set(arm_mat["Arm-Z-Open-EP"].get("required_base_gates", []))
     g51_forb_on_open_n = "GATE-51" in set(arm_mat["Open-N"].get("forbidden_gates", []))
@@ -313,11 +384,12 @@ def audit_blueprint_and_topology_alignment(repo_root: Path) -> Dict[str, Any]:
     )
 
     return {
+        "gate52_product_identity_audit": audited,
         "tier1_locked_core_arms": tier1_arms,
         "hurdle2_pct_comparison": {
             "Reference_Design_A_HLAE_CD47_G38_G51": ref_design_a_h2,
             "Open-N_O-Null-v2_cloak_free": open_n_h2,
-            "Arm-Z-Open-EP_cloak_free_tier2": arm_z_h2,
+            "Arm-Z-Open-EP_historical_tier2_identity_held": arm_z_h2,
             "Open-C_X-Open-v2_HLA_C": open_c_h2,
             "O-miR-Open_unfused_HLA_G1": o_mir_h2,
             "Open-S_D-Open-v2_autologous": open_s_h2,
@@ -621,29 +693,27 @@ def _validate_pct_pair(
     fail_reasons: List[str],
     hold_reasons: List[str],
 ) -> Tuple[Optional[float], Optional[float]]:
-    if point_key not in container or container[point_key] is None:
-        hold_reasons.append(f"HOLD_{tag}_MISSING_{point_key.upper()}")
-        return None, None
-    if u95_key not in container or container[u95_key] is None:
-        hold_reasons.append(f"HOLD_{tag}_MISSING_{u95_key.upper()}")
-        return None, None
-    pt = container[point_key]
-    u95 = container[u95_key]
-    if not _is_finite_real(pt) or not _is_finite_real(u95):
-        fail_reasons.append(f"FAIL_{tag}_NON_FINITE_OR_INVALID_TYPE")
-        return None, None
-    pt_f = float(pt)
-    u95_f = float(u95)
-    if not (0.0 <= pt_f <= 100.0) or not (0.0 <= u95_f <= 100.0):
-        fail_reasons.append(f"FAIL_{tag}_PERCENT_OUT_OF_RANGE")
-        return pt_f, u95_f
-    if u95_f < pt_f:
+    # Missing evidence must never suppress a failure in another observation.
+    def scalar(key: str, kind: str, limit: float) -> Optional[float]:
+        value = container.get(key)
+        if value is None:
+            hold_reasons.append(f"HOLD_{tag}_MISSING_{key.upper()}")
+            return None
+        if not _is_finite_real(value):
+            fail_reasons.append(f"FAIL_{tag}_NON_FINITE_OR_INVALID_TYPE")
+            return None
+        value = float(value)
+        if not 0.0 <= value <= 100.0:
+            fail_reasons.append(f"FAIL_{tag}_PERCENT_OUT_OF_RANGE")
+        if value > limit:
+            fail_reasons.append(f"FAIL_{tag}_{kind}_EXCEEDS_{limit:.1f}PCT")
+        return value
+
+    point = scalar(point_key, "POINT", max_point)
+    upper = scalar(u95_key, "U95", max_u95)
+    if point is not None and upper is not None and upper < point:
         fail_reasons.append(f"FAIL_{tag}_INVERTED_U95_LT_POINT")
-    if pt_f > max_point:
-        fail_reasons.append(f"FAIL_{tag}_POINT_EXCEEDS_{max_point:.1f}PCT")
-    if u95_f > max_u95:
-        fail_reasons.append(f"FAIL_{tag}_U95_EXCEEDS_{max_u95:.1f}PCT")
-    return pt_f, u95_f
+    return point, upper
 
 
 def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, Any]:
@@ -660,6 +730,7 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
             "gate_id": GATE_ID,
             "subgate_id": SUBGATE_ID,
             "decision": "FAIL_MALFORMED_RECORD",
+            "interpretation_limits": _interpretation_limits(),
             "passed": False,
             "promotion_authorized": False,
             "release_authorizing": False,
@@ -680,6 +751,10 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
         fail_reasons.append("FAIL_MISSING_OR_INVALID_PRODUCT_ID")
     elif product_id not in GATE52_ELIGIBLE_PRODUCTS:
         fail_reasons.append(f"FAIL_INELIGIBLE_PRODUCT_FOR_GATE52 ({product_id!r})")
+    elif product_id == "Arm-Z-Open-EP":
+        # Keep Gate 52 applicable and report every observed failure. A
+        # coherent synthetic summary cannot resolve the identity conflict.
+        hold_reasons.append("HOLD_GATE52_UNRESOLVED_ARM_Z_INHERITANCE")
 
     lot_id = record.get("lot_id")
     if not _is_clean_nonempty_str(lot_id):
@@ -777,16 +852,16 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
                 max_point=MAX_NK_LYSIS_POINT_PCT, max_u95=MAX_NK_LYSIS_U95_PCT,
                 tag="NK_RESTING", fail_reasons=fail_reasons, hold_reasons=hold_reasons,
             )
-            if r_pt is not None and r_u95 is not None and len(donor_rest_vals) == nk_donor_count and nk_donor_count >= 2:
-                emp_r, emp_r_u95 = _empirical_mean_and_u95(donor_rest_vals)
-                if emp_r > MAX_NK_LYSIS_POINT_PCT + 1e-9:
-                    fail_reasons.append(f"FAIL_NK_RESTING_EMPIRICAL_MEAN_EXCEEDS_{MAX_NK_LYSIS_POINT_PCT:.1f}PCT ({emp_r:.2f}%)")
-                if abs(r_pt - emp_r) > 0.10:
-                    fail_reasons.append(f"FAIL_NK_RESTING_MEAN_DISAGREES_WITH_DONORS (reported={r_pt:.2f} vs empirical={emp_r:.2f})")
-                if emp_r_u95 > MAX_NK_LYSIS_U95_PCT + 1e-9:
-                    fail_reasons.append(f"FAIL_NK_RESTING_EMPIRICAL_U95_EXCEEDS_{MAX_NK_LYSIS_U95_PCT:.1f}PCT ({emp_r_u95:.2f}%)")
-                if r_u95 + 0.15 < emp_r_u95:
-                    fail_reasons.append(f"FAIL_NK_RESTING_REPORTED_U95_BELOW_EMPIRICAL_T95 (reported={r_u95:.2f} vs empirical={emp_r_u95:.2f})")
+        if len(donor_rest_vals) == nk_donor_count and nk_donor_count >= 2:
+            emp_r, emp_r_u95 = _empirical_mean_and_u95(donor_rest_vals)
+            if emp_r > MAX_NK_LYSIS_POINT_PCT + 1e-9:
+                fail_reasons.append(f"FAIL_NK_RESTING_EMPIRICAL_MEAN_EXCEEDS_{MAX_NK_LYSIS_POINT_PCT:.1f}PCT ({emp_r:.2f}%)")
+            if r_pt is not None and abs(r_pt - emp_r) > 0.10:
+                fail_reasons.append(f"FAIL_NK_RESTING_MEAN_DISAGREES_WITH_DONORS (reported={r_pt:.2f} vs empirical={emp_r:.2f})")
+            if emp_r_u95 > MAX_NK_LYSIS_U95_PCT + 1e-9:
+                fail_reasons.append(f"FAIL_NK_RESTING_EMPIRICAL_U95_EXCEEDS_{MAX_NK_LYSIS_U95_PCT:.1f}PCT ({emp_r_u95:.2f}%)")
+            if r_u95 is not None and r_u95 + 0.15 < emp_r_u95:
+                fail_reasons.append(f"FAIL_NK_RESTING_REPORTED_U95_BELOW_EMPIRICAL_T95 (reported={r_u95:.2f} vs empirical={emp_r_u95:.2f})")
 
         primed = nk.get("ifng_primed_arm")
         p_pt = None
@@ -799,16 +874,16 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
                 max_point=MAX_NK_LYSIS_POINT_PCT, max_u95=MAX_NK_LYSIS_U95_PCT,
                 tag="NK_IFNG_PRIMED", fail_reasons=fail_reasons, hold_reasons=hold_reasons,
             )
-            if p_pt is not None and p_u95 is not None and len(donor_primed_vals) == nk_donor_count and nk_donor_count >= 2:
-                emp_p, emp_p_u95 = _empirical_mean_and_u95(donor_primed_vals)
-                if emp_p > MAX_NK_LYSIS_POINT_PCT + 1e-9:
-                    fail_reasons.append(f"FAIL_NK_IFNG_PRIMED_EMPIRICAL_MEAN_EXCEEDS_{MAX_NK_LYSIS_POINT_PCT:.1f}PCT ({emp_p:.2f}%)")
-                if abs(p_pt - emp_p) > 0.10:
-                    fail_reasons.append(f"FAIL_NK_IFNG_PRIMED_MEAN_DISAGREES_WITH_DONORS (reported={p_pt:.2f} vs empirical={emp_p:.2f})")
-                if emp_p_u95 > MAX_NK_LYSIS_U95_PCT + 1e-9:
-                    fail_reasons.append(f"FAIL_NK_IFNG_PRIMED_EMPIRICAL_U95_EXCEEDS_{MAX_NK_LYSIS_U95_PCT:.1f}PCT ({emp_p_u95:.2f}%)")
-                if p_u95 + 0.15 < emp_p_u95:
-                    fail_reasons.append(f"FAIL_NK_IFNG_PRIMED_REPORTED_U95_BELOW_EMPIRICAL_T95 (reported={p_u95:.2f} vs empirical={emp_p_u95:.2f})")
+        if len(donor_primed_vals) == nk_donor_count and nk_donor_count >= 2:
+            emp_p, emp_p_u95 = _empirical_mean_and_u95(donor_primed_vals)
+            if emp_p > MAX_NK_LYSIS_POINT_PCT + 1e-9:
+                fail_reasons.append(f"FAIL_NK_IFNG_PRIMED_EMPIRICAL_MEAN_EXCEEDS_{MAX_NK_LYSIS_POINT_PCT:.1f}PCT ({emp_p:.2f}%)")
+            if p_pt is not None and abs(p_pt - emp_p) > 0.10:
+                fail_reasons.append(f"FAIL_NK_IFNG_PRIMED_MEAN_DISAGREES_WITH_DONORS (reported={p_pt:.2f} vs empirical={emp_p:.2f})")
+            if emp_p_u95 > MAX_NK_LYSIS_U95_PCT + 1e-9:
+                fail_reasons.append(f"FAIL_NK_IFNG_PRIMED_EMPIRICAL_U95_EXCEEDS_{MAX_NK_LYSIS_U95_PCT:.1f}PCT ({emp_p_u95:.2f}%)")
+            if p_u95 is not None and p_u95 + 0.15 < emp_p_u95:
+                fail_reasons.append(f"FAIL_NK_IFNG_PRIMED_REPORTED_U95_BELOW_EMPIRICAL_T95 (reported={p_u95:.2f} vs empirical={emp_p_u95:.2f})")
 
     # 3. Strictly non-waivable primary human macrophage phagocytosis (same physical lot, n >= 3 unique donors)
     phago = record.get("macrophage_phagocytosis")
@@ -870,17 +945,17 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
             max_point=MAX_PHAGO_POINT_PCT, max_u95=MAX_PHAGO_U95_PCT,
             tag="PHAGOCYTOSIS", fail_reasons=fail_reasons, hold_reasons=hold_reasons,
         )
-        if phago_pt is not None and phago_u95 is not None and len(phago_donor_vals) == phago_donor_count and phago_donor_count >= 2:
+        if len(phago_donor_vals) == phago_donor_count and phago_donor_count >= 2:
             emp_ph, emp_ph_u95 = _empirical_mean_and_u95(phago_donor_vals)
             if emp_ph > MAX_PHAGO_POINT_PCT + 1e-9:
                 fail_reasons.append(f"FAIL_PHAGOCYTOSIS_EMPIRICAL_MEAN_EXCEEDS_{MAX_PHAGO_POINT_PCT:.1f}PCT ({emp_ph:.2f}%)")
-            if abs(phago_pt - emp_ph) > 0.10:
+            if phago_pt is not None and abs(phago_pt - emp_ph) > 0.10:
                 fail_reasons.append(
                     f"FAIL_PHAGOCYTOSIS_MEAN_DISAGREES_WITH_DONORS (reported={phago_pt:.2f} vs empirical={emp_ph:.2f})"
                 )
             if emp_ph_u95 > MAX_PHAGO_U95_PCT + 1e-9:
                 fail_reasons.append(f"FAIL_PHAGOCYTOSIS_EMPIRICAL_U95_EXCEEDS_{MAX_PHAGO_U95_PCT:.1f}PCT ({emp_ph_u95:.2f}%)")
-            if phago_u95 + 0.15 < emp_ph_u95:
+            if phago_u95 is not None and phago_u95 + 0.15 < emp_ph_u95:
                 fail_reasons.append(
                     f"FAIL_PHAGOCYTOSIS_REPORTED_U95_BELOW_EMPIRICAL_T95 (reported={phago_u95:.2f} vs empirical={emp_ph_u95:.2f})"
                 )
@@ -927,6 +1002,7 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
         if not wt_comp_included:
             hold_reasons.append("HOLD_MISSING_ISOGENIC_WT_COMPARATOR")
 
+        # Both are strict local QC limits. They do not certify genotype.
         for hla_k in ("surface_hla_abc_pct", "surface_hla_e_pct"):
             hv = ctrls.get(hla_k)
             if hv is None:
@@ -940,7 +1016,7 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
                 else:
                     hla_e_val = hvf
                 if hvf >= MAX_SURFACE_RESIDUAL_HLA_PCT:
-                    fail_reasons.append(f"FAIL_RESIDUAL_SURFACE_HLA_NOT_B2M_NULL_{hla_k.upper()} ({hvf:.2f}% >= {MAX_SURFACE_RESIDUAL_HLA_PCT:.1f}%)")
+                    fail_reasons.append(f"FAIL_RESIDUAL_SURFACE_HLA_LOCAL_QC_{hla_k.upper()} ({hvf:.2f}% >= {MAX_SURFACE_RESIDUAL_HLA_PCT:.1f}%)")
 
     # 5. Mandatory reportable stratifications (missing -> HOLD_MISSING_STRATIFICATION_DATA; invalid type/range -> FAIL)
     strat = record.get("reportable_stratifications")
@@ -1025,6 +1101,7 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
         "product_id": product_id if isinstance(product_id, str) else None,
         "lot_id": lot_id if isinstance(lot_id, str) else None,
         "decision": decision,
+        "interpretation_limits": _interpretation_limits(),
         "verdict": decision,
         "passed": passed,
         "promotion_authorized": False,
@@ -1116,7 +1193,7 @@ def run_internal_self_tests() -> Dict[str, Any]:
     def _clone(product_id: str = "O-Null-v2") -> Dict[str, Any]:
         return json.loads(json.dumps(make_synthetic_valid_gate52_record(product_id=product_id)))
 
-    # 1-4: Valid passes (O-Null-v2, Open-N, Arm-Z-Open-EP, GATE-46-ONULL alias)
+    # 1-4: Complete summaries. Arm-Z remains held for unresolved inheritance.
     for idx, (pid, src) in enumerate([
         ("O-Null-v2", "GATE-52"),
         ("Open-N", "GATE-52"),
@@ -1128,8 +1205,9 @@ def run_internal_self_tests() -> Dict[str, Any]:
         ev = evaluate_gate52_onull_innate_record(r)
         cases.append((
             f"T{idx:02d}_valid_{pid}_{src}",
-            ev["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED"
-            and ev["passed"] is True
+            ev["decision"] == ("HOLD_GATE_52_ONULL_INNATE" if pid == "Arm-Z-Open-EP" else "PASS_GATE_52_ONULL_INNATE_CLEARED")
+            and ev["passed"] == (pid != "Arm-Z-Open-EP")
+            and ev["hold_reasons"] == (["HOLD_GATE52_UNRESOLVED_ARM_Z_INHERITANCE"] if pid == "Arm-Z-Open-EP" else [])
             and ev["release_authorizing"] is False
             and ev["promotion_authorized"] is False
             and ev["gy043_auto_revoked"] is False,
@@ -1343,6 +1421,68 @@ def run_internal_self_tests() -> Dict[str, Any]:
         and any("ASSAY_CONTROLS_PLATE_ID_MISMATCH" in x for x in ev56["fail_reasons"]),
     ))
 
+    # T57 onwards. Exercise each independent observation and the complete
+    # roster, including a missing summary block and coherent grouped means.
+    for arm, tag in (("resting_arm", "NK_RESTING"), ("ifng_primed_arm", "NK_IFNG_PRIMED"),
+                     ("macrophage_phagocytosis", "PHAGOCYTOSIS")):
+        nk_arm = arm != "macrophage_phagocytosis"
+        suffix = "lysis_pct" if nk_arm else "phagocytosis_pct"
+        mean, upper = "mean_" + suffix, "u95_" + suffix
+        limit = MAX_NK_LYSIS_POINT_PCT if nk_arm else MAX_PHAGO_POINT_PCT
+        bound = MAX_NK_LYSIS_U95_PCT if nk_arm else MAX_PHAGO_U95_PCT
+
+        def fixture(point: float, u95: float):
+            rec = _clone()
+            parent = rec["nk_cytotoxicity"] if nk_arm else rec
+            summary = parent[arm]
+            summary.update({mean: point, upper: u95})
+            if nk_arm:
+                for donor in parent["donors"]:
+                    donor[arm.removesuffix("_arm") + "_lysis_pct"] = point
+                if arm == "ifng_primed_arm":
+                    rec["reportable_stratifications"]["cmv_serostatus_lysis_pct"] = {
+                        "CMV_POS": point, "CMV_NEG": point,
+                    }
+            else:
+                summary["donor_phagocytosis_pcts"] = [point] * 3
+            return rec, parent, summary
+
+        for mode in ("point", "upper", "roster", "both", "block"):
+            if mode == "block" and not nk_arm:
+                continue  # The macrophage roster lives inside this block.
+            rec, parent, summary = fixture(99.0, 99.0)
+            missing = [upper]
+            breach = "EMPIRICAL_MEAN"
+            if mode == "point":
+                breach = "POINT"
+            elif mode == "upper":
+                missing, breach = [mean], "U95"
+            elif mode == "both":
+                missing = [mean, upper]
+            elif mode == "roster":
+                summary[mean] = limit
+            if mode == "block":
+                del parent[arm]
+                holds = [f"HOLD_MISSING_{tag}_ARM"]
+            else:
+                for key in missing:
+                    del summary[key]
+                holds = [f"HOLD_{tag}_MISSING_{key.upper()}" for key in missing]
+            ev = evaluate_gate52_onull_innate_record(rec)
+            cases.append((
+                f"T{len(cases)+1}_{tag}_{mode}_failure_dominates_missing",
+                ev["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+                and all(h in ev["hold_reasons"] for h in holds)
+                and any(r.startswith(f"FAIL_{tag}_{breach}_EXCEEDS_") for r in ev["fail_reasons"]),
+            ))
+        for axis in ("point", "upper"):
+            for delta in (-0.01, 0.0, 0.01):
+                rec, _, _ = fixture(limit + (delta if axis == "point" else 0.0),
+                                    bound + (delta if axis == "upper" else 0.0))
+                expected = "FAIL_GATE_52_ONULL_INNATE" if delta > 0 else "PASS_GATE_52_ONULL_INNATE_CLEARED"
+                cases.append((f"T{len(cases)+1}_{tag}_{axis}_{delta:+.2f}",
+                              evaluate_gate52_onull_innate_record(rec)["decision"] == expected))
+
     passed_n = sum(1 for _, ok in cases if ok)
     return {
         "total": len(cases),
@@ -1404,24 +1544,75 @@ def build_verification_receipt(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
         "gy043_graveyard_audit": gy043_audit,
         "h2_x_phi_sensitivity_and_a10_reconciliation": h2_replay,
         "gate52_shadow_evaluator_self_tests": self_tests,
+        "interpretation_limits": _interpretation_limits(),
         "all_checks_passed": all_passed,
     }
     receipt["portable_payload_sha256"] = compute_portable_payload_sha256(receipt)
     return receipt
 
 
+def _ranker_successor(archive: bytes, repo_root: Path) -> bytes:
+    """Derive the only admissible current receipt from fixed historical evidence."""
+    if _sha256_bytes(archive) != ARCHIVED_RECEIPT_SHA256:
+        raise ValueError("Historical receipt byte mismatch")
+    receipt = json.loads(archive)
+    row = receipt["frozen_sha256_pins"]["scripts/rank_islet1_stacks.py"]
+    for field in ("expected_sha256", "sha256"):
+        if row[field] != ARCHIVED_RANKER_SHA256:
+            raise ValueError("Unexpected archived ranker")
+        row[field] = CURRENT_RANKER_SHA256
+    registry = (repo_root / "data" / "protocols" / "blueprint_spec_registry.json").read_bytes()
+    require(_sha256_bytes(registry) == CURRENT_REGISTRY_SHA256, "Unexpected registry revision")
+    catalog = json.loads(registry)["design_catalog"]["open_track"]
+    alignment = receipt["blueprint_and_topology_alignment_audit"]
+    audit = {}
+    for section, arm in (("core_public_families", "Open-N"), ("track2_v2_staged_followons", "Arm-Z-Open-EP")):
+        item = next(record for record in catalog[section] if record["canonical_id"] == arm)
+        identity = item["inherited_identity"]
+        audit[arm] = {"product_id": identity["product_id"], "ws7_immune_state": identity["immune_state"]}
+        if arm == "Arm-Z-Open-EP":
+            audit[arm]["identity_review"] = item["identity_review"]
+    alignment["gate52_product_identity_audit"] = audit
+    h2 = alignment["hurdle2_pct_comparison"]
+    h2["Arm-Z-Open-EP_historical_tier2_identity_held"] = h2.pop("Arm-Z-Open-EP_cloak_free_tier2")
+    receipt["interpretation_limits"] = _interpretation_limits()
+    checks = receipt["gate52_shadow_evaluator_self_tests"]
+    require(checks["passed"] == checks["total"] == 56, "Unexpected historical self-test count")
+    # Retain all historical cases, plus the additional boundary and missing-data cases.
+    checks["passed"] = checks["total"] = 56 + 32
+    del receipt["portable_payload_sha256"]
+    receipt["portable_payload_sha256"] = compute_portable_payload_sha256(receipt)
+    data = (json.dumps(receipt, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+    if _sha256_bytes(data) != CURRENT_RECEIPT_SHA256:
+        raise ValueError("Successor receipt byte mismatch")
+    return data
+
+
 def main(argv: Sequence[str] | None = None) -> int:
+    class SinglePath(argparse.Action):
+        """Reject ambiguous path selections before any computation or output."""
+        def __call__(self, parser, namespace, values, option_string=None):
+            if not values.strip() or "\x00" in values:
+                parser.error(f"{option_string} requires a non-blank path")
+            if getattr(namespace, self.dest, None) is not None:
+                parser.error(f"{option_string} may only be supplied once")
+            setattr(namespace, self.dest, Path(values))
+
     parser = argparse.ArgumentParser(
+        allow_abbrev=False,
         description="IIP-0081 / DEC-163 / GATE-52 (GATE-46-ONULL) / GY-043 Verifier & H2 x phi Sensitivity Replay"
     )
-    parser.add_argument("--repo-root", type=Path, default=REPO_ROOT, help="OpenIslet repository root")
-    parser.add_argument("--check", action="store_true", help="Read-only byte-exact receipt check (zero disk writes)")
-    parser.add_argument("--write-receipt", action="store_true", help="Write deterministic verification receipt JSON")
-    parser.add_argument("--out", type=Path, default=None, help="Optional receipt path override")
-    parser.add_argument("--evaluate-gate52-record", type=Path, default=None, help="Evaluate a GATE-52 JSON payload in shadow mode")
+    parser.add_argument("--repo-root", action=SinglePath, default=None, help="OpenIslet repository root")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--check", action="store_true", help="Read-only byte-exact receipt check (zero disk writes)")
+    action.add_argument("--write-receipt", action="store_true", help="Write successor JSON to --out or a separate .successor.json")
+    parser.add_argument("--out", action=SinglePath, default=None, help="Current successor path. Omit to check the installed archive.")
+    action.add_argument("--evaluate-gate52-record", action=SinglePath, default=None, help="Evaluate a GATE-52 JSON payload in shadow mode")
     args = parser.parse_args(argv)
+    if args.out is not None and not (args.check or args.write_receipt):
+        parser.error("--out requires --check or --write-receipt")
 
-    repo_root = args.repo_root.expanduser().resolve()
+    repo_root = (args.repo_root or REPO_ROOT).expanduser().resolve()
     if args.evaluate_gate52_record is not None:
         rec = _load_json_strict(args.evaluate_gate52_record.expanduser().resolve())
         out = evaluate_gate52_onull_innate_record(rec)
@@ -1434,7 +1625,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     expected_bytes = rendered.encode("utf-8")
     out_path = args.out.expanduser().resolve() if args.out is not None else (repo_root / DEFAULT_RECEIPT_REL)
 
+    archive_path = repo_root / DEFAULT_RECEIPT_REL
+    if args.write_receipt or args.check:
+        require(_ranker_successor(archive_path.read_bytes(), repo_root) == expected_bytes, "Current ranker replay mismatch")
     if args.write_receipt:
+        if args.out is None:
+            out_path = archive_path.with_suffix(".successor.json")
+        require(not out_path.exists() or not out_path.samefile(archive_path), "Historical receipt is immutable")
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_bytes(expected_bytes)
         print(
@@ -1449,16 +1646,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         require(out_path.is_file(), f"Missing verification receipt: {out_path}")
         disk_bytes = out_path.read_bytes()
         require(b"\r\n" not in disk_bytes, f"CRLF line endings rejected in {out_path.name}")
-        require(
-            disk_bytes == expected_bytes,
-            f"Raw byte mismatch on {out_path.name}: disk={_sha256_bytes(disk_bytes)} vs fresh={_sha256_bytes(expected_bytes)}",
-        )
+        # An explicit output always names a current receipt, even if it aliases the archive.
+        role = "archive" if args.out is None else "successor"
+        if args.out is None:
+            require(_sha256_bytes(disk_bytes) == ARCHIVED_RECEIPT_SHA256, "Historical receipt byte mismatch")
+        else:
+            require(disk_bytes == expected_bytes, "Successor receipt byte mismatch")
         print(
             f"[CHECK PASS] {out_path.relative_to(repo_root) if out_path.is_relative_to(repo_root) else out_path} | "
-            f"Zero disk writes | sha256={_sha256_bytes(disk_bytes)} | "
-            f"portable_sha256={receipt['portable_payload_sha256']} | "
+            f"Zero disk writes | checked_role={role} | checked_file_sha256={_sha256_bytes(disk_bytes)} | "
+            f"successor_sha256={_sha256_bytes(expected_bytes)} | "
+            f"successor_portable_sha256={receipt['portable_payload_sha256']} | "
             f"scenarios={len(receipt['h2_x_phi_sensitivity_and_a10_reconciliation']['scenarios'])} | "
-            f"self_tests={receipt['gate52_shadow_evaluator_self_tests']['passed']}/{receipt['gate52_shadow_evaluator_self_tests']['total']} | "
+            f"successor_self_tests={receipt['gate52_shadow_evaluator_self_tests']['passed']}/{receipt['gate52_shadow_evaluator_self_tests']['total']} | "
             f"gy={receipt['gy043_graveyard_audit']['graveyard_total_count']} | live_odds_delta_pp=0.0"
         )
         return 0

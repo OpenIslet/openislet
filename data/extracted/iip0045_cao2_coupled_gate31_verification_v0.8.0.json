@@ -1718,15 +1718,27 @@
     "gate_id": "GATE-31",
     "contribution_id": "IIP-0045",
     "decision_id": "DEC-125",
-    "verdict": "PASS_GATE_31_COUPLED_CAO2_LOT",
-    "exit_code": 0,
+    "verdict": "HOLD_GATE_31_INCOMPLETE_OR_TIER1_MARGIN",
+    "exit_code": 2,
     "authority_decision_id": "DEC-166",
     "authority_scope": "COMPONENT_QUALIFICATION_ONLY",
-    "component_qualification_passed": true,
+    "component_qualification_passed": false,
     "release_authorizing": false,
     "hard_stops": [],
-    "holds": [],
+    "holds": [
+      "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
+    ],
     "diagnostics": {
+      "cumulative_o2": {
+        "stock_mmol": 5.490579649823802,
+        "target_24h_mmol": 1.1915163868806373,
+        "gross_demand_72h_mmol": 8.954764283865808,
+        "basis_verified": true,
+        "ratio_24h_cap": 4.608060543924212,
+        "fraction_72h_cap": 0.6131461952288817,
+        "obs_hour0_to_24h_o2_delivery_ratio_l95": 0.8812010804637983,
+        "obs_cumulative_0_to_72h_o2_demand_fraction_l95": 0.2806005402318992
+      },
       "design_family": "X",
       "product_route_id": "ROUTE_1_CAO2_390UM_EXPANDED_PLANAR_BARRIER",
       "lot_id": "LOT-GATE31-REF-001",
@@ -1771,7 +1783,9 @@
       "hard_stops": [
         "DECOUPLED_LOT_MISMATCH:kinetics_336h_lot_id='LOT-OTHER-999'!=lot_id='LOT-GATE31-REF-001'"
       ],
-      "holds": []
+      "holds": [
+        "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
+      ]
     },
     "per_bead_conformal_shell_fail": {
       "verdict": "FAIL_HARD_STOP_GATE_31_COUPLED_CAO2_LOT",
@@ -1781,7 +1795,9 @@
       "hard_stops": [
         "FORBIDDEN_BARRIER_GEOMETRY_MODE:PER_BEAD_CONFORMAL_SHELL"
       ],
-      "holds": []
+      "holds": [
+        "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
+      ]
     },
     "short_burst_t12_20h_fail": {
       "verdict": "FAIL_HARD_STOP_GATE_31_COUPLED_CAO2_LOT",
@@ -1791,7 +1807,9 @@
       "hard_stops": [
         "CAO2_HALFLIFE_BURST_BELOW_34H_FLOOR:l95=18.0400"
       ],
-      "holds": []
+      "holds": [
+        "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
+      ]
     },
     "third_coupling_o2_lag_0p50_fail": {
       "verdict": "FAIL_HARD_STOP_GATE_31_COUPLED_CAO2_LOT",
@@ -1799,9 +1817,12 @@
       "component_qualification_passed": false,
       "release_authorizing": false,
       "hard_stops": [
-        "BARRIER_INDUCED_EARLY_O2_LAG_BELOW_0P70_FLOOR:l95=0.4608"
+        "BARRIER_INDUCED_EARLY_O2_LAG_BELOW_0P70_FLOOR:l95=0.46080072030919894"
       ],
-      "holds": []
+      "holds": [
+        "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED",
+        "HOLD_GATE31_O2_TRACE_SUMMARIES_UNBOUND"
+      ]
     },
     "sealed_chamber_only_hold": {
       "verdict": "HOLD_GATE_31_INCOMPLETE_OR_TIER1_MARGIN",
@@ -1810,6 +1831,7 @@
       "release_authorizing": false,
       "hard_stops": [],
       "holds": [
+        "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED",
         "HOLD_SEALED_CHAMBER_ONLY_OPEN_SINK_REQUIRED"
       ]
     },
@@ -1831,7 +1853,9 @@
       "hard_stops": [
         "GINSTLING_BROUNSHTEIN_DIFFUSION_LAW_NO_PASSING_WINDOW_AT_T50_60H"
       ],
-      "holds": []
+      "holds": [
+        "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
+      ]
     }
   },
   "dec134_stage0_release_policy_verification": {
@@ -1842,15 +1866,27 @@
       "contribution_id": "IIP-0045",
       "decision_id": "DEC-125",
       "policy_decision_id": "DEC-134",
-      "verdict": "PASS_GATE_31_COUPLED_CAO2_LOT",
-      "exit_code": 0,
+      "verdict": "HOLD_GATE_31_INCOMPLETE_OR_TIER1_MARGIN",
+      "exit_code": 2,
       "authority_decision_id": "DEC-166",
       "authority_scope": "COMPONENT_QUALIFICATION_ONLY",
-      "component_qualification_passed": true,
+      "component_qualification_passed": false,
       "release_authorizing": false,
       "hard_stops": [],
-      "holds": [],
+      "holds": [
+        "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
+      ],
       "diagnostics": {
+        "cumulative_o2": {
+          "stock_mmol": 5.490579649823802,
+          "target_24h_mmol": 1.1915163868806373,
+          "gross_demand_72h_mmol": 8.954764283865808,
+          "basis_verified": true,
+          "ratio_24h_cap": 4.608060543924212,
+          "fraction_72h_cap": 0.6131461952288817,
+          "obs_hour0_to_24h_o2_delivery_ratio_l95": 0.8812010804637983,
+          "obs_cumulative_0_to_72h_o2_demand_fraction_l95": 0.2806005402318992
+        },
         "design_family": "X",
         "product_route_id": "ROUTE_1_CAO2_390UM_EXPANDED_PLANAR_BARRIER",
         "lot_id": "LOT-GATE31-REF-001",
@@ -1943,6 +1979,7 @@
         "release_authorizing": false,
         "hard_stops": [],
         "holds": [
+          "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED",
           "DEC134_36H_IS_SENSITIVITY_ONLY_60H_PRIMARY_REQUIRED"
         ]
       },
@@ -1954,7 +1991,9 @@
         "hard_stops": [
           "DEC134_PO2_BELOW_15MMHG_EXCURSION_EXCEEDS_4H_CAP:hours=4.500"
         ],
-        "holds": []
+        "holds": [
+          "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
+        ]
       },
       "hypoxia_below_10mmhg_fail": {
         "verdict": "FAIL_HARD_STOP_GATE_31_COUPLED_CAO2_LOT",
@@ -1964,7 +2003,9 @@
         "hard_stops": [
           "DEC134_PO2_MIN_BREACHES_10MMHG_HARD_FLOOR:po2_min=9.500"
         ],
-        "holds": []
+        "holds": [
+          "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED"
+        ]
       },
       "h2o2_cell_center_72p5um_hold": {
         "verdict": "HOLD_GATE_31_INCOMPLETE_OR_TIER1_MARGIN",
@@ -1973,6 +2014,7 @@
         "release_authorizing": false,
         "hard_stops": [],
         "holds": [
+          "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED",
           "DEC134_H2O2_NOT_AT_Z70P0_INTERFACE:LIMITED_EXCHANGE:site='FIRST_TISSUE_CELL_CENTER_Z_72P5_UM',z_um=72.5"
         ]
       },
@@ -1983,6 +2025,7 @@
         "release_authorizing": false,
         "hard_stops": [],
         "holds": [
+          "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED",
           "DEC134_GATE31C_REQUIRES_PAIRED_BLOCKS_N_GE_6:n_blocks=4"
         ]
       },
@@ -1993,6 +2036,7 @@
         "release_authorizing": false,
         "hard_stops": [],
         "holds": [
+          "HOLD_GATE31_MEASURED_GEOMETRY_SOP_UNRATIFIED",
           "DEC134_GATE31C_REQUIRES_PAIRED_BLOCKS_N_GE_6:mode=UNPAIRED_CONSERVATIVE_DENOMINATOR_PROPAGATION"
         ]
       }

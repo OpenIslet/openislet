@@ -540,7 +540,7 @@
     ],
     "symlink_check_scope": "Rejects a symlink at the supplied lexical openislet_root directory itself and at every relative path component beneath openislet_root (OS mount-prefix canonicalization on ancestor directories above openislet_root is permitted)."
   },
-  "portable_payload_sha256": "2081df73542b47da71336605bf15bd7d17feaeab59ea8c64fb149287f8a86b8b",
+  "portable_payload_sha256": "bcfa3b53c1c067e9e853c32a708af01817d732da3b757c7777f6889937fa6141",
   "portfolio_and_design_d_leverage": {
     "all6_h4_zero_pct": 5.076008,
     "booking_a_track1_delta_pp": 0.0,
@@ -604,7 +604,7 @@
       "gy038_canonical_row_sha256": "1dc32f870c0706041168ecb633f6e68905f8dc0512522bb83915bb7b76813bf4",
       "gy039_canonical_row_sha256": "8a2562c497ecc05875a36afc00d8d9c378df50f3e2cf2ee1bf8f6d4da0c5778a",
       "iip_markdown_sha256": "f16a2cae19c58a85172b47a0cc28abf3a2a788e40f612589e5929421c13185f7",
-      "verifier_script_sha256": "3e5b2e90552a448418158c06d99488a5845a4763b4fcc5f71907e3d6ef0176c6"
+      "verifier_script_sha256": "19add9f4f22fb4e760184d5ff2caf67c6cbd264148f3f42c0ac48d6ccfae1c34"
     },
     "forbidden_track2_overclaims": 0,
     "internal_persona_leaks": 0,

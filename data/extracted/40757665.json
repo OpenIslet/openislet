@@ -12,6 +12,7 @@
     "pub_year": 2025,
     "journal": "The New England journal of medicine",
     "source_text_type": "Abstract_Only",
+    "evidence_scope_limits": "Context from Figure 2 of PMID:40757665 and follow-up PMID:42430558, distinct from the abstract quote. At 12 weeks, four non-serious adverse events were reported. A study-product link was judged unlikely, but some events may have been procedure-related. Exact attribution grades in Supplementary Table S1 await verification. WT targets elicited adaptive responses and double-knockout (DKO) targets were susceptible to innate killing. Fully HIP targets were spared in these assays. In the same recipient, six events were reported cumulatively, with continued insulin use, graft function through 14 months and immune testing through one year.",
     "pillars_covered": [
       "Pillar2_Immune_Cloaking_Autoantigen_Neoantigen_Stealth",
       "Pillar4_Engraftment_Vascularization_Oxygenation_Devices"
