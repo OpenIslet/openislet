@@ -204,8 +204,8 @@
       "bytes": 7355
     },
     "requirements.txt": {
-      "sha256": "1003a85134f11e27f85c0a11b775b4ad69647b9f446db5f999afab529bb6e874",
-      "bytes": 321
+      "sha256": "b1e351908b49629f76ce847f40b31ad8d9a9961cc0b3a48afdc139f11456f1ab",
+      "bytes": 415
     },
     "pyproject.toml": {
       "sha256": "8920bf16cd7a1a3695a5d311aafab19007f10ae90861f41cc96a1f833d1d3913",

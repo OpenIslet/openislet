@@ -3,5 +3,7 @@
 # numpy is used by the Layer 2–5 numerical evaluators and verification suites;
 # pytest and jsonschema are used by the automated test and schema suites.
 numpy>=2.0
+# Independent power and variance checks use SciPy distributions and root finding.
+scipy>=1.13
 pytest>=7.4
 jsonschema>=4.18
