@@ -5,20 +5,22 @@
   </picture>
 </p>
 
-<h1 align="center">OpenIslet blueprint</h1>
+<h1 align="center">OpenIslet</h1>
 
-<p align="center">The open design for a personalised cure for type 1 diabetes: the evidence, the Idea Graveyard, and the checks that score every design.</p>
+<p align="center"><strong>An open-source research project working towards a personalised cure for type 1 diabetes.</strong></p>
 
-<p align="center"><a href="https://openislet.org">Website</a> · <a href="https://openislet.org/blueprint">Blueprint</a> · <a href="https://openislet.org/ceg/library.html">Evidence library</a> · <a href="https://openislet.org/start">Take part</a> · <a href="https://github.com/openislet/website">Website repository</a></p>
+Our goal is for people with type 1 diabetes to live without insulin injections or pumps, without episodes of low blood sugar, and without lifelong anti-rejection drugs.
 
-**OpenIslet** (`https://openislet.org`) is an open-source research project using frontier AI and deterministic computational verification to design and stress-test **Islet-1**: a candidate blueprint for a stem-cell-derived 3D islet mini-organ (`SC-islet`) aimed at restoring endogenous insulin and counter-regulatory glucagon/somatostatin control in Type 1 Diabetes (`T1D`) without chronic systemic anti-rejection drugs.
+**Islet-1** is our blueprint for replacing the insulin-producing cells lost in type 1 diabetes. The idea is to grow small groups of cells called *islets* from stem cells. These islets would sense changes in blood sugar and release insulin when needed.
 
-> [!IMPORTANT]
-> **What Islet-1 Is — and What It Is Not:**
-> - **What it is:** A pre-registered, falsifiable 5-layer computational and preclinical research blueprint (`v0.8.0-iip0085`, through `IIP-0085`, latest decision `DEC-169`, baseline `v0.8.0` open draft, launched `2026-11-01`; Wave-6 staged upgrades `IIP-0055`–`IIP-0058` / `DEC-136`–`DEC-139`, Wave-7 CellGemma-Islet staged Stage-0 upgrades `IIP-0062`–`IIP-0065` / `DEC-143`–`DEC-146`, companion gates `GATE-44`–`GATE-45` / `DEC-148`–`DEC-149`, read-only shadow-mode Master Stage-0 Gate Topology `DEC-150`, and Mega-Wave `IIP-0069`–`IIP-0072` / `DEC-151`–`DEC-154` / `GATE-46` / `GY-038`–`GY-040` Booking-A fold-in through `2026-12-06`), backed by `642` extracted studies (`627` active deduplicated; `600` strict peer-reviewed empirical; `3,220` total extracted atomic effects) in the Layer-1 scoring corpus and a [Context–Evidence Graph](https://openislet.org/ceg) with **2,878 study and report records**. The project also includes source citations, `44` machine-actionable Idea Graveyard rules (`10` grid + `34` off-grid, `GY-001`–`GY-044`), base-resolution construct sequences, 3D structural re-verifications, reaction-diffusion/metabolic simulations, Wave-6, Wave-7, companion & Mega-Wave Stage-0 protocols (`GATE-34`–`GATE-46`, `wetlab_endpoint_contract_v0.9.0.json`, `stage0_master_gate_topology_v0.9.1.json`, `Arm Z-EnSC`, optional `Route 4` omental bilayer + ex vivo rest, `Foundry v2.0`, `Islet-SORT v2.0`, optional non-Design-A local pirfenidone/deucravacitinib coating feasibility screens, `GY-032` Channel-c transient comparators, revocable `GY-037` guardrails, and exact `2^24` exposure-specific portfolio crosswalks), and a 36-run fractional-factorial wet-lab protocol (`1,850` pinned files [full-repo metadata entries]). Each public bundle lists its shipped files under `public_export_file_inventory` in [`manifest.json`](manifest.json).
-> - **What it is not:** Islet-1 is **not** medical or clinical advice, **not** an approved or clinically tested therapy, and **not** an empirically fitted clinical survival forecast (`outward_rankings_frozen: false`). All Layer 1–5 outputs are prior-anchored scenario evaluations (`99.8785%` structural prior share of component variance sum — `97.00%` structural / `2.88%` covariance / `0.12%` empirical gene-signal of total variance — across `12,960` pooled pediatric gate logits [`2,160` designs × `6` pediatric gates], **not** composite-score variance; the 8-row edit-count table reports the best design at each exact edit count `K = 0..7`, with `K = 0..4` forming the 5-point non-dominated Pareto frontier and `K = 5..7` dominated by `K = 4`) awaiting Stage 0–4 physical wet-lab, preclinical, and clinical-grade manufacturing qualification prior to any Stage 5 human trial.
+Two of the hardest questions are how to protect the new cells from the immune attack that caused the diabetes in the first place, and how to keep them supplied with oxygen while new blood vessels grow.
 
-**Evidence review status.** All 134 Ring-1 study-classification disagreements identified during the DEC-166 audit have been independently adjudicated against their local source dossiers (`0` unadjudicated classification differences remaining in `CHK-02`), with `0.00000000` change on the 64-edit subset comparison vs the full 134-study release comparison (`288` exact feasible utility shifts up to `4.50e-6`, `3` four-decimal shifts, and `4` non-lead rank swaps driven by PMIDs `19641142` and `42523425`; DEC-166 leads `A #1 = 0.1093`, `X #2 = 0.1055`, `B #25 = 0.0673`; under `DEC-167`, spurious `CRISPR_Cas9_KO` edits on 4 observational PMIDs `19641142`, `33042009`, `24584071`, `41020949` are cleared and the 4 zero-weighted narrative reviews `19203089`, `33299929`, `36884282`, `40987274` are reconciled out of empirical denominators, yielding current Layer-1 replay `A #1 = 0.1091`, `X #2 = 0.1052`, `B #25 = 0.0670` with unchanged ranks and `+0.00 pp` four-hurdle odds).
+We’re prioritising **Open designs** that aim to avoid the need for patent licences. We also publish **Reference designs** so anyone can compare the approaches and see what each one offers.
+
+**Where we are today**  
+Islet-1 is still at the computer modelling stage. We use AI to explore ideas and run simulations to find weaknesses before laboratory testing. The scores show how designs compare under our assumptions. They can’t tell us whether a treatment will work in people.
+
+[Explore the blueprint](https://openislet.org/blueprint) · [Check the evidence](https://openislet.org/ceg/library.html) · [Suggest an improvement](https://openislet.org/start)
 
 ## Explore the Blueprint
 
@@ -72,3 +74,16 @@ Anyone—researcher, clinician, patient, or AI agent—can attack a claim, repor
 
 - **Code, Scripts, Schemas & Tests (`scripts/`, `schemas/`, `tests/`):** Licensed under the **Apache License 2.0** ([`LICENSE`](LICENSE)).
 - **Blueprint Documentation, Structured Annotations, Evidence Graph & Idea Graveyard (`ISLET-1-BLUEPRINT.md`, `README.md`, `docs/`, `data/`, `manifest.json`):** Licensed under **Creative Commons Attribution 4.0 International (`CC-BY-4.0`)** ([`LICENSE-DATA`](LICENSE-DATA)), with third-party verbatim sentence excerpts (`<= 240` characters and `< 25%` of abstract length for non-OA studies) and external database records (`PDB`, `AlphaFold DB`, `Ensembl`, `GTEx`, `ENCODE`, `HPA`, `gnomAD`, `dbSNP`, `ClinVar`, `JASPAR`) governed by their respective upstream terms in [`.licenses/`](.licenses/).
+
+<details>
+<summary>Technical details for verification</summary>
+
+> - **What it is:** The Islet-1 research blueprint (`v0.8.0-iip0085`, through `IIP-0085`, latest decision `DEC-169`, baseline `v0.8.0` open draft, launched 1 November 2026) includes `44` machine-actionable Idea Graveyard rules (`10` grid + `34` off-grid, `GY-001`–`GY-044`).
+
+The full repository has `1,850` pinned files. For the files included in this public copy, see `public_export_file_inventory` in [the manifest](manifest.json).
+
+For comparison with the reference designs, the current Layer-1 replay `A #1 = 0.1091`, `X #2 = 0.1052`, `B #25 = 0.0670` reports model scores, not clinical probabilities. See the [derivations and audit tables](docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md) for the calculations.
+
+</details>
+
+[OpenIslet website](https://openislet.org) · [Website repository](https://github.com/OpenIslet/website)
