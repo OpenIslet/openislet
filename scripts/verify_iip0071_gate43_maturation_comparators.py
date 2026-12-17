@@ -679,7 +679,7 @@ ARCHIVED_RECEIPT_SHA256 = "78e3e688d5a942672a674b15ef424736c0351997332c378e40773
 SUCCESSOR_RECEIPT_SHA256 = "c4a99d153283714c1bdc951da5e71af66a3e1bc780f244c68577a198a50a12ac"
 
 
-def _check_installed_successor(archived: bytes, current: bytes) -> None:
+def _check_installed_successor(archived: bytes, current: bytes) -> str:
     """Keep the published bytes immutable and permit only the two reviewed source pins to change."""
     require(sha256_bytes(archived) == ARCHIVED_RECEIPT_SHA256, "IIP-0071 archived receipt SHA-256 mismatch")
     expected = strict_load_json_bytes(archived)
@@ -692,6 +692,7 @@ def _check_installed_successor(archived: bytes, current: bytes) -> None:
     translated = (json.dumps(expected, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
     _check_receipt_raw_bytes_in_memory(current, translated, label="IIP-0071 successor")
     require(sha256_bytes(current) == SUCCESSOR_RECEIPT_SHA256, "IIP-0071 successor SHA-256 mismatch")
+    return old_digest
 
 
 def _student_t_cdf_pos(t_val: float, df: int) -> float:
@@ -9593,7 +9594,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     should_write = args.write_receipt or (args.out is not None)
     if mode == "installed":
-        _check_installed_successor(default_receipt.read_bytes(), out_bytes)
+        archived_portable = _check_installed_successor(default_receipt.read_bytes(), out_bytes)
         if should_write:
             require(not out_path.exists() or not out_path.samefile(default_receipt),
                     "Preserve the archived IIP-0071 receipt. Use --out with a separate path.")
@@ -9601,7 +9602,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if mode != "installed" or args.receipt_path is not None:
             _check_receipt_raw_bytes(out_path, out_bytes)
         if mode == "installed":
-            print(f"  Archived IIP-0071 receipt verified: {ARCHIVED_RECEIPT_SHA256}. Reporting successor digests.")
+            print(f"  Archived IIP-0071 receipt verified: {ARCHIVED_RECEIPT_SHA256}.")
+            print(f"  Archived IIP-0071 portable digest: {archived_portable}. Reporting successor digests.")
         print(f"[PASS-READONLY-CHECK:{mode.upper()}] {CONTRIBUTION_ID} / {DECISION_ID} (check_mode={mode}; layout_invariant=true; 0 bytes written; 0 tempfiles)")
     else:
         out_path.write_bytes(out_bytes)

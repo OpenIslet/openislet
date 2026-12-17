@@ -97,8 +97,9 @@ def test_cell_state_and_physical_denominator():
         assert "35-day Stage 0->7 differentiation can silence" not in document
     assert "heterogeneous resistance in a human iPSC model" in BLUEPRINT
     assert "animal models (`PMID:26052521`)" in BLUEPRINT
+    from tests.test_schedule_and_claim_scope import TIMELINE, private_texts
     for doc in (BLUEPRINT, RANK, find("docs/STAGE-0-EXECUTION-PLAYBOOK.md"),
-                find("docs/OPENISLET-2026-2030-*.md"), find("docs/GATE-34-*.md"),
+                *private_texts(TIMELINE), find("docs/GATE-34-*.md"),
                 find("scripts/verify_iip0055_*.py")):
         row = entry(doc, "5.2e8 + 3.14e8 = 8.34e8")
         for term in ("Table 2", "zero observed survivors", "24 h exposure", "3-week follow-up",

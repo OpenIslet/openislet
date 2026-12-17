@@ -3963,6 +3963,32 @@ def build_receipt(
     return receipt, paths
 
 
+ARCHIVED_RECEIPT_SHA256 = "9e69f889b96e7eeff37fafa3cf7a66b94a4d6794b5cf757fe6404b69574895ad"
+SUCCESSOR_RECEIPT_SHA256 = "5d6e27a61d20ecb94ea28a567c421f23e9ccf1c7c439346ed27c6bed1a4e21d2"
+CITATION_REVISION_SHA256 = "a97b846bb30ac2255ace4f45f5c16b5cddf457975441ad2521ca9d7e0465ed44"
+
+
+def _check_installed_successor(archived: bytes, current: bytes) -> str:
+    """Only the citation correction to the IIP-0069 document and its digest may differ.
+
+    The DEC-167 receipt remains an immutable input to WS7 and the specification
+    registry. Compare the entire replay against the amended receipt byte for byte.
+    """
+    require(hashlib.sha256(archived).hexdigest() == ARCHIVED_RECEIPT_SHA256,
+            "IIP-0069 archived receipt SHA-256 mismatch")
+    expected = strict_json_loads(archived, parse_float_decimal=False)
+    old_digest = expected.pop("portable_payload_sha256")
+    require(hashlib.sha256(canonical_json_bytes(expected)).hexdigest() == old_digest,
+            "IIP-0069 archived payload mismatch")
+    expected["normative_doc_sha256"]["IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md"] = CITATION_REVISION_SHA256
+    expected["portable_payload_sha256"] = hashlib.sha256(canonical_json_bytes(expected)).hexdigest()
+    revised = (json.dumps(expected, indent=2, sort_keys=True, ensure_ascii=True, allow_nan=False) + "\n").encode("utf-8")
+    require(hashlib.sha256(revised).hexdigest() == SUCCESSOR_RECEIPT_SHA256,
+            "IIP-0069 revised receipt SHA-256 mismatch")
+    verify_receipt_raw_bytes(current, revised)
+    return old_digest
+
+
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
@@ -4022,24 +4048,29 @@ def main() -> None:
     receipt, paths = build_receipt(mode=args.mode, repo_root=args.repo_root, phase1_receipt=args.phase1_receipt)
     rendered_bytes = (json.dumps(receipt, indent=2, sort_keys=True, ensure_ascii=True, allow_nan=False) + "\n").encode("utf-8")
 
+    archive = paths["receipt"]
+    if args.mode == "installed" or not args.generate:
+        require(archive.is_file(), f"Receipt missing for read-only verification: {archive.name}")
+        existing_bytes = archive.read_bytes()
+        if args.mode == "installed":
+            pinned_digest = _check_installed_successor(existing_bytes, rendered_bytes)
+            print(f"Archived IIP-0069 portable digest: {pinned_digest}. Reporting successor digests.")
+        else:
+            strict_json_loads(existing_bytes, parse_float_decimal=True)
+            verify_receipt_raw_bytes(existing_bytes, rendered_bytes)
+            pinned_digest = receipt["portable_payload_sha256"]
+        dec151_text, dec_pin_text = _extract_dec_pin_text(paths["dec_md"], args.mode)
+        require(pinned_digest in dec_pin_text, "DEC-151 / DEC-167 receipt digest missing!")
+        require(PINNED_PHASE1_PORTABLE_SHA256 in dec151_text, "DEC-151 entry does not pin shared Phase-1 portable_payload_sha256!")
     if args.generate:
-        target = args.out if args.out is not None else paths["receipt"]
+        target = args.out if args.out is not None else archive
+        if args.mode == "installed":
+            require(not target.exists() or not target.samefile(archive),
+                    "Preserve the archived IIP-0069 receipt. Use --out with a separate path.")
         target.write_bytes(rendered_bytes)
         print(f"GENERATED {target.name}")
     else:
-        target = paths["receipt"]
-        require(target.is_file(), f"Receipt missing for read-only --check: {target.name}")
-        existing_bytes = target.read_bytes()
-        # Reject duplicate keys on existing receipt JSON as well as exact raw-byte LF-only parity!
-        strict_json_loads(existing_bytes, parse_float_decimal=True)
-        verify_receipt_raw_bytes(existing_bytes, rendered_bytes)
-        dec151_text, dec_pin_text = _extract_dec_pin_text(paths["dec_md"], args.mode)
-        require(
-            receipt["portable_payload_sha256"] in dec_pin_text,
-            "DEC-151 / DEC-167 entry does not pin current portable_payload_sha256!",
-        )
-        require(PINNED_PHASE1_PORTABLE_SHA256 in dec151_text, "DEC-151 entry does not pin shared Phase-1 portable_payload_sha256!")
-        print(f"VERIFIED {target.name} (raw-byte LF-identical, 0 disk I/O, mode={args.mode})")
+        print(f"VERIFIED {archive.name} (raw-byte LF-identical replay, 0 disk writes, mode={args.mode})")
 
     print(f"portable_payload_sha256          : {receipt['portable_payload_sha256']}")
     print(f"phase1_portable_sha256           : {receipt['booking_a_invariance']['shared_phase1_receipt_parity']['recomputed_portable_payload_sha256']}")

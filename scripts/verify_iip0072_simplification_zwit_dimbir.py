@@ -540,7 +540,7 @@ SUCCESSOR_RECEIPT_SHA256 = "9cdbf37c014fad8175e953052d06c26be99b5918a1e3cee489b7
 SCOPE_DOCUMENT_SHA256 = "acbe9a8c6ed9f7313952691a6ccf169351224caf45a946f47d551451cdfb2b7b"
 
 
-def _check_installed_successor(archived: bytes, current: bytes) -> None:
+def _check_installed_successor(archived: bytes, current: bytes) -> str:
     """Retain the registry-bound receipt. Only two source pins and the scope disclosure differ."""
     require(hashlib.sha256(archived).hexdigest() == ARCHIVED_RECEIPT_SHA256, "IIP-0072 archived receipt SHA-256 mismatch")
     expected = strict_parse_json(archived.decode("utf-8"), parse_decimals=False)
@@ -554,6 +554,7 @@ def _check_installed_successor(archived: bytes, current: bytes) -> None:
     translated = (json.dumps(expected, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
     digest = verify_raw_receipt_bytes_content(current, translated, expected["portable_payload_sha256"], label="IIP-0072 successor")
     require(digest == SUCCESSOR_RECEIPT_SHA256, "IIP-0072 successor SHA-256 mismatch")
+    return old_digest
 
 
 def _resolve_contained_child(root_path: Path, *rel_parts: str) -> tuple[Path, Path]:
@@ -7880,7 +7881,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
 
     rendered_sha = hashlib.sha256(rendered_bytes).hexdigest()
     if eff_mode == "installed":
-        _check_installed_successor(default_receipt_path.read_bytes(), rendered_bytes)
+        archived_portable = _check_installed_successor(default_receipt_path.read_bytes(), rendered_bytes)
         if not read_only_check:
             require(args.out is not None and (not args.out.exists() or not args.out.samefile(default_receipt_path)),
                     "Preserve the archived IIP-0072 receipt. Use --out with a separate path.")
@@ -7889,7 +7890,8 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
             target = args.check_receipt if args.check_receipt is not None else default_receipt_path
             verify_raw_receipt_bytes(target, rendered_bytes, receipt["portable_payload_sha256"])
         if eff_mode == "installed":
-            print(f"  Archived IIP-0072 receipt verified: {ARCHIVED_RECEIPT_SHA256}. Reporting successor digests.")
+            print(f"  Archived IIP-0072 receipt verified: {ARCHIVED_RECEIPT_SHA256}.")
+            print(f"  Archived IIP-0072 portable digest: {archived_portable}. Reporting successor digests.")
         print(
             f"IIP-0072 READ-ONLY ZERO-DISK-IO RAW-BYTE CHECK PASS (0 disk writes, CRLF rejected, mode={eff_mode}, "
             f"{passed_policy_tests}/{total_policy_tests} policy tests, "

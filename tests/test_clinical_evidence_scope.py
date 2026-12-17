@@ -9,6 +9,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+from tests.test_schedule_and_claim_scope import TIMELINE, private_texts
 from scripts import extract_ring1_corpus as extract
 from scripts import rank_islet1_stacks as ranker
 from scripts import render_documentation as renderer
@@ -59,7 +60,7 @@ def test_clinical_scope_and_interim_followup_stay_distinct():
     assert initial["study_metadata"]["source_text_type"] == "Abstract_Only"
     assert "Complete absence" not in initial["atomic_effects"][0]["outcome_variable_Y"]
     for text in [doc["study_metadata"]["evidence_scope_limits"] for doc in [initial, followup]] + [
-        read("ISLET-1-BLUEPRINT.md"), read("docs/OPENISLET-2026-2030-MASTER-TIMELINE.md")
+        read("ISLET-1-BLUEPRINT.md"), *private_texts(TIMELINE)
     ]:
         for phrase in ("12 weeks", "four non-serious", "procedure-related", "Table S1", "await verification",
                        "WT targets", "DKO", "Fully HIP targets", "six events", "continued insulin",
@@ -86,13 +87,13 @@ def test_no_citation_only_assay_numbers(field, value):
 
 
 def test_human_endpoints_are_not_assumed_clinical_or_model_proofs():
-    timeline = read("docs/OPENISLET-2026-2030-MASTER-TIMELINE.md")
-    primary = "**Draft primary readout (clinical lead confirmation pending).**"
-    assert timeline.count(primary) == 4
-    assert len({s.split("immunosuppressants.")[0] for s in timeline.split(primary)[1:]}) == 1
-    assert "`Day 28` stimulated `C-peptide > 0.2 nmol/L`" in timeline
-    assert "not proof of permanent cure" in timeline
-    assert "did not compare human transplant sites" in timeline
+    for timeline in private_texts(TIMELINE):
+        primary = "**Draft primary readout (clinical lead confirmation pending).**"
+        assert timeline.count(primary) == 4
+        assert len({s.split("immunosuppressants.")[0] for s in timeline.split(primary)[1:]}) == 1
+        assert "`Day 28` stimulated `C-peptide > 0.2 nmol/L`" in timeline
+        assert "not proof of permanent cure" in timeline
+        assert "did not compare human transplant sites" in timeline
     assert "glucose nadirs here are simulated" in read("scripts/run_layer4_tissue_and_metabolic_twin.py")
     for source in ("ISLET-1-BLUEPRINT.md", "scripts/rank_islet1_stacks.py"):
         text = read(source)

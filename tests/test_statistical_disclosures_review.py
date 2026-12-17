@@ -61,11 +61,15 @@ def _check_references(text):
     text = text.replace("](" + download + ")", "](data/extracted/context_evidence_graph.json)")
     paths = set(re.findall(r"[A-Za-z0-9_./+-]+\.(?:py|json)\b", text))
     assert paths and not re.search(r"\.(?:py|json)`?\s*(?:[:#]L?|[Ll]ines?\s+)\d", text)
+    from tests.test_schedule_and_claim_scope import RANKINGS, public_omits
     for label in paths:
         assert not Path(label).is_absolute() and ".." not in Path(label).parts, label
         candidates = [ROOT / label] if "/" in label else [
             ROOT / directory / label for directory in ("scripts", "data/protocols", "data/extracted", "tests")]
-        assert sum(path.is_file() for path in candidates) == 1, label
+        if ROOT / RANKINGS in candidates and public_omits(RANKINGS):
+            assert not any(path.is_file() for path in candidates), label
+        else:
+            assert sum(path.is_file() for path in candidates) == 1, label
 
     def check_line(anchor, required):
         lines = [s for s in text.splitlines() if anchor in s]

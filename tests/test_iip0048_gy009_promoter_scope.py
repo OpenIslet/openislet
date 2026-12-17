@@ -265,7 +265,15 @@ def test_iip0048_grid_rejects_changes_before_restoring_archived_text():
     from copy import deepcopy
     import pytest
 
-    stacks = json.loads(RANKINGS_PATH.read_text(encoding="utf-8"))["all_evaluated_combinatorial_stacks"]
+    from tests.test_schedule_and_claim_scope import RANKINGS, public_omits
+    if public_omits(RANKINGS):
+        # The cache is private. Reproduce all 2,160 rows using the shipped inputs.
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import rank_islet1_stacks as r
+        _, studies, omics = r.load_inputs()
+        stacks = r.run_combinatorial_multi_gate_search(r.build_target_evidence_profiles(studies, omics))
+    else:
+        stacks = json.loads(RANKINGS_PATH.read_text(encoding="utf-8"))["all_evaluated_combinatorial_stacks"]
     archived = historical_grid(stacks)
     assert _grid_digest(archived) == "6da26865e3de441bef80fb1a3b3ebeff5763d012f2ead3f47813a16b200d6082"
     # The old and current pins cannot be used interchangeably, even with unchanged numbers.
