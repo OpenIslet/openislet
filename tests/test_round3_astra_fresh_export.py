@@ -42,6 +42,7 @@ def source(tmp_path, monkeypatch):
         'scripts/rank_islet1_stacks.py', 'scripts/engineering_priors.py',
         'scripts/public_excerpt_policy.py', 'schemas/extraction_schema_v0.2.json',
         'data/omics/target_prior_table.json',
+        'data/extracted/context_evidence_graph_v1.json', export.EXPANDED_CEG_PATH,
     ]
     for relative in files:
         target = root / relative
@@ -78,6 +79,7 @@ def source(tmp_path, monkeypatch):
         'public_package_included_paths': [p for p in files if not p.startswith(('docs/', 'data/dossiers/'))] + ['docs/*.md', 'manifest.json'],
         'local_research_cache_excluded_from_public_bundle': ['data/dossiers/*.json', *PRIVATE_PLANS],
     }}
+    manifest['expanded_ceg'] = dict(export.EXPANDED_CEG)
     def seal():
         for relative in files:
             payload = (root / relative).read_bytes()
@@ -102,6 +104,9 @@ def test_explicit_private_plans_are_excluded_by_real_export_and_source_free_reex
     require(all(not (again / p).exists() for p in PRIVATE_PLANS), 'source-free re-export re-enabled private planning')
     manifest = json.loads((again / 'manifest.json').read_text())
     require(export.manifest_integrity_errors(again, manifest, True) == [], 're-export is not a complete pinned bundle')
+    for path in ('data/extracted/context_evidence_graph_v1.json', export.EXPANDED_CEG_PATH):
+        require(manifest['artifacts'][path]['sha256'] == hashlib.sha256((ROOT / path).read_bytes()).hexdigest(),
+                're-export changed the reviewed graph at ' + path)
 
 
 @pytest.mark.parametrize('relative', PRIVATE_PLANS)

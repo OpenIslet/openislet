@@ -406,6 +406,7 @@ def export_source(tmp_path,monkeypatch):
     if not (ROOT/'data/dossiers/41385368.json').exists(): pytest.skip('Private source dossier intentionally excluded from public export')
     root=tmp_path.resolve()/'source';root.mkdir()
     files=['scripts/rank_islet1_stacks.py','scripts/engineering_priors.py','scripts/public_excerpt_policy.py','schemas/extraction_schema_v0.2.json','data/extracted/41385368.json','data/dossiers/41385368.json','data/omics/target_prior_table.json']
+    files.extend(['data/extracted/context_evidence_graph_v1.json', export.EXPANDED_CEG_PATH])
     for relative in files:
         target=root/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/relative,target)
     for relative,payload in [('LICENSE','license'),('data/extracted/cross_study_discovery_graph.json','{}'),('data/extracted/ring1_study_dossiers_v0.5.jsonl',''),('data/extracted/ring1_atomic_effects_v0.5.jsonl','')]:
@@ -414,6 +415,7 @@ def export_source(tmp_path,monkeypatch):
     priv_pat.parent.mkdir(parents=True, exist_ok=True)
     priv_pat.write_text('{"regex_patterns":{"synthetic_guard":"SYNTHETIC_GUARD_TOKEN"}}')
     manifest={'artifacts':{},'public_redistribution_allowlist_spec':{'public_package_included_paths':[p for p in files if not p.startswith('data/dossiers/')]+['manifest.json'],'local_research_cache_excluded_from_public_bundle':['data/dossiers/*.json']}}
+    manifest['expanded_ceg'] = dict(export.EXPANDED_CEG)
     def seal():
         for relative in files:
             data=(root/relative).read_bytes();manifest['artifacts'][relative]={'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)}
@@ -463,7 +465,7 @@ print(json.dumps({'files':len(files),'identity':json.loads((destination/'data/ex
     result=subprocess.run([sys.executable,'-B',*flags,'-c',code,str(root/'scripts/generate_release_manifest.py'),str(destination),caller_poison],cwd=caller,env=environment,capture_output=True,text=True)
     require(result.returncode==0,'external file-spec export failed: '+result.stderr)
     receipt=json.loads(result.stdout)
-    require(receipt['files']==11 and receipt['identity']=='41385368','external export did not produce the expected minimal valid bundle')
+    require(receipt['files']==13 and receipt['identity']=='41385368','external export did not produce the expected minimal valid bundle')
 
 
 def test_public_export_canonicalizes_approved_system_alias_before_lease(export_source,tmp_path):

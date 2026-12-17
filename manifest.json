@@ -8089,8 +8089,8 @@
       "bytes": 44116
     },
     "tests/test_round3_astra_fresh_export.py": {
-      "sha256": "c37f6d6c6bf6904f1a935f54eb33a727f2cdfed5b4f8a20b0ede80abd7e0d860",
-      "bytes": 21874
+      "sha256": "c39ba4081fdd1d85e54ae231b237f14a257a331448264cf7f2c5db43465967f2",
+      "bytes": 22287
     },
     "tests/test_round3_astra_fresh_layer1.py": {
       "sha256": "f7a3a831751be2ed104bf653e45a45ad68ee947bed064f0d747093a224ee2b58",
@@ -8133,8 +8133,8 @@
       "bytes": 3232
     },
     "tests/test_round3_root.py": {
-      "sha256": "c66fd210afb337b3cae82981bd918eb061021ff15d0f4e50551d3b50f4ea9952",
-      "bytes": 40921
+      "sha256": "3a0e319e176e7cb543d4cc6ea65f665c29f69f272cf147a49a54db0d3d4bc19a",
+      "bytes": 41072
     },
     "tests/test_round3_supporting_boundaries.py": {
       "sha256": "53222c61d1a3a3c07d5ee8636282236c82d1f85973464d2d725bb658cd6ede08",
