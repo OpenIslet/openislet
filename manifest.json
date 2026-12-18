@@ -168,8 +168,8 @@
       "bytes": 784
     },
     "CONTRIBUTING.md": {
-      "sha256": "691a62dea44af7258ba1f0255027c21c2c7f02880bc3bf4095518ddc0ec559b3",
-      "bytes": 1787
+      "sha256": "3e547576a460ed113b8a0be9601deb9ab3c1654dc1225e261e8246b791c0535c",
+      "bytes": 1965
     },
     "SECURITY.md": {
       "sha256": "4bc874749930d29cdaadf4828b6572498fc4f9c1f8d2497d3adf243e3e46c22b",
@@ -292,12 +292,12 @@
       "bytes": 1157
     },
     "ISLET-1-BLUEPRINT.md": {
-      "sha256": "27003e95f7449b550cf1f2a4ee531cf15d8a94bc8bed9588542c867d30e2d704",
-      "bytes": 308720
+      "sha256": "9243d3f350b6deff0a6423ed480308d173581628e48adbb775c973409c50aa08",
+      "bytes": 309232
     },
     "README.md": {
-      "sha256": "9b23248f561753978c9918af3aae3b77878bd751ec02579ca74694ac8a1761f3",
-      "bytes": 8977
+      "sha256": "8806db34522cac95d58fe71c56d9ab54622c4c4fbd3532610976ebd4b22058b5",
+      "bytes": 9344
     },
     "docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md": {
       "sha256": "fb81c5906daf6ad785e54aa7877b5acdd3abea586db8a456d081ecd019a80a70",
@@ -1604,8 +1604,8 @@
       "bytes": 250508
     },
     "scripts/build_stage6_retrospective_cases.py": {
-      "sha256": "9a998018b31298bcd36319e176ee93a9aef119d4ce69c0c17544491c25dc7ea6",
-      "bytes": 250979
+      "sha256": "7dfbe2c219af152395e342772d91c0ef8cf2b5821ec444786c0de2665121fc50",
+      "bytes": 251025
     },
     "scripts/build_stage7_public_snapshot.py": {
       "sha256": "bece994897ae4441c2a240c3444ba50df1e850f31d43a7399d7ff4ce45bafb9c",

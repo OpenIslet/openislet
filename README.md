@@ -7,7 +7,7 @@
 
 <h1 align="center">OpenIslet</h1>
 
-<p align="center"><strong>An open-source research project working towards a personalised cure for type 1 diabetes.</strong></p>
+<p align="center"><strong>An open-source research blueprint for replacing insulin-producing cells in type 1 diabetes. Designs are still on paper and need laboratory testing.</strong></p>
 
 Our goal is for people with type 1 diabetes to live without insulin injections or pumps, without episodes of low blood sugar, and without lifelong anti-rejection drugs.
 
@@ -66,8 +66,8 @@ For full details on what can be verified directly from a public checkout versus 
 ## How to Contribute (`IIP` Open Review Queue)
 
 Anyone—researcher, clinician, patient, or AI agent—can attack a claim, report a flaw, add a missing study, or propose a better edit via an **Islet Improvement Proposal (`IIP`)**:
-1. Connect your AI client to `https://mcp.openislet.org/mcp` (or inspect this repository locally) and draft a proposal in Chat #1 (`draft_a_proposal`).
-2. Run an independent blind review (`[OPENISLET-REVIEW-v1]` containing `"Claim reviewed:"`) in a fresh Chat #2, validate statelessly with `check_draft`, and submit via `submit_proposal` to open a public `[IIP]` issue in the review queue.
+1. Start at [openislet.org/start](https://openislet.org/start) or connect your AI client to `https://mcp.openislet.org/mcp` (or inspect this repository locally) and draft a proposal in Chat #1 (`draft_a_proposal`).
+2. Run an independent blind review (`[OPENISLET-REVIEW-v1]` containing `"Claim reviewed:"`) in a fresh Chat #2, check both files with `check_draft`, and remove any personal or medical details. Publish only with explicit consent to share both files (plus any attached lab results) publicly under `CC-BY-4.0` credited to your GitHub account: if signed in, `submit_proposal` opens the public `[IIP]` issue; otherwise it returns a private link to finish on the web form within 24 hours.
 3. Accepted contributions—including falsifications that rule out a dead end—are credited in plain words (stating the exact outcome and follow-up), named in the next quarterly locked version (`Islet-1.0` on `1 Feb 2027`), and recorded on `https://openislet.org/contributions`.
 
 ## Licensing

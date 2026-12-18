@@ -1,4 +1,4 @@
-# ISLET-1 — Open-Source Blueprint for an Immunosuppressant-Free Stem-Cell Islet Replacement Therapy (`v0.8.0 / Wave 0`)
+# ISLET-1 — Open-Source Research Blueprint for Replacing Insulin-Producing Cells (`v0.8.0`)
 
 <!-- OPENISLET_GENERATED_FACTS_START -->
 
@@ -22,6 +22,8 @@ Native EEF1A1 core: 230 bp, 19 CpG dinucleotides, 3 exact/RC donor occurrences; 
 Release manifest: `1,850` pinned files. Machine facts: `data/extracted/documentation_facts_v0.8.0.json`. Unified blueprint spec (`data/protocols/blueprint_spec_registry.json`, `v0.8.0-iip0085`): 10 published designs (4 Open Track: `Open-S`/`D-Open-v2`, `Open-N`/`O-Null-v2`, `Open-C`/`X-Open-v2`, `Open-M`/`O-Haplo` + 2 Track 2 v2 conditional staged follow-ons `O-miR-Open`, `Arm-Z-Open-EP`; 6 Reference Track: Core `A`/`B`/`X` + Staged `Y`/`D`/`Z`), 44 Idea Graveyard rules (`GY-001`–`GY-044`: 10 grid + 34 off-grid), 1,289 records in the computational CEG input, and 15 experimental PDB + 2 AlphaFold structures. These facts supersede stale numeric summaries in explicitly historical rationale sections. Outward rankings remain unfrozen (`outward_rankings_frozen: false`); no exact product has passed physical qualification.
 
 <!-- OPENISLET_GENERATED_FACTS_END -->
+
+*Pre-lab computer research blueprint aiming to avoid lifelong body-wide anti-rejection drugs. Open designs aim to avoid chronic drugs altogether; some Reference designs still assume periodic targeted biologics. Nothing here has been tested in a laboratory or clinical trial.*
 
 **Project:** `OpenIslet.org` (`Project Islet-1`)  
 **Version:** `v0.8.0 / Wave 0` (Complete 5-Layer Architecture + Unified 10-Design Spec Registry `v0.8.0-iip0085` [`data/protocols/blueprint_spec_registry.json`, through `IIP-0085`, latest decision `DEC-169`]: 4 Open Track families `Open-S` [`D-Open-v2`], `Open-N` [`O-Null-v2`], `Open-C` [`X-Open-v2`], `Open-M` [`O-Haplo`] + 2 Track 2 v2 conditional staged follow-ons `O-miR-Open`, `Arm-Z-Open-EP`, alongside 6 Reference Track designs Core `A`/`B`/`X` + Staged `Y`/`D`/`Z`, and `44` Idea Graveyard rules `GY-001`–`GY-044` — Post Multi-Model Red-Team Swarm Stress-Test with `Gemini 4 Argon (High Effort)`, `ChatGPT 6 Astra (Max Effort & xhigh)`, `Kimi K3.1 Pro (xhigh)`, `Claude 5.5 Sonnet (Max Effort)`, `ChatGPT 6.1 Pro / Sol 6.1`, `Spark Muse Wonder`, and `Grok 4.7 Heavy`; all computational & preclinical architecture specifications remain conditional hypotheses pending Stage 0–4 empirical wet-lab, preclinical, and clinical-grade manufacturing validation prior to any Stage 5 clinical trial)  
@@ -66,7 +68,9 @@ To function durably in a child with early-onset T1D or an adult with LADA withou
 
 ---
 
-## 2. The OpenIslet 7-Stage End-to-End Cure Roadmap (AI + Robotics)
+## 2. Proposed 7-Stage Research Roadmap (AI + Robotics — Currently at Stage 0)
+
+*OpenIslet is currently at Stage 0 (computer modelling and design). Every later stage below depends on laboratory, manufacturing, and clinical evidence we do not yet have; Stage 6 describes a long-term ambition rather than a scheduled deliverable.*
 
 > **Stage-Numbering Alignment (`Stages 0–6` vs. `Stages 0–5A/5B`, and Distinction from Cell-Differentiation `Stages 0–7`):** `Stages 0–5` below map 1-to-1 to the six pre-approval programme phases (`Stage 0` In-Silico Synthesis & Pre-Pilot, `Stage 1` 36-Run `HIP-Core` Screening, `Stage 2` 3D Vascularized Organoid & Oxygen Bridge, `Stage 3` Preclinical In-Vivo & Safety-Switch Qualification, `Stage 4` Clinical-Grade Cell Manufacturing, Master/Working Cell Banking & Regulator Safety Checks, and `Stage 5` First-in-Human Phase 1/2 Trial [`Stage 5A` Retrievable Sentinel Patch $\to$ `Stage 5B` Curative Pouch]), while `Stage 6` designates the post-approval follow-on personalised platform track (`Scenario B`). References elsewhere in this blueprint to `Stage 0 -> Stage 7` `SC-islet` differentiation (such as cell-differentiation `Stage 4` pancreatic endoderm/progenitors or `Stage 5/6` `NEUROG3+` endocrine progenitors) denote in-vitro cell maturation stages rather than programme roadmap stages.
 

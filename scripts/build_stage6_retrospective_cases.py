@@ -4375,9 +4375,9 @@ def _build_prospective_lane() -> Dict[str, Any]:
         "required_precommitment_fields": list(PROSPECTIVE_PRECOMMITMENT_REQUIRED_FIELDS),
         "precommitment_json_schema": PROSPECTIVE_PRECOMMITMENT_JSON_SCHEMA_V1,
         "entry_criteria_for_first_registration": (
-            "Pre-register a single mechanism-level Stage-0 claim ONLY once an independent wet-lab outcome "
-            "owner exists, all 13 Astra §2.7 pre-commitment fields plus code/input SHA-256 digests are locked "
-            "prior to outcome access, and an independently verifiable RFC 3161 timestamp token is archived."
+            f"Pre-register a single mechanism-level Stage-0 claim ONLY once an independent wet-lab outcome "
+            f"owner exists, all {len(PROSPECTIVE_PRECOMMITMENT_REQUIRED_FIELDS)} required pre-commitment fields plus code/input SHA-256 digests are locked "
+            f"prior to outcome access, and an independently verifiable RFC 3161 timestamp token is archived."
         ),
         "registered_predictions": [],
         "live_odds_delta_pp": 0.0,

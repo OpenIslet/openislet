@@ -14,7 +14,7 @@ What happens next, in public:
 
 ## A problem with the files
 
-If a file is wrong, a command fails, or the instructions in the README don't work from a clean checkout, open an issue with the form that offers. Say what you ran and what you saw.
+If a file is wrong, a command fails, or the instructions in the README don't work from a clean checkout, choose **New issue → A problem with the files or the instructions**. Include what you ran and what happened, and remove personal details, private paths, and secrets. Report sensitive problems via [openislet.org/contact](https://openislet.org/contact).
 
 We fix these ourselves rather than by pull request, because the files here are generated and checked as one set.
 
