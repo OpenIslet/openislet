@@ -4363,6 +4363,53 @@ class TestAstraRound03Remediations(unittest.TestCase):
         self.assertTrue(r_clean["monotone_bounds"]["monotone_envelope_valid"])
         self.assertIsNotNone(r_clean["mean_transit_min"])
 
+    def test_semantic_blueprint_overall_composite_score_check_survives_line_shifts_and_fails_on_ambiguity(self) -> None:
+        """Audit #6: semantic overall 50:50 composite block lookup survives line shifts and rejects duplicates/subgroups."""
+        import build_stage4_evidence_ledger as s4
+
+        bp_text = (Path(__file__).resolve().parents[1] / "ISLET-1-BLUEPRINT.md").read_text(encoding="utf-8")
+        # Live Blueprint preserves line 37 AND resolves uniquely via semantic overall block.
+        live_l37 = s4._inspect_blueprint_line37_scores(bp_text)
+        self.assertTrue(live_l37["scores_found_on_line_37"])
+        self.assertEqual(live_l37["historical_line37_composite_scores"], {"A": 0.1091, "X": 0.1053, "B": 0.067})
+
+        sem_live = s4.inspect_blueprint_current_composite_scores(bp_text)
+        self.assertTrue(sem_live["unique_match"])
+        self.assertEqual(sem_live["overall_composite_scores"], {"A": 0.1091, "X": 0.1053, "B": 0.067})
+
+        # 1. Line shift: prepending 25 lines breaks brittle line-37 but semantic lookup still finds exact overall triple.
+        shifted = ("\n" * 25) + bp_text
+        self.assertFalse(s4._inspect_blueprint_line37_scores(shifted)["scores_found_on_line_37"])
+        sem_shifted = s4.inspect_blueprint_current_composite_scores(shifted)
+        self.assertEqual(sem_shifted["overall_composite_scores"], {"A": 0.1091, "X": 0.1053, "B": 0.067})
+        self.assertEqual(sem_shifted["line_number"], sem_live["line_number"] + 25)
+
+        # 2. Historical table distraction does not disturb the unique current overall triple.
+        with_hist = (
+            bp_text
+            + "\n| Historical table | `0.1093` for Blueprint A | `0.1052` for Challenger X | `0.0673` for Blueprint B |\n"
+        )
+        self.assertEqual(
+            s4.inspect_blueprint_current_composite_scores(with_hist)["overall_composite_scores"],
+            {"A": 0.1091, "X": 0.1053, "B": 0.067},
+        )
+
+        # 3. Duplicate overall block fails visibly.
+        dup_block = (
+            bp_text
+            + "\noverall 50:50 composite score: `0.1091` for Blueprint A, `0.1053` for Challenger X, `0.0670` for Blueprint B\n"
+        )
+        with self.assertRaisesRegex(ValueError, "Ambiguous duplicate"):
+            s4.inspect_blueprint_current_composite_scores(dup_block)
+
+        # 4. Missing overall block / age-specific subgroup-only text fails visibly.
+        subgroups_only = (
+            "Pediatric T1D Index: `0.1076` for Blueprint A, `0.1038` for Challenger X, `0.0660` for Blueprint B; "
+            "Adult LADA Index: `0.1106` for Blueprint A, `0.1067` for Challenger X, `0.0679` for Blueprint B"
+        )
+        with self.assertRaisesRegex(ValueError, "Missing current overall"):
+            s4.inspect_blueprint_current_composite_scores(subgroups_only)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

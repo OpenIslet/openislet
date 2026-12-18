@@ -386,6 +386,50 @@ def _inspect_blueprint_line37_scores(blueprint_text: str) -> Dict[str, Any]:
     }
 
 
+def inspect_blueprint_current_composite_scores(blueprint_text: str) -> Dict[str, Any]:
+    """Locate the unique current overall 50:50 composite A/X/B score block semantically.
+
+    Ignores line numbers, age-specific pediatric/adult subgroup clauses, and historical
+    comparison tables. Fails visibly with ValueError if the overall composite block is
+    missing, incomplete, duplicated, or ambiguous.
+    """
+    pattern = re.compile(
+        r"overall\s+50:50\s+composite\s+score\b[^;]{0,220}?"
+        r"`([0-9]+\.[0-9]+)`\s+for Blueprint A[^;]{0,60}?"
+        r"`([0-9]+\.[0-9]+)`\s+for Challenger X[^;]{0,60}?"
+        r"`([0-9]+\.[0-9]+)`\s+for Blueprint B",
+        re.IGNORECASE,
+    )
+    matches: List[Dict[str, Any]] = []
+    for line_idx, line in enumerate(blueprint_text.splitlines(), start=1):
+        for m in pattern.finditer(line):
+            matches.append(
+                {
+                    "line_number": line_idx,
+                    "scores": {
+                        "A": float(m.group(1)),
+                        "X": float(m.group(2)),
+                        "B": float(m.group(3)),
+                    },
+                }
+            )
+    if len(matches) == 0:
+        raise ValueError(
+            "Missing current overall 50:50 composite A/X/B score block in ISLET-1-BLUEPRINT.md"
+        )
+    if len(matches) > 1:
+        raise ValueError(
+            f"Ambiguous duplicate overall 50:50 composite A/X/B score blocks in ISLET-1-BLUEPRINT.md "
+            f"(lines {[m['line_number'] for m in matches]})"
+        )
+    found = matches[0]
+    return {
+        "line_number": found["line_number"],
+        "overall_composite_scores": found["scores"],
+        "unique_match": True,
+    }
+
+
 def _extract_gate_map(topology: Mapping[str, Any]) -> Dict[str, Dict[str, Any]]:
     gates_raw = topology.get("gates", [])
     if isinstance(gates_raw, list):

@@ -1,8 +1,9 @@
-# IIP-0085 (`DEC-169` / `GATE-COMP-6x6-OPEN`): Open80 Class-0 Six-Allele, Six-Route Conditional Open Research Frontier & Compatibility Verification
+# IIP-0085 · How the six Open designs and delivery routes are modelled
 
 **Contribution:** `IIP-0085` ([GitHub Issue `#85`](https://github.com/OpenIslet/openislet/issues/85))  
 **Decision:** `DEC-169` · **Research Protocol:** `GATE-COMP-6x6-OPEN` (`docs/OPEN80-COMP-6X6-AND-READOUT-GUARDS-PROTOCOL.md`; `0` new numbered Stage-0 topology gates)  
 **Verifier & Machine Receipt:** [`scripts/verify_iip0085_open80_class0_six_arm_research_frontier.py`](../scripts/verify_iip0085_open80_class0_six_arm_research_frontier.py) · [`data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json`](../data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json)  
+The historical task code in these filenames stays in place so existing links and reproducibility checks keep working. It names neither a design nor a clinical target.  
 **Epistemic & Governance Locks:** `live_wetlab_credit_pp = +0.00 pp` · `published_open_active_baselines_unchanged = True` (`63.71%` frozen 3-arm core; `69.94%` central / `66.87%` strict 5-arm staged E3) · `published_reference_baselines_unchanged = True` (`54.12%` core / `73.52%` staged) · `active_gy036_gins_credit = HELD_PENDING_GATE_37_GINS` · `fto_clearance_inferred = False` · `release_authorized = False` · Native `chr11p13 CD59` / `IRIS-1`/`IRIS-2` preserved **100% unedited** (`B = 0` base edits; `docs/STAGE-0-EXECUTION-PLAYBOOK.md`).
 
 > **Canonical Class-0 Regimen Definition:** Class 0 denotes zero immunosuppression (neither chronic nor induction/peri-transplant), zero graft-directed pharmacologic drugs, and zero exogenous non-insulin biologics/enzymes. The central model includes background T1D insulin tapering via automated insulin delivery (AID) on days 0–90 (standard clinical pump/CGM baseline; not a clinical recommendation; uncalibrated 90-day / fourth-cell assumptions) and tests removing only the model's extra pump credit. Under stricter coupling (phi_inc = 0.50), 2/39 deterministic stress cases pass all three checks. All 12 `C05` locks with no extra pump credit fall below target (79.35%–79.85%). Under central coupling (phi_inc = 0.25), 39/39 matched cases pass. These are model comparisons, with no change to pump care.
@@ -28,9 +29,13 @@ All four substantive refinements identified in the Round-4 blind review are expl
 
 ## 2. Reconstructed 13-Step Bridge (`WS7 E3 66.87%` -> `T5b 78.65%` -> `V4_Lead 81.40%`)
 
+The 13 rows use stricter shared risk (φ = 0.50) and end at 81.40%. The central estimate of 82.91% uses φ = 0.25 (see §3). Several assumptions can change together. Differences between rows cannot be assigned to individual changes or added as separate benefits.
+
 Both oxygen ceilings remain frozen throughout (`c4_u_base = 0.950`, `c4_u_nonO2 = 0.960`) with irreducible floors held at `delta = 0.0`. Restoring `c3_u` alone to the live WS7 ceiling (`0.942`) drops `V4_Lead_A20_CLU` to **`79.7947%` modular / `78.5441%` six-home lock** even with `Auto-GINS-Open` included.
 
 The WM-PW column assumes full routing for each listed graph and whole-mask product pairs. Earlier steps are receipt values. Only the final full 6×6 result here has an exact WM-PW proof in this verifier.
+
+The shared limits `c1_u`, `c2_u` and `c3_u` come from assumed failure rates. For each hurdle, the verifier applies the row’s reductions and multiplies the chances of avoiding the remaining failures. See `base_channels_full_T0`, each step’s optional `reductions` and `apply_reductions_f`.
 
 | Step | Step ID | Arms / Routes | `c1_u` | `c2_u` | `c3_u` | Shared Cap Product | `phi=0.50` Mod | `phi=0.50` Lock | `phi=0.50` `WM-PW` |
 |---:|:---|:---:|---:|---:|---:|---:|---:|---:|---:|

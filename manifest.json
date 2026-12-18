@@ -292,12 +292,12 @@
       "bytes": 1157
     },
     "ISLET-1-BLUEPRINT.md": {
-      "sha256": "9243d3f350b6deff0a6423ed480308d173581628e48adbb775c973409c50aa08",
-      "bytes": 309232
+      "sha256": "76c28330ba31dafd17b356a2da1768fc8526ea6bff80f2c92d5b3e577f30b0af",
+      "bytes": 312667
     },
     "README.md": {
-      "sha256": "8806db34522cac95d58fe71c56d9ab54622c4c4fbd3532610976ebd4b22058b5",
-      "bytes": 9344
+      "sha256": "b0f9f7a5fdb91c325fc043c48ec00070edbf57d886a95a302fd78ab2a7953de2",
+      "bytes": 13624
     },
     "docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md": {
       "sha256": "fb81c5906daf6ad785e54aa7877b5acdd3abea586db8a456d081ecd019a80a70",
@@ -1596,8 +1596,8 @@
       "bytes": 173742
     },
     "scripts/build_stage4_evidence_ledger.py": {
-      "sha256": "240f7ed3645a7c3ebea96f8fe72e4c08d1c8e62dc4f0e10a67b15087ea4b0657",
-      "bytes": 179817
+      "sha256": "a7a130f4138030328a8f4ea5f8e2e8b06e49576642cbda1824d43aa3f1a60844",
+      "bytes": 181544
     },
     "scripts/verify_stage5_transport_check.py": {
       "sha256": "49bb47c9ae42d25e472f27d6e46b09871324a696f8272e6cd97b92a72fed6153",
@@ -1620,16 +1620,16 @@
       "bytes": 50550
     },
     "tests/test_iip0084_checks_v1_refusals.py": {
-      "sha256": "258a1bff5292b1f218b2663f60a423b154cf1b7851ed92b3215a967e0779da60",
-      "bytes": 228586
+      "sha256": "90649ac9265e78f11ea7d1ee64ada80493513859e26ae20f976bed01b263678d",
+      "bytes": 231407
     },
     "tests/test_iip0084_stage5_transport_and_checks.py": {
       "sha256": "85b7d18eadaa2a8ba133c39ba4d68c2ef4c1873bc5c0d982903fadb30f819f84",
       "bytes": 14564
     },
     "docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md": {
-      "sha256": "66c4f9c913035a13f7af0f266a381350a410626e46ca6e3a2d7de1106501451f",
-      "bytes": 16471
+      "sha256": "4da115242d1797f40439857057dccb531deea41d4c8ba1357ce496376f0d5101",
+      "bytes": 17121
     },
     "docs/OPEN80-COMP-6X6-AND-READOUT-GUARDS-PROTOCOL.md": {
       "sha256": "14d429105c7e5d8ad34ec30c8db06eab042c9a92f512794651e04aad0bd27141",

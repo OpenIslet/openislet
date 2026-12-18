@@ -15,12 +15,21 @@ Our goal is for people with type 1 diabetes to live without insulin injections o
 
 Two of the hardest questions are how to protect the new cells from the immune attack that caused the diabetes in the first place, and how to keep them supplied with oxygen while new blood vessels grow.
 
-We’re prioritising **Open designs** that aim to avoid the need for patent licences. We also publish **Reference designs** so anyone can compare the approaches and see what each one offers.
+We’re prioritising **Open designs** as our primary track—aiming to reduce reliance on patent licences and avoid chronic anti-rejection drugs (some proposals may still require permission, including the Kyoto/CiRA assumption for `Open-C`, and background insulin is still allowed). We also publish **Reference designs** alongside them so anyone can compare approaches against a shared benchmark.
 
 **Where we are today**  
-Islet-1 is still at the computer modelling stage. We use AI to explore ideas and run simulations to find weaknesses before laboratory testing. The scores show how designs compare under our assumptions. They can’t tell us whether a treatment will work in people.
+Islet-1 is still at the computer modelling stage (Stage 0). We use published studies, 3D simulations, and protein models to look for weak points and strengthen the blueprint *before* laboratory testing begins.
 
-[Explore the blueprint](https://openislet.org/blueprint) · [Check the evidence](https://openislet.org/ceg/library.html) · [Suggest an improvement](https://openislet.org/start)
+- **What the ~83% (`82.91%`) modular Open estimate is:** The current six-design model includes **six primary Open proposals**—three core designs (`Open-S` / `D-Open`, `Open-N` / `O-Null`, `Open-C` / `X-Open`), two follow-ons (`Open-R` / `O-miR-Open`, `Open-Z` / `Arm-Z-Open`), and one held proposal (`Open-G` / `Auto-GINS-Open`, early concept · on hold under `GY-036`, zero lab credit). A seventh option, `Open-M` (`O-Haplo`), depends on a regional donor match and sits outside this calculation. One cell design must pass the first three hurdles together (controlling blood sugar, avoiding rejection without chronic drugs, and withstanding the autoimmune attack that caused type 1 diabetes); if its original delivery route supplies too little oxygen, a different compatible route can satisfy hurdle 4. In the current six-design model, individual designs paired with their assigned routes range from **`49.55%` to `57.71%`** (`Open-S` `57.71%`, `Open-N` `55.29%`, `Open-C` `53.16%`, `Open-R` `52.89%`, `Open-Z` `49.87%`, held `Open-G` `49.55%`); the earlier five-design calculation gave about `36%` to `42%`. With central shared-failure risk (`φ = 0.25`—the same central coupling parameter used for the six-design Reference comparison `73.52%` and the earlier five-design Open baseline `69.94%`), the six-design zero-drug Open model gives **`82.91%` modular** (`81.67%` with assigned fixed routes; **`80.98%`** leaving out held `Open-G` while keeping all six routes). Under stricter shared-failure risk (`φ = 0.50`), it gives **`81.40%` modular** (`80.12%` assigned fixed routes; **`79.51%`** flexible / `77.63%` fixed without `Open-G`; `80.42%` whole-mask pairwise lower bound under full 6×6 routing; `79.31%` feasible pairwise fixed-route counterexample; `78.44%` lowest fixed-route stress case across variants). Both headline figures assume all six routes are available, all 36 pairings are compatible, and lab and patent checks pass. Full 13-step comparison and derivations: [`docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md`](docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md).
+- **What it is not:** A measured clinical success rate or proven chance of a cure. The model is uncalibrated; independent evidence is still needed to assess how well these estimates predict real outcomes. Our [checks ledger](https://openislet.org/checks) records `0/3` eligible out-of-sample retrospective replays and `0` registered prospective predictions so far.
+- **Two separate computational models (do not mix them up):**
+
+| Model | Headline output | What it is for | What drives the numbers |
+| :--- | :--- | :--- | :--- |
+| **Layer-1 2,160-design grid ranking** | Reference Design A `#1 / 2,160` (`0.1091`) | Ordinal sorting of 2,160 fixed Reference combinations against each other | A separate model ranks 2,160 fixed Reference combinations (`pw_base_scale = 0.08` scales engineering priors; across the 12,960 pooled paediatric gate-logit evaluations, rounded shares are `97.01%` structural, `2.88%` twice covariance, and `0.12%` empirical gene signal, summing to `100.01%` from independent rounding). Its score tells us their order—it does **not** enter the four-hurdle calculation. |
+| **4-hurdle portfolio odds** | **`82.91%`** (all 6 Open) · **`80.98%`** (without held `Open-G`) · `73.52%` (6 Reference) · `54.12%` (earlier 3-Reference `A/B/X`) | Guiding pre-lab optimisation across parallel designs and compatible delivery routes | Anchored human-trial and 3D physics hurdle judgements + shared hurdle ceilings + shared-failure coupling (`φ = 0.25` central / `0.50` stricter; earlier 3-Reference `54.12%` uses zero additional residual coupling on hurdles 2–3). **Does not use `pw_base_scale` or the Layer-1 grid formula; uncalibrated pre-lab model.** |
+
+[Explore the blueprint](https://openislet.org/blueprint) · [Check the evidence](https://openislet.org/ceg/library.html) · [Review model checks](https://openislet.org/checks) · [Suggest an improvement](https://openislet.org/start)
 
 ## Explore the Blueprint
 
@@ -83,6 +92,8 @@ Anyone—researcher, clinician, patient, or AI agent—can attack a claim, repor
 The full repository has `1,850` pinned files. For the files included in this public copy, see `public_export_file_inventory` in [the manifest](manifest.json).
 
 For comparison with the reference designs, the current Layer-1 replay `A #1 = 0.1091`, `X #2 = 0.1052`, `B #25 = 0.0670` reports model scores, not clinical probabilities. See the [derivations and audit tables](docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md) for the calculations.
+
+*Clarification (2026-12-18): the authoritative current Layer-1 ranking and `ISLET-1-BLUEPRINT.md` report `X #2 = 0.1053` (`A = 0.1091`, `X = 0.1053`, `B = 0.0670`). The historical `0.1052` line above is preserved verbatim for the pinned `IIP-0084` / `CONTRADICTION-02` verification record.*
 
 </details>
 
