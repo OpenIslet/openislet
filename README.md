@@ -9,18 +9,18 @@
 
 <p align="center"><strong>An open-source research blueprint for replacing insulin-producing cells in type 1 diabetes. Designs are still on paper and need laboratory testing.</strong></p>
 
-Our goal is for people with type 1 diabetes to live without insulin injections or pumps, without episodes of low blood sugar, and without lifelong anti-rejection drugs.
+<p align="center"><a href="https://openislet.org/blueprint">Explore the blueprint</a> · <a href="https://openislet.org/ceg/library.html">Check the evidence</a> · <a href="https://openislet.org/checks">Review model checks</a> · <a href="https://openislet.org/start">Suggest an improvement</a></p>
 
-**Islet-1** is our blueprint for replacing the insulin-producing cells lost in type 1 diabetes. The idea is to grow small groups of cells called *islets* from stem cells. These islets would sense changes in blood sugar and release insulin when needed.
+Our goal is for people with type 1 diabetes to live without insulin injections or pumps, without episodes of low blood sugar, and **without lifelong anti-rejection drugs**.
+
+**Islet-1** is our blueprint for replacing the insulin-producing cells lost in type 1 diabetes. The idea is to grow small groups of cells called *islets* from stem cells — using **zero deceased organ donors** (universal off-the-shelf banks scale from one screened living volunteer stem-cell line in bioreactors). These islets would sense changes in blood sugar and release insulin when needed.
 
 Two of the hardest questions are how to protect the new cells from the immune attack that caused the diabetes in the first place, and how to keep them supplied with oxygen while new blood vessels grow.
 
-We’re prioritising **Open designs** that aim to reduce reliance on patent licences (some proposals, such as Open-C, may still require permission). We also publish **Reference designs** so anyone can compare the approaches and see what each one offers.
+We organise **Open designs** into two clear pathways aiming to avoid commercial patent licences: the **Primary Open Pathway** (zero lifelong anti-rejection drugs — a short upfront immune-calming course followed by planned complete withdrawal) and the **Zero-Drug Foundation** (strictly zero systemic anti-rejection drugs across Open-S, Open-N, Open-R, and Open-Z, with early concept Open-G on hold and Open-M as a regional fallback). We also publish **Reference designs** (Designs A, B, C, D, X, Y, and Z — now including **Design C**, formerly Open-C / X-Open, reclassified because it requires a Kyoto/CiRA licence) so anyone can compare every approach side by side.
 
 **Where we are today**  
-Islet-1 is still at the computer modelling stage (Stage 0). We use published studies, 3D simulations, and protein models to find weaknesses and strengthen the blueprint before laboratory testing. Across the six modelled Open designs (Open-S, Open-N, Open-C, Open-R, Open-Z, and early concept Open-G), the pre-lab modular estimate is **82.91%** (**80.98%** without Open-G, which is on hold); Open-M is a separate regional fallback outside the model. A separate model ranks 2,160 Reference combinations on paper — its score tells us their order and does not enter the four-hurdle calculation. These estimates show how designs compare under our assumptions; they are uncalibrated and cannot tell us whether a treatment will work in people.
-
-[Explore the blueprint](https://openislet.org/blueprint) · [Check the evidence](https://openislet.org/ceg/library.html) · [Review model checks](https://openislet.org/checks) · [Suggest an improvement](https://openislet.org/start)
+Islet-1 is still at the computer modelling stage (Stage 0). We use published studies, 3D simulations, and protein models to find weaknesses and strengthen the blueprint before laboratory testing. Under our staged computational model, the **Primary Open Pathway** (zero lifelong anti-rejection drugs, excluding licence-dependent Design C and academic backups) reaches **92.68%** (`IIP-0087`). Underneath it, the unchanged `IIP-0085` zero-drug baseline is **82.91%** across six modelled designs (**80.98%** without held Open-G), and **78.52%** (**77.93%** on nine non-R5 pairings; **82.20%** staged) on the four-design **Zero-Drug Foundation** (`IIP-0086`). A separate model ranks 2,160 Reference combinations on paper — its score tells us their order and does not enter the four-hurdle calculation. These estimates show how designs compare under our assumptions; they are uncalibrated and cannot tell us whether a treatment will work in people.
 
 ## Explore the Blueprint
 
@@ -88,9 +88,9 @@ Anyone—researcher, clinician, patient, or AI agent—can attack a claim, repor
 <details>
 <summary>Technical details for verification</summary>
 
-> - **What it is:** The Islet-1 research blueprint (`v0.8.0-iip0085`, through `IIP-0085`, latest decision `DEC-169`, baseline `v0.8.0` open draft, launched 1 November 2026) includes `44` machine-actionable Idea Graveyard rules (`10` grid + `34` off-grid, `GY-001`–`GY-044`).
+> - **What it is:** The Islet-1 research blueprint (`v0.8.0-iip0087`, through `IIP-0087`, latest decision `DEC-171`, baseline `v0.8.0` open draft, launched 1 November 2026) includes `44` machine-actionable Idea Graveyard rules (`10` grid + `34` off-grid, `GY-001`–`GY-044`).
 
-The full repository has `1,850` pinned files. For the files included in this public copy, see `public_export_file_inventory` in [the manifest](manifest.json).
+The full repository has `1,855` pinned files. For the files included in this public copy, see `public_export_file_inventory` in [the manifest](manifest.json).
 
 For comparison with the reference designs, the current Layer-1 replay `A #1 = 0.1091`, `X #2 = 0.1052`, `B #25 = 0.0670` reports model scores, not clinical probabilities. See the [derivations and audit tables](docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md) for the calculations.
 

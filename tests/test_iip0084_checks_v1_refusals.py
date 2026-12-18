@@ -1359,7 +1359,7 @@ class TestSchemaHardeningAndStage1Integration(unittest.TestCase):
 
     def _check_current_source_rows(self, audit: Dict[str, Any]) -> None:
         rows = audit["source_pin_verifications"]
-        self.assertEqual(audit["source_pin_count"], 15)
+        self.assertEqual(audit["source_pin_count"], 16)
         self.assertEqual([row["path"] for row in rows], sorted(_PIN_KEYS_0085))
         self.assertEqual(audit["registry_disk_sha256"], _REGISTRY_0085_SHA256)
         self.assertEqual(audit["registry_manifest_sha256"], _REGISTRY_0085_SHA256)
@@ -1405,7 +1405,7 @@ class TestSchemaHardeningAndStage1Integration(unittest.TestCase):
         self._check_current_source_rows(reg)
         version = reg["registry_versioning"]
         self.assertEqual((version["latest_iip"], version["latest_decision"], version["draft_revision"],
-                          version["last_updated"]), ("IIP-0085", "DEC-169", "v0.8.0-iip0085", "2026-12-14"))
+                          version["last_updated"]), ("IIP-0087", "DEC-171", "v0.8.0-iip0087", "2026-12-18"))
         registry = r1.read_json_strict(repo / reg["registry_path"])
         self.assertEqual({r["path"]: r["registry_expected_sha256"] for r in reg["source_pin_verifications"]},
                          registry["source_sha256"])
@@ -2223,7 +2223,7 @@ class TestStage1PostAuditCompletenessAndHygiene(unittest.TestCase):
         self.assertEqual([c["contradiction_id"] for c in current["contradictions"]], list(_CONTRADICTION_IDS))
         self.assertEqual([c["detected"] for c in current["contradictions"]], [True, True, True, False, True])
         version, scores, edits, gate, privacy = current["contradictions"]
-        self.assertEqual(version["authoritative_decision_log_latest"], "DEC-169")
+        self.assertEqual(version["authoritative_decision_log_latest"], "DEC-171")
         self.assertEqual(version["missing_in_repo_decision_tags"], [])
         self.assertEqual(version["lagging_surfaces"], [
             "data/extracted/stage0_master_gate_topology_verification_v0.9.1.json",
@@ -2232,10 +2232,10 @@ class TestStage1PostAuditCompletenessAndHygiene(unittest.TestCase):
         surfaces = version["surface_declared_latest_decisions"]
         self.assertEqual(len(surfaces), 9)
         connector = "connector/bundle/islet-1-draft/release.json"
-        self.assertEqual(surfaces["OpenIslet-Website/" + connector], "DEC-169")
-        self.assertEqual(surfaces["OpenIslet-Website/src/data/release.json"], "DEC-169")
-        self.assertEqual(surfaces["ISLET-1-BLUEPRINT.md (banner latest decision)"], "DEC-169")
-        self.assertEqual(surfaces["README.md (banner latest decision)"], "DEC-169")
+        self.assertEqual(surfaces["OpenIslet-Website/" + connector], "DEC-171")
+        self.assertEqual(surfaces["OpenIslet-Website/src/data/release.json"], "DEC-171")
+        self.assertEqual(surfaces["ISLET-1-BLUEPRINT.md (banner latest decision)"], "DEC-171")
+        self.assertEqual(surfaces["README.md (banner latest decision)"], "DEC-171")
         for path in version["lagging_surfaces"]:
             self.assertEqual(surfaces[path], "DEC-166")
         self.assertFalse(gate["observed_values"]["product_defs_lists_gate34_on_v080_ref"])
@@ -2630,8 +2630,8 @@ class TestStage1PostAuditCompletenessAndHygiene(unittest.TestCase):
         """Use actual successor inputs and leave current banners at DEC-169."""
         repo = r1.DEFAULT_OPENISLET_ROOT
         registry = r1.read_json_strict(repo / "data/protocols/blueprint_spec_registry.json")
-        self.assertEqual(registry["versioning"]["latest_iip"], "IIP-0085")
-        self.assertEqual(registry["versioning"]["latest_decision"], "DEC-169")
+        self.assertEqual(registry["versioning"]["latest_iip"], "IIP-0087")
+        self.assertEqual(registry["versioning"]["latest_decision"], "DEC-171")
         current = {
             "registry": registry,
             "topology": r1.read_json_strict(repo / "data/protocols/stage0_master_gate_topology_v0.9.1.json"),
@@ -2645,14 +2645,14 @@ class TestStage1PostAuditCompletenessAndHygiene(unittest.TestCase):
             "claude_text": (repo / "CLAUDE.md").read_text(encoding="utf-8"),
             "gen_manifest_text": (repo / "scripts/generate_release_manifest.py").read_text(encoding="utf-8"),
             "supporting_boundaries_test_text": (repo / "tests/test_round3_supporting_boundaries.py").read_text(encoding="utf-8"),
-            "prereq_ledger": {"decision_log_latest_decision": "DEC-169"},
+            "prereq_ledger": {"decision_log_latest_decision": "DEC-171"},
         }
         for key in ("readme_text", "blueprint_text"):
-            self.assertEqual(current[key].count("latest decision `DEC-169`"), 1)
+            self.assertEqual(current[key].count("latest decision `DEC-171`"), 1)
         clean = dict(current)
         for key in ("topology", "topo_ver"):
             self.assertEqual(current[key]["latest_amendment_decision_id"], "DEC-166")
-            clean[key] = dict(current[key], latest_amendment_decision_id="DEC-169")
+            clean[key] = dict(current[key], latest_amendment_decision_id="DEC-171")
         clean["readme_text"] = current["readme_text"].replace("`X #2 = 0.1052`", "`X #2 = 0.1053`")
         clean["claude_text"] = (
             current["claude_text"].replace(
@@ -2679,7 +2679,7 @@ class TestStage1PostAuditCompletenessAndHygiene(unittest.TestCase):
         )
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            _write_fixture_releases(root, "DEC-169")
+            _write_fixture_releases(root, "DEC-171")
             def check(inputs: Dict[str, Any], detected: List[str]) -> None:
                 result = r1.detect_post_audit_contradictions_and_allowlist_audit(root, **inputs)
                 rows = result["contradictions"]
@@ -2696,7 +2696,7 @@ class TestStage1PostAuditCompletenessAndHygiene(unittest.TestCase):
                     check({**clean, **fault}, [identity])
             check(dict(current, product_defs=old_gate), list(_CONTRADICTION_IDS))
             for key in ("blueprint_text", "readme_text"):
-                wrong = clean[key].replace("latest decision `DEC-169`", "latest decision `DEC-167`")
+                wrong = clean[key].replace("latest decision `DEC-171`", "latest decision `DEC-167`")
                 check({**clean, key: wrong}, [_CONTRADICTION_IDS[0]])
 
     def test_prerequisite_ledger_manifest_mismatch_unpinned_and_regex_regressions(self) -> None:
@@ -2767,16 +2767,16 @@ class TestStage1PostAuditCompletenessAndHygiene(unittest.TestCase):
             self.assertFalse(res["highest_iip_matches_registry"])
             current = r1.inspect_prerequisite_id_ledger_and_manifest_integrity(
                 tp, registry, topology, graveyard, fake_manifest,
-                "## DEC-167 — Audit (2026-12-12)\n## DEC-169 — Current (2026-12-14)\n",
+                "## DEC-167 — Audit (2026-12-12)\n## DEC-171 — Current (2026-12-18)\n",
                 ["docs/IIP_0084_SNAKE_CASE_NEXT.md", "docs/UNPINNED_NEW.md"],
             )
-            self.assertEqual(current["highest_iip"], "IIP-0085")
-            self.assertEqual(current["next_free_iip"], "IIP-0086")
+            self.assertEqual(current["highest_iip"], "IIP-0087")
+            self.assertEqual(current["next_free_iip"], "IIP-0088")
             self.assertTrue(current["highest_iip_matches_registry"])
-            self.assertEqual(current["highest_dec"], "DEC-169")
-            self.assertEqual(current["decision_log_latest_decision"], "DEC-169")
-            self.assertEqual(self.snap["prerequisite_id_ledger"]["highest_iip"], "IIP-0085")
-            self.assertEqual(self.snap["prerequisite_id_ledger"]["next_free_iip"], "IIP-0086")
+            self.assertEqual(current["highest_dec"], "DEC-171")
+            self.assertEqual(current["decision_log_latest_decision"], "DEC-171")
+            self.assertEqual(self.snap["prerequisite_id_ledger"]["highest_iip"], "IIP-0087")
+            self.assertEqual(self.snap["prerequisite_id_ledger"]["next_free_iip"], "IIP-0088")
             self.assertEqual(current["manifest_integrity_and_untracked_pins"], mi)
 
     def test_stage6_boundaries_poly06_dynamic_and_missing_website_degradation(self) -> None:

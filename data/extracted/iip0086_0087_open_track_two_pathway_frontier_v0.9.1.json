@@ -1,0 +1,136 @@
+{
+  "architecture_decisions": {
+    "open_designs_two_pathways": {
+      "primary_open_pathway": {
+        "display_name": "Primary Open Pathway",
+        "drug_scope": "Zero lifelong anti-rejection drugs (short finite upfront immune-calming course followed by planned complete withdrawal)",
+        "floor_adjusted_exact_pct": 92.6817,
+        "headline_exact_zero_backup_pct": 92.6805,
+        "headline_staged_computational_pct": 92.68,
+        "licence_scope": "Excludes Kyoto/CiRA-licensed Design C (Open-C / X-Open) and excludes optional academic backup licences; product- and jurisdiction-specific FTO checks remain open under Gate 46.",
+        "planned_withdrawal_operational_rule": {
+          "duplicate_extraction_pilot_cases": 9,
+          "full_assigned_denominator_reporting_required": true,
+          "intended_exposure_fixed_at_entry": true,
+          "missing_cessation_or_followup_classified_as": "UNASCERTAINED",
+          "off_drug_clock_starts_at_confirmed_cessation_only": true,
+          "prospective_seven_field_logging_required": true,
+          "unplanned_or_complication_driven_stops_separated": true,
+          "wisel_2023_fig3b_complication_stop_exception_pmid": "37359825"
+        }
+      },
+      "zero_drug_foundation": {
+        "arms_in_four_design_view": [
+          "Open-S (D-Open)",
+          "Open-N (O-Null)",
+          "Open-R (O-miR-Open)",
+          "provisional null Z (IIP-0085 bit 4, distinct from intact class-I Open-Z / Arm-Z-Open-EP)"
+        ],
+        "display_name": "Zero-Drug Foundation",
+        "drug_scope": "Zero systemic anti-rejection drugs at all (strict Class 0 drug-free; temporary insulin/AID taper only)",
+        "held_and_excluded_arms": {
+          "Design C (Open-C / X-Open)": "Reclassified publicly to Reference designs (Kyoto/CiRA HLA-C licence dependency; technical key preserved in legacy topology for verifier compatibility)",
+          "Open-G (Auto-GINS-Open)": "Early concept on hold under GY-036 (+0.00 pp lab credit)",
+          "Open-M (O-Haplo)": "Regional matched donor fallback outside model odds"
+        },
+        "islet_coat_status": "Segregated unscored, untested research appendix (HOLD_GATE46_UNKNOWN_CUFF_CONSTRUCT; +0.00 pp credit).",
+        "matrix_registration_disclosure": {
+          "hypothetical_non_r5_pairs": 9,
+          "registered_exact_pairs_in_current_matrix": 7,
+          "registration_confers_clearance": false,
+          "unregistered_provisional_null_z_pairs": 2
+        },
+        "non_cadaveric_master_bank_scaling": "Zero deceased organ donors: universal off-the-shelf Open banks derive from one screened living volunteer iPSC Master Cell Bank expanded in bioreactors."
+      }
+    },
+    "reference_designs_reclassification": {
+      "canonical_legacy_technical_ids": [
+        "X-Open",
+        "X-Open-v2",
+        "Open-C"
+      ],
+      "design_c_public_display_name": "Design C",
+      "former_open_display_name": "Open-C",
+      "reclassification_reason": "Kyoto/CiRA HLA-C licence dependency; aligns licence-dependent designs under Reference designs alongside Designs A, B, D, X, Y, Z.",
+      "topology_compatibility_note": "Existing topology gates (Gates 46-50) and canonical registry key Open-C / X-Open-v2 remain intact for backward-compatible verifier continuity until a separately versioned gate migration."
+    }
+  },
+  "companion_contribution_id": "IIP-0086",
+  "companion_decision_id": "DEC-170",
+  "contribution_id": "IIP-0087",
+  "date_utc": "2026-12-18",
+  "decision_id": "DEC-171",
+  "epistemic_notice": "All OpenIslet headline odds are transparently computational pre-lab engineering judgements assuming each staged design works as designed and passes all Stage-0 wet-lab, safety, and legal checks prior to any human trial; they are not clinical cure probabilities. Wet-lab evidence credit added by IIP-0086 and IIP-0087: +0.00 pp.",
+  "governance_locks": {
+    "all_stage0_holds_open": true,
+    "design_c_excluded_from_zero_drug_open_comparison": true,
+    "fto_clearance_inferred": false,
+    "islet_coat_unscored_appendix_only": true,
+    "live_wetlab_credit_pp": 0.0,
+    "native_chr11p13_cd59_unedited": true,
+    "product_qualified": false
+  },
+  "lead_receipt_h2_marginals_historical_conditional_pct": {
+    "gy043_live_80_lock_pct": 79.9506,
+    "open_n_o_null_h2_pct": 88.2585,
+    "provisional_null_z_bit4_h2_pct": 88.0235
+  },
+  "license": "CC-BY-4.0",
+  "schema_version": "iip0086_0087_open_track_two_pathway_frontier_v0.9.1",
+  "source_pins": {
+    "iip0085_receipt_path": "data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json",
+    "iip0085_receipt_sha256": "d0c234f1e2a12f4e931c15e02e94063fa29bb80e2ea2cf7dc893b68f1af99843",
+    "iip0085_verifier_path": "scripts/verify_iip0085_open80_class0_six_arm_research_frontier.py",
+    "iip0085_verifier_sha256": "1b93c0fdce26d1552c56a2f6bce9f839b0de04cc16402c34c2e0d5bb9244481e"
+  },
+  "staged_two_pathway_computational_scenarios": {
+    "conditional_academic_backup_restored_floors_sensitivity_pct": 94.5429,
+    "conditional_academic_backup_sensitivity_outside_zero_licence_pct": 95.2523,
+    "passive4_route_union_unchanged_iip0085_central_pct": 92.488398,
+    "primary_open_pathway_zero_lifelong_is_floor_adjusted_pct": 92.6817,
+    "primary_open_pathway_zero_lifelong_is_headline_2dp": 92.68,
+    "primary_open_pathway_zero_lifelong_is_zero_backup_pct": 92.6805,
+    "zero_drug_foundation_staged_conservative_16_edges_pct": 82.1991,
+    "zero_drug_foundation_staged_conservative_9_edges_pct": 81.6659,
+    "zero_drug_foundation_staged_upside_16_edges_pct": 84.2172,
+    "zero_drug_foundation_staged_upside_9_edges_pct": 83.7227,
+    "zero_drug_foundation_unchanged_iip0085_16_edges_central_pct": 78.517774,
+    "zero_drug_foundation_unchanged_iip0085_16_edges_stricter_pct": 77.100553,
+    "zero_drug_foundation_unchanged_iip0085_9_edges_central_pct": 77.92857,
+    "zero_drug_foundation_unchanged_iip0085_9_edges_stricter_pct": 76.555105
+  },
+  "unchanged_iip0085_projections": {
+    "central_phi_0p25": {
+      "five_arm_no_gins_modular_2dp": 80.98,
+      "five_arm_no_gins_modular_pct": 80.979655,
+      "four_arm_10_passive_edges_pct": 78.328745,
+      "four_arm_13_passive_edges_pct": 78.419823,
+      "four_arm_16_passive_edges_2dp": 78.52,
+      "four_arm_16_passive_edges_pct": 78.517774,
+      "four_arm_3_strict_home_edges_pct": 75.390686,
+      "four_arm_9_non_r5_edges_2dp": 77.93,
+      "four_arm_9_non_r5_edges_pct": 77.92857,
+      "four_arm_bio_union_pct": 84.894729,
+      "four_passive_route_union_pct": 92.488398,
+      "phi": 0.25,
+      "six_arm_lead_modular_2dp": 82.91,
+      "six_arm_lead_modular_pct": 82.914996
+    },
+    "stricter_phi_0p50": {
+      "five_arm_no_gins_modular_2dp": 79.51,
+      "five_arm_no_gins_modular_pct": 79.512048,
+      "four_arm_10_passive_edges_pct": 76.926193,
+      "four_arm_13_passive_edges_pct": 77.014369,
+      "four_arm_16_passive_edges_2dp": 77.1,
+      "four_arm_16_passive_edges_pct": 77.100553,
+      "four_arm_3_strict_home_edges_pct": 73.902419,
+      "four_arm_9_non_r5_edges_2dp": 76.56,
+      "four_arm_9_non_r5_edges_pct": 76.555105,
+      "four_arm_bio_union_pct": 83.362405,
+      "four_passive_route_union_pct": 92.488398,
+      "phi": 0.5,
+      "six_arm_lead_modular_2dp": 81.4,
+      "six_arm_lead_modular_pct": 81.396562
+    }
+  }
+}

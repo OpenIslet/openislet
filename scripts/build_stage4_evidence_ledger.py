@@ -89,6 +89,9 @@ _IIP0085_PIN_KEYS = _IIP0083_PIN_KEYS.union({
     "data/extracted/iip0081_onull_innate_gate_and_h2_sensitivity_v0.9.1.json",
     "data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json",
 })
+_IIP0087_PIN_KEYS = _IIP0085_PIN_KEYS | frozenset({
+    "data/extracted/iip0086_0087_open_track_two_pathway_frontier_v0.9.1.json",
+})
 
 
 def _expected_registry_pin_keys(registry: Mapping[str, Any]) -> List[str]:
@@ -101,6 +104,8 @@ def _expected_registry_pin_keys(registry: Mapping[str, Any]) -> List[str]:
         expected = _IIP0083_PIN_KEYS
     elif identity == ("v0.8.0-iip0085", "IIP-0085", "DEC-169"):
         expected = _IIP0085_PIN_KEYS
+    elif identity == ("v0.8.0-iip0087", "IIP-0087", "DEC-171"):
+        expected = _IIP0087_PIN_KEYS
     else:
         raise ValueError("Unsupported Stage 4 registry revision")
     pins = registry.get("source_sha256")

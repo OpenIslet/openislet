@@ -1,7 +1,7 @@
 {
   "schema_version": "0.8.0",
   "epistemic_status": "GENERATED_COMPUTATIONAL_FACTS_PHYSICAL_QUALIFICATION_PENDING",
-  "manifest_pin_count": 1850,
+  "manifest_pin_count": 1855,
   "discovery_manifest": {
     "jsonl_rows": 7733,
     "unique_pubmed_pmids": 7733,
@@ -660,17 +660,17 @@
     "data/extracted/9701263.json": "850d97e396adbbbb43f61f0c860244ed657ace2d5c5e191759a82126eaf0e740",
     "data/extracted/9734483.json": "30c3a7e5a29fddecfcf8363cc5403b7c6155756d7f1d9a7ba0666588c7aa070b",
     "data/raw/layer2_genomic_and_jaspar_reference.json": "cb256a5002389ee5f3184a728cd55248d751a903a65ab16aa6659601179b2e24",
-    "data/protocols/blueprint_spec_registry.json": "8c5cd23657c8d47db2910571afba3bb19c58db0fc045728f9ea7c32a325982b4",
+    "data/protocols/blueprint_spec_registry.json": "0b0604f428da31009b13d8de150dc8719976bd9685c06e3b95b08bc78b68f5f1",
     "data/extracted/iip0078_pw_base_scale_rank_invariance_v0.9.1.json": "f0540c6bc0dd7290d5d2ee023828faffa1399dd7424bf7abf837560d6f31d590"
   },
   "blueprint_spec_registry": {
     "versioning": {
       "baseline_schema_version": "v0.8.0",
       "baseline_release_date": "2026-11-01",
-      "latest_iip": "IIP-0085",
-      "latest_decision": "DEC-169",
-      "draft_revision": "v0.8.0-iip0085",
-      "last_updated": "2026-12-14"
+      "latest_iip": "IIP-0087",
+      "latest_decision": "DEC-171",
+      "draft_revision": "v0.8.0-iip0087",
+      "last_updated": "2026-12-18"
     },
     "counts": {
       "ceg_studies": 1289,

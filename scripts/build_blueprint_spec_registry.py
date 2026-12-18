@@ -35,6 +35,7 @@ AUTHORITATIVE_PUBLIC_SOURCES: tuple[str, ...] = (
     "data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json",
     "data/extracted/iip0081_onull_innate_gate_and_h2_sensitivity_v0.9.1.json",
     "data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json",
+    "data/extracted/iip0086_0087_open_track_two_pathway_frontier_v0.9.1.json",
     "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json",
     "data/extracted/layer3_structural_verification_atlas.json",
     "data/extracted/phase1_megawave_receipt.json",
@@ -319,9 +320,12 @@ def compile_registry(root: Path) -> dict[str, Any]:
         loaded[rel] = obj
         source_sha256[rel] = digest
 
-    draft = loaded["data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json"]
+    draft85 = loaded["data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json"]
+    require((draft85["contribution_id"], draft85["decision_id"], draft85["date_utc"]) ==
+            ("IIP-0085", "DEC-169", "2026-12-14"), "Unexpected IIP-0085 baseline revision")
+    draft = loaded["data/extracted/iip0086_0087_open_track_two_pathway_frontier_v0.9.1.json"]
     require((draft["contribution_id"], draft["decision_id"], draft["date_utc"]) ==
-            ("IIP-0085", "DEC-169", "2026-12-14"), "Unexpected draft revision")
+            ("IIP-0087", "DEC-171", "2026-12-18"), "Unexpected draft revision")
     ceg = loaded["data/extracted/context_evidence_graph_v1.json"]
     iip58 = loaded["data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json"]
     pareto = loaded["data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json"]
