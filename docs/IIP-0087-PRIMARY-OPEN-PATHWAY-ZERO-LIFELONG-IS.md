@@ -8,8 +8,14 @@
 
 OpenIslet's mission is for people with type 1 diabetes to live without insulin injections or pumps, without severe low blood sugar, and **without lifelong anti-rejection drugs**. `IIP-0087` organizes **Open designs** into two transparent pathways alongside **Reference designs** (`Design A, B, C, D, X, Y, Z`):
 
-1. **`Primary Open Pathway` (Zero Lifelong Anti-Rejection Drugs):** Pairs zero-licence Open cell designs (`Open-S`, `Open-N`, `Open-R`, and provisional null Z, excluding Kyoto/CiRA-licensed `Design C` and optional academic backup licences) with a **short, finite upfront immune-calming course followed by planned complete withdrawal**. Under OpenIslet's transparent computational `#odds` convention (`openislet.org/blueprint#odds`), its staged computational modular estimate is **`92.68%`** (`92.6805%` zero-backup / `92.6817%` floor-adjusted). Optional academic-backup sensitivities (`95.25%`; `94.54%` with restored floors) remain strictly outside the zero-licence headline.
+1. **`Primary Open Pathway` (`IIP-0087`).** The staged computational estimate is **92.68%** for five designs including held Open-G, or **92.37%** for four designs without Open-G. Both cases assume a short course of anti-rejection (immune-calming) drugs around the time of transplant, followed by planned complete withdrawal — no lifelong anti-rejection drugs. The five-design estimate is 92.6805% without academic backups or 92.6817% with the floor adjustment. Optional academic-backup estimates (95.25% and 94.54% with restored floors) remain separate.
 2. **`Zero-Drug Foundation` (`IIP-0086`):** Strict Class 0 pathway using zero systemic anti-rejection drugs at all (`78.52%` unchanged `IIP-0085` 4-design projection / `77.93%` on 9 non-`R5` pairings; `82.20%`–`84.22%` staged 4-design sensitivity), displayed transparently alongside the unchanged historical 6-design `IIP-0085` baseline (`82.91%` central / `80.98%` without held `Open-G`).
+
+**Which designs count?** The four common options are Open-S, Open-N, Open-R and provisional null Z (`Arm-Z-Open`), distinct from intact Open-Z (`Arm-Z-Open-EP`). Only the five-design Primary estimate also counts Open-G (`Auto-GINS-Open`), which remains on hold. Both Primary cases exclude Reference Design C (formerly Open-C), regional fallback Open-M and academic backups.
+
+**What changes without Open-G?** Holding all other Primary assumptions fixed gives 92.3706% without Open-G. Including Open-G adds 0.31 percentage points after rounding. The four-design Zero-Drug Foundation uses different assumptions. Comparing it with the Primary estimate cannot isolate the effect of medication.
+
+The verifier checks membership and rounding for the two reported Primary estimates. It recalculates the unchanged `IIP-0085` projections, including 78.52%. It does not independently reproduce the Primary calculations.
 
 All figures are uncalibrated pre-lab computational engineering judgements assuming prospective Stage-0 safety, efficacy, and withdrawal checks pass (`+0.00 pp` wet-lab evidence credit; clinical durable-withdrawal success probability remains unestimated).
 

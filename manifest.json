@@ -292,12 +292,12 @@
       "bytes": 1157
     },
     "ISLET-1-BLUEPRINT.md": {
-      "sha256": "972841b66f0c5871c60355e4876f954d7e3bca096f8e40087968aa5ea6acc618",
-      "bytes": 312640
+      "sha256": "35ea6221611726e7d5f782f0ca361b4a54a7665dae390597498ddbfa36074556",
+      "bytes": 312874
     },
     "README.md": {
-      "sha256": "2892f5104d8f379c3a04763c6927d228f26fa286f2c5afcd365fd93b0e98aa4c",
-      "bytes": 13596
+      "sha256": "687ca8765eb91ab7ae1449a9e3b0a0b9a53956bd9ff7b9f48507581331deaf80",
+      "bytes": 13888
     },
     "docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md": {
       "sha256": "1e4f800e03e67c11bbe17ea769162666340e8830f32399fb59125ceec6f30cb2",
@@ -320,8 +320,8 @@
       "bytes": 21825
     },
     "docs/PROJECT-DECISIONS-LOG.md": {
-      "sha256": "a3481f776018ebb76a31d7ee019985fb9d3363b3654dac52838618f605c44fb7",
-      "bytes": 1091377
+      "sha256": "ab02c6a9b30f5cb5e49da8c593abba21ac024ad1da4c03c254eb2f5032960b9c",
+      "bytes": 1091608
     },
     "docs/OPENISLET-2026-2030-MASTER-TIMELINE.md": {
       "sha256": "d727c98b6ad75f194c54342a5412faf42c59ddbcd44f24482fec48162ca7c488",
@@ -748,7 +748,7 @@
       "bytes": 8966
     },
     "data/extracted/documentation_facts_v0.8.0.json": {
-      "sha256": "9751a7807f72dd2ccdf34ada14d61c913c5b8dc5f871bd0da247374eb126e08b",
+      "sha256": "6deb47935eddccf02d9d175183dbd593c43373e394b85a902c3ed1897641edf6",
       "bytes": 1701184
     },
     "data/extracted/iip0033_bilayer_and_respirometry_verification_v0.8.0.json": {
@@ -1472,7 +1472,7 @@
       "bytes": 6194
     },
     "data/protocols/blueprint_spec_registry.json": {
-      "sha256": "0b0604f428da31009b13d8de150dc8719976bd9685c06e3b95b08bc78b68f5f1",
+      "sha256": "ac7a675b7e6661af21822e4cc748ee8a01004624893739cab5bab5682ffd8e0b",
       "bytes": 65620
     },
     "scripts/build_blueprint_spec_registry.py": {
@@ -1652,20 +1652,20 @@
       "bytes": 4920
     },
     "docs/IIP-0087-PRIMARY-OPEN-PATHWAY-ZERO-LIFELONG-IS.md": {
-      "sha256": "ee5be3e8fc94e5ec93af74ee0755d10e7b08a99f0062d33656b260841fe513b2",
-      "bytes": 5677
+      "sha256": "4330f950dae897cabbffa25362d50631d24bda75ec390e16c03967daf7a24865",
+      "bytes": 6465
     },
     "data/extracted/iip0086_0087_open_track_two_pathway_frontier_v0.9.1.json": {
-      "sha256": "5b7af2d94a013cd55d66667814cf071831726fc9d2fe8849ad69f62673324c8a",
-      "bytes": 7334
+      "sha256": "9738875e092d033e96da519f19345b5640b6ac38220ef2e4a7b2c2eb399e4442",
+      "bytes": 8462
     },
     "scripts/verify_iip0086_0087_open_track_two_pathway_frontier.py": {
-      "sha256": "9d6fbb6bbb4137e89188259c94111fb23ef1c0edeaaf0d2f5d143ae9a8a00883",
-      "bytes": 17239
+      "sha256": "27cb72084ce0093174e869f0a8b8e14bc693953a072c6c68304770d989e4ffc8",
+      "bytes": 20273
     },
     "tests/test_iip0086_0087_open_track_two_pathway_frontier.py": {
-      "sha256": "19d38b6fd5d26aa6bea2ce64a1ea63edfd587d53948ecd4abd761460872fa2ef",
-      "bytes": 2930
+      "sha256": "65e72c0f487878126b47626bf4ccaa09252a9745fb5b8e3238f4057c4f5b763f",
+      "bytes": 4764
     },
     "tests/test_blueprint_reference_disclosures.py": {
       "sha256": "3069b5350c3dfebf50ec6cd9bf81e95fc3a48a17a36e1791751dc4da4dc0affd",

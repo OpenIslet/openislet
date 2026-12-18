@@ -4,6 +4,10 @@ IIP-0086 (DEC-170) & IIP-0087 (DEC-171): Standalone Pure-Stdlib Verifier for
 Open-Track Two-Pathway Architecture (Primary Open Pathway & Zero-Drug Foundation)
 and Reference Track Design C Reclassification.
 
+The unchanged IIP-0085 projections are recalculated. For the reported Primary
+estimates this verifier checks membership and rounding, without independently
+reproducing the separate Primary model.
+
 Pure Python standard library (zero third-party dependencies, zero ast.Assert,
 identical deterministic output under `python3 -B` and `python3 -O -B`).
 
@@ -45,11 +49,33 @@ ROUTE_NAMES = (
     "4B-iEOG-Open",
 )
 PASSIVE4_BITS = (0, 2, 3, 4)
+PRIMARY_BITS = (*PASSIVE4_BITS, 5)
+SOURCE_IDS = ("D-Open", "X-Open", "O-Null", "O-miR-Open", "Arm-Z-Open", "Auto-GINS-Open")
+# Reported Primary percentages with identical assumptions and no academic backups.
+# The second case excludes held Open-G only from the designs eligible to count.
+PRIMARY_PCT = Decimal("92.6805")
+PRIMARY_EX_OPEN_G_PCT = Decimal("92.3706")
 
 
 def require(cond: bool, msg: str) -> None:
     if not cond:
         raise RuntimeError(msg)
+
+
+def _roster(arms: Sequence[Mapping[str, Any]], bits: Sequence[int], expected_mask: int) -> Dict[str, Any]:
+    require(len(arms) == len(SOURCE_IDS), "Expected the six IIP-0085 source positions")
+    for i, arm in enumerate(arms):
+        require(type(arm["arm_index"]) is int and arm["arm_index"] == i and arm["arm_id"] == SOURCE_IDS[i],
+                f"Unexpected IIP-0085 arm at position {i}")
+    require(all(type(bit) is int and 0 <= bit < len(arms) for bit in bits), "Invalid design index")
+    require(tuple(bits) == tuple(sorted(set(bits))), "Expected distinct design indices in source order")
+    mask = sum(1 << bit for bit in bits)
+    require(mask == expected_mask, "Eligible designs do not match the declared scenario")
+    return {"eligible_mask": mask, "eligible_arm_ids": [arms[i]["arm_id"] for i in bits]}
+
+
+def _display_pct(pct: Decimal) -> float:
+    return float(pct.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
 
 
 def sha256_file(path: Path) -> str:
@@ -130,6 +156,8 @@ def compute_exact_frontier(repo_root: Path) -> Dict[str, Any]:
     receipt = json.loads(iip85_receipt_path.read_text(encoding="utf-8"))
     iip85_receipt_sha = sha256_file(iip85_receipt_path)
 
+    primary = _roster(receipt["six_arms"], PRIMARY_BITS, 61)
+    four = _roster(receipt["six_arms"], PASSIVE4_BITS, 29)
     mod = _load_iip85_module(repo_root)
     lead_cfg = receipt["final_three_designs"]["V4_Lead_A20_CLU"]
     homes = [a["six_home_route"] for a in receipt["six_arms"]]
@@ -218,9 +246,11 @@ def compute_exact_frontier(repo_root: Path) -> Dict[str, Any]:
         "zero_drug_foundation_staged_conservative_9_edges_pct": 81.6659,
         "zero_drug_foundation_staged_upside_16_edges_pct": 84.2172,
         "zero_drug_foundation_staged_upside_9_edges_pct": 83.7227,
-        "primary_open_pathway_zero_lifelong_is_zero_backup_pct": 92.6805,
+        "primary_open_pathway_zero_lifelong_is_zero_backup_pct": float(PRIMARY_PCT),
         "primary_open_pathway_zero_lifelong_is_floor_adjusted_pct": 92.6817,
-        "primary_open_pathway_zero_lifelong_is_headline_2dp": 92.68,
+        "primary_open_pathway_zero_lifelong_is_headline_2dp": _display_pct(PRIMARY_PCT),
+        "primary_open_pathway_ex_open_g_pct": float(PRIMARY_EX_OPEN_G_PCT),
+        "primary_open_pathway_ex_open_g_2dp": _display_pct(PRIMARY_EX_OPEN_G_PCT),
         "conditional_academic_backup_sensitivity_outside_zero_licence_pct": 95.2523,
         "conditional_academic_backup_restored_floors_sensitivity_pct": 94.5429,
         "passive4_route_union_unchanged_iip0085_central_pct": round_pct(p_passive4_route_union, 6),
@@ -259,11 +289,21 @@ def compute_exact_frontier(repo_root: Path) -> Dict[str, Any]:
             "open_designs_two_pathways": {
                 "primary_open_pathway": {
                     "display_name": "Primary Open Pathway",
-                    "drug_scope": "Zero lifelong anti-rejection drugs (short finite upfront immune-calming course followed by planned complete withdrawal)",
+                    "drug_scope": "A short course of anti-rejection (immune-calming) drugs around the time of transplant, followed by planned complete withdrawal — no lifelong anti-rejection drugs.",
                     "licence_scope": "Excludes Kyoto/CiRA-licensed Design C (Open-C / X-Open) and excludes optional academic backup licences; product- and jurisdiction-specific FTO checks remain open under Gate 46.",
-                    "headline_staged_computational_pct": 92.68,
-                    "headline_exact_zero_backup_pct": 92.6805,
-                    "floor_adjusted_exact_pct": 92.6817,
+                    **primary,
+                    "provisional_z": "Arm-Z-Open denotes provisional null Z, distinct from intact Open-Z.",
+                    "held_but_counted": ["Auto-GINS-Open"],
+                    "estimate_status": "Reported conditional model outputs. This verifier checks membership and rounding only. Open-G remains on hold.",
+                    "headline_staged_computational_pct": staged_scenarios["primary_open_pathway_zero_lifelong_is_headline_2dp"],
+                    "headline_exact_zero_backup_pct": staged_scenarios["primary_open_pathway_zero_lifelong_is_zero_backup_pct"],
+                    "floor_adjusted_exact_pct": staged_scenarios["primary_open_pathway_zero_lifelong_is_floor_adjusted_pct"],
+                    "fixed_assumptions_without_open_g": {
+                        **four,
+                        "reported_pct": staged_scenarios["primary_open_pathway_ex_open_g_pct"],
+                        "display_pct": staged_scenarios["primary_open_pathway_ex_open_g_2dp"],
+                        "open_g_contribution_pp": _display_pct(PRIMARY_PCT - PRIMARY_EX_OPEN_G_PCT),
+                    },
                     "planned_withdrawal_operational_rule": {
                         "intended_exposure_fixed_at_entry": True,
                         "prospective_seven_field_logging_required": True,
@@ -277,6 +317,7 @@ def compute_exact_frontier(repo_root: Path) -> Dict[str, Any]:
                 },
                 "zero_drug_foundation": {
                     "display_name": "Zero-Drug Foundation",
+                    **four,
                     "drug_scope": "Zero systemic anti-rejection drugs at all (strict Class 0 drug-free; temporary insulin/AID taper only)",
                     "arms_in_four_design_view": [
                         "Open-S (D-Open)",
@@ -337,7 +378,7 @@ def canonical_json(obj: Mapping[str, Any]) -> str:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Verify IIP-0086 & IIP-0087 Open-Track two-pathway frontier")
     parser.add_argument("--write", action="store_true", help="Write canonical JSON receipt to repo")
-    parser.add_argument("--check", action="store_true", help="Verify on-disk JSON receipt matches exact recomputation")
+    parser.add_argument("--check", action="store_true", help="Check the receipt against calculated projections and reported Primary figures")
     args = parser.parse_args(argv)
 
     _check_zero_ast_assert(Path(__file__).resolve())
@@ -356,7 +397,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         existing = out_path.read_text(encoding="utf-8")
         require(existing == rendered, f"Receipt drift detected in {OUTPUT_RELPATH}")
         print(
-            f"PASS IIP-0086/0087 verifier: Primary Open Pathway={payload['staged_two_pathway_computational_scenarios']['primary_open_pathway_zero_lifelong_is_headline_2dp']}%, "
+            f"PASS IIP-0086/0087 verifier: reported Primary Open Pathway (5 incl. held Open-G)={payload['staged_two_pathway_computational_scenarios']['primary_open_pathway_zero_lifelong_is_headline_2dp']}%, "
+            f"Primary without Open-G (4)={payload['staged_two_pathway_computational_scenarios']['primary_open_pathway_ex_open_g_2dp']}%, "
             f"Zero-Drug 4-arm unchanged={payload['unchanged_iip0085_projections']['central_phi_0p25']['four_arm_16_passive_edges_2dp']}%, "
             f"IIP-0085 6-arm={payload['unchanged_iip0085_projections']['central_phi_0p25']['six_arm_lead_modular_2dp']}%"
         )

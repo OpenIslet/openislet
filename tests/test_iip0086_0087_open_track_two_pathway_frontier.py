@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import json
+import runpy
 import subprocess
 import sys
 from pathlib import Path
+
+import pytest
 
 REPO = Path(__file__).resolve().parent.parent
 VERIFIER = REPO / "scripts/verify_iip0086_0087_open_track_two_pathway_frontier.py"
@@ -50,6 +53,8 @@ def test_iip0086_0087_receipt_invariants_and_governance_locks() -> None:
     assert staged["primary_open_pathway_zero_lifelong_is_headline_2dp"] == 92.68
     assert staged["primary_open_pathway_zero_lifelong_is_zero_backup_pct"] == 92.6805
     assert staged["primary_open_pathway_zero_lifelong_is_floor_adjusted_pct"] == 92.6817
+    assert staged["primary_open_pathway_ex_open_g_pct"] == 92.3706
+    assert staged["primary_open_pathway_ex_open_g_2dp"] == 92.37
     assert staged["zero_drug_foundation_staged_conservative_16_edges_pct"] == 82.1991
     assert staged["zero_drug_foundation_staged_upside_16_edges_pct"] == 84.2172
 
@@ -59,3 +64,35 @@ def test_iip0086_0087_receipt_invariants_and_governance_locks() -> None:
     assert rule["missing_cessation_or_followup_classified_as"] == "UNASCERTAINED"
     assert rule["wisel_2023_fig3b_complication_stop_exception_pmid"] == "37359825"
     assert rule["duplicate_extraction_pilot_cases"] == 9
+
+
+def test_primary_and_foundation_eligibility() -> None:
+    pathways = json.loads(RECEIPT.read_text())["architecture_decisions"]["open_designs_two_pathways"]
+    primary = pathways["primary_open_pathway"]
+    foundation = pathways["zero_drug_foundation"]
+    four = ["D-Open", "O-Null", "O-miR-Open", "Arm-Z-Open"]
+    assert primary["eligible_arm_ids"] == four + ["Auto-GINS-Open"]
+    assert primary["held_but_counted"] == ["Auto-GINS-Open"]
+    assert primary["eligible_mask"] == 61
+    assert primary["headline_staged_computational_pct"] == 92.68
+    assert primary["headline_exact_zero_backup_pct"] == 92.6805
+    assert primary["floor_adjusted_exact_pct"] == 92.6817
+    assert "around the time of transplant" in primary["drug_scope"]
+    assert "planned complete withdrawal" in primary["drug_scope"]
+    without_g = primary["fixed_assumptions_without_open_g"]
+    assert without_g["eligible_mask"] == foundation["eligible_mask"] == 29
+    assert without_g["eligible_arm_ids"] == foundation["eligible_arm_ids"] == four
+    assert without_g["reported_pct"] == 92.3706
+    assert without_g["display_pct"] == 92.37
+    assert without_g["open_g_contribution_pp"] == 0.31
+
+
+def test_primary_rejects_bad_membership_and_changed_source_order() -> None:
+    mod = runpy.run_path(str(VERIFIER))
+    arms = json.loads((REPO / mod["IIP85_RECEIPT_REL"]).read_text())["six_arms"]
+    for bad in ((0, 2, 3, 4), (0, 1, 2, 3, 4), (0, 2, 3, 4, 5, 5), (0, 2, 3, 4, 6)):
+        with pytest.raises(RuntimeError):
+            mod["_roster"](arms, bad, 61)
+    arms[1], arms[5] = arms[5], arms[1]
+    with pytest.raises(RuntimeError):
+        mod["_roster"](arms, mod["PRIMARY_BITS"], 61)

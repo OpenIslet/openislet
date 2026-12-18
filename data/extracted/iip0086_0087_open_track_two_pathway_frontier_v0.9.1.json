@@ -3,10 +3,34 @@
     "open_designs_two_pathways": {
       "primary_open_pathway": {
         "display_name": "Primary Open Pathway",
-        "drug_scope": "Zero lifelong anti-rejection drugs (short finite upfront immune-calming course followed by planned complete withdrawal)",
+        "drug_scope": "A short course of anti-rejection (immune-calming) drugs around the time of transplant, followed by planned complete withdrawal — no lifelong anti-rejection drugs.",
+        "eligible_arm_ids": [
+          "D-Open",
+          "O-Null",
+          "O-miR-Open",
+          "Arm-Z-Open",
+          "Auto-GINS-Open"
+        ],
+        "eligible_mask": 61,
+        "estimate_status": "Reported conditional model outputs. This verifier checks membership and rounding only. Open-G remains on hold.",
+        "fixed_assumptions_without_open_g": {
+          "display_pct": 92.37,
+          "eligible_arm_ids": [
+            "D-Open",
+            "O-Null",
+            "O-miR-Open",
+            "Arm-Z-Open"
+          ],
+          "eligible_mask": 29,
+          "open_g_contribution_pp": 0.31,
+          "reported_pct": 92.3706
+        },
         "floor_adjusted_exact_pct": 92.6817,
         "headline_exact_zero_backup_pct": 92.6805,
         "headline_staged_computational_pct": 92.68,
+        "held_but_counted": [
+          "Auto-GINS-Open"
+        ],
         "licence_scope": "Excludes Kyoto/CiRA-licensed Design C (Open-C / X-Open) and excludes optional academic backup licences; product- and jurisdiction-specific FTO checks remain open under Gate 46.",
         "planned_withdrawal_operational_rule": {
           "duplicate_extraction_pilot_cases": 9,
@@ -17,7 +41,8 @@
           "prospective_seven_field_logging_required": true,
           "unplanned_or_complication_driven_stops_separated": true,
           "wisel_2023_fig3b_complication_stop_exception_pmid": "37359825"
-        }
+        },
+        "provisional_z": "Arm-Z-Open denotes provisional null Z, distinct from intact Open-Z."
       },
       "zero_drug_foundation": {
         "arms_in_four_design_view": [
@@ -28,6 +53,13 @@
         ],
         "display_name": "Zero-Drug Foundation",
         "drug_scope": "Zero systemic anti-rejection drugs at all (strict Class 0 drug-free; temporary insulin/AID taper only)",
+        "eligible_arm_ids": [
+          "D-Open",
+          "O-Null",
+          "O-miR-Open",
+          "Arm-Z-Open"
+        ],
+        "eligible_mask": 29,
         "held_and_excluded_arms": {
           "Design C (Open-C / X-Open)": "Reclassified publicly to Reference designs (Kyoto/CiRA HLA-C licence dependency; technical key preserved in legacy topology for verifier compatibility)",
           "Open-G (Auto-GINS-Open)": "Early concept on hold under GY-036 (+0.00 pp lab credit)",
@@ -87,6 +119,8 @@
     "conditional_academic_backup_restored_floors_sensitivity_pct": 94.5429,
     "conditional_academic_backup_sensitivity_outside_zero_licence_pct": 95.2523,
     "passive4_route_union_unchanged_iip0085_central_pct": 92.488398,
+    "primary_open_pathway_ex_open_g_2dp": 92.37,
+    "primary_open_pathway_ex_open_g_pct": 92.3706,
     "primary_open_pathway_zero_lifelong_is_floor_adjusted_pct": 92.6817,
     "primary_open_pathway_zero_lifelong_is_headline_2dp": 92.68,
     "primary_open_pathway_zero_lifelong_is_zero_backup_pct": 92.6805,
