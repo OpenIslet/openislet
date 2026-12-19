@@ -4,9 +4,10 @@
 Verifies without GPU spend (0.0 USD), with +0.00 pp computational odds impact and
 release_authorizing=False:
   1. Strict Draft 2020-12 JSON Schema meta-validation of checks_schema_v1.
-  2. Deterministic byte-for-byte replay of data/extracted/iip0084_stage5_transport_verification.json
+  2. Exact installed file pin and cross-platform replay of the Stage 5 verification record
      via verify_stage5_transport_check.py (18/18 checks, 9 exact-rational trace adjudications,
      canonical fixed descriptors, shared prose renderer, live step-cap replay).
+     Use --strict-bytes for a byte-identical replay on the original backend.
   3. Zero AST assert statements, zero bare excepts, zero bytecode artifacts, and zero
      host-path leaks across all IIP-0084 scripts and tests.
 
@@ -18,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import copy
 import hashlib
 import math
 import json
@@ -81,58 +83,48 @@ def audit_iip0084_hygiene(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     }
 
 
-_BLAS_DERIVED_HASH_KEYS = frozenset(
-    {
-        "portable_payload_sha256",
-        "measurement_run_integrity_sha256",
-        "assessed_run_key",
-        "assessment_key",
-        "run_key",
-    }
-)
+def _solver_residuals(doc):
+    """Six spectral solves and two direct solves use platform-specific linear algebra."""
+    for row in doc["valid_domain_fvm_and_independent_crosschecks"]:
+        yield row["independent_reference"]["spectral_exact_in_time"]
+    direct = doc["heterogeneous_3d_direct_crosscheck"]
+    yield direct["independent_direct_3d"]
+    yield direct["asymmetric_bilayer_adiabatic_robin_crosscheck"]["independent_direct_3d"]
 
 
-def _compare_stage5_cross_platform(
-    disk_obj: Any,
-    fresh_obj: Any,
-    *,
-    path: str = "$",
-    float_tol: float = 1e-6,
-    mismatches: Optional[List[str]] = None,
-) -> List[str]:
-    errs = mismatches if mismatches is not None else []
-    if type(disk_obj) is not type(fresh_obj):
-        if isinstance(disk_obj, (int, float)) and isinstance(fresh_obj, (int, float)) and not isinstance(disk_obj, bool) and not isinstance(fresh_obj, bool):
-            if abs(float(disk_obj) - float(fresh_obj)) > float_tol:
-                errs.append(f"{path}: {disk_obj!r} != {fresh_obj!r}")
-            return errs
-        errs.append(f"{path}: type {type(disk_obj).__name__} != {type(fresh_obj).__name__}")
-        return errs
-    if isinstance(disk_obj, dict):
-        if set(disk_obj.keys()) != set(fresh_obj.keys()):
-            errs.append(f"{path}: keys differ ({sorted(set(disk_obj) ^ set(fresh_obj))})")
-            return errs
-        for k in sorted(disk_obj.keys()):
-            if k in _BLAS_DERIVED_HASH_KEYS:
-                continue
-            _compare_stage5_cross_platform(
-                disk_obj[k], fresh_obj[k], path=f"{path}.{k}", float_tol=float_tol, mismatches=errs
-            )
-        return errs
-    if isinstance(disk_obj, list):
-        if len(disk_obj) != len(fresh_obj):
-            errs.append(f"{path}: len {len(disk_obj)} != {len(fresh_obj)}")
-            return errs
-        for i, (a, b) in enumerate(zip(disk_obj, fresh_obj)):
-            _compare_stage5_cross_platform(a, b, path=f"{path}[{i}]", float_tol=float_tol, mismatches=errs)
-        return errs
-    if isinstance(disk_obj, float):
-        if abs(disk_obj - fresh_obj) > float_tol:
-            errs.append(f"{path}: float drift {disk_obj!r} vs {fresh_obj!r} (> {float_tol})")
-        return errs
-    if disk_obj != fresh_obj:
-        errs.append(f"{path}: {disk_obj!r} != {fresh_obj!r}")
-    return errs
+def _compare_stage5_cross_platform(disk_obj: dict, fresh_obj: dict) -> List[str]:
+    """Allow only bounded solver residuals and their verified dependent digests.
+
+    Both receipts must independently pass the original physics and key checks.
+    Compare a detached copy so neither saved nor reported values are rewritten.
+    """
+    for doc in (disk_obj, fresh_obj):
+        s5.validate_stage5_transport_receipt(doc)
+        if doc["portable_payload_sha256"] != s5.r1.canonical_payload_sha256(doc):
+            raise ValueError("Stage-5 payload digest mismatch")
+    projected = copy.deepcopy(fresh_obj)
+    key = "ss_rel_mass_balance_error"
+    limit = disk_obj["threshold_contract"]["conservation_tol"]
+    for original, replay in zip(_solver_residuals(disk_obj), _solver_residuals(projected), strict=True):
+        for block in (original, replay):
+            if type(block[key]) is not float or not 0 <= block[key] < limit:
+                raise ValueError("Stage-5 solver residual outside conservation bound")
+        replay[key] = original[key]
+
+    # Recompute the dependent keys instead of ignoring fields by name.
+    claim = projected["stage5_conditional_model_claim_record"]
+    inputs = claim["inputs"]
+    measurement = s5.compute_stage5_measurement_run_integrity_sha256(projected)
+    projected["measurement_run_integrity_sha256"] = measurement
+    inputs["configuration"]["measurement_run_integrity_sha256"] = measurement
+    run = cs.compute_run_key(claim["subject"], inputs)
+    claim["run_key"] = run
+    claim["evidence_payload"]["assessed_run_key"] = run
+    claim["assessment_key"] = cs.compute_assessment_key(run, claim["claim_id"], claim["assessment_spec"])
+    projected["portable_payload_sha256"] = s5.r1.canonical_payload_sha256(projected)
+    if s5.canonical_json_bytes(projected) != s5.canonical_json_bytes(disk_obj):
+        return ["Difference outside the eight bounded linear solver residuals"]
+    return []
 
 
 # Pin the registered *file*, not the local solver's floating-point rendering.
@@ -196,7 +188,8 @@ def verify_iip0084(
         fresh_report = _checked_receipt(rendered)
         if registered and hashlib.sha256(disk_bytes).hexdigest() != _REGISTERED_STAGE5:
             raise ValueError("Unregistered Stage-5 receipt digest")
-        s5.validate_stage5_transport_receipt(disk_report)
+        if disk_bytes != s5.canonical_json_bytes(disk_report):
+            raise ValueError("Noncanonical Stage-5 receipt bytes")
         receipt_matches = disk_bytes == rendered
         parity_mismatches = _compare_stage5_cross_platform(disk_report, fresh_report)
         semantic_parity = len(parity_mismatches) == 0

@@ -83,6 +83,14 @@ def _stage5_rebind(archived: bytes, before: str, sources: dict, after: str) -> b
     inputs["raw_source_digests"][_REGISTRY] = sources[_REGISTRY]
     inputs["reference_snapshots"]["blueprint_spec_registry_sha256"] = sources[_REGISTRY]
 
+    result = _bind_measurement(report)
+    _require_digest(result, after)
+    return result
+
+
+def _bind_measurement(report: dict) -> bytes:
+    claim = report["stage5_conditional_model_claim_record"]
+    inputs = claim["inputs"]
     measurement = s5.compute_stage5_measurement_run_integrity_sha256(report)
     report["measurement_run_integrity_sha256"] = measurement
     inputs["configuration"]["measurement_run_integrity_sha256"] = measurement
@@ -92,9 +100,7 @@ def _stage5_rebind(archived: bytes, before: str, sources: dict, after: str) -> b
     claim["assessment_key"] = cs.compute_assessment_key(run, claim["claim_id"], claim["assessment_spec"])
     report["portable_payload_sha256"] = r1.canonical_payload_sha256(report)
     s5.validate_stage5_transport_receipt(report)
-    result = s5.canonical_json_bytes(report)
-    _require_digest(result, after)
-    return result
+    return s5.canonical_json_bytes(report)
 
 
 def _harvest_reference(archived: bytes) -> bytes:
@@ -129,9 +135,26 @@ class TestIIP0084Stage5AndHygiene(unittest.TestCase):
             reference = Path(folder) / self.receipt_path.name
             reference.write_bytes(_stage5_reference(self.archived))
             self.assertEqual(reference.read_bytes(), self.current)
-            res = v84.verify_iip0084(
-                repo_root=REPO_ROOT, stage5_receipt=reference, check_bytes=True, strict_bytes=True
+            # The archived file is pinned exactly. Its solver backend may differ.
+            registered = v84.verify_iip0084(repo_root=REPO_ROOT)
+            self.assertTrue(registered["passed"])
+            local = Path(folder) / "local.json"
+            subprocess.run(
+                [sys.executable, "-B", str(REPO_ROOT / "scripts/verify_stage5_transport_check.py"),
+                 "--output", str(local)], capture_output=True, text=True, check=True,
             )
+            res = v84.verify_iip0084(
+                repo_root=REPO_ROOT, stage5_receipt=local, check_bytes=True, strict_bytes=True
+            )
+            self.assertEqual(registered["stage5_receipt_matches_bytes"], local.read_bytes() == self.current)
+            self.assertEqual(registered["stage5_portable_payload_sha256"], res["stage5_portable_payload_sha256"])
+            alternate = json.loads(local.read_bytes())
+            spectral = alternate["valid_domain_fvm_and_independent_crosschecks"][0]["independent_reference"]["spectral_exact_in_time"]
+            spectral["ss_rel_mass_balance_error"] += 1e-16
+            local.write_bytes(_bind_measurement(alternate))
+            self.assertTrue(v84.verify_iip0084(stage5_receipt=local)["passed"])
+            with self.assertRaisesRegex(ValueError, "Strict byte drift"):
+                v84.verify_iip0084(stage5_receipt=local, strict_bytes=True)
         self.assertTrue(res["stage5_receipt_matches_bytes"])
         self.assertTrue(res["passed"])
         self.assertEqual(res["live_odds_delta_pp"], 0.0)
@@ -200,7 +223,6 @@ class TestIIP0084Stage5AndHygiene(unittest.TestCase):
         flags = ["-B"] if sys.flags.optimize == 0 else ["-O", "-B"]
         for program, options in (
             (_HARVEST, ["--mode", "installed", "--openislet-root", str(REPO_ROOT)]),
-            ("scripts/verify_stage5_transport_check.py", []),
             ("scripts/verify_iip0084_checks_v1.py", ["--json"]),
         ):
             with self.subTest(program=program):
@@ -215,9 +237,43 @@ class TestIIP0084Stage5AndHygiene(unittest.TestCase):
                     self.assertTrue(result["passed"])
                     self.assertTrue(result["stage5_semantic_parity"])
                     self.assertIs(result["release_authorizing"], False)
+        # The low-level CLI is deliberately byte-only, including on the default path.
+        cli = [sys.executable, *flags, str(REPO_ROOT / "scripts/verify_stage5_transport_check.py")]
+        with tempfile.TemporaryDirectory() as folder:
+            local = Path(folder) / "stage5.json"
+            subprocess.run([*cli, "--output", str(local)], capture_output=True, check=True)
+            for path in (None, local):
+                options = [] if path is None else ["--output", str(path)]
+                proc = subprocess.run([*cli, *options, "--check"], capture_output=True, text=True)
+                if path is None and local.read_bytes() != self.current:
+                    self.assertFalse(result["stage5_receipt_matches_bytes"])
+                    self.assertEqual(proc.returncode, 1)
+                    self.assertIn("Byte-for-byte drift", proc.stderr)
                 else:
+                    self.assertEqual(proc.returncode, 0, proc.stderr)
                     self.assertIn("OK (--check)", proc.stdout)
+            local.write_bytes(local.read_bytes() + b" ")
+            proc = subprocess.run([*cli, "--output", str(local), "--check"], capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 1)
+            self.assertIn("Byte-for-byte drift", proc.stderr)
         self.assertEqual(self.current, self.receipt_path.read_bytes())
+
+    def test_portable_replay_rejects_unrelated_drift_and_unbound_hashes(self) -> None:
+        original = json.loads(self.current)
+        self.assertEqual(len(list(v84._solver_residuals(original))), 8)
+        altered = copy.deepcopy(original)
+        altered["portable_payload_sha256"] = "0" * 64
+        with self.assertRaises(ValueError):
+            v84._compare_stage5_cross_platform(original, altered)
+        altered = copy.deepcopy(original)
+        direct = altered["heterogeneous_3d_direct_crosscheck"]["independent_direct_3d"]
+        direct["d_matrix_cm2_s"] += 1e-12
+        self.assertTrue(v84._compare_stage5_cross_platform(original, json.loads(_bind_measurement(altered))))
+        for value in (-1e-16, original["threshold_contract"]["conservation_tol"]):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                altered = copy.deepcopy(original)
+                next(v84._solver_residuals(altered))["ss_rel_mass_balance_error"] = value
+                v84._compare_stage5_cross_platform(original, json.loads(_bind_measurement(altered)))
 
     def test_read_only_write_conflicts_and_ambiguous_json(self) -> None:
         with tempfile.TemporaryDirectory() as folder:

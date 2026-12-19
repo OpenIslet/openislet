@@ -1612,8 +1612,8 @@
       "bytes": 169673
     },
     "scripts/verify_iip0084_checks_v1.py": {
-      "sha256": "524416a8a8030ed985213c6efff64ab95fdd7102ec06ceefb5c8e694899b1d70",
-      "bytes": 11376
+      "sha256": "bafc402716bcd0f740db4dfbde3b308239c9c733b25ee7136309cc9d0b51ac97",
+      "bytes": 11807
     },
     "data/extracted/iip0084_stage5_transport_verification.json": {
       "sha256": "6a1ef2108282d02405f57de510546271084285677f7d50ef06e58ef2444afc6c",
@@ -1624,8 +1624,8 @@
       "bytes": 232170
     },
     "tests/test_iip0084_stage5_transport_and_checks.py": {
-      "sha256": "1be03ea43b2b65f326c2c44702a52a0ff05af08e46343f769ba1198200eb5dd3",
-      "bytes": 15229
+      "sha256": "c3bcee6d9bbb435b57221735951953c9d7db7409fb717f96b495e98afbfe66ff",
+      "bytes": 18879
     },
     "docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md": {
       "sha256": "4da115242d1797f40439857057dccb531deea41d4c8ba1357ce496376f0d5101",
