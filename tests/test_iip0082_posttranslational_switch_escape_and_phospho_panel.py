@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import ast
+import hashlib
 import importlib.util
 import json
 import os
@@ -11,6 +12,8 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+
+import pytest
 
 HERE = Path(__file__).resolve().parent
 
@@ -39,6 +42,16 @@ def _load_mod():
     return mod
 
 
+@pytest.fixture(autouse=True)
+def _bind_installed_checkout(monkeypatch):
+    """Keep an installed archive and its registry in the same checkout.
+
+    The standalone staging layout still requires its external repository.
+    """
+    if RECEIPT_PATH.parent == HERE.parent / "data" / "extracted":
+        monkeypatch.setenv("OPENISLET_REPO", str(HERE.parent))
+
+
 def test_zero_ast_assert_and_zero_bare_except():
     tree = ast.parse(SCRIPT_PATH.read_text(encoding="utf-8"))
     assert [n for n in ast.walk(tree) if isinstance(n, ast.Assert)] == []
@@ -53,8 +66,48 @@ def test_cli_check_parity_b_and_ob_with_cleanroom_lint():
         out = subprocess.check_output(cmd, env=env, text=True)
         res = json.loads(out)
         assert res["status"] == "PASS"
+        assert res["checked_file_sha256"] == hashlib.sha256(RECEIPT_PATH.read_bytes()).hexdigest()
+        if RECEIPT_PATH.parent == HERE.parent / "data" / "extracted":
+            assert res["checked_role"] == "archive"
         assert res["self_tests_passed"] == 71
         assert res["live_pdb_checks_passed"] == 12
+
+
+def test_iip0087_successor_only_changes_registry_hashes_and_receipt_digest():
+    mod = _load_mod()
+    successor = mod._ranker_successor(RECEIPT_PATH.read_bytes(), mod._resolve_repo_root(None))
+    receipt = json.loads(successor)
+    # Reversing only the two registry references and derived digest must recover
+    # the exact IIP-0085 successor, including every previously verified result.
+    for section in (receipt, receipt["design_12_kinase_orthogonality_matrix"]):
+        assert section["blueprint_spec_registry_sha256"] == mod.CURRENT_REGISTRY_SHA256
+        section["blueprint_spec_registry_sha256"] = "8c5cd23657c8d47db2910571afba3bb19c58db0fc045728f9ea7c32a325982b4"
+    del receipt["receipt_sha256"]
+    payload = json.dumps(receipt, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+    receipt["receipt_sha256"] = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    previous = (json.dumps(receipt, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
+    assert hashlib.sha256(previous).hexdigest() == "5cb133658df09af61fa086682a2d54185ab84922209004111a68719436c9d1f4"
+
+
+def test_detached_archive_is_not_a_current_successor(tmp_path: Path):
+    detached = tmp_path / RECEIPT_PATH.name
+    detached.write_bytes(RECEIPT_PATH.read_bytes())
+    result = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT_PATH), "--check", str(detached)],
+        capture_output=True, text=True,
+    )
+    assert result.returncode != 0
+    assert "Checked receipt byte mismatch" in result.stderr
+
+
+def test_successor_rejects_one_byte_registry_drift(tmp_path: Path):
+    mod = _load_mod()
+    registry = Path("data/protocols/blueprint_spec_registry.json")
+    original = (mod._resolve_repo_root(None) / registry).read_bytes()
+    (tmp_path / registry).parent.mkdir(parents=True)
+    (tmp_path / registry).write_bytes(original + b" ")
+    with pytest.raises(RuntimeError, match="Unexpected registry revision"):
+        mod._ranker_successor(RECEIPT_PATH.read_bytes(), tmp_path)
 
 
 def test_cleanroom_lint_installed_draft(tmp_path: Path):

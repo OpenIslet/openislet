@@ -8,7 +8,7 @@ Covers:
     cross-obligation feasibility intersection, genome-integrity scope honesty, safeguard
     independence & transitive common-failure dependency graph ablation).
   - Schema, ownership, strict non-boolean, Rule C3 provenance, and zero-AST-assert invariants.
-  - Live read-only Stage 1 post-audit reconciler determinism, dated DEC-166 controls and DEC-169 counts.
+  - Live read-only Stage 1 post-audit reconciler determinism, dated DEC-166/169 controls and DEC-171 counts.
 
 Run cleanly with zero bytecode under both normal and optimized Python:
     PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v test_checks_v1_refusals
@@ -79,6 +79,9 @@ _PIN_KEYS_0085 = set(_checked_registry_0083()["source_sha256"]) | {
     "data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json",
 }
 _REGISTRY_0085_SHA256 = "8c5cd23657c8d47db2910571afba3bb19c58db0fc045728f9ea7c32a325982b4"
+_FRONTIER_0087 = "data/extracted/iip0086_0087_open_track_two_pathway_frontier_v0.9.1.json"
+_PIN_KEYS_0087 = _PIN_KEYS_0085 | {_FRONTIER_0087}
+_REGISTRY_0087_SHA256 = "ac7a675b7e6661af21822e4cc748ee8a01004624893739cab5bab5682ffd8e0b"
 _CONTRADICTION_IDS = (
     "CONTRADICTION-01-DEC166-VS-DEC167-VERSION-TAG-LAG",
     "CONTRADICTION-02-README-DESIGN-X-SCORE-0P1052-VS-0P1053",
@@ -1360,9 +1363,9 @@ class TestSchemaHardeningAndStage1Integration(unittest.TestCase):
     def _check_current_source_rows(self, audit: Dict[str, Any]) -> None:
         rows = audit["source_pin_verifications"]
         self.assertEqual(audit["source_pin_count"], 16)
-        self.assertEqual([row["path"] for row in rows], sorted(_PIN_KEYS_0085))
-        self.assertEqual(audit["registry_disk_sha256"], _REGISTRY_0085_SHA256)
-        self.assertEqual(audit["registry_manifest_sha256"], _REGISTRY_0085_SHA256)
+        self.assertEqual([row["path"] for row in rows], sorted(_PIN_KEYS_0087))
+        self.assertEqual(audit["registry_disk_sha256"], _REGISTRY_0087_SHA256)
+        self.assertEqual(audit["registry_manifest_sha256"], _REGISTRY_0087_SHA256)
         for row in rows:
             self.assertTrue(row["disk_matches_registry"] and row["manifest_matches_registry"], row["path"])
             self.assertEqual(row["disk_sha256"], row["registry_expected_sha256"])
@@ -1409,6 +1412,14 @@ class TestSchemaHardeningAndStage1Integration(unittest.TestCase):
         registry = r1.read_json_strict(repo / reg["registry_path"])
         self.assertEqual({r["path"]: r["registry_expected_sha256"] for r in reg["source_pin_verifications"]},
                          registry["source_sha256"])
+        # Only versioning and one new source pin distinguish these two registries.
+        from build_blueprint_spec_registry import serialize_registry
+
+        prior = copy.deepcopy(registry)
+        del prior["source_sha256"][_FRONTIER_0087]
+        prior["versioning"].update(latest_iip="IIP-0085", latest_decision="DEC-169",
+                                   draft_revision="v0.8.0-iip0085", last_updated="2026-12-14")
+        self.assertEqual(hashlib.sha256(serialize_registry(prior)).hexdigest(), _REGISTRY_0085_SHA256)
         for fault in ("missing", "substituted", "extra", "corrupt", "manifest"):
             with self.subTest(fault=fault):
                 bad = copy.deepcopy(registry)
@@ -1419,7 +1430,7 @@ class TestSchemaHardeningAndStage1Integration(unittest.TestCase):
                 if fault in ("missing", "substituted"):
                     del pins[key]
                 if fault in ("substituted", "extra"):
-                    pins[other] = _REGISTRY_0085_SHA256
+                    pins[other] = _REGISTRY_0087_SHA256
                 if fault == "corrupt":
                     pins[key] = "0" * 64
                 if fault == "manifest":
@@ -2627,7 +2638,7 @@ class TestStage1PostAuditCompletenessAndHygiene(unittest.TestCase):
             self.assertFalse(res_340["contradictions"][3]["detected"])
 
     def test_current_stage1_clean_and_each_detector_in_isolation(self) -> None:
-        """Use actual successor inputs and leave current banners at DEC-169."""
+        """Check the DEC-171 banners and the separately versioned topology."""
         repo = r1.DEFAULT_OPENISLET_ROOT
         registry = r1.read_json_strict(repo / "data/protocols/blueprint_spec_registry.json")
         self.assertEqual(registry["versioning"]["latest_iip"], "IIP-0087")

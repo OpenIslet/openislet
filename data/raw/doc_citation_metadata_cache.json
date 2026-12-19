@@ -4,6 +4,11 @@
     "retrieved": "2026-12-15",
     "source": "NCBI E-utilities esummary (db=pubmed)",
     "supplemental_sources": {
+      "37359825": {
+        "doi": "10.3389/ti.2023.11367",
+        "retrieved": "2026-12-19",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/37359825/"
+      },
       "7517575": {
         "doi": "10.1126/science.7517575",
         "retrieved": "2026-12-16",
@@ -4221,6 +4226,12 @@
       "journal": "Lancet Gastroenterol Hepatol",
       "pubdate_year": "2023",
       "title": "Safety and tolerability of KAN-101, a liver-targeted immune tolerance therapy, in patients with coeliac disease (ACeD): a phase 1 trial."
+    },
+    "37359825": {
+      "first_author": "Wisel SA",
+      "journal": "Transpl Int",
+      "pubdate_year": "2023",
+      "title": "A Multi-Modal Approach to Islet and Pancreas Transplantation With Calcineurin-Sparing Immunosuppression Maintains Long-Term Insulin Independence in Patients With Type I Diabetes."
     },
     "37476069": {
       "first_author": "Chendke GS",

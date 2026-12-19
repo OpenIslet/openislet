@@ -36,12 +36,17 @@ _REGISTRY = "data/protocols/blueprint_spec_registry.json"
 _SOURCES = {
     _LAYER4: "f8608c384bfddddd27c6dd3077899058eb80e889e6b79ac52ae69e8aa1b657d6",
     _HARVEST: "19add9f4f22fb4e760184d5ff2caf67c6cbd264148f3f42c0ac48d6ccfae1c34",
-    _REGISTRY: "8c5cd23657c8d47db2910571afba3bb19c58db0fc045728f9ea7c32a325982b4",
+    _REGISTRY: "ac7a675b7e6661af21822e4cc748ee8a01004624893739cab5bab5682ffd8e0b",
     "scripts/verify_iip0056_route4_omentum_and_exvivo_rest.py":
         "3c2508e60ebf3d60d61d6f769ad5781f9beecea550a8479860adeed3556e4f56",
 }
+_SOURCES_0085 = {
+    **_SOURCES,
+    _REGISTRY: "8c5cd23657c8d47db2910571afba3bb19c58db0fc045728f9ea7c32a325982b4",
+}
 _STAGE5_HISTORY = "3dbeb114ffca3ff14f7ff7f5d789b1bc41cfdfe867bfe91b2d873f81bd49655b"
-_STAGE5_SUCCESSOR = "1c300cf41921921f45ec5c34ce37f3c1789574a50ef873ff54411aaca3dc45de"
+_STAGE5_0085 = "1c300cf41921921f45ec5c34ce37f3c1789574a50ef873ff54411aaca3dc45de"
+_STAGE5_SUCCESSOR = "6a1ef2108282d02405f57de510546271084285677f7d50ef06e58ef2444afc6c"
 _HARVEST_HISTORY = "a1d5dc85039c1594425feeff85ba66f711ca6622954cfcf714570b51b9ec16bf"
 _HARVEST_SUCCESSOR = "c593fa6694f66407b2f08664f9ccebc44de8c617b2325d370e506aeb3b160e81"
 
@@ -61,11 +66,12 @@ _HISTORICAL_SOURCES = {
 
 
 def _stage5_reference(archived: bytes) -> bytes:
-    return _stage5_rebind(archived, _STAGE5_HISTORY, _SOURCES, _STAGE5_SUCCESSOR)
+    prior = _stage5_rebind(archived, _STAGE5_HISTORY, _SOURCES_0085, _STAGE5_0085)
+    return _stage5_rebind(prior, _STAGE5_0085, _SOURCES, _STAGE5_SUCCESSOR)
 
 
 def _stage5_rebind(archived: bytes, before: str, sources: dict, after: str) -> bytes:
-    """Keep all archived results. Change six source references and their derived keys only."""
+    """Keep all archived results. Rebind only source references and their derived keys."""
     _require_digest(archived, before)
     report = json.loads(archived)
     s5.validate_stage5_transport_receipt(report)
@@ -111,7 +117,8 @@ class TestIIP0084Stage5AndHygiene(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.receipt_path = REPO_ROOT / "data" / "extracted" / "iip0084_stage5_transport_verification.json"
         cls.current = cls.receipt_path.read_bytes()
-        cls.archived = _stage5_rebind(cls.current, _STAGE5_SUCCESSOR, _HISTORICAL_SOURCES, _STAGE5_HISTORY)
+        cls.prior = _stage5_rebind(cls.current, _STAGE5_SUCCESSOR, _SOURCES_0085, _STAGE5_0085)
+        cls.archived = _stage5_rebind(cls.prior, _STAGE5_0085, _HISTORICAL_SOURCES, _STAGE5_HISTORY)
         cls.report = json.loads(cls.current)
         cls.allowlist = list(cs.load_public_bundle_allowlist(REPO_ROOT))
 
@@ -137,6 +144,10 @@ class TestIIP0084Stage5AndHygiene(unittest.TestCase):
     def test_archived_and_successor_digests_are_distinct_and_locked(self) -> None:
         old = self.archived
         successor = _stage5_reference(old)
+        self.assertEqual(self.report["measurement_run_integrity_sha256"],
+                         json.loads(self.prior)["measurement_run_integrity_sha256"])
+        with self.assertRaisesRegex(ValueError, "Unexpected evidence digest"):
+            _require_digest(self.prior, v84._REGISTERED_STAGE5)
         with self.assertRaisesRegex(ValueError, "Unexpected evidence digest"):
             _stage5_reference(old + b" ")
         with self.assertRaisesRegex(ValueError, "Unexpected evidence digest"):

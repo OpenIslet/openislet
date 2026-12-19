@@ -388,8 +388,8 @@
       "bytes": 12054
     },
     "data/raw/doc_citation_metadata_cache.json": {
-      "sha256": "c607f3835abe7eb9a8d72c6643c5abb28ed4c214c9f8c193bf93bf36ae7af9e1",
-      "bytes": 231705
+      "sha256": "e6db01050c27d08cbe60c9ecab4bcd76279437bd249ed9591186d5335d15f6af",
+      "bytes": 232188
     },
     "data/raw/layer2_genomic_and_jaspar_reference.json": {
       "sha256": "cb256a5002389ee5f3184a728cd55248d751a903a65ab16aa6659601179b2e24",
@@ -784,7 +784,7 @@
       "bytes": 106552
     },
     "data/extracted/iip0044_foundry_v1_3_biologics_verification_v0.8.0.json": {
-      "sha256": "7545b11e2b2a9248f011f30d5510a4430f79a86c5c05694712a6d6da393ab2c5",
+      "sha256": "659125d92cfafa8f0e6e0632fc3ad3cc2ce20f46934370bca1bf79396f85a3df",
       "bytes": 40600
     },
     "data/extracted/iip0045_cao2_coupled_gate31_verification_v0.8.0.json": {
@@ -1532,12 +1532,12 @@
       "bytes": 55361
     },
     "scripts/verify_iip0081_onull_innate_gate_and_h2_sensitivity.py": {
-      "sha256": "03153e0e6906e7e287344610b71167be1f580400b07336f5b1d757ef42942237",
-      "bytes": 89122
+      "sha256": "30e88455e7c1709691b2c1b46791a35b133143f8c41121372842c5a65eeeca6e",
+      "bytes": 89272
     },
     "tests/test_iip0081_onull_innate_gate_and_h2_sensitivity.py": {
-      "sha256": "e088d09bebe7e82669adbbf87d710a6417f9dde4d8ab6b803e36fe4814253419",
-      "bytes": 20435
+      "sha256": "0d8278d2300334018f8dca2ecfebea29c0d87d6e402839f8eb07b562bb81aba4",
+      "bytes": 22034
     },
     "docs/IIP-0082-POSTTRANSLATIONAL-SWITCH-ESCAPE-AND-PHOSPHO-PANEL.md": {
       "sha256": "836627b0374c5aaab5d851259a1e29ff130181b07da608f4233763200cc3327d",
@@ -1552,12 +1552,12 @@
       "bytes": 54648
     },
     "scripts/verify_iip0082_posttranslational_switch_escape_and_phospho_panel.py": {
-      "sha256": "a388f1e51024f00996cfe8bd059a2784b22451b4c28238a674fd1bf007f17379",
-      "bytes": 150260
+      "sha256": "d3572fb15edf9659ad6d2ba3dbfcebbc6fb75bc32110dfbfbbb791c2b43293bd",
+      "bytes": 150270
     },
     "tests/test_iip0082_posttranslational_switch_escape_and_phospho_panel.py": {
-      "sha256": "2307d6772791f63f11749cf5309c084bb01764127c459f0c181227e19fb2ebbf",
-      "bytes": 12391
+      "sha256": "871f0c86f6726a1874f9fb61ff852f99376c80eb3d7db02e0bb626610761f696",
+      "bytes": 15024
     },
     "docs/IIP-0083-CROSS-SPECIES-TRANSLATION-TRAPS-AND-EFFECTOR-PRIMING.md": {
       "sha256": "1e6bb66215cf2b13ff8532f4882560aa156674a3bcc148c3dc7f93893f975a2d",
@@ -1612,20 +1612,20 @@
       "bytes": 169673
     },
     "scripts/verify_iip0084_checks_v1.py": {
-      "sha256": "63be1860bc2f78ecf54b446aafdae5e36b086f50d550ea112d94ca32f2320485",
+      "sha256": "524416a8a8030ed985213c6efff64ab95fdd7102ec06ceefb5c8e694899b1d70",
       "bytes": 11376
     },
     "data/extracted/iip0084_stage5_transport_verification.json": {
-      "sha256": "1c300cf41921921f45ec5c34ce37f3c1789574a50ef873ff54411aaca3dc45de",
+      "sha256": "6a1ef2108282d02405f57de510546271084285677f7d50ef06e58ef2444afc6c",
       "bytes": 50550
     },
     "tests/test_iip0084_checks_v1_refusals.py": {
-      "sha256": "729beefddf9bd8f4d37ae199e719af9f1c7b332e37eb3cc56a73d317a3c0b1bb",
-      "bytes": 231407
+      "sha256": "76f1de1783edee5ef093f0ce388ddbfcb10362493e3109c3549378987de8fdfc",
+      "bytes": 232170
     },
     "tests/test_iip0084_stage5_transport_and_checks.py": {
-      "sha256": "85b7d18eadaa2a8ba133c39ba4d68c2ef4c1873bc5c0d982903fadb30f819f84",
-      "bytes": 14564
+      "sha256": "1be03ea43b2b65f326c2c44702a52a0ff05af08e46343f769ba1198200eb5dd3",
+      "bytes": 15229
     },
     "docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md": {
       "sha256": "4da115242d1797f40439857057dccb531deea41d4c8ba1357ce496376f0d5101",

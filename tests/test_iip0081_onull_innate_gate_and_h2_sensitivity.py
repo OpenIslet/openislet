@@ -32,6 +32,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT_PATH = ROOT / "scripts" / "verify_iip0081_onull_innate_gate_and_h2_sensitivity.py"
 RECEIPT_PATH = ROOT / "data" / "extracted" / "iip0081_onull_innate_gate_and_h2_sensitivity_v0.9.1.json"
@@ -226,6 +228,36 @@ def test_03_b_vs_ob_determinism_crlf_guard_and_gate52_cli_adversarial(tmp_path: 
     rc_pl = _run_eval(json.dumps(bad_plate), "bad_plate.json")
     assert rc_pl.returncode == 2
     assert any("ASSAY_CONTROLS_PLATE_ID_MISMATCH" in x for x in json.loads(rc_pl.stdout)["fail_reasons"])
+
+
+def test_registry_successor_preserves_the_entire_iip0085_catalog(tmp_path: Path) -> None:
+    mod = _load_mod(SCRIPT_PATH, "openislet_iip0081_registry")
+    raw = REG_PATH.read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == mod.CURRENT_REGISTRY_SHA256
+    registry = json.loads(raw)
+
+    def render() -> bytes:
+        return (json.dumps(registry, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+
+    assert render() == raw
+    version = registry["versioning"]
+    assert (version["latest_iip"], version["latest_decision"], version["draft_revision"],
+            version["last_updated"]) == ("IIP-0087", "DEC-171", "v0.8.0-iip0087", "2026-12-18")
+    added = "data/extracted/iip0086_0087_open_track_two_pathway_frontier_v0.9.1.json"
+    added_digest = registry["source_sha256"].pop(added)
+    assert added_digest == _sha256_file(ROOT / added)
+    version.update(latest_iip="IIP-0085", latest_decision="DEC-169",
+                   draft_revision="v0.8.0-iip0085", last_updated="2026-12-14")
+    predecessor = render()
+    assert hashlib.sha256(predecessor).hexdigest() == "8c5cd23657c8d47db2910571afba3bb19c58db0fc045728f9ea7c32a325982b4"
+
+    # Neither a known older registry nor a byte change preserving every field is current.
+    target = tmp_path / REG_PATH.relative_to(ROOT)
+    target.parent.mkdir(parents=True)
+    for invalid in (predecessor, raw + b" "):
+        target.write_bytes(invalid)
+        with pytest.raises(RuntimeError, match="Unexpected registry revision"):
+            mod._ranker_successor(RECEIPT_PATH.read_bytes(), tmp_path)
 
 
 def test_04_live_cross_producer_gate52_into_master_topology_aggregator() -> None:
