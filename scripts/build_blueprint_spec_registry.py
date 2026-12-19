@@ -325,7 +325,9 @@ def compile_registry(root: Path) -> dict[str, Any]:
             ("IIP-0085", "DEC-169", "2026-12-14"), "Unexpected IIP-0085 baseline revision")
     draft = loaded["data/extracted/iip0086_0087_open_track_two_pathway_frontier_v0.9.1.json"]
     require((draft["contribution_id"], draft["decision_id"], draft["date_utc"]) ==
-            ("IIP-0087", "DEC-171", "2026-12-18"), "Unexpected draft revision")
+            ("IIP-0087", "DEC-171", "2026-12-18"), "Unexpected draft base revision")
+    require((draft["amended_by_contribution_id"], draft["amended_by_decision_id"], draft["amended_date_utc"]) ==
+            ("IIP-0089", "DEC-173", "2026-12-19"), "Unexpected draft amendment revision")
     ceg = loaded["data/extracted/context_evidence_graph_v1.json"]
     iip58 = loaded["data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json"]
     pareto = loaded["data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json"]
@@ -970,10 +972,10 @@ def compile_registry(root: Path) -> dict[str, Any]:
         "versioning": {
             "baseline_schema_version": "v0.8.0",
             "baseline_release_date": "2026-11-01",
-            "latest_iip": draft["contribution_id"],
-            "latest_decision": draft["decision_id"],
-            "draft_revision": "v0.8.0-" + draft["contribution_id"].replace("-", "").lower(),
-            "last_updated": draft["date_utc"],
+            "latest_iip": draft["amended_by_contribution_id"],
+            "latest_decision": draft["amended_by_decision_id"],
+            "draft_revision": "v0.8.0-" + draft["amended_by_contribution_id"].replace("-", "").lower(),
+            "last_updated": draft["amended_date_utc"],
         },
         "counts": counts,
         "design_catalog": {

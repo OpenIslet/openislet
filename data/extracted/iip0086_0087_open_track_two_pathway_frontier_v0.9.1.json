@@ -1,4 +1,7 @@
 {
+  "amended_by_contribution_id": "IIP-0089",
+  "amended_by_decision_id": "DEC-173",
+  "amended_date_utc": "2026-12-19",
   "architecture_decisions": {
     "open_designs_two_pathways": {
       "primary_open_pathway": {
@@ -102,10 +105,27 @@
     "native_chr11p13_cd59_unedited": true,
     "product_qualified": false
   },
+  "lead_receipt_gy043_held_portfolio_lock_sensitivity": {
+    "clears_80_lock": false,
+    "coupling_phi": 0.5,
+    "held_h2_marginals": {
+      "open_n_o_null": 0.8,
+      "provisional_null_z_bit4": 0.8
+    },
+    "modular_exact_pct": 81.295012,
+    "modular_pct": 81.295,
+    "quantity_scope": "six_arm_fixed_home_portfolio_lock_pct",
+    "six_home_lock_exact_pct": 79.950635,
+    "six_home_lock_pct": 79.9506,
+    "source_pointer": "/round4_audit_refinements/gy043_live_80pct_onull_armz_h2_sensitivity/V4_Lead_A20_CLU"
+  },
   "lead_receipt_h2_marginals_historical_conditional_pct": {
+    "coupling_phi": 0.25,
     "gy043_live_80_lock_pct": 79.9506,
+    "gy043_live_80_lock_pct_deprecated_note": "Deprecated alias (IIP-0089 / DEC-173): portfolio-level six-home fixed-route lock at phi = 0.50 with Open-N and provisional null Z H2 held at 0.80, not an arm-level H2 marginal. Read lead_receipt_gy043_held_portfolio_lock_sensitivity.six_home_lock_pct instead.",
     "open_n_o_null_h2_pct": 88.2585,
-    "provisional_null_z_bit4_h2_pct": 88.0235
+    "provisional_null_z_bit4_h2_pct": 88.0235,
+    "quantity_scope": "single_arm_h2_marginal_pct"
   },
   "license": "CC-BY-4.0",
   "schema_version": "iip0086_0087_open_track_two_pathway_frontier_v0.9.1",

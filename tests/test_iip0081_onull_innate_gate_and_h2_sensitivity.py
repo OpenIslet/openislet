@@ -242,10 +242,13 @@ def test_registry_successor_preserves_the_entire_iip0085_catalog(tmp_path: Path)
     assert render() == raw
     version = registry["versioning"]
     assert (version["latest_iip"], version["latest_decision"], version["draft_revision"],
-            version["last_updated"]) == ("IIP-0087", "DEC-171", "v0.8.0-iip0087", "2026-12-18")
+            version["last_updated"]) == ("IIP-0089", "DEC-173", "v0.8.0-iip0089", "2026-12-19")
     added = "data/extracted/iip0086_0087_open_track_two_pathway_frontier_v0.9.1.json"
     added_digest = registry["source_sha256"].pop(added)
     assert added_digest == _sha256_file(ROOT / added)
+    registry["source_sha256"]["data/extracted/context_evidence_graph_v1.json"] = (
+        "c16cf40c04e1c0d39fbe02aaca76fd98ebfda7a6f56ecfe9a7e187d596e1e4a3"
+    )
     version.update(latest_iip="IIP-0085", latest_decision="DEC-169",
                    draft_revision="v0.8.0-iip0085", last_updated="2026-12-14")
     predecessor = render()

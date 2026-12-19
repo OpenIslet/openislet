@@ -96,3 +96,51 @@ def test_primary_rejects_bad_membership_and_changed_source_order() -> None:
     arms[1], arms[5] = arms[5], arms[1]
     with pytest.raises(RuntimeError):
         mod["_roster"](arms, mod["PRIMARY_BITS"], 61)
+
+
+def test_iip0089_gy043_source_pin_scoping_and_dynamic_drift(tmp_path: Path) -> None:
+    """IIP-0089 (DEC-173): GY-043 lock is source-pinned, scoped at phi=0.50 with double H2=0.80 hold, never hardcoded."""
+    data = json.loads(RECEIPT.read_text(encoding="utf-8"))
+    assert data["amended_by_contribution_id"] == "IIP-0089"
+    assert data["amended_by_decision_id"] == "DEC-173"
+    assert data["amended_date_utc"] == "2026-12-19"
+
+    mod = runpy.run_path(str(VERIFIER))
+    r85 = json.loads((REPO / mod["IIP85_RECEIPT_REL"]).read_text(encoding="utf-8"))
+    src = r85["round4_audit_refinements"]["gy043_live_80pct_onull_armz_h2_sensitivity"]["V4_Lead_A20_CLU"]
+
+    marg = data["lead_receipt_h2_marginals_historical_conditional_pct"]
+    sens = data["lead_receipt_gy043_held_portfolio_lock_sensitivity"]
+    assert marg["coupling_phi"] == 0.25
+    assert marg["quantity_scope"] == "single_arm_h2_marginal_pct"
+    assert sens["coupling_phi"] == 0.5
+    assert sens["quantity_scope"] == "six_arm_fixed_home_portfolio_lock_pct"
+    assert sens["held_h2_marginals"] == {"open_n_o_null": 0.8, "provisional_null_z_bit4": 0.8}
+    assert sens["clears_80_lock"] is False
+    assert sens["six_home_lock_exact_pct"] == src["six_home_lock_pct"]
+    assert sens["six_home_lock_pct"] == mod["round_pct_value"](src["six_home_lock_pct"], 4) == 79.9506
+    assert sens["modular_exact_pct"] == src["modular_pct"]
+    assert sens["modular_pct"] == mod["round_pct_value"](src["modular_pct"], 4) == 81.295
+    assert marg["gy043_live_80_lock_pct"] == sens["six_home_lock_pct"]
+    assert "Deprecated alias" in marg["gy043_live_80_lock_pct_deprecated_note"]
+
+    # Guard tests on round_pct_value (must not multiply percentages by 100, must reject bool/out-of-range).
+    assert mod["round_pct_value"](79.950635, 4) == 79.9506
+    for bad in (True, False, -0.1, 100.1, float("nan"), float("inf")):
+        with pytest.raises(RuntimeError):
+            mod["round_pct_value"](bad, 4)
+
+    # Dynamic drift test: perturbing source IIP-0085 receipt must move both sibling block and deprecated alias.
+    tmp_r85_path = tmp_path / mod["IIP85_RECEIPT_REL"]
+    tmp_r85_path.parent.mkdir(parents=True, exist_ok=True)
+    perturbed = json.loads((REPO / mod["IIP85_RECEIPT_REL"]).read_text(encoding="utf-8"))
+    perturbed["round4_audit_refinements"]["gy043_live_80pct_onull_armz_h2_sensitivity"]["V4_Lead_A20_CLU"]["six_home_lock_pct"] = 79.123456
+    tmp_r85_path.write_text(json.dumps(perturbed), encoding="utf-8")
+    tmp_v85_path = tmp_path / mod["IIP85_VERIFIER_REL"]
+    tmp_v85_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_v85_path.symlink_to(REPO / mod["IIP85_VERIFIER_REL"])
+
+    recomputed = mod["compute_exact_frontier"](tmp_path)
+    assert recomputed["lead_receipt_gy043_held_portfolio_lock_sensitivity"]["six_home_lock_pct"] == 79.1235
+    assert recomputed["lead_receipt_h2_marginals_historical_conditional_pct"]["gy043_live_80_lock_pct"] == 79.1235
+

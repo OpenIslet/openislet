@@ -34,6 +34,9 @@ COMPANION_CONTRIBUTION_ID = "IIP-0086"
 DECISION_ID = "DEC-171"
 COMPANION_DECISION_ID = "DEC-170"
 DATE_UTC = "2026-12-18"
+AMENDED_BY_CONTRIBUTION_ID = "IIP-0089"
+AMENDED_BY_DECISION_ID = "DEC-173"
+AMENDED_DATE_UTC = "2026-12-19"
 OUTPUT_RELPATH = "data/extracted/iip0086_0087_open_track_two_pathway_frontier_v0.9.1.json"
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -86,6 +89,14 @@ def round_pct(prob: float, digits: int = 6) -> float:
     d = Decimal(repr(prob)) * Decimal(100)
     q = Decimal(10) ** (-digits)
     return float(d.quantize(q, rounding=ROUND_HALF_UP))
+
+
+def round_pct_value(pct: float, digits: int = 4) -> float:
+    require(not isinstance(pct, bool) and isinstance(pct, (int, float)), f"Expected numeric percentage, got {type(pct).__name__}")
+    val = float(pct)
+    require(math.isfinite(val) and 0.0 <= val <= 100.0, f"Percentage out of [0, 100] bounds: {val!r}")
+    q = Decimal(10) ** (-digits)
+    return float(Decimal(repr(val)).quantize(q, rounding=ROUND_HALF_UP))
 
 
 def _load_iip85_module(repo_root: Path) -> Any:
@@ -256,6 +267,18 @@ def compute_exact_frontier(repo_root: Path) -> Dict[str, Any]:
         "passive4_route_union_unchanged_iip0085_central_pct": round_pct(p_passive4_route_union, 6),
     }
 
+    gy043_src = receipt["round4_audit_refinements"]["gy043_live_80pct_onull_armz_h2_sensitivity"]["V4_Lead_A20_CLU"]
+    require(
+        gy043_src["onull_h2_held"] == 0.8 and gy043_src["armz_h2_held"] == 0.8,
+        "Expected GY-043 sensitivity with Open-N and provisional null Z H2 held at 0.8",
+    )
+    require(gy043_src["clears_80_lock"] is False, "Expected GY-043 held six-home lock below 80% threshold")
+    gy043_lock_exact = float(gy043_src["six_home_lock_pct"])
+    gy043_mod_exact = float(gy043_src["modular_pct"])
+    gy043_lock_4dp = round_pct_value(gy043_lock_exact, 4)
+    gy043_mod_4dp = round_pct_value(gy043_mod_exact, 4)
+    require(gy043_lock_4dp < 80.0, f"Expected rounded GY-043 six-home lock < 80.0, got {gy043_lock_4dp}")
+
     return {
         "schema_version": SCHEMA_VERSION,
         "contribution_id": CONTRIBUTION_ID,
@@ -263,6 +286,9 @@ def compute_exact_frontier(repo_root: Path) -> Dict[str, Any]:
         "decision_id": DECISION_ID,
         "companion_decision_id": COMPANION_DECISION_ID,
         "date_utc": DATE_UTC,
+        "amended_by_contribution_id": AMENDED_BY_CONTRIBUTION_ID,
+        "amended_by_decision_id": AMENDED_BY_DECISION_ID,
+        "amended_date_utc": AMENDED_DATE_UTC,
         "license": "CC-BY-4.0",
         "epistemic_notice": (
             "All OpenIslet headline odds are transparently computational pre-lab engineering judgements "
@@ -356,9 +382,30 @@ def compute_exact_frontier(repo_root: Path) -> Dict[str, Any]:
         },
         "unchanged_iip0085_projections": unchanged_results,
         "lead_receipt_h2_marginals_historical_conditional_pct": {
+            "coupling_phi": 0.25,
+            "quantity_scope": "single_arm_h2_marginal_pct",
             "open_n_o_null_h2_pct": round_pct(h2_marginals_central[2], 4),
             "provisional_null_z_bit4_h2_pct": round_pct(h2_marginals_central[4], 4),
-            "gy043_live_80_lock_pct": 79.9506,
+            "gy043_live_80_lock_pct": gy043_lock_4dp,
+            "gy043_live_80_lock_pct_deprecated_note": (
+                "Deprecated alias (IIP-0089 / DEC-173): portfolio-level six-home fixed-route lock at phi = 0.50 "
+                "with Open-N and provisional null Z H2 held at 0.80, not an arm-level H2 marginal. "
+                "Read lead_receipt_gy043_held_portfolio_lock_sensitivity.six_home_lock_pct instead."
+            ),
+        },
+        "lead_receipt_gy043_held_portfolio_lock_sensitivity": {
+            "coupling_phi": 0.50,
+            "quantity_scope": "six_arm_fixed_home_portfolio_lock_pct",
+            "held_h2_marginals": {
+                "open_n_o_null": float(gy043_src["onull_h2_held"]),
+                "provisional_null_z_bit4": float(gy043_src["armz_h2_held"]),
+            },
+            "six_home_lock_exact_pct": gy043_lock_exact,
+            "six_home_lock_pct": gy043_lock_4dp,
+            "modular_exact_pct": gy043_mod_exact,
+            "modular_pct": gy043_mod_4dp,
+            "clears_80_lock": bool(gy043_src["clears_80_lock"]),
+            "source_pointer": "/round4_audit_refinements/gy043_live_80pct_onull_armz_h2_sensitivity/V4_Lead_A20_CLU",
         },
         "staged_two_pathway_computational_scenarios": staged_scenarios,
     }

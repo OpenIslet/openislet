@@ -492,7 +492,7 @@ def _build_public_combinatorial_pareto_and_ladder(ranking_payload: dict) -> dict
 # Only the reviewed public projection may travel through the public bundle.
 # Keep the computational input and its registry counts independently pinned.
 EXPANDED_CEG_PATH = "data/extracted/context_evidence_graph.json"
-EXPANDED_CEG_SHA256 = "027e4b70e069919e5ca5c8676e1a5be5282aef93849722c0ebab4cdd0893183a"
+EXPANDED_CEG_SHA256 = "45426f5d4889dbc70902494d4b737601f4712db2ddde286e7f30c431dc3e04f9"
 EXPANDED_CEG = {
     "path": EXPANDED_CEG_PATH,
     "studies": 2878, "arms": 9612, "outcomes": 18776, "edges": 4221,
