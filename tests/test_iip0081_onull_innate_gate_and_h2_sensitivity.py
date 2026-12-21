@@ -150,7 +150,7 @@ def test_02_receipt_a10_reconciliation_h2_x_phi_sweep_and_gy043_audit() -> None:
     assert gy["gy043_severity_level"] == "WARN"
     assert len(gy["gy043_pmids"]) == 9
     assert rec["gate52_shadow_evaluator_self_tests"]["all_passed"] is True
-    assert rec["gate52_shadow_evaluator_self_tests"]["total"] >= 88
+    assert rec["gate52_shadow_evaluator_self_tests"]["total"] >= 110
     import re
     assert not re.search(r":\s*-0\.0(?:,|\s|$)", RECEIPT_PATH.read_text(encoding="utf-8"))
 
@@ -242,12 +242,15 @@ def test_registry_successor_preserves_the_entire_iip0085_catalog(tmp_path: Path)
     assert render() == raw
     version = registry["versioning"]
     assert (version["latest_iip"], version["latest_decision"], version["draft_revision"],
-            version["last_updated"]) == ("IIP-0089", "DEC-173", "v0.8.0-iip0089", "2026-12-19")
+            version["last_updated"]) == ("IIP-0091", "DEC-174", "v0.8.0-iip0091", "2026-12-21")
     added = "data/extracted/iip0086_0087_open_track_two_pathway_frontier_v0.9.1.json"
     added_digest = registry["source_sha256"].pop(added)
     assert added_digest == _sha256_file(ROOT / added)
     registry["source_sha256"]["data/extracted/context_evidence_graph_v1.json"] = (
         "c16cf40c04e1c0d39fbe02aaca76fd98ebfda7a6f56ecfe9a7e187d596e1e4a3"
+    )
+    registry["source_sha256"]["data/graveyard/idea_graveyard_v0.5.json"] = (
+        "a27fb47fe52a49bfbbcac0192e2ee7261e510b62bcac7c3408959e875658f0f6"
     )
     version.update(latest_iip="IIP-0085", latest_decision="DEC-169",
                    draft_revision="v0.8.0-iip0085", last_updated="2026-12-14")
@@ -410,3 +413,62 @@ def test_06_gate52_linkage_and_donor_vectors_are_required_even_with_matching_run
         result = mod.evaluate_gate52_onull_innate_record(rec)
         if not result["decision"].startswith(expected + "_") or result["release_authorizing"] is not False:
             raise AssertionError((case, result))
+
+
+def test_07_iip0091_complement_diagnostic_graded_hold_plate_binding_and_topology() -> None:
+    """IIP-0091 / DEC-174: R1 rationale, dedicated macrophage plate binding, and graded-HOLD complement diagnostic."""
+    mod = _load_mod(SCRIPT_PATH, "openislet_iip0081_ci_t07")
+    topo_mod = _load_mod(TOPO_SCRIPT, "openislet_topo_iip0081_ci_t07")
+    topo = json.loads(TOPO_PATH.read_text(encoding="utf-8"))
+
+    # 1. Clean baseline carries R1 rationale, verified NK & macrophage plates, and DIAGNOSTIC_CLEAR complement
+    base = mod.make_synthetic_valid_gate52_record(product_id="O-Null-v2", lot_id="LOT-IIP0091-OK")
+    assert base["macrophage_phagocytosis"]["plate_id"] != base["nk_cytotoxicity"]["plate_id"]
+    ev_ok = mod.evaluate_gate52_onull_innate_record(base)
+    assert ev_ok["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED"
+    assert ev_ok["phagocytosis_same_plate_verified"] is True
+    assert ev_ok["phagocytosis_isogenic_wt_comparator_included"] is True
+    assert ev_ok["complement_diagnostic_complete"] is True
+    assert ev_ok["complement_serum_qualified"] is True
+    assert ev_ok["complement_diagnostic_graded_hold"] is False
+    assert ev_ok["complement_diagnostic_status"] == "DIAGNOSTIC_CLEAR"
+    assert ev_ok["diagnostic_warnings"] == []
+    rationale = ev_ok["interpretation_limits"]["macrophage_bound_rationale"]
+    assert rationale["amended_by"] == "IIP-0091 / DEC-174"
+    assert rationale["complement_endpoint_mode"] == "DIAGNOSTIC_GRADED_HOLD_NON_AUTHORIZING"
+    assert "companion gates can tighten frozen bounds" in rationale["historical_reference"]
+
+    # 2. Elevated complement phagocytosis emits GRADED HOLD (NEVER hard FAIL) and blocks topology pass
+    elev = mod.make_synthetic_valid_gate52_record(product_id="O-Null-v2", lot_id="LOT-IIP0091-ELEV")
+    elev["complement_phagocytosis_diagnostic"]["opsonized_donor_phagocytosis_pcts"] = [11.5, 12.0, 12.5]
+    elev["complement_phagocytosis_diagnostic"]["mean_opsonized_phagocytosis_pct"] = 12.0
+    elev["complement_phagocytosis_diagnostic"]["u95_opsonized_phagocytosis_pct"] = 13.5
+    ev_elev = mod.evaluate_gate52_onull_innate_record(elev)
+    assert ev_elev["decision"] == "HOLD_GATE_52_ONULL_INNATE"
+    assert ev_elev["passed"] is False
+    assert ev_elev["fail_reasons"] == []
+    assert ev_elev["complement_diagnostic_graded_hold"] is True
+    assert ev_elev["complement_diagnostic_status"] == "GRADED_HOLD_COMPLEMENT_ELEVATED"
+
+    # 3. Forged PASS receipt claiming graded_hold=True or unqualified serum or missing macrophage plate fails closed in topology
+    req = topo_mod.compute_required_gates(topo, arm_code="Open-N", route_id="R2-Open")["required_gates"]
+    forged = dict(ev_ok)
+    forged["authority_scope"] = "COMPONENT_QUALIFICATION_ONLY"
+    forged["evidence_tier"] = "AUTHENTICATED_ARCHIVED_WETLAB"
+    forged["archive_sha256"] = hashlib.sha256(b"iip0091-forged").hexdigest()
+    forged["bank_id"] = "BANK-O-Null-v2"
+    forged["phagocytosis_same_plate_verified"] = False
+    forged["complement_serum_qualified"] = False
+    forged["complement_diagnostic_graded_hold"] = True
+    forged["complement_opsonized_phagocytosis_mean_pct"] = 12.0
+    recs = [topo_mod._mk_gate_receipt(g, "LOT-IIP0091-OK", "O-Null-v2", route_id="R2-Open") for g in req if g != "GATE-52"]
+    recs.append(forged)
+    ev_topo = topo_mod.evaluate_release_bundle(
+        {"lot_id": "LOT-IIP0091-OK", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "bank_id": "BANK-O-Null-v2", "gate_receipts": recs},
+        topo,
+    )
+    assert ev_topo["shadow_bundle_consistent"] is False
+    assert any("GATE-52_PHAGOCYTOSIS_PLATE_BINDING_NOT_VERIFIED" in v for v in ev_topo["hard_violations"])
+    assert any("GATE-52_COMPLEMENT_SERUM_NOT_QUALIFIED" in v for v in ev_topo["hard_violations"])
+    assert any("GATE-52_COMPLEMENT_DIAGNOSTIC_GRADED_HOLD_ACTIVE" in v for v in ev_topo["hard_violations"])
+    assert any("GATE-52_COMPLEMENT_OPSONIZED_MEAN_EXCEEDS_GRADED_HOLD_OR_INVALID" in v for v in ev_topo["hard_violations"])

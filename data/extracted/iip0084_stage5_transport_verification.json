@@ -514,11 +514,11 @@
     "step_cap_error_message": "3D FVM insulin shut-off failed to cross 50%",
     "stops_at_t50_omits_t90_and_tail": true
   },
-  "portable_payload_sha256": "96ea8cefd755fa83811d77b910639a30f6c5fce283387defe1314352e8cb6fe3",
+  "portable_payload_sha256": "a746d6dc915f2855af32ffe2a5ac062a874af6a111f2950a069d4f3ba66188d4",
   "release_authorizing": false,
   "schema_version": "openislet_checks_stage5_transport_verification_v1.0.0",
   "stage5_conditional_model_claim_record": {
-    "assessment_key": "12803e6db4693953a4ddf59ab87637ad0344b0bb9fcc73febcc2208541d42e03",
+    "assessment_key": "93be56353965b94d59d0afd4d5227c032cd834d4d2249d9b9d081e697bcc01b3",
     "assessment_spec": {
       "applicability_spec": {
         "domain": "uniform_and_heterogeneous_3d_fvm_insulin_shutoff"
@@ -571,7 +571,7 @@
       "unit": "min_and_mM"
     },
     "evidence_payload": {
-      "assessed_run_key": "cb417922e6cf7d70c308998f0db75fc65364335c992d871dcd85d55a301c81dc",
+      "assessed_run_key": "af87b2aca43bcb78cc2eaacd2e8fa407c437e6714974ad6d918ba3b75cc935fa",
       "assumptions": [
         "Fickian passive insulin diffusion with constant effective diffusivity D_ins = 5.0e-7 cm^2/s in hydrogel and uniform cluster source.",
         "Intrinsic islet secretion shut-off modeled as first-order exponential decay with t50_intrinsic = 1.75 min.",
@@ -729,13 +729,13 @@
         "sars_unilateral_2500IEQ_H120_adverse_fail"
       ],
       "raw_source_digests": {
-        "data/protocols/blueprint_spec_registry.json": "6706a2e56e71f0a949ed5026a04cbfcda9ff68f44a8a0e0a72cf210979e0c179",
+        "data/protocols/blueprint_spec_registry.json": "9f3cb896fb4b6aa14cd1415b958df9922c3ea6f63dbc9deefebaeec13c18183e",
         "scripts/run_layer4_tissue_and_metabolic_twin.py": "f8608c384bfddddd27c6dd3077899058eb80e889e6b79ac52ae69e8aa1b657d6",
         "scripts/verify_iip0056_route4_omentum_and_exvivo_rest.py": "3c2508e60ebf3d60d61d6f769ad5781f9beecea550a8479860adeed3556e4f56",
         "scripts/verify_iip0070_stage0_harvest.py": "19add9f4f22fb4e760184d5ff2caf67c6cbd264148f3f42c0ac48d6ccfae1c34"
       },
       "reference_snapshots": {
-        "blueprint_spec_registry_sha256": "6706a2e56e71f0a949ed5026a04cbfcda9ff68f44a8a0e0a72cf210979e0c179"
+        "blueprint_spec_registry_sha256": "9f3cb896fb4b6aa14cd1415b958df9922c3ea6f63dbc9deefebaeec13c18183e"
       },
       "units": {
         "diffusivity": "cm^2/s",
@@ -794,7 +794,7 @@
       "text_lint_hits": [],
       "withdrawn_node_ids": []
     },
-    "run_key": "cb417922e6cf7d70c308998f0db75fc65364335c992d871dcd85d55a301c81dc",
+    "run_key": "af87b2aca43bcb78cc2eaacd2e8fa407c437e6714974ad6d918ba3b75cc935fa",
     "schema_version": "openislet_checks_claim_v1.0.0",
     "state": {
       "applicability": "required_applicable",

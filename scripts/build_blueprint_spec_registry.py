@@ -339,6 +339,17 @@ def compile_registry(root: Path) -> dict[str, Any]:
     ws6 = loaded["data/extracted/ws6_4a_openv3_results.json"]
     ws7 = loaded["data/extracted/ws7_open80_receipt.json"]
     gy_doc = loaded["data/graveyard/idea_graveyard_v0.5.json"]
+    gy043_rows = [
+        g for g in gy_doc["off_grid_molecular_dead_end_guardrails"]["guardrails"]
+        if g.get("graveyard_card_id") == "GY-043"
+    ]
+    require(len(gy043_rows) == 1, "Expected exactly 1 GY-043 guardrail in idea_graveyard_v0.5.json")
+    gy043 = gy043_rows[0]
+    require(
+        (gy043.get("amended_by_contribution_id"), gy043.get("amended_by_decision_id"), gy043.get("amended_date_utc"))
+        == ("IIP-0091", "DEC-174", "2026-12-21"),
+        "Unexpected GY-043 amendment revision",
+    )
     gate_topo = loaded["data/protocols/stage0_master_gate_topology_v0.9.1.json"]
     w6_manifest = loaded["data/protocols/wave6_canonical_arm_manifest.json"]
 
@@ -972,10 +983,10 @@ def compile_registry(root: Path) -> dict[str, Any]:
         "versioning": {
             "baseline_schema_version": "v0.8.0",
             "baseline_release_date": "2026-11-01",
-            "latest_iip": draft["amended_by_contribution_id"],
-            "latest_decision": draft["amended_by_decision_id"],
-            "draft_revision": "v0.8.0-" + draft["amended_by_contribution_id"].replace("-", "").lower(),
-            "last_updated": draft["amended_date_utc"],
+            "latest_iip": gy043["amended_by_contribution_id"],
+            "latest_decision": gy043["amended_by_decision_id"],
+            "draft_revision": "v0.8.0-" + gy043["amended_by_contribution_id"].replace("-", "").lower(),
+            "last_updated": gy043["amended_date_utc"],
         },
         "counts": counts,
         "design_catalog": {

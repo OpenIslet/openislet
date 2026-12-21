@@ -5,10 +5,10 @@
   "versioning": {
     "baseline_schema_version": "v0.8.0",
     "baseline_release_date": "2026-11-01",
-    "latest_iip": "IIP-0089",
-    "latest_decision": "DEC-173",
-    "draft_revision": "v0.8.0-iip0089",
-    "last_updated": "2026-12-19"
+    "latest_iip": "IIP-0091",
+    "latest_decision": "DEC-174",
+    "draft_revision": "v0.8.0-iip0091",
+    "last_updated": "2026-12-21"
   },
   "counts": {
     "ceg_studies": 1289,
@@ -1346,7 +1346,7 @@
     "data/extracted/ws3_public_section9p1_metadata.json": "24582cbe37dd243bc879eb844d41382951940962b8c2ecdd1e9f31abd0af7d7f",
     "data/extracted/ws6_4a_openv3_results.json": "613bc7b28f07bbaddc9cb27c03965f514d10e1d9402ccd56ce17e93c613a34c6",
     "data/extracted/ws7_open80_receipt.json": "149d0e38331e2e12f4e45691ef43f184854381a7cd74725f50fc4e468dcef8d9",
-    "data/graveyard/idea_graveyard_v0.5.json": "a27fb47fe52a49bfbbcac0192e2ee7261e510b62bcac7c3408959e875658f0f6",
+    "data/graveyard/idea_graveyard_v0.5.json": "70d5364ce0fd8d0d239134b2a929710239bdfec92070899fe3ad49089030e602",
     "data/protocols/stage0_master_gate_topology_v0.9.1.json": "85de5c367821ff168f7fc3a3793fc0b4c5899bcd43c00c14f4a23a5414bb3256",
     "data/protocols/wave6_canonical_arm_manifest.json": "0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235"
   }

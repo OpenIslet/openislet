@@ -1348,6 +1348,37 @@ def _validate_track2_gate_fields(
                 errs.append(f"{tag}_RESIDUAL_{hla_k.upper()}_NOT_B2M_NULL ({hv!r})")
         if rec.get("reportable_stratifications_complete") is not True:
             errs.append(f"{tag}_REPORTABLE_STRATIFICATIONS_INCOMPLETE ({rec.get('reportable_stratifications_complete')!r})")
+        # IIP-0091 / DEC-174: Plate binding & qualified complement-opsonized phagocytosis graded-HOLD diagnostic
+        if rec.get("assay_controls_same_plate_verified") is not True:
+            errs.append(f"{tag}_NK_PLATE_BINDING_NOT_VERIFIED ({rec.get('assay_controls_same_plate_verified')!r})")
+        if rec.get("phagocytosis_same_plate_verified") is not True:
+            errs.append(f"{tag}_PHAGOCYTOSIS_PLATE_BINDING_NOT_VERIFIED ({rec.get('phagocytosis_same_plate_verified')!r})")
+        if rec.get("phagocytosis_isogenic_wt_comparator_included") is not True:
+            errs.append(f"{tag}_PHAGOCYTOSIS_WT_COMPARATOR_NOT_INCLUDED ({rec.get('phagocytosis_isogenic_wt_comparator_included')!r})")
+        if rec.get("complement_diagnostic_complete") is not True:
+            errs.append(f"{tag}_COMPLEMENT_DIAGNOSTIC_INCOMPLETE ({rec.get('complement_diagnostic_complete')!r})")
+        if rec.get("complement_serum_qualified") is not True:
+            errs.append(f"{tag}_COMPLEMENT_SERUM_NOT_QUALIFIED ({rec.get('complement_serum_qualified')!r})")
+        if rec.get("complement_diagnostic_graded_hold") is not False:
+            errs.append(f"{tag}_COMPLEMENT_DIAGNOSTIC_GRADED_HOLD_ACTIVE ({rec.get('complement_diagnostic_graded_hold')!r})")
+        if rec.get("complement_diagnostic_status") not in ("DIAGNOSTIC_CLEAR", "DIAGNOSTIC_WATCH_5_TO_10PCT"):
+            errs.append(f"{tag}_COMPLEMENT_DIAGNOSTIC_STATUS_NOT_CLEARED ({rec.get('complement_diagnostic_status')!r})")
+        c_mean = rec.get("complement_opsonized_phagocytosis_mean_pct")
+        c_u95 = rec.get("complement_opsonized_phagocytosis_u95_pct")
+        c_his = rec.get("complement_his_control_mean_pct")
+        c_c3b = rec.get("complement_c3b_ic3b_pct_positive")
+        if not _is_finite_real(c_mean) or not (0.0 <= float(c_mean) <= 10.0):
+            errs.append(f"{tag}_COMPLEMENT_OPSONIZED_MEAN_EXCEEDS_GRADED_HOLD_OR_INVALID ({c_mean!r})")
+        if not _is_finite_real(c_u95) or not (0.0 <= float(c_u95) <= 15.0):
+            errs.append(f"{tag}_COMPLEMENT_OPSONIZED_U95_EXCEEDS_GRADED_HOLD_OR_INVALID ({c_u95!r})")
+        if _is_finite_real(c_mean) and _is_finite_real(c_u95) and float(c_u95) + 1e-9 < float(c_mean):
+            errs.append(f"{tag}_COMPLEMENT_OPSONIZED_INVERTED_U95_LT_MEAN ({c_u95!r} < {c_mean!r})")
+        if not _is_finite_real(c_his) or not (0.0 <= float(c_his) <= 100.0):
+            errs.append(f"{tag}_COMPLEMENT_HIS_CONTROL_MEAN_INVALID ({c_his!r})")
+        elif _is_finite_real(c_mean) and float(c_mean) > 5.0 + 1e-9 and (float(c_mean) - float(c_his)) > 5.0 + 1e-9:
+            errs.append(f"{tag}_COMPLEMENT_NHS_MINUS_HIS_EXCEEDS_5PP_GRADED_HOLD ({float(c_mean) - float(c_his):.2f} pp)")
+        if not _is_finite_real(c_c3b) or not (0.0 <= float(c_c3b) <= 100.0):
+            errs.append(f"{tag}_COMPLEMENT_C3B_FLOW_INVALID ({c_c3b!r})")
 
     return errs
 
@@ -3835,8 +3866,22 @@ def _mk_gate_receipt(
         rec["phagocytosis_donors_verified"] = 3
         rec["phagocytosis_mean_pct"] = 4.2
         rec["phagocytosis_u95_pct"] = 7.8
+        rec["phagocytosis_same_plate_verified"] = True
+        rec["phagocytosis_isogenic_wt_comparator_included"] = True
+        rec["complement_diagnostic_complete"] = True
+        rec["complement_serum_qualified"] = True
+        rec["complement_diagnostic_status"] = "DIAGNOSTIC_CLEAR"
+        rec["complement_diagnostic_graded_hold"] = False
+        rec["complement_opsonized_phagocytosis_mean_pct"] = 4.5
+        rec["complement_opsonized_phagocytosis_u95_pct"] = 8.1
+        rec["complement_his_control_mean_pct"] = 4.1
+        rec["complement_nhs_minus_his_delta_pp"] = 0.4
+        rec["complement_c3b_ic3b_pct_positive"] = 3.2
+        rec["complement_c3b_ic3b_mfi"] = 145.0
+        rec["diagnostic_warnings"] = []
         rec["positive_control_nk_lysis_pct"] = 54.0
         rec["isogenic_wt_comparator_included"] = True
+        rec["assay_controls_same_plate_verified"] = True
         rec["surface_hla_abc_pct"] = 0.4
         rec["surface_hla_e_pct"] = 0.3
         rec["reportable_stratifications_complete"] = True
@@ -4501,6 +4546,10 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
             r["waiver_requested"] = "true"
             r["subgate_id"] = "GATE-46-DOPEN"
             r["live_odds_delta_pp"] = 5.0
+            r["phagocytosis_same_plate_verified"] = False
+            r["complement_serum_qualified"] = False
+            r["complement_diagnostic_graded_hold"] = True
+            r["complement_opsonized_phagocytosis_mean_pct"] = 18.0
             r.pop("gy043_auto_revoked", None)
     ev_n_bad52 = evaluate_release_bundle(
         {"lot_id": "LOT-N-BAD52", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "bank_id": "BANK-O-Null-v2", "gate_receipts": n_bad_g52_recs},
@@ -4539,6 +4588,10 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         and any("GATE-52_SPOOFED_OR_FOREIGN_SUBGATE_ID" in v for v in ev_n_bad52["hard_violations"])
         and any("GATE-52_NONZERO_OR_INVALID_LIVE_ODDS_DELTA" in v for v in ev_n_bad52["hard_violations"])
         and any("GATE-52_GY043_AUTO_REVOKED_NOT_FALSE" in v for v in ev_n_bad52["hard_violations"])
+        and any("GATE-52_PHAGOCYTOSIS_PLATE_BINDING_NOT_VERIFIED" in v for v in ev_n_bad52["hard_violations"])
+        and any("GATE-52_COMPLEMENT_SERUM_NOT_QUALIFIED" in v for v in ev_n_bad52["hard_violations"])
+        and any("GATE-52_COMPLEMENT_DIAGNOSTIC_GRADED_HOLD_ACTIVE" in v for v in ev_n_bad52["hard_violations"])
+        and any("GATE-52_COMPLEMENT_OPSONIZED_MEAN_EXCEEDS_GRADED_HOLD_OR_INVALID" in v for v in ev_n_bad52["hard_violations"])
         and (not ev_n_cmv52["shadow_bundle_consistent"])
         and any("GATE-52_NK_CMV_DONOR_SUM_MISMATCH" in v for v in ev_n_cmv52["hard_violations"])
         and (not ev_s_forb52["shadow_bundle_consistent"])

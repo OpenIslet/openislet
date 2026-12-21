@@ -77,13 +77,13 @@ DEFAULT_RECEIPT_REL = "data/extracted/iip0081_onull_innate_gate_and_h2_sensitivi
 
 # The archived v0.9.1 receipt stays byte-for-byte intact. The current
 # replay also records held identity, interpretation limits and extra checks.
-# DEC-173 updates four version fields, the IIP-0086/0087 frontier pin, and the
-# reconciled CEG v1 pin since DEC-169. The regression suite reconstructs that predecessor byte for byte.
-CURRENT_REGISTRY_SHA256 = "6706a2e56e71f0a949ed5026a04cbfcda9ff68f44a8a0e0a72cf210979e0c179"
+# DEC-174 updates four version fields, the IIP-0086/0087 frontier pin, the
+# reconciled CEG v1 pin, and the GY-043 amendment pin since DEC-169. The regression suite reconstructs that predecessor byte for byte.
+CURRENT_REGISTRY_SHA256 = "9f3cb896fb4b6aa14cd1415b958df9922c3ea6f63dbc9deefebaeec13c18183e"
 ARCHIVED_RANKER_SHA256 = "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85"
 CURRENT_RANKER_SHA256 = "33da037ac21e7bc9db8755fa3a0e245878eba5974eb76477ab952b72aaa96124"
 ARCHIVED_RECEIPT_SHA256 = "50e25965998828573a724bff41dbc80956642998fb0f9e4eadc4f13924e0623a"
-CURRENT_RECEIPT_SHA256 = "b42933fb296220801b17b0172a10f0f126e354e1fec54501a827c64f7b8af7df"
+CURRENT_RECEIPT_SHA256 = "8dc31a8673965678e40435db9a473f67bb3885d4207c17bb165314331cad9f97"
 
 FROZEN_SHA256_PINS: Dict[str, str] = {
     "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
@@ -133,6 +133,22 @@ MIN_PHAGO_DONORS = 3
 MIN_POS_CTRL_LYSIS_PCT = 30.0
 # Existing local OpenIslet engineering flow QC for both fields.
 MAX_SURFACE_RESIDUAL_HLA_PCT = 2.0
+# IIP-0091 / DEC-174: Diagnostic graded-HOLD thresholds for complement-opsonized phagocytosis
+# (non-authorizing diagnostic; NEVER hard-fails on uncalibrated biological elevation).
+COMPLEMENT_WATCH_MEAN_PCT = 5.0
+COMPLEMENT_GRADED_HOLD_MEAN_PCT = 10.0
+COMPLEMENT_GRADED_HOLD_U95_PCT = 15.0
+COMPLEMENT_GRADED_HOLD_NHS_MINUS_HIS_PP = 5.0
+VALID_ANTI_HLA_SERUM_STATUSES = frozenset({
+    "NEGATIVE_SCREENED",
+    "DECLARED_LOW_TITER_QUANTIFIED",
+    "POSITIVE_QUANTIFIED",
+})
+VALID_NON_HLA_SERUM_STATUSES = frozenset({
+    "NEGATIVE_SCREENED",
+    "SCREENED_AND_DECLARED",
+    "POSITIVE_QUANTIFIED",
+})
 
 
 def _interpretation_limits() -> Dict[str, Any]:
@@ -151,6 +167,27 @@ def _interpretation_limits() -> Dict[str, Any]:
             "strict_upper_pct": MAX_SURFACE_RESIDUAL_HLA_PCT,
             "gating_isotype_bridge": "Unverified link between positivity definition, reference controls and denominator",
             "external_validation_claimed": False,
+        },
+        "macrophage_bound_rationale": {
+            "retained_limits_pct": {
+                "mean_max": MAX_PHAGO_POINT_PCT,
+                "u95_max": MAX_PHAGO_U95_PCT,
+                "min_donors": MIN_PHAGO_DONORS,
+            },
+            "historical_reference": (
+                "Echoes scripts/wetlab_contract.py:4418 hard bound (10.0%) plus +5.0 pp n=3 Student-t headroom; "
+                "companion gates can tighten frozen bounds (as GATE-51 did under DEC-159) and GATE-52 never imports wetlab_contract.py."
+            ),
+            "estimand_non_equivalence": (
+                "GATE-52 enforces per-donor n>=3 Student-t u95 (t_0.95,2/sqrt(3)=1.6859; e.g., [3.6, 4.2, 4.8] yields "
+                "t-u95=5.21% vs GATE-51 aggregate z-u95=4.77%) on a CD47-free chassis with an unverified cross-chassis gating/denominator bridge."
+            ),
+            "prelab_recalibration_policy": (
+                "Stated revisable pre-lab engineering bound; recalibrate mean, u95, and/or donor floor via follow-on IIP "
+                "once empirical Stage-0 per-donor unopsonized and complement-opsonized Open-N distributions exist."
+            ),
+            "complement_endpoint_mode": "DIAGNOSTIC_GRADED_HOLD_NON_AUTHORIZING",
+            "amended_by": "IIP-0091 / DEC-174",
         },
     }
 
@@ -890,6 +927,9 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
     # 3. Strictly non-waivable primary human macrophage phagocytosis (same physical lot, n >= 3 unique donors)
     phago = record.get("macrophage_phagocytosis")
     phago_donor_count = 0
+    phago_donor_id_list: Optional[List[str]] = None
+    phago_plate_id: Any = None
+    phago_wt_comp_included = False
     phago_pt: Optional[float] = None
     phago_u95: Optional[float] = None
     phago_nonwaivable = False
@@ -908,20 +948,39 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
         phago_pid = phago.get("product_id")
         if not _is_clean_nonempty_str(phago_pid) or (isinstance(product_id, str) and phago_pid != product_id):
             fail_reasons.append("FAIL_PHAGOCYTOSIS_PRODUCT_ID_MISSING_OR_MISMATCH")
+        phago_plate_id = phago.get("plate_id")
+        if phago_plate_id is None:
+            hold_reasons.append("HOLD_MISSING_PHAGOCYTOSIS_PLATE_ID")
+        elif not _is_clean_nonempty_str(phago_plate_id):
+            fail_reasons.append("FAIL_INVALID_PHAGOCYTOSIS_PLATE_ID")
+        phago_wt_raw = phago.get("isogenic_wt_comparator_included")
+        if phago_wt_raw is True:
+            phago_wt_comp_included = True
+        elif phago_wt_raw is None or phago_wt_raw is False:
+            hold_reasons.append("HOLD_MISSING_PHAGOCYTOSIS_ISOGENIC_WT_COMPARATOR")
+        else:
+            fail_reasons.append("FAIL_INVALID_PHAGOCYTOSIS_ISOGENIC_WT_COMPARATOR_TYPE")
         p_donors = phago.get("donor_ids")
         phago_donor_vals: List[float] = []
         if not isinstance(p_donors, list) or len(p_donors) == 0:
             hold_reasons.append("HOLD_MISSING_PHAGOCYTOSIS_DONOR_IDS")
         else:
             p_seen: set[str] = set()
+            p_ordered: List[str] = []
+            p_ids_valid = True
             for idx, did in enumerate(p_donors):
                 if not _is_clean_nonempty_str(did):
                     fail_reasons.append(f"FAIL_PHAGO_DONOR_{idx}_INVALID_ID")
+                    p_ids_valid = False
                 elif did in p_seen:
                     fail_reasons.append(f"FAIL_DUPLICATE_PHAGO_DONOR_ID ({did!r})")
+                    p_ids_valid = False
                 else:
                     p_seen.add(did)
+                    p_ordered.append(did)
             phago_donor_count = len(p_seen)
+            if p_ids_valid:
+                phago_donor_id_list = p_ordered
             if phago_donor_count < MIN_PHAGO_DONORS:
                 hold_reasons.append(f"HOLD_PHAGOCYTOSIS_UNDERPOWERED_DONORS ({phago_donor_count} < {MIN_PHAGO_DONORS})")
 
@@ -962,6 +1021,277 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
                     f"FAIL_PHAGOCYTOSIS_REPORTED_U95_BELOW_EMPIRICAL_T95 (reported={phago_u95:.2f} vs empirical={emp_ph_u95:.2f})"
                 )
 
+    # 3B. Paired complement-opsonized phagocytosis & surface C3b/iC3b diagnostic (IIP-0091 / DEC-174)
+    #     Mandatory diagnostic, graded HOLD, non-authorizing: same lot, same macrophage plate_id,
+    #     same macrophage donor panel, qualified NHS (CH50/AH50/anti-HLA/non-HLA) + HIS control + C3b/iC3b flow.
+    comp = record.get("complement_phagocytosis_diagnostic")
+    diagnostic_warnings: List[str] = []
+    comp_serum_qualified = False
+    comp_complete = False
+    comp_graded_hold = False
+    comp_status = "HOLD_INCOMPLETE_OR_UNQUALIFIED_SERUM"
+    comp_mean_val: Optional[float] = None
+    comp_u95_val: Optional[float] = None
+    comp_his_mean_val: Optional[float] = None
+    comp_nhs_minus_his_delta: Optional[float] = None
+    comp_c3b_pct_val: Optional[float] = None
+    comp_c3b_mfi_val: Optional[float] = None
+    if comp is None:
+        hold_reasons.append("HOLD_MISSING_COMPLEMENT_PHAGOCYTOSIS_DIAGNOSTIC")
+    elif not isinstance(comp, Mapping):
+        fail_reasons.append("FAIL_INVALID_COMPLEMENT_PHAGOCYTOSIS_DIAGNOSTIC_NOT_MAPPING")
+        comp_status = "FAIL_INTEGRITY"
+    else:
+        comp_fail_before = len(fail_reasons)
+        comp_hold_before = len(hold_reasons)
+        for wk in ("waiver_requested", "waived"):
+            if wk in comp and comp[wk] is not False:
+                fail_reasons.append(f"FAIL_COMPLEMENT_DIAGNOSTIC_WAIVER_FORBIDDEN ({wk}={comp[wk]!r})")
+        comp_lot = comp.get("lot_id")
+        if not _is_clean_nonempty_str(comp_lot) or (isinstance(lot_id, str) and comp_lot != lot_id):
+            fail_reasons.append("FAIL_COMPLEMENT_DIAGNOSTIC_LOT_ID_MISSING_OR_MISMATCH")
+        comp_pid = comp.get("product_id")
+        if not _is_clean_nonempty_str(comp_pid) or (isinstance(product_id, str) and comp_pid != product_id):
+            fail_reasons.append("FAIL_COMPLEMENT_DIAGNOSTIC_PRODUCT_ID_MISSING_OR_MISMATCH")
+        comp_plate_id = comp.get("plate_id")
+        if comp_plate_id is None:
+            hold_reasons.append("HOLD_MISSING_COMPLEMENT_DIAGNOSTIC_PLATE_ID")
+        elif not _is_clean_nonempty_str(comp_plate_id):
+            fail_reasons.append("FAIL_INVALID_COMPLEMENT_DIAGNOSTIC_PLATE_ID")
+        elif _is_clean_nonempty_str(phago_plate_id) and comp_plate_id != phago_plate_id:
+            fail_reasons.append(
+                f"FAIL_COMPLEMENT_DIAGNOSTIC_PLATE_ID_MISMATCH (complement={comp_plate_id!r} vs phagocytosis={phago_plate_id!r})"
+            )
+        comp_wt_raw = comp.get("isogenic_wt_comparator_included")
+        if comp_wt_raw is None or comp_wt_raw is False:
+            hold_reasons.append("HOLD_MISSING_COMPLEMENT_DIAGNOSTIC_ISOGENIC_WT_COMPARATOR")
+        elif not isinstance(comp_wt_raw, bool):
+            fail_reasons.append("FAIL_INVALID_COMPLEMENT_DIAGNOSTIC_WT_COMPARATOR_TYPE")
+
+        c_donors = comp.get("donor_ids")
+        comp_donor_count = 0
+        comp_donor_id_list: Optional[List[str]] = None
+        if not isinstance(c_donors, list) or len(c_donors) == 0:
+            hold_reasons.append("HOLD_MISSING_COMPLEMENT_DIAGNOSTIC_DONOR_IDS")
+        else:
+            c_seen: set[str] = set()
+            c_ordered: List[str] = []
+            c_ids_valid = True
+            for idx, did in enumerate(c_donors):
+                if not _is_clean_nonempty_str(did):
+                    fail_reasons.append(f"FAIL_COMPLEMENT_DONOR_{idx}_INVALID_ID")
+                    c_ids_valid = False
+                elif did in c_seen:
+                    fail_reasons.append(f"FAIL_DUPLICATE_COMPLEMENT_DONOR_ID ({did!r})")
+                    c_ids_valid = False
+                else:
+                    c_seen.add(did)
+                    c_ordered.append(did)
+            comp_donor_count = len(c_seen)
+            if c_ids_valid:
+                comp_donor_id_list = c_ordered
+            if comp_donor_count < MIN_PHAGO_DONORS:
+                hold_reasons.append(f"HOLD_COMPLEMENT_UNDERPOWERED_DONORS ({comp_donor_count} < {MIN_PHAGO_DONORS})")
+            if phago_donor_id_list is not None and comp_donor_id_list is not None and comp_donor_id_list != phago_donor_id_list:
+                fail_reasons.append(
+                    f"FAIL_COMPLEMENT_DONOR_ROSTER_MISMATCH_VS_PHAGOCYTOSIS (complement={comp_donor_id_list!r} vs phagocytosis={phago_donor_id_list!r})"
+                )
+
+        # Serum qualification (CH50, AH50, anti-HLA, non-HLA, source, concentration)
+        serum = comp.get("serum_qualification")
+        if serum is None:
+            hold_reasons.append("HOLD_MISSING_COMPLEMENT_SERUM_QUALIFICATION")
+        elif not isinstance(serum, Mapping):
+            fail_reasons.append("FAIL_INVALID_COMPLEMENT_SERUM_QUALIFICATION_NOT_MAPPING")
+        else:
+            s_fail_before = len(fail_reasons)
+            s_hold_before = len(hold_reasons)
+            nhs_src = serum.get("pooled_nhs_source")
+            if nhs_src is None:
+                hold_reasons.append("HOLD_MISSING_COMPLEMENT_POOLED_NHS_SOURCE")
+            elif not _is_clean_nonempty_str(nhs_src):
+                fail_reasons.append("FAIL_INVALID_COMPLEMENT_POOLED_NHS_SOURCE")
+            nhs_conc = serum.get("nhs_concentration_pct")
+            if nhs_conc is None:
+                hold_reasons.append("HOLD_MISSING_COMPLEMENT_NHS_CONCENTRATION_PCT")
+            elif not _is_finite_real(nhs_conc) or not (0.0 < float(nhs_conc) <= 100.0):
+                fail_reasons.append("FAIL_INVALID_COMPLEMENT_NHS_CONCENTRATION_PCT")
+            for q_flag, q_val, q_tag in (
+                ("ch50_qualified", "ch50_activity_u_per_ml", "CH50"),
+                ("ah50_qualified", "ah50_activity_u_per_ml", "AH50"),
+            ):
+                qf = serum.get(q_flag)
+                if qf is None or qf is False:
+                    hold_reasons.append(f"HOLD_COMPLEMENT_SERUM_{q_tag}_UNQUALIFIED")
+                elif not isinstance(qf, bool):
+                    fail_reasons.append(f"FAIL_INVALID_COMPLEMENT_SERUM_{q_tag}_FLAG_TYPE")
+                qv = serum.get(q_val)
+                if qv is None:
+                    hold_reasons.append(f"HOLD_MISSING_COMPLEMENT_SERUM_{q_tag}_ACTIVITY")
+                elif not _is_finite_real(qv) or float(qv) <= 0.0:
+                    fail_reasons.append(f"FAIL_INVALID_COMPLEMENT_SERUM_{q_tag}_ACTIVITY")
+            anti_hla = serum.get("anti_hla_antibody_status")
+            if anti_hla is None or anti_hla == "UNSCREENED":
+                hold_reasons.append("HOLD_COMPLEMENT_SERUM_ANTI_HLA_UNSCREENED")
+            elif not isinstance(anti_hla, str) or anti_hla not in VALID_ANTI_HLA_SERUM_STATUSES:
+                fail_reasons.append(f"FAIL_INVALID_COMPLEMENT_SERUM_ANTI_HLA_STATUS ({anti_hla!r})")
+            non_hla = serum.get("non_hla_antibody_status")
+            if non_hla is None or non_hla == "UNSCREENED":
+                hold_reasons.append("HOLD_COMPLEMENT_SERUM_NON_HLA_UNSCREENED")
+            elif not isinstance(non_hla, str) or non_hla not in VALID_NON_HLA_SERUM_STATUSES:
+                fail_reasons.append(f"FAIL_INVALID_COMPLEMENT_SERUM_NON_HLA_STATUS ({non_hla!r})")
+            comp_serum_qualified = len(fail_reasons) == s_fail_before and len(hold_reasons) == s_hold_before
+
+        # Per-donor NHS complement-opsonized phagocytosis measurements (no hard-fail biological ceiling; graded HOLD below)
+        raw_c_vals = comp.get("opsonized_donor_phagocytosis_pcts")
+        comp_nhs_vals: List[float] = []
+        if raw_c_vals is None:
+            hold_reasons.append("HOLD_MISSING_COMPLEMENT_PER_DONOR_VALUES")
+        elif not isinstance(raw_c_vals, list):
+            fail_reasons.append("FAIL_INVALID_COMPLEMENT_PER_DONOR_VALUES_NOT_LIST")
+        elif isinstance(c_donors, list) and len(raw_c_vals) != len(c_donors):
+            fail_reasons.append(
+                f"FAIL_COMPLEMENT_PER_DONOR_COUNT_MISMATCH (values={len(raw_c_vals)} vs donor_ids={len(c_donors)})"
+            )
+        else:
+            for idx, cv in enumerate(raw_c_vals):
+                if not _is_finite_real(cv) or not (0.0 <= float(cv) <= 100.0):
+                    fail_reasons.append(f"FAIL_COMPLEMENT_DONOR_{idx}_INVALID_VALUE")
+                else:
+                    comp_nhs_vals.append(float(cv))
+
+        comp_mean_val, comp_u95_val = _validate_pct_pair(
+            comp, "mean_opsonized_phagocytosis_pct", "u95_opsonized_phagocytosis_pct",
+            max_point=100.0, max_u95=100.0,
+            tag="COMPLEMENT_OPSONIZED", fail_reasons=fail_reasons, hold_reasons=hold_reasons,
+        )
+        emp_c_mean: Optional[float] = None
+        emp_c_u95: Optional[float] = None
+        if len(comp_nhs_vals) == comp_donor_count and comp_donor_count >= 2:
+            emp_c_mean, emp_c_u95 = _empirical_mean_and_u95(comp_nhs_vals)
+            if comp_mean_val is not None and abs(comp_mean_val - emp_c_mean) > 0.10:
+                fail_reasons.append(
+                    f"FAIL_COMPLEMENT_OPSONIZED_MEAN_DISAGREES_WITH_DONORS (reported={comp_mean_val:.2f} vs empirical={emp_c_mean:.2f})"
+                )
+            if comp_u95_val is not None and comp_u95_val + 0.15 < emp_c_u95:
+                fail_reasons.append(
+                    f"FAIL_COMPLEMENT_OPSONIZED_REPORTED_U95_BELOW_EMPIRICAL_T95 (reported={comp_u95_val:.2f} vs empirical={emp_c_u95:.2f})"
+                )
+
+        # Heat-inactivated serum (HIS) control on the same macrophage donors
+        his_blk = comp.get("heat_inactivated_serum_control")
+        emp_his_mean: Optional[float] = None
+        if his_blk is None:
+            hold_reasons.append("HOLD_MISSING_COMPLEMENT_HIS_CONTROL")
+        elif not isinstance(his_blk, Mapping):
+            fail_reasons.append("FAIL_INVALID_COMPLEMENT_HIS_CONTROL_NOT_MAPPING")
+        else:
+            his_inc = his_blk.get("his_control_included")
+            if his_inc is None or his_inc is False:
+                hold_reasons.append("HOLD_MISSING_COMPLEMENT_HIS_CONTROL_INCLUDED")
+            elif not isinstance(his_inc, bool):
+                fail_reasons.append("FAIL_INVALID_COMPLEMENT_HIS_CONTROL_INCLUDED_TYPE")
+            raw_his_vals = his_blk.get("his_donor_phagocytosis_pcts")
+            his_vals: List[float] = []
+            if raw_his_vals is None:
+                hold_reasons.append("HOLD_MISSING_COMPLEMENT_HIS_PER_DONOR_VALUES")
+            elif not isinstance(raw_his_vals, list):
+                fail_reasons.append("FAIL_INVALID_COMPLEMENT_HIS_PER_DONOR_VALUES_NOT_LIST")
+            elif isinstance(c_donors, list) and len(raw_his_vals) != len(c_donors):
+                fail_reasons.append(
+                    f"FAIL_COMPLEMENT_HIS_PER_DONOR_COUNT_MISMATCH (values={len(raw_his_vals)} vs donor_ids={len(c_donors)})"
+                )
+            else:
+                for idx, hv in enumerate(raw_his_vals):
+                    if not _is_finite_real(hv) or not (0.0 <= float(hv) <= 100.0):
+                        fail_reasons.append(f"FAIL_COMPLEMENT_HIS_DONOR_{idx}_INVALID_VALUE")
+                    else:
+                        his_vals.append(float(hv))
+            raw_his_mean = his_blk.get("his_mean_phagocytosis_pct")
+            if raw_his_mean is None:
+                hold_reasons.append("HOLD_MISSING_COMPLEMENT_HIS_MEAN_PCT")
+            elif not _is_finite_real(raw_his_mean) or not (0.0 <= float(raw_his_mean) <= 100.0):
+                fail_reasons.append("FAIL_INVALID_COMPLEMENT_HIS_MEAN_PCT")
+            else:
+                comp_his_mean_val = float(raw_his_mean)
+            if len(his_vals) == comp_donor_count and comp_donor_count >= 2:
+                emp_his_mean = sum(his_vals) / len(his_vals)
+                if comp_his_mean_val is not None and abs(comp_his_mean_val - emp_his_mean) > 0.10:
+                    fail_reasons.append(
+                        f"FAIL_COMPLEMENT_HIS_MEAN_DISAGREES_WITH_DONORS (reported={comp_his_mean_val:.2f} vs empirical={emp_his_mean:.2f})"
+                    )
+
+        # Surface C3b/iC3b deposition by flow cytometry on the same wells (NHS, HIS, and isogenic WT comparator)
+        c3b_flow = comp.get("surface_c3b_ic3b_flow")
+        if c3b_flow is None:
+            hold_reasons.append("HOLD_MISSING_COMPLEMENT_SURFACE_C3B_FLOW")
+        elif not isinstance(c3b_flow, Mapping):
+            fail_reasons.append("FAIL_INVALID_COMPLEMENT_SURFACE_C3B_FLOW_NOT_MAPPING")
+        else:
+            for fk in ("nhs_c3b_ic3b_pct_positive", "his_c3b_ic3b_pct_positive", "isogenic_wt_c3b_ic3b_pct_positive"):
+                fv = c3b_flow.get(fk)
+                if fv is None:
+                    hold_reasons.append(f"HOLD_MISSING_COMPLEMENT_{fk.upper()}")
+                elif not _is_finite_real(fv) or not (0.0 <= float(fv) <= 100.0):
+                    fail_reasons.append(f"FAIL_INVALID_COMPLEMENT_{fk.upper()}")
+                elif fk == "nhs_c3b_ic3b_pct_positive":
+                    comp_c3b_pct_val = float(fv)
+            for fk in ("nhs_c3b_ic3b_mfi", "his_c3b_ic3b_mfi", "isogenic_wt_c3b_ic3b_mfi"):
+                fv = c3b_flow.get(fk)
+                if fv is None:
+                    hold_reasons.append(f"HOLD_MISSING_COMPLEMENT_{fk.upper()}")
+                elif not _is_finite_real(fv) or float(fv) < 0.0:
+                    fail_reasons.append(f"FAIL_INVALID_COMPLEMENT_{fk.upper()}")
+                elif fk == "nhs_c3b_ic3b_mfi":
+                    comp_c3b_mfi_val = float(fv)
+
+        non_graded_comp_holds = len(hold_reasons) - comp_hold_before
+
+        # Graded HOLD & watch-band classification (evaluated even if other diagnostic fields are missing)
+        eff_c_mean_candidates = [v for v in (comp_mean_val, emp_c_mean) if v is not None]
+        eff_c_u95_candidates = [v for v in (comp_u95_val, emp_c_u95) if v is not None]
+        eff_his_candidates = [v for v in (comp_his_mean_val, emp_his_mean) if v is not None]
+        eff_c_mean = max(eff_c_mean_candidates) if eff_c_mean_candidates else None
+        eff_c_u95 = max(eff_c_u95_candidates) if eff_c_u95_candidates else None
+        eff_his = min(eff_his_candidates) if eff_his_candidates else None
+        if eff_c_mean is not None and eff_his is not None:
+            comp_nhs_minus_his_delta = round(eff_c_mean - eff_his, 4)
+
+        if eff_c_mean is not None and eff_c_mean > COMPLEMENT_GRADED_HOLD_MEAN_PCT + 1e-9:
+            comp_graded_hold = True
+            hold_reasons.append(
+                f"HOLD_COMPLEMENT_DIAGNOSTIC_OPSONIZED_MEAN_ABOVE_{COMPLEMENT_GRADED_HOLD_MEAN_PCT:.1f}PCT ({eff_c_mean:.2f}%)"
+            )
+        if eff_c_u95 is not None and eff_c_u95 > COMPLEMENT_GRADED_HOLD_U95_PCT + 1e-9:
+            comp_graded_hold = True
+            hold_reasons.append(
+                f"HOLD_COMPLEMENT_DIAGNOSTIC_OPSONIZED_U95_ABOVE_{COMPLEMENT_GRADED_HOLD_U95_PCT:.1f}PCT ({eff_c_u95:.2f}%)"
+            )
+        if (
+            eff_c_mean is not None
+            and eff_c_mean > COMPLEMENT_WATCH_MEAN_PCT + 1e-9
+            and comp_nhs_minus_his_delta is not None
+            and comp_nhs_minus_his_delta > COMPLEMENT_GRADED_HOLD_NHS_MINUS_HIS_PP + 1e-9
+        ):
+            comp_graded_hold = True
+            hold_reasons.append(
+                f"HOLD_COMPLEMENT_DIAGNOSTIC_NHS_MINUS_HIS_INCREMENT_ABOVE_{COMPLEMENT_GRADED_HOLD_NHS_MINUS_HIS_PP:.1f}PP (+{comp_nhs_minus_his_delta:.2f} pp)"
+            )
+        if not comp_graded_hold and eff_c_mean is not None and eff_c_mean > COMPLEMENT_WATCH_MEAN_PCT + 1e-9:
+            diagnostic_warnings.append("DIAGNOSTIC_WATCH_COMPLEMENT_OPSONIZED_MEAN_5_TO_10PCT")
+
+        comp_complete = len(fail_reasons) == comp_fail_before and non_graded_comp_holds == 0
+        if len(fail_reasons) > comp_fail_before:
+            comp_status = "FAIL_INTEGRITY"
+        elif comp_graded_hold:
+            comp_status = "GRADED_HOLD_COMPLEMENT_ELEVATED"
+        elif non_graded_comp_holds > 0:
+            comp_status = "HOLD_INCOMPLETE_OR_UNQUALIFIED_SERUM"
+        elif diagnostic_warnings:
+            comp_status = "DIAGNOSTIC_WATCH_5_TO_10PCT"
+        else:
+            comp_status = "DIAGNOSTIC_CLEAR"
+
     # 4. Isogenic comparator & positive-control validity (anti-null-assay guard + B2M-null flow confirmation)
     ctrls = record.get("assay_controls")
     pos_ctrl_val: Optional[float] = None
@@ -969,6 +1299,7 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
     hla_abc_val: Optional[float] = None
     hla_e_val: Optional[float] = None
     same_plate_verified = False
+    phago_same_plate_verified = False
     if not isinstance(ctrls, Mapping):
         hold_reasons.append("HOLD_MISSING_ASSAY_CONTROLS")
     else:
@@ -990,6 +1321,18 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
                 )
             else:
                 same_plate_verified = True
+        ctrl_phago_plate_id = ctrls.get("phagocytosis_plate_id")
+        if ctrl_phago_plate_id is None:
+            hold_reasons.append("HOLD_MISSING_ASSAY_CONTROLS_PHAGOCYTOSIS_PLATE_ID")
+        elif not _is_clean_nonempty_str(ctrl_phago_plate_id):
+            fail_reasons.append("FAIL_INVALID_ASSAY_CONTROLS_PHAGOCYTOSIS_PLATE_ID")
+        elif _is_clean_nonempty_str(phago_plate_id):
+            if ctrl_phago_plate_id != phago_plate_id:
+                fail_reasons.append(
+                    f"FAIL_ASSAY_CONTROLS_PHAGOCYTOSIS_PLATE_ID_MISMATCH (controls={ctrl_phago_plate_id!r} vs phagocytosis={phago_plate_id!r})"
+                )
+            else:
+                phago_same_plate_verified = True
         pos_l = ctrls.get("positive_control_nk_lysis_pct")
         if pos_l is None:
             hold_reasons.append("HOLD_MISSING_POSITIVE_CONTROL_NK_LYSIS")
@@ -1122,6 +1465,19 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
         "phagocytosis_donors_verified": phago_donor_count,
         "phagocytosis_mean_pct": phago_pt,
         "phagocytosis_u95_pct": phago_u95,
+        "phagocytosis_same_plate_verified": phago_same_plate_verified,
+        "phagocytosis_isogenic_wt_comparator_included": phago_wt_comp_included,
+        "complement_diagnostic_complete": comp_complete,
+        "complement_serum_qualified": comp_serum_qualified,
+        "complement_diagnostic_status": comp_status,
+        "complement_diagnostic_graded_hold": comp_graded_hold,
+        "complement_opsonized_phagocytosis_mean_pct": comp_mean_val,
+        "complement_opsonized_phagocytosis_u95_pct": comp_u95_val,
+        "complement_his_control_mean_pct": comp_his_mean_val,
+        "complement_nhs_minus_his_delta_pp": comp_nhs_minus_his_delta,
+        "complement_c3b_ic3b_pct_positive": comp_c3b_pct_val,
+        "complement_c3b_ic3b_mfi": comp_c3b_mfi_val,
+        "diagnostic_warnings": diagnostic_warnings,
         "positive_control_nk_lysis_pct": pos_ctrl_val,
         "isogenic_wt_comparator_included": wt_comp_included,
         "assay_controls_same_plate_verified": same_plate_verified,
@@ -1135,6 +1491,7 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
 
 def make_synthetic_valid_gate52_record(product_id: str = "O-Null-v2", lot_id: str = "LOT-ONULL-SYN-001") -> Dict[str, Any]:
     plate_id = f"PLATE-NK-{lot_id}"
+    phago_plate_id = f"PLATE-MAC-{lot_id}"
     return {
         "gate_source": GATE_ID,
         "product_id": product_id,
@@ -1157,6 +1514,8 @@ def make_synthetic_valid_gate52_record(product_id: str = "O-Null-v2", lot_id: st
         "macrophage_phagocytosis": {
             "lot_id": lot_id,
             "product_id": product_id,
+            "plate_id": phago_plate_id,
+            "isogenic_wt_comparator_included": True,
             "phagocytosis_nonwaivable": True,
             "waiver_requested": False,
             "donor_ids": ["MAC_D01", "MAC_D02", "MAC_D03"],
@@ -1164,10 +1523,45 @@ def make_synthetic_valid_gate52_record(product_id: str = "O-Null-v2", lot_id: st
             "mean_phagocytosis_pct": 4.2,
             "u95_phagocytosis_pct": 7.8,
         },
+        "complement_phagocytosis_diagnostic": {
+            "lot_id": lot_id,
+            "product_id": product_id,
+            "plate_id": phago_plate_id,
+            "isogenic_wt_comparator_included": True,
+            "waiver_requested": False,
+            "donor_ids": ["MAC_D01", "MAC_D02", "MAC_D03"],
+            "serum_qualification": {
+                "pooled_nhs_source": "NHS-POOL-SYN-001",
+                "nhs_concentration_pct": 20.0,
+                "ch50_qualified": True,
+                "ch50_activity_u_per_ml": 115.0,
+                "ah50_qualified": True,
+                "ah50_activity_u_per_ml": 85.0,
+                "anti_hla_antibody_status": "NEGATIVE_SCREENED",
+                "non_hla_antibody_status": "NEGATIVE_SCREENED",
+            },
+            "opsonized_donor_phagocytosis_pcts": [3.9, 4.5, 5.1],
+            "mean_opsonized_phagocytosis_pct": 4.5,
+            "u95_opsonized_phagocytosis_pct": 8.1,
+            "heat_inactivated_serum_control": {
+                "his_control_included": True,
+                "his_donor_phagocytosis_pcts": [3.5, 4.1, 4.7],
+                "his_mean_phagocytosis_pct": 4.1,
+            },
+            "surface_c3b_ic3b_flow": {
+                "nhs_c3b_ic3b_pct_positive": 3.2,
+                "nhs_c3b_ic3b_mfi": 145.0,
+                "his_c3b_ic3b_pct_positive": 0.6,
+                "his_c3b_ic3b_mfi": 48.0,
+                "isogenic_wt_c3b_ic3b_pct_positive": 2.9,
+                "isogenic_wt_c3b_ic3b_mfi": 132.0,
+            },
+        },
         "assay_controls": {
             "lot_id": lot_id,
             "product_id": product_id,
             "plate_id": plate_id,
+            "phagocytosis_plate_id": phago_plate_id,
             "positive_control_nk_lysis_pct": 54.0,
             "isogenic_wt_comparator_included": True,
             "surface_hla_abc_pct": 0.4,
@@ -1302,6 +1696,9 @@ def run_internal_self_tests() -> Dict[str, Any]:
     r26 = _clone()
     r26["macrophage_phagocytosis"]["donor_ids"] = ["MAC_D01", "MAC_D02"]
     r26["macrophage_phagocytosis"]["donor_phagocytosis_pcts"] = [4.0, 4.4]
+    r26["complement_phagocytosis_diagnostic"]["donor_ids"] = ["MAC_D01", "MAC_D02"]
+    r26["complement_phagocytosis_diagnostic"]["opsonized_donor_phagocytosis_pcts"] = [4.2, 4.8]
+    r26["complement_phagocytosis_diagnostic"]["heat_inactivated_serum_control"]["his_donor_phagocytosis_pcts"] = [3.8, 4.4]
     cases.append(("T26_hold_phago_2_donors", evaluate_gate52_onull_innate_record(r26)["decision"] == "HOLD_GATE_52_ONULL_INNATE"))
 
     # 27-30: Assay controls (inactive pos ctrl <30%, missing WT comparator, residual HLA-ABC >=2%, residual HLA-E >=2%)
@@ -1485,6 +1882,172 @@ def run_internal_self_tests() -> Dict[str, Any]:
                 cases.append((f"T{len(cases)+1}_{tag}_{axis}_{delta:+.2f}",
                               evaluate_gate52_onull_innate_record(rec)["decision"] == expected))
 
+    # T89-T110 (IIP-0091 / DEC-174): Macrophage plate binding & qualified complement-opsonized diagnostic graded HOLD
+    # 89-91: Macrophage plate_id & isogenic WT binding
+    r89 = _clone()
+    r89["macrophage_phagocytosis"].pop("plate_id")
+    ev89 = evaluate_gate52_onull_innate_record(r89)
+    cases.append(("T89_hold_missing_phago_plate_id", ev89["decision"] == "HOLD_GATE_52_ONULL_INNATE" and not ev89["phagocytosis_same_plate_verified"]))
+
+    r90 = _clone()
+    r90["assay_controls"]["phagocytosis_plate_id"] = "PLATE-MAC-WRONG"
+    ev90 = evaluate_gate52_onull_innate_record(r90)
+    cases.append(("T90_fail_phago_plate_id_mismatch", ev90["decision"] == "FAIL_GATE_52_ONULL_INNATE" and any("PHAGOCYTOSIS_PLATE_ID_MISMATCH" in x for x in ev90["fail_reasons"])))
+
+    r91 = _clone()
+    r91["macrophage_phagocytosis"]["isogenic_wt_comparator_included"] = False
+    ev91 = evaluate_gate52_onull_innate_record(r91)
+    cases.append(("T91_hold_missing_phago_wt_comparator", ev91["decision"] == "HOLD_GATE_52_ONULL_INNATE" and not ev91["phagocytosis_isogenic_wt_comparator_included"]))
+
+    # 92-97: Complement diagnostic presence, plate/lot/donor integrity & waiver blocks
+    r92 = _clone()
+    r92.pop("complement_phagocytosis_diagnostic")
+    ev92 = evaluate_gate52_onull_innate_record(r92)
+    cases.append(("T92_hold_missing_complement_block", ev92["decision"] == "HOLD_GATE_52_ONULL_INNATE" and ev92["complement_diagnostic_status"] == "HOLD_INCOMPLETE_OR_UNQUALIFIED_SERUM"))
+
+    r93 = _clone()
+    r93["complement_phagocytosis_diagnostic"]["plate_id"] = "PLATE-OTHER-MAC"
+    ev93 = evaluate_gate52_onull_innate_record(r93)
+    cases.append(("T93_fail_complement_plate_mismatch", ev93["decision"] == "FAIL_GATE_52_ONULL_INNATE" and ev93["complement_diagnostic_status"] == "FAIL_INTEGRITY"))
+
+    r94 = _clone()
+    r94["complement_phagocytosis_diagnostic"]["donor_ids"] = ["MAC_D01", "MAC_D02", "MAC_D99"]
+    ev94 = evaluate_gate52_onull_innate_record(r94)
+    cases.append(("T94_fail_complement_donor_roster_mismatch", ev94["decision"] == "FAIL_GATE_52_ONULL_INNATE" and any("DONOR_ROSTER_MISMATCH" in x for x in ev94["fail_reasons"])))
+
+    r95 = _clone()
+    r95["complement_phagocytosis_diagnostic"]["lot_id"] = "OTHER-LOT-777"
+    ev95 = evaluate_gate52_onull_innate_record(r95)
+    cases.append(("T95_fail_complement_cross_lot", ev95["decision"] == "FAIL_GATE_52_ONULL_INNATE" and any("COMPLEMENT_DIAGNOSTIC_LOT_ID" in x for x in ev95["fail_reasons"])))
+
+    r96 = _clone()
+    r96["complement_phagocytosis_diagnostic"]["waiver_requested"] = True
+    ev96 = evaluate_gate52_onull_innate_record(r96)
+    cases.append(("T96_fail_complement_waiver_forbidden", ev96["decision"] == "FAIL_GATE_52_ONULL_INNATE" and any("WAIVER_FORBIDDEN" in x for x in ev96["fail_reasons"])))
+
+    r97 = _clone()
+    r97["complement_phagocytosis_diagnostic"]["opsonized_donor_phagocytosis_pcts"] = [14.0, 15.0, 16.0]
+    ev97 = evaluate_gate52_onull_innate_record(r97)
+    cases.append(("T97_fail_complement_mean_disagrees_with_donors", ev97["decision"] == "FAIL_GATE_52_ONULL_INNATE" and any("COMPLEMENT_OPSONIZED_MEAN_DISAGREES" in x for x in ev97["fail_reasons"])))
+
+    # 98-103: Serum qualification, HIS control, and C3b/iC3b flow omissions -> HOLD
+    for idx_s, (label_s, mut_fn) in enumerate([
+        ("T98_hold_unqualified_ch50", lambda rec: rec["complement_phagocytosis_diagnostic"]["serum_qualification"].update(ch50_qualified=False)),
+        ("T99_hold_unqualified_ah50", lambda rec: rec["complement_phagocytosis_diagnostic"]["serum_qualification"].update(ah50_qualified=False)),
+        ("T100_hold_unscreened_anti_hla", lambda rec: rec["complement_phagocytosis_diagnostic"]["serum_qualification"].update(anti_hla_antibody_status="UNSCREENED")),
+        ("T101_hold_unscreened_non_hla", lambda rec: rec["complement_phagocytosis_diagnostic"]["serum_qualification"].update(non_hla_antibody_status="UNSCREENED")),
+        ("T102_hold_missing_his_control", lambda rec: rec["complement_phagocytosis_diagnostic"].pop("heat_inactivated_serum_control")),
+        ("T103_hold_missing_c3b_flow", lambda rec: rec["complement_phagocytosis_diagnostic"].pop("surface_c3b_ic3b_flow")),
+    ], 98):
+        rs = _clone()
+        mut_fn(rs)
+        evs = evaluate_gate52_onull_innate_record(rs)
+        cases.append((
+            label_s,
+            evs["decision"] == "HOLD_GATE_52_ONULL_INNATE"
+            and evs["complement_diagnostic_status"] == "HOLD_INCOMPLETE_OR_UNQUALIFIED_SERUM"
+            and evs["fail_reasons"] == [],
+        ))
+
+    # 104-106: Elevated complement phagocytosis triggers GRADED HOLD (NEVER hard FAIL)
+    r104 = _clone()
+    r104["complement_phagocytosis_diagnostic"]["opsonized_donor_phagocytosis_pcts"] = [10.5, 11.0, 11.5]
+    r104["complement_phagocytosis_diagnostic"]["mean_opsonized_phagocytosis_pct"] = 11.0
+    r104["complement_phagocytosis_diagnostic"]["u95_opsonized_phagocytosis_pct"] = 12.5
+    r104["complement_phagocytosis_diagnostic"]["heat_inactivated_serum_control"]["his_donor_phagocytosis_pcts"] = [8.5, 9.0, 9.5]
+    r104["complement_phagocytosis_diagnostic"]["heat_inactivated_serum_control"]["his_mean_phagocytosis_pct"] = 9.0
+    ev104 = evaluate_gate52_onull_innate_record(r104)
+    cases.append((
+        "T104_graded_hold_complement_mean_gt_10_not_fail",
+        ev104["decision"] == "HOLD_GATE_52_ONULL_INNATE"
+        and ev104["complement_diagnostic_graded_hold"] is True
+        and ev104["complement_diagnostic_status"] == "GRADED_HOLD_COMPLEMENT_ELEVATED"
+        and ev104["fail_reasons"] == [],
+    ))
+
+    r105 = _clone()
+    r105["complement_phagocytosis_diagnostic"]["opsonized_donor_phagocytosis_pcts"] = [3.5, 7.5, 11.5]
+    r105["complement_phagocytosis_diagnostic"]["mean_opsonized_phagocytosis_pct"] = 7.5
+    r105["complement_phagocytosis_diagnostic"]["u95_opsonized_phagocytosis_pct"] = 16.0
+    r105["complement_phagocytosis_diagnostic"]["heat_inactivated_serum_control"]["his_donor_phagocytosis_pcts"] = [4.0, 4.5, 5.0]
+    r105["complement_phagocytosis_diagnostic"]["heat_inactivated_serum_control"]["his_mean_phagocytosis_pct"] = 4.5
+    ev105 = evaluate_gate52_onull_innate_record(r105)
+    cases.append((
+        "T105_graded_hold_complement_u95_gt_15_not_fail",
+        ev105["decision"] == "HOLD_GATE_52_ONULL_INNATE"
+        and ev105["complement_diagnostic_graded_hold"] is True
+        and ev105["complement_diagnostic_status"] == "GRADED_HOLD_COMPLEMENT_ELEVATED"
+        and ev105["fail_reasons"] == [],
+    ))
+
+    r106 = _clone()
+    r106["complement_phagocytosis_diagnostic"]["opsonized_donor_phagocytosis_pcts"] = [8.0, 8.5, 9.0]
+    r106["complement_phagocytosis_diagnostic"]["mean_opsonized_phagocytosis_pct"] = 8.5
+    r106["complement_phagocytosis_diagnostic"]["u95_opsonized_phagocytosis_pct"] = 10.0
+    r106["complement_phagocytosis_diagnostic"]["heat_inactivated_serum_control"]["his_donor_phagocytosis_pcts"] = [2.5, 3.0, 3.5]
+    r106["complement_phagocytosis_diagnostic"]["heat_inactivated_serum_control"]["his_mean_phagocytosis_pct"] = 3.0
+    ev106 = evaluate_gate52_onull_innate_record(r106)
+    cases.append((
+        "T106_graded_hold_complement_nhs_minus_his_gt_5pp_not_fail",
+        ev106["decision"] == "HOLD_GATE_52_ONULL_INNATE"
+        and ev106["complement_diagnostic_graded_hold"] is True
+        and ev106["complement_diagnostic_status"] == "GRADED_HOLD_COMPLEMENT_ELEVATED"
+        and ev106["fail_reasons"] == [],
+    ))
+
+    # 107-109: Watch band (5-10% with delta <= 5 pp and u95 <= 15%) passes with diagnostic_warnings; boundaries exact
+    r107 = _clone()
+    r107["complement_phagocytosis_diagnostic"]["opsonized_donor_phagocytosis_pcts"] = [6.5, 7.0, 7.5]
+    r107["complement_phagocytosis_diagnostic"]["mean_opsonized_phagocytosis_pct"] = 7.0
+    r107["complement_phagocytosis_diagnostic"]["u95_opsonized_phagocytosis_pct"] = 9.0
+    r107["complement_phagocytosis_diagnostic"]["heat_inactivated_serum_control"]["his_donor_phagocytosis_pcts"] = [3.5, 4.0, 4.5]
+    r107["complement_phagocytosis_diagnostic"]["heat_inactivated_serum_control"]["his_mean_phagocytosis_pct"] = 4.0
+    ev107 = evaluate_gate52_onull_innate_record(r107)
+    cases.append((
+        "T107_watch_band_5_to_10pct_passes_with_warning",
+        ev107["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED"
+        and ev107["complement_diagnostic_graded_hold"] is False
+        and ev107["complement_diagnostic_status"] == "DIAGNOSTIC_WATCH_5_TO_10PCT"
+        and ev107["diagnostic_warnings"] == ["DIAGNOSTIC_WATCH_COMPLEMENT_OPSONIZED_MEAN_5_TO_10PCT"],
+    ))
+
+    r108 = _clone()
+    r108["complement_phagocytosis_diagnostic"]["opsonized_donor_phagocytosis_pcts"] = [4.5, 5.0, 5.5]
+    r108["complement_phagocytosis_diagnostic"]["mean_opsonized_phagocytosis_pct"] = 5.0
+    r108["complement_phagocytosis_diagnostic"]["u95_opsonized_phagocytosis_pct"] = 7.0
+    ev108 = evaluate_gate52_onull_innate_record(r108)
+    cases.append((
+        "T108_exact_5p0_complement_diagnostic_clear",
+        ev108["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED"
+        and ev108["complement_diagnostic_status"] == "DIAGNOSTIC_CLEAR"
+        and ev108["diagnostic_warnings"] == [],
+    ))
+
+    r109 = _clone()
+    r109["complement_phagocytosis_diagnostic"]["opsonized_donor_phagocytosis_pcts"] = [9.5, 10.0, 10.5]
+    r109["complement_phagocytosis_diagnostic"]["mean_opsonized_phagocytosis_pct"] = 10.0
+    r109["complement_phagocytosis_diagnostic"]["u95_opsonized_phagocytosis_pct"] = 15.0
+    r109["complement_phagocytosis_diagnostic"]["heat_inactivated_serum_control"]["his_donor_phagocytosis_pcts"] = [4.5, 5.0, 5.5]
+    r109["complement_phagocytosis_diagnostic"]["heat_inactivated_serum_control"]["his_mean_phagocytosis_pct"] = 5.0
+    ev109 = evaluate_gate52_onull_innate_record(r109)
+    cases.append((
+        "T109_exact_10p0_u95_15p0_delta_5p0_watch_passes",
+        ev109["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED"
+        and ev109["complement_diagnostic_status"] == "DIAGNOSTIC_WATCH_5_TO_10PCT",
+    ))
+
+    # 110: Underreported complement U95 vs empirical Student-t -> FAIL_INTEGRITY
+    r110 = _clone()
+    r110["complement_phagocytosis_diagnostic"]["opsonized_donor_phagocytosis_pcts"] = [1.0, 5.0, 9.0]
+    r110["complement_phagocytosis_diagnostic"]["mean_opsonized_phagocytosis_pct"] = 5.0
+    r110["complement_phagocytosis_diagnostic"]["u95_opsonized_phagocytosis_pct"] = 5.5
+    ev110 = evaluate_gate52_onull_innate_record(r110)
+    cases.append((
+        "T110_fail_complement_underreported_u95",
+        ev110["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("COMPLEMENT_OPSONIZED_REPORTED_U95_BELOW_EMPIRICAL_T95" in x for x in ev110["fail_reasons"]),
+    ))
+
     passed_n = sum(1 for _, ok in cases if ok)
     return {
         "total": len(cases),
@@ -1580,8 +2143,9 @@ def _ranker_successor(archive: bytes, repo_root: Path) -> bytes:
     receipt["interpretation_limits"] = _interpretation_limits()
     checks = receipt["gate52_shadow_evaluator_self_tests"]
     require(checks["passed"] == checks["total"] == 56, "Unexpected historical self-test count")
-    # Retain all historical cases, plus the additional boundary and missing-data cases.
-    checks["passed"] = checks["total"] = 56 + 32
+    # Retain all historical cases, plus the additional boundary, missing-data,
+    # macrophage plate-binding, and IIP-0091 complement graded-HOLD diagnostic cases.
+    checks["passed"] = checks["total"] = 56 + 54
     del receipt["portable_payload_sha256"]
     receipt["portable_payload_sha256"] = compute_portable_payload_sha256(receipt)
     data = (json.dumps(receipt, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")

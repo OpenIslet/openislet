@@ -81,7 +81,7 @@ _PIN_KEYS_0085 = set(_checked_registry_0083()["source_sha256"]) | {
 _REGISTRY_0085_SHA256 = "8c5cd23657c8d47db2910571afba3bb19c58db0fc045728f9ea7c32a325982b4"
 _FRONTIER_0087 = "data/extracted/iip0086_0087_open_track_two_pathway_frontier_v0.9.1.json"
 _PIN_KEYS_0087 = _PIN_KEYS_0085 | {_FRONTIER_0087}
-_REGISTRY_0087_SHA256 = "6706a2e56e71f0a949ed5026a04cbfcda9ff68f44a8a0e0a72cf210979e0c179"
+_REGISTRY_0087_SHA256 = "9f3cb896fb4b6aa14cd1415b958df9922c3ea6f63dbc9deefebaeec13c18183e"
 _CONTRADICTION_IDS = (
     "CONTRADICTION-01-DEC166-VS-DEC167-VERSION-TAG-LAG",
     "CONTRADICTION-02-README-DESIGN-X-SCORE-0P1052-VS-0P1053",
@@ -1408,17 +1408,20 @@ class TestSchemaHardeningAndStage1Integration(unittest.TestCase):
         self._check_current_source_rows(reg)
         version = reg["registry_versioning"]
         self.assertEqual((version["latest_iip"], version["latest_decision"], version["draft_revision"],
-                          version["last_updated"]), ("IIP-0089", "DEC-173", "v0.8.0-iip0089", "2026-12-19"))
+                          version["last_updated"]), ("IIP-0091", "DEC-174", "v0.8.0-iip0091", "2026-12-21"))
         registry = r1.read_json_strict(repo / reg["registry_path"])
         self.assertEqual({r["path"]: r["registry_expected_sha256"] for r in reg["source_pin_verifications"]},
                          registry["source_sha256"])
-        # Only versioning, the new frontier pin, and the reconciled CEG v1 pin distinguish these two registries.
+        # Only versioning, the new frontier pin, the reconciled CEG v1 pin, and the GY-043 amendment pin distinguish these two registries.
         from build_blueprint_spec_registry import serialize_registry
 
         prior = copy.deepcopy(registry)
         del prior["source_sha256"][_FRONTIER_0087]
         prior["source_sha256"]["data/extracted/context_evidence_graph_v1.json"] = (
             "c16cf40c04e1c0d39fbe02aaca76fd98ebfda7a6f56ecfe9a7e187d596e1e4a3"
+        )
+        prior["source_sha256"]["data/graveyard/idea_graveyard_v0.5.json"] = (
+            "a27fb47fe52a49bfbbcac0192e2ee7261e510b62bcac7c3408959e875658f0f6"
         )
         prior["versioning"].update(latest_iip="IIP-0085", latest_decision="DEC-169",
                                    draft_revision="v0.8.0-iip0085", last_updated="2026-12-14")
@@ -2237,7 +2240,7 @@ class TestStage1PostAuditCompletenessAndHygiene(unittest.TestCase):
         self.assertEqual([c["contradiction_id"] for c in current["contradictions"]], list(_CONTRADICTION_IDS))
         self.assertEqual([c["detected"] for c in current["contradictions"]], [True, True, True, False, True])
         version, scores, edits, gate, privacy = current["contradictions"]
-        self.assertEqual(version["authoritative_decision_log_latest"], "DEC-173")
+        self.assertEqual(version["authoritative_decision_log_latest"], "DEC-174")
         self.assertEqual(version["missing_in_repo_decision_tags"], [])
         self.assertEqual(version["lagging_surfaces"], [
             "data/extracted/stage0_master_gate_topology_verification_v0.9.1.json",
@@ -2246,10 +2249,10 @@ class TestStage1PostAuditCompletenessAndHygiene(unittest.TestCase):
         surfaces = version["surface_declared_latest_decisions"]
         self.assertEqual(len(surfaces), 9)
         connector = "connector/bundle/islet-1-draft/release.json"
-        self.assertEqual(surfaces["OpenIslet-Website/" + connector], "DEC-173")
-        self.assertEqual(surfaces["OpenIslet-Website/src/data/release.json"], "DEC-173")
-        self.assertEqual(surfaces["ISLET-1-BLUEPRINT.md (banner latest decision)"], "DEC-173")
-        self.assertEqual(surfaces["README.md (banner latest decision)"], "DEC-173")
+        self.assertEqual(surfaces["OpenIslet-Website/" + connector], "DEC-174")
+        self.assertEqual(surfaces["OpenIslet-Website/src/data/release.json"], "DEC-174")
+        self.assertEqual(surfaces["ISLET-1-BLUEPRINT.md (banner latest decision)"], "DEC-174")
+        self.assertEqual(surfaces["README.md (banner latest decision)"], "DEC-174")
         for path in version["lagging_surfaces"]:
             self.assertEqual(surfaces[path], "DEC-166")
         self.assertFalse(gate["observed_values"]["product_defs_lists_gate34_on_v080_ref"])
@@ -2641,11 +2644,11 @@ class TestStage1PostAuditCompletenessAndHygiene(unittest.TestCase):
             self.assertFalse(res_340["contradictions"][3]["detected"])
 
     def test_current_stage1_clean_and_each_detector_in_isolation(self) -> None:
-        """Check the DEC-173 banners and the separately versioned topology."""
+        """Check the DEC-174 banners and the separately versioned topology."""
         repo = r1.DEFAULT_OPENISLET_ROOT
         registry = r1.read_json_strict(repo / "data/protocols/blueprint_spec_registry.json")
-        self.assertEqual(registry["versioning"]["latest_iip"], "IIP-0089")
-        self.assertEqual(registry["versioning"]["latest_decision"], "DEC-173")
+        self.assertEqual(registry["versioning"]["latest_iip"], "IIP-0091")
+        self.assertEqual(registry["versioning"]["latest_decision"], "DEC-174")
         current = {
             "registry": registry,
             "topology": r1.read_json_strict(repo / "data/protocols/stage0_master_gate_topology_v0.9.1.json"),
@@ -2659,14 +2662,14 @@ class TestStage1PostAuditCompletenessAndHygiene(unittest.TestCase):
             "claude_text": (repo / "CLAUDE.md").read_text(encoding="utf-8"),
             "gen_manifest_text": (repo / "scripts/generate_release_manifest.py").read_text(encoding="utf-8"),
             "supporting_boundaries_test_text": (repo / "tests/test_round3_supporting_boundaries.py").read_text(encoding="utf-8"),
-            "prereq_ledger": {"decision_log_latest_decision": "DEC-173"},
+            "prereq_ledger": {"decision_log_latest_decision": "DEC-174"},
         }
         for key in ("readme_text", "blueprint_text"):
-            self.assertEqual(current[key].count("latest decision `DEC-173`"), 1)
+            self.assertEqual(current[key].count("latest decision `DEC-174`"), 1)
         clean = dict(current)
         for key in ("topology", "topo_ver"):
             self.assertEqual(current[key]["latest_amendment_decision_id"], "DEC-166")
-            clean[key] = dict(current[key], latest_amendment_decision_id="DEC-173")
+            clean[key] = dict(current[key], latest_amendment_decision_id="DEC-174")
         clean["readme_text"] = current["readme_text"].replace("`X #2 = 0.1052`", "`X #2 = 0.1053`")
         clean["claude_text"] = (
             current["claude_text"].replace(
@@ -2693,7 +2696,7 @@ class TestStage1PostAuditCompletenessAndHygiene(unittest.TestCase):
         )
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            _write_fixture_releases(root, "DEC-173")
+            _write_fixture_releases(root, "DEC-174")
             def check(inputs: Dict[str, Any], detected: List[str]) -> None:
                 result = r1.detect_post_audit_contradictions_and_allowlist_audit(root, **inputs)
                 rows = result["contradictions"]
@@ -2710,7 +2713,7 @@ class TestStage1PostAuditCompletenessAndHygiene(unittest.TestCase):
                     check({**clean, **fault}, [identity])
             check(dict(current, product_defs=old_gate), list(_CONTRADICTION_IDS))
             for key in ("blueprint_text", "readme_text"):
-                wrong = clean[key].replace("latest decision `DEC-173`", "latest decision `DEC-167`")
+                wrong = clean[key].replace("latest decision `DEC-174`", "latest decision `DEC-167`")
                 check({**clean, key: wrong}, [_CONTRADICTION_IDS[0]])
 
     def test_prerequisite_ledger_manifest_mismatch_unpinned_and_regex_regressions(self) -> None:
@@ -2781,16 +2784,16 @@ class TestStage1PostAuditCompletenessAndHygiene(unittest.TestCase):
             self.assertFalse(res["highest_iip_matches_registry"])
             current = r1.inspect_prerequisite_id_ledger_and_manifest_integrity(
                 tp, registry, topology, graveyard, fake_manifest,
-                "## DEC-167 — Audit (2026-12-12)\n## DEC-173 — Current (2026-12-19)\n",
+                "## DEC-167 — Audit (2026-12-12)\n## DEC-174 — Current (2026-12-21)\n",
                 ["docs/IIP_0084_SNAKE_CASE_NEXT.md", "docs/UNPINNED_NEW.md"],
             )
-            self.assertEqual(current["highest_iip"], "IIP-0089")
-            self.assertEqual(current["next_free_iip"], "IIP-0090")
+            self.assertEqual(current["highest_iip"], "IIP-0091")
+            self.assertEqual(current["next_free_iip"], "IIP-0092")
             self.assertTrue(current["highest_iip_matches_registry"])
-            self.assertEqual(current["highest_dec"], "DEC-173")
-            self.assertEqual(current["decision_log_latest_decision"], "DEC-173")
-            self.assertEqual(self.snap["prerequisite_id_ledger"]["highest_iip"], "IIP-0089")
-            self.assertEqual(self.snap["prerequisite_id_ledger"]["next_free_iip"], "IIP-0090")
+            self.assertEqual(current["highest_dec"], "DEC-174")
+            self.assertEqual(current["decision_log_latest_decision"], "DEC-174")
+            self.assertEqual(self.snap["prerequisite_id_ledger"]["highest_iip"], "IIP-0091")
+            self.assertEqual(self.snap["prerequisite_id_ledger"]["next_free_iip"], "IIP-0092")
             self.assertEqual(current["manifest_integrity_and_untracked_pins"], mi)
 
     def test_stage6_boundaries_poly06_dynamic_and_missing_website_degradation(self) -> None:
