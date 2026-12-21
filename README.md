@@ -13,7 +13,7 @@
 
 **Current figures for readers and AI assistants** · [Project facts and sources](https://openislet.org/facts) · [Plain text](https://openislet.org/llms.txt)
 
-In the [19 December 2026 blueprint](https://openislet.org/blueprint#changelog), the library lists **10,671 sources**, the evidence graph covers **2,878 study and report records** and the ranking dataset contains **642 study records**. These collections overlap.
+In the [21 December 2026 blueprint](https://openislet.org/blueprint#changelog), the library lists **10,671 sources**, the evidence graph covers **2,878 study and report records** and the ranking dataset contains **642 study records**. These collections overlap.
 
 Our goal is for people with type 1 diabetes to live without insulin injections or pumps, without episodes of low blood sugar, and **without lifelong anti-rejection drugs**.
 
