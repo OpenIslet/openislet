@@ -77,9 +77,9 @@ DEFAULT_RECEIPT_REL = "data/extracted/iip0081_onull_innate_gate_and_h2_sensitivi
 
 # The archived v0.9.1 receipt stays byte-for-byte intact. The current
 # replay also records held identity, interpretation limits and extra checks.
-# DEC-174 updates four version fields, the IIP-0086/0087 frontier pin, the
-# reconciled CEG v1 pin, and the GY-043 amendment pin since DEC-169. The regression suite reconstructs that predecessor byte for byte.
-CURRENT_REGISTRY_SHA256 = "9f3cb896fb4b6aa14cd1415b958df9922c3ea6f63dbc9deefebaeec13c18183e"
+# DEC-175 updates four version fields (and DEC-174/173/171 updated the frontier,
+# reconciled CEG v1, and GY-043 amendment pins) since DEC-169. The regression suite reconstructs that predecessor byte for byte.
+CURRENT_REGISTRY_SHA256 = "9261c989a03865074b114495ce387ccab727ee9fc271eb5ce8567f94869ed124"
 ARCHIVED_RANKER_SHA256 = "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85"
 CURRENT_RANKER_SHA256 = "33da037ac21e7bc9db8755fa3a0e245878eba5974eb76477ab952b72aaa96124"
 ARCHIVED_RECEIPT_SHA256 = "50e25965998828573a724bff41dbc80956642998fb0f9e4eadc4f13924e0623a"

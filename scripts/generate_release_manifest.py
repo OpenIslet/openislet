@@ -947,6 +947,7 @@ def _generate_release_manifest() -> None:
         "data/extracted/iip0086_0087_open_track_two_pathway_frontier_v0.9.1.json",
         "scripts/verify_iip0086_0087_open_track_two_pathway_frontier.py",
         "tests/test_iip0086_0087_open_track_two_pathway_frontier.py",
+        "tests/test_iip0092_kolic_itm2b_iapp_proteomics_caveat.py",
         "tests/test_blueprint_reference_disclosures.py",
         "tests/test_clinical_evidence_scope.py",
         "tests/test_conditional_model_disclosures.py",

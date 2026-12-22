@@ -13009,6 +13009,182 @@ def _build_itm2b_nm021999_reserve_and_brichos_comparator_audit_iip_0028(
     ):
         raise ValueError("ITM2B cassette length ledger arithmetic check failed (IIP-0028; DEC-106)")
 
+    # IIP-0092 / DEC-175: Deterministic peptide-to-domain coverage verification for
+    # Kolic et al. 2024 (PMID:38959864 / PMC11250105; MassIVE PXD045422 / MSV000092871,
+    # diann-output.pr_matrix.tsv, 130,999 data rows; peptide.tsv DDA library 0 target peptides).
+    _kolic_targets: Dict[str, Tuple[str, Tuple[int, int], str]] = {
+        "ITM2B": (q9y287_aa, (137, 231), "BRICHOS_137_231"),
+        "IAPP": (uniprot_iapp, (34, 70), "mature_amylin_34_70"),
+    }
+    _kolic_raw_rows: Tuple[Tuple[int, str, str, str, int, int, int, str], ...] = (
+        (11743, "IAPP", "P10997", "ATPIESHQVEK", 2, 22, 32, "n_terminal_signal_tail_and_propeptide_flank"),
+        (81602, "IAPP", "P10997", "NAVEVLKR", 2, 74, 81, "c_terminal_propeptide_flank"),
+        (93660, "IAPP", "P10997", "REPLNYLPL", 2, 81, 89, "c_terminal_propeptide_flank"),
+        (120021, "ITM2B", "Q9Y287", "VKVTFNSALAQK", 2, 2, 13, "cytoplasmic_tail_1_54"),
+        (120022, "ITM2B", "Q9Y287", "VKVTFNSALAQK", 3, 2, 13, "cytoplasmic_tail_1_54"),
+        (124294, "ITM2B", "Q9Y287", "VTFNSALAQK", 2, 4, 13, "cytoplasmic_tail_1_54"),
+    )
+    _kolic_verified_entries: List[Dict[str, Any]] = []
+    for _mrow, _gene, _acc, _pep, _z, _rstart, _rend, _reg in _kolic_raw_rows:
+        _seq, (_tstart, _tend), _tname = _kolic_targets[_gene]
+        if _seq[_rstart - 1 : _rend] != _pep:
+            raise ValueError(f"Kolic PXD045422 peptide mismatch for {_gene} {_pep} at {_rstart}..{_rend} (IIP-0092; DEC-175)")
+        if _seq.count(_pep) != 1:
+            raise ValueError(f"Expected unique occurrence of {_pep} in {_acc} (IIP-0092; DEC-175)")
+        _overlap = max(0, min(_rend, _tend) - max(_rstart, _tstart) + 1)
+        if _overlap != 0:
+            raise ValueError(f"Unexpected non-zero target overlap ({_overlap}) for {_gene} {_pep} (IIP-0092; DEC-175)")
+        if _gene == "ITM2B" and not (1 <= _rstart <= _rend <= 54):
+            raise ValueError(f"ITM2B peptide {_pep} outside cytoplasmic tail 1..54 (IIP-0092; DEC-175)")
+        _kolic_verified_entries.append(
+            {
+                "matrix_row_1based_with_header": _mrow,
+                "gene": _gene,
+                "uniprot_accession": _acc,
+                "stripped_peptide": _pep,
+                "precursor_charge": _z,
+                "residues_1based_inclusive": [_rstart, _rend],
+                "mapped_region_class": _reg,
+                "functional_target_domain": _tname,
+                "target_residues_covered": _overlap,
+            }
+        )
+    if len(_kolic_verified_entries) != 6:
+        raise ValueError("Expected exactly 6 verified Kolic PXD045422 IAPP/ITM2B precursor rows (IIP-0092; DEC-175)")
+
+    _kolic_caveat_iip0092: Dict[str, Any] = {
+        "contribution_id": "IIP-0092",
+        "decision_id": "DEC-175",
+        "date_utc": "2026-12-22",
+        "amends_evidence_record_only": "IIP-0028 / DEC-106",
+        "design_or_gate_change": False,
+        "live_odds_delta_pp": 0.0,
+        "preserves_gy023_and_zero_weight": True,
+        "source_dataset": {
+            "pmid": "38959864",
+            "pmcid": "PMC11250105",
+            "doi": "10.1016/j.cmet.2024.06.001",
+            "citation": "Kolic et al. 2024 (Cell Metabolism)",
+            "proteomexchange_accession": "PXD045422",
+            "massive_accession": "MSV000092871",
+            "diann_pr_matrix_filename": "diann-output.pr_matrix.tsv",
+            "diann_pr_matrix_data_rows": 130999,
+            "dda_spectral_library_filename": "peptide.tsv",
+            "dda_spectral_library_target_peptides_covered": 0,
+            "authors_reported_brichos_deficiency": False,
+        },
+        "uniprot_target_intervals": {
+            "ITM2B_Q9Y287_v1": {
+                "length_aa": len(q9y287_aa),
+                "cytoplasmic_tail_1based": [1, 54],
+                "transmembrane_1based": [55, 75],
+                "lumenal_1based": [76, 266],
+                "brichos_domain_1based": [137, 231],
+                "furin_cleavage_site": "Arg243|Glu244",
+                "bri23_peptide_1based": [244, 266],
+            },
+            "IAPP_P10997_v1": {
+                "length_aa": len(uniprot_iapp),
+                "signal_peptide_1based": [1, 22],
+                "n_terminal_propeptide_1based": [23, 31],
+                "mature_amylin_1based": [34, 70],
+                "c_terminal_propeptide_1based": [74, 89],
+            },
+        },
+        "diann_precursor_matrix_entries": _kolic_verified_entries,
+        "target_coverage_summary": {
+            "total_precursor_rows_in_matrix": 6,
+            "itm2b_precursor_rows": 3,
+            "itm2b_unique_stripped_peptides": 2,
+            "itm2b_brichos_residues_covered": 0,
+            "iapp_precursor_rows": 3,
+            "iapp_unique_stripped_peptides": 3,
+            "iapp_mature_amylin_residues_covered": 0,
+        },
+        "secondary_data_s1_descriptive_ratios": {
+            "workbook_source": "Data S1 (mmc14.xlsx, Proteomics sheet, linear intensity scale) + Table S1 (mmc2.xlsx, donor age)",
+            "data_s1_proteomics_rows_1based": {"IAPP": 1398, "ITM2B": 7859},
+            "adult_nd_age_ge_18": {
+                "complete_pairs": 114,
+                "eligible_columns": 114,
+                "excluded_pediatric_nd_donors": ["R269", "R370", "R392", "R409"],
+                "geomean_itm2b_over_iapp": 0.51996,
+                "relative_to_adult_nd": 1.0,
+            },
+            "all_nd_sensitivity": {
+                "complete_pairs": 118,
+                "eligible_columns": 118,
+                "geomean_itm2b_over_iapp": 0.52294,
+            },
+            "sorted_reaggregated_sc": {
+                "complete_pairs": 11,
+                "eligible_columns": 11,
+                "geomean_itm2b_over_iapp": 0.26182,
+                "relative_to_adult_nd": 0.504,
+                "relative_to_adult_nd_6dp": 0.503543,
+                "relative_to_all_nd": 0.501,
+                "relative_to_all_nd_6dp": 0.50068,
+            },
+            "unsorted_sc": {
+                "complete_pairs": 22,
+                "eligible_columns": 24,
+                "missing_iapp_columns": ["D607u_", "D628u_"],
+                "geomean_itm2b_over_iapp": 0.28767,
+                "relative_to_adult_nd": 0.553,
+                "relative_to_adult_nd_6dp": 0.553255,
+                "relative_to_all_nd": 0.550,
+                "relative_to_all_nd_6dp": 0.550109,
+            },
+            "shared_sorted_unsorted_sample_stems": 10,
+            "table_s3_vs_data_s1_reconciliation_note": (
+                "Data S1 lists 35 stem-cell columns (11 sorted, 24 unsorted with 10 shared sample stems and 2 unsorted "
+                "columns lacking IAPP), whereas Figure 5D-E and Table S3 report n = 25 stem-cell preparations (Table S3 "
+                "unsorted/SC arithmetic means: ITM2B 2,997.03 across n = 25 and IAPP 10,337.52 across n = 23 vs Data S1 "
+                "24-column unsorted means 2,983.42 and 10,173.60; sorted means match identically at 3,146.15 and 11,966.19). "
+                "Counts refer to Data S1 workbook columns across mixed cell preparations rather than independent biological "
+                "differentiations."
+            ),
+        },
+        "interpretation_caveat": (
+            "In Kolic et al. 2024 (PMID:38959864; MassIVE PXD045422 / MSV000092871), the lower secondary ITM2B/IAPP "
+            "signal ratio in stem cell-derived islet-like clusters (0.504 sorted, 0.553 unsorted vs 114 adult nondiabetic "
+            "whole-islet columns) cannot by itself establish reduced active Bri2 BRICHOS protection per unit of mature "
+            "amylin: all three quantified ITM2B precursors map exclusively to the N-terminal cytoplasmic tail (residues "
+            "2-13 and 4-13; 0 residues in BRICHOS 137-231), all three IAPP precursors map exclusively to flanking "
+            "regions outside mature amylin (residues 22-32, 74-81, and 81-89; 0 residues in mature amylin 34-70), and "
+            "zero BRICHOS or mature-amylin peptides enter the deposited DDA spectral library (peptide.tsv). Because "
+            "post-translational cleavage (furin, ADAM10, SPPL2a/2b, PC1/3, PC2), shedding, clearance, and cell-type "
+            "composition can decouple flanking fragments from active products — while missing peptide coverage likewise "
+            "cannot prove either functional product is absent — the ratio is recorded strictly as a descriptive lead "
+            "requiring direct matched measurement of active BRICHOS and mature amylin. Native NM_021999.5 ITM2B stays "
+            "at 0% active weight behind GY-023 and the 72-h / Day-28 / Day-84 dual-modality chronic IAPP injury gate."
+        ),
+        "cen_publication_date_note": (
+            "Cen et al. (PMID:41212211, DOI:10.1007/s00125-025-06582-5) was published online on 10 November 2025 and "
+            "in print in Diabetologia (February 2026); 2025 and 2026 citations refer to the same study. Legacy "
+            "Cen2025_* JSON schema keys are preserved unchanged for backward compatibility."
+        ),
+        "unverified_secondary_dataset_excluded": {
+            "accession": "PXD022177",
+            "study": "Ghila et al.",
+            "independently_reproduced": False,
+            "disposition": "EXCLUDED_FROM_VERIFIED_BASIS_SECONDARY_SAGE_COUNTS_NOT_REEXECUTED",
+            "note": (
+                "Submitted secondary Sage spectrum counts on PXD022177 were not re-executed on raw spectra and are "
+                "excluded from verified OpenIslet findings; mixed differentiating pancreatic-progenitor samples do "
+                "not support a functional mature SC-islet vs adult-islet comparison."
+            ),
+        },
+        "primary_citations": [
+            "PMID:38959864",
+            "PMID:41212211",
+            "PMID:29507232",
+            "PMID:38864729",
+            "PMID:10526337",
+            "PMID:17965014",
+        ],
+    }
+
     return {
         "contribution_id": "IIP-0028",
         "decision_id": "DEC-106",
@@ -13081,6 +13257,7 @@ def _build_itm2b_nm021999_reserve_and_brichos_comparator_audit_iip_0028(
             "design_y_minicircle_11066_plus_1129bp_cistron_bp": 11066 + mod_2afree_bp,
             "design_y_governed_by_gy017_and_iip0023": True,
         },
+        "kolic_2024_proteomics_measurement_caveat_iip_0092": _kolic_caveat_iip0092,
         "primary_citations": [
             "PMID:41212211",
             "PMID:29507232",
@@ -13093,6 +13270,7 @@ def _build_itm2b_nm021999_reserve_and_brichos_comparator_audit_iip_0028(
             "PMID:29288549",
             "PMID:33210820",
             "PMID:19904234",
+            "PMID:38959864",
         ],
     }
 

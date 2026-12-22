@@ -31898,6 +31898,233 @@
       "design_y_minicircle_11066_plus_1129bp_cistron_bp": 12195,
       "design_y_governed_by_gy017_and_iip0023": true
     },
+    "kolic_2024_proteomics_measurement_caveat_iip_0092": {
+      "contribution_id": "IIP-0092",
+      "decision_id": "DEC-175",
+      "date_utc": "2026-12-22",
+      "amends_evidence_record_only": "IIP-0028 / DEC-106",
+      "design_or_gate_change": false,
+      "live_odds_delta_pp": 0.0,
+      "preserves_gy023_and_zero_weight": true,
+      "source_dataset": {
+        "pmid": "38959864",
+        "pmcid": "PMC11250105",
+        "doi": "10.1016/j.cmet.2024.06.001",
+        "citation": "Kolic et al. 2024 (Cell Metabolism)",
+        "proteomexchange_accession": "PXD045422",
+        "massive_accession": "MSV000092871",
+        "diann_pr_matrix_filename": "diann-output.pr_matrix.tsv",
+        "diann_pr_matrix_data_rows": 130999,
+        "dda_spectral_library_filename": "peptide.tsv",
+        "dda_spectral_library_target_peptides_covered": 0,
+        "authors_reported_brichos_deficiency": false
+      },
+      "uniprot_target_intervals": {
+        "ITM2B_Q9Y287_v1": {
+          "length_aa": 266,
+          "cytoplasmic_tail_1based": [
+            1,
+            54
+          ],
+          "transmembrane_1based": [
+            55,
+            75
+          ],
+          "lumenal_1based": [
+            76,
+            266
+          ],
+          "brichos_domain_1based": [
+            137,
+            231
+          ],
+          "furin_cleavage_site": "Arg243|Glu244",
+          "bri23_peptide_1based": [
+            244,
+            266
+          ]
+        },
+        "IAPP_P10997_v1": {
+          "length_aa": 89,
+          "signal_peptide_1based": [
+            1,
+            22
+          ],
+          "n_terminal_propeptide_1based": [
+            23,
+            31
+          ],
+          "mature_amylin_1based": [
+            34,
+            70
+          ],
+          "c_terminal_propeptide_1based": [
+            74,
+            89
+          ]
+        }
+      },
+      "diann_precursor_matrix_entries": [
+        {
+          "matrix_row_1based_with_header": 11743,
+          "gene": "IAPP",
+          "uniprot_accession": "P10997",
+          "stripped_peptide": "ATPIESHQVEK",
+          "precursor_charge": 2,
+          "residues_1based_inclusive": [
+            22,
+            32
+          ],
+          "mapped_region_class": "n_terminal_signal_tail_and_propeptide_flank",
+          "functional_target_domain": "mature_amylin_34_70",
+          "target_residues_covered": 0
+        },
+        {
+          "matrix_row_1based_with_header": 81602,
+          "gene": "IAPP",
+          "uniprot_accession": "P10997",
+          "stripped_peptide": "NAVEVLKR",
+          "precursor_charge": 2,
+          "residues_1based_inclusive": [
+            74,
+            81
+          ],
+          "mapped_region_class": "c_terminal_propeptide_flank",
+          "functional_target_domain": "mature_amylin_34_70",
+          "target_residues_covered": 0
+        },
+        {
+          "matrix_row_1based_with_header": 93660,
+          "gene": "IAPP",
+          "uniprot_accession": "P10997",
+          "stripped_peptide": "REPLNYLPL",
+          "precursor_charge": 2,
+          "residues_1based_inclusive": [
+            81,
+            89
+          ],
+          "mapped_region_class": "c_terminal_propeptide_flank",
+          "functional_target_domain": "mature_amylin_34_70",
+          "target_residues_covered": 0
+        },
+        {
+          "matrix_row_1based_with_header": 120021,
+          "gene": "ITM2B",
+          "uniprot_accession": "Q9Y287",
+          "stripped_peptide": "VKVTFNSALAQK",
+          "precursor_charge": 2,
+          "residues_1based_inclusive": [
+            2,
+            13
+          ],
+          "mapped_region_class": "cytoplasmic_tail_1_54",
+          "functional_target_domain": "BRICHOS_137_231",
+          "target_residues_covered": 0
+        },
+        {
+          "matrix_row_1based_with_header": 120022,
+          "gene": "ITM2B",
+          "uniprot_accession": "Q9Y287",
+          "stripped_peptide": "VKVTFNSALAQK",
+          "precursor_charge": 3,
+          "residues_1based_inclusive": [
+            2,
+            13
+          ],
+          "mapped_region_class": "cytoplasmic_tail_1_54",
+          "functional_target_domain": "BRICHOS_137_231",
+          "target_residues_covered": 0
+        },
+        {
+          "matrix_row_1based_with_header": 124294,
+          "gene": "ITM2B",
+          "uniprot_accession": "Q9Y287",
+          "stripped_peptide": "VTFNSALAQK",
+          "precursor_charge": 2,
+          "residues_1based_inclusive": [
+            4,
+            13
+          ],
+          "mapped_region_class": "cytoplasmic_tail_1_54",
+          "functional_target_domain": "BRICHOS_137_231",
+          "target_residues_covered": 0
+        }
+      ],
+      "target_coverage_summary": {
+        "total_precursor_rows_in_matrix": 6,
+        "itm2b_precursor_rows": 3,
+        "itm2b_unique_stripped_peptides": 2,
+        "itm2b_brichos_residues_covered": 0,
+        "iapp_precursor_rows": 3,
+        "iapp_unique_stripped_peptides": 3,
+        "iapp_mature_amylin_residues_covered": 0
+      },
+      "secondary_data_s1_descriptive_ratios": {
+        "workbook_source": "Data S1 (mmc14.xlsx, Proteomics sheet, linear intensity scale) + Table S1 (mmc2.xlsx, donor age)",
+        "data_s1_proteomics_rows_1based": {
+          "IAPP": 1398,
+          "ITM2B": 7859
+        },
+        "adult_nd_age_ge_18": {
+          "complete_pairs": 114,
+          "eligible_columns": 114,
+          "excluded_pediatric_nd_donors": [
+            "R269",
+            "R370",
+            "R392",
+            "R409"
+          ],
+          "geomean_itm2b_over_iapp": 0.51996,
+          "relative_to_adult_nd": 1.0
+        },
+        "all_nd_sensitivity": {
+          "complete_pairs": 118,
+          "eligible_columns": 118,
+          "geomean_itm2b_over_iapp": 0.52294
+        },
+        "sorted_reaggregated_sc": {
+          "complete_pairs": 11,
+          "eligible_columns": 11,
+          "geomean_itm2b_over_iapp": 0.26182,
+          "relative_to_adult_nd": 0.504,
+          "relative_to_adult_nd_6dp": 0.503543,
+          "relative_to_all_nd": 0.501,
+          "relative_to_all_nd_6dp": 0.50068
+        },
+        "unsorted_sc": {
+          "complete_pairs": 22,
+          "eligible_columns": 24,
+          "missing_iapp_columns": [
+            "D607u_",
+            "D628u_"
+          ],
+          "geomean_itm2b_over_iapp": 0.28767,
+          "relative_to_adult_nd": 0.553,
+          "relative_to_adult_nd_6dp": 0.553255,
+          "relative_to_all_nd": 0.55,
+          "relative_to_all_nd_6dp": 0.550109
+        },
+        "shared_sorted_unsorted_sample_stems": 10,
+        "table_s3_vs_data_s1_reconciliation_note": "Data S1 lists 35 stem-cell columns (11 sorted, 24 unsorted with 10 shared sample stems and 2 unsorted columns lacking IAPP), whereas Figure 5D-E and Table S3 report n = 25 stem-cell preparations (Table S3 unsorted/SC arithmetic means: ITM2B 2,997.03 across n = 25 and IAPP 10,337.52 across n = 23 vs Data S1 24-column unsorted means 2,983.42 and 10,173.60; sorted means match identically at 3,146.15 and 11,966.19). Counts refer to Data S1 workbook columns across mixed cell preparations rather than independent biological differentiations."
+      },
+      "interpretation_caveat": "In Kolic et al. 2024 (PMID:38959864; MassIVE PXD045422 / MSV000092871), the lower secondary ITM2B/IAPP signal ratio in stem cell-derived islet-like clusters (0.504 sorted, 0.553 unsorted vs 114 adult nondiabetic whole-islet columns) cannot by itself establish reduced active Bri2 BRICHOS protection per unit of mature amylin: all three quantified ITM2B precursors map exclusively to the N-terminal cytoplasmic tail (residues 2-13 and 4-13; 0 residues in BRICHOS 137-231), all three IAPP precursors map exclusively to flanking regions outside mature amylin (residues 22-32, 74-81, and 81-89; 0 residues in mature amylin 34-70), and zero BRICHOS or mature-amylin peptides enter the deposited DDA spectral library (peptide.tsv). Because post-translational cleavage (furin, ADAM10, SPPL2a/2b, PC1/3, PC2), shedding, clearance, and cell-type composition can decouple flanking fragments from active products — while missing peptide coverage likewise cannot prove either functional product is absent — the ratio is recorded strictly as a descriptive lead requiring direct matched measurement of active BRICHOS and mature amylin. Native NM_021999.5 ITM2B stays at 0% active weight behind GY-023 and the 72-h / Day-28 / Day-84 dual-modality chronic IAPP injury gate.",
+      "cen_publication_date_note": "Cen et al. (PMID:41212211, DOI:10.1007/s00125-025-06582-5) was published online on 10 November 2025 and in print in Diabetologia (February 2026); 2025 and 2026 citations refer to the same study. Legacy Cen2025_* JSON schema keys are preserved unchanged for backward compatibility.",
+      "unverified_secondary_dataset_excluded": {
+        "accession": "PXD022177",
+        "study": "Ghila et al.",
+        "independently_reproduced": false,
+        "disposition": "EXCLUDED_FROM_VERIFIED_BASIS_SECONDARY_SAGE_COUNTS_NOT_REEXECUTED",
+        "note": "Submitted secondary Sage spectrum counts on PXD022177 were not re-executed on raw spectra and are excluded from verified OpenIslet findings; mixed differentiating pancreatic-progenitor samples do not support a functional mature SC-islet vs adult-islet comparison."
+      },
+      "primary_citations": [
+        "PMID:38959864",
+        "PMID:41212211",
+        "PMID:29507232",
+        "PMID:38864729",
+        "PMID:10526337",
+        "PMID:17965014"
+      ]
+    },
     "primary_citations": [
       "PMID:41212211",
       "PMID:29507232",
@@ -31909,7 +32136,8 @@
       "PMID:20160085",
       "PMID:29288549",
       "PMID:33210820",
-      "PMID:19904234"
+      "PMID:19904234",
+      "PMID:38959864"
     ]
   },
   "stage0_locus2_ciita_modeb_comparators_v3_manifest_iip_0031": {

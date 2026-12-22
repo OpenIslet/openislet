@@ -350,6 +350,26 @@ def compile_registry(root: Path) -> dict[str, Any]:
         == ("IIP-0091", "DEC-174", "2026-12-21"),
         "Unexpected GY-043 amendment revision",
     )
+    # Cross-check the IIP-0092 / DEC-175 evidence caveat inside Layer 2 without adding
+    # layer2_regulatory_and_perturbation_atlas.json to source_sha256 (its Ring-1 provenance
+    # block is rebound during public bundle export while this caveat section is byte-identical).
+    l2_doc, _ = _load_json_strict(root / "data/extracted/layer2_regulatory_and_perturbation_atlas.json")
+    iip0092_caveat = (
+        l2_doc.get("stage0_p2_itm2b_nm021999_reserve_and_brichos_audit_iip_0028", {})
+        .get("kolic_2024_proteomics_measurement_caveat_iip_0092")
+    )
+    require(isinstance(iip0092_caveat, dict), "Missing IIP-0092 proteomics caveat in Layer 2 atlas")
+    require(
+        (
+            iip0092_caveat.get("contribution_id"),
+            iip0092_caveat.get("decision_id"),
+            iip0092_caveat.get("date_utc"),
+            iip0092_caveat.get("design_or_gate_change"),
+            iip0092_caveat.get("preserves_gy023_and_zero_weight"),
+        )
+        == ("IIP-0092", "DEC-175", "2026-12-22", False, True),
+        "Unexpected IIP-0092 evidence caveat revision in Layer 2 atlas",
+    )
     gate_topo = loaded["data/protocols/stage0_master_gate_topology_v0.9.1.json"]
     w6_manifest = loaded["data/protocols/wave6_canonical_arm_manifest.json"]
 
@@ -983,10 +1003,10 @@ def compile_registry(root: Path) -> dict[str, Any]:
         "versioning": {
             "baseline_schema_version": "v0.8.0",
             "baseline_release_date": "2026-11-01",
-            "latest_iip": gy043["amended_by_contribution_id"],
-            "latest_decision": gy043["amended_by_decision_id"],
-            "draft_revision": "v0.8.0-" + gy043["amended_by_contribution_id"].replace("-", "").lower(),
-            "last_updated": gy043["amended_date_utc"],
+            "latest_iip": iip0092_caveat["contribution_id"],
+            "latest_decision": iip0092_caveat["decision_id"],
+            "draft_revision": "v0.8.0-" + iip0092_caveat["contribution_id"].replace("-", "").lower(),
+            "last_updated": iip0092_caveat["date_utc"],
         },
         "counts": counts,
         "design_catalog": {

@@ -1,7 +1,7 @@
 {
   "schema_version": "0.8.0",
   "epistemic_status": "GENERATED_COMPUTATIONAL_FACTS_PHYSICAL_QUALIFICATION_PENDING",
-  "manifest_pin_count": 1855,
+  "manifest_pin_count": 1856,
   "discovery_manifest": {
     "jsonl_rows": 7733,
     "unique_pubmed_pmids": 7733,
@@ -13,7 +13,7 @@
     "data/extracted/cross_study_discovery_graph.json": "ae174d779d20d9c634b6425333f5d170690a759af908e5a6355920c30c5692f1",
     "data/extracted/islet1_candidate_stack_rankings.json": "69880db0410f0a5d5a59a67814ccc7b6ba8b863b531535ff36b55f1d39c3dee5",
     "data/protocols/hip_core_fractional_factorial_v0.6.2.json": "59e438dfb964a43960f55f667dca6726fde530f1101bac6838548665a221b22d",
-    "data/extracted/layer2_regulatory_and_perturbation_atlas.json": "45af4ae5ffa5c43b4812cfb372c7ef0a1320ee11ca7e2ea0d90aa30a2a34d9a3",
+    "data/extracted/layer2_regulatory_and_perturbation_atlas.json": "ae5f95ad013511e3cdeaabe97c976e979874c77ba9591b818c6658f7b6b65f2e",
     "data/extracted/layer3_structural_verification_atlas.json": "5cc81ccb34bf1b2f2facd1c95bc0b9ad806aca34251fb41f419c6e469cf8de76",
     "data/extracted/layer4_tissue_and_metabolic_twin_atlas.json": "d846765ef365677aa83dfcc65403ba9e4324a54a12e899af9096965fa35e6608",
     "data/extracted/layer5_personalized_patient_and_crispr_atlas.json": "d544fb3f34b62776fdc4a4339cbcae15b243c9a50b7fcb3843ffde3a7e72e032",
@@ -660,17 +660,17 @@
     "data/extracted/9701263.json": "850d97e396adbbbb43f61f0c860244ed657ace2d5c5e191759a82126eaf0e740",
     "data/extracted/9734483.json": "30c3a7e5a29fddecfcf8363cc5403b7c6155756d7f1d9a7ba0666588c7aa070b",
     "data/raw/layer2_genomic_and_jaspar_reference.json": "cb256a5002389ee5f3184a728cd55248d751a903a65ab16aa6659601179b2e24",
-    "data/protocols/blueprint_spec_registry.json": "9f3cb896fb4b6aa14cd1415b958df9922c3ea6f63dbc9deefebaeec13c18183e",
+    "data/protocols/blueprint_spec_registry.json": "9261c989a03865074b114495ce387ccab727ee9fc271eb5ce8567f94869ed124",
     "data/extracted/iip0078_pw_base_scale_rank_invariance_v0.9.1.json": "f0540c6bc0dd7290d5d2ee023828faffa1399dd7424bf7abf837560d6f31d590"
   },
   "blueprint_spec_registry": {
     "versioning": {
       "baseline_schema_version": "v0.8.0",
       "baseline_release_date": "2026-11-01",
-      "latest_iip": "IIP-0091",
-      "latest_decision": "DEC-174",
-      "draft_revision": "v0.8.0-iip0091",
-      "last_updated": "2026-12-21"
+      "latest_iip": "IIP-0092",
+      "latest_decision": "DEC-175",
+      "draft_revision": "v0.8.0-iip0092",
+      "last_updated": "2026-12-22"
     },
     "counts": {
       "ceg_studies": 1289,
