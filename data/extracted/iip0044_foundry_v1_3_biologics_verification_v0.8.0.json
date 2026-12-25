@@ -39,7 +39,7 @@
     },
     "protocol_doc": {
       "filename": "FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md",
-      "sha256": "8ac0da5e9d651fb8de22fcb41e129c78c67117408197a01f3d16753d0173b90e",
+      "sha256": "e8a87345c6a9026e6064155df990a6a94767125aa5d9a7fd1c8c9e0bcca9c442",
       "bytes": 63141
     },
     "dec123_canonical_json": {
@@ -59,7 +59,7 @@
     },
     "iip0042_protocol_doc": {
       "filename": "GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md",
-      "sha256": "eaec770b383c4e8e542b65571437e1f4c47bc595a40f4f897c97615efdf417b6",
+      "sha256": "efca8c8696c237dee9050661e3cc2e1ed60b400692c1b31709a422960b4cbdec",
       "bytes": 93924
     }
   },

@@ -13,7 +13,7 @@
 
 **Current figures for readers and AI assistants** · [Project facts and sources](https://openislet.org/facts) · [Plain text](https://openislet.org/llms.txt)
 
-In the [22 December 2026 blueprint](https://openislet.org/blueprint#changelog), the library lists **10,671 sources**, the evidence graph covers **2,878 study and report records** and the ranking dataset contains **642 study records**. These collections overlap.
+In the [25 December 2026 blueprint](https://openislet.org/blueprint#changelog), the library lists **10,671 sources**, the evidence graph covers **2,878 study and report records** and the ranking dataset contains **642 study records**. These collections overlap.
 
 Our goal is for people with type 1 diabetes to live without insulin injections or pumps, without episodes of low blood sugar, and **without lifelong anti-rejection drugs**.
 
@@ -98,9 +98,9 @@ Anyone—researcher, clinician, patient, or AI agent—can attack a claim, repor
 <details>
 <summary>Technical details for verification</summary>
 
-> - **What it is:** The Islet-1 research blueprint (`v0.8.0-iip0092`, through `IIP-0092`, latest decision `DEC-175`, baseline `v0.8.0` open draft, launched 1 November 2026) includes `44` machine-actionable Idea Graveyard rules (`10` grid + `34` off-grid, `GY-001`–`GY-044`).
+> - **What it is:** The Islet-1 research blueprint (`v0.8.0-iip0093`, through `IIP-0093`, latest decision `DEC-176`, baseline `v0.8.0` open draft, launched 1 November 2026) includes `44` machine-actionable Idea Graveyard rules (`10` grid + `34` off-grid, `GY-001`–`GY-044`).
 
-The full repository has `1,856` pinned files. For the files included in this public copy, see `public_export_file_inventory` in [the manifest](manifest.json).
+The full repository has `1,860` pinned files. For the files included in this public copy, see `public_export_file_inventory` in [the manifest](manifest.json).
 
 For comparison with the reference designs, the current Layer-1 replay `A #1 = 0.1091`, `X #2 = 0.1052`, `B #25 = 0.0670` reports model scores, not clinical probabilities. See the [derivations and audit tables](docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md) for the calculations.
 

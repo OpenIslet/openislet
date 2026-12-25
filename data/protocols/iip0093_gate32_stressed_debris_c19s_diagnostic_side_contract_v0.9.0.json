@@ -1,0 +1,179 @@
+{
+  "schema_version": "iip0093_gate32_stressed_debris_c19s_diagnostic_side_contract_v0.9.0",
+  "contribution_id": "IIP-0093",
+  "decision_id": "DEC-176",
+  "date_utc": "2026-12-25",
+  "github_issue_url": "https://github.com/OpenIslet/openislet/issues/93",
+  "contributor_handle": "frafra013",
+  "contributor_name": "giufra",
+  "amends_gate_ids": [
+    "GATE-32 (DEC-130 / IIP-0050)",
+    "GATE-45 (DEC-149 / IIP-0068)"
+  ],
+  "amends_graveyard_card_id": "GY-010",
+  "adds_new_gate_id": false,
+  "adds_new_graveyard_rule": false,
+  "preserved_topology_gate_count": 27,
+  "preserved_graveyard_rule_count": 44,
+  "live_odds_delta_pp": 0.0,
+  "status": "DIAGNOSTIC_ONLY_STAGE0_COMPANION_ADDENDUM",
+  "scope_and_policy_firewall": {
+    "adjudicating": false,
+    "trackb_atg_triggered": false,
+    "v2_round5_unified_gate36_bridge_untouched": true,
+    "affected_test": "Test 2B (host-APC indirect presentation of shed graft debris, OQ-003)",
+    "affected_islet_shield_reference_arms": [
+      "B",
+      "X",
+      "Y",
+      "D",
+      "Z"
+    ],
+    "design_a_excluded_firewall": "Design A remains unconditionally excluded from Islet-SHIELD and Track-B ATG induction.",
+    "open_track_scope_note": "Open-S, Open-N, Open-C, Open-M, O-miR-Open, and Arm-Z-Open-EP do not attach Gate 32 / Islet-SHIELD; native insulin B19 Cys biology remains relevant whenever native INS is retained and is tracked under OQ-003 / GY-010.",
+    "frozen_files_preserved_zero_byte_sha256": {
+      "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
+      "scripts/ingest_wetlab_results.py": "e050593675170515382257ce379449db596c87cc06ffc26d31d128e127630cb1",
+      "scripts/verify_iip0050_islet_shield_coverage_and_debris_gate.py": "6a1666b0b6776b596c93ca7d3341efad19095b4e2ae0193bdec6ce22ef8791d8",
+      "scripts/verify_iip0068_gate32_parta_stratified_and_gate36_bridge.py": "a4a5073f003a8ebddb0f06c86607d300b62a9e493ec53119d1a895d23dda14f0",
+      "data/protocols/iip0068_gate32_parta_stratified_and_gate36_bridge_side_contract_v0.9.0.json": "4078b1b035e967710fa06ce09746faebd601ad82a12b54eb497b347c3d7bbd7a"
+    }
+  },
+  "verified_primary_evidence": {
+    "uniprot_human_insulin": {
+      "accession": "P01308",
+      "sequence_version": 1,
+      "length_aa": 110,
+      "b_chain_range_1based": [25, 54],
+      "b_chain_sequence": "FVNQHLCGSHLVEALYLVCGERGFFYTPKT",
+      "insb9_23_range_1based": [33, 47],
+      "insb9_23_native": "SHLVEALYLVCGERG",
+      "insb9_23_c19s": "SHLVEALYLVSGERG",
+      "insb12_20_register1_range_1based": [36, 44],
+      "insb12_20_native_r1": "VEALYLVCG",
+      "insb12_20_c19s_r1": "VEALYLVSG",
+      "insb13_21_register2_range_1based": [37, 45],
+      "insb13_21_native_r2": "EALYLVCGE",
+      "insb13_21_c19s_r2": "EALYLVSGE",
+      "b19_preproinsulin_pos_1based": 43,
+      "b19_native_residue": "C",
+      "b19_interchain_disulfide_pair_1based": [43, 109]
+    },
+    "primary_papers": {
+      "41315082": {
+        "citation": "Srivastava et al., Nature Immunology 2026 Jan;27(1):82-97 (epub 2025 Nov 28)",
+        "pmcid": "PMC12764431",
+        "doi": "10.1038/s41590-025-02343-z",
+        "ceg_queue_id": "M0052",
+        "verified_human_islet_tunicamycin": "1 ug/mL tunicamycin for 2 h in n=4 non-diabetic human islet donors (16 h live-cell pre-incubation with 100 uM glutathione/NAC washed prior to granule isolation; assayed via mouse C3.g7 APCs + mouse S5/9B9 hybridomas, Fig. 6b).",
+        "verified_human_islet_cytokines": "50 ng/mL human TNF-alpha, IL-1beta, IFN-gamma, or triple combination for 16 h at 37 C in dispersed human islets; C19S peptides including InsB9-23(C19S) detected by MS in crinosome peptidomes of n=2 donors vs below detection limit in vehicle (Fig. 6c-d).",
+        "verified_human_dq8_tcell_cohort": "HLA-DQ8+ PBMC tetramer analysis across n=27 individuals (n=7 non-diabetic, n=16 recent-onset T1D <12 mo, n=4 established T1D >5 yr; Fig. 7b memory panels n=5/14/4): InsB12-20(C19S):DQ8 tetramer+ CD4+ T cells show minimal overlap with native InsB12-20:DQ8 (Extended Data Fig. 6c), expand at T1D onset, outnumber native InsB12-20 T cells, and enrich (>50%) in a Th1-like TCM cluster (Cluster 8) with minimal Treg representation (Fig. 7a-d).",
+        "verified_apc_feedforward_and_hla_scope": "Cytokine-stimulated NOD DCs convert pulsed native InsB9-23 into InsB9-23(C19S) de novo (abrogated by NAC, Fig. 3f-i); human PBMC immunopeptidomes detected C19S peptides in both HLA-DQ and HLA-DR fractions (Fig. 1d).",
+        "verified_evidence_boundaries": "Zero hypoxia/oxygen testing, zero SC-islet testing, and zero human C19S T-cell clones or Jurkat reporter lines in PMC12764431; C19S markedly reduces MHC-II binding with InsB12-20(C19S) the weakest binder (Extended Data Fig. 3b-d)."
+      },
+      "40404627": {
+        "citation": "Wang et al., Nature Communications 2025 May 23",
+        "doi": "10.1038/s41467-025-59924-7",
+        "verified_relevance": "Hypoxia downregulates beta-cell identity and insulin transcription factors (EGR1, FOS, JUN) in human SC-islets, meaning prolonged hypoxia + 24-48 h pro-apoptotic GY-032 cytokines can deplete insulin granules and confound primary C19S generation attribution."
+      }
+    }
+  },
+  "step1_spr_register1_and_c19s_requirements": {
+    "purpose": "Zero-PBMC, zero-animal SPR/BLI diagnostic screening on the existing Gate 30-SHIELD-SPR chip for IsletSHIELD_Comp2_T006 and its parallel comparators (SHIELD2_QQ, R3_shv2_stk1, SH2_MP01, SH2_MP06, SH2_MP08).",
+    "mandatory_paired_analytes": {
+      "hla_dq8_insb12_20_native_r1": "VEALYLVCG",
+      "hla_dq8_insb12_20_c19s_r1": "VEALYLVSG"
+    },
+    "optional_register2_analyte": {
+      "hla_dq8_insb13_21_c19s_r2": "EALYLVSGE"
+    },
+    "allowed_pmhc_register_lock_modes": [
+      "COVALENT_N_TERM_TETHERED_REGISTER1",
+      "DISULFIDE_TRAPPED_REGISTER1"
+    ],
+    "forbidden_pmhc_register_lock_modes": [
+      "PASSIVE_FREE_PEPTIDE_LOADING"
+    ],
+    "min_replicates_n": 3,
+    "binding_ic50_or_kd_threshold_nm": 100.0,
+    "cross_binding_never_penalized_as_offtarget_toxicity": true
+  },
+  "step2_sc_islet_lcms_c19s_requirements": {
+    "purpose": "Single-batch targeted PRM/MRM LC-MS/MS pre-screen confirming whether Stage-7 B2M-/- CIITA-/- SC-islet crinosomes/debris actually generate biological InsB9-23(C19S) above live-cell antioxidant and ex-vivo lysis oxidation controls before committing primary T1D donor PBMCs.",
+    "allowed_primary_stress_regimens": [
+      "SRIVASTAVA_2H_1UG_ML_TUNICAMYCIN_POSITIVE_CONTROL",
+      "SRIVASTAVA_16H_50NG_ML_CYTOKINE_SUBLETHAL"
+    ],
+    "exploratory_non_attributable_regimens": [
+      "GY032_PROAPOPTOTIC_24_48H_CYTOKINE",
+      "HYPOXIA_CONFOUNDED_WANG2025"
+    ],
+    "allowed_sample_fractions": [
+      "CRINOSOME_5000G_ENRICHED",
+      "DCG_25000G",
+      "WHOLE_SC_ISLET_LYSATE_DEBRIS"
+    ],
+    "min_post_stress_viability_pct": 85.0,
+    "require_native_insb9_23_internal_positive_control": true,
+    "live_cell_antioxidant_preincubation_control": {
+      "allowed_agents": ["NAC_100UM_16H_LIVE_CELL", "GSH_100UM_16H_LIVE_CELL", "TUDCA_100UM_16H_LIVE_CELL"],
+      "require_wash_before_granule_harvest": true,
+      "min_relative_reduction_pct": 30.0
+    },
+    "ex_vivo_lysis_oxidation_control": {
+      "allowed_methods": [
+        "ALKYLATION_IAA_OR_NEM_VEHICLE_MATCHED",
+        "HEAVY_ISOTOPE_NATIVE_INSB923_SPIKE_IN"
+      ],
+      "require_zero_ex_vivo_c19s_artifact": true
+    }
+  },
+  "step3a_part_a_diagnostic_only_groups_requirements": {
+    "purpose": "Optional non-adjudicating Register-1 / C19S diagnostic channel strictly outside GATE-45 ON_TARGET_GROUPS, OFF_TARGET_GROUPS, and clonal_offtarget_specificity_guard_groups so cross-blocking C19S is never penalized as pan-MHC-II toxicity.",
+    "diagnostic_only_groups": [
+      "diagnostic_dq8_insb12_20_native_r1",
+      "diagnostic_dq8_insb12_20_c19s"
+    ],
+    "forbidden_overlap_with_gate45_groups": [
+      "on_target_dq25_hip11",
+      "on_target_dq8_insb923_r2",
+      "on_target_dq8_insb923_r3",
+      "nontarget_dq_cpep_or_insa",
+      "hla_dr_islet_hip_or_drb4",
+      "hla_dp_islet_proinsulin"
+    ],
+    "allowed_reagent_provenance": [
+      "HUMAN_HLA_DQ8_CLONED_TCR_REPORTER",
+      "DEFERRED_PENDING_HUMAN_TCR_CLONING"
+    ],
+    "refused_reagent_provenance": [
+      "MURINE_IAG7_HYBRIDOMA_S5_9B9"
+    ],
+    "min_baseline_stimulation_index": 2.0,
+    "min_baseline_net_ifng_pg_ml": 50.0,
+    "min_single_line_flare_floor_pct": -20.0,
+    "upper_suppression_cap_pct": null,
+    "cross_blockade_signal_threshold_pct": 70.0
+  },
+  "step3b_part_b_stressed_debris_paired_requirements": {
+    "purpose": "Gated paired stressed-debris diagnostic on enrolled Gate 32 Part B donors with a mandatory stressed pan-HLA-class-II ceiling arm, antioxidant/oxidation provenance, explicit APC priming state, and HLA-DQ8-stratified Student-t reporting.",
+    "required_stressed_arms": [
+      "stressed_no_block_vehicle",
+      "stressed_islet_shield_cocktail",
+      "stressed_pan_class_ii_ceiling"
+    ],
+    "allowed_apc_priming_states": [
+      "UNSTIMULATED_APC",
+      "CYTOKINE_PRIMED_APC_FEEDFORWARD"
+    ],
+    "dq8_positive_alleles": ["DQ8", "DQ8-trans"],
+    "min_vehicle_stimulation_index": 2.0,
+    "min_vehicle_net_ifng_pg_ml": 50.0,
+    "min_stressed_pan_class_ii_suppression_pct": 70.0,
+    "min_stratum_valid_donors_for_student_t_ci": 3,
+    "flare_multiplier_above_vehicle": 1.2,
+    "si_recompute_rel_tol": 0.05,
+    "never_clamp_f_stressed_below_zero": true,
+    "require_explicit_stressed_unstimulated_baseline_when_apc_primed": true
+  }
+}

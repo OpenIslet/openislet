@@ -370,6 +370,35 @@ def compile_registry(root: Path) -> dict[str, Any]:
         == ("IIP-0092", "DEC-175", "2026-12-22", False, True),
         "Unexpected IIP-0092 evidence caveat revision in Layer 2 atlas",
     )
+    # Cross-check the IIP-0093 / DEC-176 GY-010 amendment and standalone diagnostic verification receipt
+    # while keeping AUTHORITATIVE_PUBLIC_SOURCES fixed at 16 entries.
+    gy010_rows = [
+        g for g in gy_doc["graveyard_entries"]
+        if g.get("graveyard_id") == "GRAVEYARD_010_MHC_NULL_INDIRECT_APC_BYSTANDER_BLINDSPOT"
+    ]
+    require(len(gy010_rows) == 1, "Expected exactly 1 GY-010 entry in idea_graveyard_v0.5.json")
+    gy010 = gy010_rows[0]
+    require(
+        (gy010.get("amended_by_contribution_id"), gy010.get("amended_by_decision_id"), gy010.get("amended_date_utc"))
+        == ("IIP-0093", "DEC-176", "2026-12-25"),
+        "Unexpected GY-010 amendment revision",
+    )
+    iip0093_receipt, _ = _load_json_strict(
+        root / "data/extracted/iip0093_gate32_stressed_debris_c19s_diagnostic_verification_v0.9.0.json"
+    )
+    require(
+        (
+            iip0093_receipt.get("contribution_id"),
+            iip0093_receipt.get("decision_id"),
+            iip0093_receipt.get("date_utc"),
+            iip0093_receipt.get("overall_status"),
+            iip0093_receipt.get("adjudicating"),
+            iip0093_receipt.get("trackb_atg_triggered"),
+            iip0093_receipt.get("live_odds_delta_pp"),
+        )
+        == ("IIP-0093", "DEC-176", "2026-12-25", "PASSED", False, False, 0.0),
+        "Unexpected IIP-0093 diagnostic verification receipt state",
+    )
     gate_topo = loaded["data/protocols/stage0_master_gate_topology_v0.9.1.json"]
     w6_manifest = loaded["data/protocols/wave6_canonical_arm_manifest.json"]
 
@@ -1003,10 +1032,10 @@ def compile_registry(root: Path) -> dict[str, Any]:
         "versioning": {
             "baseline_schema_version": "v0.8.0",
             "baseline_release_date": "2026-11-01",
-            "latest_iip": iip0092_caveat["contribution_id"],
-            "latest_decision": iip0092_caveat["decision_id"],
-            "draft_revision": "v0.8.0-" + iip0092_caveat["contribution_id"].replace("-", "").lower(),
-            "last_updated": iip0092_caveat["date_utc"],
+            "latest_iip": iip0093_receipt["contribution_id"],
+            "latest_decision": iip0093_receipt["decision_id"],
+            "draft_revision": "v0.8.0-" + iip0093_receipt["contribution_id"].replace("-", "").lower(),
+            "last_updated": iip0093_receipt["date_utc"],
         },
         "counts": counts,
         "design_catalog": {

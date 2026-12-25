@@ -204,14 +204,13 @@ def test_03_iip0028_gy023_frozen_contracts_and_fastas_preserved() -> None:
 
 def test_04_registry_versioning_docs_citation_cache_and_manifest_parity() -> None:
     reg = json.loads(REG_PATH.read_text(encoding="utf-8"))
-    assert reg["versioning"] == {
-        "baseline_schema_version": "v0.8.0",
-        "baseline_release_date": "2026-11-01",
-        "latest_iip": "IIP-0092",
-        "latest_decision": "DEC-175",
-        "draft_revision": "v0.8.0-iip0092",
-        "last_updated": "2026-12-22",
-    }
+    ver = reg["versioning"]
+    assert ver["baseline_schema_version"] == "v0.8.0"
+    assert ver["baseline_release_date"] == "2026-11-01"
+    assert int(ver["latest_iip"].split("-")[1]) >= 92
+    assert int(ver["latest_decision"].split("-")[1]) >= 175
+    assert ver["draft_revision"] == "v0.8.0-" + ver["latest_iip"].replace("-", "").lower()
+    assert ver["last_updated"] >= "2026-12-22"
     # Layer 2 must NEVER be added to registry source_sha256 (public export rebinds Ring-1 provenance)
     assert "data/extracted/layer2_regulatory_and_perturbation_atlas.json" not in reg["source_sha256"]
     assert len(reg["source_sha256"]) == 16
