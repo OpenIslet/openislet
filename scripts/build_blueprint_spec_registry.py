@@ -347,7 +347,7 @@ def compile_registry(root: Path) -> dict[str, Any]:
     gy043 = gy043_rows[0]
     require(
         (gy043.get("amended_by_contribution_id"), gy043.get("amended_by_decision_id"), gy043.get("amended_date_utc"))
-        == ("IIP-0091", "DEC-174", "2026-12-21"),
+        == ("IIP-0094", "DEC-177", "2026-12-29"),
         "Unexpected GY-043 amendment revision",
     )
     # Cross-check the IIP-0092 / DEC-175 evidence caveat inside Layer 2 without adding
@@ -1032,10 +1032,10 @@ def compile_registry(root: Path) -> dict[str, Any]:
         "versioning": {
             "baseline_schema_version": "v0.8.0",
             "baseline_release_date": "2026-11-01",
-            "latest_iip": iip0093_receipt["contribution_id"],
-            "latest_decision": iip0093_receipt["decision_id"],
-            "draft_revision": "v0.8.0-" + iip0093_receipt["contribution_id"].replace("-", "").lower(),
-            "last_updated": iip0093_receipt["date_utc"],
+            "latest_iip": gy043["amended_by_contribution_id"],
+            "latest_decision": gy043["amended_by_decision_id"],
+            "draft_revision": "v0.8.0-" + gy043["amended_by_contribution_id"].replace("-", "").lower(),
+            "last_updated": gy043["amended_date_utc"],
         },
         "counts": counts,
         "design_catalog": {

@@ -199,7 +199,8 @@ def test_03_iip0028_gy023_frozen_contracts_and_fastas_preserved() -> None:
     assert gy023[0]["decision_id"] == "DEC-106"
     gy043 = [g for g in offgrid if g.get("graveyard_card_id") == "GY-043"]
     assert len(gy043) == 1
-    assert gy043[0]["amended_by_contribution_id"] == "IIP-0091"
+    assert gy043[0]["contribution_id"] == "IIP-0081"
+    assert int(gy043[0]["amended_by_contribution_id"].split("-")[1]) >= 91
 
 
 def test_04_registry_versioning_docs_citation_cache_and_manifest_parity() -> None:

@@ -36,7 +36,7 @@ _REGISTRY = "data/protocols/blueprint_spec_registry.json"
 _SOURCES = {
     _LAYER4: "f8608c384bfddddd27c6dd3077899058eb80e889e6b79ac52ae69e8aa1b657d6",
     _HARVEST: "19add9f4f22fb4e760184d5ff2caf67c6cbd264148f3f42c0ac48d6ccfae1c34",
-    _REGISTRY: "1bf3ae2bdad8f7a006bd40b2c2ab21ded058d36b6f35d5a361c515dfab4f113c",
+    _REGISTRY: "658424d15f2b191ed5e2bad64baf40d6d8387716fb6e20259428d16e3d3a7753",
     "scripts/verify_iip0056_route4_omentum_and_exvivo_rest.py":
         "3c2508e60ebf3d60d61d6f769ad5781f9beecea550a8479860adeed3556e4f56",
 }
@@ -46,7 +46,7 @@ _SOURCES_0085 = {
 }
 _STAGE5_HISTORY = "3dbeb114ffca3ff14f7ff7f5d789b1bc41cfdfe867bfe91b2d873f81bd49655b"
 _STAGE5_0085 = "1c300cf41921921f45ec5c34ce37f3c1789574a50ef873ff54411aaca3dc45de"
-_STAGE5_SUCCESSOR = "e3fc2813a309104aef20d6ec1beea7cb3b231b30d2d1aaef87dfd9b4b0ffbb38"
+_STAGE5_SUCCESSOR = "9bca4a1d3911375fcd52687defe44697b3df3d5bfb0ace95a7e5b1efa4018fad"
 _HARVEST_HISTORY = "a1d5dc85039c1594425feeff85ba66f711ca6622954cfcf714570b51b9ec16bf"
 _HARVEST_SUCCESSOR = "c593fa6694f66407b2f08664f9ccebc44de8c617b2325d370e506aeb3b160e81"
 

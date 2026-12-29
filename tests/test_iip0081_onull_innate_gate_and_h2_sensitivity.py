@@ -150,7 +150,7 @@ def test_02_receipt_a10_reconciliation_h2_x_phi_sweep_and_gy043_audit() -> None:
     assert gy["gy043_severity_level"] == "WARN"
     assert len(gy["gy043_pmids"]) == 9
     assert rec["gate52_shadow_evaluator_self_tests"]["all_passed"] is True
-    assert rec["gate52_shadow_evaluator_self_tests"]["total"] >= 110
+    assert rec["gate52_shadow_evaluator_self_tests"]["total"] >= 132
     import re
     assert not re.search(r":\s*-0\.0(?:,|\s|$)", RECEIPT_PATH.read_text(encoding="utf-8"))
 
@@ -242,7 +242,7 @@ def test_registry_successor_preserves_the_entire_iip0085_catalog(tmp_path: Path)
     assert render() == raw
     version = registry["versioning"]
     assert (version["latest_iip"], version["latest_decision"], version["draft_revision"],
-            version["last_updated"]) == ("IIP-0093", "DEC-176", "v0.8.0-iip0093", "2026-12-25")
+            version["last_updated"]) == ("IIP-0094", "DEC-177", "v0.8.0-iip0094", "2026-12-29")
     added = "data/extracted/iip0086_0087_open_track_two_pathway_frontier_v0.9.1.json"
     added_digest = registry["source_sha256"].pop(added)
     assert added_digest == _sha256_file(ROOT / added)
@@ -472,3 +472,77 @@ def test_07_iip0091_complement_diagnostic_graded_hold_plate_binding_and_topology
     assert any("GATE-52_COMPLEMENT_SERUM_NOT_QUALIFIED" in v for v in ev_topo["hard_violations"])
     assert any("GATE-52_COMPLEMENT_DIAGNOSTIC_GRADED_HOLD_ACTIVE" in v for v in ev_topo["hard_violations"])
     assert any("GATE-52_COMPLEMENT_OPSONIZED_MEAN_EXCEEDS_GRADED_HOLD_OR_INVALID" in v for v in ev_topo["hard_violations"])
+
+
+def test_08_iip0094_cmv_stratum_bounds_balance_and_topology() -> None:
+    """IIP-0094 / DEC-177: Symmetric per-stratum CMV bounds (resting & primed), >=3 & >=1/3 balance, U95 watch & topology mirror."""
+    mod = _load_mod(SCRIPT_PATH, "openislet_iip0081_ci_t08")
+    topo_mod = _load_mod(TOPO_SCRIPT, "openislet_topo_iip0081_ci_t08")
+    topo = json.loads(TOPO_PATH.read_text(encoding="utf-8"))
+
+    # 1. Baseline fixture reports all 8 per-stratum CMV fields and Rationale metadata
+    base = mod.make_synthetic_valid_gate52_record(product_id="O-Null-v2", lot_id="LOT-IIP0094-OK")
+    ev_ok = mod.evaluate_gate52_onull_innate_record(base)
+    assert ev_ok["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED"
+    assert ev_ok["resting_cmv_pos_nk_mean_lysis_pct"] == pytest.approx(8.266667, abs=1e-6)
+    assert ev_ok["resting_cmv_neg_nk_mean_lysis_pct"] == pytest.approx(6.733333, abs=1e-6)
+    assert ev_ok["ifng_primed_cmv_pos_nk_mean_lysis_pct"] == pytest.approx(11.433333, abs=1e-6)
+    assert ev_ok["ifng_primed_cmv_neg_nk_mean_lysis_pct"] == pytest.approx(9.7, abs=1e-6)
+    assert ev_ok["ifng_primed_cmv_pos_nk_u95_lysis_pct"] == pytest.approx(12.530219, abs=1e-6)
+    assert ev_ok["ifng_primed_cmv_neg_nk_u95_lysis_pct"] == pytest.approx(10.472556, abs=1e-6)
+    assert ev_ok["diagnostic_warnings"] == []
+    cmv_rat = ev_ok["interpretation_limits"]["cmv_stratum_bound_rationale"]
+    assert cmv_rat["amended_by"] == "IIP-0094 / DEC-177"
+    assert cmv_rat["per_stratum_mean_max_pct"] == 15.0
+    assert cmv_rat["donor_balance_floor"]["min_cmv_pos_donors"] == 3
+    assert cmv_rat["donor_balance_floor"]["min_each_stratum_proportion"] == "1/3"
+
+    # 2. IEEE 754 exact 15.0 boundary ([14.7, 15.1, 15.2] -> raw float 15.000000000000002) passes BOTH evaluator and topology
+    ieee_rec = mod.make_synthetic_valid_gate52_record(product_id="O-Null-v2", lot_id="LOT-IIP0094-IEEE")
+    for idx, val in enumerate((14.7, 15.1, 15.2)):
+        ieee_rec["nk_cytotoxicity"]["donors"][idx]["ifng_primed_lysis_pct"] = val
+    for idx in range(3, 6):
+        ieee_rec["nk_cytotoxicity"]["donors"][idx]["ifng_primed_lysis_pct"] = 10.0
+    mp, u95p = mod._empirical_mean_and_u95([14.7, 15.1, 15.2, 10.0, 10.0, 10.0])
+    ieee_rec["nk_cytotoxicity"]["ifng_primed_arm"] = {"mean_lysis_pct": round(mp, 4), "u95_lysis_pct": round(u95p, 4)}
+    ieee_rec["reportable_stratifications"]["cmv_serostatus_lysis_pct"] = {"CMV_POS": 15.0, "CMV_NEG": 10.0}
+    ev_ieee = mod.evaluate_gate52_onull_innate_record(ieee_rec)
+    assert ev_ieee["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED"
+    assert ev_ieee["ifng_primed_cmv_pos_nk_mean_lysis_pct"] == 15.0
+
+    req = topo_mod.compute_required_gates(topo, arm_code="Open-N", route_id="R2-Open")["required_gates"]
+    wrapped_ieee = dict(ev_ieee)
+    wrapped_ieee["authority_scope"] = "COMPONENT_QUALIFICATION_ONLY"
+    wrapped_ieee["evidence_tier"] = "AUTHENTICATED_ARCHIVED_WETLAB"
+    wrapped_ieee["archive_sha256"] = hashlib.sha256(b"iip0094-ieee").hexdigest()
+    wrapped_ieee["bank_id"] = "BANK-O-Null-v2"
+    recs_ieee = [topo_mod._mk_gate_receipt(g, "LOT-IIP0094-IEEE", "O-Null-v2", route_id="R2-Open") for g in req if g != "GATE-52"]
+    recs_ieee.append(wrapped_ieee)
+    ev_topo_ieee = topo_mod.evaluate_release_bundle(
+        {"lot_id": "LOT-IIP0094-IEEE", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "bank_id": "BANK-O-Null-v2", "gate_receipts": recs_ieee},
+        topo,
+    )
+    assert ev_topo_ieee["shadow_bundle_consistent"] is True, ev_topo_ieee["hard_violations"]
+
+    # 3. Forged PASS receipt in topology with stratum >15%, <1/3 balance, or weighted-mean mismatch fails closed
+    forged = dict(ev_ok)
+    forged["authority_scope"] = "COMPONENT_QUALIFICATION_ONLY"
+    forged["evidence_tier"] = "AUTHENTICATED_ARCHIVED_WETLAB"
+    forged["archive_sha256"] = hashlib.sha256(b"iip0094-forged").hexdigest()
+    forged["bank_id"] = "BANK-O-Null-v2"
+    forged["nk_donors_verified"] = 10
+    forged["nk_cmv_pos_donors"] = 3
+    forged["nk_cmv_neg_donors"] = 7
+    forged["ifng_primed_cmv_pos_nk_mean_lysis_pct"] = 22.0
+    forged["resting_cmv_neg_nk_mean_lysis_pct"] = 16.5
+    recs_f = [topo_mod._mk_gate_receipt(g, "LOT-IIP0094-OK", "O-Null-v2", route_id="R2-Open") for g in req if g != "GATE-52"]
+    recs_f.append(forged)
+    ev_topo_f = topo_mod.evaluate_release_bundle(
+        {"lot_id": "LOT-IIP0094-OK", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "bank_id": "BANK-O-Null-v2", "gate_receipts": recs_f},
+        topo,
+    )
+    assert ev_topo_f["shadow_bundle_consistent"] is False
+    assert any("GATE-52_NK_CMV_POS_PROPORTION_BELOW_ONE_THIRD_FLOOR" in v for v in ev_topo_f["hard_violations"])
+    assert any("GATE-52_IFNG_PRIMED_CMV_POS_MEAN_EXCEEDS_LIMIT_OR_INVALID" in v for v in ev_topo_f["hard_violations"])
+    assert any("GATE-52_RESTING_CMV_NEG_MEAN_EXCEEDS_LIMIT_OR_INVALID" in v for v in ev_topo_f["hard_violations"])
+    assert any("GATE-52_IFNG_PRIMED_CMV_WEIGHTED_MEAN_MISMATCH" in v for v in ev_topo_f["hard_violations"])

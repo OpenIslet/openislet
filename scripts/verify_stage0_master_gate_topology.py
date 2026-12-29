@@ -1303,25 +1303,36 @@ def _validate_track2_gate_fields(
         donor_counts: dict[str, int] = {}
         for cnt_k, min_v in (
             ("nk_donors_verified", 6),
-            ("nk_cmv_pos_donors", 2),
-            ("nk_cmv_neg_donors", 2),
+            ("nk_cmv_pos_donors", 3),
+            ("nk_cmv_neg_donors", 3),
             ("phagocytosis_donors_verified", 3),
         ):
             cv = rec.get(cnt_k)
+            if _is_strict_int(cv) and cv >= 0:
+                donor_counts[cnt_k] = cv
             if not _is_strict_int(cv) or cv < min_v:
                 errs.append(f"{tag}_{cnt_k.upper()}_BELOW_MINIMUM ({cv!r} < {min_v})")
-            else:
-                donor_counts[cnt_k] = cv
         if (
             "nk_donors_verified" in donor_counts
             and "nk_cmv_pos_donors" in donor_counts
             and "nk_cmv_neg_donors" in donor_counts
-            and donor_counts["nk_cmv_pos_donors"] + donor_counts["nk_cmv_neg_donors"] != donor_counts["nk_donors_verified"]
         ):
-            errs.append(
-                f"{tag}_NK_CMV_DONOR_SUM_MISMATCH "
-                f"({donor_counts['nk_cmv_pos_donors']}+{donor_counts['nk_cmv_neg_donors']}!={donor_counts['nk_donors_verified']})"
-            )
+            if donor_counts["nk_cmv_pos_donors"] + donor_counts["nk_cmv_neg_donors"] != donor_counts["nk_donors_verified"]:
+                errs.append(
+                    f"{tag}_NK_CMV_DONOR_SUM_MISMATCH "
+                    f"({donor_counts['nk_cmv_pos_donors']}+{donor_counts['nk_cmv_neg_donors']}!={donor_counts['nk_donors_verified']})"
+                )
+            elif donor_counts["nk_donors_verified"] > 0:
+                if 3 * donor_counts["nk_cmv_pos_donors"] < donor_counts["nk_donors_verified"]:
+                    errs.append(
+                        f"{tag}_NK_CMV_POS_PROPORTION_BELOW_ONE_THIRD_FLOOR "
+                        f"({donor_counts['nk_cmv_pos_donors']}/{donor_counts['nk_donors_verified']} < 1/3)"
+                    )
+                if 3 * donor_counts["nk_cmv_neg_donors"] < donor_counts["nk_donors_verified"]:
+                    errs.append(
+                        f"{tag}_NK_CMV_NEG_PROPORTION_BELOW_ONE_THIRD_FLOOR "
+                        f"({donor_counts['nk_cmv_neg_donors']}/{donor_counts['nk_donors_verified']} < 1/3)"
+                    )
 
         for pt_k, u95_k, max_pt, max_u95, lbl in (
             ("resting_nk_mean_lysis_pct", "resting_nk_u95_lysis_pct", 15.0, 20.0, "RESTING_NK"),
@@ -1330,12 +1341,43 @@ def _validate_track2_gate_fields(
         ):
             pv = rec.get(pt_k)
             uv = rec.get(u95_k)
-            if not _is_finite_real(pv) or not (0.0 <= float(pv) <= max_pt):
+            if not _is_finite_real(pv) or not (0.0 <= float(pv) <= max_pt + 1e-9):
                 errs.append(f"{tag}_{lbl}_MEAN_EXCEEDS_LIMIT_OR_INVALID ({pv!r} > {max_pt})")
-            if not _is_finite_real(uv) or not (0.0 <= float(uv) <= max_u95):
+            if not _is_finite_real(uv) or not (0.0 <= float(uv) <= max_u95 + 1e-9):
                 errs.append(f"{tag}_{lbl}_U95_EXCEEDS_LIMIT_OR_INVALID ({uv!r} > {max_u95})")
             if _is_finite_real(pv) and _is_finite_real(uv) and float(uv) + 1e-9 < float(pv):
                 errs.append(f"{tag}_{lbl}_INVERTED_U95_LT_MEAN ({uv!r} < {pv!r})")
+
+        # IIP-0094 / DEC-177: Mirror symmetric per-stratum CMV NK-lysis mean <= 15.0% and weighted-mean consistency
+        for pos_k, neg_k, pool_k, arm_lbl in (
+            ("resting_cmv_pos_nk_mean_lysis_pct", "resting_cmv_neg_nk_mean_lysis_pct", "resting_nk_mean_lysis_pct", "RESTING"),
+            ("ifng_primed_cmv_pos_nk_mean_lysis_pct", "ifng_primed_cmv_neg_nk_mean_lysis_pct", "ifng_primed_nk_mean_lysis_pct", "IFNG_PRIMED"),
+        ):
+            vp = rec.get(pos_k)
+            vn = rec.get(neg_k)
+            if not _is_finite_real(vp) or not (0.0 <= float(vp) <= 15.0 + 1e-9):
+                errs.append(f"{tag}_{arm_lbl}_CMV_POS_MEAN_EXCEEDS_LIMIT_OR_INVALID ({vp!r} > 15.0)")
+            if not _is_finite_real(vn) or not (0.0 <= float(vn) <= 15.0 + 1e-9):
+                errs.append(f"{tag}_{arm_lbl}_CMV_NEG_MEAN_EXCEEDS_LIMIT_OR_INVALID ({vn!r} > 15.0)")
+            vpool = rec.get(pool_k)
+            if (
+                _is_finite_real(vp)
+                and _is_finite_real(vn)
+                and _is_finite_real(vpool)
+                and "nk_donors_verified" in donor_counts
+                and "nk_cmv_pos_donors" in donor_counts
+                and "nk_cmv_neg_donors" in donor_counts
+                and donor_counts["nk_donors_verified"] > 0
+                and donor_counts["nk_cmv_pos_donors"] + donor_counts["nk_cmv_neg_donors"] == donor_counts["nk_donors_verified"]
+            ):
+                weighted = (
+                    donor_counts["nk_cmv_pos_donors"] * float(vp)
+                    + donor_counts["nk_cmv_neg_donors"] * float(vn)
+                ) / donor_counts["nk_donors_verified"]
+                if abs(weighted - float(vpool)) > 0.15 + 1e-9:
+                    errs.append(
+                        f"{tag}_{arm_lbl}_CMV_WEIGHTED_MEAN_MISMATCH (weighted={weighted:.2f} vs pooled={float(vpool):.2f})"
+                    )
 
         pos_ctrl = rec.get("positive_control_nk_lysis_pct")
         if not _is_finite_real(pos_ctrl) or not (30.0 <= float(pos_ctrl) <= 100.0):
@@ -3861,8 +3903,16 @@ def _mk_gate_receipt(
         rec["nk_cmv_neg_donors"] = 3
         rec["resting_nk_mean_lysis_pct"] = 7.5
         rec["resting_nk_u95_lysis_pct"] = 11.2
+        rec["resting_cmv_pos_nk_mean_lysis_pct"] = 8.266667
+        rec["resting_cmv_neg_nk_mean_lysis_pct"] = 6.733333
+        rec["resting_cmv_pos_nk_u95_lysis_pct"] = 9.618858
+        rec["resting_cmv_neg_nk_u95_lysis_pct"] = 7.24837
         rec["ifng_primed_nk_mean_lysis_pct"] = 10.6
         rec["ifng_primed_nk_u95_lysis_pct"] = 14.9
+        rec["ifng_primed_cmv_pos_nk_mean_lysis_pct"] = 11.433333
+        rec["ifng_primed_cmv_neg_nk_mean_lysis_pct"] = 9.7
+        rec["ifng_primed_cmv_pos_nk_u95_lysis_pct"] = 12.530219
+        rec["ifng_primed_cmv_neg_nk_u95_lysis_pct"] = 10.472556
         rec["phagocytosis_donors_verified"] = 3
         rec["phagocytosis_mean_pct"] = 4.2
         rec["phagocytosis_u95_pct"] = 7.8
@@ -4550,6 +4600,8 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
             r["complement_serum_qualified"] = False
             r["complement_diagnostic_graded_hold"] = True
             r["complement_opsonized_phagocytosis_mean_pct"] = 18.0
+            r["ifng_primed_cmv_pos_nk_mean_lysis_pct"] = 22.0
+            r["resting_cmv_neg_nk_mean_lysis_pct"] = 17.5
             r.pop("gy043_auto_revoked", None)
     ev_n_bad52 = evaluate_release_bundle(
         {"lot_id": "LOT-N-BAD52", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "bank_id": "BANK-O-Null-v2", "gate_receipts": n_bad_g52_recs},
@@ -4563,6 +4615,19 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
             r["nk_cmv_neg_donors"] = 2
     ev_n_cmv52 = evaluate_release_bundle(
         {"lot_id": "LOT-N-CMV52", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "bank_id": "BANK-O-Null-v2", "gate_receipts": n_cmv_bad52_recs},
+        topology,
+    )
+    n_cmv_prop52_recs = [_mk_gate_receipt(g, "LOT-N-PROP52", "O-Null-v2", route_id="R2-Open") for g in req_n_g52]
+    for r in n_cmv_prop52_recs:
+        if r["gate_id"] == "GATE-52":
+            r["nk_donors_verified"] = 10
+            r["nk_cmv_pos_donors"] = 3
+            r["nk_cmv_neg_donors"] = 7
+            r["ifng_primed_cmv_pos_nk_mean_lysis_pct"] = 14.0
+            r["ifng_primed_cmv_neg_nk_mean_lysis_pct"] = 14.0
+            r["ifng_primed_nk_mean_lysis_pct"] = 5.0
+    ev_n_prop52 = evaluate_release_bundle(
+        {"lot_id": "LOT-N-PROP52", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "bank_id": "BANK-O-Null-v2", "gate_receipts": n_cmv_prop52_recs},
         topology,
     )
     s_forb_g52_recs = [_mk_gate_receipt(g, "LOT-S-FORB52", "D-Open-v2", route_id="R4-Open") for g in req_s_open]
@@ -4581,6 +4646,8 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         and any("GATE-52_PHAGOCYTOSIS_NONWAIVABLE_NOT_TRUE" in v for v in ev_n_bad52["hard_violations"])
         and any("GATE-52_NK_DONORS_VERIFIED_BELOW_MINIMUM" in v for v in ev_n_bad52["hard_violations"])
         and any("GATE-52_IFNG_PRIMED_NK_MEAN_EXCEEDS_LIMIT_OR_INVALID" in v for v in ev_n_bad52["hard_violations"])
+        and any("GATE-52_IFNG_PRIMED_CMV_POS_MEAN_EXCEEDS_LIMIT_OR_INVALID" in v for v in ev_n_bad52["hard_violations"])
+        and any("GATE-52_RESTING_CMV_NEG_MEAN_EXCEEDS_LIMIT_OR_INVALID" in v for v in ev_n_bad52["hard_violations"])
         and any("GATE-52_RESIDUAL_SURFACE_HLA_ABC_PCT_NOT_B2M_NULL" in v for v in ev_n_bad52["hard_violations"])
         and any("GATE-52_REPORTABLE_STRATIFICATIONS_INCOMPLETE" in v for v in ev_n_bad52["hard_violations"])
         and any("CONTAINS_FAIL_REASONS" in v for v in ev_n_bad52["hard_violations"])
@@ -4594,6 +4661,10 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         and any("GATE-52_COMPLEMENT_OPSONIZED_MEAN_EXCEEDS_GRADED_HOLD_OR_INVALID" in v for v in ev_n_bad52["hard_violations"])
         and (not ev_n_cmv52["shadow_bundle_consistent"])
         and any("GATE-52_NK_CMV_DONOR_SUM_MISMATCH" in v for v in ev_n_cmv52["hard_violations"])
+        and any("GATE-52_NK_CMV_POS_DONORS_BELOW_MINIMUM" in v for v in ev_n_cmv52["hard_violations"])
+        and (not ev_n_prop52["shadow_bundle_consistent"])
+        and any("GATE-52_NK_CMV_POS_PROPORTION_BELOW_ONE_THIRD_FLOOR" in v for v in ev_n_prop52["hard_violations"])
+        and any("GATE-52_IFNG_PRIMED_CMV_WEIGHTED_MEAN_MISMATCH" in v for v in ev_n_prop52["hard_violations"])
         and (not ev_s_forb52["shadow_bundle_consistent"])
         and any("FORBIDDEN_GATE_FOR_ARM_Open-S: GATE-52" in v for v in ev_s_forb52["hard_violations"]),
     )

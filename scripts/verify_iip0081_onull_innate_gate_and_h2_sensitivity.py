@@ -77,13 +77,13 @@ DEFAULT_RECEIPT_REL = "data/extracted/iip0081_onull_innate_gate_and_h2_sensitivi
 
 # The archived v0.9.1 receipt stays byte-for-byte intact. The current
 # replay also records held identity, interpretation limits and extra checks.
-# DEC-176 updates four version fields and GY-010 (and DEC-175/174/173/171 updated the frontier,
-# reconciled CEG v1, and GY-043 amendment pins) since DEC-169. The regression suite reconstructs that predecessor byte for byte.
-CURRENT_REGISTRY_SHA256 = "1bf3ae2bdad8f7a006bd40b2c2ab21ded058d36b6f35d5a361c515dfab4f113c"
+# DEC-177 updates four version fields and GY-043 (and DEC-176/175/174/173/171 updated GY-010, the frontier,
+# reconciled CEG v1, and prior GY-043 amendment pins) since DEC-169. The regression suite reconstructs that predecessor byte for byte.
+CURRENT_REGISTRY_SHA256 = "658424d15f2b191ed5e2bad64baf40d6d8387716fb6e20259428d16e3d3a7753"
 ARCHIVED_RANKER_SHA256 = "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85"
 CURRENT_RANKER_SHA256 = "33da037ac21e7bc9db8755fa3a0e245878eba5974eb76477ab952b72aaa96124"
 ARCHIVED_RECEIPT_SHA256 = "50e25965998828573a724bff41dbc80956642998fb0f9e4eadc4f13924e0623a"
-CURRENT_RECEIPT_SHA256 = "8dc31a8673965678e40435db9a473f67bb3885d4207c17bb165314331cad9f97"
+CURRENT_RECEIPT_SHA256 = "183a682c6c0bd2cd0a1cdf4267bc14fe0948107ba50676abebf6119c17330f57"
 
 FROZEN_SHA256_PINS: Dict[str, str] = {
     "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
@@ -125,8 +125,10 @@ REQUIRED_CMV_STRATA = ("CMV_POS", "CMV_NEG")
 MAX_NK_LYSIS_POINT_PCT = 15.0
 MAX_NK_LYSIS_U95_PCT = 20.0
 MIN_NK_DONORS = 6
-MIN_CMV_POS_DONORS = 2
-MIN_CMV_NEG_DONORS = 2
+MIN_CMV_POS_DONORS = 3
+MIN_CMV_NEG_DONORS = 3
+MIN_CMV_STRATUM_PROPORTION_NUMERATOR = 1
+MIN_CMV_STRATUM_PROPORTION_DENOMINATOR = 3
 MAX_PHAGO_POINT_PCT = 10.0
 MAX_PHAGO_U95_PCT = 15.0
 MIN_PHAGO_DONORS = 3
@@ -188,6 +190,41 @@ def _interpretation_limits() -> Dict[str, Any]:
             ),
             "complement_endpoint_mode": "DIAGNOSTIC_GRADED_HOLD_NON_AUTHORIZING",
             "amended_by": "IIP-0091 / DEC-174",
+        },
+        "cmv_stratum_bound_rationale": {
+            "per_stratum_mean_max_pct": MAX_NK_LYSIS_POINT_PCT,
+            "arms_enforced": ["resting_arm", "ifng_primed_arm"],
+            "strata_enforced": ["CMV_POS", "CMV_NEG"],
+            "donor_balance_floor": {
+                "min_cmv_pos_donors": MIN_CMV_POS_DONORS,
+                "min_cmv_neg_donors": MIN_CMV_NEG_DONORS,
+                "min_each_stratum_proportion": f"{MIN_CMV_STRATUM_PROPORTION_NUMERATOR}/{MIN_CMV_STRATUM_PROPORTION_DENOMINATOR}",
+            },
+            "biological_basis": (
+                "Primary texts (Chimienti 2022 PMID:36170817; Zhang 2025 PMID:39368806) proved CMV+ adaptive NKG2C+ escape "
+                "specifically against HLA-E+ targets, whereas uncloaked B2M-/- targets faced active lysis by both 2Adom and "
+                "2Cdom donors. Because cloak-free Open-N carries zero surface HLA-E, CMV serostatus remodels missing-self NK "
+                "repertoires bidirectionally (NKG2A+ vs self-KIR+/adaptive subsets), motivating symmetric two-sided bounding "
+                "of both CMV_POS and CMV_NEG strata across resting and IFN-gamma-primed arms."
+            ),
+            "per_stratum_u95_policy": (
+                "Empirical per-stratum Student-t U95 is computed and reported across all four arm x stratum combinations; "
+                "values > 20.0% emit non-failing diagnostic_warnings (DIAGNOSTIC_WATCH_NK_*_STRATUM_U95_EXCEEDS_20.0PCT), "
+                "while any blocking per-stratum U95 cutoff is deferred pending Stage-0 empirical variance because df=2 has "
+                "t/sqrt(3)=1.6859, 27.1% skewed coverage, and 45-59% false-reject/hold rates on clean n=3+3 lots at SD=5-6%."
+            ),
+            "residual_within_stratum_heterogeneity_disclosure": (
+                "Enforcing per-stratum mean <= 15.0% without a blocking per-stratum U95 closes cross-stratum dilution at any "
+                "roster size n, but still allows within-stratum outliers or Zhang-2025 50%-bimodal subclusters to clear with a "
+                "diagnostic warning (e.g., n=3 [29, 8, 8] -> mean 15.0%, U95 35.44%; n=6 [24, 24, 24, 6, 6, 6] -> mean 15.0%, "
+                "U95 23.11%); reassess once empirical Stage-0 per-donor distributions exist."
+            ),
+            "prelab_recalibration_policy": (
+                "Stated revisable pre-lab engineering bound carried over from the pooled 15.0% NK lysis ceiling; recalibrate "
+                "per-stratum thresholds, U95 disposition, and/or donor floors via follow-on IIP once empirical Stage-0 "
+                "per-donor CMV-stratified Open-N distributions exist."
+            ),
+            "amended_by": "IIP-0094 / DEC-177",
         },
     }
 
@@ -763,6 +800,7 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
     """
     fail_reasons: List[str] = []
     hold_reasons: List[str] = []
+    diagnostic_warnings: List[str] = []
 
     if not isinstance(record, Mapping):
         return {
@@ -803,18 +841,29 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
         if wk in record and record[wk] is not False:
             fail_reasons.append(f"FAIL_TOPLEVEL_WAIVER_FORBIDDEN_OR_INVALID_TYPE ({wk}={record[wk]!r})")
 
-    # 2. Primary human NK cytotoxicity panel (n >= 6 unique CMV-serotyped donors; >= 2 CMV+, >= 2 CMV-; resting + IFN-gamma primed)
+    # 2. Primary human NK cytotoxicity panel (n >= 6 unique CMV-serotyped donors; >= 3 CMV+, >= 3 CMV-,
+    #    each >= 1/3 of roster; resting + IFN-gamma primed pooled and per-stratum CMV mean <= 15.0%)
     nk = record.get("nk_cytotoxicity")
     nk_plate_id: Any = None
     nk_donor_count = 0
     cmv_pos_count = 0
     cmv_neg_count = 0
+    cmv_pos_rest_vals: List[float] = []
+    cmv_neg_rest_vals: List[float] = []
     cmv_pos_primed_vals: List[float] = []
     cmv_neg_primed_vals: List[float] = []
     r_pt: Optional[float] = None
     r_u95: Optional[float] = None
     p_pt: Optional[float] = None
     p_u95: Optional[float] = None
+    r_cmv_pos_pt: Optional[float] = None
+    r_cmv_neg_pt: Optional[float] = None
+    r_cmv_pos_u95: Optional[float] = None
+    r_cmv_neg_u95: Optional[float] = None
+    p_cmv_pos_pt: Optional[float] = None
+    p_cmv_neg_pt: Optional[float] = None
+    p_cmv_pos_u95: Optional[float] = None
+    p_cmv_neg_u95: Optional[float] = None
     if not isinstance(nk, Mapping):
         hold_reasons.append("HOLD_MISSING_NK_CYTOTOXICITY_BLOCK")
     else:
@@ -867,7 +916,12 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
                     else:
                         vf = float(val)
                         bucket.append(vf)
-                        if arm_k == "ifng_primed_lysis_pct":
+                        if arm_k == "resting_lysis_pct":
+                            if cmv == "CMV_POS":
+                                cmv_pos_rest_vals.append(vf)
+                            elif cmv == "CMV_NEG":
+                                cmv_neg_rest_vals.append(vf)
+                        elif arm_k == "ifng_primed_lysis_pct":
                             if cmv == "CMV_POS":
                                 cmv_pos_primed_vals.append(vf)
                             elif cmv == "CMV_NEG":
@@ -879,6 +933,15 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
                 hold_reasons.append(f"HOLD_NK_INSUFFICIENT_CMV_POS_DONORS ({cmv_pos_count} < {MIN_CMV_POS_DONORS})")
             if cmv_neg_count < MIN_CMV_NEG_DONORS:
                 hold_reasons.append(f"HOLD_NK_INSUFFICIENT_CMV_NEG_DONORS ({cmv_neg_count} < {MIN_CMV_NEG_DONORS})")
+            if nk_donor_count > 0:
+                if MIN_CMV_STRATUM_PROPORTION_DENOMINATOR * cmv_pos_count < MIN_CMV_STRATUM_PROPORTION_NUMERATOR * nk_donor_count:
+                    hold_reasons.append(
+                        f"HOLD_NK_CMV_POS_PROPORTION_BELOW_ONE_THIRD ({cmv_pos_count}/{nk_donor_count} < 1/3)"
+                    )
+                if MIN_CMV_STRATUM_PROPORTION_DENOMINATOR * cmv_neg_count < MIN_CMV_STRATUM_PROPORTION_NUMERATOR * nk_donor_count:
+                    hold_reasons.append(
+                        f"HOLD_NK_CMV_NEG_PROPORTION_BELOW_ONE_THIRD ({cmv_neg_count}/{nk_donor_count} < 1/3)"
+                    )
 
         resting = nk.get("resting_arm")
         r_pt = None
@@ -923,6 +986,42 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
                 fail_reasons.append(f"FAIL_NK_IFNG_PRIMED_EMPIRICAL_U95_EXCEEDS_{MAX_NK_LYSIS_U95_PCT:.1f}PCT ({emp_p_u95:.2f}%)")
             if p_u95 is not None and p_u95 + 0.15 < emp_p_u95:
                 fail_reasons.append(f"FAIL_NK_IFNG_PRIMED_REPORTED_U95_BELOW_EMPIRICAL_T95 (reported={p_u95:.2f} vs empirical={emp_p_u95:.2f})")
+
+        # IIP-0094 / DEC-177: Symmetric two-sided per-stratum CMV empirical mean <= 15.0%
+        # across both resting and IFN-gamma-primed arms (enforced at expected_count >= 1 so
+        # underpowered or partial-missing rosters never downgrade a stratum breach to HOLD).
+        def _eval_cmv_stratum(
+            vals: List[float], expected_count: int, arm_tag: str, stratum_tag: str
+        ) -> Tuple[Optional[float], Optional[float]]:
+            if expected_count <= 0 or not vals:
+                return None, None
+            if len(vals) == expected_count:
+                raw_mean = sum(vals) / expected_count
+                mean_rounded = round(raw_mean, 6) + 0.0
+                if raw_mean > MAX_NK_LYSIS_POINT_PCT + 1e-9:
+                    fail_reasons.append(
+                        f"FAIL_NK_{arm_tag}_{stratum_tag}_EMPIRICAL_MEAN_EXCEEDS_{MAX_NK_LYSIS_POINT_PCT:.1f}PCT ({raw_mean:.2f}%)"
+                    )
+                u95_rounded: Optional[float] = None
+                if expected_count >= 2:
+                    _, raw_u95 = _empirical_mean_and_u95(vals)
+                    u95_rounded = round(raw_u95, 6) + 0.0
+                    if raw_u95 > MAX_NK_LYSIS_U95_PCT + 1e-9:
+                        diagnostic_warnings.append(
+                            f"DIAGNOSTIC_WATCH_NK_{arm_tag}_{stratum_tag}_STRATUM_U95_EXCEEDS_{MAX_NK_LYSIS_U95_PCT:.1f}PCT"
+                        )
+                return mean_rounded, u95_rounded
+            min_possible_mean = sum(vals) / expected_count
+            if min_possible_mean > MAX_NK_LYSIS_POINT_PCT + 1e-9:
+                fail_reasons.append(
+                    f"FAIL_NK_{arm_tag}_{stratum_tag}_MIN_POSSIBLE_MEAN_EXCEEDS_{MAX_NK_LYSIS_POINT_PCT:.1f}PCT ({min_possible_mean:.2f}%)"
+                )
+            return None, None
+
+        r_cmv_pos_pt, r_cmv_pos_u95 = _eval_cmv_stratum(cmv_pos_rest_vals, cmv_pos_count, "RESTING", "CMV_POS")
+        r_cmv_neg_pt, r_cmv_neg_u95 = _eval_cmv_stratum(cmv_neg_rest_vals, cmv_neg_count, "RESTING", "CMV_NEG")
+        p_cmv_pos_pt, p_cmv_pos_u95 = _eval_cmv_stratum(cmv_pos_primed_vals, cmv_pos_count, "IFNG_PRIMED", "CMV_POS")
+        p_cmv_neg_pt, p_cmv_neg_u95 = _eval_cmv_stratum(cmv_neg_primed_vals, cmv_neg_count, "IFNG_PRIMED", "CMV_NEG")
 
     # 3. Strictly non-waivable primary human macrophage phagocytosis (same physical lot, n >= 3 unique donors)
     phago = record.get("macrophage_phagocytosis")
@@ -1025,10 +1124,10 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
     #     Mandatory diagnostic, graded HOLD, non-authorizing: same lot, same macrophage plate_id,
     #     same macrophage donor panel, qualified NHS (CH50/AH50/anti-HLA/non-HLA) + HIS control + C3b/iC3b flow.
     comp = record.get("complement_phagocytosis_diagnostic")
-    diagnostic_warnings: List[str] = []
     comp_serum_qualified = False
     comp_complete = False
     comp_graded_hold = False
+    comp_watch_flagged = False
     comp_status = "HOLD_INCOMPLETE_OR_UNQUALIFIED_SERUM"
     comp_mean_val: Optional[float] = None
     comp_u95_val: Optional[float] = None
@@ -1278,6 +1377,7 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
                 f"HOLD_COMPLEMENT_DIAGNOSTIC_NHS_MINUS_HIS_INCREMENT_ABOVE_{COMPLEMENT_GRADED_HOLD_NHS_MINUS_HIS_PP:.1f}PP (+{comp_nhs_minus_his_delta:.2f} pp)"
             )
         if not comp_graded_hold and eff_c_mean is not None and eff_c_mean > COMPLEMENT_WATCH_MEAN_PCT + 1e-9:
+            comp_watch_flagged = True
             diagnostic_warnings.append("DIAGNOSTIC_WATCH_COMPLEMENT_OPSONIZED_MEAN_5_TO_10PCT")
 
         comp_complete = len(fail_reasons) == comp_fail_before and non_graded_comp_holds == 0
@@ -1287,7 +1387,7 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
             comp_status = "GRADED_HOLD_COMPLEMENT_ELEVATED"
         elif non_graded_comp_holds > 0:
             comp_status = "HOLD_INCOMPLETE_OR_UNQUALIFIED_SERUM"
-        elif diagnostic_warnings:
+        elif comp_watch_flagged:
             comp_status = "DIAGNOSTIC_WATCH_5_TO_10PCT"
         else:
             comp_status = "DIAGNOSTIC_CLEAR"
@@ -1394,18 +1494,53 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
 
         cmv_sub = strat.get("cmv_serostatus_lysis_pct")
         if isinstance(cmv_sub, Mapping):
-            if cmv_pos_primed_vals and "CMV_POS" in cmv_sub and _is_finite_real(cmv_sub["CMV_POS"]):
+            # IIP-0094 / DEC-177: Enforce <= 15.0% unconditionally on reported CMV strata even when donors are absent.
+            for rk in REQUIRED_CMV_STRATA:
+                if rk in cmv_sub and _is_finite_real(cmv_sub[rk]):
+                    rep_v = float(cmv_sub[rk])
+                    if 0.0 <= rep_v <= 100.0 and rep_v > MAX_NK_LYSIS_POINT_PCT + 1e-9:
+                        fail_reasons.append(
+                            f"FAIL_{rk}_STRATUM_EXCEEDS_{MAX_NK_LYSIS_POINT_PCT:.1f}PCT (reported={rep_v:.2f}%)"
+                        )
+            if cmv_pos_primed_vals and len(cmv_pos_primed_vals) == cmv_pos_count and "CMV_POS" in cmv_sub and _is_finite_real(cmv_sub["CMV_POS"]):
                 emp_cmv_pos = sum(cmv_pos_primed_vals) / len(cmv_pos_primed_vals)
                 if abs(float(cmv_sub["CMV_POS"]) - emp_cmv_pos) > 0.15:
                     fail_reasons.append(
                         f"FAIL_CMV_POS_STRATUM_DISAGREES_WITH_DONORS (reported={float(cmv_sub['CMV_POS']):.2f} vs empirical={emp_cmv_pos:.2f})"
                     )
-            if cmv_neg_primed_vals and "CMV_NEG" in cmv_sub and _is_finite_real(cmv_sub["CMV_NEG"]):
+            if cmv_neg_primed_vals and len(cmv_neg_primed_vals) == cmv_neg_count and "CMV_NEG" in cmv_sub and _is_finite_real(cmv_sub["CMV_NEG"]):
                 emp_cmv_neg = sum(cmv_neg_primed_vals) / len(cmv_neg_primed_vals)
                 if abs(float(cmv_sub["CMV_NEG"]) - emp_cmv_neg) > 0.15:
                     fail_reasons.append(
                         f"FAIL_CMV_NEG_STRATUM_DISAGREES_WITH_DONORS (reported={float(cmv_sub['CMV_NEG']):.2f} vs empirical={emp_cmv_neg:.2f})"
                     )
+
+        # Optional reported resting CMV summary: if supplied, validate strictly against [0, 15.0] and empirical resting donors.
+        cmv_rest_sub = strat.get("cmv_serostatus_resting_lysis_pct")
+        if cmv_rest_sub is not None:
+            if not isinstance(cmv_rest_sub, Mapping):
+                fail_reasons.append("FAIL_INVALID_STRATIFICATION_CMV_RESTING_STRATA_NOT_MAPPING")
+            else:
+                for rk, emp_vals, exp_cnt in (
+                    ("CMV_POS", cmv_pos_rest_vals, cmv_pos_count),
+                    ("CMV_NEG", cmv_neg_rest_vals, cmv_neg_count),
+                ):
+                    if rk not in cmv_rest_sub or cmv_rest_sub[rk] is None:
+                        fail_reasons.append(f"FAIL_INVALID_STRATIFICATION_CMV_RESTING_STRATA_MISSING_{rk}")
+                    elif not _is_finite_real(cmv_rest_sub[rk]) or not (0.0 <= float(cmv_rest_sub[rk]) <= 100.0):
+                        fail_reasons.append(f"FAIL_INVALID_STRATIFICATION_CMV_RESTING_STRATA_{rk}")
+                    else:
+                        rv = float(cmv_rest_sub[rk])
+                        if rv > MAX_NK_LYSIS_POINT_PCT + 1e-9:
+                            fail_reasons.append(
+                                f"FAIL_RESTING_{rk}_STRATUM_EXCEEDS_{MAX_NK_LYSIS_POINT_PCT:.1f}PCT (reported={rv:.2f}%)"
+                            )
+                        if emp_vals and len(emp_vals) == exp_cnt:
+                            emp_r_s = sum(emp_vals) / len(emp_vals)
+                            if abs(rv - emp_r_s) > 0.15:
+                                fail_reasons.append(
+                                    f"FAIL_RESTING_{rk}_STRATUM_DISAGREES_WITH_DONORS (reported={rv:.2f} vs empirical={emp_r_s:.2f})"
+                                )
 
         act_flow = strat.get("activating_ligand_flow_panel")
         if not isinstance(act_flow, Mapping):
@@ -1460,8 +1595,16 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
         "nk_cmv_neg_donors": cmv_neg_count,
         "resting_nk_mean_lysis_pct": r_pt,
         "resting_nk_u95_lysis_pct": r_u95,
+        "resting_cmv_pos_nk_mean_lysis_pct": r_cmv_pos_pt,
+        "resting_cmv_neg_nk_mean_lysis_pct": r_cmv_neg_pt,
+        "resting_cmv_pos_nk_u95_lysis_pct": r_cmv_pos_u95,
+        "resting_cmv_neg_nk_u95_lysis_pct": r_cmv_neg_u95,
         "ifng_primed_nk_mean_lysis_pct": p_pt,
         "ifng_primed_nk_u95_lysis_pct": p_u95,
+        "ifng_primed_cmv_pos_nk_mean_lysis_pct": p_cmv_pos_pt,
+        "ifng_primed_cmv_neg_nk_mean_lysis_pct": p_cmv_neg_pt,
+        "ifng_primed_cmv_pos_nk_u95_lysis_pct": p_cmv_pos_u95,
+        "ifng_primed_cmv_neg_nk_u95_lysis_pct": p_cmv_neg_u95,
         "phagocytosis_donors_verified": phago_donor_count,
         "phagocytosis_mean_pct": phago_pt,
         "phagocytosis_u95_pct": phago_u95,
@@ -2048,6 +2191,218 @@ def run_internal_self_tests() -> Dict[str, Any]:
         and any("COMPLEMENT_OPSONIZED_REPORTED_U95_BELOW_EMPIRICAL_T95" in x for x in ev110["fail_reasons"]),
     ))
 
+    # T111-T132 (IIP-0094 / DEC-177): Per-stratum CMV NK-lysis bounds (resting & primed, symmetric CMV+/CMV-),
+    # >= 3 & >= 1/3 donor balance floor, partial-missing/empty-roster fail dominance, IEEE 754 precision,
+    # optional resting CMV summary validation, Arm-Z fail dominance, and per-stratum U95 watch warnings.
+    def _build_nk_roster(pos_p: Sequence[float], neg_p: Sequence[float], pos_r: Optional[Sequence[float]] = None, neg_r: Optional[Sequence[float]] = None, product_id: str = "O-Null-v2") -> Dict[str, Any]:
+        rec = _clone(product_id=product_id)
+        pr = list(pos_r) if pos_r is not None else [5.0] * len(pos_p)
+        nr = list(neg_r) if neg_r is not None else [5.0] * len(neg_p)
+        donors_list: List[Dict[str, Any]] = []
+        d_idx = 1
+        for rv, pv in zip(pr, pos_p):
+            donors_list.append({"donor_id": f"NK_D{d_idx:02d}", "cmv_status": "CMV_POS", "resting_lysis_pct": rv, "ifng_primed_lysis_pct": pv})
+            d_idx += 1
+        for rv, pv in zip(nr, neg_p):
+            donors_list.append({"donor_id": f"NK_D{d_idx:02d}", "cmv_status": "CMV_NEG", "resting_lysis_pct": rv, "ifng_primed_lysis_pct": pv})
+            d_idx += 1
+        all_r = pr + nr
+        all_p = list(pos_p) + list(neg_p)
+        mr, u95r = _empirical_mean_and_u95(all_r)
+        mp, u95p = _empirical_mean_and_u95(all_p)
+        rec["nk_cytotoxicity"]["donors"] = donors_list
+        rec["nk_cytotoxicity"]["resting_arm"] = {"mean_lysis_pct": round(mr, 4), "u95_lysis_pct": round(u95r, 4)}
+        rec["nk_cytotoxicity"]["ifng_primed_arm"] = {"mean_lysis_pct": round(mp, 4), "u95_lysis_pct": round(u95p, 4)}
+        rec["reportable_stratifications"]["cmv_serostatus_lysis_pct"] = {
+            "CMV_POS": round(sum(pos_p) / len(pos_p), 4),
+            "CMV_NEG": round(sum(neg_p) / len(neg_p), 4),
+        }
+        return rec
+
+    # 111-114: Issue #94 exact dilution exploits must FAIL (dominating HOLD for <3 or <1/3)
+    ev111 = evaluate_gate52_onull_innate_record(_build_nk_roster([26.35, 26.35], [0.0] * 4))
+    cases.append((
+        "T111_fail_iip0094_n6_worst_26p35_dominates_hold",
+        ev111["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("IFNG_PRIMED_CMV_POS_EMPIRICAL_MEAN_EXCEEDS_15.0PCT" in x for x in ev111["fail_reasons"])
+        and any("CMV_POS_STRATUM_EXCEEDS_15.0PCT" in x for x in ev111["fail_reasons"])
+        and any("HOLD_NK_INSUFFICIENT_CMV_POS_DONORS" in x for x in ev111["hold_reasons"]),
+    ))
+
+    ev112 = evaluate_gate52_onull_innate_record(_build_nk_roster([22.0, 22.0], [11.0] * 4))
+    cases.append((
+        "T112_fail_iip0094_n6_realistic_22_11",
+        ev112["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("IFNG_PRIMED_CMV_POS_EMPIRICAL_MEAN_EXCEEDS_15.0PCT" in x for x in ev112["fail_reasons"]),
+    ))
+
+    ev113 = evaluate_gate52_onull_innate_record(_build_nk_roster([91.32, 91.32], [0.0] * 18))
+    cases.append((
+        "T113_fail_iip0094_n20_k2_91p32_and_proportion_hold",
+        ev113["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("IFNG_PRIMED_CMV_POS_EMPIRICAL_MEAN_EXCEEDS_15.0PCT" in x for x in ev113["fail_reasons"])
+        and any("HOLD_NK_CMV_POS_PROPORTION_BELOW_ONE_THIRD" in x for x in ev113["hold_reasons"]),
+    ))
+
+    ev114 = evaluate_gate52_onull_innate_record(_build_nk_roster([68.57] * 3, [0.0] * 17))
+    cases.append((
+        "T114_fail_iip0094_n20_k3_68p57_and_proportion_hold",
+        ev114["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("IFNG_PRIMED_CMV_POS_EMPIRICAL_MEAN_EXCEEDS_15.0PCT" in x for x in ev114["fail_reasons"])
+        and any("HOLD_NK_CMV_POS_PROPORTION_BELOW_ONE_THIRD" in x for x in ev114["hold_reasons"]),
+    ))
+
+    # 115-117: Symmetric CMV_NEG primed breach and resting-arm CMV_POS / CMV_NEG breaches
+    ev115 = evaluate_gate52_onull_innate_record(_build_nk_roster([8.0] * 3, [15.01] * 3))
+    cases.append((
+        "T115_fail_primed_cmv_neg_exceeds_15",
+        ev115["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("IFNG_PRIMED_CMV_NEG_EMPIRICAL_MEAN_EXCEEDS_15.0PCT" in x for x in ev115["fail_reasons"]),
+    ))
+
+    ev116 = evaluate_gate52_onull_innate_record(_build_nk_roster([10.0] * 3, [10.0] * 3, [16.0] * 3, [5.0] * 3))
+    cases.append((
+        "T116_fail_resting_cmv_pos_exceeds_15",
+        ev116["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("RESTING_CMV_POS_EMPIRICAL_MEAN_EXCEEDS_15.0PCT" in x for x in ev116["fail_reasons"]),
+    ))
+
+    ev117 = evaluate_gate52_onull_innate_record(_build_nk_roster([10.0] * 3, [10.0] * 3, [5.0] * 3, [16.0] * 3))
+    cases.append((
+        "T117_fail_resting_cmv_neg_exceeds_15",
+        ev117["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("RESTING_CMV_NEG_EMPIRICAL_MEAN_EXCEEDS_15.0PCT" in x for x in ev117["fail_reasons"]),
+    ))
+
+    # 118-120: IEEE 754 exact 15.0 boundary PASS, 0.15 pp stratum mean-shaving FAIL, reported-only >15.0 FAIL
+    ev118 = evaluate_gate52_onull_innate_record(_build_nk_roster([14.7, 15.1, 15.2], [10.0] * 3))
+    cases.append((
+        "T118_pass_ieee754_exact_15p0_stratum_mean",
+        ev118["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED"
+        and ev118["ifng_primed_cmv_pos_nk_mean_lysis_pct"] == 15.0,
+    ))
+
+    r119 = _build_nk_roster([15.14, 15.14, 15.14], [10.0] * 3)
+    r119["reportable_stratifications"]["cmv_serostatus_lysis_pct"]["CMV_POS"] = 15.0
+    ev119 = evaluate_gate52_onull_innate_record(r119)
+    cases.append((
+        "T119_fail_cmv_stratum_mean_shaving_15p14",
+        ev119["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("IFNG_PRIMED_CMV_POS_EMPIRICAL_MEAN_EXCEEDS_15.0PCT" in x for x in ev119["fail_reasons"]),
+    ))
+
+    r120 = _build_nk_roster([14.95, 14.95, 14.95], [10.0] * 3)
+    r120["reportable_stratifications"]["cmv_serostatus_lysis_pct"]["CMV_POS"] = 15.05
+    ev120 = evaluate_gate52_onull_innate_record(r120)
+    cases.append((
+        "T120_fail_reported_cmv_stratum_15p05_exceeds_15",
+        ev120["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("CMV_POS_STRATUM_EXCEEDS_15.0PCT" in x for x in ev120["fail_reasons"]),
+    ))
+
+    # 121-125: Donor balance floor (>= 3 and >= 1/3) boundaries on clean lysis
+    ev121 = evaluate_gate52_onull_innate_record(_build_nk_roster([10.0] * 2, [10.0] * 4))
+    cases.append((
+        "T121_hold_clean_n6_2_4_below_min_3",
+        ev121["decision"] == "HOLD_GATE_52_ONULL_INNATE"
+        and ev121["fail_reasons"] == []
+        and any("HOLD_NK_INSUFFICIENT_CMV_POS_DONORS" in x for x in ev121["hold_reasons"]),
+    ))
+
+    ev122 = evaluate_gate52_onull_innate_record(_build_nk_roster([10.0] * 3, [10.0] * 6))
+    cases.append((
+        "T122_pass_clean_n9_3_6_exact_one_third",
+        ev122["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED",
+    ))
+
+    ev123 = evaluate_gate52_onull_innate_record(_build_nk_roster([10.0] * 3, [10.0] * 7))
+    cases.append((
+        "T123_hold_clean_n10_3_7_below_one_third",
+        ev123["decision"] == "HOLD_GATE_52_ONULL_INNATE"
+        and ev123["fail_reasons"] == []
+        and any("HOLD_NK_CMV_POS_PROPORTION_BELOW_ONE_THIRD" in x for x in ev123["hold_reasons"]),
+    ))
+
+    ev124 = evaluate_gate52_onull_innate_record(_build_nk_roster([10.0] * 4, [10.0] * 6))
+    cases.append((
+        "T124_pass_clean_n10_4_6_above_one_third",
+        ev124["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED",
+    ))
+
+    ev125 = evaluate_gate52_onull_innate_record(_build_nk_roster([10.0] * 14, [10.0] * 6))
+    cases.append((
+        "T125_hold_clean_n20_14_6_cmv_neg_below_one_third",
+        ev125["decision"] == "HOLD_GATE_52_ONULL_INNATE"
+        and ev125["fail_reasons"] == []
+        and any("HOLD_NK_CMV_NEG_PROPORTION_BELOW_ONE_THIRD" in x for x in ev125["hold_reasons"]),
+    ))
+
+    # 126-128: Missing donors + reported >15 FAIL, partial missing donor lower-bound >15 FAIL, Arm-Z fail dominance
+    r126 = _clone()
+    r126["nk_cytotoxicity"].pop("donors")
+    r126["reportable_stratifications"]["cmv_serostatus_lysis_pct"] = {"CMV_POS": 26.35, "CMV_NEG": 5.0}
+    ev126 = evaluate_gate52_onull_innate_record(r126)
+    cases.append((
+        "T126_fail_missing_donors_reported_cmv_gt_15_dominates_hold",
+        ev126["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("CMV_POS_STRATUM_EXCEEDS_15.0PCT" in x for x in ev126["fail_reasons"]),
+    ))
+
+    r127 = _build_nk_roster([25.0, 25.0, 0.0], [5.0, 5.0, 5.0])
+    r127["nk_cytotoxicity"]["donors"][2]["ifng_primed_lysis_pct"] = None
+    r127["nk_cytotoxicity"]["ifng_primed_arm"] = {"mean_lysis_pct": 10.0, "u95_lysis_pct": 14.0}
+    r127["reportable_stratifications"]["cmv_serostatus_lysis_pct"] = {"CMV_POS": 14.0, "CMV_NEG": 5.0}
+    ev127 = evaluate_gate52_onull_innate_record(r127)
+    cases.append((
+        "T127_fail_partial_missing_donor_min_possible_stratum_mean_gt_15",
+        ev127["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("IFNG_PRIMED_CMV_POS_MIN_POSSIBLE_MEAN_EXCEEDS_15.0PCT" in x for x in ev127["fail_reasons"]),
+    ))
+
+    ev128 = evaluate_gate52_onull_innate_record(_build_nk_roster([18.0] * 3, [5.0] * 3, product_id="Arm-Z-Open-EP"))
+    cases.append((
+        "T128_fail_arm_z_stratum_breach_dominates_identity_hold",
+        ev128["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and "HOLD_GATE52_UNRESOLVED_ARM_Z_INHERITANCE" in ev128["hold_reasons"]
+        and any("IFNG_PRIMED_CMV_POS_EMPIRICAL_MEAN_EXCEEDS_15.0PCT" in x for x in ev128["fail_reasons"]),
+    ))
+
+    # 129-130: Optional cmv_serostatus_resting_lysis_pct (valid PASS vs >15/mismatch FAIL)
+    r129 = _clone()
+    r129["reportable_stratifications"]["cmv_serostatus_resting_lysis_pct"] = {"CMV_POS": 8.27, "CMV_NEG": 6.73}
+    cases.append(("T129_pass_optional_resting_cmv_summary_valid", evaluate_gate52_onull_innate_record(r129)["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED"))
+
+    r130 = _clone()
+    r130["reportable_stratifications"]["cmv_serostatus_resting_lysis_pct"] = {"CMV_POS": 16.0, "CMV_NEG": 6.73}
+    ev130 = evaluate_gate52_onull_innate_record(r130)
+    cases.append((
+        "T130_fail_optional_resting_cmv_summary_gt_15_and_mismatch",
+        ev130["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("FAIL_RESTING_CMV_POS_STRATUM_EXCEEDS_15.0PCT" in x for x in ev130["fail_reasons"])
+        and any("FAIL_RESTING_CMV_POS_STRATUM_DISAGREES_WITH_DONORS" in x for x in ev130["fail_reasons"]),
+    ))
+
+    # 131-132: Option A per-stratum U95 > 20.0% diagnostic watch warning (non-failing, complement status unaffected)
+    ev131 = evaluate_gate52_onull_innate_record(_build_nk_roster([29.0, 8.0, 8.0], [11.0, 11.0, 11.0]))
+    cases.append((
+        "T131_watch_primed_cmv_pos_u95_gt_20_nonfailing_complement_clear",
+        ev131["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED"
+        and ev131["complement_diagnostic_status"] == "DIAGNOSTIC_CLEAR"
+        and ev131["ifng_primed_cmv_pos_nk_u95_lysis_pct"] is not None
+        and ev131["ifng_primed_cmv_pos_nk_u95_lysis_pct"] > 35.0
+        and "DIAGNOSTIC_WATCH_NK_IFNG_PRIMED_CMV_POS_STRATUM_U95_EXCEEDS_20.0PCT" in ev131["diagnostic_warnings"],
+    ))
+
+    ev132 = evaluate_gate52_onull_innate_record(_build_nk_roster([10.0] * 3, [10.0] * 3, [10.0] * 3, [29.0, 8.0, 8.0]))
+    cases.append((
+        "T132_watch_resting_cmv_neg_u95_gt_20_nonfailing_complement_clear",
+        ev132["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED"
+        and ev132["complement_diagnostic_status"] == "DIAGNOSTIC_CLEAR"
+        and ev132["resting_cmv_neg_nk_u95_lysis_pct"] is not None
+        and ev132["resting_cmv_neg_nk_u95_lysis_pct"] > 35.0
+        and "DIAGNOSTIC_WATCH_NK_RESTING_CMV_NEG_STRATUM_U95_EXCEEDS_20.0PCT" in ev132["diagnostic_warnings"],
+    ))
+
     passed_n = sum(1 for _, ok in cases if ok)
     return {
         "total": len(cases),
@@ -2144,8 +2499,8 @@ def _ranker_successor(archive: bytes, repo_root: Path) -> bytes:
     checks = receipt["gate52_shadow_evaluator_self_tests"]
     require(checks["passed"] == checks["total"] == 56, "Unexpected historical self-test count")
     # Retain all historical cases, plus the additional boundary, missing-data,
-    # macrophage plate-binding, and IIP-0091 complement graded-HOLD diagnostic cases.
-    checks["passed"] = checks["total"] = 56 + 54
+    # macrophage plate-binding, IIP-0091 complement graded-HOLD, and IIP-0094 CMV stratum cases.
+    checks["passed"] = checks["total"] = 56 + 76
     del receipt["portable_payload_sha256"]
     receipt["portable_payload_sha256"] = compute_portable_payload_sha256(receipt)
     data = (json.dumps(receipt, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")

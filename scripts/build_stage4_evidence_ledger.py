@@ -114,6 +114,8 @@ def _expected_registry_pin_keys(registry: Mapping[str, Any]) -> List[str]:
         expected = _IIP0087_PIN_KEYS
     elif identity == ("v0.8.0-iip0093", "IIP-0093", "DEC-176"):
         expected = _IIP0087_PIN_KEYS
+    elif identity == ("v0.8.0-iip0094", "IIP-0094", "DEC-177"):
+        expected = _IIP0087_PIN_KEYS
     else:
         raise ValueError("Unsupported Stage 4 registry revision")
     pins = registry.get("source_sha256")
