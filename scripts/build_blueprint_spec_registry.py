@@ -347,7 +347,7 @@ def compile_registry(root: Path) -> dict[str, Any]:
     gy043 = gy043_rows[0]
     require(
         (gy043.get("amended_by_contribution_id"), gy043.get("amended_by_decision_id"), gy043.get("amended_date_utc"))
-        == ("IIP-0094", "DEC-177", "2026-12-29"),
+        == ("IIP-0095", "DEC-178", "2027-01-01"),
         "Unexpected GY-043 amendment revision",
     )
     # Cross-check the IIP-0092 / DEC-175 evidence caveat inside Layer 2 without adding

@@ -150,7 +150,7 @@ def test_02_receipt_a10_reconciliation_h2_x_phi_sweep_and_gy043_audit() -> None:
     assert gy["gy043_severity_level"] == "WARN"
     assert len(gy["gy043_pmids"]) == 9
     assert rec["gate52_shadow_evaluator_self_tests"]["all_passed"] is True
-    assert rec["gate52_shadow_evaluator_self_tests"]["total"] >= 132
+    assert rec["gate52_shadow_evaluator_self_tests"]["total"] >= 154
     import re
     assert not re.search(r":\s*-0\.0(?:,|\s|$)", RECEIPT_PATH.read_text(encoding="utf-8"))
 
@@ -242,7 +242,7 @@ def test_registry_successor_preserves_the_entire_iip0085_catalog(tmp_path: Path)
     assert render() == raw
     version = registry["versioning"]
     assert (version["latest_iip"], version["latest_decision"], version["draft_revision"],
-            version["last_updated"]) == ("IIP-0094", "DEC-177", "v0.8.0-iip0094", "2026-12-29")
+            version["last_updated"]) == ("IIP-0095", "DEC-178", "v0.8.0-iip0095", "2027-01-01")
     added = "data/extracted/iip0086_0087_open_track_two_pathway_frontier_v0.9.1.json"
     added_digest = registry["source_sha256"].pop(added)
     assert added_digest == _sha256_file(ROOT / added)
@@ -546,3 +546,89 @@ def test_08_iip0094_cmv_stratum_bounds_balance_and_topology() -> None:
     assert any("GATE-52_IFNG_PRIMED_CMV_POS_MEAN_EXCEEDS_LIMIT_OR_INVALID" in v for v in ev_topo_f["hard_violations"])
     assert any("GATE-52_RESTING_CMV_NEG_MEAN_EXCEEDS_LIMIT_OR_INVALID" in v for v in ev_topo_f["hard_violations"])
     assert any("GATE-52_IFNG_PRIMED_CMV_WEIGHTED_MEAN_MISMATCH" in v for v in ev_topo_f["hard_violations"])
+
+
+def test_09_iip0095_per_donor_nk_positive_control_target_and_topology() -> None:
+    """IIP-0095 / DEC-178: Per-donor orthogonal NK effector competence control, target allowlist & topology mirror."""
+    mod = _load_mod(SCRIPT_PATH, "openislet_iip0081_ci_t09")
+    topo_mod = _load_mod(TOPO_SCRIPT, "openislet_topo_iip0081_ci_t09")
+    topo = json.loads(TOPO_PATH.read_text(encoding="utf-8"))
+
+    # 1. Baseline fixture reports all 4 per-donor positive control receipt fields and rationale metadata
+    base = mod.make_synthetic_valid_gate52_record(product_id="O-Null-v2", lot_id="LOT-IIP0095-OK")
+    ev_ok = mod.evaluate_gate52_onull_innate_record(base)
+    assert ev_ok["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED"
+    assert ev_ok["positive_control_nk_min_donor_lysis_pct"] == 51.0
+    assert ev_ok["positive_control_nk_donors_verified"] == 6
+    assert ev_ok["positive_control_nk_all_donors_competent"] is True
+    assert ev_ok["positive_control_target_type"] == "K562"
+    pos_rat = ev_ok["interpretation_limits"]["nk_positive_control_rationale"]
+    assert pos_rat["amended_by"] == "IIP-0095 / DEC-178"
+    assert pos_rat["min_per_donor_lysis_pct"] == 30.0
+    assert pos_rat["allowed_orthogonal_target_types"] == ["CYTOKINE_PRIMED_BARE_CLASS_I_NULL_CONTROL", "K562"]
+
+    # 2. Issue #95 masking exploit ([17, 17, 0] x 2 with inactive donors at 10% K562, plate mean 43.33%) now FAILS closed
+    exploit = mod.make_synthetic_valid_gate52_record(product_id="O-Null-v2", lot_id="LOT-IIP0095-EXPLOIT")
+    vals = [17.0, 17.0, 0.0, 17.0, 17.0, 0.0]
+    for idx, val in enumerate(vals):
+        exploit["nk_cytotoxicity"]["donors"][idx]["ifng_primed_lysis_pct"] = val
+    mp, u95p = mod._empirical_mean_and_u95(vals)
+    exploit["nk_cytotoxicity"]["ifng_primed_arm"] = {"mean_lysis_pct": round(mp, 4), "u95_lysis_pct": round(u95p, 4)}
+    exploit["reportable_stratifications"]["cmv_serostatus_lysis_pct"] = {"CMV_POS": round(mp, 4), "CMV_NEG": round(mp, 4)}
+    exploit["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"] = {
+        "NK_D01": 60.0, "NK_D02": 60.0, "NK_D03": 10.0,
+        "NK_D04": 60.0, "NK_D05": 60.0, "NK_D06": 10.0,
+    }
+    exploit["assay_controls"]["positive_control_nk_lysis_pct"] = round((60.0 * 4 + 10.0 * 2) / 6.0, 4)
+    ev_exp = mod.evaluate_gate52_onull_innate_record(exploit)
+    assert ev_exp["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+    assert ev_exp["positive_control_nk_min_donor_lysis_pct"] == 10.0
+    assert ev_exp["positive_control_nk_all_donors_competent"] is False
+    assert any("FAIL_INACTIVE_NK_DONOR_POSITIVE_CONTROL" in x for x in ev_exp["fail_reasons"])
+
+    # 3. Cross-producer 0.10 pp scalar rounding (all donors 50.0, scalar 49.90) passes BOTH evaluator and topology
+    rnd_rec = mod.make_synthetic_valid_gate52_record(product_id="O-Null-v2", lot_id="LOT-IIP0095-ROUND")
+    rnd_rec["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"] = {
+        f"NK_D0{i}": 50.0 for i in range(1, 7)
+    }
+    rnd_rec["assay_controls"]["positive_control_nk_lysis_pct"] = 49.90
+    rnd_rec["assay_controls"]["positive_control_target_type"] = "CYTOKINE_PRIMED_BARE_CLASS_I_NULL_CONTROL"
+    ev_rnd = mod.evaluate_gate52_onull_innate_record(rnd_rec)
+    assert ev_rnd["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED"
+    req = topo_mod.compute_required_gates(topo, arm_code="Open-N", route_id="R2-Open")["required_gates"]
+    wrapped_rnd = dict(ev_rnd)
+    wrapped_rnd["authority_scope"] = "COMPONENT_QUALIFICATION_ONLY"
+    wrapped_rnd["evidence_tier"] = "AUTHENTICATED_ARCHIVED_WETLAB"
+    wrapped_rnd["archive_sha256"] = hashlib.sha256(b"iip0095-round").hexdigest()
+    wrapped_rnd["bank_id"] = "BANK-O-Null-v2"
+    recs_rnd = [topo_mod._mk_gate_receipt(g, "LOT-IIP0095-ROUND", "O-Null-v2", route_id="R2-Open") for g in req if g != "GATE-52"]
+    recs_rnd.append(wrapped_rnd)
+    ev_topo_rnd = topo_mod.evaluate_release_bundle(
+        {"lot_id": "LOT-IIP0095-ROUND", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "bank_id": "BANK-O-Null-v2", "gate_receipts": recs_rnd},
+        topo,
+    )
+    assert ev_topo_rnd["shadow_bundle_consistent"] is True, ev_topo_rnd["hard_violations"]
+
+    # 4. Forged PASS receipt in topology with sub-floor min, donor mismatch, incompetent flag, invalid target, or impossible scalar fails closed
+    forged = dict(ev_ok)
+    forged["authority_scope"] = "COMPONENT_QUALIFICATION_ONLY"
+    forged["evidence_tier"] = "AUTHENTICATED_ARCHIVED_WETLAB"
+    forged["archive_sha256"] = hashlib.sha256(b"iip0095-forged").hexdigest()
+    forged["bank_id"] = "BANK-O-Null-v2"
+    forged["positive_control_nk_min_donor_lysis_pct"] = 12.0
+    forged["positive_control_nk_donors_verified"] = 5
+    forged["positive_control_nk_all_donors_competent"] = False
+    forged["positive_control_nk_lysis_pct"] = 95.0
+    forged["positive_control_target_type"] = "O_NULL_TEST_GRAFT"
+    recs_f = [topo_mod._mk_gate_receipt(g, "LOT-IIP0095-OK", "O-Null-v2", route_id="R2-Open") for g in req if g != "GATE-52"]
+    recs_f.append(forged)
+    ev_topo_f = topo_mod.evaluate_release_bundle(
+        {"lot_id": "LOT-IIP0095-OK", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "bank_id": "BANK-O-Null-v2", "gate_receipts": recs_f},
+        topo,
+    )
+    assert ev_topo_f["shadow_bundle_consistent"] is False
+    assert any("GATE-52_POSITIVE_CONTROL_MIN_DONOR_BELOW_30PCT_OR_INVALID" in v for v in ev_topo_f["hard_violations"])
+    assert any("GATE-52_POSITIVE_CONTROL_DONOR_COUNT_MISMATCH_OR_BELOW_MIN" in v for v in ev_topo_f["hard_violations"])
+    assert any("GATE-52_POSITIVE_CONTROL_ALL_DONORS_NOT_COMPETENT" in v for v in ev_topo_f["hard_violations"])
+    assert any("GATE-52_POSITIVE_CONTROL_SCALAR_EXCEEDS_MAX_FEASIBLE_MEAN" in v for v in ev_topo_f["hard_violations"])
+    assert any("GATE-52_POSITIVE_CONTROL_TARGET_TYPE_INVALID" in v for v in ev_topo_f["hard_violations"])

@@ -1382,6 +1382,36 @@ def _validate_track2_gate_fields(
         pos_ctrl = rec.get("positive_control_nk_lysis_pct")
         if not _is_finite_real(pos_ctrl) or not (30.0 <= float(pos_ctrl) <= 100.0):
             errs.append(f"{tag}_POSITIVE_CONTROL_NK_LYSIS_BELOW_30PCT_OR_INVALID ({pos_ctrl!r})")
+        # IIP-0095 / DEC-178: Mirror per-donor NK competence floor, donor count, scalar consistency, and orthogonal target type
+        pos_min = rec.get("positive_control_nk_min_donor_lysis_pct")
+        if not _is_finite_real(pos_min) or not (30.0 <= float(pos_min) <= 100.0):
+            errs.append(f"{tag}_POSITIVE_CONTROL_MIN_DONOR_BELOW_30PCT_OR_INVALID ({pos_min!r})")
+        pos_n = rec.get("positive_control_nk_donors_verified")
+        if (
+            not _is_strict_int(pos_n)
+            or pos_n < 6
+            or ("nk_donors_verified" in donor_counts and pos_n != donor_counts["nk_donors_verified"])
+        ):
+            errs.append(f"{tag}_POSITIVE_CONTROL_DONOR_COUNT_MISMATCH_OR_BELOW_MIN ({pos_n!r})")
+        if rec.get("positive_control_nk_all_donors_competent") is not True:
+            errs.append(
+                f"{tag}_POSITIVE_CONTROL_ALL_DONORS_NOT_COMPETENT ({rec.get('positive_control_nk_all_donors_competent')!r})"
+            )
+        if _is_finite_real(pos_ctrl) and _is_finite_real(pos_min) and (0.0 <= float(pos_min) <= 100.0):
+            if float(pos_ctrl) + 0.15 + 1e-9 < float(pos_min):
+                errs.append(
+                    f"{tag}_POSITIVE_CONTROL_SCALAR_BELOW_MIN_DONOR (scalar={float(pos_ctrl):.2f} < min={float(pos_min):.2f})"
+                )
+            if "nk_donors_verified" in donor_counts and donor_counts["nk_donors_verified"] >= 6:
+                n_nk = donor_counts["nk_donors_verified"]
+                max_achievable_mean = (float(pos_min) + (n_nk - 1) * 100.0) / n_nk
+                if float(pos_ctrl) > max_achievable_mean + 0.15 + 1e-9:
+                    errs.append(
+                        f"{tag}_POSITIVE_CONTROL_SCALAR_EXCEEDS_MAX_FEASIBLE_MEAN (scalar={float(pos_ctrl):.2f} > max={max_achievable_mean:.2f})"
+                    )
+        pos_tgt = rec.get("positive_control_target_type")
+        if not isinstance(pos_tgt, str) or pos_tgt not in ("K562", "CYTOKINE_PRIMED_BARE_CLASS_I_NULL_CONTROL"):
+            errs.append(f"{tag}_POSITIVE_CONTROL_TARGET_TYPE_INVALID ({pos_tgt!r})")
         if rec.get("isogenic_wt_comparator_included") is not True:
             errs.append(f"{tag}_ISOGENIC_WT_COMPARATOR_NOT_INCLUDED ({rec.get('isogenic_wt_comparator_included')!r})")
         for hla_k in ("surface_hla_abc_pct", "surface_hla_e_pct"):
@@ -3930,6 +3960,10 @@ def _mk_gate_receipt(
         rec["complement_c3b_ic3b_mfi"] = 145.0
         rec["diagnostic_warnings"] = []
         rec["positive_control_nk_lysis_pct"] = 54.0
+        rec["positive_control_nk_min_donor_lysis_pct"] = 51.0
+        rec["positive_control_nk_donors_verified"] = 6
+        rec["positive_control_nk_all_donors_competent"] = True
+        rec["positive_control_target_type"] = "K562"
         rec["isogenic_wt_comparator_included"] = True
         rec["assay_controls_same_plate_verified"] = True
         rec["surface_hla_abc_pct"] = 0.4
@@ -4630,6 +4664,27 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         {"lot_id": "LOT-N-PROP52", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "bank_id": "BANK-O-Null-v2", "gate_receipts": n_cmv_prop52_recs},
         topology,
     )
+    n_pos_bad52_recs = [_mk_gate_receipt(g, "LOT-N-POS52", "O-Null-v2", route_id="R2-Open") for g in req_n_g52]
+    for r in n_pos_bad52_recs:
+        if r["gate_id"] == "GATE-52":
+            r["positive_control_nk_min_donor_lysis_pct"] = 15.0
+            r["positive_control_nk_donors_verified"] = 5
+            r["positive_control_nk_all_donors_competent"] = False
+            r["positive_control_nk_lysis_pct"] = 95.0
+            r["positive_control_target_type"] = "O-Null-v2"
+    ev_n_pos52 = evaluate_release_bundle(
+        {"lot_id": "LOT-N-POS52", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "bank_id": "BANK-O-Null-v2", "gate_receipts": n_pos_bad52_recs},
+        topology,
+    )
+    n_pos_lowscalar52_recs = [_mk_gate_receipt(g, "LOT-N-POSLOW52", "O-Null-v2", route_id="R2-Open") for g in req_n_g52]
+    for r in n_pos_lowscalar52_recs:
+        if r["gate_id"] == "GATE-52":
+            r["positive_control_nk_min_donor_lysis_pct"] = 55.0
+            r["positive_control_nk_lysis_pct"] = 40.0
+    ev_n_poslow52 = evaluate_release_bundle(
+        {"lot_id": "LOT-N-POSLOW52", "arm_code": "Open-N", "product_id": "O-Null-v2", "route_id": "R2-Open", "bank_id": "BANK-O-Null-v2", "gate_receipts": n_pos_lowscalar52_recs},
+        topology,
+    )
     s_forb_g52_recs = [_mk_gate_receipt(g, "LOT-S-FORB52", "D-Open-v2", route_id="R4-Open") for g in req_s_open]
     s_forb_g52_recs.append(_mk_gate_receipt("GATE-52", "LOT-S-FORB52", "D-Open-v2"))
     ev_s_forb52 = evaluate_release_bundle(
@@ -4665,6 +4720,14 @@ def run_internal_self_tests(topology: dict[str, Any]) -> dict[str, Any]:
         and (not ev_n_prop52["shadow_bundle_consistent"])
         and any("GATE-52_NK_CMV_POS_PROPORTION_BELOW_ONE_THIRD_FLOOR" in v for v in ev_n_prop52["hard_violations"])
         and any("GATE-52_IFNG_PRIMED_CMV_WEIGHTED_MEAN_MISMATCH" in v for v in ev_n_prop52["hard_violations"])
+        and (not ev_n_pos52["shadow_bundle_consistent"])
+        and any("GATE-52_POSITIVE_CONTROL_MIN_DONOR_BELOW_30PCT_OR_INVALID" in v for v in ev_n_pos52["hard_violations"])
+        and any("GATE-52_POSITIVE_CONTROL_DONOR_COUNT_MISMATCH_OR_BELOW_MIN" in v for v in ev_n_pos52["hard_violations"])
+        and any("GATE-52_POSITIVE_CONTROL_ALL_DONORS_NOT_COMPETENT" in v for v in ev_n_pos52["hard_violations"])
+        and any("GATE-52_POSITIVE_CONTROL_SCALAR_EXCEEDS_MAX_FEASIBLE_MEAN" in v for v in ev_n_pos52["hard_violations"])
+        and any("GATE-52_POSITIVE_CONTROL_TARGET_TYPE_INVALID" in v for v in ev_n_pos52["hard_violations"])
+        and (not ev_n_poslow52["shadow_bundle_consistent"])
+        and any("GATE-52_POSITIVE_CONTROL_SCALAR_BELOW_MIN_DONOR" in v for v in ev_n_poslow52["hard_violations"])
         and (not ev_s_forb52["shadow_bundle_consistent"])
         and any("FORBIDDEN_GATE_FOR_ARM_Open-S: GATE-52" in v for v in ev_s_forb52["hard_violations"]),
     )

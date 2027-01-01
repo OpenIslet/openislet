@@ -129,7 +129,7 @@ def _compare_stage5_cross_platform(disk_obj: dict, fresh_obj: dict) -> List[str]
 
 # Pin the registered *file*, not the local solver's floating-point rendering.
 # An alternative platform may still reproduce it within the semantic limits.
-_REGISTERED_STAGE5 = "9bca4a1d3911375fcd52687defe44697b3df3d5bfb0ace95a7e5b1efa4018fad"
+_REGISTERED_STAGE5 = "697d781638fe5fae5897dbebfa6363b4217204c254bc3998afe2268b149eece7"
 
 
 def _checked_receipt(raw: bytes) -> Dict[str, Any]:

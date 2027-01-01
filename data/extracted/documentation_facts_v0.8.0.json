@@ -660,17 +660,17 @@
     "data/extracted/9701263.json": "850d97e396adbbbb43f61f0c860244ed657ace2d5c5e191759a82126eaf0e740",
     "data/extracted/9734483.json": "30c3a7e5a29fddecfcf8363cc5403b7c6155756d7f1d9a7ba0666588c7aa070b",
     "data/raw/layer2_genomic_and_jaspar_reference.json": "cb256a5002389ee5f3184a728cd55248d751a903a65ab16aa6659601179b2e24",
-    "data/protocols/blueprint_spec_registry.json": "658424d15f2b191ed5e2bad64baf40d6d8387716fb6e20259428d16e3d3a7753",
+    "data/protocols/blueprint_spec_registry.json": "7cfcc5e321ac17aba5b696e6f97921d41ef34924e33d056937ee87d84cd2e3c0",
     "data/extracted/iip0078_pw_base_scale_rank_invariance_v0.9.1.json": "f0540c6bc0dd7290d5d2ee023828faffa1399dd7424bf7abf837560d6f31d590"
   },
   "blueprint_spec_registry": {
     "versioning": {
       "baseline_schema_version": "v0.8.0",
       "baseline_release_date": "2026-11-01",
-      "latest_iip": "IIP-0094",
-      "latest_decision": "DEC-177",
-      "draft_revision": "v0.8.0-iip0094",
-      "last_updated": "2026-12-29"
+      "latest_iip": "IIP-0095",
+      "latest_decision": "DEC-178",
+      "draft_revision": "v0.8.0-iip0095",
+      "last_updated": "2027-01-01"
     },
     "counts": {
       "ceg_studies": 1289,

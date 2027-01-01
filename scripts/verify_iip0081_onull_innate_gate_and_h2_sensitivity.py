@@ -77,13 +77,13 @@ DEFAULT_RECEIPT_REL = "data/extracted/iip0081_onull_innate_gate_and_h2_sensitivi
 
 # The archived v0.9.1 receipt stays byte-for-byte intact. The current
 # replay also records held identity, interpretation limits and extra checks.
-# DEC-177 updates four version fields and GY-043 (and DEC-176/175/174/173/171 updated GY-010, the frontier,
+# DEC-178 updates four version fields and GY-043 (and DEC-177/176/175/174/173/171 updated GY-043, GY-010, the frontier,
 # reconciled CEG v1, and prior GY-043 amendment pins) since DEC-169. The regression suite reconstructs that predecessor byte for byte.
-CURRENT_REGISTRY_SHA256 = "658424d15f2b191ed5e2bad64baf40d6d8387716fb6e20259428d16e3d3a7753"
+CURRENT_REGISTRY_SHA256 = "7cfcc5e321ac17aba5b696e6f97921d41ef34924e33d056937ee87d84cd2e3c0"
 ARCHIVED_RANKER_SHA256 = "80503de41a3cb8dce6cb070feda0cd5c3e586fa44fcb997b20f3b99b8f25cf85"
 CURRENT_RANKER_SHA256 = "33da037ac21e7bc9db8755fa3a0e245878eba5974eb76477ab952b72aaa96124"
 ARCHIVED_RECEIPT_SHA256 = "50e25965998828573a724bff41dbc80956642998fb0f9e4eadc4f13924e0623a"
-CURRENT_RECEIPT_SHA256 = "183a682c6c0bd2cd0a1cdf4267bc14fe0948107ba50676abebf6119c17330f57"
+CURRENT_RECEIPT_SHA256 = "13249ad3dea1dba5fefb86976a3b20b54a77be70804cb00e377595623f75842c"
 
 FROZEN_SHA256_PINS: Dict[str, str] = {
     "scripts/wetlab_contract.py": "6bb3955530f8f05d3b2e88f7a36c507804ddae2476dd1ebd685e39a945666de2",
@@ -133,6 +133,10 @@ MAX_PHAGO_POINT_PCT = 10.0
 MAX_PHAGO_U95_PCT = 15.0
 MIN_PHAGO_DONORS = 3
 MIN_POS_CTRL_LYSIS_PCT = 30.0
+VALID_POSITIVE_CONTROL_TARGET_TYPES = frozenset({
+    "K562",
+    "CYTOKINE_PRIMED_BARE_CLASS_I_NULL_CONTROL",
+})
 # Existing local OpenIslet engineering flow QC for both fields.
 MAX_SURFACE_RESIDUAL_HLA_PCT = 2.0
 # IIP-0091 / DEC-174: Diagnostic graded-HOLD thresholds for complement-opsonized phagocytosis
@@ -225,6 +229,30 @@ def _interpretation_limits() -> Dict[str, Any]:
                 "per-donor CMV-stratified Open-N distributions exist."
             ),
             "amended_by": "IIP-0094 / DEC-177",
+        },
+        "nk_positive_control_rationale": {
+            "min_per_donor_lysis_pct": MIN_POS_CTRL_LYSIS_PCT,
+            "allowed_orthogonal_target_types": sorted(VALID_POSITIVE_CONTROL_TARGET_TYPES),
+            "one_control_per_donor_precondition": (
+                "Primary texts (Parent 2021 PMID:34407395; Bogomiakova 2023 PMID:37038186; Chimienti 2022 PMID:36170817) "
+                "establish that IFN-gamma primes target SC-islets rather than NK effectors. One orthogonal positive control "
+                "per NK donor (6 conditions on a 6-donor plate) is valid only when resting targets, IFN-gamma-primed targets, "
+                "WT comparator, and positive-control targets are co-plated on the same physical run (plate_id) from the same "
+                "donor NK effector thaw/aliquot at the matched E:T ratio. Splitting arms across separate days or effector "
+                "thaws cannot share a plate_id and would require a multi-plate schema."
+            ),
+            "sub_floor_disposition": (
+                "Any donor positive control < 30.0% emits FAIL_INACTIVE_NK_DONOR_POSITIVE_CONTROL (consistent with T27's "
+                "plate-level FAIL_INACTIVE_NK_EFFECTOR_POSITIVE_CONTROL and assay_controls' missing->HOLD / QC-breach->FAIL "
+                "invariant) while never silently dropping or excluding that donor from the graft lysis mean."
+            ),
+            "orthogonal_axis_ceiling": (
+                "K562 killing (largely NKG2A/KIR-independent missing-self lysis) validates effector lytic competence rather "
+                "than receptor-repertoire potency against cloak-free B2M-/- islets; a K562-competent donor may still be "
+                "biologically low-killing on Open-N, so this control screens dead/degraded preparations without turning "
+                "donor variability into exclusion."
+            ),
+            "amended_by": "IIP-0095 / DEC-178",
         },
     }
 
@@ -846,6 +874,8 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
     nk = record.get("nk_cytotoxicity")
     nk_plate_id: Any = None
     nk_donor_count = 0
+    nk_donor_ids: set[str] = set()
+    has_nk_donor_roster = False
     cmv_pos_count = 0
     cmv_neg_count = 0
     cmv_pos_rest_vals: List[float] = []
@@ -927,6 +957,8 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
                             elif cmv == "CMV_NEG":
                                 cmv_neg_primed_vals.append(vf)
             nk_donor_count = len(seen_ids)
+            nk_donor_ids = set(seen_ids)
+            has_nk_donor_roster = True
             if nk_donor_count < MIN_NK_DONORS:
                 hold_reasons.append(f"HOLD_NK_UNDERPOWERED_DONORS ({nk_donor_count} < {MIN_NK_DONORS})")
             if cmv_pos_count < MIN_CMV_POS_DONORS:
@@ -1395,6 +1427,10 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
     # 4. Isogenic comparator & positive-control validity (anti-null-assay guard + B2M-null flow confirmation)
     ctrls = record.get("assay_controls")
     pos_ctrl_val: Optional[float] = None
+    pos_ctrl_min_donor_val: Optional[float] = None
+    pos_ctrl_donors_verified = 0
+    pos_ctrl_all_donors_competent = False
+    pos_ctrl_target_type: Optional[str] = None
     wt_comp_included = False
     hla_abc_val: Optional[float] = None
     hla_e_val: Optional[float] = None
@@ -1433,6 +1469,14 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
                 )
             else:
                 phago_same_plate_verified = True
+        raw_pos_target = ctrls.get("positive_control_target_type")
+        if raw_pos_target is None:
+            hold_reasons.append("HOLD_MISSING_POSITIVE_CONTROL_TARGET_TYPE")
+        elif not _is_clean_nonempty_str(raw_pos_target) or raw_pos_target not in VALID_POSITIVE_CONTROL_TARGET_TYPES:
+            fail_reasons.append(f"FAIL_INVALID_POSITIVE_CONTROL_TARGET_TYPE ({raw_pos_target!r})")
+        else:
+            pos_ctrl_target_type = raw_pos_target
+
         pos_l = ctrls.get("positive_control_nk_lysis_pct")
         if pos_l is None:
             hold_reasons.append("HOLD_MISSING_POSITIVE_CONTROL_NK_LYSIS")
@@ -1440,8 +1484,86 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
             fail_reasons.append("FAIL_INVALID_POSITIVE_CONTROL_NK_LYSIS")
         else:
             pos_ctrl_val = float(pos_l)
-            if pos_ctrl_val < MIN_POS_CTRL_LYSIS_PCT:
+            if pos_ctrl_val < MIN_POS_CTRL_LYSIS_PCT - 1e-9:
                 fail_reasons.append(f"FAIL_INACTIVE_NK_EFFECTOR_POSITIVE_CONTROL ({pos_ctrl_val:.2f}% < {MIN_POS_CTRL_LYSIS_PCT:.1f}%)")
+
+        # IIP-0095 / DEC-178: Per-donor NK effector competence control keyed 1:1 to nk_cytotoxicity.donors on shared plate_id.
+        per_donor_pos = ctrls.get("per_donor_positive_control_nk_lysis_pcts")
+        if per_donor_pos is None:
+            hold_reasons.append("HOLD_MISSING_PER_DONOR_POSITIVE_CONTROL_NK_LYSIS")
+        elif not isinstance(per_donor_pos, Mapping):
+            fail_reasons.append("FAIL_INVALID_PER_DONOR_POSITIVE_CONTROL_NOT_MAPPING")
+        else:
+            valid_pos_by_donor: Dict[str, float] = {}
+            pos_invalid_entries = False
+            extra_pos_ids: List[str] = []
+            for dk, dv in per_donor_pos.items():
+                if not _is_clean_nonempty_str(dk):
+                    fail_reasons.append(f"FAIL_INVALID_PER_DONOR_POSITIVE_CONTROL_DONOR_ID ({dk!r})")
+                    pos_invalid_entries = True
+                    continue
+                if has_nk_donor_roster and dk not in nk_donor_ids:
+                    fail_reasons.append(f"FAIL_UNKNOWN_PER_DONOR_POSITIVE_CONTROL_DONOR_ID ({dk!r})")
+                    extra_pos_ids.append(dk)
+                    pos_invalid_entries = True
+                    continue
+                if dv is None:
+                    hold_reasons.append(f"HOLD_MISSING_PER_DONOR_POSITIVE_CONTROL_DONOR ({dk!r})")
+                    continue
+                if not _is_finite_real(dv) or not (0.0 <= float(dv) <= 100.0):
+                    fail_reasons.append(f"FAIL_INVALID_PER_DONOR_POSITIVE_CONTROL_VALUE ({dk!r}={dv!r})")
+                    pos_invalid_entries = True
+                    continue
+                dvf = float(dv)
+                valid_pos_by_donor[dk] = dvf
+                if dvf < MIN_POS_CTRL_LYSIS_PCT - 1e-9:
+                    fail_reasons.append(
+                        f"FAIL_INACTIVE_NK_DONOR_POSITIVE_CONTROL ({dk}={dvf:.2f}% < {MIN_POS_CTRL_LYSIS_PCT:.1f}%)"
+                    )
+
+            if has_nk_donor_roster:
+                for expected_did in sorted(nk_donor_ids):
+                    if expected_did not in per_donor_pos:
+                        hold_reasons.append(f"HOLD_MISSING_PER_DONOR_POSITIVE_CONTROL_DONOR ({expected_did!r})")
+                matched_vals = [valid_pos_by_donor[d] for d in sorted(nk_donor_ids) if d in valid_pos_by_donor]
+                pos_ctrl_donors_verified = len(matched_vals)
+                if matched_vals:
+                    pos_ctrl_min_donor_val = round(min(matched_vals), 6) + 0.0
+                    if len(matched_vals) == nk_donor_count and nk_donor_count > 0:
+                        emp_pos_mean = sum(matched_vals) / nk_donor_count
+                        if emp_pos_mean < MIN_POS_CTRL_LYSIS_PCT - 1e-9:
+                            fail_reasons.append(
+                                f"FAIL_INACTIVE_NK_EFFECTOR_POSITIVE_CONTROL_EMPIRICAL_MEAN ({emp_pos_mean:.2f}% < {MIN_POS_CTRL_LYSIS_PCT:.1f}%)"
+                            )
+                        if pos_ctrl_val is not None and abs(pos_ctrl_val - emp_pos_mean) > 0.15 + 1e-9:
+                            fail_reasons.append(
+                                f"FAIL_POSITIVE_CONTROL_SCALAR_DISAGREES_WITH_DONORS (reported={pos_ctrl_val:.2f} vs empirical={emp_pos_mean:.2f})"
+                            )
+                    elif nk_donor_count > 0 and pos_ctrl_val is not None:
+                        m_cnt = len(matched_vals)
+                        lo_mean = sum(matched_vals) / nk_donor_count
+                        hi_mean = (sum(matched_vals) + 100.0 * (nk_donor_count - m_cnt)) / nk_donor_count
+                        if pos_ctrl_val < lo_mean - 0.15 - 1e-9 or pos_ctrl_val > hi_mean + 0.15 + 1e-9:
+                            fail_reasons.append(
+                                f"FAIL_POSITIVE_CONTROL_SCALAR_IMPOSSIBLE_WITH_PARTIAL_DONORS (reported={pos_ctrl_val:.2f}, feasible=[{lo_mean:.2f}, {hi_mean:.2f}])"
+                            )
+                pos_ctrl_all_donors_competent = (
+                    nk_donor_count > 0
+                    and pos_ctrl_donors_verified == nk_donor_count
+                    and not extra_pos_ids
+                    and not pos_invalid_entries
+                    and pos_ctrl_min_donor_val is not None
+                    and pos_ctrl_min_donor_val >= MIN_POS_CTRL_LYSIS_PCT - 1e-9
+                )
+            else:
+                if valid_pos_by_donor:
+                    pos_ctrl_min_donor_val = round(min(valid_pos_by_donor.values()), 6) + 0.0
+                    emp_pos_mean = sum(valid_pos_by_donor.values()) / len(valid_pos_by_donor)
+                    if emp_pos_mean < MIN_POS_CTRL_LYSIS_PCT - 1e-9:
+                        fail_reasons.append(
+                            f"FAIL_INACTIVE_NK_EFFECTOR_POSITIVE_CONTROL_EMPIRICAL_MEAN ({emp_pos_mean:.2f}% < {MIN_POS_CTRL_LYSIS_PCT:.1f}%)"
+                        )
+                pos_ctrl_all_donors_competent = False
 
         wt_comp_included = ctrls.get("isogenic_wt_comparator_included") is True
         if not wt_comp_included:
@@ -1622,6 +1744,10 @@ def evaluate_gate52_onull_innate_record(record: Mapping[str, Any]) -> Dict[str, 
         "complement_c3b_ic3b_mfi": comp_c3b_mfi_val,
         "diagnostic_warnings": diagnostic_warnings,
         "positive_control_nk_lysis_pct": pos_ctrl_val,
+        "positive_control_nk_min_donor_lysis_pct": pos_ctrl_min_donor_val,
+        "positive_control_nk_donors_verified": pos_ctrl_donors_verified,
+        "positive_control_nk_all_donors_competent": pos_ctrl_all_donors_competent,
+        "positive_control_target_type": pos_ctrl_target_type,
         "isogenic_wt_comparator_included": wt_comp_included,
         "assay_controls_same_plate_verified": same_plate_verified,
         "surface_hla_abc_pct": hla_abc_val,
@@ -1705,7 +1831,16 @@ def make_synthetic_valid_gate52_record(product_id: str = "O-Null-v2", lot_id: st
             "product_id": product_id,
             "plate_id": plate_id,
             "phagocytosis_plate_id": phago_plate_id,
+            "positive_control_target_type": "K562",
             "positive_control_nk_lysis_pct": 54.0,
+            "per_donor_positive_control_nk_lysis_pcts": {
+                "NK_D01": 52.0,
+                "NK_D02": 56.0,
+                "NK_D03": 51.0,
+                "NK_D04": 58.0,
+                "NK_D05": 53.0,
+                "NK_D06": 54.0,
+            },
             "isogenic_wt_comparator_included": True,
             "surface_hla_abc_pct": 0.4,
             "surface_hla_e_pct": 0.3,
@@ -1763,6 +1898,9 @@ def run_internal_self_tests() -> Dict[str, Any]:
     r5["macrophage_phagocytosis"]["mean_phagocytosis_pct"] = 10.0
     r5["macrophage_phagocytosis"]["u95_phagocytosis_pct"] = 15.0
     r5["assay_controls"]["positive_control_nk_lysis_pct"] = 30.0
+    r5["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"] = {
+        d["donor_id"]: 30.0 for d in r5["nk_cytotoxicity"]["donors"]
+    }
     r5["assay_controls"]["surface_hla_abc_pct"] = 1.99
     r5["assay_controls"]["surface_hla_e_pct"] = 1.99
     r5["reportable_stratifications"]["cmv_serostatus_lysis_pct"] = {"CMV_POS": 15.0, "CMV_NEG": 15.0}
@@ -1803,6 +1941,8 @@ def run_internal_self_tests() -> Dict[str, Any]:
     r17["nk_cytotoxicity"]["resting_arm"]["mean_lysis_pct"] = 7.64
     r17["nk_cytotoxicity"]["ifng_primed_arm"]["mean_lysis_pct"] = 10.66
     r17["reportable_stratifications"]["cmv_serostatus_lysis_pct"]["CMV_NEG"] = 9.5
+    r17["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"].pop("NK_D06")
+    r17["assay_controls"]["positive_control_nk_lysis_pct"] = 54.0
     cases.append(("T17_hold_underpowered_5_donors", evaluate_gate52_onull_innate_record(r17)["decision"] == "HOLD_GATE_52_ONULL_INNATE"))
     r18 = _clone()
     for d in r18["nk_cytotoxicity"]["donors"]:
@@ -1847,6 +1987,9 @@ def run_internal_self_tests() -> Dict[str, Any]:
     # 27-30: Assay controls (inactive pos ctrl <30%, missing WT comparator, residual HLA-ABC >=2%, residual HLA-E >=2%)
     r27 = _clone()
     r27["assay_controls"]["positive_control_nk_lysis_pct"] = 29.9
+    r27["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"] = {
+        d["donor_id"]: 29.9 for d in r27["nk_cytotoxicity"]["donors"]
+    }
     cases.append(("T27_fail_inactive_pos_ctrl", evaluate_gate52_onull_innate_record(r27)["decision"] == "FAIL_GATE_52_ONULL_INNATE"))
     r28 = _clone()
     r28["assay_controls"]["isogenic_wt_comparator_included"] = False
@@ -2213,6 +2356,10 @@ def run_internal_self_tests() -> Dict[str, Any]:
         rec["nk_cytotoxicity"]["donors"] = donors_list
         rec["nk_cytotoxicity"]["resting_arm"] = {"mean_lysis_pct": round(mr, 4), "u95_lysis_pct": round(u95r, 4)}
         rec["nk_cytotoxicity"]["ifng_primed_arm"] = {"mean_lysis_pct": round(mp, 4), "u95_lysis_pct": round(u95p, 4)}
+        rec["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"] = {
+            d["donor_id"]: 54.0 for d in donors_list
+        }
+        rec["assay_controls"]["positive_control_nk_lysis_pct"] = 54.0
         rec["reportable_stratifications"]["cmv_serostatus_lysis_pct"] = {
             "CMV_POS": round(sum(pos_p) / len(pos_p), 4),
             "CMV_NEG": round(sum(neg_p) / len(neg_p), 4),
@@ -2403,6 +2550,254 @@ def run_internal_self_tests() -> Dict[str, Any]:
         and "DIAGNOSTIC_WATCH_NK_RESTING_CMV_NEG_STRATUM_U95_EXCEEDS_20.0PCT" in ev132["diagnostic_warnings"],
     ))
 
+    # T133-T154 (IIP-0095 / DEC-178): Per-donor NK effector competence control (>= 30.0% per donor,
+    # 1:1 keyed to nk_cytotoxicity.donors), orthogonal target allowlist, scalar-vs-donor cross-check,
+    # partial-missing impossibility, and closing Issue #95 symmetric & asymmetric masking exploits.
+    r133 = _build_nk_roster([17.0, 17.0, 0.0], [17.0, 17.0, 0.0])
+    r133["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"] = {
+        "NK_D01": 55.0, "NK_D02": 55.0, "NK_D03": 10.0,
+        "NK_D04": 55.0, "NK_D05": 55.0, "NK_D06": 10.0,
+    }
+    r133["assay_controls"]["positive_control_nk_lysis_pct"] = 40.0
+    ev133 = evaluate_gate52_onull_innate_record(r133)
+    cases.append((
+        "T133_fail_iip0095_masked_17_17_0_subfloor_donors",
+        ev133["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and ev133["positive_control_nk_min_donor_lysis_pct"] == 10.0
+        and ev133["positive_control_nk_all_donors_competent"] is False
+        and any("FAIL_INACTIVE_NK_DONOR_POSITIVE_CONTROL" in x for x in ev133["fail_reasons"]),
+    ))
+
+    r134 = _clone()
+    r134["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"] = {
+        "NK_D01": 58.82, "NK_D02": 58.82, "NK_D03": 58.82,
+        "NK_D04": 58.82, "NK_D05": 58.82, "NK_D06": 29.9,
+    }
+    r134["assay_controls"]["positive_control_nk_lysis_pct"] = 54.0
+    ev134 = evaluate_gate52_onull_innate_record(r134)
+    cases.append((
+        "T134_fail_single_donor_29p9_despite_54p0_plate_mean",
+        ev134["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and ev134["positive_control_nk_min_donor_lysis_pct"] == 29.9
+        and ev134["positive_control_nk_all_donors_competent"] is False
+        and any("FAIL_INACTIVE_NK_DONOR_POSITIVE_CONTROL (NK_D06=29.90%" in x for x in ev134["fail_reasons"]),
+    ))
+
+    r135 = _clone()
+    r135["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"] = {
+        "NK_D01": 60.0, "NK_D02": 60.0, "NK_D03": 30.0,
+        "NK_D04": 60.0, "NK_D05": 60.0, "NK_D06": 54.0,
+    }
+    r135["assay_controls"]["positive_control_nk_lysis_pct"] = 54.0
+    ev135 = evaluate_gate52_onull_innate_record(r135)
+    cases.append((
+        "T135_pass_exact_30p0_single_donor_boundary",
+        ev135["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED"
+        and ev135["positive_control_nk_min_donor_lysis_pct"] == 30.0
+        and ev135["positive_control_nk_all_donors_competent"] is True,
+    ))
+
+    r136 = _clone()
+    r136["assay_controls"]["positive_control_target_type"] = "CYTOKINE_PRIMED_BARE_CLASS_I_NULL_CONTROL"
+    ev136 = evaluate_gate52_onull_innate_record(r136)
+    cases.append((
+        "T136_pass_alt_allowed_orthogonal_target_type",
+        ev136["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED"
+        and ev136["positive_control_target_type"] == "CYTOKINE_PRIMED_BARE_CLASS_I_NULL_CONTROL",
+    ))
+
+    r137 = _clone()
+    r137["assay_controls"].pop("per_donor_positive_control_nk_lysis_pcts")
+    ev137 = evaluate_gate52_onull_innate_record(r137)
+    cases.append((
+        "T137_hold_missing_per_donor_pos_ctrl_block",
+        ev137["decision"] == "HOLD_GATE_52_ONULL_INNATE"
+        and ev137["fail_reasons"] == []
+        and "HOLD_MISSING_PER_DONOR_POSITIVE_CONTROL_NK_LYSIS" in ev137["hold_reasons"],
+    ))
+
+    r138 = _clone()
+    r138["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"].pop("NK_D06")
+    ev138 = evaluate_gate52_onull_innate_record(r138)
+    cases.append((
+        "T138_hold_missing_single_donor_in_per_donor_pos_ctrl",
+        ev138["decision"] == "HOLD_GATE_52_ONULL_INNATE"
+        and ev138["fail_reasons"] == []
+        and ev138["positive_control_nk_donors_verified"] == 5
+        and ev138["positive_control_nk_all_donors_competent"] is False
+        and any("HOLD_MISSING_PER_DONOR_POSITIVE_CONTROL_DONOR ('NK_D06')" in x for x in ev138["hold_reasons"]),
+    ))
+
+    r139 = _clone()
+    r139["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"]["NK_D06"] = None
+    ev139 = evaluate_gate52_onull_innate_record(r139)
+    cases.append((
+        "T139_hold_none_value_for_known_donor_pos_ctrl",
+        ev139["decision"] == "HOLD_GATE_52_ONULL_INNATE"
+        and ev139["fail_reasons"] == []
+        and ev139["positive_control_nk_donors_verified"] == 5
+        and ev139["positive_control_nk_all_donors_competent"] is False,
+    ))
+
+    r140 = _clone()
+    r140["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"] = [54.0] * 6
+    ev140 = evaluate_gate52_onull_innate_record(r140)
+    cases.append((
+        "T140_fail_non_mapping_per_donor_pos_ctrl",
+        ev140["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and "FAIL_INVALID_PER_DONOR_POSITIVE_CONTROL_NOT_MAPPING" in ev140["fail_reasons"],
+    ))
+
+    r141 = _clone()
+    r141["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"]["NK_D99"] = 60.0
+    ev141 = evaluate_gate52_onull_innate_record(r141)
+    cases.append((
+        "T141_fail_extra_unknown_donor_id_in_per_donor_pos_ctrl",
+        ev141["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and ev141["positive_control_nk_all_donors_competent"] is False
+        and any("FAIL_UNKNOWN_PER_DONOR_POSITIVE_CONTROL_DONOR_ID ('NK_D99')" in x for x in ev141["fail_reasons"]),
+    ))
+
+    r142 = _clone()
+    r142["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"][" NK_D01 "] = 52.0
+    ev142 = evaluate_gate52_onull_innate_record(r142)
+    cases.append((
+        "T142_fail_whitespace_padded_donor_key_in_per_donor_pos_ctrl",
+        ev142["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("FAIL_INVALID_PER_DONOR_POSITIVE_CONTROL_DONOR_ID" in x for x in ev142["fail_reasons"]),
+    ))
+
+    t143_ok = True
+    for bad_v in (True, float("nan"), -0.1, 100.1):
+        r143 = _clone()
+        r143["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"]["NK_D01"] = bad_v
+        ev143 = evaluate_gate52_onull_innate_record(r143)
+        if ev143["decision"] != "FAIL_GATE_52_ONULL_INNATE" or not any("FAIL_INVALID_PER_DONOR_POSITIVE_CONTROL_VALUE" in x for x in ev143["fail_reasons"]):
+            t143_ok = False
+    cases.append(("T143_fail_invalid_per_donor_pos_ctrl_values", t143_ok))
+
+    r144 = _clone()
+    r144["assay_controls"]["positive_control_nk_lysis_pct"] = 54.2
+    ev144 = evaluate_gate52_onull_innate_record(r144)
+    cases.append((
+        "T144_fail_pos_ctrl_scalar_disagrees_with_donors",
+        ev144["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("FAIL_POSITIVE_CONTROL_SCALAR_DISAGREES_WITH_DONORS" in x for x in ev144["fail_reasons"]),
+    ))
+
+    r145 = _clone()
+    r145["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"] = {
+        d["donor_id"]: 29.9 for d in r145["nk_cytotoxicity"]["donors"]
+    }
+    r145["assay_controls"]["positive_control_nk_lysis_pct"] = 30.0
+    ev145 = evaluate_gate52_onull_innate_record(r145)
+    cases.append((
+        "T145_fail_pos_ctrl_mean_shaving_29p9_vs_30p0",
+        ev145["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("FAIL_INACTIVE_NK_DONOR_POSITIVE_CONTROL" in x for x in ev145["fail_reasons"])
+        and any("FAIL_INACTIVE_NK_EFFECTOR_POSITIVE_CONTROL_EMPIRICAL_MEAN" in x for x in ev145["fail_reasons"]),
+    ))
+
+    r146 = _clone()
+    r146["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"] = {
+        d["donor_id"]: 54.0 for d in r146["nk_cytotoxicity"]["donors"]
+    }
+    r146["assay_controls"]["positive_control_nk_lysis_pct"] = 53.9
+    ev146 = evaluate_gate52_onull_innate_record(r146)
+    cases.append((
+        "T146_pass_legitimate_0p10pp_scalar_rounding_down",
+        ev146["decision"] == "PASS_GATE_52_ONULL_INNATE_CLEARED"
+        and ev146["positive_control_nk_min_donor_lysis_pct"] == 54.0,
+    ))
+
+    r147 = _clone()
+    r147["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"] = {
+        "NK_D01": 55.0, "NK_D02": 55.0, "NK_D03": 55.0, "NK_D04": 55.0, "NK_D05": 55.0,
+    }
+    r147["assay_controls"]["positive_control_nk_lysis_pct"] = 95.0
+    ev147 = evaluate_gate52_onull_innate_record(r147)
+    cases.append((
+        "T147_fail_partial_missing_pos_ctrl_impossible_scalar",
+        ev147["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("FAIL_POSITIVE_CONTROL_SCALAR_IMPOSSIBLE_WITH_PARTIAL_DONORS" in x for x in ev147["fail_reasons"]),
+    ))
+
+    r148 = _clone()
+    r148["nk_cytotoxicity"].pop("donors")
+    r148["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"] = {"NK_D01": 10.0}
+    ev148 = evaluate_gate52_onull_innate_record(r148)
+    cases.append((
+        "T148_fail_missing_donors_still_catches_subfloor_pos_ctrl",
+        ev148["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("FAIL_INACTIVE_NK_DONOR_POSITIVE_CONTROL" in x for x in ev148["fail_reasons"]),
+    ))
+
+    r149 = _clone()
+    r149["assay_controls"].pop("positive_control_target_type")
+    ev149 = evaluate_gate52_onull_innate_record(r149)
+    cases.append((
+        "T149_hold_missing_pos_ctrl_target_type",
+        ev149["decision"] == "HOLD_GATE_52_ONULL_INNATE"
+        and ev149["fail_reasons"] == []
+        and "HOLD_MISSING_POSITIVE_CONTROL_TARGET_TYPE" in ev149["hold_reasons"],
+    ))
+
+    t150_ok = True
+    for bad_t in ("O-Null-v2", "GRAFT_TARGET", "k562", " K562", True, ""):
+        r150 = _clone()
+        r150["assay_controls"]["positive_control_target_type"] = bad_t
+        ev150 = evaluate_gate52_onull_innate_record(r150)
+        if ev150["decision"] != "FAIL_GATE_52_ONULL_INNATE" or not any("FAIL_INVALID_POSITIVE_CONTROL_TARGET_TYPE" in x for x in ev150["fail_reasons"]):
+            t150_ok = False
+    cases.append(("T150_fail_graft_or_invalid_pos_ctrl_target_type", t150_ok))
+
+    r151 = _clone(product_id="Arm-Z-Open-EP")
+    r151["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"]["NK_D03"] = 12.0
+    r151["assay_controls"]["positive_control_nk_lysis_pct"] = 47.5
+    ev151 = evaluate_gate52_onull_innate_record(r151)
+    cases.append((
+        "T151_fail_arm_z_subfloor_pos_ctrl_dominates_identity_hold",
+        ev151["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and "HOLD_GATE52_UNRESOLVED_ARM_Z_INHERITANCE" in ev151["hold_reasons"]
+        and any("FAIL_INACTIVE_NK_DONOR_POSITIVE_CONTROL" in x for x in ev151["fail_reasons"]),
+    ))
+
+    r152 = _build_nk_roster([17.0, 17.0, 17.0], [17.0, 17.0, 17.0])
+    r152["assay_controls"].pop("per_donor_positive_control_nk_lysis_pcts")
+    ev152 = evaluate_gate52_onull_innate_record(r152)
+    cases.append((
+        "T152_fail_biological_lysis_breach_dominates_missing_pos_ctrl",
+        ev152["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and "HOLD_MISSING_PER_DONOR_POSITIVE_CONTROL_NK_LYSIS" in ev152["hold_reasons"]
+        and any("EXCEEDS_15.0PCT" in x for x in ev152["fail_reasons"]),
+    ))
+
+    r153 = _build_nk_roster([18.92, 18.92, 7.16], [18.92, 18.92, 7.16])
+    r153["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"] = {
+        "NK_D01": 55.0, "NK_D02": 55.0, "NK_D03": 18.0,
+        "NK_D04": 55.0, "NK_D05": 55.0, "NK_D06": 18.0,
+    }
+    r153["assay_controls"]["positive_control_nk_lysis_pct"] = 42.67
+    ev153 = evaluate_gate52_onull_innate_record(r153)
+    cases.append((
+        "T153_fail_optimal_partial_degradation_18p92_masking_exploit",
+        ev153["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("FAIL_INACTIVE_NK_DONOR_POSITIVE_CONTROL" in x for x in ev153["fail_reasons"]),
+    ))
+
+    r154 = _build_nk_roster([22.5, 22.5, 0.0], [10.0, 10.0, 10.0])
+    r154["assay_controls"]["per_donor_positive_control_nk_lysis_pcts"] = {
+        "NK_D01": 60.0, "NK_D02": 60.0, "NK_D03": 5.0,
+        "NK_D04": 60.0, "NK_D05": 60.0, "NK_D06": 60.0,
+    }
+    r154["assay_controls"]["positive_control_nk_lysis_pct"] = 50.83
+    ev154 = evaluate_gate52_onull_innate_record(r154)
+    cases.append((
+        "T154_fail_asymmetric_single_donor_22p5_cmv_pos_exploit",
+        ev154["decision"] == "FAIL_GATE_52_ONULL_INNATE"
+        and any("FAIL_INACTIVE_NK_DONOR_POSITIVE_CONTROL (NK_D03=5.00%" in x for x in ev154["fail_reasons"]),
+    ))
+
     passed_n = sum(1 for _, ok in cases if ok)
     return {
         "total": len(cases),
@@ -2499,8 +2894,9 @@ def _ranker_successor(archive: bytes, repo_root: Path) -> bytes:
     checks = receipt["gate52_shadow_evaluator_self_tests"]
     require(checks["passed"] == checks["total"] == 56, "Unexpected historical self-test count")
     # Retain all historical cases, plus the additional boundary, missing-data,
-    # macrophage plate-binding, IIP-0091 complement graded-HOLD, and IIP-0094 CMV stratum cases.
-    checks["passed"] = checks["total"] = 56 + 76
+    # macrophage plate-binding, IIP-0091 complement graded-HOLD, IIP-0094 CMV stratum,
+    # and IIP-0095 per-donor NK positive-control / orthogonal-target cases.
+    checks["passed"] = checks["total"] = 56 + 98
     del receipt["portable_payload_sha256"]
     receipt["portable_payload_sha256"] = compute_portable_payload_sha256(receipt)
     data = (json.dumps(receipt, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
